@@ -20,7 +20,7 @@ REPORT = Path("benchmark/results/pace_research/metering/pytest-report-20261029-l
 
 @pytest.fixture(scope="module")
 def store():
-    handle = EvidenceStore("benchmark/data/evidence_store")
+    handle = EvidenceStore("benchmark/data/evidence_store", read_only=True)
     yield handle
     handle.close()
 

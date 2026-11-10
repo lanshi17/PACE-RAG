@@ -17,7 +17,7 @@ DATA = PRE / "metadata"
 
 @pytest.fixture(scope="module")
 def store():
-    handle = EvidenceStore("benchmark/data/evidence_store")
+    handle = EvidenceStore("benchmark/data/evidence_store", read_only=True)
     yield handle
     handle.close()
 

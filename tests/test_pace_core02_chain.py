@@ -56,7 +56,7 @@ def ledger():
 
 @pytest.fixture(scope="module")
 def store():
-    handle = EvidenceStore(REPO_STORE)
+    handle = EvidenceStore(REPO_STORE, read_only=True)
     yield handle
     handle.close()
 

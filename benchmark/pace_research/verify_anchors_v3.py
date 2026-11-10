@@ -42,7 +42,8 @@ def verify_anchors_v3(
     corpus_dir: Path,
 ) -> dict:
     evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
-    store = EvidenceStore(store_path)
+    # 只读校验：不得以读写方式打开原库（eval05 的 db guard 会拒绝）。
+    store = EvidenceStore(store_path, read_only=True)
     chunks = {c.anchor_id: c for c in store.iter_chunks()}
     manifest = json.loads(
         (corpus_dir / "corpus_manifest.json").read_text(encoding="utf-8")

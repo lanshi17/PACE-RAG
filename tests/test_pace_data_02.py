@@ -16,7 +16,7 @@ DATA = Path("benchmark/results/pace_research/eval/pace-eval03-preflight-20261030
 
 @pytest.fixture(scope="module")
 def store():
-    handle = EvidenceStore("benchmark/data/evidence_store")
+    handle = EvidenceStore("benchmark/data/evidence_store", read_only=True)
     yield handle
     handle.close()
 

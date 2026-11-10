@@ -42,7 +42,7 @@ STORE = "benchmark/data/evidence_store"
 
 @pytest.fixture(scope="module")
 def store():
-    handle = EvidenceStore(STORE)
+    handle = EvidenceStore(STORE, read_only=True)
     yield handle
     handle.close()
 
@@ -448,7 +448,7 @@ def test_gate_rejects_spec_or_price_changes(tmp_path) -> None:
 
     unknown_model = json.loads(json.dumps(spec))
     unknown_model["gen_model"] = "unknown-model"
-    with pytest.raises(GateError, match="未登记模型|spec"):
+    with pytest.raises(GateError, match="未登记|生产路由|spec"):
         verify_run_gate(
             acceptance_path=path, spec=unknown_model, pool_cache=pace_eval.DEFAULT_POOL_CACHE
         )

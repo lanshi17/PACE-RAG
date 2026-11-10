@@ -36,7 +36,7 @@ STORE = "benchmark/data/evidence_store"
 
 @pytest.fixture(scope="module")
 def store():
-    handle = EvidenceStore(STORE)
+    handle = EvidenceStore(STORE, read_only=True)
     yield handle
     handle.close()
 
@@ -327,7 +327,7 @@ def test_l4_negative_verdict_completes_with_zero_quality(store, ledger) -> None:
 
 
 def test_three_arms_share_renderer_for_same_selection() -> None:
-    store = EvidenceStore(STORE)
+    store = EvidenceStore(STORE, read_only=True)
     try:
         chunks = list(store.iter_chunks(source_id="ISUOG-11-14w-2023"))[:3]
         candidates = [
