@@ -113,7 +113,7 @@ condition_pairs 30），sha256 与计数逐条匹配。缺失/不符 → 报错�
 | template_overlap_audit_v3.json | 新产物（状态计数互斥口径） |
 | anchor_verification_v3.json | 新产物（快照身份指纹 + 逐记录 pass/fail） |
 | tests/test_r2_scaffold.py | GA 解析测试 3 项 + 暴露集覆盖回归 1 项 |
-| run_arms.py | `text_lookup` 接入真值层全文（F 效应在 R1 v2 可见） |
+| run_arms.py | 四臂选取改用共享 `benchmark/pace_research/arm_selection.py`（显式臂表 A00/A10/A01/A11；旧副本曾以子串推导 flag 且后置过滤硬编码 UNKNOWN，已删除）；`text_lookup` 接入真值层全文 |
 | r1_ablation.py | `safety_verdict` 传入 `score_arm`；`include_s_variants` 参数 |
 
 ## 10. 遗留

@@ -1,0 +1,156 @@
+"""受控单次补全(零隐藏重试):SDK ``max_retries=0``,不使用 lightrag/litellm 包装层。
+
+调用方必须先用预算账本扣占再调用本函数;本函数每次调用**恰好发出一次** HTTP 请求。
+返回文本、模型、usage、结束原因与请求标识;usage 缺失时字段为 None(不填 0)。
+
+当前批次固定使用 Responses API(``POST /v1/responses``)。usage 统一映射为
+``prompt_tokens`` / ``completion_tokens`` / ``total_tokens``,供既有的逐笔
+计价与预留核对复用;原始 ``input_tokens`` / ``output_tokens`` 不再另立口径。
+"""
+
+from __future__ import annotations
+
+from typing import Any, Mapping
+from urllib.parse import urlparse
+
+import httpx
+from openai import AsyncOpenAI
+
+from benchmark.common.endpoints import RESPONSES, require_endpoint
+
+LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
+
+
+def is_loopback_url(base_url: str | None) -> bool:
+    """仅按 host 判断是否 loopback；不做 DNS 解析。"""
+    if not base_url:
+        return False
+    try:
+        return (urlparse(base_url).hostname or "").lower() in LOOPBACK_HOSTS
+    except ValueError:
+        return False
+
+
+def build_client(
+    *,
+    base_url: str | None,
+    api_key: str,
+    timeout_seconds: float = 600.0,
+    observation: Any = None,
+) -> AsyncOpenAI:
+    """构造禁用 SDK 重试的客户端(不读取任何隐式重试配置)。
+
+    ``observation`` 为 ``transport.ObservationSink``:传入时用 httpx 事件钩子
+    记录真实响应头。仅 loopback 禁用环境代理（保证夹具不经代理，并规避本机
+    代理变量解析问题）；远端路由仍沿用 httpx 默认的 proxy 语义。
+    """
+    kwargs: dict[str, Any] = {
+        "base_url": base_url or None,
+        "api_key": api_key,
+        "max_retries": 0,
+        "timeout": timeout_seconds,
+    }
+    if observation is not None:
+        kwargs["http_client"] = httpx.AsyncClient(
+            timeout=timeout_seconds,
+            trust_env=not is_loopback_url(base_url),
+            event_hooks={"response": [observation.async_hook]},
+        )
+    return AsyncOpenAI(**kwargs)
+
+
+def _response_text(response: Any) -> str:
+    """Responses API 的文本输出;优先官方 ``output_text``,否则解析 output 块。"""
+    text = getattr(response, "output_text", None)
+    if isinstance(text, str) and text.strip():
+        return text.strip()
+    parts: list[str] = []
+    for item in getattr(response, "output", None) or []:
+        if getattr(item, "type", None) != "message":
+            continue
+        for block in getattr(item, "content", None) or []:
+            if getattr(block, "type", None) == "output_text":
+                value = getattr(block, "text", None)
+                if value:
+                    parts.append(str(value))
+    return "".join(parts).strip()
+
+
+def _response_usage(response: Any) -> dict[str, Any] | None:
+    usage = getattr(response, "usage", None)
+    if usage is None:
+        return None
+    prompt = getattr(usage, "input_tokens", None)
+    completion = getattr(usage, "output_tokens", None)
+    total = getattr(usage, "total_tokens", None)
+    if total is None and prompt is not None and completion is not None:
+        total = prompt + completion
+    result: dict[str, Any] = {
+        "prompt_tokens": prompt,
+        "completion_tokens": completion,
+        "total_tokens": total,
+    }
+    input_details = getattr(usage, "input_tokens_details", None)
+    if isinstance(input_details, dict):
+        cached = input_details.get("cached_tokens")
+    else:
+        cached = getattr(input_details, "cached_tokens", None) if input_details is not None else None
+    if cached is not None:
+        result["cached_input_tokens"] = cached
+    output_details = getattr(usage, "output_tokens_details", None)
+    if isinstance(output_details, dict):
+        reasoning = output_details.get("reasoning_tokens")
+    else:
+        reasoning = (
+            getattr(output_details, "reasoning_tokens", None)
+            if output_details is not None
+            else None
+        )
+    if reasoning is not None:
+        # 仅登记;输出 token 已包含推理 token,折算成本不重复加算。
+        result["reasoning_tokens"] = reasoning
+    return result
+
+
+def _response_finish_reason(response: Any) -> str | None:
+    status = getattr(response, "status", None)
+    if status == "incomplete":
+        details = getattr(response, "incomplete_details", None)
+        return getattr(details, "reason", None) or status
+    return status
+
+
+async def complete_once(
+    client: AsyncOpenAI,
+    *,
+    model: str,
+    system_prompt: str,
+    user_prompt: str,
+    max_output_tokens: int,
+    endpoint: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    """恰好一次 ``POST /v1/responses`` 请求。
+
+    ``endpoint`` 为批次规格声明的接口;非 Responses 时在发送前拒绝,不构造请求。
+    返回 ``request_model``(实际发送)与 ``response_model``(响应回读)。
+    """
+    require_endpoint(endpoint or RESPONSES, RESPONSES, "generate")
+    resp = await client.responses.create(
+        model=model,
+        input=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ],
+        max_output_tokens=max_output_tokens,
+    )
+    response_model = getattr(resp, "model", None)
+    return {
+        "text": _response_text(resp),
+        "model": response_model or model,
+        "request_model": model,
+        "response_model": response_model,
+        "endpoint": dict(RESPONSES),
+        "finish_reason": _response_finish_reason(resp),
+        "request_id": getattr(resp, "_request_id", None) or getattr(resp, "id", None),
+        "usage": _response_usage(resp),
+    }

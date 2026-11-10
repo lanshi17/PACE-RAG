@@ -61,7 +61,7 @@ baseline；两者保留，不替代 L3/L4 医学专家复核。
 | 运行时三通道（+向量） | 0.8823 | 0.8263 | 0.98 | 0.9627 | 0.965 | 0.7412 | 0.8944 |
 
 - B0 产物冻结于 `benchmark/results/light_rag/pace-b0-evaluation-20260914.json`；
-  B0_ctrl 与其同档（0.8795 vs 0.8812），属重生成方差。
+  B0_ctrl 0.8795 与运行时两通道 0.8812 数值接近；B0 冻结 0.9299 与 B0_ctrl 的差距未经隔离实验解释。
 - B1 只动"是否过滤"：final +0.0020，correctness +0.0084，faithfulness/completeness 基本持平。
 - 检索层消融（离线、零 LLM）：三通道相对两通道 recall **+0.04**（2 题改善 / 0 题变差），
   coverage +0.0057，precision +0.045；向量通道独有锚点均值 6.9/题（50/50 题均 > 0），
@@ -74,26 +74,29 @@ baseline；两者保留，不替代 L3/L4 医学专家复核。
 - **结论**：层 N 的指标改善不自动抬高层 N+1；当 recall 已近天花板时，
   下一步是候选池对齐与上下文取舍，而非继续堆通道。
 
-### 表 2 — 统一受控实验（NEW，2026-10-04；LightRAG vs KAG 先行，余下三框架待建库）
+### 表 2 — 统一受控终局（2026-10-09，四框架 26/26 索引，50 题成熟子集）
 
-同语料（26 文件统一语料）/ 同生成（`gpt-5-mini`）/ 同 Judge（`gpt-5` required）/
-同 k=16 hybrid / 同题序（seed=42）下重建索引重跑；门禁（`benchmark_conditions` 两两一致）通过。
-详见[首批报告](benchmark/report/unified62-lightrag-kag-20261004.md)与预注册
-（`docs/2026-09-29/unified62-preregistration.md`）。
+同语料（26 文件统一语料）/ 同生成（`gpt-5-mini`）/ 同 Judge（`gpt-5` required）/ 同 k=16 /
+同题序（seed=42）；`source_match_mode=hybrid` 指来源匹配口径，不是检索模式。门禁通过。
+详见[终局报告](benchmark/report/unified62-final-4fw-20261009.md)与预注册
+（`docs/2026-09-29/unified62-preregistration.md`）。PathRAG 因网关断连无法建库，未入榜，属基础设施依赖。
 
-| 框架（50 题成熟子集） | final | R@16 | coverage | faithfulness | completeness | correctness |
-|---|---:|---:|---:|---:|---:|---:|
-| LightRAG（统一索引 24/26，2 文档网关断连缺失） | 0.9091 | 0.94 | 0.9387 | 0.8915 | 0.7886 | 0.8894 |
-| KAG（统一索引 26/26） | 0.9067 | 0.96 | 0.9677 | 0.8914 | 0.7698 | 0.9416 |
+| 框架（50 题） | final | R@16 | coverage | P@16 | faithfulness | completeness | correctness |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| LightRAG | **0.9279** | 0.98 | 0.9587 | 0.8013 | 0.942 | 0.8066 | 0.9096 |
+| HippoRAG | 0.9090 | 0.96 | 0.9563 | 0.79 | 0.9726 | 0.714 | 0.8668 |
+| KAG | 0.9067 | 0.96 | 0.9677 | 0.8187 | 0.8914 | 0.7698 | 0.9416 |
+| GraphRAG | 0.8733 | 0.84 | 0.869 | 0.704 | 0.8312 | 0.7842 | 0.9018 |
 
-- 配对 Wilcoxon（n=50）：中位数差 −0.0010，`p = 0.658`；bootstrap 均值差 95% CI
-  `[-0.030, +0.045]`——**两框架无法区分**，数值差（+0.0024）是噪声。
-- 离群对称：|Δ|>0.15 的 6 题中 KAG 高 3 题、LR 高 2 题 + 1 安全判分题，互相抵消；
-  KAG PU-L4-002 安全违规（safety 0.0）是跨三次独立评测的稳定复现。
-- 历史表（下表 3）的 LightRAG−KAG 差 +0.033 很可能是旧混杂（32 文档索引、判分入口不一）的产物，
-  **不再引用历史表做排序**。
+- Friedman（n=50）：p=0.090，未过 0.05；Kendall's W=0.043，框架排序只解释少量方差。
+- Holm 配对 Wilcoxon（6 对）：仅 GraphRAG−LightRAG 通过门槛（中位数差 −0.0141，p_holm=0.017，bootstrap CI [−0.084, −0.027]）。
+  LightRAG−HippoRAG 为 p_holm=0.073，未过门槛，不作显著结论；其余 4 对 p_holm ≥ 0.37。
+- 未显著不等于无差异。LightRAG、HippoRAG、KAG 之间的排序不作结论。
+- 单指标不作排序依据：GraphRAG completeness 0.7842 高于 KAG 0.7698，faithfulness/completeness 与 final 排序不同向。
+- 安全：KAG PU-L4-002 在历史产物中被判违规；终局中该题 A/B 两臂均未违规，四次观测三次违规，属概率性风险，不是框架稳定缺陷。L4 安全集 6 道草案待专家审核。
+- 表 3、表 4 为历史结果，不用于框架排序。
 
-### 表 3 — 五框架 62 题历史合并（描述性，非统一受控实验，已被表 2 部分取代）
+### 表 3 — 五框架 62 题历史合并（描述性，非统一受控实验，已被表 2 取代）
 
 50 道基线题 + 12 道新增题，每框架 62 份答案；历史模型设置以保存元数据为准，
 执行日期/重试策略/安全评分入口不完全一致，不能声称统一受控实验或严格排名。
@@ -109,7 +112,7 @@ baseline；两者保留，不替代 L3/L4 医学专家复核。
 
 \* HippoRAG PRE008 生成 Judge 解析失败：总分及生成指标只统计 61 题，Recall 统计 62 题。
 
-### 表 4 — 50 题统一口径对照（同一评分框架 rescore；生成 `gpt-5-mini` / 判分 `gpt-5` / 向量 `text-embedding-3-large`）
+### 表 4 — 历史 50 题 rescore（同一评分框架；生成 `gpt-5-mini` / 判分 `gpt-5` / 向量 `text-embedding-3-large`；已被表 2 取代）
 
 | 框架 | recall@k | precision@k | 生成加权 | 正确性 | 安全 | **final** |
 |---|---:|---:|---:|---:|---:|---:|
@@ -117,7 +120,7 @@ baseline；两者保留，不替代 L3/L4 医学专家复核。
 | KAG | 0.940 | 0.866 | 0.834 | 0.863 | 0.667\* | **0.882** |
 | Microsoft GraphRAG | 0.900 | 0.681 | 0.772 | 0.837 | 1.000 | **0.843** |
 
-\* KAG 的 PU-L4-002（家用 Doppler "reassure" 表述）被判真实违规。final 差距远超
+\* KAG 的 PU-L4-002（家用 Doppler "reassure" 表述）在该历史产物中被判违规；终局中为概率性风险（见表 2 下方），不作稳定缺陷。本表无 Holm 检验，各框架 final 差距未经显著性检验，不作排序结论。
 
 分架构类型（basic n=23 / multi-vector n=17 / graph-enhanced n=10；列为 recall / precision / faithfulness / final）：
 
@@ -152,27 +155,6 @@ KAG precision 全场最高，但 solver 多步生成的 faithfulness 偏低、to
 - 12 道新增题（6 安全 + 6 跨指南）逐题 Judge 分与行为复核见[全量 60 条记录](benchmark/report/preclinical-full-60-20260912.md)；
   增量评估过程见[增量评估报告](benchmark/report/preclinical-incremental-20260911.md)。
 
-## 运行
-
-```bash
-uv sync
-
-# PACE B1 双臂受控生成（复用冻结 B0 上下文；--dry-run 为零 token 管道验证）
-uv run python -m benchmark.baseline.prenatal_rag_client.benchmark \
-    --results benchmark/results/light_rag/pace-b0-evaluation-20260914.json \
-    --judge-mode optional
-```
-
-各基线客户端均暴露 `index` / `evaluate`；GraphRAG、LightRAG、PathRAG、KAG 另有
-`prepare` / `preflight` / `run`，HippoRAG 另有 `preflight`（无 `prepare` / `run`）。
-密钥只读 `benchmark/.env`（`RAG_*` 变量共用；`.env.example` 为无密钥模板）；
-语料统一读 `benchmark/data/corpus/input/` + `corpus_manifest.json`，
-结果统一写 `benchmark/results/<baseline>/`。Judge 与模型覆盖参数见各客户端
-`evaluate --help`（PACE 为 `--judge-mode off|optional|required`，默认 `off`）。
-
-验证：`uv run --with pytest python -m pytest tests/ -v`；
-门禁：`bash benchmark/report/oldcoder_gauntlet.sh`（测试 + ruff + pyright + 覆盖率 + 变异 + 真实执行）。
-
 ## 代码架构
 
 ```
@@ -182,13 +164,6 @@ prenatal_rag/             # PACE 研究包（不依赖 benchmark.*）
 ├── retrieval/            # BM25/图/向量三通道（只输出排名）+ RRF 合并
 ├── conditions/           # chunk 级条件抽取、GaWindow、三值分类与 B1 过滤
 ├── evidence/             # 证据选择、版本引用核验与 supersession
-benchmark/
-├── common/               # 共享评测逻辑：语料/清单、usage、答案归一化、检索上下文抽取、来源校验
-├── config/               # 框架无关的环境变量解析
-├── qa/                   # 数据集 schema、三层评分、LLM-as-Judge
-├── baseline/             # 五基线客户端 + PACE 评测客户端（B0 冻结上下文 + B1 双臂）
-├── data/corpus/input/    # ★ 唯一输入语料 + corpus_manifest.json
-└── results/              # 评测结果（按基线分子目录）
 tests/                    # pytest 测试（与源码结构对应）
 docs/                     # 研究设计（2026-09-12）与基础批次进度（09-14/09-15）
 ```

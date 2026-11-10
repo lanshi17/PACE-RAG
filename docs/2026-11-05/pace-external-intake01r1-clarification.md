@@ -1,0 +1,5 @@
+# PACE-EXTERNAL-INTAKE-01-R1 发布方澄清
+
+上一任务把当前record字段数误写为14，实际expert_sidecar.REQUIRED为13。执行者为协调该错误把sidecar_version列入slot_reviews.required_fields，同时明确它属于envelope且record_fields为正确13项。此处是发布方任务数字错误导致的材料歧义，不是新的代码缺陷。
+
+最终接收清单应将envelope的sidecar_version/package_manifest_sha256/records与单条record的13字段明确拆开；slot_reviews.required_fields应精确等于代码REQUIRED。R1其余来源更正、签名格式、索引、unknown边界有效保留。另发最小R2新目录归档，不改已交付材料和代码。

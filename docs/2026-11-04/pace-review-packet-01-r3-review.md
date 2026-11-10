@@ -1,0 +1,7 @@
+# PACE-REVIEW-PACKET-01-R3 独立验收：完整manifest通过，三处机械残项
+
+此前8类manifest篡改现均拒绝；原数据/CSV/原文合同保持。最终代码79a2b0d8235b5b44cf2056b7f3113efb95151fdb5b4f6d063641e797b4715cc0。
+
+剩余完整包4反例误接受：coverage.expert_verdicts从0改False；integrity.answers_missing从0改False；schema中agent_reviewed.const从false改0；添加指向包外目录的symlink。前3来自Python ==把bool与number等同，目录symlink被is_file过滤后漏掉。另只观察到19个源全文被_check_trusted实际验证，清单虽列26，但未用7个没有逐文件校验。详见audit.py及residual-fixtures/audit.json。symlink现场快照归档时展开为普通目录，重现应运行audit.py创建链接，不应直接把展开快照当symlink原形。
+
+R4限定三处机械补全，不增加其他研究或生产范围。真实专家判断未执行。

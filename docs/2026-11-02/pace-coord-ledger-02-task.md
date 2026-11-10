@@ -1,0 +1,13 @@
+# PACE-COORD-LEDGER-02：只关闭账本契约
+
+DSH实施/Codex验收。R1独立结论见pace-coord-01-r1-review.md、runtime/pace-coord01-r1-review-20261102-v1。原COORD/R1尚未通过，但本子任务刻意限于账本。**不要再运行coord01_local、15/309 HTTP或全套旧回归，也不要改pace_eval/run_gate/coord01_local。** 公共编排/来源透传/全局门禁下一任务另发，未完成义务不取消。
+
+仅可改`benchmark/pace_research/coord_ledger.py`、`tests/test_pace_coord01.py`，可新增纯账本辅助模块/新测试。其余当前源码均冻结，尤其旧52、BudgetLedger/官方价/qa_unit/选择/评分/只读库不改。新依赖后续集成再登记。所有旧交付/说明/评审及失败版本冻结。新产物`runtime/pace-coord-ledger02-20261102-v1/`，新说明`docs/2026-11-02/pace-coord-ledger-02-delivery.md`。
+
+1. **固定身份命名空间**：不能把任意registry_dir作为公共调用参数，让同run_id换out+registry复活。用源码绑定的固定共享registry根（可在pytest以monkeypatch常量隔离，但同个测试身份跨进程用同根；正常公共入口不能自行选择新根）。如果保留兼容registry_dir参数则只允许等于固定根。claim规范目录+深拷贝不可变manifest+hash，O_EXCL/fsync/父目录fsync；名字合法，路径穿越/重复身份/改cap/目录别名拒绝。已登记身份永不续发，即使无journal/closed或pending。构造失败的claim保留阻断，不虚报正常完成。
+2. **真正只读回放**：当前inspect未读manifest、忽略expected manifest，删最后完整事件/清空journal都成功，必须修复。独立持久tip/checkpoint（如registry可信记录）绑定manifest/seq/last_hash，校验尾事件完整性；不是仅校验剩余链。读取并验证实际manifest和expected manifest、登记身份/位置、closed摘要；按同一状态机完整重算事件合法性、顺序/块/batch/kind/重复handle/绑定/费用/caps/封存，返回可审计snapshot和请求关联。损坏/篡改/完整尾删除/空journal替换/错manifest/错cap/错误事件与重哈希的非法状态均failclosed。inspect任何成功/失败都不得创建或修改文件，不能恢复发送。
+3. **所有公共异常自身停机**：reserve的NaN/inf/bool/非法值（当前_dec不被catch）、bind非法seq/path/batch/重复绑定、未知handle、重复请求/结算、预算拒绝均立即halt；以后reserve拒绝。检查+日志+内存同一线程临界区，进程身份并发原子；immutable manifest不可浅拷贝被外部列表修改。bind事件保留reserve的messages_sha256（当前_apply丢字段），local_seq严格正int，本地batch/path与注册信息一致。可新增manifest字段声明块本地路径及正常封存依据，下一阶段适配调用方。
+4. **金额、结算和封存**：保留actual/usage/sent三态/真实remote request_id与本地request_key分开/request与response模型/endpoint/http/error证据；已知超额足额记账并halt；pending/unknown占用不能丢。成本明细exact/upper_bound严格一致，known上界标签和计数独立于总额未知。加exact0.0018+upper0.00225=0.00405，以及再加unknown变体，明确known/total标签。正常seal_block/最终正常seal必须验证完整计划、无pending/unknown/异常、前块正常封存及本地正常封存依据；允许异常封存保留全部金额并标明abnormal/incomplete，不能空封伪装正常。manifest、journal、checkpoint、closed及目录必要fsync；实际open/write/flush/fsync/封存失败先内存failclosed，保留保守占用/首异常，不能把失败返回正常落盘；锁/文件句柄finally释放，崩溃不可续跑。
+5. **只做有意义的纯账本验证**：覆盖最终独立反例（不要只测试NaN settle而漏reserve、只缺换行而漏完整尾删、只同registry换out而漏换registry），跨进程同身份/同目录拒绝与线程原子；真实IO失败按文件/事件语义定位，不用第N次全局os.fsync猜位置；reserve/bind/settle/closed/checkpoint阶段的open/write/flush/fsync失败、持久snapshot与只读回放。不要用过宽raises(Exception)遮住不相关失败。相关测试在外层原库/外网硬守卫和strace-f下，纯fixture零HTTP/外部连接；不调用旧写库fixture。使用项目venv、PYTHONDONTWRITEBYTECODE、本地costmap和已缓存tokenizer。
+
+逐条提供反例/预期/实测/报告与当前源码hash，manifest自检、冻结输入自检。新ID/新目录；失败保留另新版本，不rm、不重开、不得事后改旧delivery宣称通过。原库/历史/探针/PDF保持。零PACE生产模型/嵌入/探针/付费batch；20USD仍未授权，无commit/push。DSH现有Qwen助手授权沿用。所有纯账本项完成后退出给Codex验收，**本轮不做公共编排和309运行，不自评父任务pass**。

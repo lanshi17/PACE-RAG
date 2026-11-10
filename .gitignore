@@ -31,3 +31,9 @@ benchmark/baseline/libs/
 .gauntlet_tmp/
 .coverage
 coverage.json
+
+# Session scratch dirs (pytest/gauntlet copies, 1.7 GB in practice)
+/tmp/
+
+# External corpus input, referenced by path and SHA256 but never versioned
+/20250725163640.pdf

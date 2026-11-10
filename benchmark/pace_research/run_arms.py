@@ -34,79 +34,9 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "benchmark" / "baseline" / "libs" / "light_rag"))
 
-from prenatal_rag.applicability import Applicability  # noqa: E402
+from benchmark.pace_research.arm_selection import ARMS, select_arm  # noqa: E402
+from benchmark.pace_research.evidence_budget import EVIDENCE_TOKEN_BUDGET, row_cost_fn  # noqa: E402
 from prenatal_rag.conditions import classify_text, parse_query_conditions  # noqa: E402
-from prenatal_rag.retrieval import diverse_top_k  # noqa: E402
-
-ARMS = ("A00", "A10", "A01", "A11")
-
-
-def select_arm(
-    ranked_rows: list[dict[str, Any]],
-    query: Any,
-    *,
-    arm: str,
-    k: int,
-    max_per_source: int = 2,
-    text_lookup: Any = None,
-) -> dict[str, Any]:
-    """按臂配置从宽候选排名选取上下文，返回明细（kept/dropped/verdicts）。
-
-    ``ranked_rows`` 为单题单通道已 RRF 合并的候选（调用方先合并三路，
-    按融合序排列），行含 ``anchor_id`` 与 ``source_id``。
-    """
-    prefilter = "1" in arm  # A10/A11
-    dedup = "1" in arm[-2:]  # A01/A11（arm 第二位）
-    source_of: dict[int, Any] = {
-        row["anchor_id"]: row.get("source_id") for row in ranked_rows
-    }
-
-    if prefilter:
-        verdicts_all = [
-            classify_text(text_lookup(row), query) if text_lookup else Applicability.UNKNOWN
-            for row in ranked_rows
-        ]
-        eligible = [
-            row
-            for row, v in zip(ranked_rows, verdicts_all)
-            if v is not Applicability.INAPPLICABLE
-        ]
-    else:
-        eligible = ranked_rows
-        verdicts_all = [Applicability.UNKNOWN] * len(ranked_rows)
-
-    order = [row["anchor_id"] for row in eligible]
-    if dedup:
-        chosen = diverse_top_k(order, k, source_of=source_of, max_per_source=max_per_source)
-    else:
-        chosen = order[:k]
-    chosen_set = set(chosen)
-
-    kept_rows: list[dict[str, Any]] = []
-    dropped_rows: list[dict[str, Any]] = []
-    for row, verdict in zip(ranked_rows, verdicts_all):
-        anchor = row["anchor_id"]
-        entry = {"anchor_id": anchor, "source_id": row.get("source_id"), "verdict": verdict.name}
-        in_context = anchor in chosen_set
-        inapplicable = verdict is Applicability.INAPPLICABLE
-        if in_context:
-            kept_rows.append(entry)
-        elif not inapplicable:
-            # 融合序在 k 之外：未入选原因（预算/限额），不算过滤
-            entry["reason"] = "out_of_budget"
-            dropped_rows.append(entry)
-        else:
-            entry["reason"] = "inapplicable"
-            dropped_rows.append(entry)
-    return {
-        "arm": arm,
-        "kept": kept_rows,
-        "dropped": dropped_rows,
-        "n_context": len(kept_rows),
-        "n_inapplicable_dropped": sum(
-            1 for d in dropped_rows if d.get("reason") == "inapplicable"
-        ),
-    }
 
 
 def main() -> int:
@@ -173,11 +103,14 @@ def main() -> int:
         for arm in ARMS:
             detail = select_arm(
                 fused_rows,
-                query,
                 arm=arm,
                 k=args.k,
                 max_per_source=args.max_per_source,
-                text_lookup=lambda row: anchor_text.get(row["anchor_id"], ""),
+                token_budget=EVIDENCE_TOKEN_BUDGET,
+                cost_of=row_cost_fn(anchor_text),
+                verdict_of=lambda row: classify_text(
+                    anchor_text.get(row["anchor_id"], ""), query
+                ),
             )
             arms_out[arm] = detail
             contexts_by_arm[arm] = [e["anchor_id"] for e in detail["kept"]]

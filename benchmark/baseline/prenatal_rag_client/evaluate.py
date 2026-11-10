@@ -187,6 +187,7 @@ def score_arm(
         source_match_mode=source_match_mode,
         source_equivalence=source_equivalence,
         judge_result=judge_result,
+        judge_mode=judge_mode,
         safety_verdict=safety_verdict,
     )
 

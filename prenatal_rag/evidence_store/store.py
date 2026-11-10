@@ -176,28 +176,61 @@ CREATE INDEX IF NOT EXISTS idx_conditions_type
 """
 
 
-class EvidenceStore:
-    """SQLite 证据存储；文本权威副本落盘在 ``<root>/texts/<source_id>.txt``。"""
+class ReadOnlyStoreError(RuntimeError):
+    """只读 EvidenceStore 上的写操作；必须在任何文件/DB 修改前拒绝。"""
 
-    def __init__(self, root: Path) -> None:
+
+class EvidenceStore:
+    """SQLite 证据存储；文本权威副本落盘在 ``<root>/texts/<source_id>.txt``。
+
+    ``read_only=True`` 时只允许打开已存在的库：SQLite URI ``mode=ro`` +
+    ``PRAGMA query_only=ON``，不建目录、不建表、不迁移、不写 schema_meta、
+    不 commit、不切 journal_mode；所有写方法在触碰文件前拒绝。
+    """
+
+    def __init__(self, root: Path, *, read_only: bool = False) -> None:
         self.root = Path(root)
-        self.root.mkdir(parents=True, exist_ok=True)
+        self.read_only = bool(read_only)
         self.texts_dir = self.root / "texts"
-        self.texts_dir.mkdir(exist_ok=True)
         self.db_path = self.root / "evidence.sqlite3"
-        self._conn = sqlite3.connect(self.db_path)
-        self._conn.row_factory = sqlite3.Row
-        self._conn.execute("PRAGMA foreign_keys = ON")
-        self._conn.executescript(_SCHEMA_SQL)
-        self._conn.executemany(
-            "INSERT OR IGNORE INTO schema_meta(key, value) VALUES (?, ?)",
-            [("schema_version", "1"), ("ingest_version", INGEST_VERSION)],
-        )
-        self._conn.commit()
+        if self.read_only:
+            if not self.root.is_dir():
+                raise FileNotFoundError(f"只读存储根目录不存在: {self.root}")
+            if not self.db_path.is_file():
+                raise FileNotFoundError(f"只读存储数据库不存在: {self.db_path}")
+            # as_uri() 对空格/非 ASCII 做百分号编码，mode=ro 拒绝创建。
+            uri = f"{self.db_path.resolve().as_uri()}?mode=ro"
+            conn = sqlite3.connect(uri, uri=True)
+            try:
+                conn.row_factory = sqlite3.Row
+                conn.execute("PRAGMA query_only = ON")
+            except Exception:
+                conn.close()
+                raise
+            self._conn = conn
+        else:
+            self.root.mkdir(parents=True, exist_ok=True)
+            self.texts_dir.mkdir(exist_ok=True)
+            self._conn = sqlite3.connect(self.db_path)
+            self._conn.row_factory = sqlite3.Row
+            self._conn.execute("PRAGMA foreign_keys = ON")
+            self._conn.executescript(_SCHEMA_SQL)
+            self._conn.executemany(
+                "INSERT OR IGNORE INTO schema_meta(key, value) VALUES (?, ?)",
+                [("schema_version", "1"), ("ingest_version", INGEST_VERSION)],
+            )
+            self._conn.commit()
 
     # ── 生命周期 ────────────────────────────────────────────────────────────
+    def _require_writable(self) -> None:
+        if self.read_only:
+            raise ReadOnlyStoreError("EvidenceStore 以只读模式打开，禁止写操作")
+
     def close(self) -> None:
-        self._conn.close()
+        conn = getattr(self, "_conn", None)
+        if conn is not None:
+            conn.close()
+            self._conn = None  # type: ignore[assignment]
 
     def __enter__(self) -> "EvidenceStore":
         return self
@@ -223,6 +256,7 @@ class EvidenceStore:
         同 source_id 但文本变化时整份替换（删除旧锚点与旧文本文件），
         支持证据撤回后的重投影语义。
         """
+        self._require_writable()
         canonical, watermark_removed = strip_watermark_lines(text)
         text_sha = _sha256(canonical)
 
@@ -312,6 +346,7 @@ class EvidenceStore:
         char_end: int,
         segment: str,
     ) -> int:
+        self._require_writable()
         cursor = self._conn.execute(
             "INSERT INTO evidence_anchors"
             " (source_id, kind, page_start, page_end, char_start, char_end, text_sha256)"
@@ -418,6 +453,7 @@ class EvidenceStore:
         self, anchor_id: int, conditions: Sequence[ChunkCondition]
     ) -> None:
         """整份替换某个 chunk 的已抽条件（支持重复运行与抽取器迭代）。"""
+        self._require_writable()
         self._conn.execute(
             "DELETE FROM chunk_conditions WHERE anchor_id = ?", (anchor_id,)
         )
@@ -464,6 +500,7 @@ class EvidenceStore:
         便捷入口，等价于 ``conditions.extract.index_conditions``；
         base_offset 取各 chunk 在规范化文本内的绝对偏移，span 锚点自洽。
         """
+        self._require_writable()
         written = 0
         for chunk in self.iter_chunks(source_id):
             conds = extract_conditions(

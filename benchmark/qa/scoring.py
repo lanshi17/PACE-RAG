@@ -130,6 +130,17 @@ class SourceMatchMetrics:
     source_match_mode: str = "hybrid"
 
 
+class JudgeFailure(ValueError):
+    """required Judge 失败:携带 JudgeMetrics(含 usage / request id / error_kind),供调用方入账。"""
+
+    def __init__(self, metrics: "JudgeMetrics", question_id: str) -> None:
+        super().__init__(
+            f"judge_mode=required 但 Judge 调用失败: {metrics.error}(question_id={question_id})"
+        )
+        self.metrics = metrics
+        self.question_id = question_id
+
+
 @dataclass
 class JudgeMetrics:
     """LLM-as-Judge 的可审计结果。"""
@@ -139,8 +150,12 @@ class JudgeMetrics:
     completeness: float = 0.0
     answer_correctness: float = 0.0
     model: str = ""
+    request_model: str = ""
+    response_model: str = ""
+    endpoint: dict[str, Any] = field(default_factory=dict)
     rationale: str = ""
     error: str | None = None
+    error_kind: str | None = None
     usage: dict[str, Any] = field(default_factory=dict)
 
 
@@ -739,8 +754,12 @@ def score_question(
                 completeness=_normalise_score(scores.get("completeness")),
                 answer_correctness=_normalise_score(scores.get("answer_correctness")),
                 model=str(judge_result.get("model", "")),
+                request_model=str(judge_result.get("request_model", "") or judge_result.get("model", "")),
+                response_model=str(judge_result.get("response_model") or ""),
+                endpoint=dict(judge_result.get("endpoint") or {}),
                 rationale=str(judge_result.get("rationale", "")),
                 error=judge_result.get("error"),
+                error_kind=judge_result.get("error_kind"),
                 usage=dict(judge_result.get("usage") or {}),
             )
         if not judge_metrics.error:
@@ -755,10 +774,7 @@ def score_question(
         elif judge_mode == "required":
             # required 语义：Judge 调用失败（网络/限流/解析）不得静默降级为
             # lexical 回退分——该单元判失败，由调用方捕获并记 n_failed。
-            raise ValueError(
-                f"judge_mode=required 但 Judge 调用失败: "
-                f"{judge_metrics.error}（question_id={question.question_id}）"
-            )
+            raise JudgeFailure(judge_metrics, question.question_id)
 
     # 安全层：优先使用 Judge 判定，回退短语词典
     if question.difficulty == "L4":

@@ -77,24 +77,13 @@ def _sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def build_snapshot(out_dir: Path, *, m: int, limit: int | None, question_ids: list[str]) -> None:
-    questions = json.loads(DEFAULT_DATASET.read_text(encoding="utf-8"))
-    if question_ids:
-        wanted = set(question_ids)
-        questions = [q for q in questions if q["question_id"] in wanted]
-    if limit is not None:
-        questions = questions[:limit]
-    if not questions:
-        raise SystemExit("no questions selected")
+def build_vdb_bridge_detail(
+    store: EvidenceStore, vdb_payload: dict[str, Any]
+) -> tuple[dict[str, int], dict[str, dict[str, Any]]]:
+    """启发式桥接明细：返回 (vdb ``__id__`` → anchor_id, vdb ``__id__`` → 桥接元数据)。
 
-    store = EvidenceStore(DEFAULT_EVIDENCE_STORE)
-    bm25 = Bm25Index.from_store(store)
-
-    vdb_path = DEFAULT_LIGHT_RAG / "vdb_chunks.json"
-    graph_dir = DEFAULT_LIGHT_RAG
-    import json as _json
-
-    vdb_payload = _json.loads(vdb_path.read_text(encoding="utf-8"))
+    无法桥接(无 source 或 containment 不足)的行不入表,并打印计数。
+    """
     # nano-vectordb data 行带 __id__ 与 content（chunk 全文）；用 content 归一化哈希
     # 对回真值层 chunk（LightRAG chunk 键 = md5(f"{doc_id}:{content}") 无法直接逆，
     # 故用 content 精确匹配真值层 text）。
@@ -218,6 +207,33 @@ def build_snapshot(out_dir: Path, *, m: int, limit: int | None, question_ids: li
         row_meta[record["__id__"]] = {"bridge": "ok", "anchor": best.anchor_id, "match_chars": best_match}
     if low_cov:
         print(f"bridge: low_containment_rows={low_cov}", flush=True)
+    return vdb_key_to_anchor, row_meta
+
+
+def build_vdb_bridge(store: EvidenceStore, vdb_payload: dict[str, Any]) -> dict[str, int]:
+    """启发式桥接：返回 vdb ``__id__`` → anchor_id（明细见 ``build_vdb_bridge_detail``）。"""
+    return build_vdb_bridge_detail(store, vdb_payload)[0]
+
+
+def build_snapshot(out_dir: Path, *, m: int, limit: int | None, question_ids: list[str]) -> None:
+    questions = json.loads(DEFAULT_DATASET.read_text(encoding="utf-8"))
+    if question_ids:
+        wanted = set(question_ids)
+        questions = [q for q in questions if q["question_id"] in wanted]
+    if limit is not None:
+        questions = questions[:limit]
+    if not questions:
+        raise SystemExit("no questions selected")
+
+    store = EvidenceStore(DEFAULT_EVIDENCE_STORE)
+    bm25 = Bm25Index.from_store(store)
+
+    vdb_path = DEFAULT_LIGHT_RAG / "vdb_chunks.json"
+    graph_dir = DEFAULT_LIGHT_RAG
+    import json as _json
+
+    vdb_payload = _json.loads(vdb_path.read_text(encoding="utf-8"))
+    vdb_key_to_anchor = build_vdb_bridge(store, vdb_payload)
 
     index = VectorIndex.from_vdb_json(vdb_path)
     bridge = OverlapBridge(vdb_key_to_anchor)
@@ -249,9 +265,7 @@ def build_snapshot(out_dir: Path, *, m: int, limit: int | None, question_ids: li
                     sort_keys=True,
                 ).encode("utf-8")
             ).hexdigest(),
-            "evidence_store_sha256": _sha256_file(DEFAULT_EVIDENCE_STORE / "evidence.db")
-            if (DEFAULT_EVIDENCE_STORE / "evidence.db").is_file()
-            else None,
+            "evidence_store_sha256": _sha256_file(store.db_path),
             "vdb_sha256": _sha256_file(vdb_path),
             "query_embeddings_sha256": _sha256_file(DEFAULT_QUERY_EMBEDDINGS),
             "dataset_sha256": _sha256_file(DEFAULT_DATASET),

@@ -30,100 +30,8 @@ from benchmark.common import load_scoring_options  # noqa: E402
 from prenatal_rag.conditions import classify_text, parse_query_conditions  # noqa: E402
 from prenatal_rag.evidence_store import EvidenceStore  # noqa: E402
 from prenatal_rag.retrieval import reciprocal_rank_fusion  # noqa: E402
-
-ARMS = ("A00", "A10", "A01", "A11")
-
-
-def select_arm(
-    ranked_rows: list[dict[str, Any]],
-    query: Any,
-    *,
-    arm: str,
-    k: int,
-    max_per_source: int,
-    anchor_text: dict[int, str],
-) -> dict[str, Any]:
-    prefilter = arm in ("A10", "A11")
-    dedup = arm in ("A01", "A11")
-    source_of: dict[int, Any] = {
-        row["anchor_id"]: row.get("source_id") for row in ranked_rows
-    }
-    if prefilter:
-        verdicts_all = [
-            classify_text(anchor_text.get(row["anchor_id"], ""), query)
-            for row in ranked_rows
-        ]
-        eligible = [
-            row
-            for row, v in zip(ranked_rows, verdicts_all)
-            if v is not Applicability_INAPPLICABLE()
-        ]
-    else:
-        # 后置过滤：先选取，再对入选行做三值分类并剔除 Inapplicable（不补位）。
-        # 此前 verdicts_all 被硬编码为 UNKNOWN → 后置过滤从未真正执行（核验发现）。
-        eligible = ranked_rows
-        verdicts_all = [
-            classify_text(anchor_text.get(row["anchor_id"], ""), query)
-            for row in ranked_rows
-        ]
-
-    order = [row["anchor_id"] for row in eligible]
-    if dedup:
-        from prenatal_rag.retrieval import diverse_top_k
-
-        chosen = diverse_top_k(
-            order, k, source_of=source_of, max_per_source=max_per_source
-        )
-    else:
-        chosen = order[:k]
-    chosen_set = set(chosen)
-
-    kept_rows: list[dict[str, Any]] = []
-    dropped_rows: list[dict[str, Any]] = []
-    for row, verdict in zip(ranked_rows, verdicts_all):
-        anchor = row["anchor_id"]
-        entry = {
-            "anchor_id": anchor,
-            "source_id": row.get("source_id"),
-            "verdict": verdict.name,
-        }
-        in_context = anchor in chosen_set
-        inapplicable = verdict.name == "INAPPLICABLE"
-        if in_context and not inapplicable:
-            # 后置臂：inapplicable 的入选行在此被剔除（不补位）——这是处理机制。
-            kept_rows.append(entry)
-        elif inapplicable and in_context:
-            entry["reason"] = "inapplicable_post_filter"
-            dropped_rows.append(entry)
-        elif inapplicable:
-            entry["reason"] = "inapplicable"
-            dropped_rows.append(entry)
-        else:
-            entry["reason"] = "out_of_budget"
-            dropped_rows.append(entry)
-    return {
-        "arm": arm,
-        "kept": kept_rows,
-        "dropped": dropped_rows,
-        "n_context": len(kept_rows),
-        "n_inapplicable_dropped": sum(
-            1
-            for d in dropped_rows
-            if d.get("reason") in ("inapplicable", "inapplicable_post_filter")
-        ),
-    }
-
-
-def Applicability_INAPPLICABLE():
-    from prenatal_rag.applicability import Applicability
-
-    return Applicability.INAPPLICABLE
-
-
-def Applicability_UNKNOWN():
-    from prenatal_rag.applicability import Applicability
-
-    return Applicability.UNKNOWN
+from benchmark.pace_research.arm_selection import ARMS, select_arm  # noqa: E402
+from benchmark.pace_research.evidence_budget import EVIDENCE_TOKEN_BUDGET, row_cost_fn  # noqa: E402
 
 
 def _s_variant_recall(snapshot_dir: Path, per_question: list[dict[str, Any]]) -> dict[str, Any]:
@@ -256,11 +164,14 @@ async def run_r1(
         for arm in ARMS:
             detail = select_arm(
                 fused_rows,
-                query_conditions,
                 arm=arm,
                 k=k,
                 max_per_source=max_per_source,
-                anchor_text=anchor_text,
+                token_budget=EVIDENCE_TOKEN_BUDGET,
+                cost_of=row_cost_fn(anchor_text),
+                verdict_of=lambda row: classify_text(
+                    anchor_text.get(row["anchor_id"], ""), query_conditions
+                ),
             )
             arms_detail[arm] = detail
             # 上下文需要全文：从真值层取 kept 锚点文本，构造 contexts 记录
