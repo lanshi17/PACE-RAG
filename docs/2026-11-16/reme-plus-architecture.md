@@ -26,7 +26,7 @@ flowchart LR
 4. 主路径继续执行 PACE 的角色、适用性、版本和安全门禁；覆盖不足时，生成合同要求明确写证据不足，不允许把题干前提当作事实，也不允许把相邻片段拼成阈值、诊断、比较或处置结论。
 5. 生成后继续使用现有 Judge、安全检查和请求级账本。ReMe+ 的选择器不读取 gold，也不调用网络或模型。
 
-当前实现位于 [`prenatal_rag/evidence/reme_plus.py`](/data/yangzs/Projects/01_Platform/06_PACE_RAG/prenatal_rag/evidence/reme_plus.py)，其中 `rerank_reme_context()` 是保留基线片段的主路径，`select_reme_plus()` 是可选删减支路。单元测试位于 [`tests/test_reme_plus.py`](/data/yangzs/Projects/01_Platform/06_PACE_RAG/tests/test_reme_plus.py)。
+当前实现位于 [`prenatal_rag/evidence/reme_plus.py`](../../prenatal_rag/evidence/reme_plus.py)，其中 `rerank_reme_context()` 是保留基线片段的主路径，`select_reme_plus()` 是可选删减支路。单元测试位于 [`tests/test_reme_plus.py`](../../tests/test_reme_plus.py)。
 
 2026-11-16 在共享中转站完成了一次完整的单题端点诊断（PU-L3-024；生成
 `gpt-4o-mini`、Judge `gpt-5`，两笔新请求，ReMe 侧复用同题且消息哈希完全匹配的已完成结果）。

@@ -15,9 +15,9 @@ PACE 的 Judge 理由在 6/16 条中引用了可解析的 `[E#]`。逐条抽查�
 
 一个零请求反事实只在冻结 top-16 锚点的片段内部按 BM25 重新排序，再使用相同 joint selector；它不增加新锚点，也没有生成答案。对两个安全/使用题（`PU-L4-003` 的 ALARA/非医疗留念和暴露风险），相关 FDA 片段覆盖从 0.6667 分别提高到 0.8333 和 1.0；其他缺口没有据此证明普遍改善。这个结果只是选择器候选信号，不能替代同模型端到端评测。
 
-完整 50 题反事实审计显示，重排改变了全部 50 题的片段集合；180 个必答项的平均词面覆盖从 **0.8716** 增至 **0.8839**，整体增量 **+0.0123**。20 项提高、10 项下降，其余不变；变化项自身的平均增量为 +0.0739。这个方向有收益也有回退，且仍只是词面代理指标，不能直接支持模型质量提升。审计结果见 [fragment-rerank-counterfactual-audit.json](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1/fragment-rerank-counterfactual-audit.json>)。
+完整 50 题反事实审计显示，重排改变了全部 50 题的片段集合；180 个必答项的平均词面覆盖从 **0.8716** 增至 **0.8839**，整体增量 **+0.0123**。20 项提高、10 项下降，其余不变；变化项自身的平均增量为 +0.0739。这个方向有收益也有回退，且仍只是词面代理指标，不能直接支持模型质量提升。审计结果见 [fragment-rerank-counterfactual-audit.json](<../../benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1/fragment-rerank-counterfactual-audit.json>)。
 
-完整离线审计见 [gold-facet-evidence-coverage.json](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1/gold-facet-evidence-coverage.json>) 和 [anchor-completeness-audit.json](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1/anchor-completeness-audit.json>)。
+完整离线审计见 [gold-facet-evidence-coverage.json](<../../benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1/gold-facet-evidence-coverage.json>) 和 [anchor-completeness-audit.json](<../../benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1/anchor-completeness-audit.json>)。
 
 ## v7 候选和公平对照预估
 

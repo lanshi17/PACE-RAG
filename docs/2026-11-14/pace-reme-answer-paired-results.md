@@ -32,7 +32,7 @@ Judge 评分是 LLM-as-Judge，不是专家裁定，也不能证明临床安全�
 
 ## 复核文件
 
-- 完整 50 题答案、评分、命题与安全结果：[paired-results.json](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261114-gpt41mini-judge-retry-v3/paired-results.json>)
-- 冻结协议与逐请求模型条件：[protocol.json](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261114-gpt41mini-judge-retry-v3/protocol.json>)
-- 配对结果摘要及输入哈希：[pace-reme-answer-paired-results.json](</data/yangzs/Projects/01_Platform/06_PACE_RAG/docs/2026-11-14/pace-reme-answer-paired-results.json>)
-- 同一 1800-token Judge 上限的 44 题敏感性结果：[paired-results.json](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261114-gpt41mini-judge-retry-v2/paired-results.json>)
+- 完整 50 题答案、评分、命题与安全结果：[paired-results.json](<../../benchmark/results/pace_research/paired_framework/20261114-gpt41mini-judge-retry-v3/paired-results.json>)
+- 冻结协议与逐请求模型条件：[protocol.json](<../../benchmark/results/pace_research/paired_framework/20261114-gpt41mini-judge-retry-v3/protocol.json>)
+- 配对结果摘要及输入哈希：[pace-reme-answer-paired-results.json](pace-reme-answer-paired-results.json)
+- 同一 1800-token Judge 上限的 44 题敏感性结果：[paired-results.json](<../../benchmark/results/pace_research/paired_framework/20261114-gpt41mini-judge-retry-v2/paired-results.json>)

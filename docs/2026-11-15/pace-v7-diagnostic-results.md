@@ -20,7 +20,7 @@
 
 账本按 OpenAI 官方价折算，v7-vs-ReMe 八题为 `$0.437935`，完整的同证据提示对照为 `$0.223299`；未评分的部分运行另计已知成本 `$0.006958` 和未知成本预留上界 `$0.012976`。连同之前保守项目暴露 `$8.24`，当前保守上界约 `$8.921169`，低于 `$10` 项目上限。这不是 Linxi 的实际账单。
 
-结果明细见 [v7-vs-ReMe paired results](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261115-pace-v7-gpt4omini-diagnostic-v1/paired-results.json>)、[同证据 v7-v4 paired results](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261115-pace-v7-v4-prompt-diagnostic-v3/paired-results.json>) 和[结构化迭代记录](pace-completeness-iteration.json)。
+结果明细见 [v7-vs-ReMe paired results](<../../benchmark/results/pace_research/paired_framework/20261115-pace-v7-gpt4omini-diagnostic-v1/paired-results.json>)、[同证据 v7-v4 paired results](<../../benchmark/results/pace_research/paired_framework/20261115-pace-v7-v4-prompt-diagnostic-v3/paired-results.json>) 和[结构化迭代记录](pace-completeness-iteration.json)。
 
 ## v8 术语与切面候选
 
@@ -36,4 +36,4 @@ v8 第二次批次改用另外四题（PU-L1-006、PU-L2-023、PU-L3-029、PU-L4
 
 逐题检查还发现，股骨长度测量答案把 `caliper` 写成“量角器”，仍未遵循目标术语；3VTV 题漏了金标准中的部分异常类别。v8 的原词和切面约束没有带来整体覆盖提升，暂不继续叠加这类通用提示。下一步应分析检索证据与金标子项的映射，优先处理证据是否已选入、术语译法是否稳定，再决定要改选择器还是呈现方式。
 
-该批次官方价折算成本 `$0.19678055`，18/18 响应有用量，无未知费用。加上之前的保守项目暴露约 `$8.929833`，当前累计保守上界约 `$9.126614`，仍低于 `$10` 限额；不代表 Linxi 实际账单。完整记录见 [v8-v4 paired results](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261115-pace-v8-v4-anatomy-diagnostic-v3/paired-results.json>)。
+该批次官方价折算成本 `$0.19678055`，18/18 响应有用量，无未知费用。加上之前的保守项目暴露约 `$8.929833`，当前累计保守上界约 `$9.126614`，仍低于 `$10` 限额；不代表 Linxi 实际账单。完整记录见 [v8-v4 paired results](<../../benchmark/results/pace_research/paired_framework/20261115-pace-v8-v4-anatomy-diagnostic-v3/paired-results.json>)。

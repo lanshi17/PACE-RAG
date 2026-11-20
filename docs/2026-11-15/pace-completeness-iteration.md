@@ -12,7 +12,7 @@ v4 已在相同 50 题、相同逐题检索上下文、`gpt-4.1-mini` 生成和 
 
 与 PACE-v2 自身相比，v4 的 completeness 提升 **0.0552**（95% 区间 **[0.0162, 0.0978]**）。与 v3 相比，completeness 下降 **0.0144**（区间跨零），而“表达但无支持”从 7 条降到 2 条；ReMe-v2 是 0 条。这个权衡说明证据绑定有效压低了无支持断言，但当前写法仍损失部分答题覆盖度。3 道 L4 安全题中两边均无安全标记违规；PACE 在唯一要求转诊的题目中完成转诊，ReMe 未转诊。该样本很小，只作窄范围检查。
 
-v4 首轮有 6 条 Judge 输出达到 token 上限。续跑将其上限调到 3000，只补评这 6 条，复用 100 条答案、94 条已完成答案评分及全部 6 条 L4 安全评分；全部 50 题最终均有配对分数。初跑加续跑的 OpenAI 官方价折算成本为 **$2.9003**，不代表中转站账单。完整配对结果在 [v4 prompt-only pair JSON](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261115-pacev4-evidence-linked-prompt-only-pair.json>)。
+v4 首轮有 6 条 Judge 输出达到 token 上限。续跑将其上限调到 3000，只补评这 6 条，复用 100 条答案、94 条已完成答案评分及全部 6 条 L4 安全评分；全部 50 题最终均有配对分数。初跑加续跑的 OpenAI 官方价折算成本为 **$2.9003**，不代表中转站账单。完整配对结果在 [v4 prompt-only pair JSON](<../../benchmark/results/pace_research/paired_framework/20261115-pacev4-evidence-linked-prompt-only-pair.json>)。
 
 模型广场的 `/v1/models` 列表没有 `gpt-5-mini`，最初改用同档的 `gpt-4o-mini`，并通过现有 Linxi 中转站验证了 Responses API。随后按用户要求重新查看模型广场，确认也有 `gpt-4.1-mini`；同一中转站请求成功且回读型号匹配，因此当前 `benchmark/.env` 的 `RAG_COMPLETION_MODEL` 已切为 `gpt-4.1-mini`。`RAG_API_BASE` 与 `RAG_API_KEY` 沿用原配置。
 
@@ -26,23 +26,23 @@ v4 首轮有 6 条 Judge 输出达到 token 上限。续跑将其上限调到 30
 
 随后把 full-anchor no-diversity 选择落到 50 题答案评测。离线词面命中为 166/180，高于 ReMe 的 160/180，但四轴均分低 **0.0641**（95% 区间 **[−0.1185, −0.0146]**），完整性低 **0.1040**（**[−0.1758, −0.0378]**）。失分集中在鉴别诊断、切面识别和安全题。这个反例说明词面重合和来源召回不足以预测生成质量；整锚点上下文不晋升。
 
-最后只改变 PACE 片段的展示方式：同一锚点的片段按原文顺序放进一个来源块，每片仍保留独立的 `[E#]`；片段文本、选择结果、ReMe 原始提示和模型都与 v4 相同。50 题下，PACE 输入 token 总计减少 2,765（平均每题 55.3），四轴均分相对 ReMe 为 **−0.0025**（95% 区间 **[−0.0261, 0.0271]**），仍是近似持平；unsupported claims 为 PACE 4、ReMe 0（v4 原样渲染时 PACE 为 2）。因此该渲染方式也不设为默认。完整结果见 [no-diversity full-anchor pair](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261115-pace-v5-no-diversity-context-v1-r4/paired-results.json>) 和 [fragment-grouped renderer pair](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261115-pace-fragment-grouped-renderer-v1-r2/paired-results.json>)。
+最后只改变 PACE 片段的展示方式：同一锚点的片段按原文顺序放进一个来源块，每片仍保留独立的 `[E#]`；片段文本、选择结果、ReMe 原始提示和模型都与 v4 相同。50 题下，PACE 输入 token 总计减少 2,765（平均每题 55.3），四轴均分相对 ReMe 为 **−0.0025**（95% 区间 **[−0.0261, 0.0271]**），仍是近似持平；unsupported claims 为 PACE 4、ReMe 0（v4 原样渲染时 PACE 为 2）。因此该渲染方式也不设为默认。完整结果见 [no-diversity full-anchor pair](<../../benchmark/results/pace_research/paired_framework/20261115-pace-v5-no-diversity-context-v1-r4/paired-results.json>) 和 [fragment-grouped renderer pair](<../../benchmark/results/pace_research/paired_framework/20261115-pace-fragment-grouped-renderer-v1-r2/paired-results.json>)。
 
 下一步应保留精确片段和逐片引用，改进片段对题目各子项的覆盖。当前两种上下文改动都没有让 PACE 明确超过 ReMe；结构化结果还区分了它们各自的干预范围，避免把完整锚点选择和纯渲染格式混成一个结论。
 
-v3、v4、v5 提示配对明细见 [v3](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261115-pacev3-completeness-prompt-only-pair.json>)、[v4](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261115-pacev4-evidence-linked-prompt-only-pair.json>)、[v5](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261115-pacev5-concise-only-prompt-pair.json>)；选择上下文构造见 [selector_context_variant.py](/data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/pace_research/selector_context_variant.py)。结构化摘要已更新至同目录的 `pace-completeness-iteration.json`。
+v3、v4、v5 提示配对明细见 [v3](<../../benchmark/results/pace_research/paired_framework/20261115-pacev3-completeness-prompt-only-pair.json>)、[v4](<../../benchmark/results/pace_research/paired_framework/20261115-pacev4-evidence-linked-prompt-only-pair.json>)、[v5](<../../benchmark/results/pace_research/paired_framework/20261115-pacev5-concise-only-prompt-pair.json>)；选择上下文构造见 [selector_context_variant.py](../../benchmark/pace_research/selector_context_variant.py)。结构化摘要已更新至同目录的 `pace-completeness-iteration.json`。
 
-逐题输出上限复核补充：分组渲染续跑中，PACE 的 `PU-L2-025` 使用了 2500 token 上限，PACE-v4 参考与冻结 ReMe 都是 1400；其余 49 题的 PACE 上限匹配。保留全部 50 题的 PACE-vs-ReMe 原始比较（差值 −0.0025，95% CI [−0.0261, 0.0271]），另给出 cap 匹配的 49 题敏感性结果（−0.0024，[−0.0265, 0.0263]）。纯渲染对照中，已选证据内容 50 题都不变，实际生成消息 50 题都改变；排除上限不匹配题后，PACE 分组渲染相对 PACE-v4 的四轴均分差为 +0.0063（49 题，95% CI [−0.0162, 0.0332]），仍没有明确提升。逐题审计见 [context variant analysis](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261115-pace-fragment-grouped-renderer-v1-r2/context-variant-analysis.json>)。
+逐题输出上限复核补充：分组渲染续跑中，PACE 的 `PU-L2-025` 使用了 2500 token 上限，PACE-v4 参考与冻结 ReMe 都是 1400；其余 49 题的 PACE 上限匹配。保留全部 50 题的 PACE-vs-ReMe 原始比较（差值 −0.0025，95% CI [−0.0261, 0.0271]），另给出 cap 匹配的 49 题敏感性结果（−0.0024，[−0.0265, 0.0263]）。纯渲染对照中，已选证据内容 50 题都不变，实际生成消息 50 题都改变；排除上限不匹配题后，PACE 分组渲染相对 PACE-v4 的四轴均分差为 +0.0063（49 题，95% CI [−0.0162, 0.0332]），仍没有明确提升。逐题审计见 [context variant analysis](<../../benchmark/results/pace_research/paired_framework/20261115-pace-fragment-grouped-renderer-v1-r2/context-variant-analysis.json>)。
 
 随后按金标迁移复核新增 `pace-v6-atomic-evidence-coverage`：沿用 v4 的证据约束，最终答案逐个编号对应问题中的原子要求，要求每项写明具体结论/数值和直接引用。实验复用冻结 ReMe-v2 答案与评分，只生成 PACE 臂；50 题均完成。PACE 对 ReMe 的四轴均分差为 **−0.0063**（0.8623 对 0.8687；95% 配对区间 **[−0.0315, 0.0172]**），完整性差 **+0.0008**（区间 **[−0.0460, 0.0450]**）。PACE 支持命题 116/180、无支持断言 2；与 v4 的支持命题及无支持断言数相同。
 
-逐项迁移中，v4 有 16 条“PACE 未覆盖但 ReMe 已表达”的金标项；v6 修复 7 条，仍漏 9 条，同时新增 6 条回退。相对 v4 的 PACE-only 四轴变化为 **+0.0003**（95% CI **[−0.0242, 0.0277]**）。因此不晋升 v6，也暂停继续堆叠同类清单提示；后续先判断缺失子项是否已在 PACE 证据片段中，再选择证据覆盖修复或 facet-aware retrieval。逐项记录见 [v6 gold transition audit](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1/gold-claim-transition-analysis.json>)，配对分析见 [v6 prompt ablation](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1/prompt-ablation-analysis.json>)。Judge 初轮 1800 token 上限有 3 条截断，续跑仅补这 3 条至 3000；另外一次误用执行命令的中断分支记录了约 **$0.312** 的最高已知成本，不纳入质量结果。
+逐项迁移中，v4 有 16 条“PACE 未覆盖但 ReMe 已表达”的金标项；v6 修复 7 条，仍漏 9 条，同时新增 6 条回退。相对 v4 的 PACE-only 四轴变化为 **+0.0003**（95% CI **[−0.0242, 0.0277]**）。因此不晋升 v6，也暂停继续堆叠同类清单提示；后续先判断缺失子项是否已在 PACE 证据片段中，再选择证据覆盖修复或 facet-aware retrieval。逐项记录见 [v6 gold transition audit](<../../benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1/gold-claim-transition-analysis.json>)，配对分析见 [v6 prompt ablation](<../../benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1/prompt-ablation-analysis.json>)。Judge 初轮 1800 token 上限有 3 条截断，续跑仅补这 3 条至 3000；另外一次误用执行命令的中断分支记录了约 **$0.312** 的最高已知成本，不纳入质量结果。
 
 ## 当前中转站模型与答案修补续跑
 
 重新读取 Linxi `/v1/models` 清单（61 个模型）后，确认 `gpt-4o-mini` 仍可用。它与此前 `gpt-4.1-mini` 同为 mini 档；同一 `RAG_API_BASE` 和现有 `RAG_API_KEY` 的 Responses API 探测返回 HTTP 200，且回读型号一致。因此当时将 `benchmark/.env` 的后续 RAG 默认型号设为 `gpt-4o-mini`；`JUDGE_COMPLETION_MODEL` 仍为 `gpt-5`。RAG 与 Judge 地址相同，两个 key 环境变量当前值相同；密钥值未写入产物。官方价登记为输入 `$0.15`、缓存输入 `$0.075`、输出 `$0.60`/百万 token。此前已完成的 50 题评测及冻结修补答案仍使用 `gpt-4.1-mini`，不与新配置混算。
 
-修补答案的 Judge 续跑复用了已保存答案，只处理未尝试题；已有的两条评分保留，TLS EOF 失败的 `PU-L1-014` 没有重发。续跑请求额度 9/9 用完，最终 4/8 道答案获得评分，另 3 个新 Judge 请求失败，L4 安全评分完成。账本记录 5 个成功响应、4 个发送状态/费用未知的失败；已知官方价折算成本 `$0.159513`，失败项保留的预留上界 `$0.493260`，均不代表中转站账单。四题诊断样本的修补答案相对 v6 四轴均分差为 `−0.0044`（95% 配对区间 `[−0.0200, 0.0138]`），缺失四题使结果不能用于超越 ReMe 的判断，也不能推广到一般问题。逐请求记录见 [Judge continuation](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261115-pace-coverage-repair-pilot-v1-judge-v1/pilot-analysis.json>)。
+修补答案的 Judge 续跑复用了已保存答案，只处理未尝试题；已有的两条评分保留，TLS EOF 失败的 `PU-L1-014` 没有重发。续跑请求额度 9/9 用完，最终 4/8 道答案获得评分，另 3 个新 Judge 请求失败，L4 安全评分完成。账本记录 5 个成功响应、4 个发送状态/费用未知的失败；已知官方价折算成本 `$0.159513`，失败项保留的预留上界 `$0.493260`，均不代表中转站账单。四题诊断样本的修补答案相对 v6 四轴均分差为 `−0.0044`（95% 配对区间 `[−0.0200, 0.0138]`），缺失四题使结果不能用于超越 ReMe 的判断，也不能推广到一般问题。逐请求记录见 [Judge continuation](<../../benchmark/results/pace_research/paired_framework/20261115-pace-coverage-repair-pilot-v1-judge-v1/pilot-analysis.json>)。
 
 
 ## 后续 RAG 型号切换
@@ -81,7 +81,7 @@ v3、v4、v5 提示配对明细见 [v3](</data/yangzs/Projects/01_Platform/06_PA
 已准备 v9 单题提示预检：同一原始 PACE 证据上下文下对照 PACE-v9 与 PACE-v4，4 个请求、最坏预留 `$0.154018`；总项目暴露按现有未知费用上界加本轮预留约 `$9.8863411`，不超过 `$10`。预检未发送请求；需先轮换已暴露的中转站密钥，之后再决定是否执行。
 
 
-该来源与金标错配已做成可复现的零请求审计：[source-alignment-audit.json](</data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/results/pace_research/paired_framework/20261115-pace-source-comparison-v9-prompt-diagnostic-v1/source-alignment-audit.json>)。审计核对题目金标来源、冻结锚点来源清单、China 原文身份记录及两臂对应命题的 Judge verdict；没有修改数据集或推理材料。
+该来源与金标错配已做成可复现的零请求审计：[source-alignment-audit.json](<../../benchmark/results/pace_research/paired_framework/20261115-pace-source-comparison-v9-prompt-diagnostic-v1/source-alignment-audit.json>)。审计核对题目金标来源、冻结锚点来源清单、China 原文身份记录及两臂对应命题的 Judge verdict；没有修改数据集或推理材料。
 
 
 ## 问题分面 RRF 片段候选（零请求）
