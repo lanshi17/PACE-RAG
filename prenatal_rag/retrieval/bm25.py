@@ -117,7 +117,9 @@ class Bm25Index:
         if n_docs == 0 or self._avgdl == 0:
             return []
         scores: dict[int, float] = {}
-        for term in set(tokenize(query)):
+        # Keep floating-point accumulation order stable across Python hash
+        # seeds; otherwise tied BM25/RRF paths can drift between processes.
+        for term in sorted(set(tokenize(query))):
             postings = self._postings.get(term)
             if not postings:
                 continue

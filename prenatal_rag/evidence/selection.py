@@ -28,7 +28,8 @@ class EvidenceRole(str, Enum):
     """证据角色（§5.2 的必需证据角色；由经核验的任务模板定义）。"""
 
     GUIDELINE = "guideline"  # 指南条款/建议，需原文支持
-    OBSERVATION = "observation"  # 视觉/测量观察，需原图/区域或经评估的观察模型
+    REGULATORY = "regulatory"  # 监管机构安全或使用指导，需原文支持
+    OBSERVATION = "observation"  # 研究/测量观察证据，需对应原文、原图或区域支持
     BACKGROUND = "background"  # 补充背景，不需承担直接支持
 
 

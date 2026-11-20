@@ -76,13 +76,17 @@ def _no_symlink(p: Path) -> bool:
     return not any(parent.is_symlink() for parent in p.parents)
 
 
-def _trusted_roster() -> Mapping[str, Any] | None:
-    if TRUSTED_ROSTER_PATH is None or TRUSTED_ROSTER_SHA256 is None:
+def _trusted_roster(roster_path: Path | None = None,
+                    roster_sha256: str | None = None) -> Mapping[str, Any] | None:
+    """加载固定 roster；路径/哈希缺省或校验失败时返回 None（fail-closed）。"""
+    path = TRUSTED_ROSTER_PATH if roster_path is None else roster_path
+    sha = TRUSTED_ROSTER_SHA256 if roster_sha256 is None else roster_sha256
+    if path is None or sha is None:
         return None
-    p = Path(TRUSTED_ROSTER_PATH)
+    p = Path(path)
     if not _no_symlink(p) or not p.is_file():
         return None
-    if _sha_bytes(p.read_bytes()) != TRUSTED_ROSTER_SHA256:
+    if _sha_bytes(p.read_bytes()) != sha:
         return None
     try:
         data = json.loads(p.read_text(encoding="utf-8"))
@@ -130,8 +134,18 @@ def _parse_time(raw: str, build_time: datetime | None, now: datetime) -> datetim
     return dt
 
 
+def _roster_public_key(roster: Mapping[str, Any], reviewer_id: str) -> str | None:
+    reviewers = roster.get("reviewers")
+    entry = reviewers.get(reviewer_id) if isinstance(reviewers, dict) else None
+    if not isinstance(entry, dict):
+        return None
+    key = entry.get("public_key_ed25519_b64")
+    return key if isinstance(key, str) and key else None
+
+
 def _record_error(rec: Mapping[str, Any], expected: Mapping[str, Any], build_time: datetime | None,
-                  now: datetime, last_time: dict[str, datetime]) -> list[str]:
+                  now: datetime, last_time: dict[str, datetime], roster: Mapping[str, Any] | None = None,
+                  require_build_time: bool = True) -> list[str]:
     errors: list[str] = []
     if not isinstance(rec, dict):
         return ["record_not_object"]
@@ -162,7 +176,7 @@ def _record_error(rec: Mapping[str, Any], expected: Mapping[str, Any], build_tim
     if not isinstance(rid, str) or not rid.strip():
         errors.append("invalid_reviewer")
     raw_time = rec.get("reviewed_at")
-    if build_time is None:
+    if build_time is None and require_build_time:
         errors.append("package_time_unavailable")
     try:
         dt = _parse_time(raw_time, build_time, now)
@@ -189,13 +203,21 @@ def _record_error(rec: Mapping[str, Any], expected: Mapping[str, Any], build_tim
     sig = rec.get("reviewer_signature_or_attestation")
     if not isinstance(sig, str) or not sig.strip():
         errors.append("signature_missing")
-    # 无固定受信 roster/公钥锚：只能标记不可用，绝不把自报字符串当认证。
-    if not [e for e in errors if e != "package_time_unavailable"]:
+    if roster is None:
+        # 无固定受信 roster/公钥锚：只能标记不可用，绝不把自报字符串当认证。
         errors.append("roster_unavailable")
+    else:
+        key = _roster_public_key(roster, rid) if isinstance(rid, str) else None
+        if key is None:
+            errors.append("unknown_reviewer")
+        elif not verify_record_signature(rec, key):
+            errors.append("invalid_signature")
     return errors
 
 
-def validate_sidecar(packet_dir: Path, sidecar_path: Path) -> dict[str, Any]:
+def validate_sidecar(packet_dir: Path, sidecar_path: Path, *,
+                     roster_path: Path | None = None, roster_sha256: str | None = None,
+                     require_build_time: bool = True) -> dict[str, Any]:
     report = {"ok": False, "errors": [], "received": 0, "accepted": 0, "rejected": 0,
               "pending": 120, "duplicate": 0, "missing": 120, "basis_invalid": 0,
               "roster_unavailable": 0, "agent_generated_detected": 0,
@@ -234,7 +256,7 @@ def validate_sidecar(packet_dir: Path, sidecar_path: Path) -> dict[str, Any]:
         report["received"] = len(records)
         now = datetime.now(timezone.utc)
         seen: set[str] = set(); last_time: dict[str, datetime] = {}
-        roster = _trusted_roster()
+        roster = _trusted_roster(roster_path, roster_sha256)
         for rec in records:
             sid = rec.get("slot_id") if isinstance(rec, dict) else None
             if not isinstance(sid, str):
@@ -246,21 +268,21 @@ def validate_sidecar(packet_dir: Path, sidecar_path: Path) -> dict[str, Any]:
             if sid is not None and sid in seen:
                 report["duplicate"] += 1; report["rejected"] += 1; report["records"].append({"slot_id": sid, "errors": ["duplicate"]}); continue
             if sid is not None: seen.add(sid)
-            errs = _record_error(rec, expected, build_time, now, last_time)
+            errs = _record_error(rec, expected, build_time, now, last_time, roster, require_build_time)
             if "agent_generated" in errs: report["agent_generated_detected"] += 1
             if "basis_invalid" in errs: report["basis_invalid"] += 1
             if "roster_unavailable" in errs: report["roster_unavailable"] += 1
             if errs:
                 report["rejected"] += 1; report["records"].append({"slot_id": sid, "errors": errs})
             else:
-                # 当前没有受信 roster；此分支不可达，保留为未来固定信任根接口的占位。
                 report["accepted"] += 1; report["records"].append({"slot_id": sid, "accepted": True})
-        report["accepted"] = 0
-        report["complete"] = False
-        report["reviewer_unavailable"] = True
-        report["pending"] = 120
-        report["missing"] = 120
-        report["ok"] = not report["errors"] and report["rejected"] == 0 and not report["package_time_unavailable"]
+        report["missing"] = max(0, 120 - len(seen))
+        report["pending"] = 120 - report["accepted"]
+        report["complete"] = report["accepted"] == 120 and not report["errors"]
+        report["reviewer_unavailable"] = roster is None
+        report["expert_verdicts_created"] = report["accepted"]
+        report["ok"] = (not report["errors"] and report["rejected"] == 0
+                        and (build_time is not None or not require_build_time))
         return report
     except Exception as exc:
         report["errors"] = report.get("errors", []) + [f"{type(exc).__name__}: {exc}"]

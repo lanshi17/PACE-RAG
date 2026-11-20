@@ -302,6 +302,25 @@ def test_greedy_stops_when_no_positive_marginal_and_empty_set_wins() -> None:
     assert "no_selected_evidence" in greedy.incomplete_reasons
 
 
+def test_greedy_can_fill_feasible_budget_when_nonpositive_stop_is_disabled() -> None:
+    candidates = [
+        _c("bg", source="S1", relevance=0.0, roles=frozenset({EvidenceRole.BACKGROUND})),
+    ]
+    required = frozenset({EvidenceRole.GUIDELINE})
+    config = JointSelectionConfig(
+        k=1,
+        token_budget=10_000,
+        required_roles=required,
+        source_diversity_weight=0.0,
+        stop_on_nonpositive=False,
+    )
+
+    result = select_joint(candidates, k=1, token_budget=10_000, required_roles=required, config=config)
+
+    assert result.selected_ids == ("bg",)
+    assert result.budget["within_budget"] is True
+
+
 def test_custom_weights_flow_into_selection_and_bruteforce() -> None:
     candidates = [
         _c("a", source="S1", relevance=1.0, roles=frozenset({EvidenceRole.GUIDELINE}), rank=1),

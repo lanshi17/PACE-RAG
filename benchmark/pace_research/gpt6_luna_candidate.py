@@ -35,6 +35,7 @@ def candidate_batch_spec(*, batch_id: str = "pace-gpt6-luna-revision-20261109-v1
         "model": MODEL,
         "gen_model": MODEL,
         "judge_model": MODEL,
+        "generation_prompt_version": "pace-v2",
         "model_registry_status": "identified_unresolved",
         "provider": None,
         "api_base": None,
@@ -78,7 +79,11 @@ def local_stub_spec(*, batch_id: str = "pace-gpt6-luna-local-stub-20261109-v1") 
     return spec
 
 
-def build_real50_candidate(out: Path) -> dict[str, Any]:
+def build_real50_candidate(
+    out: Path,
+    *,
+    run_id: str = "PACE-SOTA-A-01-real50-20261109-v1",
+) -> dict[str, Any]:
     """Build an independent, unresolved real50 candidate without side effects.
 
     This deliberately does not reuse the historical gpt-5 builder: the SOTA
@@ -91,6 +96,9 @@ def build_real50_candidate(out: Path) -> dict[str, Any]:
     protocol = load_protocol()
     if _sha(PROTOCOL) != PROTOCOL_SHA256:
         raise RuntimeError("fixed protocol hash drift")
+    run_prefix, separator, run_suffix = run_id.partition("-real50-")
+    if not separator or not run_prefix or not run_suffix:
+        raise ValueError("run_id must contain a non-empty '-real50-' prefix and suffix")
     blocks = protocol["blocking"]["blocks"]
     out.mkdir(parents=True, exist_ok=True)
     specs = []
@@ -100,11 +108,12 @@ def build_real50_candidate(out: Path) -> dict[str, Any]:
         plan = plan_requests(question_ids=qids, safety_question_ids=safety,
                              arms=["P", "A11", "S_mmr"], repeats=1)
         specs.append({
-            "batch_id": f"PACE-SOTA-A-01-real50-{block['block_id']}-20261109-v1",
+            "batch_id": f"{run_prefix}-real50-{block['block_id']}-{run_suffix}",
             "question_ids": qids, "safety_question_ids": safety,
             "arms": ["P", "A11", "S_mmr"], "repeats": 1,
             "k": 16, "token_budget": 8192, "max_per_source": 2,
             "mmr_lambda": 0.7, "gen_model": MODEL, "judge_model": MODEL,
+            "generation_prompt_version": "pace-v2",
             "provider": None, "api_base": None,
             "endpoints": {"generate": dict(RESPONSES_ENDPOINT), "judge": dict(RESPONSES_ENDPOINT)},
             "gen_max_output_tokens": 4096, "judge_max_output_tokens": 4096,
@@ -121,7 +130,7 @@ def build_real50_candidate(out: Path) -> dict[str, Any]:
         })
     manifest = {
         "artifact": "pace_sota_a01_real50_candidate",
-        "run_id": "PACE-SOTA-A-01-real50-20261109-v1",
+        "run_id": run_id,
         "protocol_path": str(PROTOCOL.relative_to(REPO)),
         "protocol_sha256": PROTOCOL_SHA256,
         "blocks": [b["block_id"] for b in blocks],
@@ -132,6 +141,7 @@ def build_real50_candidate(out: Path) -> dict[str, Any]:
         "global_cost_cap_usd": None,
         "arms": ["P", "A11", "S_mmr"], "repeats": 1,
         "gen_model": MODEL, "judge_model": MODEL,
+        "generation_prompt_version": "pace-v2",
         "provider": None, "route": None, "credential_env": None,
         "endpoints": {"generate": dict(RESPONSES_ENDPOINT), "judge": dict(RESPONSES_ENDPOINT)},
         "prices": None, "price_source": None,
@@ -172,6 +182,7 @@ def preview_real50_candidate(candidate_dir: Path) -> dict[str, Any]:
         checks["unique_questions"] = len({q for s in ss for q in s["question_ids"]}) == 50
         checks["requests"] = m["global_max_requests"] == 309 and [s["planned_requests"] for s in ss] == [60, 60, 60, 60, 69]
         checks["model_interface"] = all(s["gen_model"] == MODEL and s["judge_model"] == MODEL and s["endpoints"] == {"generate": dict(RESPONSES_ENDPOINT), "judge": dict(RESPONSES_ENDPOINT)} for s in ss)
+        checks["prompt_version"] = m.get("generation_prompt_version") == "pace-v2" and all(s.get("generation_prompt_version") == "pace-v2" for s in ss)
         checks["unresolved_fail_closed"] = all(s.get("provider") is None and s.get("api_base") is None and s.get("credential_env") is None and s.get("prices") is None and s.get("cost_cap_usd") is None and s.get("production_authorized") is False and s.get("executed") is False for s in ss)
         checks["code_current"] = m.get("code_sha256") == current_code()
         checks["material_current"] = m.get("material_sha256") == material_fingerprint()

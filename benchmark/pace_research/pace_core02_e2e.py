@@ -344,6 +344,20 @@ def _scripted_routes() -> dict[str, Callable[[dict[str, Any]], StubReply]]:
         )
 
     def judge_answer(body: Mapping[str, Any]) -> StubReply:
+        try:
+            user_message = (body.get("input") or [])[1].get("content", "")
+            judge_input = json.loads(user_message)
+            must_have = judge_input.get("must_have_statements") or []
+        except (IndexError, AttributeError, json.JSONDecodeError):
+            must_have = []
+        assessments = [
+            {
+                "must_have_index": index,
+                "verdict": "cannot_determine",
+                "reason": "本地 E2E stub 不模拟语义判定",
+            }
+            for index, _ in enumerate(must_have, start=1)
+        ]
         return StubReply(
             payload=json.dumps(
                 {
@@ -354,6 +368,7 @@ def _scripted_routes() -> dict[str, Callable[[dict[str, Any]], StubReply]]:
                         "answer_correctness": 0.85,
                     },
                     "rationale": "答案引用了 E1/E2",
+                    "claim_assessments": assessments,
                 },
                 ensure_ascii=False,
             ),
@@ -455,7 +470,11 @@ def run_scenario(
             token_budget=TOKEN_BUDGET,
             required_roles=frozenset({EvidenceRole.GUIDELINE}),
         )
-        package = build_evidence_package(selection, question=question_text)
+        package = build_evidence_package(
+            selection,
+            question=question_text,
+            system_prompt_version="pace-v2",
+        )
         plan = UnitPlan(
             question=question_text,
             package=package,

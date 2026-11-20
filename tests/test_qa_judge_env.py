@@ -16,6 +16,8 @@ ENV_KEYS = (
     "JUDGE_API_KEY",
     "JUDGE_API_BASE",
     "JUDGE_COMPLETION_MODEL",
+    "RAG_API_KEY",
+    "RAG_API_BASE",
     "OPENAI_API_KEY",
     "OPENAI_API_BASE",
 )
@@ -77,6 +79,10 @@ class TestResolveApiKeyEnv:
             JudgeConfig().resolve_api_key_env() == JUDGE_ENVIRONMENT["api_key_fallback"]
         )
 
+    def test_shared_relay_key_is_used_when_judge_key_is_absent(self, clean_judge_env) -> None:
+        clean_judge_env.setenv("RAG_API_KEY", "shared-key")
+        assert JudgeConfig().resolve_api_key_env() == "RAG_API_KEY"
+
 
 class TestResolveApiBase:
     def test_explicit_base_wins(self, clean_judge_env) -> None:
@@ -99,6 +105,10 @@ class TestResolveApiBase:
     def test_empty_string_treated_as_none(self, clean_judge_env) -> None:
         clean_judge_env.setenv("JUDGE_API_BASE", "")
         assert JudgeConfig().resolve_api_base() is None
+
+    def test_shared_relay_base_is_used_when_judge_base_is_absent(self, clean_judge_env) -> None:
+        clean_judge_env.setenv("RAG_API_BASE", "https://relay.example/v1")
+        assert JudgeConfig().resolve_api_base() == "https://relay.example/v1"
 
 
 class TestJudgeTruncationDefaults:

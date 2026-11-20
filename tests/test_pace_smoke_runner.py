@@ -844,6 +844,9 @@ def test_unconfigured_judge_route_rejected_before_any_side_effect(env, tmp_path,
     """路由未配置:发送前拒绝;之后即使设置 JUDGE_API_BASE 也不会补发或回退。"""
     monkeypatch.delenv("JUDGE_API_BASE", raising=False)
     monkeypatch.delenv("OPENAI_API_BASE", raising=False)
+    # The shared relay fallback is a valid production binding.  To exercise
+    # the unconfigured branch, clear it explicitly as well.
+    monkeypatch.delenv("RAG_API_BASE", raising=False)
     monkeypatch.setattr(runner, "verify_acceptance", acceptance.verify)
     argv = _args(tmp_path, run_name="run-no-route")
     calls, ledger, before = _prepare_rejection(monkeypatch, tmp_path, "b1", with_existing_ledger=True)

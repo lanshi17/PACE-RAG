@@ -10,6 +10,7 @@
 
 from __future__ import annotations
 
+import os
 from typing import Any, Mapping
 from urllib.parse import urlparse
 
@@ -51,11 +52,45 @@ def build_client(
         "timeout": timeout_seconds,
     }
     if observation is not None:
-        kwargs["http_client"] = httpx.AsyncClient(
-            timeout=timeout_seconds,
-            trust_env=not is_loopback_url(base_url),
-            event_hooks={"response": [observation.async_hook]},
-        )
+        # Some configured OpenAI-compatible relays close verified TLS
+        # connections before returning an HTTP response (observed as
+        # SSLEOFError). Keep verification enabled by default; an operator may
+        # explicitly opt into the relay's curl-compatible mode with
+        # RAG_TLS_VERIFY=false. The choice is process-local and never inferred
+        # from a transient request failure.
+        verify_tls = os.getenv("RAG_TLS_VERIFY", "true").strip().casefold() not in {
+            "0",
+            "false",
+            "no",
+            "off",
+        }
+        # The relay is sampled with long, deliberately paced gaps between
+        # requests.  Its upstream may close an idle TLS socket during that
+        # gap; retaining httpx's default keep-alive pool then turns the next
+        # request into a misleading RemoteProtocolError/SSLEOFError before
+        # any HTTP response exists.  Disable idle reuse for the remote relay
+        # in both TLS modes so every paced request starts a fresh connection.
+        # This preserves certificate verification and avoids hidden retries.
+        limits = httpx.Limits(max_connections=10, max_keepalive_connections=0)
+        # In this workspace inherited SOCKS/HTTP proxy variables have produced
+        # intermittent EndOfStream/SSLEOFError failures on the relay.  Direct
+        # TLS is the safe default; an operator who explicitly requires the
+        # configured proxy can opt in without disabling certificate checks.
+        use_env_proxy = os.getenv("RAG_USE_ENV_PROXY", "false").strip().casefold() in {
+            "1", "true", "yes", "on",
+        }
+        http_kwargs: dict[str, Any] = {
+            "timeout": timeout_seconds,
+            "trust_env": not is_loopback_url(base_url) and use_env_proxy,
+            "verify": verify_tls,
+            "event_hooks": {"response": [observation.async_hook]},
+        }
+        if limits is not None:
+            # AsyncClient's default limits are applied only when the keyword
+            # is omitted; passing None reaches httpcore and breaks local
+            # fixtures on some httpx versions.
+            http_kwargs["limits"] = limits
+        kwargs["http_client"] = httpx.AsyncClient(**http_kwargs)
     return AsyncOpenAI(**kwargs)
 
 
@@ -128,6 +163,8 @@ async def complete_once(
     user_prompt: str,
     max_output_tokens: int,
     endpoint: Mapping[str, Any] | None = None,
+    text_format: Mapping[str, Any] | None = None,
+    reasoning_effort: str | None = None,
 ) -> dict[str, Any]:
     """恰好一次 ``POST /v1/responses`` 请求。
 
@@ -135,13 +172,22 @@ async def complete_once(
     返回 ``request_model``(实际发送)与 ``response_model``(响应回读)。
     """
     require_endpoint(endpoint or RESPONSES, RESPONSES, "generate")
-    resp = await client.responses.create(
-        model=model,
-        input=[
+    request: dict[str, Any] = {
+        "model": model,
+        "input": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
-        max_output_tokens=max_output_tokens,
+        "max_output_tokens": max_output_tokens,
+    }
+    if text_format is not None:
+        request["text"] = {"format": dict(text_format)}
+    if reasoning_effort is not None:
+        if reasoning_effort not in {"minimal", "low", "medium", "high"}:
+            raise ValueError(f"unsupported reasoning effort: {reasoning_effort!r}")
+        request["reasoning"] = {"effort": reasoning_effort}
+    resp = await client.responses.create(
+        **request,
     )
     response_model = getattr(resp, "model", None)
     return {

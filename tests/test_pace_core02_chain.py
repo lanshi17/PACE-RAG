@@ -17,7 +17,15 @@ from prenatal_rag.evidence.joint_selection import (
     JointCandidate,
     select_joint,
 )
-from prenatal_rag.evidence.pace_package import build_evidence_package
+from prenatal_rag.evidence.pace_package import (
+    PACE_SYSTEM_PROMPT,
+    PACE_SYSTEM_PROMPT_V1,
+    PACE_SYSTEM_PROMPT_V3,
+    PACE_SYSTEM_PROMPT_V4,
+    PACE_SYSTEM_PROMPT_V5,
+    PACE_SYSTEM_PROMPT_V6,
+    build_evidence_package,
+)
 from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.pipeline.qa_unit import GenerationResult, JudgeResult, UnitPlan, run_unit
@@ -61,7 +69,7 @@ def store():
     handle.close()
 
 
-def _real_package(store):
+def _real_package(store, system_prompt_version="pace-v2"):
     chunks = [c for c in store.iter_chunks(source_id="ISUOG-11-14w-2023")]
     assert chunks, "缺少 ISUOG 锚点"
     candidates = [
@@ -83,7 +91,56 @@ def _real_package(store):
         token_budget=8192,
         required_roles=frozenset({EvidenceRole.GUIDELINE}),
     )
-    return build_evidence_package(selection, question="CRL range for NT measurement?")
+    return build_evidence_package(
+        selection,
+        question="CRL range for NT measurement?",
+        system_prompt_version=system_prompt_version,
+    )
+
+
+def test_legacy_prompt_version_is_hash_stable(store) -> None:
+    import hashlib
+
+    legacy = _real_package(store, system_prompt_version="pace-v1")
+    current = _real_package(store, system_prompt_version="pace-v2")
+
+    assert hashlib.sha256(PACE_SYSTEM_PROMPT_V1.encode()).hexdigest() == (
+        "70c310ec52b1a25cfe25d66cf2d60bb1ab8e0f7831d1af7571e7d3e3eb92efe8"
+    )
+    assert legacy.system_prompt_version == "pace-v1"
+    assert current.system_prompt_version == "pace-v2"
+    assert legacy.system_prompt_sha256 != current.system_prompt_sha256
+
+
+def test_completeness_candidate_prompt_requires_facet_checklist_and_limits() -> None:
+    assert "问题要求清单" in PACE_SYSTEM_PROMPT_V3
+    assert "当前证据未覆盖" in PACE_SYSTEM_PROMPT_V3
+    assert "不能单独确认" in PACE_SYSTEM_PROMPT_V3
+    assert "复评/确诊要求" in PACE_SYSTEM_PROMPT_V3
+
+
+def test_evidence_linked_completeness_prompt_blocks_unsupported_facet_filling() -> None:
+    assert "直接支持" in PACE_SYSTEM_PROMPT_V4
+    assert "主题相似或临床上看似合理都不等于直接支持" in PACE_SYSTEM_PROMPT_V4
+    assert "不得把多个片段拼接成原文没有给出的阈值" in PACE_SYSTEM_PROMPT_V4
+    assert "不要给出猜测性的临床行动" in PACE_SYSTEM_PROMPT_V4
+
+
+def test_concise_prompt_keeps_evidence_binding_and_targets_redundancy() -> None:
+    assert "直接支持" in PACE_SYSTEM_PROMPT_V5
+    assert "同一事实只表达一次" in PACE_SYSTEM_PROMPT_V5
+    assert "按证据支持的先后顺序写动作与触发条件" in PACE_SYSTEM_PROMPT_V5
+
+
+def test_atomic_coverage_prompt_requires_specific_one_to_one_cited_items(store) -> None:
+    assert "每个独立要求拆成原子项" in PACE_SYSTEM_PROMPT_V6
+    assert "不得把具体结构、结果或限制合并" in PACE_SYSTEM_PROMPT_V6
+    assert "每个编号项都必须包含明确的结论或数值" in PACE_SYSTEM_PROMPT_V6
+    assert "每个原子要求均已在对应编号项中得到答复" in PACE_SYSTEM_PROMPT_V6
+
+    package = _real_package(store, system_prompt_version="pace-v6-atomic-evidence-coverage")
+    assert package.system_prompt_version == "pace-v6-atomic-evidence-coverage"
+    assert package.system_prompt == PACE_SYSTEM_PROMPT_V6
 
 
 def test_citation_map_resolves_real_page_span_and_hash(store) -> None:
@@ -437,6 +494,16 @@ def test_pipeline_uses_canonical_messages_and_records_answer(store, ledger) -> N
     assert outcome.citation is not None and outcome.citation.status == "mapped"
     assert outcome.generation["canonical_messages_sha256"] == plan.package.messages_sha256
     assert outcome.generation["messages_sha256"] == plan.package.messages_sha256
+
+
+def test_generation_contract_requires_complete_grounded_answers_without_gold() -> None:
+    prompt = PACE_SYSTEM_PROMPT
+
+    assert "问题中的每个子项" in prompt
+    assert "逐项核对" in prompt
+    assert "每个事实性陈述" in prompt
+    assert "实际支持它的证据编号" in prompt
+    assert "金标准" not in prompt
 
 
 def test_pipeline_generation_failure_stops_all_later_steps(store, ledger) -> None:

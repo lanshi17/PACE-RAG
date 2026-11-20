@@ -31,6 +31,37 @@ R2 构建入口：[先例矩阵](docs/2026-10-13/r2-prior-art-matrix.md)、
    chunk 级条件抽取后，按题目查询条件丢弃明确 Inapplicable 的上下文（B1 显式过滤）；
    生成器使用 `[E1..En]` 编号证据与来源标识，并对版本引用做零 token 的一致性核验。
 
+ReMe 集成入口：[`prenatal_rag/evidence/reme_plus_pipeline.py`](prenatal_rag/evidence/reme_plus_pipeline.py)。
+它把 ReMe 作为持久化记忆与检索服务，在答案生成前增加加权分面检索、候选去重、来源身份门禁、
+证据预算、来源回指、缺口合同和降级 trace；默认保留 ReMe 原生上下文，支持 ReMe HTTP 与 Python SDK。
+宿主可在生成失败或输出截断时调用 `ReMePlusPipelineResult.finalize_with_fallback()`，传入提供商的 `finish_reason`，以触发抽取式引用回答和严格门禁；缺少结束状态时，门禁无法识别看似完整但实际截断的文本。
+配对评测支持 protocol 级 `request_interval_seconds`，可降低中转站请求速率；当前默认值为 5 秒（`.env` 可覆盖）。
+部署时可在 `benchmark/.env` 设置 `RAG_REQUEST_INTERVAL_SECONDS`，示例配置已同步。
+
+```python
+result = pipeline.run(question)
+system, user = result.generation_messages()
+model_result = await generator(system, user)  # 宿主提供 text 和 finish_reason
+published = result.finalize_with_fallback(model_result.text, finish_reason=model_result.finish_reason)
+```
+分面缺口时还可对已命中文档执行有界 `traverse/read` 邻域补证，并对补充长片段自适应分片；
+长原生片段按句段切分，在预算内保留每个原生锚点的可回指片段，并给定向查询预留候选名额。配对评测晋升门禁位于
+[`benchmark/pace_research/reme_plus_promotion_gate.py`](benchmark/pace_research/reme_plus_promotion_gate.py)。
+架构说明与当前评测边界见 [`docs/2026-11-16/reme-plus-architecture.md`](docs/2026-11-16/reme-plus-architecture.md)，
+实现迭代与预算封存见 [`docs/2026-11-16/reme-plus-iteration.md`](docs/2026-11-16/reme-plus-iteration.md)，
+查询规划、局部主题上下文、数值阈值分片与预算装包的分片上限扫掠和通用探针记录见
+[`docs/2026-11-16/reme-plus-topic-context-iteration-20261116.md`](docs/2026-11-16/reme-plus-topic-context-iteration-20261116.md)。
+真实中转站配对评分抽查见 [`docs/2026-11-17/reme-plus-judge-reliability-review.md`](docs/2026-11-17/reme-plus-judge-reliability-review.md)：
+该轮实际完成 14 道双臂评分，逐条核对发现 Judge 的 claim verdict 与理由存在内部矛盾，
+因此 14 题分数不足证明优于 ReMe，需独立强评分器或领域专家盲审。
+逐条证据 JSON、审计输入和请求日志属于本地评测产物，按仓库约定只在本地保留（仓库只跟踪报告与 Markdown 摘要）。
+
+最新配对评测状态见 [v11 检查点（2026-11-19）](docs/2026-11-19/pace-v11-evaluation-checkpoint.md)：
+v11 完成一次正式晋升核验，40/50 完整配对，PACE−ReMe 四轴均值 +0.0044，95% CI [−0.0224, 0.0356]，
+符号检验 p=0.864166，相关性 −0.0120、完整性 −0.0023，安全违规两臂均为 0，晋升门槛拒绝；
+v12 的多次续跑均在中转站 EOF/429 处按 fail-closed 封存，未形成可评分的完整生成集。
+上述均为带缺失值的阶段性描述，不能作为超越结论。
+
 ```mermaid
 flowchart LR
     Q[问题 + 孕周/检查条件] --> BM25 & 图通道 & 向量通道

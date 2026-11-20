@@ -4,9 +4,12 @@ from __future__ import annotations
 
 from benchmark.pace_research.official_pricing import (
     COST_LABEL,
+    MODEL_REGISTRY,
+    OFFICIAL_PRICING,
     UPPER_BOUND_LABEL,
     compute_official_cost,
     extract_cached_input_tokens,
+    official_price_for,
     price_matches_official,
     price_source_payload,
 )
@@ -121,9 +124,47 @@ def test_price_source_records_urls_date_and_tier():
     source = price_source_payload()
     assert source["provider"] == "OpenAI"
     assert source["api_tier"] == "Standard"
-    assert source["queried_at"] == "2026-10-26"
+    assert source["queried_at"] == "2026-11-15"
     assert source["models"]["gpt-5"]["url"] == "https://developers.openai.com/api/docs/models/gpt-5"
     assert source["models"]["gpt-5-mini"]["cached_input"] == 0.025
+
+
+def test_gpt41_mini_is_registered_with_verified_standard_price():
+    price = official_price_for("gpt-4.1-mini")
+    assert price == {
+        "input": 0.4,
+        "cached_input": 0.1,
+        "output": 1.6,
+        "url": "https://developers.openai.com/api/docs/models/gpt-4.1-mini",
+        "documentation_status": "Deprecated",
+        "default_snapshot": "gpt-4.1-mini-2025-04-14",
+    }
+    assert MODEL_REGISTRY["gpt-4.1-mini"]["provider"] == "openai"
+    assert MODEL_REGISTRY["gpt-4.1-mini"]["endpoint"] == {"method": "POST", "path": "/v1/responses"}
+    assert MODEL_REGISTRY["gpt-4.1-mini"]["status"] == "deprecated_but_listed"
+    assert OFFICIAL_PRICING["gpt-4.1-mini"]["cached_input"] == 0.1
+
+
+def test_gpt4o_mini_is_registered_with_verified_standard_price():
+    price = official_price_for("gpt-4o-mini")
+    assert price == {
+        "input": 0.15,
+        "cached_input": 0.075,
+        "output": 0.6,
+        "url": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+    }
+    assert MODEL_REGISTRY["gpt-4o-mini"]["provider"] == "openai"
+    assert MODEL_REGISTRY["gpt-4o-mini"]["endpoint"] == {"method": "POST", "path": "/v1/responses"}
+
+
+def test_gpt41_mini_official_cost_uses_registered_price():
+    result = compute_official_cost(
+        {"prompt_tokens": 1000, "cached_input_tokens": 400, "completion_tokens": 100},
+        input_price=0.4,
+        cached_input_price=0.1,
+        output_price=1.6,
+    )
+    assert result["cost_usd"] == 0.00044
 
 
 def test_generation_usage_preserves_cached_and_reasoning_tokens():

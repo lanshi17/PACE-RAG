@@ -37,6 +37,10 @@ if str(REPO) not in sys.path:
 
 from benchmark.common.endpoints import RESPONSES  # noqa: E402
 from benchmark.pace_research.arm_selection import select_arm  # noqa: E402
+from benchmark.pace_research.anchor_quality import (  # noqa: E402
+    REFERENCE_ONLY_POLICY_VERSION,
+    is_reference_only_anchor,
+)
 from benchmark.pace_research.budget_ledger import BudgetLedger  # noqa: E402
 from benchmark.pace_research.llm_client import build_client, complete_once  # noqa: E402
 from benchmark.pace_research.official_pricing import (  # noqa: E402
@@ -70,7 +74,6 @@ from prenatal_rag.evidence.joint_selection import (  # noqa: E402
     select_joint,
 )
 from prenatal_rag.evidence.pace_package import (  # noqa: E402
-    PACE_SYSTEM_PROMPT,
     build_package_from_selection,
 )
 from prenatal_rag.evidence.selection import EvidenceBucket, EvidenceRole  # noqa: E402
@@ -123,6 +126,56 @@ def _sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def _load_pool_override(path: Path):
+    """加载实验池 JSON；材料和策略指纹必须与当前工作区精确匹配。"""
+    from benchmark.pace_research.pool_inputs import PoolInputs
+    from benchmark.pace_research.snapshot_wide_candidates import (
+        DEFAULT_EVIDENCE_STORE,
+        DEFAULT_LIGHT_RAG,
+    )
+    from benchmark.pace_research.vector_policy import (
+        SOURCE_COORD_IMPL_VERSION,
+        SOURCE_COORD_POLICY_VERSION,
+    )
+
+    path = Path(path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    key = payload.get("key") or {}
+    expected = {
+        "vdb_chunks.json": _sha256(DEFAULT_LIGHT_RAG / "vdb_chunks.json"),
+        "evidence.sqlite3": _sha256(DEFAULT_EVIDENCE_STORE / "evidence.sqlite3"),
+        "policy": SOURCE_COORD_POLICY_VERSION,
+        "impl": SOURCE_COORD_IMPL_VERSION,
+    }
+    if key != expected:
+        raise ValueError(
+            "实验池 key 与当前材料/坐标策略不匹配: "
+            f"expected={expected!r}, actual={key!r}"
+        )
+    required = {"anchor_text", "vectors", "legacy_vectors", "pool_report"}
+    if not required <= set(payload):
+        raise ValueError(f"实验池缺少字段: {sorted(required - set(payload))}")
+    vectors = {int(k): list(v) for k, v in payload["vectors"].items()}
+    anchor_text = {int(k): str(v) for k, v in payload["anchor_text"].items()}
+    if not vectors or not set(vectors) <= set(anchor_text):
+        raise ValueError("实验池向量为空或包含找不到锚点文本的 ID")
+    dimensions = {len(vector) for vector in vectors.values()}
+    if len(dimensions) != 1:
+        raise ValueError("实验池向量维度不一致")
+    return PoolInputs(
+        anchor_text=anchor_text,
+        vectors=vectors,
+        legacy_vectors={int(k): list(v) for k, v in payload["legacy_vectors"].items()},
+        pool_report=payload["pool_report"],
+    ), {
+        "status": "experimental_override",
+        "path": str(path),
+        "sha256": _sha256(path),
+        "key": key,
+        "build_seconds": payload.get("build_seconds"),
+    }
+
+
 # ── 候选与三臂选择 ─────────────────────────────────────────────────────────
 
 
@@ -132,7 +185,10 @@ def build_candidates(
     pool: Sequence[Mapping[str, Any]],
     anchor_text: Mapping[int, str],
     metadata: Any | None = None,
+    anchor_quality_policy: str = "allow",
 ) -> list[JointCandidate]:
+    if anchor_quality_policy not in {"allow", "background_reference_only"}:
+        raise ValueError(f"未知 anchor_quality_policy: {anchor_quality_policy!r}")
     query = parse_query_conditions(str(question.get("question", "")))
     total = max(len(pool), 1)
     rows: list[JointCandidate] = []
@@ -145,6 +201,10 @@ def build_candidates(
         role_status = "unreviewed_dev_rule"
         version = EvidenceVersion(relation_known=False)
         comparison_key = None
+        reference_only = (
+            anchor_quality_policy == "background_reference_only"
+            and is_reference_only_anchor(text)
+        )
         if metadata is not None:
             tagged_roles, role_status = metadata.role_for(source_id, anchor_id)
             if role_status in ("reviewed_verified", "reviewed_unknown"):
@@ -174,7 +234,15 @@ def build_candidates(
                 version=version,
                 comparison_group=comparison_key[0] if comparison_key else None,
                 comparison_side=comparison_key[1] if comparison_key else None,
-                metadata={"role_status": role_status},
+                metadata={
+                    "role_status": role_status,
+                    "reference_only": reference_only,
+                    "reference_only_policy": (
+                        REFERENCE_ONLY_POLICY_VERSION
+                        if anchor_quality_policy == "background_reference_only"
+                        else None
+                    ),
+                },
             )
         )
     return rows
@@ -382,7 +450,11 @@ def run_offline(
     snapshot: Path = DEFAULT_SNAPSHOT,
     pool_cache: Path = DEFAULT_POOL_CACHE,
     limit: int | None = None,
+    anchor_quality_policy: str = "allow",
+    pool_override: Path | None = None,
 ) -> dict[str, Any]:
+    if anchor_quality_policy not in {"allow", "background_reference_only"}:
+        raise ValueError(f"未知 anchor_quality_policy: {anchor_quality_policy!r}")
     rows = [
         json.loads(line)
         for line in (snapshot / "retrieval.jsonl").read_text(encoding="utf-8").splitlines()
@@ -394,7 +466,10 @@ def run_offline(
     questions = {
         q["question_id"]: q for q in json.loads(DEFAULT_DATASET.read_text(encoding="utf-8"))
     }
-    pool_inputs, cache_status = load_pool_inputs_cached(pool_cache)
+    if pool_override is None:
+        pool_inputs, cache_status = load_pool_inputs_cached(pool_cache)
+    else:
+        pool_inputs, cache_status = _load_pool_override(pool_override)
     anchor_text = pool_inputs.anchor_text
     vectors = pool_inputs.vectors
 
@@ -404,7 +479,12 @@ def run_offline(
         question = questions[row["question_id"]]
         fused, sources = fuse_row(row)
         pool = eligible_pool(fused, vectors, sources)
-        candidates = build_candidates(question, pool=pool, anchor_text=anchor_text)
+        candidates = build_candidates(
+            question,
+            pool=pool,
+            anchor_text=anchor_text,
+            anchor_quality_policy=anchor_quality_policy,
+        )
         required = required_roles_for(question)
         wants_comparison = comparison_requested(question)
         for arm in ARMS:
@@ -432,6 +512,11 @@ def run_offline(
                     "within_k": package.budget["within_k"],
                     "role_coverage": sorted(role.value for role in selection.role_coverage),
                     "missing_roles": sorted(role.value for role in selection.missing_roles),
+                    "n_selected_reference_only": sum(
+                        1
+                        for item in selection.selected
+                        if bool(item.candidate.metadata.get("reference_only"))
+                    ),
                     "comparison_status": package.comparison["status"],
                     "is_l4": question.get("difficulty") == "L4",
                     "messages_sha256": package.messages_sha256,
@@ -462,6 +547,8 @@ def run_offline(
         "token_budget": TOKEN_BUDGET,
         "mmr_lambda": MMR_LAMBDA,
         "max_per_source": MAX_PER_SOURCE,
+        "anchor_quality_policy": anchor_quality_policy,
+        "anchor_quality_policy_version": REFERENCE_ONLY_POLICY_VERSION,
         "price_source": price_source_payload(),
         "arms": {
             arm: {
@@ -598,9 +685,29 @@ class _Stub:
             if self.judge_mode == "invalid":
                 return 200, "NOT_JSON", self._usage(prompt_tokens, 40, self.judge_usage)
             key = "high" if self.judge_calls % 2 == 1 else "low"
+            try:
+                user_message = (body.get("input") or [])[1].get("content", "")
+                judge_input = json.loads(user_message)
+                must_have = judge_input.get("must_have_statements") or []
+            except (IndexError, AttributeError, json.JSONDecodeError):
+                must_have = []
+            assessments = [
+                {
+                    "must_have_index": index,
+                    "verdict": "cannot_determine",
+                    "reason": "本地 loopback 测试 stub 不模拟语义判定",
+                }
+                for index, _ in enumerate(must_have, start=1)
+            ]
             return (
                 200,
-                json.dumps({"scores": SCORE_SETS[key], "rationale": f"stub-{key}"}),
+                json.dumps(
+                    {
+                        "scores": SCORE_SETS[key],
+                        "rationale": f"stub-{key}",
+                        "claim_assessments": assessments,
+                    }
+                ),
                 self._usage(prompt_tokens, 40, self.judge_usage),
             )
         self.safety_calls += 1
@@ -945,6 +1052,7 @@ def _package_for(
     token_budget=TOKEN_BUDGET,
     max_per_source=MAX_PER_SOURCE,
     mmr_lambda=MMR_LAMBDA,
+    system_prompt_version="pace-v1",
 ):
     selection, meta = select_for_arm(
         arm,
@@ -958,7 +1066,11 @@ def _package_for(
         max_per_source=max_per_source,
         mmr_lambda=mmr_lambda,
     )
-    package = build_package_from_selection(question=str(question["question"]), selection=selection)
+    package = build_package_from_selection(
+        question=str(question["question"]),
+        selection=selection,
+        system_prompt_version=system_prompt_version,
+    )
     return package, meta
 
 
@@ -1224,6 +1336,12 @@ def _validate_run_spec(spec: Mapping[str, Any], *, snapshot: Path, allow_product
         raise GateError("仅支持 repeats=1；其他值拒绝（不静默改用 1）")
     if spec.get("arms") != list(ARMS):
         raise GateError(f"arms 必须为 {list(ARMS)}，得到 {spec.get('arms')}")
+    prompt_version = spec.get("generation_prompt_version", "pace-v1")
+    if prompt_version not in {"pace-v1", "pace-v2"}:
+        raise GateError(f"generation_prompt_version 不支持: {prompt_version!r}")
+    anchor_quality_policy = spec.get("anchor_quality_policy", "allow")
+    if anchor_quality_policy not in {"allow", "background_reference_only"}:
+        raise GateError(f"anchor_quality_policy 不支持: {anchor_quality_policy!r}")
     from benchmark.pace_research.official_pricing import MODEL_REGISTRY
     for role in ("gen_model", "judge_model"):
         model = spec.get(role)
@@ -1606,6 +1724,7 @@ def run_gated(
                 pool=pool,
                 anchor_text=pool_inputs.anchor_text,
                 metadata=metadata,
+                anchor_quality_policy=str(spec.get("anchor_quality_policy", "allow")),
             )
             required = required_roles_for(question)
             for repeat in range(int(spec["repeats"])):
@@ -1640,6 +1759,9 @@ def run_gated(
                             token_budget=token_budget,
                             max_per_source=max_per_source,
                             mmr_lambda=mmr_lambda,
+                            system_prompt_version=str(
+                                spec.get("generation_prompt_version", "pace-v1")
+                            ),
                         )
                         needs_safety = qid in safety_ids
                         plan = UnitPlan(
@@ -1840,6 +1962,11 @@ def run_gated(
             "token_budget": token_budget,
             "max_per_source": max_per_source,
             "mmr_lambda": mmr_lambda,
+            "generation_prompt_version": str(
+                spec.get("generation_prompt_version", "pace-v1")
+            ),
+            "anchor_quality_policy": str(spec.get("anchor_quality_policy", "allow")),
+            "anchor_quality_policy_version": REFERENCE_ONLY_POLICY_VERSION,
             "repeats": int(spec["repeats"]),
             "judge_max_output_tokens": judge_cap,
             "gen_max_output_tokens": int(spec["gen_max_output_tokens"]),
@@ -1869,6 +1996,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--snapshot", type=Path, default=DEFAULT_SNAPSHOT)
     parser.add_argument("--pool-cache", type=Path, default=DEFAULT_POOL_CACHE)
     parser.add_argument("--limit", type=int, default=None, help="仅用于调试；正式交付必须 50 题")
+    parser.add_argument(
+        "--anchor-quality-policy",
+        choices=("allow", "background_reference_only"),
+        default="allow",
+        help="开发实验：将疑似纯参考文献片段降为 background；默认保留历史行为",
+    )
+    parser.add_argument(
+        "--pool-override",
+        type=Path,
+        default=None,
+        help="仅用于可审计实验池；材料与策略哈希必须匹配当前工作区",
+    )
     parser.add_argument("--hardstop", action="store_true")
     parser.add_argument("--scenario", default="normal", choices=sorted(SCENARIOS))
     parser.add_argument("--expect-acceptance", type=Path, default=None)
@@ -1901,6 +2040,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             snapshot=args.snapshot,
             pool_cache=args.pool_cache,
             limit=args.limit,
+            anchor_quality_policy=args.anchor_quality_policy,
+            pool_override=args.pool_override,
         )
         print(json.dumps(result["summary"], ensure_ascii=False, indent=2))
         return 0

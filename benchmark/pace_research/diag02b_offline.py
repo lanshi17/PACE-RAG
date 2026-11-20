@@ -215,6 +215,7 @@ def _anchor_info() -> tuple[dict[tuple[str, int], dict[str, Any]], dict[str, str
 def _build_context() -> dict[str, Any]:
     """一次性重建十题候选池、三臂选集/包/消息哈希，供结构与记录校验共用。"""
     from prenatal_rag.evidence.joint_selection import objective_value
+    from prenatal_rag.evidence.selection import EvidenceRole
 
     pe, units_payload, units, dataset, rows, pool_inputs, pool_status, metadata = _load_core()
     anchors, source_texts = _anchor_info()
@@ -229,10 +230,15 @@ def _build_context() -> dict[str, Any]:
         by_id = {c.id: c for c in candidates}
         arms: dict[str, Any] = {}
         for arm in ARMS:
+            # This is a replay of an already executed batch.  Its saved role
+            # requirements are part of the original selection input; current
+            # role inference may have evolved since the batch was frozen.
+            saved_config = units[(qid, arm)]["package"]["config"]
+            saved_roles = frozenset(EvidenceRole(role) for role in saved_config["required_roles"])
             selection, meta = pe.select_for_arm(
                 arm,
                 candidates,
-                required_roles=pe.required_roles_for(question),
+                required_roles=saved_roles,
                 vectors=pool_inputs.vectors,
                 comparison_requested_flag=pe.comparison_requested(question),
                 k=16,

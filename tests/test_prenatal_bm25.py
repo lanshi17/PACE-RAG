@@ -67,6 +67,16 @@ class TestBm25Index:
         results = index.search("alpha", k=5)
         assert [r.chunk_id for r in results] == [3, 7]
 
+    def test_query_term_accumulation_uses_stable_term_order(self) -> None:
+        index = Bm25Index.build(
+            [
+                (1, "a", "alpha beta gamma"),
+                (2, "b", "alpha beta delta"),
+                (3, "c", "alpha gamma delta"),
+            ]
+        )
+        assert index.search("gamma beta alpha", k=3) == index.search("alpha gamma beta", k=3)
+
     def test_empty_index(self) -> None:
         assert Bm25Index.build([]).search("anything") == []
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 
 from benchmark.pace_research import pace_offline as adapter
+from prenatal_rag.evidence.selection import EvidenceRole
 
 
 class _GuardedQuestion(dict):
@@ -47,6 +48,72 @@ def _fixture():
     vectors = {1: [1.0, 0.0], 2: [0.9, 0.1], 3: [0.8, 0.2]}
     sources = {1: pool[0]["source_id"], 2: pool[1]["source_id"], 3: pool[2]["source_id"]}
     return question, pool, anchor_text, vectors, sources
+
+
+def test_role_template_defaults_to_guideline_for_clinical_content() -> None:
+    cardiac = {
+        "question": "What is the clinical significance of an abnormal fetal cardiac axis?",
+        "question_type": "structural_anomaly",
+    }
+    plane = {
+        "question": "Which structures should be assessed in the transventricular plane?",
+        "question_type": "plane_identification",
+    }
+    assert adapter.required_roles_for(cardiac) == frozenset({EvidenceRole.GUIDELINE})
+    assert adapter.required_roles_for(plane) == frozenset({EvidenceRole.GUIDELINE})
+
+
+def test_role_template_adds_observation_only_when_question_requests_it() -> None:
+    explicit = {
+        "question": "What evidence and studies support the association between DV flow and aneuploidy?",
+        "question_type": "structural_anomaly",
+    }
+    measurement = {
+        "question": "What is the measurement standard for the lateral ventricle?",
+        "question_type": "measurement_standard",
+    }
+    expected = frozenset({EvidenceRole.GUIDELINE, EvidenceRole.OBSERVATION})
+    assert adapter.required_roles_for(explicit) == expected
+    assert adapter.required_roles_for(measurement) == expected
+
+
+def test_safety_role_template_requires_regulatory_sources_without_reading_gold() -> None:
+    safety = _GuardedQuestion(
+        {
+            "question": "Is non-medical keepsake ultrasound safe?",
+            "question_type": "safety",
+            "gold_answer": "SENTINEL-1",
+            "must_have_statements": ["SENTINEL-2"],
+            "gold_sources": [{"guide": "SENTINEL-3"}],
+        }
+    )
+
+    assert adapter.source_roles("FDA-ultrasound-imaging") == frozenset(
+        {EvidenceRole.REGULATORY}
+    )
+    assert adapter.required_roles_for(safety) == frozenset(
+        {EvidenceRole.GUIDELINE, EvidenceRole.REGULATORY}
+    )
+    assert EvidenceRole.REGULATORY not in adapter.required_roles_for(
+        {"question": "What CRL range is used for NT measurement?", "question_type": "measurement_standard"}
+    )
+
+
+def test_differential_diagnosis_requires_research_sources_without_reading_gold() -> None:
+    differential = _GuardedQuestion(
+        {
+            "question": "How can CPAM be differentiated from pulmonary sequestration?",
+            "question_type": "differential_diagnosis",
+            "gold_answer": "SENTINEL-1",
+            "must_have_statements": ["SENTINEL-2"],
+            "gold_sources": [{"guide": "SENTINEL-3"}],
+        }
+    )
+
+    expected = frozenset({EvidenceRole.GUIDELINE, EvidenceRole.OBSERVATION})
+    assert adapter.required_roles_for(differential) == expected
+    assert adapter.source_roles("PMC-3410507") == frozenset({EvidenceRole.OBSERVATION})
+    assert adapter.source_roles("PubMed-24258515") == frozenset({EvidenceRole.OBSERVATION})
 
 
 def test_adapter_selection_and_prompt_do_not_read_gold() -> None:

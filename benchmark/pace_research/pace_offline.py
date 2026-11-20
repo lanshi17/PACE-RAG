@@ -47,7 +47,7 @@ from prenatal_rag.evidence.selection import EvidenceBucket, EvidenceRole  # noqa
 
 DEFAULT_SNAPSHOT = REPO / "benchmark" / "results" / "pace_research" / "r0" / "snapshot"
 DEFAULT_OUT = REPO / "benchmark" / "results" / "pace_research" / "core" / "pace-core-20261028-v1"
-ROLE_RULE_VERSION = "pace-dev-role-template-20261028-v1"
+ROLE_RULE_VERSION = "pace-dev-role-template-20261113-v4"
 CONFIG_VERSION = "pace-joint-selection-20261028-v1"
 K = 16
 TOKEN_BUDGET = 8192
@@ -74,6 +74,8 @@ _GUIDELINE_SOURCE_HINTS = (
     "national",
 )
 _OBSERVATION_SOURCE_HINTS = (
+    "pmc-",
+    "pubmed-",
     "study",
     "cohort",
     "retrospective",
@@ -87,22 +89,6 @@ _OBSERVATION_SOURCE_HINTS = (
     "association",
     "diagnostic",
     "outcome",
-)
-_GUIDELINE_QUESTION_HINTS = (
-    "guideline",
-    "recommend",
-    "should",
-    "screening",
-    "management",
-    "protocol",
-    "surveillance",
-    "diagnosis",
-    "risk",
-    "measurement",
-    "standard",
-    "criteria",
-    "definition",
-    "follow-up",
 )
 _OBSERVATION_QUESTION_HINTS = (
     "study",
@@ -118,13 +104,10 @@ _OBSERVATION_QUESTION_HINTS = (
     "association",
     "predict",
 )
-_OBSERVATION_QUESTION_TYPES = {
-    "measurement_standard",
-    "structural_anomaly",
-    "plane_identification",
-    "differential_diagnosis",
-    "genetic_counseling",
-}
+_REGULATORY_SOURCE_HINTS = (
+    "fda",
+    "regulatory",
+)
 _COMPARISON_HINTS = (
     "compare",
     "comparison",
@@ -146,6 +129,8 @@ def source_roles(source_id: str) -> frozenset[EvidenceRole]:
     """开发规则：只按来源标识推断角色；未经专家审核，报告标 dev。"""
     text = _norm(source_id)
     roles: set[EvidenceRole] = set()
+    if any(h in text for h in _REGULATORY_SOURCE_HINTS):
+        roles.add(EvidenceRole.REGULATORY)
     if any(h in text for h in _GUIDELINE_SOURCE_HINTS):
         roles.add(EvidenceRole.GUIDELINE)
     if any(h in text for h in _OBSERVATION_SOURCE_HINTS):
@@ -156,20 +141,27 @@ def source_roles(source_id: str) -> frozenset[EvidenceRole]:
 
 
 def required_roles_for(question: Mapping[str, Any]) -> frozenset[EvidenceRole]:
-    """开发规则：仅从问题文本/题型推断必需角色，不读 gold。"""
+    """开发规则：临床问题默认需要指南证据，研究证据按题面追加。
+
+    题型 ``structural_anomaly``、``plane_identification`` 等描述的是临床
+    内容领域，并不等于“必须用观察性研究回答”。旧规则把这些题型直接设为
+    ``observation``，导致指南片段被降为 background；同一研究的多个片段遂
+    在预算中先被选取。这里将 guideline 设为保守默认，只有题面明确要求
+    研究/性能/关联证据、差异诊断题，或题型本身需要跨来源比较时才追加 observation。
+
+    该规则只读取 ``question`` 和 ``question_type``，不读取 gold 字段；在
+    专家审核角色元数据可用前，仍应把结果标为开发诊断而非医学结论。
+    """
     text = _norm(question.get("question", ""))
     qtype = _norm(question.get("question_type", ""))
-    roles: set[EvidenceRole] = set()
-    if qtype in {"cross_guideline", "measurement_standard"} or any(
-        h in text for h in _GUIDELINE_QUESTION_HINTS
-    ):
-        roles.add(EvidenceRole.GUIDELINE)
-    if qtype in _OBSERVATION_QUESTION_TYPES or any(
+    # 临床事实、标准、结构和流程问题首先需要可直接执行的指南/共识依据。
+    roles: set[EvidenceRole] = {EvidenceRole.GUIDELINE}
+    if qtype == "safety":
+        roles.add(EvidenceRole.REGULATORY)
+    if qtype in {"cross_guideline", "measurement_standard", "differential_diagnosis"} or any(
         h in text for h in _OBSERVATION_QUESTION_HINTS
     ):
         roles.add(EvidenceRole.OBSERVATION)
-    if not roles:
-        roles.add(EvidenceRole.GUIDELINE)
     return frozenset(roles)
 
 

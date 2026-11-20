@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from benchmark.pace_research import pace_eval
+from benchmark.pace_research.judge_adapter import DEFAULT_DATASET, load_gold
 from benchmark.pace_research.run_gate import GateError, build_record
 
 REPORT = Path("benchmark/results/pace_research/metering/pytest-report-20261029-eval01b.txt")
@@ -78,7 +79,7 @@ def stub():
 
 def test_fixed_candidate_binds_cap_and_credentials(tmp_path, stub) -> None:
     server, url = stub
-    spec = _spec(url, judge_max_output_tokens=128)
+    spec = _spec(url, judge_max_output_tokens=128, generation_prompt_version="pace-v2")
     acc = _acceptance(tmp_path, spec)
     payload = pace_eval.run_gated(
         spec=spec,
@@ -92,7 +93,16 @@ def test_fixed_candidate_binds_cap_and_credentials(tmp_path, stub) -> None:
     caps = [item["body"]["max_output_tokens"] for item in server.requests]
     assert caps == [4096, 128] * 3
     assert payload["spec_echo"]["judge_max_output_tokens"] == 128
+    assert payload["spec_echo"]["generation_prompt_version"] == "pace-v2"
     assert all(u["answer_judge"]["request_id"] for u in payload["units"])
+    for unit in payload["units"]:
+        assert unit["package"]["system_prompt_version"] == "pace-v2"
+        assessments = unit["answer_judge"]["payload"]["claim_assessments"]
+        expected_count = len(
+            load_gold(DEFAULT_DATASET, unit["question_id"])["must_have_statements"]
+        )
+        assert len(assessments) == expected_count
+        assert all(item["verdict"] == "cannot_determine" for item in assessments)
     assert payload["api_key_sha256"] != hashlib.sha256(b"").hexdigest()
     assert "gate-fixture-key" not in json.dumps(payload)
     assert Path(payload["closed_path"]).exists()
@@ -127,6 +137,7 @@ def test_selection_parameters_are_bound(tmp_path, stub) -> None:
         {"k": 0},
         {"token_budget": 0},
         {"judge_max_output_tokens": 0},
+        {"generation_prompt_version": "pace-v3"},
     ],
 )
 def test_unsupported_spec_rejected_before_any_artifact(tmp_path, stub, overrides) -> None:

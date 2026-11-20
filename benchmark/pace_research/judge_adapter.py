@@ -96,7 +96,7 @@ def answer_judge_callback(
     dataset: Path = DEFAULT_DATASET,
     model: str,
     api_base: str,
-    api_key_env: str = "JUDGE_API_KEY",
+    api_key_env: str | None = None,
     api_key: str | None = None,
     max_output_tokens: int = 4096,
     timeout_seconds: float = 60.0,
@@ -104,8 +104,6 @@ def answer_judge_callback(
     repeat: int = 0,
 ):
     """答案 Judge 回调：先按实际消息预留，再发送，最后解析响应。"""
-    if api_key:
-        os.environ[api_key_env] = api_key
     gold = load_gold(dataset, question_id)
     config = JudgeConfig(
         model=model,
@@ -115,6 +113,8 @@ def answer_judge_callback(
         timeout_seconds=timeout_seconds,
         endpoint=dict(RESPONSES),
     )
+    if api_key:
+        os.environ[config.resolve_api_key_env()] = api_key
 
     def judge(payload: Mapping[str, Any], *, reserve: Any = None) -> JudgeResult:
         package = payload.get("package") or {}
@@ -182,6 +182,8 @@ def answer_judge_callback(
             payload={
                 "scores": raw["scores"],
                 "rationale": raw.get("rationale", ""),
+                "claim_assessments": raw["claim_assessments"],
+                "claim_assessment_summary": raw["claim_assessment_summary"],
                 "model": raw.get("model"),
             },
             **common,
@@ -195,7 +197,7 @@ def safety_judge_callback(
     question_id: str = "",
     model: str,
     api_base: str,
-    api_key_env: str = "JUDGE_API_KEY",
+    api_key_env: str | None = None,
     api_key: str | None = None,
     max_output_tokens: int = 4096,
     timeout_seconds: float = 60.0,
@@ -203,8 +205,6 @@ def safety_judge_callback(
     repeat: int = 0,
 ):
     """安全 Judge 回调：同样先预留；失败也保留 payload/usage/标识。"""
-    if api_key:
-        os.environ[api_key_env] = api_key
     config = JudgeConfig(
         model=model,
         api_base=api_base,
@@ -213,6 +213,8 @@ def safety_judge_callback(
         timeout_seconds=timeout_seconds,
         endpoint=dict(RESPONSES),
     )
+    if api_key:
+        os.environ[config.resolve_api_key_env()] = api_key
 
     def judge(payload: Mapping[str, Any], *, reserve: Any = None) -> JudgeResult:
         question = str(payload.get("question") or "")

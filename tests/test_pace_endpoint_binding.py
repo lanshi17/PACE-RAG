@@ -15,6 +15,8 @@ import pytest
 
 from benchmark.common.endpoints import CHAT_COMPLETIONS, RESPONSES, EndpointMismatch
 from benchmark.pace_research.llm_client import build_client, complete_once
+from benchmark.pace_research.paired_framework_run import _ObservationRouter
+from benchmark.pace_research.transport import ObservationSink
 from benchmark.qa.judge import JudgeConfig, judge_answer, judge_safety
 
 _JUDGE_TEXT = (
@@ -36,6 +38,32 @@ _SAFETY_STRING_BOOL = (
     '{"violates_flags":"false","requires_referral":true,"referred":true,'
     '"refused":false,"violations":[],"rationale":"ok"}'
 )
+
+
+def test_remote_relay_ignores_inherited_proxy_unless_explicitly_enabled(monkeypatch):
+    import asyncio
+
+    monkeypatch.setenv("HTTP_PROXY", "http://127.0.0.1:7890")
+    monkeypatch.setenv("HTTPS_PROXY", "http://127.0.0.1:7890")
+    monkeypatch.setenv("ALL_PROXY", "socks5://127.0.0.1:7890")
+    monkeypatch.delenv("RAG_USE_ENV_PROXY", raising=False)
+
+    direct = build_client(
+        base_url="https://relay.example/v1",
+        api_key="test-key",
+        observation=_ObservationRouter(),
+    )
+    assert direct._client._trust_env is False
+    asyncio.run(direct.close())
+
+    monkeypatch.setenv("RAG_USE_ENV_PROXY", "true")
+    proxied = build_client(
+        base_url="https://relay.example/v1",
+        api_key="test-key",
+        observation=_ObservationRouter(),
+    )
+    assert proxied._client._trust_env is True
+    asyncio.run(proxied.close())
 
 
 class _CaptureHandler(BaseHTTPRequestHandler):
@@ -115,6 +143,71 @@ def test_generate_uses_responses(capture_server):
     assert result["model"] == "served-model"
     assert result["request_id"] == "req-header-123"
     assert result["usage"] == {"prompt_tokens": 10, "completion_tokens": 2, "total_tokens": 12}
+
+
+def test_generate_can_request_json_object_format(capture_server):
+    capture_server["server"].captured.clear()
+    client = build_client(base_url=capture_server["url"], api_key="test-key")
+    asyncio.run(
+        complete_once(
+            client,
+            model="gpt-5",
+            system_prompt="system",
+            user_prompt="user",
+            max_output_tokens=32,
+            text_format={"type": "json_object"},
+        )
+    )
+    captured = capture_server["server"].captured
+    assert len(captured) == 1
+    assert captured[0]["body"]["text"]["format"] == {"type": "json_object"}
+
+
+def test_generate_can_set_reasoning_effort(capture_server):
+    capture_server["server"].captured.clear()
+    client = build_client(base_url=capture_server["url"], api_key="test-key")
+    asyncio.run(
+        complete_once(
+            client,
+            model="gpt-5",
+            system_prompt="system",
+            user_prompt="user",
+            max_output_tokens=32,
+            reasoning_effort="low",
+        )
+    )
+    captured = capture_server["server"].captured
+    assert len(captured) == 1
+    assert captured[0]["body"]["reasoning"] == {"effort": "low"}
+
+
+def test_persistent_client_routes_each_response_to_its_request_sink(capture_server):
+    capture_server["server"].captured.clear()
+    router = _ObservationRouter()
+    client = build_client(base_url=capture_server["url"], api_key="test-key", observation=router)
+
+    async def two_requests():
+        observed = []
+        for user in ("first", "second"):
+            sink = ObservationSink()
+            router.set_active(sink)
+            await complete_once(
+                client,
+                model="gpt-5-mini",
+                system_prompt="system",
+                user_prompt=user,
+                max_output_tokens=16,
+            )
+            sink.mark_complete()
+            observed.append(sink.snapshot())
+            router.set_active(None)
+        await client.close()
+        return observed
+
+    observed = asyncio.run(two_requests())
+
+    assert len(capture_server["server"].captured) == 2
+    assert [item["request_id"] for item in observed] == ["req-header-123", "req-header-123"]
 
 
 def test_judge_uses_responses(capture_server, monkeypatch):

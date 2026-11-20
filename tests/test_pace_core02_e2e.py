@@ -7,6 +7,7 @@ import json
 import pytest
 
 from benchmark.pace_research import pace_core02_e2e as e2e
+from benchmark.pace_research.judge_adapter import DEFAULT_DATASET, load_gold
 
 
 @pytest.fixture(scope="module")
@@ -22,6 +23,11 @@ def test_normal_unit_is_completed_with_real_backref(scenarios) -> None:
     result = scenarios["normal"]
     unit = result["units"][0]
     assert unit["status"] == "completed"
+    assessments = unit["answer_judge"]["payload"]["claim_assessments"]
+    expected_claims = len(load_gold(DEFAULT_DATASET, unit["question_id"])["must_have_statements"])
+    assert len(assessments) == expected_claims
+    assert unit["answer_judge"]["payload"]["claim_assessment_summary"]["n_must_have"] == expected_claims
+    assert all(item["verdict"] == "cannot_determine" for item in assessments)
     assert unit["citation"]["status"] == "mapped"
     assert unit["citation"]["semantic_support"] == "unverified"
     assert unit["version"]["temporary_verified"] is False

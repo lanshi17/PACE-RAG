@@ -65,14 +65,22 @@ CONFIG_VERSION = "pace-joint-selection-20261029-v2"
 
 @lru_cache(maxsize=1)
 def _encoder() -> Any:
-    import tiktoken
-
+    try:
+        import tiktoken
+    except ModuleNotFoundError:
+        # ``tiktoken`` is an optional runtime dependency for local, offline
+        # selector tests.  Keep the selector usable without it while callers
+        # that perform cost accounting can still install the exact tokenizer.
+        return None
     return tiktoken.get_encoding("o200k_base")
 
 
 def count_text_tokens(text: str) -> int:
     """默认 token 计数器（o200k_base）；可由调用方注入替代。"""
-    return len(_encoder().encode(text))
+    encoder = _encoder()
+    if encoder is None:
+        return max(1, (len(str(text)) + 3) // 4)
+    return len(encoder.encode(text))
 
 
 # ── 版本 / 候选 ─────────────────────────────────────────────────────────────
@@ -201,6 +209,7 @@ class JointSelectionConfig:
     missing_role_penalty: float = 100.0
     missing_comparison_penalty: float = 100.0
     exact_limit: int = 16
+    stop_on_nonpositive: bool = True
     version: str = CONFIG_VERSION
 
     def __post_init__(self) -> None:
@@ -227,6 +236,7 @@ class JointSelectionConfig:
             "missing_role_penalty": self.missing_role_penalty,
             "missing_comparison_penalty": self.missing_comparison_penalty,
             "exact_limit": self.exact_limit,
+            "stop_on_nonpositive": self.stop_on_nonpositive,
         }
 
 
@@ -361,6 +371,10 @@ def candidate_bucket(
         return EvidenceBucket.APPLICABILITY_UNKNOWN
     if candidate.version.direct_support_blocked:
         return EvidenceBucket.COMPARATIVE
+    # 文本质量策略可显式把疑似纯参考文献片段降为 background；保留候选
+    # 便于审计，且不把“文献页”误当成能直接支持命题的正文证据。
+    if bool(candidate.metadata.get("reference_only")):
+        return EvidenceBucket.BACKGROUND
     if candidate.anchor_valid and bool(candidate.roles & required_roles):
         return EvidenceBucket.PRIMARY_SUPPORT
     return EvidenceBucket.BACKGROUND
@@ -662,9 +676,9 @@ def select_joint(
                 best_gain = gain
         if best is None:
             break
-        # 边际收益非正时不强行填满：空集在可行域内且 F 已含惩罚项，
-        # 非正增量意味着加入该候选不能改进目标（与穷举的并列规则一致）。
-        if best_gain <= 0:
+        # 默认允许空集胜出；实验配置可在硬预算内继续填充，以衡量
+        # “上下文覆盖优先于目标函数净增益”的候选保留策略。
+        if best_gain <= 0 and cfg.stop_on_nonpositive:
             break
         step += 1
         selected.append(best)

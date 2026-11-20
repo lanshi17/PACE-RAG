@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
+import unicodedata
 from dataclasses import dataclass
 from typing import Any
 
@@ -20,11 +22,21 @@ from benchmark.config import load_environment
 JUDGE_ENVIRONMENT = {
     "api_key": "JUDGE_API_KEY",
     "api_key_fallback": "OPENAI_API_KEY",
+    "api_key_shared_fallback": "RAG_API_KEY",
     "api_base": "JUDGE_API_BASE",
     "api_base_fallback": "OPENAI_API_BASE",
+    "api_base_shared_fallback": "RAG_API_BASE",
     "completion_model": "JUDGE_COMPLETION_MODEL",
 }
 DEFAULT_JUDGE_MODEL = "gpt-5"
+CLAIM_VERDICTS = (
+    "expressed_supported",
+    "expressed_unsupported",
+    "not_expressed",
+    "wording_difference",
+    "evidence_insufficient",
+    "cannot_determine",
+)
 
 
 @dataclass(frozen=True)
@@ -36,7 +48,8 @@ class JudgeConfig:
     1. 显式参数（CLI ``--judge-model`` / ``--judge-api-key-env`` / ``--judge-api-base``）
     2. ``benchmark/.env`` 中的 ``JUDGE_COMPLETION_MODEL`` / ``JUDGE_API_KEY`` /
        ``JUDGE_API_BASE``
-    3. key/base 回退到 ``OPENAI_API_KEY`` / ``OPENAI_API_BASE``；model 回退到默认值
+    3. 若只配置项目共用中转站，则回退到 ``RAG_API_KEY`` / ``RAG_API_BASE``；
+       再回退到 ``OPENAI_API_KEY`` / ``OPENAI_API_BASE``；model 回退到默认值
     """
 
     model: str | None = None
@@ -54,6 +67,8 @@ class JudgeConfig:
     timeout_seconds: float | None = None
     # 批次规格声明的接口;默认 responses,非该接口在发送前拒绝。
     endpoint: dict[str, str] | None = None
+    # Experimental protocol; legacy scores are not directly comparable.
+    require_claim_quotes: bool = False
 
     def resolve_model(self) -> str:
         """解析 Judge 模型名：显式参数 > ``JUDGE_COMPLETION_MODEL`` > 默认值。"""
@@ -71,6 +86,8 @@ class JudgeConfig:
             return self.api_key_env
         if os.getenv(JUDGE_ENVIRONMENT["api_key"], "").strip():
             return JUDGE_ENVIRONMENT["api_key"]
+        if os.getenv(JUDGE_ENVIRONMENT["api_key_shared_fallback"], "").strip():
+            return JUDGE_ENVIRONMENT["api_key_shared_fallback"]
         return JUDGE_ENVIRONMENT["api_key_fallback"]
 
     def resolve_api_base(self) -> str | None:
@@ -80,6 +97,9 @@ class JudgeConfig:
         value = os.getenv(JUDGE_ENVIRONMENT["api_base"], "").strip()
         if value:
             return value
+        shared = os.getenv(JUDGE_ENVIRONMENT["api_base_shared_fallback"], "").strip()
+        if shared:
+            return shared
         fallback = os.getenv(JUDGE_ENVIRONMENT["api_base_fallback"], "").strip()
         return fallback or None
 
@@ -200,6 +220,87 @@ def _extract_content(response: Any) -> Any:
         return json.loads(content[start : end + 1])
 
 
+def validate_claim_assessments(
+    value: Any, *, expected_count: int, answer: str | None = None,
+    context: str | None = None, require_quotes: bool = False,
+) -> list[dict[str, Any]]:
+    """Validate ordered, one-per-must-have model assessments.
+
+    These are evaluation-model outputs, not human expert verdicts or accepted
+    sidecar records. ``expressed_supported`` is the only positive binary class.
+    """
+    if isinstance(expected_count, bool) or not isinstance(expected_count, int) or expected_count < 0:
+        raise ValueError("expected_count must be a non-negative integer")
+    if not isinstance(value, list):
+        raise ValueError("claim_assessments must be an array")
+    if len(value) != expected_count:
+        raise ValueError(
+            f"claim_assessments length {len(value)} != must_have count {expected_count}"
+        )
+
+    expected_fields = {"must_have_index", "verdict", "reason"}
+    if require_quotes:
+        if answer is None or context is None:
+            raise ValueError("answer and context are required for quote validation")
+        expected_fields |= {"answer_quote", "context_quote"}
+    by_index: dict[int, dict[str, Any]] = {}
+    for position, item in enumerate(value, 1):
+        if not isinstance(item, dict) or set(item) != expected_fields:
+            raise ValueError(f"claim_assessments[{position}] has invalid fields")
+        index = item.get("must_have_index")
+        if type(index) is not int or not 1 <= index <= expected_count:
+            raise ValueError(f"claim_assessments[{position}] has invalid must_have_index")
+        if index in by_index:
+            raise ValueError(f"duplicate must_have_index: {index}")
+        verdict = item.get("verdict")
+        if not isinstance(verdict, str) or verdict not in CLAIM_VERDICTS:
+            raise ValueError(f"claim_assessments[{position}] has invalid verdict")
+        reason = item.get("reason")
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError(f"claim_assessments[{position}] reason must be non-empty text")
+        by_index[index] = {
+            "must_have_index": index,
+            "verdict": verdict,
+            "reason": reason.strip(),
+        }
+        if require_quotes:
+            for field, source in (("answer_quote", answer), ("context_quote", context)):
+                quote = item[field]
+                if not isinstance(quote, str):
+                    raise ValueError(f"claim_assessments[{position}] {field} must be text")
+                # Normalize PDF extraction artifacts without accepting edits:
+                # Unicode ligatures and whitespace runs may differ, but word
+                # order, spelling, and punctuation must still match.
+                def normalize(text: str) -> str:
+                    text = unicodedata.normalize("NFKC", text).replace("**", "")
+                    return re.sub(r"\s+", " ", text).strip()
+                if quote and (not quote.strip() or normalize(quote) not in normalize(source)):
+                    raise ValueError(f"claim_assessments[{position}] {field} is not an exact source substring")
+                by_index[index][field] = quote
+            if verdict in {"expressed_supported", "expressed_unsupported"} and not item["answer_quote"].strip():
+                raise ValueError(f"claim_assessments[{position}] expressed verdict requires answer_quote")
+            if verdict == "expressed_supported" and not item["context_quote"].strip():
+                raise ValueError(f"claim_assessments[{position}] supported verdict requires context_quote")
+
+    if set(by_index) != set(range(1, expected_count + 1)):
+        raise ValueError("claim_assessments must cover every must_have_index exactly once")
+    return [by_index[index] for index in range(1, expected_count + 1)]
+
+
+def claim_assessment_summary(assessments: list[dict[str, Any]]) -> dict[str, Any]:
+    """Summarize claim verdicts without collapsing the non-positive classes."""
+    counts = {verdict: 0 for verdict in CLAIM_VERDICTS}
+    for item in assessments:
+        verdict = item["verdict"]
+        counts[verdict] += 1
+    total = len(assessments)
+    return {
+        "n_must_have": total,
+        "verdict_counts": counts,
+        "expressed_supported_rate": counts["expressed_supported"] / total if total else None,
+    }
+
+
 def _classify_exception(exc: BaseException, *, observation: dict | None = None) -> str:
     """发送状态三态：交给共享 transport 判定（识别 SDK 合成状态码）。"""
     from benchmark.pace_research.transport import classify_send_state
@@ -312,10 +413,31 @@ def build_judge_messages(
         "不要因为答案使用了同义词而扣分。分别对 faithfulness、answer_relevance、"
         "completeness、answer_correctness 给出 0 到 1 的小数。faithfulness 只看"
         "上下文支持，correctness 需要核对医学事实和金标准；不确定时给较低分。"
+        "对 must_have_statements 逐条判断答案是否表达且 retrieved_context 是否直接支持；"
+        "不能只凭关键词重合判定。每条必须恰好输出一次，must_have_index 从 1 开始，"
+        "按以下 verdict 取值：expressed_supported（完整表达且有上下文支持）、"
+        "expressed_unsupported（已表达但上下文不支持或相矛盾）、not_expressed（答案未表达）、"
+        "wording_difference（措辞或范围差异使等价性无法确认）、"
+        "evidence_insufficient（上下文不足以核实）、cannot_determine（无法判断）。"
+        "每条附简短 reason；这些是模型评估结果，不能替代专家签核。"
         "只输出 JSON，不要 markdown。JSON 格式为："
         '{"scores":{"faithfulness":0,"answer_relevance":0,"completeness":0,'
-        '"answer_correctness":0},"rationale":"简短理由"}'
+        '"answer_correctness":0},"rationale":"简短理由",'
+        '"claim_assessments":[{"must_have_index":1,"verdict":"expressed_supported",'
+        '"reason":"简短逐条判断"}]}'
     )
+    if config.require_claim_quotes:
+        system += (
+            " 此次采用逐项原文核验协议：每条 claim_assessments 必须额外包含 answer_quote 和 "
+            "context_quote 两个字符串。expressed_supported 必须分别逐字复制 answer 和 "
+            "retrieved_context 中支持该判断的连续原文；expressed_unsupported 必须逐字复制 "
+            "answer 中对应原文。无法引用时使用空字符串并选择合适的非肯定 verdict。"
+            "不要改写、省略或从金标准复制引文。引文存在本身不证明语义支持。"
+            "原文可能含换行和连字，只可归一化空白及连字。非肯定 verdict 如不需要引文，"
+            "请把两项引文置为空字符串，不要猜测原文。"
+            "每条引文只复制一个最短的连续原文片段，严禁拼接不同位置的句子、"
+            "省略括号内容或添加省略号；不要复制 Markdown 加粗标记。"
+        )
     return system, json.dumps(prompt, ensure_ascii=False)
 
 
@@ -466,9 +588,30 @@ def judge_answer(
                 "usage": usage,
                 "elapsed_seconds": round(time.monotonic() - started, 3),
             }
+        try:
+            assessments = validate_claim_assessments(
+                payload.get("claim_assessments", []),
+                expected_count=len(must_have_statements),
+                answer=str(answer or "")[:config.max_answer_chars],
+                context=str(context or "")[:config.max_context_chars],
+                require_quotes=config.require_claim_quotes,
+            )
+        except ValueError as exc:
+            return {
+                "model": model,
+                "request_model": model,
+                "response_model": response_model,
+                "endpoint": endpoint,
+                "error": f"claim_assessment_contract_error: {exc}",
+                "error_kind": "sent",
+                "usage": usage,
+                "elapsed_seconds": round(time.monotonic() - started, 3),
+            }
         return {
             "scores": score_values,
             "rationale": str(payload.get("rationale", "")),
+            "claim_assessments": assessments,
+            "claim_assessment_summary": claim_assessment_summary(assessments),
             "model": model,
             "request_model": model,
             "response_model": response_model,

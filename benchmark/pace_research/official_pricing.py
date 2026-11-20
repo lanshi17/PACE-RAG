@@ -13,7 +13,7 @@ from __future__ import annotations
 from typing import Any
 
 OFFICIAL_TIER = "Standard"
-OFFICIAL_QUERIED_AT = "2026-10-26"
+OFFICIAL_QUERIED_AT = "2026-11-15"
 COST_LABEL = "按 OpenAI 官方价折算成本"
 UPPER_BOUND_LABEL = "按 OpenAI 官方价折算成本（未扣缓存折扣的估算上界）"
 UNKNOWN_LABEL = "费用未知"
@@ -32,10 +32,22 @@ OFFICIAL_PRICING: dict[str, dict[str, Any]] = {
         "output": 10.0,
         "url": "https://developers.openai.com/api/docs/models/gpt-5",
     },
-    # gpt-6-luna:stable is intentionally recorded as unresolved.  No official
-    # OpenAI model/price page or production route is present in this repo;
-    # keeping the identity here makes offline specs auditable without
-    # inventing a price.
+    "gpt-4.1-mini": {
+        "input": 0.4,
+        "cached_input": 0.1,
+        "output": 1.6,
+        "url": "https://developers.openai.com/api/docs/models/gpt-4.1-mini",
+        "documentation_status": "Deprecated",
+        "default_snapshot": "gpt-4.1-mini-2025-04-14",
+    },
+    "gpt-4o-mini": {
+        "input": 0.15,
+        "cached_input": 0.075,
+        "output": 0.6,
+        "url": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+    },
+    # This gateway alias has an unresolved route/channel binding. Its `:stable`
+    # suffix is not the official gpt-6-luna model ID; do not equate them.
     "gpt-6-luna:stable": {
         "input": None,
         "cached_input": None,
@@ -59,13 +71,26 @@ MODEL_REGISTRY: dict[str, dict[str, Any]] = {
         "provider": "openai",
         "endpoint": {"method": "POST", "path": "/v1/responses"},
     },
+    "gpt-4.1-mini": {
+        "status": "deprecated_but_listed",
+        "provider": "openai",
+        "endpoint": {"method": "POST", "path": "/v1/responses"},
+        "documentation_status": "Deprecated",
+        "default_snapshot": "gpt-4.1-mini-2025-04-14",
+        "deprecation_note": "Listed by both Linxi tokens on 2026-11-14; official OpenAI docs mark this model Deprecated.",
+    },
+    "gpt-4o-mini": {
+        "status": "production_registered",
+        "provider": "openai",
+        "endpoint": {"method": "POST", "path": "/v1/responses"},
+    },
     "gpt-6-luna:stable": {
         "status": "identified_unresolved",
         "provider": None,
         "endpoint": {"method": "POST", "path": "/v1/responses"},
         "route": None,
         "credential_env": None,
-        "blocking_reason": "provider/route/credential_env/official pricing are not registered",
+        "blocking_reason": "gateway alias/channel/route/credential_env binding is unresolved",
     },
 }
 
@@ -92,6 +117,11 @@ def price_source_payload() -> dict[str, Any]:
                 "cached_input": info["cached_input"],
                 "output": info["output"],
                 "url": info["url"],
+                **{
+                    key: info[key]
+                    for key in ("documentation_status", "default_snapshot")
+                    if key in info
+                },
             }
             for name, info in OFFICIAL_PRICING.items()
         },
