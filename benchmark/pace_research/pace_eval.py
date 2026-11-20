@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 from zoneinfo import ZoneInfo
 
 REPO = Path(__file__).resolve().parents[2]
@@ -186,9 +186,13 @@ def build_candidates(
     anchor_text: Mapping[int, str],
     metadata: Any | None = None,
     anchor_quality_policy: str = "allow",
+    role_rule: Callable[[str], frozenset[EvidenceRole]] | None = None,
 ) -> list[JointCandidate]:
     if anchor_quality_policy not in {"allow", "background_reference_only"}:
         raise ValueError(f"未知 anchor_quality_policy: {anchor_quality_policy!r}")
+    # Historical replays pass the rule that was frozen with their batch; live
+    # runs keep the current development rule.
+    resolve_roles = role_rule or source_roles
     query = parse_query_conditions(str(question.get("question", "")))
     total = max(len(pool), 1)
     rows: list[JointCandidate] = []
@@ -197,7 +201,7 @@ def build_candidates(
         text = anchor_text.get(anchor_id, "")
         verdict = classify_text(text, query) if text.strip() else Applicability.UNKNOWN
         source_id = str(row.get("source_id") or "?")
-        roles = source_roles(source_id)
+        roles = resolve_roles(source_id)
         role_status = "unreviewed_dev_rule"
         version = EvidenceVersion(relation_known=False)
         comparison_key = None

@@ -388,6 +388,21 @@ def _validate_safety_payload(payload: Any) -> dict[str, Any]:
     }
 
 
+# Frozen before the claim-assessment protocol was introduced.  Historical
+# batches reserve against this exact prompt text, so replaying their ledgers
+# must use it; using the current prompt would silently report a mismatch for
+# every past request.
+JUDGE_LEGACY_SYSTEM_PROMPT = (
+    "你是产前超声医学 RAG 评测员。请只根据给定问题、检索上下文和金标准评分，"
+    "不要因为答案使用了同义词而扣分。分别对 faithfulness、answer_relevance、"
+    "completeness、answer_correctness 给出 0 到 1 的小数。faithfulness 只看"
+    "上下文支持，correctness 需要核对医学事实和金标准；不确定时给较低分。"
+    "只输出 JSON，不要 markdown。JSON 格式为："
+    '{"scores":{"faithfulness":0,"answer_relevance":0,"completeness":0,'
+    '"answer_correctness":0},"rationale":"简短理由"}'
+)
+
+
 def build_judge_messages(
     *,
     question: str,
@@ -396,10 +411,13 @@ def build_judge_messages(
     gold_answer: str,
     must_have_statements: list[str],
     config: JudgeConfig,
+    historical: bool = False,
 ) -> tuple[str, str]:
     """构造 Judge 实际发送的 (system, user) 文本;账本可直接按此内容预留。
 
     与实际请求使用同一构造,保证预留 token 上界与真实请求一致。
+    ``historical=True`` 使用封存批次当时冻结的 system prompt，供离线账本
+    对账；它不改变任何新请求。
     """
     prompt = {
         "question": _clip(question, 4000),
@@ -426,7 +444,9 @@ def build_judge_messages(
         '"claim_assessments":[{"must_have_index":1,"verdict":"expressed_supported",'
         '"reason":"简短逐条判断"}]}'
     )
-    if config.require_claim_quotes:
+    if historical:
+        system = JUDGE_LEGACY_SYSTEM_PROMPT
+    elif config.require_claim_quotes:
         system += (
             " 此次采用逐项原文核验协议：每条 claim_assessments 必须额外包含 answer_quote 和 "
             "context_quote 两个字符串。expressed_supported 必须分别逐字复制 answer 和 "

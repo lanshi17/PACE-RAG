@@ -165,6 +165,71 @@ def required_roles_for(question: Mapping[str, Any]) -> frozenset[EvidenceRole]:
     return frozenset(roles)
 
 
+# ── Frozen EVAL-04 / v3 replay rules ──────────────────────────────────────
+# The EVAL-04 offline baseline and every ledger sealed before 2026-11-13 were
+# produced under ``pace-dev-role-template-20261028-v1``.  Historical audits
+# must replay with those rules; using the live rule set reports a mismatch for
+# every historical unit and makes the sealed batches unauditable.
+FROZEN_V1_ROLE_RULE_VERSION = "pace-dev-role-template-20261028-v1"
+_FROZEN_V1_OBSERVATION_SOURCE_HINTS = tuple(
+    hint for hint in _OBSERVATION_SOURCE_HINTS if hint not in {"pmc-", "pubmed-"}
+)
+_FROZEN_V1_GUIDELINE_QUESTION_HINTS = (
+    "guideline",
+    "recommend",
+    "should",
+    "screening",
+    "management",
+    "protocol",
+    "surveillance",
+    "diagnosis",
+    "risk",
+    "measurement",
+    "standard",
+    "criteria",
+    "definition",
+    "follow-up",
+)
+_FROZEN_V1_OBSERVATION_QUESTION_TYPES = {
+    "measurement_standard",
+    "structural_anomaly",
+    "plane_identification",
+    "differential_diagnosis",
+    "genetic_counseling",
+}
+
+
+def source_roles_frozen_v1(source_id: str) -> frozenset[EvidenceRole]:
+    """Source-role rule as frozen in ``pace-dev-role-template-20261028-v1``."""
+    text = _norm(source_id)
+    roles: set[EvidenceRole] = set()
+    if any(h in text for h in _GUIDELINE_SOURCE_HINTS):
+        roles.add(EvidenceRole.GUIDELINE)
+    if any(h in text for h in _FROZEN_V1_OBSERVATION_SOURCE_HINTS):
+        roles.add(EvidenceRole.OBSERVATION)
+    if not roles:
+        roles.add(EvidenceRole.BACKGROUND)
+    return frozenset(roles)
+
+
+def required_roles_for_frozen_v1(question: Mapping[str, Any]) -> frozenset[EvidenceRole]:
+    """Question-role rule as frozen in ``pace-dev-role-template-20261028-v1``."""
+    text = _norm(question.get("question", ""))
+    qtype = _norm(question.get("question_type", ""))
+    roles: set[EvidenceRole] = set()
+    if qtype in {"cross_guideline", "measurement_standard"} or any(
+        h in text for h in _FROZEN_V1_GUIDELINE_QUESTION_HINTS
+    ):
+        roles.add(EvidenceRole.GUIDELINE)
+    if qtype in _FROZEN_V1_OBSERVATION_QUESTION_TYPES or any(
+        h in text for h in _OBSERVATION_QUESTION_HINTS
+    ):
+        roles.add(EvidenceRole.OBSERVATION)
+    if not roles:
+        roles.add(EvidenceRole.GUIDELINE)
+    return frozenset(roles)
+
+
 def comparison_requested(question: Mapping[str, Any]) -> bool:
     text = " " + _norm(question.get("question", "")) + " "
     qtype = _norm(question.get("question_type", ""))

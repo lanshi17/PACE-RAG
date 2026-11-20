@@ -741,7 +741,11 @@ def rebuild_offline(protocol: Mapping[str, Any]) -> dict[str, Any]:
     """用显式 ROStore 重建 150 条上下文（不调用会默认构造 EvidenceStore 的 metadata_run）。"""
     from collections import Counter
 
-    from benchmark.pace_research.pace_offline import comparison_requested, required_roles_for
+    from benchmark.pace_research.pace_offline import (
+        comparison_requested,
+        required_roles_for_frozen_v1,
+        source_roles_frozen_v1,
+    )
     from benchmark.pace_research.pace_metadata_rerun import (
         DEFAULT_DATASET, DEFAULT_POOL_CACHE, DEFAULT_SNAPSHOT, K, MAX_PER_SOURCE, MMR_LAMBDA, TOKEN_BUDGET,
     )
@@ -777,11 +781,14 @@ def rebuild_offline(protocol: Mapping[str, Any]) -> dict[str, Any]:
         question = questions[qid]
         fused, sources = fuse_row(rows[qid])
         pool = eligible_pool(fused, inputs.vectors, sources)
-        candidates = build_candidates(question, pool=pool, anchor_text=inputs.anchor_text, metadata=metadata)
+        candidates = build_candidates(
+            question, pool=pool, anchor_text=inputs.anchor_text, metadata=metadata,
+            role_rule=source_roles_frozen_v1,
+        )
         group_id = metadata.comparison_group_for_question(qid)
         for arm in protocol["fixed_inputs"]["arms"]:
             selection, _meta = select_for_arm(
-                arm, candidates, required_roles=required_roles_for(question), vectors=inputs.vectors,
+                arm, candidates, required_roles=required_roles_for_frozen_v1(question), vectors=inputs.vectors,
                 comparison_requested_flag=comparison_requested(question) or bool(group_id),
                 comparison_requirement=comparison_requirements.get(group_id),
                 k=K, token_budget=TOKEN_BUDGET, max_per_source=MAX_PER_SOURCE, mmr_lambda=MMR_LAMBDA)
@@ -1341,7 +1348,10 @@ def _reconstruct_messages(unit: Mapping[str, Any], kind: str) -> tuple[str, str]
     if not items or not question:
         return None
     if kind == "generate":
-        from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT
+        # EVAL-04 and LIVE-02 were generated under the v1 prompt; the
+        # production default moved to v2 afterwards, so the sealed ledgers must
+        # be replayed with the prompt that actually produced them.
+        from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V1 as HISTORICAL_PROMPT
 
         labels = {"Applicable": "适用", "Unknown": "未知", "Inapplicable": "不适用"}
         lines = []
@@ -1368,7 +1378,7 @@ def _reconstruct_messages(unit: Mapping[str, Any], kind: str) -> tuple[str, str]
                 f"{str(it.get('text') or '').strip()}"
             )
         block = "\n\n".join(lines) if lines else "（无可用证据片段）"
-        return (PACE_SYSTEM_PROMPT, f"临床问题：{question}\n\n证据片段：\n{block}")
+        return (HISTORICAL_PROMPT, f"临床问题：{question}\n\n证据片段：\n{block}")
     if kind == "judge_answer":
         context = "\n\n".join(
             f"[E{it.get('index')}] (来源:{it.get('source_id')}) {it.get('text')}" for it in items
@@ -1379,7 +1389,8 @@ def _reconstruct_messages(unit: Mapping[str, Any], kind: str) -> tuple[str, str]
                              endpoint={"method": "POST", "path": "/v1/responses"})
         return build_judge_messages(question=str(question), answer=str(unit.get("answer") or ""),
                                     context=context, gold_answer=gold["gold_answer"],
-                                    must_have_statements=gold["must_have_statements"], config=config)
+                                    must_have_statements=gold["must_have_statements"], config=config,
+                                    historical=True)
     return None
 
 
