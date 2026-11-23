@@ -9,9 +9,11 @@
 - retrieval: BM25 召回通道（主文档 §5.1；各通道只输出排名，由上层 RRF 合并）。
 - conditions: chunk 级条件抽取、GaWindow 窗口、三值分类与 B1 显式过滤
   （主文档 §4.1/§4.2/§5.1；batch 文档 §5.4 的条件抽取项）。
+- service: 知识库服务契约与 search/verify/read 实现；可选 HTTP 传输适配器。
 
-本包刻意不依赖 benchmark.*：评测适配在 benchmark/baseline/prenatal_rag_client/
-另行接入，包本身保持可独立发布与复现。
+本包刻意不依赖 benchmark.*、ReMe 或模型/网络客户端：评测适配在
+benchmark/baseline/prenatal_rag_client/ 另行接入，ReMe 侧适配在
+reme_pace_adapter/。包本身保持可独立发布与复现。
 """
 
 from __future__ import annotations

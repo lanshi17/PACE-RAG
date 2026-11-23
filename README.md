@@ -31,19 +31,27 @@ R2 构建入口：[先例矩阵](docs/2026-10-13/r2-prior-art-matrix.md)、
    chunk 级条件抽取后，按题目查询条件丢弃明确 Inapplicable 的上下文（B1 显式过滤）；
    生成器使用 `[E1..En]` 编号证据与来源标识，并对版本引用做零 token 的一致性核验。
 
-ReMe 集成入口：[`prenatal_rag/evidence/reme_plus_pipeline.py`](prenatal_rag/evidence/reme_plus_pipeline.py)。
-它把 ReMe 作为持久化记忆与检索服务，在答案生成前增加加权分面检索、候选去重、来源身份门禁、
-证据预算、来源回指、缺口合同和降级 trace；默认保留 ReMe 原生上下文，支持 ReMe HTTP 与 Python SDK。
-宿主可在生成失败或输出截断时调用 `ReMePlusPipelineResult.finalize_with_fallback()`，传入提供商的 `finish_reason`，以触发抽取式引用回答和严格门禁；缺少结束状态时，门禁无法识别看似完整但实际截断的文本。
-配对评测支持 protocol 级 `request_interval_seconds`，可降低中转站请求速率；当前默认值为 5 秒（`.env` 可覆盖）。
-部署时可在 `benchmark/.env` 设置 `RAG_REQUEST_INTERVAL_SECONDS`，示例配置已同步。
+ReMe 是问答框架，PACE 是知识库服务。ReMe 侧适配层在
+[`reme_pace_adapter/`](reme_pace_adapter/)，通过 `search` / `verify` / `read`
+调用 [`prenatal_rag/service/`](prenatal_rag/service/)；PACE 核心不 import ReMe、
+不调用模型，也不读取 ReMe workspace。适配层保留 ReMe 的原生记忆/候选合并、
+生成提示与发布决策；PACE 只返回带锚点、适用性、版本和覆盖缺口的证据包。
 
 ```python
-result = pipeline.run(question)
-system, user = result.generation_messages()
-model_result = await generator(system, user)  # 宿主提供 text 和 finish_reason
-published = result.finalize_with_fallback(model_result.text, finish_reason=model_result.finish_reason)
+from prenatal_rag.service import SearchRequest
+from reme_pace_adapter import InProcessPaceKbClient, run_qa
+
+client = InProcessPaceKbClient(store)
+result = run_qa(
+    client,
+    SearchRequest(question=question, k=16, token_budget=8192),
+    generate=lambda system, user: model.generate(system, user),
+)
+published = result.published  # PACE verify 的引用/版本/安全裁决
 ```
+旧的 ReMe+ 原生上下文编排仍保留在适配层，可用 `PaceKbSearchBackend` 把 PACE
+证据接入 `ReMePlusPipeline`；`finalize_with_fallback()` 继续用于生成失败或截断时的
+抽取式引用降级。
 分面缺口时还可对已命中文档执行有界 `traverse/read` 邻域补证，并对补充长片段自适应分片；
 长原生片段按句段切分，在预算内保留每个原生锚点的可回指片段，并给定向查询预留候选名额。配对评测晋升门禁位于
 [`benchmark/pace_research/reme_plus_promotion_gate.py`](benchmark/pace_research/reme_plus_promotion_gate.py)。
@@ -51,6 +59,10 @@ published = result.finalize_with_fallback(model_result.text, finish_reason=model
 实现迭代与预算封存见 [`docs/2026-11-16/reme-plus-iteration.md`](docs/2026-11-16/reme-plus-iteration.md)，
 查询规划、局部主题上下文、数值阈值分片与预算装包的分片上限扫掠和通用探针记录见
 [`docs/2026-11-16/reme-plus-topic-context-iteration-20261116.md`](docs/2026-11-16/reme-plus-topic-context-iteration-20261116.md)。
+ReMe/PACE 的服务边界（ReMe 为问答框架、PACE 为知识库服务）与代码拆分方案见
+[`docs/2026-11-23/reme-pace-service-boundary.md`](docs/2026-11-23/reme-pace-service-boundary.md)；
+代码已按该边界迁移：PACE 核心位于 `prenatal_rag/` + `prenatal_rag/service/`，
+ReMe 适配层位于 `reme_pace_adapter/`，`prenatal_rag` 不再 import ReMe/benchmark/网络客户端。
 真实中转站配对评分抽查见 [`docs/2026-11-17/reme-plus-judge-reliability-review.md`](docs/2026-11-17/reme-plus-judge-reliability-review.md)：
 该轮实际完成 14 道双臂评分，逐条核对发现 Judge 的 claim verdict 与理由存在内部矛盾，
 因此 14 题分数不足证明优于 ReMe，需独立强评分器或领域专家盲审。

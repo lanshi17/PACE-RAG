@@ -7,8 +7,8 @@ from unittest.mock import patch
 
 import pytest
 
-from prenatal_rag.evidence.reme_plus import RemePlusFragment, decompose_question, plan_search_facets
-from prenatal_rag.evidence.reme_plus_pipeline import (
+from reme_pace_adapter.facets import RemePlusFragment, decompose_question, plan_search_facets
+from reme_pace_adapter.pipeline import (
     EvidenceStoreBackend,
     HttpReMeBackend,
     ReMeSdkBackend,
@@ -898,7 +898,7 @@ def test_finalize_with_fallback_replaces_numeric_claim_not_present_in_evidence()
 
 def test_fallback_returns_citations_from_its_own_context() -> None:
     from dataclasses import replace
-    from prenatal_rag.evidence.reme_plus import rerank_reme_context
+    from reme_pace_adapter.facets import rerank_reme_context
 
     question = "What does minimum examination include?"
     result = ReMePlusPipeline(

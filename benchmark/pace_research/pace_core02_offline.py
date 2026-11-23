@@ -402,8 +402,8 @@ def run(
             "prenatal_rag/postcheck/version_safety.py": _sha256(
                 REPO / "prenatal_rag/postcheck/version_safety.py"
             ),
-            "prenatal_rag/pipeline/qa_unit.py": _sha256(
-                REPO / "prenatal_rag/pipeline/qa_unit.py"
+            "benchmark/pace_research/qa_unit.py": _sha256(
+                REPO / "benchmark/pace_research/qa_unit.py"
             ),
             "benchmark/pace_research/pace_core02_offline.py": _sha256(Path(__file__)),
             "benchmark/pace_research/pool_cache.py": _sha256(

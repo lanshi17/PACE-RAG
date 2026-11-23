@@ -26,7 +26,7 @@ from prenatal_rag.applicability import Applicability
 from prenatal_rag.evidence.pace_package import build_evidence_package
 from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.evidence_store import EvidenceStore
-from prenatal_rag.pipeline.qa_unit import (
+from benchmark.pace_research.qa_unit import (
     GenerationResult,
     JudgeResult,
     RequestReservation,

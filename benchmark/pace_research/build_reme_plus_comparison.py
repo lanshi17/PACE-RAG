@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from prenatal_rag.evidence.reme_plus import fragments_from_reme_hits, rerank_reme_context
+from reme_pace_adapter.facets import fragments_from_reme_hits, rerank_reme_context
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_COMPARISON = REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-expanded-fragmented-bm25-comparison-v3.json"

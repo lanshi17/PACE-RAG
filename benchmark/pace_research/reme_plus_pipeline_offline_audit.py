@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from benchmark.pace_research.gold_facet_evidence_coverage import lexical_coverage
-from prenatal_rag.evidence.reme_plus_pipeline import (
+from reme_pace_adapter import (
     ReMePlusPipeline,
     ReMePlusPipelineConfig,
     ReMeSearchResponse,

@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from prenatal_rag.evidence.reme_plus_pipeline import (
+from reme_pace_adapter import (
     ReMePlusPipeline,
     ReMePlusPipelineConfig,
     ReMeSearchResponse,
@@ -141,7 +141,7 @@ def replay(
             "comparison_sha256": _sha(comparison_path),
             "reme_results_sha256": _sha(reme_path),
             "anchor_manifest_sha256": _sha(anchors_path),
-            "pipeline_source_sha256": _sha(REPO / "prenatal_rag/evidence/reme_plus_pipeline.py"),
+            "pipeline_source_sha256": _sha(REPO / "reme_pace_adapter/pipeline.py"),
         },
         "question_count": len(rows),
         "native_preservation_failure_count": len(native_preservation_failures),

@@ -43,7 +43,7 @@ CODE_FILES: tuple[str, ...] = (
     "prenatal_rag/postcheck/version_safety.py",
     "prenatal_rag/evidence/version_citations.py",
     # orchestration
-    "prenatal_rag/pipeline/qa_unit.py",
+    "benchmark/pace_research/qa_unit.py",
     "prenatal_rag/evidence_store/store.py",
     # evaluation / adapters
     "benchmark/pace_research/pace_eval.py",

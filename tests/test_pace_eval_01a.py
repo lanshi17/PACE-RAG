@@ -17,7 +17,7 @@ from prenatal_rag.evidence.joint_selection import (
 )
 from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.evidence_store import EvidenceStore
-from prenatal_rag.pipeline.qa_unit import (
+from benchmark.pace_research.qa_unit import (
     GenerationResult,
     JudgeResult,
     UnitPlan,
@@ -72,7 +72,7 @@ class _MiniLedger:
         return len(self.reserves) - 1
 
     def settle(self, reservation, **kwargs):
-        from prenatal_rag.pipeline.qa_unit import Settlement
+        from benchmark.pace_research.qa_unit import Settlement
 
         self.settlements.append(kwargs)
         return Settlement(ok=True, persisted=True, sent_status=kwargs.get("sent_status", "sent"))

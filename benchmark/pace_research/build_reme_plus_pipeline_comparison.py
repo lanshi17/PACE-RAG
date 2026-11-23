@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from benchmark.pace_research.reme_plus_pipeline_offline_audit import FrozenReMeBackend
-from prenatal_rag.evidence.reme_plus_pipeline import (
+from reme_pace_adapter import (
     EvidenceStoreBackend,
     ReMePlusPipeline,
     ReMePlusPipelineConfig,

@@ -28,7 +28,7 @@ from benchmark.qa.judge import (
     judge_safety,
 )
 from prenatal_rag.evidence.joint_selection import count_text_tokens
-from prenatal_rag.pipeline.qa_unit import (
+from benchmark.pace_research.qa_unit import (
     RequestReservation,
     ReservationBlocked,
     JudgeResult,

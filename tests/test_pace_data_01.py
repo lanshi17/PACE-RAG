@@ -105,7 +105,7 @@ def test_gold_perturbation_does_not_change_selection(store) -> None:
 
 def test_local_http_unit_with_metadata(store) -> None:
     from benchmark.pace_research.judge_adapter import answer_judge_callback
-    from prenatal_rag.pipeline.qa_unit import UnitPlan, run_unit
+    from benchmark.pace_research.qa_unit import UnitPlan, run_unit
     from benchmark.pace_research.pool_cache import load_pool_inputs_cached
     from benchmark.pace_research.pool_inputs import eligible_pool, fuse_row
     from benchmark.pace_research.pace_eval import DEFAULT_POOL_CACHE, DEFAULT_SNAPSHOT
@@ -151,7 +151,7 @@ def test_local_http_unit_with_metadata(store) -> None:
             ledger.append(reservation)
             return len(ledger) - 1
 
-        from prenatal_rag.pipeline.qa_unit import Settlement
+        from benchmark.pace_research.qa_unit import Settlement
 
         def settle(reservation, **kwargs):
             return Settlement(ok=True, persisted=True, sent_status=kwargs.get("sent_status", "sent"))

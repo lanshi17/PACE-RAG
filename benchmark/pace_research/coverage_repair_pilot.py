@@ -44,7 +44,7 @@ from benchmark.qa.judge import (
     judge_model_from_env,
 )
 from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V4
-from prenatal_rag.pipeline.qa_unit import RequestReservation
+from benchmark.pace_research.qa_unit import RequestReservation
 
 PILOT_QUESTION_IDS = (
     "PU-L1-003",

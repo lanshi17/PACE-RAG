@@ -25,7 +25,7 @@ from benchmark.pace_research.reme_plus_pipeline_offline_audit import (
     FrozenReMeBackend,
     _load,
 )
-from prenatal_rag.evidence.reme_plus_pipeline import (
+from reme_pace_adapter import (
     AnswerGateError,
     EvidenceStoreBackend,
     ReMePlusPipeline,

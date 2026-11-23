@@ -25,7 +25,7 @@ from typing import Any, Protocol
 from prenatal_rag.evidence.joint_selection import count_text_tokens
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.retrieval.bm25 import Bm25Index
-from prenatal_rag.evidence.reme_plus import (
+from reme_pace_adapter.facets import (
     RemePlusContext,
     RemePlusFragment,
     _facet_has_direct_signal,
@@ -1477,6 +1477,33 @@ class ReMePlusPipeline:
                         trace.append({"stage": "reme_search_retry_failed", "backend": label, "query": query, "error": type(exc).__name__})
         return response
 
+    def _parse_manifest(self) -> Mapping[int | str, Any]:
+        """Merge static and backend-provided source identities at parse time.
+
+        A supplemental backend such as ``PaceKbSearchBackend`` only knows the
+        anchors after its first search; merge them here so strict anchor
+        parsing can still validate path/header/source identity.
+        """
+        merged: dict[str, Any] = {str(key): value for key, value in self.source_manifest.items()}
+        for backend in (self.backend, self.supplemental_backend):
+            dynamic = getattr(backend, "source_manifest", None)
+            if not isinstance(dynamic, Mapping):
+                continue
+            for key, value in dynamic.items():
+                key = str(key)
+                existing = merged.get(key)
+                if existing is not None:
+                    existing_source = (
+                        existing.get("source_id") if isinstance(existing, Mapping) else existing
+                    )
+                    value_source = (
+                        value.get("source_id") if isinstance(value, Mapping) else value
+                    )
+                    if str(existing_source) != str(value_source):
+                        raise ValueError(f"conflicting source manifest for anchor {key!r}")
+                merged[key] = value
+        return merged
+
     def _anchored_fragments(
         self,
         response: ReMeSearchResponse,
@@ -1486,6 +1513,7 @@ class ReMePlusPipeline:
         seen: set[tuple[str, str, str, str]] = set()
         skipped = 0
         parsed_fragments: list[RemePlusFragment] = []
+        manifest = self._parse_manifest()
         for hit in response.hits:
             key = _hit_key(hit)
             if key in seen:
@@ -1497,7 +1525,7 @@ class ReMePlusPipeline:
             # The canonical converter enforces path/header alignment and
             # protects us from treating arbitrary ReMe summaries as evidence.
             try:
-                parsed = fragments_from_reme_hits([hit], self.source_manifest)
+                parsed = fragments_from_reme_hits([hit], manifest)
             except (KeyError, TypeError, ValueError):
                 # General ReMe memories are ordinary Markdown chunks rather
                 # than PACE ``# Evidence N`` files.  Keep them addressable by

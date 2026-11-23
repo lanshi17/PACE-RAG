@@ -15,12 +15,12 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from prenatal_rag.evidence.reme_plus import (
+from reme_pace_adapter.facets import (
     RemePlusContext,
     RemePlusFragment,
     rerank_reme_context,
 )
-from prenatal_rag.evidence.reme_plus_pipeline import (
+from reme_pace_adapter.pipeline import (
     ReMePlusPipelineResult,
     audit_reme_plus_answer,
 )

@@ -476,13 +476,13 @@ def test_status_contract_matches_runtime_source() -> None:
         RUNTIME_FAILURE_STATUSES,
         status_contract,
     )
-    from prenatal_rag.pipeline.qa_unit import UNIT_STATUSES
+    from benchmark.pace_research.qa_unit import UNIT_STATUSES
 
     contract = status_contract()
     assert contract["statuses"] == sorted(UNIT_STATUSES)
     assert set(RUNTIME_FAILURE_STATUSES) == set(UNIT_STATUSES) - {"completed", "not_started"}
 
-    source = (REPO / "prenatal_rag/pipeline/qa_unit.py").read_text(encoding="utf-8")
+    source = (REPO / "benchmark/pace_research/qa_unit.py").read_text(encoding="utf-8")
     literals = set(re.findall(r'_make\(\s*"([a-z_]+)"', source))
     literals |= set(re.findall(r'status\s*=\s*"(completed|safety_pending)"', source))
     assert literals, "未从运行时源码提取到任何状态字面量"

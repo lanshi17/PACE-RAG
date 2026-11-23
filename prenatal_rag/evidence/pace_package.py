@@ -48,6 +48,16 @@ __all__ = [
     "PACE_SYSTEM_PROMPT_REME_PLUS",
     "PACE_SYSTEM_PROMPT_V11",
     "PACE_SYSTEM_PROMPT_V12",
+    "PACE_SYSTEM_PROMPT_V13",
+    "PACE_SYSTEM_PROMPT_V14",
+    "PACE_SYSTEM_PROMPT_V15",
+    "PACE_SYSTEM_PROMPT_V16",
+    "PACE_SYSTEM_PROMPT_V17",
+    "PACE_SYSTEM_PROMPT_V18",
+    "PACE_SYSTEM_PROMPT_V19",
+    "PACE_SYSTEM_PROMPT_V20",
+    "PACE_SYSTEM_PROMPT_V21",
+    "PACE_SYSTEM_PROMPT_V22",
     "PACE_SYSTEM_PROMPT",
     "EVIDENCE_LABEL_RULES",
 ]
@@ -225,6 +235,70 @@ PACE_SYSTEM_PROMPT_V12 = (
     "每个事实后立即引用实际支持它的 [E#]。数字、单位和时间必须能在该引用原文中核对；"
     "不得估算、补充常识、推导诊断或添加问题未要求的管理建议。"
 )
+PACE_SYSTEM_PROMPT_V13 = (
+    PACE_SYSTEM_PROMPT_V12
+    + "\n"
+    + "保留原文的限定词、程度、频率、时间关系和否定范围；不得把‘可’写成‘应’，"
+    "不得把‘相关’写成‘导致’，不得把条件性表述写成无条件结论。"
+)
+PACE_SYSTEM_PROMPT_V14 = (
+    PACE_SYSTEM_PROMPT_V13
+    + "\n"
+    + "检测到表格分栏、分期或分型时，逐栏回答所有与题目相关的类别；不得只回答第一栏。"
+    "保留每个分支的前提、阈值和替代条件；原文写‘至少满足若干项’时，必须保留项数要求和各项内容。"
+)
+PACE_SYSTEM_PROMPT_V15 = (
+    PACE_SYSTEM_PROMPT_V14
+    + "\n"
+    + "发现栏标题后，逐字或原文同义地出现每个栏标题，并逐栏给出结论；"
+    "某一栏证据不足时也要显式保留该栏，不能静默省略。"
+)
+PACE_SYSTEM_PROMPT_V16 = (
+    PACE_SYSTEM_PROMPT_V15
+    + "\n"
+    + "分支完整性仅适用于与题目所问对象、时间和场景直接相关的表格；"
+    "不得为了覆盖标题而扩写无关的相邻表格或背景，始终保持答案相关性。"
+)
+PACE_SYSTEM_PROMPT_V17 = (
+    PACE_SYSTEM_PROMPT_V16
+    + "\n"
+    + "同一推荐或同一连续证据段中的同主题邻近完整性要求必须保留，包括记录/留存要求、"
+    "复查时点和适用前提；不要只摘取其中一个分句。"
+)
+PACE_SYSTEM_PROMPT_V18 = (
+    PACE_SYSTEM_PROMPT_V17
+    + "\n"
+    + "用相关性门限制邻近扩展：只保留同一推荐或同一连续证据段中与题目对象直接相关的内容；"
+    "不得加入常规扫描流程、其他器官、双胎细节或其他题目的背景。"
+)
+PACE_SYSTEM_PROMPT_V19 = (
+    PACE_SYSTEM_PROMPT_V18
+    + "\n"
+    + "孕周测定题中，必须完整保留同一直接证据段中的三类限定：可用参数、适用时间窗、"
+    "以及已由可靠早孕扫描确定孕周后不重新计算的原则；不能只给参数列表。"
+    "不要加入双胎或其他扫描流程，除非题目直接询问。"
+)
+PACE_SYSTEM_PROMPT_V20 = (
+    PACE_SYSTEM_PROMPT_V19
+    + "\n"
+    + "孕周边界必须逐字保留原文：不能改写成‘at or after/at least/达到或超过X周’，"
+    "也不要额外判断边界当天是否包含。保留比较词、等号和适用人群。"
+)
+PACE_SYSTEM_PROMPT_V21 = (
+    PACE_SYSTEM_PROMPT_V20
+    + "\n"
+    + "保留原文的建议强度：许可性‘可以/可’不得升级为‘preferred/首选/推荐’，"
+    "‘应考虑’不得升级为‘必须’。准确性比较不能反向把许可性表述改成优先推荐；"
+    "不复述被排除的错误说法或描述内部核对过程。"
+)
+PACE_SYSTEM_PROMPT_V22 = (
+    PACE_SYSTEM_PROMPT_V21
+    + "\n"
+    + "保留原文的模态和边界措辞：原文写‘after 14 weeks’就照录，不要额外推断或声称X周当天是否包含。"
+    "GRADE B 等级应单独照录，不自动提升原句的义务强度。只给正面的原文支持结论，"
+    "不要叙述被否定的替代说法或内部核验过程。"
+)
+
 PACE_SYSTEM_PROMPT = PACE_SYSTEM_PROMPT_V2
 SYSTEM_PROMPTS = {
     "pace-v1": PACE_SYSTEM_PROMPT_V1,
@@ -240,6 +314,16 @@ SYSTEM_PROMPTS = {
     "pace-reme-plus-facet-contract": PACE_SYSTEM_PROMPT_REME_PLUS,
     "pace-v11-compact-facet-contract": PACE_SYSTEM_PROMPT_V11,
     "pace-v12-atomic-coverage-concise": PACE_SYSTEM_PROMPT_V12,
+    "pace-v13-qualifier-fidelity": PACE_SYSTEM_PROMPT_V13,
+    "pace-v14-branch-preserving": PACE_SYSTEM_PROMPT_V14,
+    "pace-v15-branch-complete-contract": PACE_SYSTEM_PROMPT_V15,
+    "pace-v16-branch-relevance-contract": PACE_SYSTEM_PROMPT_V16,
+    "pace-v17-topic-neighbor-completeness": PACE_SYSTEM_PROMPT_V17,
+    "pace-v18-relevance-gated-neighbors": PACE_SYSTEM_PROMPT_V18,
+    "pace-v19-dating-qualifier-priority": PACE_SYSTEM_PROMPT_V19,
+    "pace-v20-strict-gestational-boundary": PACE_SYSTEM_PROMPT_V20,
+    "pace-v21-recommendation-strength-fidelity": PACE_SYSTEM_PROMPT_V21,
+    "pace-v22-verbatim-modality-boundary": PACE_SYSTEM_PROMPT_V22,
 }
 
 

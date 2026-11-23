@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from benchmark.pace_research.pace_paired_analysis import analyse
-from prenatal_rag.pipeline.qa_unit import JudgeResult
+from benchmark.pace_research.qa_unit import JudgeResult
 
 E3 = Path("benchmark/results/pace_research/eval/pace-eval03-20261030-v1/units.json")
 E4 = Path("benchmark/results/pace_research/eval/pace-eval04-20261030-v1/units.json")

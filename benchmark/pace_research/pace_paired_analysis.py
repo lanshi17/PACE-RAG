@@ -92,7 +92,7 @@ def holm(pvalues: Mapping[str, float | None]) -> dict[str, float | None]:
     return out
 
 
-from prenatal_rag.pipeline.qa_unit import INCOMPLETE_STATUSES, UNIT_STATUSES
+from benchmark.pace_research.qa_unit import INCOMPLETE_STATUSES, UNIT_STATUSES
 
 # 状态契约直接取自运行时登记表，不再另抄一份；两边漂移时分析入口立即失败。
 RUNTIME_FAILURE_STATUSES = frozenset(INCOMPLETE_STATUSES)

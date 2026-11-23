@@ -78,7 +78,7 @@ from prenatal_rag.evidence.pace_package import (  # noqa: E402
 )
 from prenatal_rag.evidence.selection import EvidenceBucket, EvidenceRole  # noqa: E402
 from prenatal_rag.evidence_store import EvidenceStore  # noqa: E402
-from prenatal_rag.pipeline.qa_unit import (  # noqa: E402
+from benchmark.pace_research.qa_unit import (  # noqa: E402
     GenerationResult,
     JudgeResult,
     UnitPlan,
@@ -884,7 +884,7 @@ def _settle_into(ledger: BudgetLedger, *, fail_kind: str | None = None):
         output_cap_tokens: int | None,
         request_meta: Mapping[str, Any] | None = None,
     ):
-        from prenatal_rag.pipeline.qa_unit import Settlement
+        from benchmark.pace_research.qa_unit import Settlement
 
         if reservation is None:
             return Settlement(ok=True, persisted=False, sent_status=sent_status)
