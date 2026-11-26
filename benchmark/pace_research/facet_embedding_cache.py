@@ -79,13 +79,16 @@ def run(*, cases_path: Path, out_path: Path, state_path: Path, interval_seconds:
     if state_path.exists():
         state.update(json.loads(state_path.read_text(encoding="utf-8")))
     completed: dict[str, str] = dict(state.get("completed") or {})
+    reused_vector_count = 0
     if base_cache_path is not None and not state_path.exists():
-        completed.update(_load_base_vectors(
+        inherited = _load_base_vectors(
             Path(base_cache_path),
             cases_path=cases_path,
             model=env.embedding_model,
             dimensions=env.embedding_dimension,
-        ))
+        )
+        completed.update(inherited)
+        reused_vector_count = len(inherited)
     client = OpenAI(api_key=env.api_key, base_url=env.api_base)
     pending = [row for row in facets if row["facet_id"] not in completed]
     for start in range(0, len(pending), BATCH_SIZE):
@@ -120,7 +123,7 @@ def run(*, cases_path: Path, out_path: Path, state_path: Path, interval_seconds:
         "facet_count": len(facets),
         "external_requests": int(state.get("requests") or 0),
         "base_cache_path": str(base_cache_path.resolve()) if base_cache_path else None,
-        "reused_vector_count": sum(1 for row in facets if row["facet_id"] in completed and base_cache_path),
+        "reused_vector_count": reused_vector_count,
         "gold_read": False,
         "facets": facets,
         "vectors": completed,
