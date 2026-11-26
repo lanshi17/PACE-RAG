@@ -61,5 +61,9 @@
       "text": "isolated mild fetal ventriculomegaly atrial width 10 12 mm measure perpendicular at glomus choroid plexus detailed fetal examination targeted brain spine amniocentesis chromosomal analysis CMV toxoplasmosis infection screening fetal MRI serial ultrasound stable isolated good prognosis neurological impairment"
     }
   ],
-  "reason": "v33 planner adds retrieval-only probes; old vector cache cannot be reused for these facet texts"
+  "reason": "v33 planner adds retrieval-only probes; old vector cache cannot be reused for these facet texts",
+  "expected_new_embedding_requests": 2,
+  "embedding_interval_seconds": 180.0,
+  "command": ".venv/bin/python -m benchmark.pace_research.facet_embedding_cache --cases benchmark/results/pace_research/paired_framework/20261127-v32-obligation-rrf8-preflight-r2/cases.jsonl --out benchmark/results/pace_research/facet_embeddings/20261127-v33-planned-facets.json --state benchmark/results/pace_research/facet_embeddings/20261127-v33-planned-facets.state.json --base-cache benchmark/results/pace_research/facet_embeddings/20261127-v32-planned-facets.json --interval-seconds 180",
+  "execution_guard": "Do not start until the active gpt-6-luna diagnostic process is terminal; no concurrent relay stream."
 }
