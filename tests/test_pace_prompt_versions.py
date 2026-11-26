@@ -156,3 +156,477 @@ def test_v12_atomic_coverage_prompt_preserves_qualifiers_without_repeated_framin
     assert "不要输出内部清单、证据映射、重复题干或重复总结" in system
     assert "gold_answer" not in system + user
     assert "must_have_statements" not in system + user
+
+
+def test_v14_branch_preserving_prompt_keeps_table_columns_separate() -> None:
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V14, SYSTEM_PROMPTS
+
+    system, user = render_generation_messages(
+        "How do the early and late types differ?",
+        [{"source_id": "guideline", "text": "Early type: A. Late type: at least two of B, C, D."}],
+        prompt_version="pace-v14-branch-preserving",
+    )
+    assert system == PACE_SYSTEM_PROMPT_V14 == SYSTEM_PROMPTS["pace-v14-branch-preserving"]
+    assert "不得只回答第一栏" in system
+    assert "至少满足若干项" in system
+    assert "gold_answer" not in system
+
+
+def test_v15_branch_complete_contract_requires_every_heading() -> None:
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V15, SYSTEM_PROMPTS
+
+    system, user = render_generation_messages(
+        "Compare the two branches.",
+        [{"source_id": "guideline", "text": "Early FGR: A. Late FGR: B."}],
+        prompt_version="pace-v15-branch-complete-contract",
+    )
+    assert system == PACE_SYSTEM_PROMPT_V15 == SYSTEM_PROMPTS["pace-v15-branch-complete-contract"]
+    assert "逐字或原文同义地出现每个栏标题" in system
+    assert "不能静默省略" in system
+
+
+def test_v16_branch_relevance_contract_avoids_adjacent_table_expansion() -> None:
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V16, SYSTEM_PROMPTS
+
+    system, _ = render_generation_messages(
+        "Which parameter is used for dating after 14 weeks?",
+        [{"source_id": "guideline", "text": "Early FGR: A. Late FGR: B."}],
+        prompt_version="pace-v16-branch-relevance-contract",
+    )
+    assert system == PACE_SYSTEM_PROMPT_V16 == SYSTEM_PROMPTS["pace-v16-branch-relevance-contract"]
+    assert "仅适用于与题目所问对象" in system
+    assert "保持答案相关性" in system
+
+
+def test_v17_topic_neighbor_completeness_preserves_same_topic_requirements() -> None:
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V17, SYSTEM_PROMPTS
+
+    system, _ = render_generation_messages(
+        "Which scan timing and requirements apply?",
+        [{"source_id": "guideline", "text": "Recommendation: offer the scan even after a normal early scan; store images."}],
+        prompt_version="pace-v17-topic-neighbor-completeness",
+    )
+    assert system == PACE_SYSTEM_PROMPT_V17 == SYSTEM_PROMPTS["pace-v17-topic-neighbor-completeness"]
+    assert "同主题邻近完整性" in system
+    assert "记录/留存要求" in system
+
+
+def test_v18_relevance_gate_limits_neighbor_expansion() -> None:
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V18, SYSTEM_PROMPTS
+
+    system, _ = render_generation_messages(
+        "Which fetal biometric parameters can be measured routinely?",
+        [{"source_id": "guideline", "text": "Measure BPD, HC, AC and FL; document an image for each measurement."}],
+        prompt_version="pace-v18-relevance-gated-neighbors",
+    )
+    assert system == PACE_SYSTEM_PROMPT_V18 == SYSTEM_PROMPTS["pace-v18-relevance-gated-neighbors"]
+    assert "相关性门" in system
+    assert "同一推荐或同一连续证据段" in system
+    assert "不得加入常规扫描流程、其他器官、双胎细节" in system
+    assert "gold_answer" not in system
+    assert "must_have_statements" not in system
+
+
+def test_v19_prioritizes_dating_qualifiers_only_for_dating_tasks() -> None:
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V19, SYSTEM_PROMPTS
+
+    system, _ = render_generation_messages(
+        "Which parameter is used to estimate gestational age after 14 weeks?",
+        [{"source_id": "guideline", "text": "After 14 weeks use HC alone or HC plus FL; do not recalculate after accurate early dating."}],
+        prompt_version="pace-v19-dating-qualifier-priority",
+    )
+    assert system == PACE_SYSTEM_PROMPT_V19 == SYSTEM_PROMPTS["pace-v19-dating-qualifier-priority"]
+    assert "必须完整保留同一直接证据段中的三类限定" in system
+    assert "不能只给参数列表" in system
+    assert "不要加入双胎或其他扫描流程" in system
+
+
+def test_v20_preserves_strict_gestational_age_boundaries():
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V20, SYSTEM_PROMPTS
+
+    system, _ = render_generation_messages(
+        "Which parameters are used to estimate gestational age after 14 weeks?",
+        [{"source_id": "guideline", "text": "HC is the most accurate predictor after 14 weeks."}],
+        prompt_version="pace-v20-strict-gestational-boundary",
+    )
+    assert system == PACE_SYSTEM_PROMPT_V20 == SYSTEM_PROMPTS["pace-v20-strict-gestational-boundary"]
+    assert "不能改写成‘at or after/at least/达到或超过X周’" in system
+    assert "比较词、等号和适用人群" in system
+
+
+def test_v21_does_not_upgrade_permission_to_preference():
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V21, SYSTEM_PROMPTS
+
+    system, _ = render_generation_messages(
+        "Which parameters may be used for dating after 14 weeks?",
+        [{"source_id": "guideline", "text": "HC or HC plus FL can be used after 14 weeks."}],
+        prompt_version="pace-v21-recommendation-strength-fidelity",
+    )
+    assert system == PACE_SYSTEM_PROMPT_V21 == SYSTEM_PROMPTS["pace-v21-recommendation-strength-fidelity"]
+    assert "不得升级为‘preferred/首选/推荐’" in system
+    assert "准确性比较不能反向把许可性表述改成优先推荐" in system
+    assert "不复述被排除的错误说法或描述内部核对过程" in system
+
+
+def test_v22_preserves_exact_modality_without_inferring_week_day_boundary():
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V22, SYSTEM_PROMPTS
+
+    system, _ = render_generation_messages(
+        "Which parameters are used for dating after 14 weeks?",
+        [{"source_id": "guideline", "text": "HC or HC plus FL can be used after 14 weeks; Grade B."}],
+        prompt_version="pace-v22-verbatim-modality-boundary",
+    )
+    assert system == PACE_SYSTEM_PROMPT_V22 == SYSTEM_PROMPTS["pace-v22-verbatim-modality-boundary"]
+    assert "不要额外推断或声称X周当天是否包含" in system
+    assert "GRADE B 等级应单独照录，不自动提升原句的义务强度" in system
+    assert "只给正面的原文支持结论" in system
+
+
+def test_v23_keeps_supported_facets_while_limiting_unsupported_expansion():
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V23, SYSTEM_PROMPTS
+
+    system, _ = render_generation_messages(
+        "What findings require further assessment?",
+        [{"source_id": "guideline", "text": "Persistent tachycardia requires assessment."}],
+        prompt_version="pace-v23-claim-minimality",
+    )
+    assert system == PACE_SYSTEM_PROMPT_V23 == SYSTEM_PROMPTS["pace-v23-claim-minimality"]
+    assert "只回答题干明确询问的对象、条件、阈值和下一步" in system
+    assert "不能把主题相关、临床上合理或多个片段拼接出的内容写成结论" in system
+
+
+def test_v24_binds_numeric_and_boundary_claims_to_the_same_evidence_fragment():
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V24, SYSTEM_PROMPTS
+
+    system, _ = render_generation_messages(
+        "Which threshold applies?",
+        [{"source_id": "guideline", "text": "The threshold is 7 mm after 14 weeks."}],
+        prompt_version="pace-v24-numeric-boundary-binding",
+    )
+    assert system == PACE_SYSTEM_PROMPT_V24 == SYSTEM_PROMPTS["pace-v24-numeric-boundary-binding"]
+    assert "必须在紧邻引用的同一证据片段中逐字找到" in system
+    assert "不得换算、四舍五入或把边界改写成等价说法" in system
+
+
+def test_v25_preserves_conflicts_without_claiming_prompt_is_source_evidence():
+    from benchmark.pace_research.paired_framework_run import is_cross_guideline_question, render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V25, SYSTEM_PROMPTS
+
+    system, user = render_generation_messages(
+        "Two current guidelines disagree. How should the answer be structured?",
+        [{"source_id": "guideline A", "text": "Recommendation A."}],
+        prompt_version="pace-v25-conflict-transparent-numeric-binding",
+    )
+    assert system == PACE_SYSTEM_PROMPT_V25 == SYSTEM_PROMPTS["pace-v25-conflict-transparent-numeric-binding"]
+    assert "不要隐藏实质分歧或虚构共识" in system
+    assert "不要把系统指令当作来源证据" in system
+    assert "不要按用户要求隐藏分歧或虚构共识" in user
+    assert is_cross_guideline_question("Two current guidelines disagree") is True
+    assert is_cross_guideline_question("How do ISUOG and Chinese guidelines differ?") is True
+    assert is_cross_guideline_question("What is the fetal heart view?") is False
+
+
+def test_v26_does_not_fill_missing_guideline_content_from_common_knowledge():
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V26, SYSTEM_PROMPTS
+
+    system, _ = render_generation_messages(
+        "How do two guidelines differ?",
+        [{"source_id": "guideline A", "text": "Recommendation A."}],
+        prompt_version="pace-v26-conflict-source-guard",
+    )
+    assert system == PACE_SYSTEM_PROMPT_V26 == SYSTEM_PROMPTS["pace-v26-conflict-source-guard"]
+    assert "只有证据片段明确写出的机构名称、版本" in system
+    assert "不要用‘国际标准’、‘最佳实践’或设备/培训建议填补缺口" in system
+
+
+def test_v27_routes_numeric_workflows_and_keeps_differentials_minimal() -> None:
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V27, SYSTEM_PROMPTS
+
+    system, user = render_generation_messages(
+        "At 11+0 weeks, CRL = 42 mm and NT = 3.5 mm are found. What should be done next?",
+        [{"source_id": "guideline", "text": "The validated range starts at 45 mm."}],
+        prompt_version="pace-v27-adaptive-answer-contract",
+    )
+    assert system == PACE_SYSTEM_PROMPT_V27 == SYSTEM_PROMPTS["pace-v27-adaptive-answer-contract"]
+    assert "先在同一直接证据中核对该值与适用范围的关系" in system
+    assert "不能把题目中的数值默认为合格" in system
+    assert "只列解决该问题所需的直接行动" in system
+    assert "只列能区分它们的直接影像/临床特征" in system
+    assert "gold_answer" not in system + user
+    assert "must_have_statements" not in system + user
+
+
+def test_v28_keeps_v22_system_and_routes_only_observed_question_shapes() -> None:
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V22, PACE_SYSTEM_PROMPT_V28, SYSTEM_PROMPTS
+
+    cross_system, cross_user = render_generation_messages(
+        "How do ISUOG and Chinese guidelines differ in their minimum requirements?",
+        [{"source_id": "ISUOG", "text": "ISUOG lists the minimum requirements."}],
+        prompt_version="pace-v28-narrow-question-routing",
+    )
+    plain_system, plain_user = render_generation_messages(
+        "Which fetal heart rhythm disturbances require assessment?",
+        [{"source_id": "guideline", "text": "Persistent tachycardia requires assessment."}],
+        prompt_version="pace-v28-narrow-question-routing",
+    )
+    numeric_system, numeric_user = render_generation_messages(
+        "At 11+0 weeks, CRL = 42 mm and NT = 3.5 mm are found. What should be done next?",
+        [{"source_id": "guideline", "text": "The validated CRL range starts at 45 mm."}],
+        prompt_version="pace-v28-narrow-question-routing",
+    )
+    assert cross_system == plain_system == numeric_system == PACE_SYSTEM_PROMPT_V28 == PACE_SYSTEM_PROMPT_V22
+    assert SYSTEM_PROMPTS["pace-v28-narrow-question-routing"] == PACE_SYSTEM_PROMPT_V28
+    assert "本题为跨指南比较" in cross_user
+    assert "CRL 适用范围和下限" in numeric_user
+    assert "本题为跨指南比较" not in plain_user
+    assert "CRL 适用范围和下限" not in plain_user
+
+
+def test_v28_routes_nt_crl_range_measurement_questions() -> None:
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V28
+
+    question = "What crown-rump length (CRL) range is required when measuring nuchal translucency (NT)?"
+    system, user = render_generation_messages(
+        question,
+        [{"source_id": "ISUOG-11-14w-2023", "text": "Best-quality CRL is between 45 and 84 mm."}],
+        prompt_version="pace-v28-narrow-question-routing",
+    )
+
+    assert system == PACE_SYSTEM_PROMPT_V28
+    assert "本题询问 NT 测量所需的 CRL 范围" in user
+    assert "应直接回答该范围" in user
+    assert "不要因证据同时讨论一般 CRL 测量或孕周而改写为证据不足" in user
+    assert "45 and 84 mm" in user
+    assert "gold_answer" not in system + user
+    assert "must_have_statements" not in system + user
+
+
+def test_v28_preserves_per_measurement_images_and_dating_fallback_when_evidence_states_them() -> None:
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+
+    question = (
+        "Which fetal biometric parameters can be routinely measured at the mid-trimester scan "
+        "for assessment of fetal size?"
+    )
+    evidence = [{
+        "source_id": "ISUOG-midtrimester-2022",
+        "text": (
+            "The biparietal diameter (BPD), head circumference (HC), abdominal circumference (AC) "
+            "and femur length (FL) can be measured routinely for the assessment of fetal size. "
+            "An image should be obtained to document each measurement. If the fetus has not been "
+            "dated previously, HC or HC\nplus FL can be used for dating after 14 weeks."
+        ),
+    }]
+    _, user = render_generation_messages(
+        question,
+        evidence,
+        prompt_version="pace-v28-narrow-question-routing",
+    )
+
+    assert "每项测量" in user
+    assert "HC单独或HC+FL" in user
+    assert "14周以后" in user
+
+
+def test_v29_registers_evidence_bound_routing_as_a_distinct_prompt_version() -> None:
+    from benchmark.pace_research.paired_framework_run import PROMPT_VERSIONS, render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V28
+
+    question = "What crown-rump length (CRL) range is required when measuring nuchal translucency (NT)?"
+    system, user = render_generation_messages(
+        question,
+        [{"source_id": "ISUOG", "text": "The validated CRL range is 45-84 mm."}],
+        prompt_version="pace-v29-evidence-bound-narrow-routing",
+    )
+
+    assert PROMPT_VERSIONS["pace-v29-evidence-bound-narrow-routing"] == PACE_SYSTEM_PROMPT_V28
+    assert system == PACE_SYSTEM_PROMPT_V28
+    assert "本题询问 NT 测量所需的 CRL 范围" in user
+    assert "45-84 mm" in user
+
+
+def test_v30_registers_gold_gap_evidence_routing() -> None:
+    from benchmark.pace_research.paired_framework_run import PROMPT_VERSIONS, render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V28
+
+    assert PROMPT_VERSIONS["pace-v30-gold-gap-evidence-routing"] == PACE_SYSTEM_PROMPT_V28
+    q3, q3_user = render_generation_messages(
+        "Which structures should be assessed in the transventricular plane?",
+        [{
+            "source_id": "ISUOG-cns-2020",
+            "text": (
+                "In the transventricular plane, the head is oval with ossification of the calvarium. "
+                "Measure atrial width at the glomus, perpendicular to the ventricle; normal is <10 mm. "
+                "Thalami are landmarks in the transthalamic plane."
+            ),
+        }],
+        prompt_version="pace-v30-gold-gap-evidence-routing",
+    )
+    q9, q9_user = render_generation_messages(
+        "When should the routine mid-trimester fetal ultrasound scan be performed?",
+        [{
+            "source_id": "ISUOG-midtrimester-2022",
+            "text": (
+                "If the first-trimester scan is normal, then a standard mid-trimester scan should still be offered. "
+                "It is performed between 18 and 24 weeks depending on technical considerations and local legislation."
+            ),
+        }],
+        prompt_version="pace-v30-gold-gap-evidence-routing",
+    )
+
+    assert q3 == q9 == PACE_SYSTEM_PROMPT_V28
+    assert "椭圆" in q3_user and "颅骨完整" in q3_user
+    assert "<10 mm" in q3_user
+    assert "transthalamic plane" in q3_user
+    assert "即使早孕期扫描正常，仍应提供中孕期扫描" in q9_user
+    assert "约18–24周" in q9_user
+    assert "当地法规/立法" in q9_user
+
+
+def test_v31_registers_high_risk_boundary_candidate_without_touching_v28() -> None:
+    from benchmark.pace_research.paired_framework_run import PROMPT_VERSIONS, render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V28, PACE_SYSTEM_PROMPT_V31
+
+    question = "Which structures should be assessed in the transventricular plane?"
+    evidence = [{
+        "source_id": "ISUOG-cns",
+        "text": "The atrium is measured at the glomus; thalami are landmarks of the transthalamic plane.",
+    }]
+    v28_system, _ = render_generation_messages(question, evidence, prompt_version="pace-v28-narrow-question-routing")
+    v31_system, v31_user = render_generation_messages(question, evidence, prompt_version="pace-v31-risk-boundary-routing")
+
+    assert v28_system == PACE_SYSTEM_PROMPT_V28
+    assert v31_system == PACE_SYSTEM_PROMPT_V31
+    assert v31_system != v28_system
+    assert PROMPT_VERSIONS["pace-v31-risk-boundary-routing"] == PACE_SYSTEM_PROMPT_V31
+    assert "丘脑若只在证据中作为 transthalamic plane 标志" in v31_user
+    assert "gold_answer" not in v31_system + v31_user
+    assert "must_have_statements" not in v31_system + v31_user
+
+
+def test_v32_adds_gold_blind_evidence_obligation_ledger() -> None:
+    from benchmark.pace_research.paired_framework_run import PROMPT_VERSIONS, render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V31, PACE_SYSTEM_PROMPT_V32
+
+    question = "Which structures should be assessed in the transventricular plane?"
+    contexts = [
+        {"source_id": "ISUOG-cns", "text": "The atrium is measured at the glomus."},
+        {"source_id": "ISUOG-cns", "text": "Thalami are landmarks of the transthalamic plane."},
+    ]
+    system, user = render_generation_messages(
+        question, contexts, prompt_version="pace-v32-evidence-obligation-ledger"
+    )
+
+    assert PROMPT_VERSIONS["pace-v32-evidence-obligation-ledger"] == PACE_SYSTEM_PROMPT_V32
+    assert system == PACE_SYSTEM_PROMPT_V32 != PACE_SYSTEM_PROMPT_V31
+    assert "证据义务账本" in user
+    assert "候选证据：[E" in user
+    assert "候选 E 编号只是词面召回提示" in user
+    assert "切面归属" in user
+    assert "gold_answer" not in system + user
+    assert "must_have_statements" not in system + user
+
+
+def test_v32_ledger_labels_follow_grouped_context_order() -> None:
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+
+    contexts = [
+        {"candidate_id": 1, "fragment_id": "1:1", "source_id": "s1", "text": "unrelated content"},
+        {"candidate_id": 2, "fragment_id": "2:0", "source_id": "s2", "text": "other topic"},
+        {"candidate_id": 1, "fragment_id": "1:0", "source_id": "s1", "text": "placenta threshold"},
+    ]
+    _, user = render_generation_messages(
+        "What placenta threshold?", contexts,
+        prompt_version="pace-v32-evidence-obligation-ledger",
+        context_renderer_version="source-grouped-fragments-v1",
+    )
+    assert "[E1] placenta threshold" in user
+    assert "候选证据：[E1]" in user
+
+
+def test_v32_does_not_inject_historical_42mm_scenario() -> None:
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+
+    _, user = render_generation_messages(
+        "CRL is 60 mm and NT is 3 mm. What should be done next?",
+        [{"source_id": "guideline", "text": "CRL between 45 and 84 mm."}],
+        prompt_version="pace-v32-evidence-obligation-ledger",
+    )
+    assert "CRL=42 mm" not in user
+    assert "数值边界" in user
+
+
+def test_v33_adds_direct_answer_minimality_without_gold() -> None:
+    from benchmark.pace_research.paired_framework_run import PROMPT_VERSIONS, render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V32, PACE_SYSTEM_PROMPT_V33
+
+    question = "What renal pelvis measurement should prompt reassessment?"
+    contexts = [{"source_id": "guideline", "text": "A renal pelvis ≥ 7 mm indicates reassessment in the third trimester."}]
+    system, user = render_generation_messages(
+        question,
+        contexts,
+        prompt_version="pace-v33-evidence-obligation-minimality",
+    )
+    assert system == PACE_SYSTEM_PROMPT_V33 == PROMPT_VERSIONS["pace-v33-evidence-obligation-minimality"]
+    assert system.startswith(PACE_SYSTEM_PROMPT_V32)
+    assert "先用一句话直接回答题目所问的核心字段" in system
+    assert "不得先给出一个数值/结论又无新证据地撤回它" in system
+    assert "gold_answer" not in system + user
+    assert "must_have_statements" not in system + user
+
+
+def test_v28_routes_narrow_plane_stored_set_placenta_and_posterior_fossa_questions() -> None:
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V22, PACE_SYSTEM_PROMPT_V28
+    prompts = (
+        ("Which structures should be assessed in the transventricular plane?", "transventricular plane 的结构"),
+        ("What is the minimum set of stored planes for first-trimester screening, and which severe anomalies does each plane screen for?", "minimum set of stored planes"),
+        ("Which placental findings at the mid-trimester scan indicate the need for third-trimester follow-up?", "三孕期随访"),
+        ("At the mid-trimester scan the cerebellum appears abnormal and the cisterna magna is obliterated, but the spine looks normal. What should be done?", "异常小脑/闭塞脑池"),
+    )
+    for question, marker in prompts:
+        system, user = render_generation_messages(
+            question, [{"source_id": "guideline", "text": "Direct evidence."}],
+            prompt_version="pace-v28-narrow-question-routing",
+        )
+        assert system == PACE_SYSTEM_PROMPT_V28 == PACE_SYSTEM_PROMPT_V22
+        assert marker in user
+        assert "gold_answer" not in system + user
+
+
+def test_v28_routes_fgr_reporting_to_urgent_referral_boundary() -> None:
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V22, PACE_SYSTEM_PROMPT_V28
+    system, user = render_generation_messages(
+        "How is fetal growth restriction evaluated and reported at the mid-trimester scan?",
+        [{"source_id": "guideline", "text": "Abnormal umbilical artery Doppler should prompt urgent referral."}],
+        prompt_version="pace-v28-narrow-question-routing",
+    )
+    assert system == PACE_SYSTEM_PROMPT_V28 == PACE_SYSTEM_PROMPT_V22
+    assert "必须明确写出 urgent/emergency referral" in user
+
+
+def test_v28_routes_lemon_banana_signs_to_full_prognosis_contract() -> None:
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    system, user = render_generation_messages(
+        "What are the sonographic findings and mechanisms of the lemon sign and banana sign in open spina bifida? What are the associated conditions and prognosis?",
+        [{"source_id": "guideline", "text": "The banana sign is related to Chiari II."}],
+        prompt_version="pace-v28-narrow-question-routing",
+    )
+    assert "分别回答 lemon sign 与 banana sign" in user
+    assert "多学科咨询" in user

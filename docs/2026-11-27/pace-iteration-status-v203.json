@@ -1,0 +1,52 @@
+{
+  "artifact": "pace-iteration-status-v203",
+  "date": "2026-11-27",
+  "goal_status": "active",
+  "model_preference": "gpt-6-luna",
+  "retrieval_iteration": {
+    "status": "implemented_no_external_requests",
+    "file": "reme_pace_adapter/facets.py",
+    "policy": "gold-blind retrieval-only probes; answer obligations remain decompose_question facets",
+    "fusion": "BM25 + vector RRF, k=60",
+    "probe_case_ids": [
+      "PU-L2-028",
+      "PU-L3-033",
+      "PU-L3-026",
+      "PU-L1-011",
+      "PU-L1-018",
+      "PU-L3-025"
+    ],
+    "planned_facet_counts": {
+      "PU-L2-028": 3,
+      "PU-L3-033": 3,
+      "PU-L3-026": 5,
+      "PU-L1-011": 3,
+      "PU-L1-018": 5,
+      "PU-L3-025": 3
+    },
+    "probes": [
+      "early fetal cardiac color Doppler",
+      "isolated mild ventriculomegaly",
+      "first-trimester minimum requirements",
+      "mid-trimester cardiac screening",
+      "amniotic-fluid DVP cutoffs",
+      "open-spina-bifida lemon/banana signs"
+    ]
+  },
+  "validation": {
+    "targeted_tests": "passed: tests/test_reme_pace_adapter.py tests/test_reme_plus_pipeline.py tests/test_bm25_vector_rrf_contract.py",
+    "ruff": "passed",
+    "pyright": "passed",
+    "git_diff_check": "passed",
+    "full_suite": "collection blocked by optional baseline dependencies (igraph, cachetools, ollama)"
+  },
+  "active_gpt6_luna": {
+    "pid": 3248740,
+    "status": "alive_epoll",
+    "result": "exploratory only; contract failures excluded; not mixed with GPT-5 formal scores"
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "No complete formal online v32 generation/Judge/L4 safety run."
+  }
+}

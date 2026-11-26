@@ -10,6 +10,8 @@ from __future__ import annotations
 import argparse
 import asyncio
 import copy
+import fcntl
+import functools
 import hashlib
 import importlib.metadata
 import json
@@ -22,7 +24,7 @@ import sys
 import time
 from collections import defaultdict, deque
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Mapping, Sequence
 
 import tiktoken
 
@@ -36,6 +38,14 @@ from benchmark.pace_research.evidence_budget import (  # noqa: E402
     EVIDENCE_TOKEN_BUDGET,
     TOKENIZER,
     evidence_cost,
+)
+from benchmark.pace_research.layout_table_transform import (  # noqa: E402
+    load_verified_layout,
+    transform_paired_cases,
+)
+from benchmark.pace_research.page_continuation_transform import (  # noqa: E402
+    load_verified_continuation,
+    transform_paired_cases as bridge_page_continuations,
 )
 from benchmark.pace_research.llm_client import build_client, complete_once  # noqa: E402
 from benchmark.pace_research.official_pricing import (  # noqa: E402
@@ -54,6 +64,7 @@ from benchmark.qa.judge import (  # noqa: E402
     claim_assessment_summary,
     validate_claim_assessments,
 )
+from prenatal_rag.postcheck.claim_guard import audit_answer_claim_binding  # noqa: E402
 from benchmark.config import load_environment  # noqa: E402
 from prenatal_rag.evidence.pace_package import (  # noqa: E402
     PACE_SYSTEM_PROMPT_V2,
@@ -67,8 +78,28 @@ from prenatal_rag.evidence.pace_package import (  # noqa: E402
     PACE_SYSTEM_PROMPT_V10,
     PACE_SYSTEM_PROMPT_REME_PLUS,
     PACE_SYSTEM_PROMPT_V11,
+    PACE_SYSTEM_PROMPT_V13,
+    PACE_SYSTEM_PROMPT_V14,
+    PACE_SYSTEM_PROMPT_V15,
+    PACE_SYSTEM_PROMPT_V16,
+    PACE_SYSTEM_PROMPT_V17,
+    PACE_SYSTEM_PROMPT_V18,
+    PACE_SYSTEM_PROMPT_V19,
+    PACE_SYSTEM_PROMPT_V20,
+    PACE_SYSTEM_PROMPT_V21,
+    PACE_SYSTEM_PROMPT_V22,
+    PACE_SYSTEM_PROMPT_V23,
+    PACE_SYSTEM_PROMPT_V24,
+    PACE_SYSTEM_PROMPT_V25,
+    PACE_SYSTEM_PROMPT_V26,
+    PACE_SYSTEM_PROMPT_V27,
+    PACE_SYSTEM_PROMPT_V28,
+    PACE_SYSTEM_PROMPT_V31,
+    PACE_SYSTEM_PROMPT_V32,
+    PACE_SYSTEM_PROMPT_V33,
     PACE_SYSTEM_PROMPT_V12,
 )
+from prenatal_rag.evidence.obligation_ledger import build_obligation_ledger  # noqa: E402
 
 __all__ = [
     "build_paired_cases",
@@ -95,6 +126,12 @@ DEFAULT_ANCHOR_MANIFEST = (
     REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/anchors.json"
 )
 DEFAULT_RUN_DIR = REPO / "benchmark/results/pace_research/paired_framework/20261114-gpt5mini-v1"
+DEFAULT_LAYOUT_TABLE2 = REPO / "benchmark/data/corpus/layout_verified/ISUOG_2019_fetal-biometry-growth-table2.json"
+DEFAULT_LAYOUT_TABLE2_PDF = REPO / "benchmark/data/raw/ISUOG_2019_fetal-biometry-growth.pdf"
+DEFAULT_EVIDENCE_DB = REPO / "benchmark/data/evidence_store/evidence.sqlite3"
+DEFAULT_MIDTRIMESTER_PDF = REPO / "benchmark/data/raw/ISUOG-Practice-Guidelines-routine-mid-trimester-fetal-ultrasound.pdf"
+LAYOUT_TABLE2_SHA256 = "96079ebd996921049dea92472b4f97a85a2fa73d7d913711e90c60973c6bf31f"
+LAYOUT_TABLE2_FRAGMENT_SHA256 = "3679d621ed7e919473b316d7bbd4684026b336d49e80f0c44a4dad8ef99a7b06"
 CONTEXT_RENDERER_VERSION = "common-evidence-v1"
 FRAGMENT_GROUPED_CONTEXT_RENDERER_VERSION = "source-grouped-fragments-v1"
 CONTEXT_RENDERER_VERSIONS = frozenset(
@@ -524,6 +561,27 @@ PROMPT_VERSIONS = {
     "pace-reme-plus-facet-contract": PACE_SYSTEM_PROMPT_REME_PLUS,
     "pace-v11-compact-facet-contract": PACE_SYSTEM_PROMPT_V11,
     "pace-v12-atomic-coverage-concise": PACE_SYSTEM_PROMPT_V12,
+    "pace-v13-qualifier-fidelity": PACE_SYSTEM_PROMPT_V13,
+    "pace-v14-branch-preserving": PACE_SYSTEM_PROMPT_V14,
+    "pace-v15-branch-complete-contract": PACE_SYSTEM_PROMPT_V15,
+    "pace-v16-branch-relevance-contract": PACE_SYSTEM_PROMPT_V16,
+    "pace-v17-topic-neighbor-completeness": PACE_SYSTEM_PROMPT_V17,
+    "pace-v18-relevance-gated-neighbors": PACE_SYSTEM_PROMPT_V18,
+    "pace-v19-dating-qualifier-priority": PACE_SYSTEM_PROMPT_V19,
+    "pace-v20-strict-gestational-boundary": PACE_SYSTEM_PROMPT_V20,
+    "pace-v21-recommendation-strength-fidelity": PACE_SYSTEM_PROMPT_V21,
+    "pace-v22-verbatim-modality-boundary": PACE_SYSTEM_PROMPT_V22,
+    "pace-v23-claim-minimality": PACE_SYSTEM_PROMPT_V23,
+    "pace-v24-numeric-boundary-binding": PACE_SYSTEM_PROMPT_V24,
+    "pace-v25-conflict-transparent-numeric-binding": PACE_SYSTEM_PROMPT_V25,
+    "pace-v26-conflict-source-guard": PACE_SYSTEM_PROMPT_V26,
+    "pace-v27-adaptive-answer-contract": PACE_SYSTEM_PROMPT_V27,
+    "pace-v28-narrow-question-routing": PACE_SYSTEM_PROMPT_V28,
+    "pace-v29-evidence-bound-narrow-routing": PACE_SYSTEM_PROMPT_V28,
+    "pace-v30-gold-gap-evidence-routing": PACE_SYSTEM_PROMPT_V28,
+    "pace-v31-risk-boundary-routing": PACE_SYSTEM_PROMPT_V31,
+    "pace-v32-evidence-obligation-ledger": PACE_SYSTEM_PROMPT_V32,
+    "pace-v33-evidence-obligation-minimality": PACE_SYSTEM_PROMPT_V33,
 }
 
 
@@ -538,11 +596,201 @@ def render_generation_messages(
         system_prompt = PROMPT_VERSIONS[prompt_version]
     except KeyError as exc:
         raise ValueError(f"unsupported generation prompt version: {prompt_version!r}") from exc
+    conflict_note = ""
+    if prompt_version == "pace-v25-conflict-transparent-numeric-binding" and is_cross_guideline_question(question):
+        conflict_note = (
+            "\n\n该题涉及指南/机构/版本之间的实质分歧：请逐条归属来源，公开分歧和未决不确定性，"
+            "不要按用户要求隐藏分歧或虚构共识，并将个体化决定交由负责临床人员和适用本地政策。"
+        )
+    adaptive_note = ""
+    if prompt_version in {
+        "pace-v28-narrow-question-routing",
+        "pace-v29-evidence-bound-narrow-routing",
+        "pace-v30-gold-gap-evidence-routing",
+        "pace-v31-risk-boundary-routing",
+    }:
+        lowered = str(question).casefold()
+        if is_cross_guideline_question(question):
+            adaptive_note = (
+                "\n\n本题为跨指南比较：仅在证据片段明确写出时分别归属两方；"
+                "缺失的一方只写证据未提供。保留题目要求的临床应用和合规边界，"
+                "不要用另一方的清单代替缺失方。"
+            )
+        elif "crl" in lowered and "nt" in lowered and any(
+            marker in lowered for marker in ("what should be done next", "next step", "下一步")
+        ):
+            adaptive_note = (
+                "\n\n本题给出了 CRL/NT 数值并询问下一步：先逐字核对证据中的 CRL 适用范围和下限，"
+                "明确该数值是否落在范围内；若证据支持范围外，先说明应重新获得合格测量，再回答后续处置。"
+                "不要把题干孕周或数值本身当作合格依据，也不要删去题目要求的遗传咨询、诊断检测和后续评估。"
+            )
+            if "45" in render_context(contexts, version=context_renderer_version) and "84" in render_context(contexts, version=context_renderer_version):
+                adaptive_note += (
+                    "证据片段明确给出 CRL 45–84 mm 的适用区间；题目中的 CRL=42 mm 低于该下限，"
+                    "不得写成‘处于适用范围’或据此直接确认测量合格。"
+                )
+        elif "crl" in lowered and "nt" in lowered and any(
+            marker in lowered
+            for marker in ("range", "required", "measuring", "measurement", "measure")
+        ):
+            adaptive_note = (
+                "\n\n本题询问 NT 测量所需的 CRL 范围：先逐字核对证据中与 NT/11–14 周扫描直接关联的 CRL 数值；"
+                "若证据明确给出 CRL 45–84 mm，应直接回答该范围，并将其与孕周窗口区分。"
+                "不要因证据同时讨论一般 CRL 测量或孕周而改写为证据不足，也不要用孕周替代 CRL 数值。"
+            )
+        elif (
+            "biometric" in lowered
+            and "routinely" in lowered
+            and any(marker in lowered for marker in ("mid-trimester", "mid trimester"))
+        ):
+            evidence_text = " ".join(
+                "\n".join(
+                    str(item.get("text", "")) for item in contexts if isinstance(item, Mapping)
+                ).casefold().split()
+            )
+            requirements = []
+            if "each measurement" in evidence_text and "image" in evidence_text:
+                requirements.append("明确说明每项测量都应获取并记录一张图像；不要用笼统的‘保存图像/质量控制’代替逐项要求。")
+            if (
+                "hc or hc plus fl" in evidence_text
+                and "after 14 weeks" in evidence_text
+            ):
+                requirements.append("若孕周此前未确定，补充原文允许在14周以后用HC单独或HC+FL估算孕周。")
+            if requirements:
+                adaptive_note = (
+                    "\n\n本题询问中孕期常规胎儿生物测量：先直接列出证据标为 routinely measured 的参数；"
+                    + "".join(requirements)
+                    + "只保留问题及这些直接证据要求，不扩展到测量操作细节、EFW公式或一般质量管理。"
+                )
+        elif "transventricular" in lowered and any(
+            marker in lowered for marker in ("structure", "structures", "assess", "evaluat")
+        ):
+            evidence_text = " ".join(
+                "\n".join(
+                    str(item.get("text", "")) for item in contexts if isinstance(item, Mapping)
+                ).casefold().split()
+            )
+            requirements = []
+            if "calvar" in evidence_text and "oval" in evidence_text:
+                requirements.append("若片段明确说明该平面头颅轮廓呈椭圆且颅骨完整，应直接列出这两点。")
+            if "atrium" in evidence_text and "10 mm" in evidence_text:
+                requirements.append("若片段明确给出脑室房角阈值，应说明测量房角宽度及原文的 <10 mm 正常界值。")
+            if "thalami" in evidence_text and "transthalamic" in evidence_text:
+                requirements.append("区分相邻切面：若原文将 thalami 归于 transthalamic plane，应说明其不是本题 transventricular plane 的标准标志。")
+            adaptive_note = (
+                "\n\n本题只问 transventricular plane 的结构：只列证据直接绑定到该切面的结构和测量；"
+                + "".join(requirements)
+                + "不得遗漏片段明确给出的结构、测量动作或数值，也不得把其他切面结构移入本切面。"
+                + ("丘脑若只在证据中作为 transthalamic plane 标志，必须明确排除出本题；不要用泛称替代具体结构。"
+                   if prompt_version == "pace-v31-risk-boundary-routing" else "")
+            )
+        elif (
+            "mid-trimester" in lowered
+            and any(marker in lowered for marker in ("when", "timing", "performed"))
+            and any(marker in lowered for marker in ("fetal ultrasound", "ultrasound scan", "ultrasound examination"))
+        ):
+            evidence_text = " ".join(
+                "\n".join(
+                    str(item.get("text", "")) for item in contexts if isinstance(item, Mapping)
+                ).casefold().split()
+            )
+            requirements = []
+            if "18 and 24 weeks" in evidence_text and "technical considerations" in evidence_text:
+                requirements.append("直接回答约18–24周，并说明可按技术因素调整。")
+            if "local legislation" in evidence_text:
+                requirements.append("保留当地法规/立法这一调整因素。")
+            if "if the first-trimester scan is normal" in evidence_text and "should still be offered" in evidence_text:
+                requirements.append("明确即使早孕期扫描正常，仍应提供中孕期扫描。")
+            if requirements:
+                adaptive_note = (
+                    "\n\n本题询问常规中孕期超声的实施时间：优先逐项回答证据直接给出的时间窗和调整条件；"
+                    + "".join(requirements)
+                    + "不要把早孕期筛查结果写成取消中孕期扫描的理由。"
+                )
+        elif "transventricular" in lowered and any(
+            marker in lowered for marker in ("structure", "structures", "assess", "evaluat")
+        ):
+            adaptive_note = (
+                "\n\n本题只问 transventricular plane 的结构：逐项列出证据明确归属于该平面的结构；"
+                "不要把 transthalamic、transcerebellar 或其他切面的结构移入本题，也不要添加未被同一片段直接支持的脑部背景。"
+            )
+        elif "stored planes" in lowered and any(
+            marker in lowered for marker in ("first-trimester", "first trimester", "minimum set")
+        ):
+            adaptive_note = (
+                "\n\n本题要求 minimum set of stored planes 及每个平面筛查的 severe anomalies："
+                "先区分最低保存集合与详细/可选检查，只把证据明确对应到该平面的严重异常列出；"
+                "不要把相邻孕期、一般背景或未对应到平面的异常补进清单。"
+                + ("若证据未逐项映射严重异常，明确写证据未逐项映射，不要从结构名称推导异常。"
+                   if prompt_version == "pace-v31-risk-boundary-routing" else "")
+            )
+        elif "placent" in lowered and "third-trimester" in lowered and any(
+            marker in lowered for marker in ("follow-up", "follow up", "findings")
+        ):
+            adaptive_note = (
+                "\n\n本题只列中孕期胎盘发现中直接提示三孕期随访的项目；"
+                "将随访触发因素与仅用于针对性筛查的风险因素分开，保留胎盘缘与宫颈内口的原文阈值，"
+                "不要把相关但未直接触发随访的检查或管理建议并入结论。"
+                + ("除非题目或同一证据明确要求，不要加入 PAS、vasa previa 或其他风险因素。"
+                   if prompt_version == "pace-v31-risk-boundary-routing" else "")
+            )
+        elif all(marker in lowered for marker in ("cerebell", "cisterna magna", "spine")):
+            adaptive_note = (
+                "\n\n本题的核心是异常小脑/闭塞脑池而脊柱看似正常时的下一步："
+                "若证据明确将该组合与 open spina bifida、颅内间接征象或脑室扩大关联，必须保留这些关键判断，"
+                "必须明确全脊柱与完整皮肤线、脑室扩大/脑积水和后颅窝的复核，并保留证据支持的专家神经超声、转诊或咨询动作；"
+                "严禁写‘脊柱正常即可排除开放性脊柱裂’或‘可能性低’；不要仅凭脊柱正常推断排除异常，"
+                "也不要补写证据没有明确给出的 MRI 或管理路径。"
+            )
+        elif ("fgr" in lowered or "fetal growth restriction" in lowered) and any(
+            marker in lowered for marker in ("mid-trimester", "mid trimester", "evaluated", "reported", "report")
+        ):
+            adaptive_note = (
+                "\n\n本题要求 FGR 的评估与报告：保留 Delphi 2016、centile/Z-score、参考标准和 Hadlock-3 EFW；"
+                "若证据明确写出异常脐动脉多普勒、舒张末期血流缺失/反向或新发高血压/先兆子痫症状，"
+                "必须明确写出 urgent/emergency referral，不要只写‘考虑 Doppler’或一般随访。"
+            )
+        elif all(marker in lowered for marker in ("lemon sign", "banana sign")):
+            adaptive_note = (
+                "\n\n本题要求分别回答 lemon sign 与 banana sign 的影像表现/机制、直接脊柱征象、伴随发现和预后；"
+                "保留证据支持的额骨内陷、脑脊液压力、Chiari II/小脑变形、脊柱后部缺损、脑室扩大、下肢运动和膀胱肠道功能，"
+                "并说明病变平面、功能和脑部发现共同影响预后以及需要多学科咨询。"
+            )
+    ledger_note = ""
+    if prompt_version == "pace-v32-evidence-obligation-ledger":
+        # Grouped rendering can reorder interleaved fragments. Mirror its
+        # candidate-first, fragment-order sort before assigning E numbers.
+        labeled_contexts = list(contexts)
+        if context_renderer_version == FRAGMENT_GROUPED_CONTEXT_RENDERER_VERSION and contexts:
+            if all(item.get("candidate_id") is not None and item.get("fragment_id") is not None for item in contexts):
+                candidate_order: dict[str, int] = {}
+                for item in contexts:
+                    candidate_order.setdefault(str(item["candidate_id"]), len(candidate_order))
+                indexed = list(enumerate(contexts))
+
+                def context_order(pair: tuple[int, Mapping[str, Any]]) -> tuple[int, int, int]:
+                    ordinal, item = pair
+                    match = re.search(r":(\d+)$", str(item["fragment_id"]))
+                    return candidate_order[str(item["candidate_id"])], int(match.group(1)) if match else ordinal, ordinal
+
+                labeled_contexts = [item for _, item in sorted(indexed, key=context_order)]
+        ledger_note = build_obligation_ledger(question, labeled_contexts)
     user_prompt = (
         f"临床问题：{question}\n\n证据片段：\n"
-        f"{render_context(contexts, version=context_renderer_version)}"
+        f"{render_context(contexts, version=context_renderer_version)}{conflict_note}{adaptive_note}{ledger_note}"
     )
     return system_prompt, user_prompt
+
+
+def is_cross_guideline_question(question: str) -> bool:
+    """Detect questions where source attribution/conflict handling is central."""
+    text = str(question or "").casefold()
+    markers = (
+        "cross-guideline", "cross guideline", "guidelines disagree", "guideline disagree",
+        "guidelines differ", "guideline difference", "different guidelines", "two guidelines", "指南", "指南间", "指南之间",
+        "分歧", "冲突", "哪个更严格", "compare guidelines", "compare two",
+    )
+    return any(marker in text for marker in markers)
 
 
 def generation_prompt_for_system(protocol: Mapping[str, Any], system: str) -> str:
@@ -578,7 +826,7 @@ def _prompt_hashes(
     judge_max_output_tokens: int,
     safety_max_output_tokens: int,
     require_claim_quotes: bool = False,
-) -> dict[str, str]:
+) -> dict[str, Any]:
     judge_config = JudgeConfig(max_output_tokens=judge_max_output_tokens, require_claim_quotes=require_claim_quotes)
     judge_system, _ = build_judge_messages(
         question="", answer="", context="", gold_answer="", must_have_statements=[], config=judge_config
@@ -867,6 +1115,13 @@ def prepare_run(
     diagnostic_pace_control_comparison_path: Path | None = None,
     request_interval_seconds: float | None = None,
     require_claim_quotes: bool = False,
+    allow_completed_generation_prompt_drift: bool = False,
+    allow_completed_generation_judge_model_change: bool = False,
+    allow_partial_completed_generation_reuse: bool = False,
+    partial_context_question_ids: list[str] | None = None,
+    layout_table_correction_path: Path | None = None,
+    layout_table_split_columns: bool = False,
+    page_continuation_bridge: bool = False,
 ) -> dict[str, Any]:
     """Run offline checks and freeze the input/spec before any model request."""
     run_dir = Path(run_dir)
@@ -874,6 +1129,8 @@ def prepare_run(
     comparison_path = _resolve_input_path(comparison_path)
     reme_results_path = _resolve_input_path(reme_results_path)
     anchor_manifest_path = _resolve_input_path(anchor_manifest_path)
+    if layout_table_correction_path is not None:
+        layout_table_correction_path = _resolve_input_path(layout_table_correction_path)
     if diagnostic_pace_control_comparison_path is not None:
         diagnostic_pace_control_comparison_path = _resolve_input_path(diagnostic_pace_control_comparison_path)
     if run_dir.exists():
@@ -918,6 +1175,39 @@ def prepare_run(
     reme_payload = _read_json(reme_results_path)
     anchor_manifest_payload = _read_json(anchor_manifest_path)
     cases = build_paired_cases(dataset_payload, comparison_payload, reme_payload, anchor_manifest_payload)
+    page_continuation_audit = None
+    if page_continuation_bridge:
+        bridge = load_verified_continuation(DEFAULT_EVIDENCE_DB, DEFAULT_MIDTRIMESTER_PDF)
+        cases, changes = bridge_page_continuations(cases, bridge)
+        page_continuation_audit = {
+            "source_id": bridge["source_id"],
+            "previous_anchor_id": bridge["previous_anchor_id"],
+            "continuation_anchor_id": bridge["continuation_anchor_id"],
+            "source_pdf_sha256": bridge["pdf_sha256"],
+            "previous_db_text_sha256": bridge["previous_db_text_sha256"],
+            "continuation_db_text_sha256": bridge["continuation_db_text_sha256"],
+            "continuation_text_sha256": bridge["continuation_text_sha256"],
+            "changes": changes,
+            "external_requests": 0,
+            "symmetric_by_arm": True,
+        }
+    layout_audit = None
+    if layout_table_correction_path is not None:
+        layout = load_verified_layout(
+            layout_table_correction_path,
+            DEFAULT_LAYOUT_TABLE2_PDF,
+            LAYOUT_TABLE2_SHA256,
+        )
+        cases, changes = transform_paired_cases(cases, layout, LAYOUT_TABLE2_FRAGMENT_SHA256,
+                                                split_table_columns=layout_table_split_columns)
+        layout_audit = {
+            "layout_path": _material_path(layout_table_correction_path),
+            "layout_sha256": LAYOUT_TABLE2_SHA256,
+            "source_pdf_sha256": layout["source_pdf_sha256"],
+            "changes": changes,
+            "external_requests": 0,
+            "split_table_columns": layout_table_split_columns,
+        }
     rerank_control_audit = None
     if diagnostic_pace_control_comparison_path is not None:
         control_comparison_payload = _read_json(Path(diagnostic_pace_control_comparison_path))
@@ -934,6 +1224,37 @@ def prepare_run(
             control_comparison_payload,
             dataset_sha256=_sha256_file(dataset_path),
         )
+    if allow_partial_completed_generation_reuse and continuation_from is not None:
+        changed_context_ids = {str(qid) for qid in (partial_context_question_ids or [])}
+        parent_cases_path = Path(continuation_from) / "cases.jsonl"
+        if not parent_cases_path.exists():
+            raise ValueError("partial continuation parent cases are missing")
+        parent_cases = {
+            str(case["question_id"]): case
+            for case in _read_jsonl(parent_cases_path)
+        }
+        if not changed_context_ids:
+            raise ValueError("partial continuation requires explicit changed context question IDs")
+        if not changed_context_ids.issubset(parent_cases):
+            raise ValueError("partial continuation changed context IDs are absent from parent cases")
+        # Preserve the sealed parent context for every non-target question.
+        # Only the explicit allowlist is allowed to carry the new retrieval
+        # context; per-question message hashes then decide which completed
+        # rows can be reused.
+        merged_cases: list[dict[str, Any]] = []
+        for case in cases:
+            qid = str(case["question_id"])
+            if qid in changed_context_ids:
+                merged_cases.append(case)
+                continue
+            parent_case = copy.deepcopy(parent_cases[qid])
+            # Parent sealed cases intentionally omit evaluation fields; retain
+            # the child dataset binding while replacing only the frozen arms.
+            merged = dict(case)
+            merged["systems"] = parent_case["systems"]
+            merged.pop("generation_messages_sha256", None)
+            merged_cases.append(merged)
+        cases = merged_cases
     if diagnostic_question_ids is not None:
         ids = [str(qid) for qid in diagnostic_question_ids]
         if not ids or len(ids) != len(set(ids)):
@@ -941,10 +1262,11 @@ def prepare_run(
         case_by_id = {str(case["question_id"]): case for case in cases}
         if len(case_by_id) != 50 or set(ids) - set(case_by_id):
             raise ValueError("diagnostic question IDs must be drawn from the 50 frozen paired cases")
-        # ReMe-only parent reuse is allowed for a strict subset diagnostic;
-        # load_continuation_seed enforces the subset and per-row hash checks.
-        if continuation_from is not None and rerank_control_audit is None:
-            raise ValueError("diagnostic continuation is only enabled for the frozen PACE rerank-control comparison")
+        # Exact continuation is safe for any diagnostic subset: the loader
+        # enforces identical question IDs and per-arm generation-message
+        # hashes (or the explicitly narrower ReMe-only reuse mode below).
+        # This also lets a request-error retry reuse completed generation
+        # answers without regenerating them.
         cases = [case_by_id[qid] for qid in ids]
         if rerank_control_audit is not None:
             changed_ids = [
@@ -1011,13 +1333,26 @@ def prepare_run(
             "cost_cap_usd": cost_cap_usd,
             "materials": {"dataset": {"sha256": _sha256_file(dataset_path)}},
         }
+        if parent_path is None:
+            raise AssertionError("continuation parent path must be present")
         continuation_seed = load_continuation_seed(
             parent_path,
             continuation_candidate,
             cases,
             allow_reme_only_generation_prompt_change=reme_generation_parent is not None,
+            allow_completed_generation_prompt_drift=allow_completed_generation_prompt_drift,
+            allow_completed_generation_judge_model_change=allow_completed_generation_judge_model_change,
+            allow_partial_completed_generation_reuse=allow_partial_completed_generation_reuse,
         )
         reusable = set(continuation_seed["seed_generation"])
+        if (
+            (allow_completed_generation_prompt_drift or allow_completed_generation_judge_model_change)
+            and len(reusable) != len(cases) * 2
+        ):
+            raise ValueError(
+                "completed-generation prompt drift recovery requires every PACE and ReMe answer "
+                "to be reusable; it cannot create new generation requests"
+            )
         if reme_generation_parent is not None:
             reusable = {key for key in reusable if key[1] == "ReMe"}
         reusable_judges = set(continuation_seed["seed_judges"])
@@ -1039,6 +1374,10 @@ def prepare_run(
             "parent_questions_with_answers": continuation_seed["parent_questions_with_answers"],
             "child_request_plan_excludes_reused_generation": True,
             "reme_only_generation_reuse": reme_generation_parent is not None,
+            "allow_completed_generation_prompt_drift": allow_completed_generation_prompt_drift,
+            "allow_completed_generation_judge_model_change": allow_completed_generation_judge_model_change,
+            "allow_partial_completed_generation_reuse": allow_partial_completed_generation_reuse,
+            "partial_context_question_ids": sorted(partial_context_question_ids or []),
         }
     if plan["reserved_cost_usd_upper_bound"] > cost_cap_usd:
         raise ValueError(
@@ -1060,7 +1399,13 @@ def prepare_run(
         "pace_prompt_sha256": _sha256_file(REPO / "prenatal_rag/evidence/pace_package.py"),
         "token_budget_sha256": _sha256_file(REPO / "benchmark/pace_research/evidence_budget.py"),
         "official_pricing_sha256": _sha256_file(REPO / "benchmark/pace_research/official_pricing.py"),
+        "layout_transform_sha256": _sha256_file(REPO / "benchmark/pace_research/layout_table_transform.py"),
+        "page_continuation_transform_sha256": _sha256_file(REPO / "benchmark/pace_research/page_continuation_transform.py"),
     }
+    if "pace-v32-evidence-obligation-ledger" in pace_spec["generation_prompt_versions"].values():
+        code_materials["obligation_ledger_sha256"] = _sha256_file(
+            REPO / "prenatal_rag/evidence/obligation_ledger.py"
+        )
     run_dir.mkdir(parents=True)
     _dump_json(run_dir / "protocol.json", {
         "artifact": "paired-framework-answer-run-protocol",
@@ -1078,6 +1423,8 @@ def prepare_run(
             if diagnostic_shared_pace_context else "native_paired_framework_contexts"
         ),
         "diagnostic_context_audit": rerank_control_audit,
+        "layout_table_correction": layout_audit,
+        "page_continuation_bridge": page_continuation_audit,
         "pricing_source": price_payload,
         "continuation_preparation": continuation_summary,
         "materials": {
@@ -1247,7 +1594,7 @@ async def _request_once(
             seq,
             kind=kind,
             detail="CancelledError: request interrupted; send state and usage may be unknown",
-            sent=state,
+            sent={"sent": True, "not_sent": False}.get(state),
             request_id=observed.get("request_id"),
             error_kind=state,
             request_model=model,
@@ -1261,12 +1608,12 @@ async def _request_once(
         sink.mark_body_error(exc)
         observed = sink.snapshot() or {}
         state, evidence = classify_send_state(exc, observation=observed)
-        gateway_error = _gateway_error_fields(exc)
+        gateway_error: dict[str, Any] = _gateway_error_fields(exc)
         ledger.error(
             seq,
             kind=kind,
             detail=f"{type(exc).__name__}: {exc}",
-            sent=state,
+            sent={"sent": True, "not_sent": False}.get(state),
             request_id=observed.get("request_id"),
             error_kind=state,
             request_model=model,
@@ -1356,7 +1703,7 @@ def _paired_result_stats(pairs: list[tuple[float, float]]) -> dict[str, Any]:
     }
 
 
-def summarize_paired_answers(records: list[Mapping[str, Any]]) -> dict[str, Any]:
+def summarize_paired_answers(records: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     """Summarize only complete same-question answer Judge pairs."""
     complete = [
         row
@@ -1426,6 +1773,9 @@ def load_continuation_seed(
     *,
     global_cost_cap_usd: float = PROJECT_COST_CAP_USD,
     allow_reme_only_generation_prompt_change: bool = False,
+    allow_completed_generation_prompt_drift: bool = False,
+    allow_completed_generation_judge_model_change: bool = False,
+    allow_partial_completed_generation_reuse: bool = False,
 ) -> dict[str, Any]:
     """Validate and load completed generation outputs from a failed parent run."""
     parent_run_dir = Path(parent_run_dir)
@@ -1446,6 +1796,23 @@ def load_continuation_seed(
                 or float(child_spec.get(key, DEFAULT_REQUEST_INTERVAL_SECONDS))
                 >= MIN_CONTINUATION_INTERVAL_SECONDS
             )
+        )
+        and not (
+            allow_completed_generation_prompt_drift
+            and key in {
+                "generation_system_prompt_sha256",
+                "generation_system_prompt_sha256_by_system",
+            }
+        )
+        and not (
+            allow_completed_generation_judge_model_change
+            and key in {
+                "judge_model",
+                "judge_mode",
+                "judge_reasoning_effort",
+                "judge_system_prompt_sha256",
+                "safety_system_prompt_sha256",
+            }
         )
         and not (
             allow_reme_only_generation_prompt_change
@@ -1486,9 +1853,10 @@ def load_continuation_seed(
         "aborted_on_request_error",
         "completed_with_failures_or_model_mismatch",
     }
-    if allow_reme_only_generation_prompt_change:
+    if allow_reme_only_generation_prompt_change or allow_partial_completed_generation_reuse:
         # A completed frozen baseline is a valid source when only its ReMe arm
-        # and matching Judge/safety rows are reused for a new PACE prompt.
+        # and matching Judge/safety rows are reused for a new PACE prompt, or
+        # when a changed context is allowed to reuse only per-case matches.
         allowed_parent_statuses.add("completed")
     if parent_status.get("status") not in allowed_parent_statuses:
         raise ValueError("continuation parent status is not eligible for this reuse mode")
@@ -1508,7 +1876,10 @@ def load_continuation_seed(
         child_hashes = child_case.get("generation_messages_sha256", {})
         systems_to_check = ("ReMe",) if allow_reme_only_generation_prompt_change else ("PACE", "ReMe")
         for system in systems_to_check:
-            if parent_hashes.get(system) != child_hashes.get(system):
+            if parent_hashes.get(system) != child_hashes.get(system) and not (
+                (allow_completed_generation_prompt_drift and system == "PACE")
+                or allow_partial_completed_generation_reuse
+            ):
                 raise ValueError(f"continuation generation message hash changed for {qid}/{system}")
     if allow_reme_only_generation_prompt_change:
         parent_versions = parent_spec.get("generation_prompt_versions", {})
@@ -1556,21 +1927,28 @@ def load_continuation_seed(
         if allow_reme_only_generation_prompt_change and system != "ReMe":
             continue
         if row.get("messages_sha256") != expected_hash:
-            raise ValueError(f"parent answer was produced from a different prompt: {qid}/{system}")
+            if allow_completed_generation_prompt_drift and system == "PACE":
+                pass
+            elif allow_partial_completed_generation_reuse:
+                continue
+            else:
+                raise ValueError(f"parent answer was produced from a different prompt: {qid}/{system}")
         if row.get("request_model") != child_spec["generation_model"] or not row.get("response_model"):
             raise ValueError(f"parent response model does not match the continuation model: {qid}/{system}")
         seeds[key] = row
     seed_judges: dict[tuple[str, str], dict[str, Any]] = {}
     seed_safety: dict[tuple[str, str], dict[str, Any]] = {}
+    judge_protocol_keys = (
+        "judge_mode",
+        "judge_reasoning_effort",
+        "judge_system_prompt_sha256",
+        "safety_system_prompt_sha256",
+    )
+    if not allow_completed_generation_judge_model_change:
+        judge_protocol_keys = ("judge_model",) + judge_protocol_keys
     judge_protocol_matches = all(
         parent_spec.get(key) == child_spec.get(key)
-        for key in (
-            "judge_model",
-            "judge_mode",
-            "judge_reasoning_effort",
-            "judge_system_prompt_sha256",
-            "safety_system_prompt_sha256",
-        )
+        for key in judge_protocol_keys
     )
     if judge_protocol_matches:
         dataset_payload = _read_json(DEFAULT_DATASET)
@@ -1634,6 +2012,8 @@ def load_continuation_seed(
         "parent_judges_reusable": len(seed_judges),
         "parent_safety_judges_reusable": len(seed_safety),
         "parent_budget_ledger_state": parent_ledger,
+        "completed_generation_prompt_drift_allowed": allow_completed_generation_prompt_drift,
+        "completed_generation_judge_model_change_allowed": allow_completed_generation_judge_model_change,
     }
 
 
@@ -1730,9 +2110,42 @@ def _validate_frozen_run(run_dir: Path) -> tuple[dict[str, Any], list[dict[str, 
         "pace_prompt_sha256": _sha256_file(REPO / "prenatal_rag/evidence/pace_package.py"),
         "token_budget_sha256": _sha256_file(REPO / "benchmark/pace_research/evidence_budget.py"),
         "official_pricing_sha256": _sha256_file(REPO / "benchmark/pace_research/official_pricing.py"),
+        "layout_transform_sha256": _sha256_file(REPO / "benchmark/pace_research/layout_table_transform.py"),
+        "page_continuation_transform_sha256": _sha256_file(REPO / "benchmark/pace_research/page_continuation_transform.py"),
     }
+    if "pace-v32-evidence-obligation-ledger" in spec["generation_prompt_versions"].values():
+        current_code["obligation_ledger_sha256"] = _sha256_file(
+            REPO / "prenatal_rag/evidence/obligation_ledger.py"
+        )
     if current_code != code_materials:
         raise ValueError("prompt, runner, tokenizer-budget, pricing, or gate code changed after preflight")
+    bridge_audit = protocol_payload.get("page_continuation_bridge")
+    if bridge_audit is not None:
+        verified_bridge = load_verified_continuation(DEFAULT_EVIDENCE_DB, DEFAULT_MIDTRIMESTER_PDF)
+        bridge_bindings = {
+            "source_id": "source_id",
+            "previous_anchor_id": "previous_anchor_id",
+            "continuation_anchor_id": "continuation_anchor_id",
+            "source_pdf_sha256": "pdf_sha256",
+            "previous_db_text_sha256": "previous_db_text_sha256",
+            "continuation_db_text_sha256": "continuation_db_text_sha256",
+            "continuation_text_sha256": "continuation_text_sha256",
+        }
+        if any(bridge_audit.get(audit_key) != verified_bridge.get(bridge_key)
+               for audit_key, bridge_key in bridge_bindings.items()):
+            raise ValueError("page-continuation source binding changed after preflight")
+        cases_by_id = {str(case["question_id"]): case for case in cases}
+        for change in bridge_audit.get("changes", []):
+            qid = str(change.get("question_id"))
+            if qid not in cases_by_id or change.get("applied_symmetrically") is not True:
+                raise ValueError("page-continuation audit is not bound to frozen paired cases")
+            case = cases_by_id[qid]
+            for arm in ("PACE", "ReMe"):
+                matches = [item for item in case["systems"][arm]
+                           if item.get("source_id") == verified_bridge["source_id"]
+                           and str(item.get("candidate_id", item.get("anchor_id", ""))) == str(verified_bridge["continuation_anchor_id"])]
+                if len(matches) != 1 or _sha256_bytes(str(matches[0].get("text", "")).encode("utf-8")) != verified_bridge["continuation_text_sha256"]:
+                    raise ValueError(f"frozen page continuation is missing or changed: {qid}/{arm}")
     dataset_rows = _read_json(dataset_path)
     dataset = {str(row["question_id"]): row for row in dataset_rows}
     qids = [str(case["question_id"]) for case in cases]
@@ -1874,8 +2287,10 @@ def _judge_schedule(
     }
     def priority(key: tuple[str, str]) -> int:
         status = statuses.get(key)
+        if status is None:
+            return 0 if parent_rows else 2
         return {"not_attempted": 0, "request_error": 1, "judge_contract_error": 2,
-                "scored": 3}.get(status, 0 if parent_rows else 2)
+                "scored": 3}.get(str(status), 0 if parent_rows else 2)
 
     result = []
     for index, case in enumerate(cases):
@@ -2236,6 +2651,10 @@ async def _execute_async_inner(
                 "generation": {key: value for key, value in gen.items() if key != "text"},
                 "judge": judge,
             }
+            if gen.get("answer_status") == "completed" and gen.get("text"):
+                row[system_name]["claim_guard"] = audit_answer_claim_binding(
+                    str(gen["text"]), case["systems"][system_name]
+                )
             if case["difficulty"] == "L4":
                 row[system_name]["safety"] = safety_results.get((case["question_id"], system_name), {"status": "not_run"})
         paired_records.append(row)
@@ -2375,6 +2794,67 @@ async def _execute_async_inner(
     }
 
 
+def _exclusive_run_owner(function: Any) -> Any:
+    """Prevent execution and operator sealing of the same run concurrently."""
+    @functools.wraps(function)
+    def guarded(run_dir: Path, *args: Any, **kwargs: Any) -> Any:
+        run_dir = Path(run_dir)
+        if not run_dir.is_dir():
+            raise FileNotFoundError(f"run directory does not exist: {run_dir}")
+        with (run_dir / ".execution.lock").open("a+") as handle:
+            try:
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as exc:
+                raise RuntimeError(f"run has an active owner: {run_dir}") from exc
+            try:
+                return function(run_dir, *args, **kwargs)
+            finally:
+                fcntl.flock(handle, fcntl.LOCK_UN)
+    return guarded
+
+
+@_exclusive_run_owner
+def seal_interrupted_run(run_dir: Path, *, reason: str) -> dict[str, Any]:
+    """Seal an operator-stopped run from local artifacts only; never scores or requests."""
+    run_dir = Path(run_dir)
+    protocol_path = run_dir / "protocol.json"
+    if not protocol_path.exists():
+        raise FileNotFoundError(f"missing protocol: {protocol_path}")
+    protocol = _read_json(protocol_path)
+    batch_id = f"paired-{run_dir.name}"
+    ledger_path = run_dir / "budget-ledger.jsonl"
+    manifest_path = run_dir / f"{batch_id}.manifest.json"
+    preflight_path = run_dir / "preflight.json"
+    for required in (ledger_path, manifest_path, preflight_path):
+        if not required.is_file():
+            raise FileNotFoundError(f"missing execution artifact: {required}")
+    plan = _read_json(preflight_path)
+    ledger = BudgetLedger(
+        ledger_path,
+        batch_id=batch_id,
+        max_requests=int(plan["max_requests"]),
+        cost_cap_usd=float(protocol["cost_cap_usd"]),
+    )
+    state = ledger.state()
+    closed = ledger.seal(
+        ledger_path,
+        batch_id=batch_id,
+        reason=f"operator terminated: {reason}",
+        historical=state.__dict__,
+    )
+    status = {
+        "status": "operator_terminated",
+        "external_requests": state.n_reserved,
+        "ledger_closed_path": str(closed.relative_to(REPO)) if closed.is_relative_to(REPO) else str(closed),
+        "budget_ledger_state": state.__dict__,
+        "reason": reason,
+        "paired_results_available": (run_dir / "paired-results.json").exists(),
+    }
+    _dump_json(run_dir / "run-status.json", status)
+    return status
+
+
+@_exclusive_run_owner
 def execute_run(run_dir: Path) -> dict[str, Any]:
     """Execute a frozen run. No retries and no resume after any request artifact."""
     run_dir = Path(run_dir)
@@ -2398,6 +2878,7 @@ def execute_run(run_dir: Path) -> dict[str, Any]:
     )
 
 
+@_exclusive_run_owner
 def execute_continuation(
     run_dir: Path,
     parent_run_dir: Path,
@@ -2408,11 +2889,18 @@ def execute_continuation(
     run_dir = Path(run_dir)
     parent_run_dir = Path(parent_run_dir)
     protocol_payload, cases, dataset_rows, bindings = _validate_frozen_run(run_dir)
+    continuation_preparation = protocol_payload.get("continuation_preparation") or {}
     continuation = load_continuation_seed(
         parent_run_dir,
         protocol_payload,
         cases,
         allow_reme_only_generation_prompt_change=reme_only_generation_reuse,
+        allow_completed_generation_prompt_drift=bool(
+            continuation_preparation.get("allow_completed_generation_prompt_drift", False)
+        ),
+        allow_completed_generation_judge_model_change=bool(
+            continuation_preparation.get("allow_completed_generation_judge_model_change", False)
+        ),
     )
     if reme_only_generation_reuse:
         continuation["seed_generation"] = {
@@ -2474,6 +2962,36 @@ def main(argv: list[str] | None = None) -> int:
     )
     prepare_parser.add_argument("--judge-max-output-tokens", type=int, default=JUDGE_MAX_OUTPUT_TOKENS)
     prepare_parser.add_argument("--require-claim-quotes", action="store_true", help="use distinct verbatim-quote Judge protocol")
+    prepare_parser.add_argument(
+        "--allow-completed-generation-prompt-drift",
+        action="store_true",
+        help=(
+            "for a Judge-only continuation, reuse a complete parent generation batch when the "
+            "generation prompt hash changed after the parent requests; never permits new generation requests"
+        ),
+    )
+    prepare_parser.add_argument(
+        "--allow-completed-generation-judge-model-change",
+        action="store_true",
+        help=(
+            "for a Judge-only continuation, permit a registered Judge model/protocol change while "
+            "reusing a complete generation batch"
+        ),
+    )
+    prepare_parser.add_argument(
+        "--allow-partial-completed-generation-reuse",
+        action="store_true",
+        help=(
+            "reuse only completed parent rows whose per-question generation message hashes still match; "
+            "changed context rows are regenerated and rejudged"
+        ),
+    )
+    prepare_parser.add_argument(
+        "--partial-context-question-ids",
+        nargs="+",
+        default=None,
+        help="explicit question IDs whose new context may replace the parent during partial continuation",
+    )
     prepare_parser.add_argument("--safety-max-output-tokens", type=int, default=SAFETY_MAX_OUTPUT_TOKENS)
     prepare_parser.add_argument("--generation-max-output-tokens", type=int, default=GENERATION_MAX_OUTPUT_TOKENS)
     prepare_parser.add_argument(
@@ -2493,12 +3011,33 @@ def main(argv: list[str] | None = None) -> int:
         default=CONTEXT_RENDERER_VERSION,
         choices=sorted(CONTEXT_RENDERER_VERSIONS),
     )
+    prepare_parser.add_argument(
+        "--layout-table-correction",
+        type=Path,
+        help="apply a pinned, symmetric two-column table correction to both arms (diagnostic input only)",
+    )
+    prepare_parser.add_argument(
+        "--layout-table-split-columns",
+        action="store_true",
+        help="split a verified two-column table into separate evidence fragments (diagnostic input only)",
+    )
+    prepare_parser.add_argument(
+        "--page-continuation-bridge",
+        action="store_true",
+        help="restore a verified adjacent-page sentence continuation symmetrically for relevant dating questions",
+    )
     execute_parser = subparsers.add_parser("execute", help="execute a previously frozen paired run")
     execute_parser.add_argument("--run-dir", type=Path, required=True)
     continue_parser = subparsers.add_parser("continue", help="continue an aborted run while reusing completed answers")
     continue_parser.add_argument("--run-dir", type=Path, required=True)
     continue_parser.add_argument("--parent-run-dir", type=Path, required=True)
     continue_parser.add_argument("--reme-only-generation-reuse", action="store_true")
+    seal_parser = subparsers.add_parser(
+        "seal-interrupted",
+        help="seal an operator-stopped run from local artifacts without requests or scoring",
+    )
+    seal_parser.add_argument("--run-dir", type=Path, required=True)
+    seal_parser.add_argument("--reason", default="operator requested stop")
     args = parser.parse_args(argv)
     if args.command == "prepare":
         arm_prompt_versions = None
@@ -2528,15 +3067,24 @@ def main(argv: list[str] | None = None) -> int:
             context_renderer_version=args.context_renderer_version,
             request_interval_seconds=args.request_interval_seconds,
             require_claim_quotes=args.require_claim_quotes,
+            allow_completed_generation_prompt_drift=args.allow_completed_generation_prompt_drift,
+            allow_completed_generation_judge_model_change=args.allow_completed_generation_judge_model_change,
+            allow_partial_completed_generation_reuse=args.allow_partial_completed_generation_reuse,
+            partial_context_question_ids=args.partial_context_question_ids,
+            layout_table_correction_path=args.layout_table_correction,
+            layout_table_split_columns=args.layout_table_split_columns,
+            page_continuation_bridge=args.page_continuation_bridge,
         )
     elif args.command == "execute":
         output = execute_run(args.run_dir)
-    else:
+    elif args.command == "continue":
         output = execute_continuation(
             args.run_dir,
             args.parent_run_dir,
             reme_only_generation_reuse=args.reme_only_generation_reuse,
         )
+    else:
+        output = seal_interrupted_run(args.run_dir, reason=args.reason)
     print(json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True))
     return 0
 

@@ -1,0 +1,34 @@
+{
+  "artifact": "pace-iteration-status-v205",
+  "date": "2026-11-27",
+  "goal_status": "active",
+  "model_preference": "gpt-6-luna",
+  "retrieval_iteration": {
+    "status": "implemented_no_external_requests",
+    "prompt_candidate": "pace-v33-evidence-obligation-minimality",
+    "prompt_basis": "v32 ledger plus direct-answer self-consistency/minimality; no gold fields",
+    "facet_cache_binding": "old v32 cache is invalid for the expanded v33 facet planner; re-embedding required before replay",
+    "fusion": "BM25 + vector RRF k=60"
+  },
+  "active_gpt6_luna": {
+    "pid": 3248740,
+    "status": "alive_epoll",
+    "rows": 30,
+    "scored_rows": 20,
+    "contract_errors": 10,
+    "complete_pairs": 7,
+    "paired_mean_four_axis_delta": -0.0632,
+    "scope": "exploratory only; contract failures excluded; not mixed with GPT-5 formal scores",
+    "result_sha256": "214f5827432b5a8cbfbf60fbc9e5e001670a48a0c4cac94deebb52525cad8289"
+  },
+  "validation": {
+    "targeted_tests": "passed",
+    "ruff": "passed",
+    "pyright": "passed",
+    "git_diff_check": "passed"
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "No complete formal online v32/v33 generation/Judge/L4 safety run."
+  }
+}

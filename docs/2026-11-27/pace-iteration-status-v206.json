@@ -1,0 +1,35 @@
+{
+  "artifact": "pace-iteration-status-v206",
+  "date": "2026-11-27",
+  "goal_status": "active",
+  "model_preference": "gpt-6-luna",
+  "retrieval_iteration": {
+    "status": "implemented_no_external_requests",
+    "prompt_candidate": "pace-v33-evidence-obligation-minimality",
+    "fusion": "BM25 + vector RRF k=60",
+    "facet_cache_binding": "v33 planner expansion requires a refreshed embedding cache before online context replay",
+    "preflight_context": "reused frozen v32 online facet contexts for prompt-only isolation",
+    "preflight_path": "benchmark/results/pace_research/paired_framework/20261127-v33-online-facet-context-preflight"
+  },
+  "v33_preflight": {
+    "status": "passed_no_requests",
+    "max_requests": 206,
+    "reserved_cost_usd_upper_bound": 10.269253,
+    "generation_prompt_versions": {
+      "PACE": "pace-v33-evidence-obligation-minimality",
+      "ReMe": "pace-v22-verbatim-modality-boundary"
+    },
+    "all_contexts_within_8192_tokens": true,
+    "all_generation_prompts_exclude_gold": true,
+    "external_requests": 0
+  },
+  "active_gpt6_luna": {
+    "pid": 3248740,
+    "status": "alive_epoll",
+    "scope": "exploratory only; contract failures excluded; not mixed with GPT-5 formal scores"
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "No complete formal online v33 generation/Judge/L4 safety run."
+  }
+}

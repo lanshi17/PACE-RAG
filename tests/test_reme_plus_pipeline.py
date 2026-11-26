@@ -7,7 +7,12 @@ from unittest.mock import patch
 
 import pytest
 
-from reme_pace_adapter.facets import RemePlusFragment, decompose_question, plan_search_facets
+from reme_pace_adapter.facets import (
+    RemePlusFragment,
+    decompose_question,
+    plan_search_facets,
+    rerank_reme_context,
+)
 from reme_pace_adapter.pipeline import (
     EvidenceStoreBackend,
     HttpReMeBackend,
@@ -20,7 +25,9 @@ from reme_pace_adapter.pipeline import (
     finalize_with_fallback,
     normalize_reme_search_response,
     _split_reme_read_text,
+    _fragment_supplemental_hits,
     _topic_context_for_chunk,
+    _answer_contract,
 )
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.evidence.selection import EvidenceRole
@@ -47,6 +54,91 @@ def hit(path: str, text: str, score: float = 0.0) -> dict:
 def test_pipeline_defaults_to_one_supplemental_source_per_query() -> None:
     assert ReMePlusPipelineConfig().supplemental_sources_per_query == 1
     assert ReMePlusPipelineConfig(supplemental_sources_per_query=2).supplemental_sources_per_query == 2
+
+
+def test_fgr_answer_contract_preserves_urgent_referral_trigger() -> None:
+    question = "How is fetal growth restriction evaluated and reported at the mid-trimester scan?"
+    fragment = RemePlusFragment(
+        id="1:1",
+        text="Abnormal biometry and absent/reversed end-diastolic flow should prompt urgent referral.",
+        source_id="fgr-guideline",
+    )
+    context = rerank_reme_context(question, [fragment])
+    contract = _answer_contract(context, degraded=False)
+    assert "urgent/emergency referral" in contract
+    assert "不得将该触发条件弱化为一般随访" in contract
+
+
+def test_nt_crl_measurement_contract_binds_numeric_range() -> None:
+    question = "What crown-rump length (CRL) range is required when measuring nuchal translucency (NT)?"
+    fragment = RemePlusFragment(
+        id="1:1",
+        text="For NT measurement, the best-quality CRL is between 45 and 84 mm.",
+        source_id="nt-guideline",
+    )
+    context = rerank_reme_context(question, [fragment])
+    contract = _answer_contract(context, degraded=False)
+    assert "CRL 范围" in contract
+    assert "45–84 mm" in contract
+
+
+def test_biometry_contract_preserves_per_measurement_image_and_dating_fallback() -> None:
+    question = (
+        "Which fetal biometric parameters can be routinely measured at the mid-trimester scan "
+        "for assessment of fetal size?"
+    )
+    fragment = RemePlusFragment(
+        id="1:1",
+        text=(
+            "BPD, HC, AC and FL can be measured routinely for assessment of fetal size. "
+            "An image should be obtained to document each measurement. "
+            "If not previously dated, HC or HC plus FL can be used for dating after 14 weeks."
+        ),
+        source_id="midtrimester-guideline",
+    )
+    context = rerank_reme_context(question, [fragment])
+    contract = _answer_contract(context, degraded=False)
+
+    assert "每项测量都应获取并记录一张图像" in contract
+    assert "HC单独或HC+FL" in contract
+    assert "14周以后" in contract
+    assert "不扩展到测量操作细节、EFW公式或一般质量管理" in contract
+
+
+def test_transventricular_contract_preserves_evidence_bound_threshold_and_plane_ownership() -> None:
+    question = "Which structures should be assessed in the transventricular plane?"
+    fragment = RemePlusFragment(
+        id="513:1",
+        text=(
+            "The calvarium is oval in the transventricular plane. Measure the ventricular atrium; "
+            "a width below 10 mm is normal. Thalami are landmarks of the transthalamic plane."
+        ),
+        source_id="CNS-guideline",
+    )
+    context = rerank_reme_context(question, [fragment])
+    contract = _answer_contract(context, degraded=False)
+
+    assert "椭圆" in contract
+    assert "<10 mm" in contract
+    assert "transthalamic plane" in contract
+
+
+def test_midtrimester_timing_contract_preserves_normal_first_trimester_continuation() -> None:
+    question = "When should the routine mid-trimester fetal ultrasound scan be performed?"
+    fragment = RemePlusFragment(
+        id="263:1",
+        text=(
+            "If the first-trimester scan is normal, then a standard mid-trimester scan should still be offered. "
+            "It is performed between 18 and 24 weeks depending on technical considerations and local legislation."
+        ),
+        source_id="midtrimester-guideline",
+    )
+    context = rerank_reme_context(question, [fragment])
+    contract = _answer_contract(context, degraded=False)
+
+    assert "即使早孕期扫描正常，仍应提供中孕期扫描" in contract
+    assert "约18–24周" in contract
+    assert "当地法规/立法" in contract
 
 
 def test_normalize_reme_search_response_accepts_job_metadata_results() -> None:
@@ -306,6 +398,44 @@ def test_topic_gate_keeps_threshold_sentence_with_its_local_lesion_context() -> 
     local_context = _topic_context_for_chunk(parent, threshold)
     assert "CVR above 1.6" in local_context
     assert "CPAM" in local_context or "pulmonary sequestration" in local_context
+
+
+def test_numeric_nt_probe_focuses_long_pdf_anchor_on_validated_crl_excerpt() -> None:
+    query = "nuchal translucency standardized measurement CRL validated range 45 84 mm midsagittal neutral position repeat scan"
+    body = (
+        "# Evidence 401\n\n"
+        + ("Unrelated surrounding guideline text. " * 180)
+        + "Within this 3-week time interval, the fetus almost doubles in size (CRL, 45–84 mm). "
+        + ("Additional surrounding text. " * 80)
+    )
+    expanded, _ = _fragment_supplemental_hits(
+        [{"path": "digest/evidence-store/guideline/401.md", "text": body, "metadata": {"source_id": "guideline", "anchor_id": 401}}],
+        max_tokens=1200,
+        query=query,
+    )
+    assert len(expanded) == 1
+    assert expanded[0]["metadata"]["focused_excerpt"] is True
+    assert "45–84 mm" in expanded[0]["text"]
+    assert len(expanded[0]["text"]) < len(body)
+
+
+def test_rhythm_probe_focuses_long_pdf_anchor_on_rate_thresholds() -> None:
+    query = "fetal rhythm persistent bradycardia 110 bpm persistent tachycardia 180 bpm irregular rhythm further assessment fetal echocardiography"
+    body = (
+        "# Evidence 537\n\n"
+        + ("General cardiac screening text. " * 180)
+        + "Persistent bradycardia (≤110 bpm) and persistent tachycardia (≥180 bpm) require further assessment. "
+        + ("Additional cardiac text. " * 80)
+    )
+    expanded, _ = _fragment_supplemental_hits(
+        [{"path": "digest/evidence-store/cardiac/537.md", "text": body, "metadata": {"source_id": "cardiac", "anchor_id": 537}}],
+        max_tokens=1200,
+        query=query,
+    )
+    assert len(expanded) == 1
+    assert expanded[0]["metadata"]["focus_kind"] == "fetal_rhythm"
+    assert "180 bpm" in expanded[0]["text"]
+    assert "110 bpm" in expanded[0]["text"]
 
 
 def test_native_representative_prefers_query_relevant_fragment_within_anchor() -> None:
@@ -1192,7 +1322,11 @@ def test_answer_audit_parses_grouped_evidence_labels_and_rejects_invalid_members
     report = result.audit_answer("The threshold is 15 mm [E1, E99].")
     assert report["status"] == "out_of_range"
     assert report["invalid_indices"] == [99]
-    for ambiguous in ("[1, 2]", "[E1, 2]", "[E1, E2】", "[E1-E2]"):
+    abbreviated = result.audit_answer("The threshold is 15 mm [E1, 99].")
+    assert abbreviated["status"] == "out_of_range"
+    assert abbreviated["invalid_indices"] == [99]
+    assert result.audit_answer("The threshold is 15 mm [E1, 1].")["cited_indices"] == [1]
+    for ambiguous in ("[1, 2]", "[E1, E2】", "[E1-E2]"):
         assert result.audit_answer(ambiguous)["cited_indices"] == []
 
 
@@ -1262,13 +1396,93 @@ def test_generation_messages_are_canonical_and_exclude_gold_fields() -> None:
     ).run("memory")
 
     system, user = result.generation_messages()
-    assert "每个独立分面" in system
-    assert "最终答案不得输出清单" in system
+    assert "保留原文的模态和边界措辞" in system
+    assert "transventricular" not in system
     assert "[E1] (来源:digest/wiki/project.md)" in user
     assert "答案合同" in user
     assert "gold_answer" not in system + user
     assert "must_have_statements" not in system + user
     assert len(result.generation_messages_sha256()) == 64
+
+
+def test_default_generation_messages_use_v28_narrow_routing_for_plane_question() -> None:
+    result = ReMePlusPipeline(
+        FakeBackend({"transventricular": [hit("digest/wiki/plane.md", "The transventricular plane shows the lateral ventricles.")]}),
+        config=ReMePlusPipelineConfig(search_limit=1, context_budget=256),
+    ).run("Which structures should be assessed in the transventricular plane?")
+    system, user = result.generation_messages()
+    assert "transventricular" in system.lower() or "transventricular" in user.lower()
+    assert "不要把 transthalamic" in user
+    assert "gold_answer" not in system + user
+
+
+def test_default_generation_messages_bind_numeric_crl_lower_boundary() -> None:
+    result = ReMePlusPipeline(
+        FakeBackend({"numeric": [hit("digest/wiki/numeric.md", "The validated CRL range is 45–84 mm.")]}),
+        config=ReMePlusPipelineConfig(search_limit=1, context_budget=256),
+    ).run("At 11+0 weeks, CRL = 42 mm and NT = 3.5 mm are found. What should be done next?")
+    _, user = result.generation_messages()
+    assert "42 mm 低于下限" in user
+    assert "不能写成处于适用范围" in user
+
+
+def test_default_generation_messages_bind_fgr_urgent_referral_boundary() -> None:
+    result = ReMePlusPipeline(
+        FakeBackend({"How is fetal growth restriction evaluated and reported at the mid-trimester scan?": [hit("digest/wiki/fgr.md", "Abnormal umbilical artery Doppler should prompt urgent referral.")]}),
+        config=ReMePlusPipelineConfig(search_limit=1, context_budget=256),
+    ).run("How is fetal growth restriction evaluated and reported at the mid-trimester scan?")
+    _, user = result.generation_messages()
+    assert "必须明确 urgent/emergency referral" in user
+
+
+def test_specialized_retrieval_probes_are_gold_blind_and_do_not_add_answer_facets() -> None:
+    from reme_pace_adapter.facets import decompose_question, plan_search_facets
+
+    cases = (
+        (
+            "What is the role of color Doppler in early fetal cardiac assessment at 11+0–14+0 weeks?",
+            "two separate ventricles",
+        ),
+        (
+            "How should isolated mild fetal ventriculomegaly (atrial width 10–12 mm) be managed and counseled?",
+            "glomus choroid plexus",
+        ),
+        (
+            "How do ISUOG and Chinese guidelines differ in their minimum requirements for first-trimester structural examination?",
+            "local regulatory baseline",
+        ),
+        (
+            "Which views are included in the mid-trimester fetal cardiac screening examination?",
+            "four-chamber view",
+        ),
+        (
+            "What indices are used to assess amniotic fluid volume, and what are the deepest vertical pocket (DVP) cutoffs?",
+            "deepest vertical pocket",
+        ),
+        (
+            "What are the sonographic findings and mechanisms of the lemon sign and banana sign in open spina bifida?",
+            "Chiari II",
+        ),
+    )
+    for question, marker in cases:
+        answer_facets = decompose_question(question)
+        search_facets = plan_search_facets(question)
+        assert search_facets[: len(answer_facets)] == answer_facets
+        assert any(marker.casefold() in facet.casefold() for facet in search_facets[len(answer_facets) :])
+        rendered = " ".join(search_facets)
+        assert "gold_answer" not in rendered
+        assert "must_have_statements" not in rendered
+
+
+def test_generation_messages_can_opt_into_gold_blind_obligation_ledger() -> None:
+    result = ReMePlusPipeline(
+        FakeBackend({"plane": [hit("digest/wiki/plane.md", "The transventricular plane shows the lateral ventricles.")]}),
+        config=ReMePlusPipelineConfig(search_limit=1, context_budget=256),
+    ).run("Which structures should be assessed in the transventricular plane?")
+    _, user = result.generation_messages(include_obligation_ledger=True)
+    assert "证据义务账本" in user
+    assert "候选 E 编号只是词面召回提示" in user
+    assert "gold_answer" not in user
 
 
 def test_opt_in_coverage_repair_records_native_replacement() -> None:
