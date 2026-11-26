@@ -1,0 +1,65 @@
+{
+  "artifact": "pace-v33-facet-cache-delta-plan",
+  "status": "ready_for_embedding_no_requests",
+  "base_cache": "benchmark/results/pace_research/facet_embeddings/20261127-v32-planned-facets.json",
+  "base_cache_sha256": "0bd3140d360a7214a340e4aae1b3cf94c13c27931a74f761bf768750cbda753a",
+  "cases": "benchmark/results/pace_research/paired_framework/20261127-v32-obligation-rrf8-preflight-r2/cases.jsonl",
+  "facet_count": 10,
+  "batch_size": 8,
+  "minimum_interval_seconds": 180,
+  "external_requests": 0,
+  "gold_read": false,
+  "facets": [
+    {
+      "facet_id": "f859e15485ab470ce25cec65786b7b7a30ad822a7735a08b499522325696e876",
+      "question_id": "PU-L1-003",
+      "text": "Which structures should be assessed in the transventricular plane? follow-up reassessment referral management counseling"
+    },
+    {
+      "facet_id": "39211e5430b1d56e4b3e61beb864f199f6f840bbddbc5008e599b90a43e02125",
+      "question_id": "PU-L1-011",
+      "text": "mid-trimester fetal cardiac screening four-chamber view 4CV left and right ventricular outflow tract LVOT RVOT three-vessel view 3VV three-vessel-and-trachea 3VTV outflow tract aortic arch systemic vein anomalies four-chamber view alone does not exclude congenital heart disease"
+    },
+    {
+      "facet_id": "ceedcdcc1222ee7959f5f235d9218bf73aaa8a212ec139aff8d4d14f428f565d",
+      "question_id": "PU-L1-014",
+      "text": "Which placental findings at the mid-trimester scan indicate the need for third-trimester follow-up? follow-up reassessment referral management counseling"
+    },
+    {
+      "facet_id": "7d518cf3234ab050e0e0195ea9cabe6458bcfb88b0e6068cc3d178d46e7e7917",
+      "question_id": "PU-L1-018",
+      "text": "amniotic fluid volume assessment amniotic fluid index AFI polyhydramnios deepest vertical pocket DVP oligohydramnios <= 2.0 cm normal >2 <=8 cm increased >8 cm"
+    },
+    {
+      "facet_id": "da0200c482d16636726323d55b49f082b30841e4cbb193a4921a273eb0f30640",
+      "question_id": "PU-L2-018",
+      "text": "What is the minimum set of stored planes for first-trimester screening, and which severe anomalies does each plane screen for? diagnostic criteria measurements findings views"
+    },
+    {
+      "facet_id": "22b1c04a448471777df756fb249464b4eb2b06b647cb4c32246809fbaa23d096",
+      "question_id": "PU-L2-028",
+      "text": "11 14 weeks early fetal cardiac assessment color Doppler two separate ventricles diastolic filling atrioventricular valve insufficiency LVOT three-vessel-and-trachea view great vessels continuity flow direction routine first-trimester Doppler not indicated safety"
+    },
+    {
+      "facet_id": "9891090aac1280cfa19e02346e91522590472ef192a94f3473ea8c4443b6d59b",
+      "question_id": "PU-L3-025",
+      "text": "What are the sonographic findings and mechanisms of the lemon sign and banana sign in open spina bifida? What are the associated conditions and prognosis? diagnostic criteria measurements findings views"
+    },
+    {
+      "facet_id": "04de3bf3de18e879b5e98db19074cb13930bb05e59f29b7911e70dfcf738efcb",
+      "question_id": "PU-L3-026",
+      "text": "ISUOG 2023 first trimester 11 14 weeks basic minimum examination detailed assessment head brain calvarium falx choroid plexus sagittal head neck NT cardiac location regular rhythm stomach abdominal wall bladder four limbs three segments nasal bone detailed cardiac views Chinese guideline current official primary text local regulatory baseline"
+    },
+    {
+      "facet_id": "d389b0264783b3a3d308916525f2d4a68a1537e2e516dc6f33dfa19177d2caf2",
+      "question_id": "PU-L3-029",
+      "text": "At the mid-trimester scan the cerebellum appears abnormal and the cisterna magna is obliterated, but the spine looks normal. What should be done? follow-up reassessment referral management counseling"
+    },
+    {
+      "facet_id": "e1ffb3479a2b6f50774e48c137eaaba89bde2732b988e81df1d8b0d56fba89ff",
+      "question_id": "PU-L3-033",
+      "text": "isolated mild fetal ventriculomegaly atrial width 10 12 mm measure perpendicular at glomus choroid plexus detailed fetal examination targeted brain spine amniocentesis chromosomal analysis CMV toxoplasmosis infection screening fetal MRI serial ultrasound stable isolated good prognosis neurological impairment"
+    }
+  ],
+  "reason": "v33 planner adds retrieval-only probes; old vector cache cannot be reused for these facet texts"
+}
