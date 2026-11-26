@@ -1,0 +1,28 @@
+{
+  "artifact": "gpt6-luna-v33-span-paired-preflight",
+  "status": "passed_no_requests",
+  "model": "gpt-6-luna:stable",
+  "cases_path": "benchmark/results/pace_research/paired_framework/20261127-v33-online-facet-context-preflight/cases.jsonl",
+  "cases_sha256": "eb8e47b7591dc06cefadc7bbc198a03e153ddd6aeb1159500ab536d440c8361a",
+  "dataset_path": "benchmark/qa/dataset/unified_62_seed42.json",
+  "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+  "question_ids": [
+    "PU-L1-001",
+    "PU-L1-013",
+    "PU-L1-015",
+    "PU-L1-018",
+    "PU-L1-019",
+    "PU-L1-020"
+  ],
+  "pace_prompt_version": "pace-v33-evidence-obligation-minimality",
+  "reme_prompt_version": "pace-v2",
+  "judge_protocol": "source-bound-contiguous-span-references-v1-same-source-boundary-v2",
+  "expected_generation_requests": 12,
+  "expected_judge_requests": 12,
+  "expected_total_requests": 24,
+  "interval_seconds": 600,
+  "external_requests": 0,
+  "gold_isolation": "gold is only used in Judge input; generation messages are verified gold-free",
+  "scope": "exploratory same-model diagnostic; never mix with GPT-5 formal gate",
+  "execution_guard": "Start only after PID 3248740 is terminal; never run concurrently with another relay stream."
+}
