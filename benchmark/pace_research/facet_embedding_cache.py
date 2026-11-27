@@ -9,6 +9,8 @@ import argparse
 import base64
 import hashlib
 import json
+import math
+import os
 import time
 from array import array
 from pathlib import Path
@@ -31,6 +33,18 @@ def _encode(values: list[float]) -> str:
 
 def _read_cases(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def _write_state(path: Path, state: dict[str, Any]) -> None:
+    """Atomically persist the request state before and after a relay call."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    with temporary.open("w", encoding="utf-8") as handle:
+        json.dump(state, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(temporary, path)
 
 
 def planned_facets(cases_path: Path) -> list[dict[str, str]]:
@@ -56,11 +70,22 @@ def _load_base_vectors(base_path: Path, *, cases_path: Path, model: str, dimensi
     if payload.get("model") != model or int(payload.get("dimensions", -1)) != int(dimensions):
         raise ValueError("base cache model or dimensions do not match the configured embedding model")
     facets = {str(row["facet_id"]): str(row["text"]) for row in payload.get("facets", [])}
+    if any(hashlib.sha256(text.encode("utf-8")).hexdigest() != key for key, text in facets.items()):
+        raise ValueError("base cache facet ID does not match its text")
     vectors = {str(key): str(value) for key, value in (payload.get("vectors") or {}).items()}
     missing = sorted(set(facets) - set(vectors))
     if missing:
         raise ValueError(f"base cache has facets without vectors: {missing[:3]}")
-    return vectors
+    for key in facets:
+        try:
+            raw = base64.b64decode(vectors[key], validate=True)
+            values = array("f")
+            values.frombytes(raw)
+        except (ValueError, TypeError) as exc:
+            raise ValueError(f"invalid base cache vector: {key}") from exc
+        if len(values) != dimensions or not all(math.isfinite(value) for value in values):
+            raise ValueError(f"invalid base cache vector dimensions or values: {key}")
+    return {key: vectors[key] for key in facets}
 
 
 def run(*, cases_path: Path, out_path: Path, state_path: Path, interval_seconds: float = 120.0,
@@ -75,11 +100,23 @@ def run(*, cases_path: Path, out_path: Path, state_path: Path, interval_seconds:
     from openai import OpenAI
 
     facets = planned_facets(cases_path)
-    state: dict[str, Any] = {"completed": {}, "requests": 0, "last_start": None}
+    binding = {
+        "cases_sha256": hashlib.sha256(cases_path.read_bytes()).hexdigest(),
+        "model": env.embedding_model,
+        "dimensions": env.embedding_dimension,
+        "facets_sha256": hashlib.sha256(json.dumps(facets, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest(),
+        "base_cache_sha256": hashlib.sha256(base_cache_path.read_bytes()).hexdigest() if base_cache_path else None,
+    }
+    state: dict[str, Any] = {"completed": {}, "requests": 0, "last_start": None, "binding": binding}
     if state_path.exists():
-        state.update(json.loads(state_path.read_text(encoding="utf-8")))
+        persisted = json.loads(state_path.read_text(encoding="utf-8"))
+        if persisted.get("binding") != binding:
+            raise ValueError("resumable cache state does not match current inputs and model")
+        state.update(persisted)
+        if state.get("in_flight"):
+            raise RuntimeError("previous embedding batch has unknown send or completion state; reconcile before retry")
     completed: dict[str, str] = dict(state.get("completed") or {})
-    reused_vector_count = 0
+    reused_vector_count = int(state.get("reused_vector_count", 0))
     if base_cache_path is not None and not state_path.exists():
         inherited = _load_base_vectors(
             Path(base_cache_path),
@@ -89,6 +126,7 @@ def run(*, cases_path: Path, out_path: Path, state_path: Path, interval_seconds:
         )
         completed.update(inherited)
         reused_vector_count = len(inherited)
+        state["reused_vector_count"] = reused_vector_count
     client = OpenAI(api_key=env.api_key, base_url=env.api_base)
     pending = [row for row in facets if row["facet_id"] not in completed]
     for start in range(0, len(pending), BATCH_SIZE):
@@ -97,19 +135,22 @@ def run(*, cases_path: Path, out_path: Path, state_path: Path, interval_seconds:
         if last is not None:
             time.sleep(max(0.0, interval_seconds - (time.time() - float(last))))
         state["last_start"] = time.time()
+        state["completed"] = completed
+        state["in_flight"] = [row["facet_id"] for row in batch]
+        _write_state(state_path, state)
         response = client.embeddings.create(model=env.embedding_model, input=[row["text"] for row in batch])
         data = sorted(response.data, key=lambda item: int(item.index))
-        if len(data) != len(batch):
-            raise RuntimeError("embedding response length differs from request batch")
+        if len(data) != len(batch) or [int(item.index) for item in data] != list(range(len(batch))):
+            raise RuntimeError("embedding response indices do not match request batch")
         for row, item in zip(batch, data, strict=True):
             vector = [float(value) for value in item.embedding]
-            if len(vector) != env.embedding_dimension:
-                raise ValueError(f"embedding dimension {len(vector)} != configured {env.embedding_dimension}")
+            if len(vector) != env.embedding_dimension or not all(math.isfinite(value) for value in vector):
+                raise ValueError("embedding vector has invalid dimensions or non-finite values")
             completed[row["facet_id"]] = _encode(vector)
         state["requests"] = int(state.get("requests") or 0) + 1
         state["completed"] = completed
-        state_path.parent.mkdir(parents=True, exist_ok=True)
-        state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        state["in_flight"] = None
+        _write_state(state_path, state)
         print(f"embedded {len(completed)}/{len(facets)} facets; requests={state['requests']}", flush=True)
     payload = {
         "artifact": "pace-planned-facet-embedding-cache",

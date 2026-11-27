@@ -1,0 +1,58 @@
+{
+  "artifact": "pace-nt-source-retrieval-audit",
+  "status": "completed_offline",
+  "question_id": "PU-L1-001",
+  "source_anchor": 407,
+  "source_id": "ISUOG-11-14w-2023",
+  "source_pdf_page": 12,
+  "frozen_online_v32_selected_anchors": [
+    398,
+    558,
+    512,
+    586,
+    399,
+    404
+  ],
+  "source_anchor_in_frozen_context": false,
+  "bm25_original_question_rank": 8,
+  "bm25_existing_specialized_query_rank": 12,
+  "bm25_experimental_evidence_terms_rank": 3,
+  "limitations": [
+    "BM25 ranks alone do not predict BM25+vector RRF or query-level fusion; no experimental vector was generated.",
+    "The experimental query was constructed after inspecting the development question and source; it is not independent validation.",
+    "The passage relates NT scan timing to CRL range but does not settle every gold claim or 13+6 endpoint."
+  ],
+  "external_requests": 0,
+  "cached_vector_replay": {
+    "external_requests": 0,
+    "per_query_candidate_limit": 8,
+    "rrf_k": 60,
+    "whole_question": {
+      "bm25_rank": 8,
+      "vector_top8_contains": false,
+      "per_query_fused_top8_contains": false,
+      "per_query_fused_top8": [
+        398,
+        399,
+        408,
+        558,
+        404,
+        400,
+        489,
+        512
+      ]
+    },
+    "other_two_queries_contain_anchor_in_fused_top8": false,
+    "query_level_fused_top8": [
+      398,
+      399,
+      404,
+      558,
+      408,
+      400,
+      512,
+      586
+    ],
+    "first_loss_stage": "whole-question BM25/vector per-query RRF top-8 truncation; absent from other two per-query top-8 lists"
+  }
+}

@@ -296,8 +296,9 @@ def plan_search_facets(question: str) -> tuple[str, ...]:
     )
     if numeric_nt_workflow:
         probe = (
-            "nuchal translucency standardized measurement CRL validated range "
-            "45 84 mm midsagittal neutral position repeat scan"
+            "nuchal translucency NT thickness same transabdominal scan "
+            "11 14 weeks corresponding fetal CRL 45 84 mm standardized "
+            "measurement midsagittal neutral position repeat scan"
         )
         if _facet_key(probe) not in {_facet_key(item) for item in answer_facets}:
             answer_facets = tuple(answer_facets) + (probe,)

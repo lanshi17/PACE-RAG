@@ -4,12 +4,17 @@
   "base_cache": "benchmark/results/pace_research/facet_embeddings/20261127-v32-planned-facets.json",
   "base_cache_sha256": "0bd3140d360a7214a340e4aae1b3cf94c13c27931a74f761bf768750cbda753a",
   "cases": "benchmark/results/pace_research/paired_framework/20261127-v32-obligation-rrf8-preflight-r2/cases.jsonl",
-  "facet_count": 10,
+  "facet_count": 11,
   "batch_size": 8,
   "minimum_interval_seconds": 180,
   "external_requests": 0,
   "gold_read": false,
   "facets": [
+    {
+      "facet_id": "7780da3c19b7dc77d9d1a04a47a79bcba040fd30a10e9cf715b10fe9d78935f4",
+      "question_id": "PU-L1-001",
+      "text": "nuchal translucency NT thickness same transabdominal scan 11 14 weeks corresponding fetal CRL 45 84 mm standardized measurement midsagittal neutral position repeat scan"
+    },
     {
       "facet_id": "f859e15485ab470ce25cec65786b7b7a30ad822a7735a08b499522325696e876",
       "question_id": "PU-L1-003",
@@ -65,5 +70,8 @@
   "expected_new_embedding_requests": 2,
   "embedding_interval_seconds": 180.0,
   "command": ".venv/bin/python -m benchmark.pace_research.facet_embedding_cache --cases benchmark/results/pace_research/paired_framework/20261127-v32-obligation-rrf8-preflight-r2/cases.jsonl --out benchmark/results/pace_research/facet_embeddings/20261127-v33-planned-facets.json --state benchmark/results/pace_research/facet_embeddings/20261127-v33-planned-facets.state.json --base-cache benchmark/results/pace_research/facet_embeddings/20261127-v32-planned-facets.json --interval-seconds 180",
-  "execution_guard": "Do not start until the active gpt-6-luna diagnostic process is terminal; no concurrent relay stream."
+  "execution_guard": "Do not start until the active gpt-6-luna diagnostic process is terminal; no concurrent relay stream.",
+  "ready_to_execute": false,
+  "blocking_process_pid": 3248740,
+  "blocking_process_state": "alive"
 }

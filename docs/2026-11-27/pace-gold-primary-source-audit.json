@@ -1,0 +1,29 @@
+{
+  "artifact": "pace-gold-primary-source-audit-20261127",
+  "status": "review_required_no_gold_modified",
+  "source": {
+    "path": "benchmark/data/raw/ISUOG_2023_11-14-week-ultrasound-scan.pdf",
+    "sha256": "1824b542dc2840df923a0fc16fe0e1c98ee3d572490ee900b449664b4ffc8fdf",
+    "title": "ISUOG Practice Guidelines (updated): performance of 11–14-week ultrasound scan (2023)"
+  },
+  "findings": [
+    {
+      "question_id": "PU-L1-001",
+      "pdf_page": 12,
+      "finding": "The source states that the same scan for NT thickness is at 11+0 to 14+0 weeks, corresponding to CRL 45–84 mm. This provides a direct relationship absent from the previously inspected frozen context. The source passage occurs in the cervical-length section; it does not itself establish the entire gold assertion or 13+6 endpoint.",
+      "implication": "Retrieve and bind the source passage before judging evidence-grounded answers; review the separate gestational endpoint against primary sources."
+    },
+    {
+      "question_id": "PU-L2-028",
+      "pdf_page": 2,
+      "finding": "The 2023 source states that from 11+0 to 14+0 weeks Doppler modalities may be used routinely for certain clinical indications, including aneuploidy and cardiac anomaly screening, with TI ≤1.0 and limited exposure. The gold claim Doppler is not indicated during routine first-trimester scanning lacks this qualification and conflicts with that cited source as written.",
+      "implication": "Flag the gold claim for clinical adjudication; do not silently change frozen dataset or automatically mark qualified source-faithful answers wrong."
+    }
+  ],
+  "limitations": [
+    "Extraction by pdftotext -layout; PDF page numbers refer to physical pages.",
+    "No clinician adjudication and no formal claim of corrected gold.",
+    "No external requests."
+  ],
+  "external_requests": 0
+}
