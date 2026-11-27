@@ -1460,6 +1460,10 @@ def test_specialized_retrieval_probes_are_gold_blind_and_do_not_add_answer_facet
             "deepest vertical pocket",
         ),
         (
+            "What crown-rump length (CRL) range is required when measuring nuchal translucency (NT)?",
+            "same transabdominal scan",
+        ),
+        (
             "What are the sonographic findings and mechanisms of the lemon sign and banana sign in open spina bifida?",
             "Chiari II",
         ),
