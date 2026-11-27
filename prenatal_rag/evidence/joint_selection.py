@@ -203,6 +203,7 @@ class JointSelectionConfig:
     role_weight: float = 6.0
     primary_bonus: float = 1.0
     source_diversity_weight: float = 0.4
+    facet_reserve_bonus: float = 1.0
     source_penalty: float = 0.5
     similarity_penalty: float = 1.5
     comparison_bonus: float = 8.0
@@ -230,6 +231,7 @@ class JointSelectionConfig:
             "role_weight": self.role_weight,
             "primary_bonus": self.primary_bonus,
             "source_diversity_weight": self.source_diversity_weight,
+        "facet_reserve_bonus": self.facet_reserve_bonus,
             "source_penalty": self.source_penalty,
             "similarity_penalty": self.similarity_penalty,
             "comparison_bonus": self.comparison_bonus,
@@ -451,6 +453,9 @@ def objective_value(
 
     value = math.fsum(c.relevance for c in chosen)
     value += config.primary_bonus * len(primary)
+    value += config.facet_reserve_bonus * sum(
+        bool(candidate.metadata.get("facet_reserve")) for candidate in chosen
+    )
     value += config.role_weight * len(covered)
     value += config.source_diversity_weight * len(source_counts)
     value -= config.source_penalty * sum(max(0, n - 1) for n in source_counts.values())

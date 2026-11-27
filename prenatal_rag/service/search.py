@@ -245,12 +245,22 @@ def search(
                 added += 1
                 if added >= 2:
                     break
-        candidate_ids.extend(facet_reserve_ids)
+        # Insert reserves near the front of the selector ranking. Their RRF
+        # scores remain untouched; this only prevents a coverage-protected
+        # facet from receiving a low retrieval_rank that makes it impossible
+        # for the budgeted joint selector to consider.
+        reserve_slot = min(len(candidate_ids), max(1, request.k // 3))
+        candidate_ids = (
+            candidate_ids[:reserve_slot]
+            + facet_reserve_ids
+            + candidate_ids[reserve_slot:]
+        )
     retrieval_trace.append(
         {
             "stage": "query_rrf",
             "query_count": len(per_query_rankings),
             "candidate_count": len(candidate_ids),
+            "candidate_ids": list(candidate_ids),
             "facet_reserve_count": len(facet_reserve_ids),
             "facet_reserve_per_query": 2,
             "fusion_policy": (
@@ -271,6 +281,7 @@ def search(
         conditions_by_anchor=conditions_by_anchor,
         metadata=metadata,
         source_roles=source_roles,
+        facet_reserve_ids=frozenset(facet_reserve_ids),
     )
     config = JointSelectionConfig(
         k=request.k,

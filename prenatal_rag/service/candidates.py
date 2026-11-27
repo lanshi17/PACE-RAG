@@ -42,6 +42,7 @@ def build_joint_candidates(
     conditions_by_anchor: Mapping[int, Sequence[ChunkCondition]],
     metadata: MetadataIndex | None = None,
     source_roles: RoleResolver | None = None,
+    facet_reserve_ids: frozenset[int] = frozenset(),
 ) -> list[JointCandidate]:
     """Convert ranked anchor IDs into joint-selection candidates.
 
@@ -93,6 +94,7 @@ def build_joint_candidates(
                 metadata={
                     "role_status": role_status,
                     "reference_only": False,
+                    "facet_reserve": chunk.anchor_id in facet_reserve_ids,
                 },
             )
         )
