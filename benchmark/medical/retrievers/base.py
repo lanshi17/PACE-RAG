@@ -165,6 +165,12 @@ class CorpusIndex:
     def embeddings(self) -> np.ndarray:
         if self._emb is not None:
             return self._emb
+        # Prefer the locally-encoded MedCPT corpus embedding when present: it is the
+        # feasible dense backend under relay rate-limits (see EMBEDDING_DECISION.md).
+        medcpt_file = INDEX_DIR / "medcpt-corpus-emb.npy"
+        if self.cache_tag == "base" and medcpt_file.exists():
+            self._emb = np.load(medcpt_file)
+            return self._emb
         cache_file = INDEX_DIR / f"emb-{self.cache_tag}.npy"
         if cache_file.exists():
             self._emb = np.load(cache_file)
@@ -187,6 +193,11 @@ class CorpusIndex:
         return self._emb
 
     def embed_query(self, query: str) -> np.ndarray:
+        medcpt_file = INDEX_DIR / "medcpt-corpus-emb.npy"
+        if self.cache_tag == "base" and medcpt_file.exists():
+            encode_q = _medcpt_query_encoder()
+            if encode_q is not None:
+                return encode_q(query)
         key = "embq-" + query
         cached = cache_get("embed", key)
         if cached is not None:

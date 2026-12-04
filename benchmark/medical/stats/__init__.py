@@ -64,17 +64,17 @@ def paired_bootstrap(
     observed = float(diff.mean())
     rng = np.random.default_rng(seed)
     boot_means = []
-    count = 0
     for _ in range(n_boot):
         idx = rng.integers(0, n, size=n)
-        m = float(diff[idx].mean())
-        boot_means.append(m)
-        if abs(m) >= abs(observed):
-            count += 1
+        boot_means.append(float(diff[idx].mean()))
     boot_means = np.asarray(boot_means)
     lo = float(np.percentile(boot_means, 2.5))
     hi = float(np.percentile(boot_means, 97.5))
-    p = (count + 1) / (n_boot + 1)
+    # Correct two-sided bootstrap p-value: shift the resampled distribution to be
+    # centered at zero (the null), then measure tail mass beyond +/- observed.
+    null_centered = boot_means - observed
+    extreme = float(np.mean(np.abs(null_centered) >= abs(observed)))
+    p = (extreme * n_boot + 1) / (n_boot + 1)
     return {
         "mean_diff": observed,
         "ci_lo": lo,
