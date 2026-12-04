@@ -1,0 +1,34 @@
+{
+  "eval": "e5",
+  "k": 5,
+  "n_conflict_questions": 20,
+  "n_control_questions": 10,
+  "systems": {
+    "bm25": {
+      "resolution_accuracy": 1.0,
+      "version_accuracy": 0.5,
+      "conflict_detection_precision": 0.0,
+      "conflict_detection_recall": 0.0,
+      "conflict_detection_f1": 0.0,
+      "n_newer_contexts": 20,
+      "n_older_contexts": 20,
+      "n_with_pair_context": 20,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 20
+    },
+    "ours": {
+      "resolution_accuracy": 1.0,
+      "version_accuracy": 0.6666666666666666,
+      "conflict_detection_precision": 0.75,
+      "conflict_detection_recall": 0.15,
+      "conflict_detection_f1": 0.25,
+      "n_newer_contexts": 20,
+      "n_older_contexts": 10,
+      "n_with_pair_context": 10,
+      "true_positives": 3,
+      "false_positives": 1,
+      "false_negatives": 17
+    }
+  }
+}
