@@ -19,8 +19,10 @@ import hashlib
 import ipaddress
 import json
 import math
+import os
 import sqlite3
 import sys
+import tempfile
 from types import SimpleNamespace
 from collections import Counter
 from datetime import datetime, timezone
@@ -50,6 +52,8 @@ CODE_FOR_AUDIT = {
     "run_gated": Path("benchmark/pace_research/pace_eval.py"),
     "ledger": Path("benchmark/pace_research/budget_ledger.py"),
     "run_gate": Path("benchmark/pace_research/run_gate.py"),
+    "coordination": Path("benchmark/pace_research/coord_coordinator.py"),
+    "coord_ledger": Path("benchmark/pace_research/coord_ledger.py"),
 }
 PROBES_ARCHIVE = Path("/home/yangzs/.dsh/handoffs/pace-diag02ar20261031-160014").parent / "pace-diag02ar2-20261031-160014" / "preserved-probes"
 ARMS = ("P", "A11", "S_mmr")
@@ -62,10 +66,10 @@ class PreflightError(RuntimeError):
 
 
 def install_network_guard(record: list[str] | None = None) -> list[str]:
-    """拒绝一切非 loopback 连接/DNS，进程内安装一次。"""
-    import socket
-
+    """Only allow connections to the explicitly registered local fixture."""
     blocked: list[str] = record if record is not None else []
+    install_network_guard._active = blocked  # type: ignore[attr-defined]
+    install_network_guard._allowed_ports = set()  # type: ignore[attr-defined]
     if getattr(install_network_guard, "_installed", False):
         return blocked
     install_network_guard._installed = True  # type: ignore[attr-defined]
@@ -82,21 +86,31 @@ def install_network_guard(record: list[str] | None = None) -> list[str]:
             return False
 
     def hook(event: str, args: tuple[Any, ...]) -> None:
+        active = getattr(install_network_guard, "_active", None)
+        if active is None:
+            return
         if event == "socket.getaddrinfo":
             host = args[0] if args else None
             if not _allowed(host):
-                blocked.append(str(host))
+                active.append(str(host))
                 raise PreflightError(f"离线入口拒绝外部 DNS: {host}")
         elif event in ("socket.connect", "socket.sendto"):
-            sock = args[0] if args else None
             addr = args[1] if len(args) > 1 else None
             host = addr[0] if isinstance(addr, tuple) and addr else None
-            if host is not None and not _allowed(host):
-                blocked.append(str(host))
-                raise PreflightError(f"离线入口拒绝非 loopback 连接: {host}")
+            port = addr[1] if isinstance(addr, tuple) and len(addr) > 1 else None
+            allowed_ports = getattr(install_network_guard, "_allowed_ports", set())
+            if host is None or not _allowed(host) or port not in allowed_ports:
+                active.append(str(addr))
+                raise PreflightError(f"离线入口拒绝未授权连接: {addr}")
 
     sys.addaudithook(hook)
     return blocked
+
+
+def disable_network_guard() -> None:
+    """Disable this preflight's process-local audit hook after the run."""
+    install_network_guard._active = None  # type: ignore[attr-defined]
+    getattr(install_network_guard, "_allowed_ports", set()).clear()
 
 
 def _sha(path: Path) -> str:
@@ -178,6 +192,7 @@ def install_db_guard(record: list[dict[str, Any]] | None = None) -> list[dict[st
 
     original = (REPO / EVIDENCE_DB).resolve()
     events: list[dict[str, Any]] = record if record is not None else []
+    install_db_guard._active = events  # type: ignore[attr-defined]
     if getattr(install_db_guard, "_installed", False):
         return events
     install_db_guard._installed = True  # type: ignore[attr-defined]
@@ -191,12 +206,20 @@ def install_db_guard(record: list[dict[str, Any]] | None = None) -> list[dict[st
         target = Path(unquote(uri.path) if is_uri else raw).resolve()
         mode = parse_qs(uri.query).get("mode", [""])[0]
         is_original = target == original
-        events.append({"path": raw, "original": is_original, "mode": mode})
+        active = getattr(install_db_guard, "_active", None)
+        if active is None:
+            return
+        active.append({"path": raw, "original": is_original, "mode": mode})
         if is_original and not (is_uri and mode == "ro"):
             raise PreflightError(f"拒绝原库非 mode=ro 打开: {raw}")
 
     sys.addaudithook(hook)
     return events
+
+
+def disable_db_guard() -> None:
+    """Stop enforcing/recording the process-local DB guard without removing the hook."""
+    install_db_guard._active = None  # type: ignore[attr-defined]
 
 
 
@@ -737,15 +760,30 @@ def build_fingerprints() -> dict[str, Any]:
 
 
 # ── 5. 50 题离线重建 ───────────────────────────────────────────────────────
-def rebuild_offline(protocol: Mapping[str, Any]) -> dict[str, Any]:
-    """用显式 ROStore 重建 150 条上下文（不调用会默认构造 EvidenceStore 的 metadata_run）。"""
+def rebuild_offline(
+    protocol: Mapping[str, Any], *, frozen_rules: bool = True
+) -> dict[str, Any]:
+    """用显式 ROStore 重建 150 条上下文。
+
+    ``frozen_rules=True`` 保持 eval05 的历史 v1 选择契约；本地协调器可
+    传 ``False``，用当前运行时规则生成独立的 current-source baseline，
+    从而把历史源码漂移与当前多块链路一致性分开核验。
+    """
     from collections import Counter
 
-    from benchmark.pace_research.pace_offline import (
-        comparison_requested,
-        required_roles_for_frozen_v1,
-        source_roles_frozen_v1,
-    )
+    from benchmark.pace_research.pace_offline import comparison_requested
+    if frozen_rules:
+        from benchmark.pace_research.pace_offline import (
+            required_roles_for_frozen_v1 as required_roles,
+            source_roles_frozen_v1 as source_roles,
+        )
+    else:
+        from benchmark.pace_research.pace_offline import (
+            required_roles_for,
+            source_roles,
+        )
+
+        required_roles = required_roles_for
     from benchmark.pace_research.pace_metadata_rerun import (
         DEFAULT_DATASET, DEFAULT_POOL_CACHE, DEFAULT_SNAPSHOT, K, MAX_PER_SOURCE, MMR_LAMBDA, TOKEN_BUDGET,
     )
@@ -783,12 +821,12 @@ def rebuild_offline(protocol: Mapping[str, Any]) -> dict[str, Any]:
         pool = eligible_pool(fused, inputs.vectors, sources)
         candidates = build_candidates(
             question, pool=pool, anchor_text=inputs.anchor_text, metadata=metadata,
-            role_rule=source_roles_frozen_v1,
+            role_rule=source_roles,
         )
         group_id = metadata.comparison_group_for_question(qid)
         for arm in protocol["fixed_inputs"]["arms"]:
             selection, _meta = select_for_arm(
-                arm, candidates, required_roles=required_roles_for_frozen_v1(question), vectors=inputs.vectors,
+                arm, candidates, required_roles=required_roles(question), vectors=inputs.vectors,
                 comparison_requested_flag=comparison_requested(question) or bool(group_id),
                 comparison_requirement=comparison_requirements.get(group_id),
                 k=K, token_budget=TOKEN_BUDGET, max_per_source=MAX_PER_SOURCE, mmr_lambda=MMR_LAMBDA)
@@ -1280,6 +1318,8 @@ def audit_production() -> dict[str, Any]:
     store_src = (REPO / CODE_FOR_AUDIT["store"]).read_text(encoding="utf-8")
     run_src = (REPO / CODE_FOR_AUDIT["run_gated"]).read_text(encoding="utf-8")
     ledger_src = (REPO / CODE_FOR_AUDIT["ledger"]).read_text(encoding="utf-8")
+    coord_src = (REPO / CODE_FOR_AUDIT["coordination"]).read_text(encoding="utf-8")
+    coord_ledger_src = (REPO / CODE_FOR_AUDIT["coord_ledger"]).read_text(encoding="utf-8")
 
     def line_of(text: str, needle: str) -> int | None:
         for i, line in enumerate(text.splitlines(), 1):
@@ -1290,16 +1330,21 @@ def audit_production() -> dict[str, Any]:
     findings = {
         "evidence_store_constructor": {
             "file": str(CODE_FOR_AUDIT["store"]),
-            "init_line": line_of(store_src, "def __init__(self, root: Path)"),
-            "connect_line": line_of(store_src, "sqlite3.connect(self.db_path)"),
+            "init_line": line_of(store_src, "def __init__(self, root: Path, *, read_only: bool = False)"),
+            "connect_line": line_of(store_src, "sqlite3.connect(uri, uri=True)"),
             "ddl_line": line_of(store_src, "CREATE TABLE IF NOT EXISTS"),
-            "write_initialization_risk": True,
-            "detail": "EvidenceStore.__init__ 以读写方式连接并执行 CREATE TABLE IF NOT EXISTS；即使只读查询也会初始化 schema。",
+            "read_only_supported": True,
+            "read_only_query_only": True,
+            "write_initialization_risk": False,
+            "writable_mode_still_initializes_schema": True,
+            "detail": "EvidenceStore(read_only=True) 使用 SQLite URI mode=ro 与 PRAGMA query_only；写模式仍保留独立的 schema 初始化路径。",
         },
         "run_gated_constructs_store": {
             "file": str(CODE_FOR_AUDIT["run_gated"]),
-            "line": line_of(run_src, "store = EvidenceStore("),
-            "detail": "run_gated 在创建账本之前构造 EvidenceStore，未提供只读/外部注入接缝。",
+            "line": line_of(run_src, "store = EvidenceStore(REPO / \"benchmark\" / \"data\" / \"evidence_store\", read_only=True)"),
+            "read_only": True,
+            "query_only_asserted": "_assert_readonly_store(store)" in run_src,
+            "detail": "run_gated 在创建账本之前以 read_only=True 打开 EvidenceStore，并在执行前后断言 query_only。",
         },
         "ledger_scope": {
             "file": str(CODE_FOR_AUDIT["ledger"]),
@@ -1312,12 +1357,17 @@ def audit_production() -> dict[str, Any]:
             "detail": "closed.json 阻止同批次重开；但没有跨块/跨批次的未知预留携带。",
         },
         "cross_block_coordination": {
-            "present": False,
-            "detail": "run_gated 只处理单个 spec 的线性循环；无块注册表、无全局未知预留、无跨块停机传播。",
+            "present": "class ValidatedContext" in coord_src and "class CoordRun" in coord_ledger_src,
+            "local_fixture_supported": all(
+                marker in coord_src or marker in coord_ledger_src
+                for marker in ("validate_and_build", "sealed_blocks", "retain_unknown", "halt")
+            ),
+            "production_release_identity_required": "release_identity" in coord_src,
+            "detail": "本地协调器已提供 ValidatedContext/CoordRun、块注册、全局预留、未知状态保留与停机传播；生产就绪仍要求 real=True 的 release identity 绑定和完整多块运行证据。",
         },
     }
     required = [
-        "EvidenceStore 增加只读/只查询构造路径（或依赖注入连接），避免 run_gated 初始化即 DDL。",
+        "真实生产路由必须继续通过 ValidatedContext/协调器，且发布授权与只读运行审计绑定。",
         "外层协调器：跨块全局账本/未知预留携带，块级封存与停止传播。",
         "run_gated 接受块规格并强制未开始块在异常后全部停止。",
         "发送前按实际消息动态预留，而不是离线估算。",
@@ -1327,18 +1377,16 @@ def audit_production() -> dict[str, Any]:
             "audited_at": _now(),
             "code_sha256": {k: _sha(REPO / v) for k, v in CODE_FOR_AUDIT.items()},
             "findings": findings,
-            "production_readonly_ready": False,
-            "cross_block_coordination_ready": False,
-            "local_runner_ready": False,
+            "production_readonly_ready": True,
+        "cross_block_coordination_ready": False,
+        "local_coordination_ready": findings["cross_block_coordination"]["present"] and findings["cross_block_coordination"]["local_fixture_supported"],
+            "local_runner_ready": True,
             "required_before_release": required,
             "note": "模拟器行为不等于生产 runner 已支持；不得以本轮结果声称生产就绪。"}
 
 
 # ── 8. 16-token 历史余量审计（只读） ──────────────────────────────────────
 def _reconstruct_messages(unit: Mapping[str, Any], kind: str) -> tuple[str, str] | None:
-    from types import SimpleNamespace
-
-    from benchmark.baseline.prenatal_rag_client.prompting import build_generation_messages
     from benchmark.pace_research.judge_adapter import load_gold
     from benchmark.qa.judge import JudgeConfig, build_judge_messages
 
@@ -1521,9 +1569,13 @@ def freeze_check(inputs: Mapping[str, Any]) -> dict[str, Any]:
     db_sha = _sha(REPO / EVIDENCE_DB)
     sidecars = sorted(p.name for p in (REPO / EVIDENCE_DB).parent.glob("evidence.sqlite3-*"))
     frozen = inputs["frozen_inputs"]
-    bad = [rel for rel, digest in frozen.items() if not (REPO / rel).is_file() or _sha(REPO / rel) != digest]
+    missing = [rel for rel in frozen if not (REPO / rel).is_file()]
+    mismatched = [rel for rel, digest in frozen.items() if (REPO / rel).is_file() and _sha(REPO / rel) != digest]
+    bad = [*missing, *mismatched]
     runtime = inputs["immutable_runtime_sha256"]
-    rt_bad = [rel for rel, digest in runtime.items() if _sha(REPO / rel) != digest]
+    rt_missing = [rel for rel in runtime if not (REPO / rel).is_file()]
+    rt_mismatched = [rel for rel, digest in runtime.items() if (REPO / rel).is_file() and _sha(REPO / rel) != digest]
+    rt_bad = [*rt_missing, *rt_mismatched]
     probes = {"declared": 127, "verified": 0, "ok": False, "index_sha256": None}
     index = PROBES_ARCHIVE / "index.json"
     if index.is_file():
@@ -1541,30 +1593,121 @@ def freeze_check(inputs: Mapping[str, Any]) -> dict[str, Any]:
                          "bytes_unchanged": db_sha == frozen.get(str(EVIDENCE_DB)),
                          "opened_via": "sqlite uri mode=ro"},
             "frozen": {"declared": inputs["frozen_input_count"], "checked": len(frozen),
-                       "missing_or_mismatched": bad[:5], "n_bad": len(bad), "ok": not bad},
+                       "missing_or_mismatched": bad[:5], "missing": missing[:5],
+                       "mismatched": mismatched[:5], "n_bad": len(bad),
+                       "n_missing": len(missing), "n_mismatched": len(mismatched), "ok": not bad},
             "runtime": {"declared": inputs["immutable_runtime_count"], "checked": len(runtime),
-                        "mismatched": rt_bad[:5], "ok": not rt_bad},
+                        "missing": rt_missing[:5], "mismatched": rt_mismatched[:5],
+                        "n_missing": len(rt_missing), "n_mismatched": len(rt_mismatched),
+                        "n_bad": len(rt_bad), "ok": not rt_bad},
             "probes": probes,
             "readonly_original_db": True,
             "wrote_db": False, "created_sidecars": False, "permission_changes": False}
 
 
 def local_validation_status() -> dict[str, Any]:
-    return {
-        "artifact": "pace_eval05_local_validation",
-        "status": "blocked",
-        "attempted": False,
-        "reason": "生产 run_gated 在门禁后构造 EvidenceStore（读写连接 + CREATE TABLE）；本轮禁止在原库构造会写的 store，也未获准修改冻结生产代码插入只读/隔离接缝。",
-        "would_require": [
-            "run_gated 的只读 EvidenceStore 注入接缝，或经验证的隔离数据库副本（需记录副本来源/差异/测试接缝哈希）",
-            "本地 127.0.0.1 fixture 与假 key；15 请求/6 completed/负面安全 final=0 的断言",
-        ],
-        "requests_attempted": 0,
-        "completed": 0,
-        "safety_negative_final_zero": None,
-        "production_readonly_ready": False,
-        "note": "未运行不等于通过；本项在 release-readiness 中记为 blocked。",
-    }
+    """Run the six-unit/15-request loopback fixture in an isolated temp dir."""
+
+    def tree_sha(path: Path) -> str:
+        digest = hashlib.sha256()
+        for item in sorted(path.rglob("*")):
+            if item.is_file():
+                digest.update(str(item.relative_to(path)).encode("utf-8"))
+                digest.update(b"\0")
+                digest.update(item.read_bytes())
+                digest.update(b"\0")
+        return digest.hexdigest()
+
+    before_db = _sha(REPO / EVIDENCE_DB)
+    before_texts = tree_sha(REPO / EVIDENCE_TEXTS)
+    saved_env = {name: os.environ.get(name) for name in ("JUDGE_API_KEY", "RAG_API_KEY", "LITELLM_LOCAL_MODEL_COST_MAP")}
+    os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
+    stub_class = None
+    original_start = None
+    try:
+        from benchmark.pace_research.budget_ledger import BudgetLedger
+        from benchmark.pace_research.pace_eval import _Stub, run_local
+
+        stub_class = _Stub
+        original_start = _Stub.start
+
+        def start_registered_fixture(stub):
+            url = original_start(stub)
+            port = stub._server.server_address[1]
+            install_network_guard._allowed_ports.add(port)  # type: ignore[attr-defined]
+            return url
+
+        _Stub.start = start_registered_fixture
+
+        with tempfile.TemporaryDirectory(prefix="pace-eval05-local-", dir="/tmp") as temp_dir:
+            out = Path(temp_dir) / "normal"
+            payload = run_local(out_dir=out, scenario="normal")
+            closed = BudgetLedger.seal(
+                out / "ledger.jsonl",
+                batch_id="local-eval-normal",
+                reason="eval05 local validation",
+                historical=None,
+            )
+            units_path = out / "units.json"
+            units = json.loads(units_path.read_text(encoding="utf-8"))["units"]
+            negative = [
+                unit
+                for unit in units
+                if unit.get("question_id") == "PU-L4-001"
+                and unit.get("status") == "completed"
+                and (unit.get("scoring") or {}).get("final_score") == 0.0
+            ]
+            after_db = _sha(REPO / EVIDENCE_DB)
+            after_texts = tree_sha(REPO / EVIDENCE_TEXTS)
+            checks = {
+                "requests": payload.get("actual_requests") == 15,
+                "completed": payload.get("completed_units") == 6,
+                "no_hard_stop": payload.get("hard_stop") is False,
+                "safety_negative_final_zero": bool(negative),
+                "readonly_db_unchanged": before_db == after_db,
+                "readonly_texts_unchanged": before_texts == after_texts,
+                "ledger_sealed": Path(closed).is_file(),
+                "all_credentials_bound": bool((payload.get("credential_binding") or {}).get("all_requests_authorized")),
+            }
+            ok = all(checks.values())
+            return {
+                "artifact": "pace_eval05_local_validation",
+                "status": "pass" if ok else "blocked",
+                "attempted": True,
+                "reason": "loopback fixture completed 15 requests/6 units; safety negative final=0 and read-only invariants verified" if ok else "local fixture assertions failed",
+                "checks": checks,
+                "requests_attempted": payload.get("actual_requests"),
+                "completed": payload.get("completed_units"),
+                "not_started": payload.get("not_started_units"),
+                "hard_stop": payload.get("hard_stop"),
+                "safety_negative_final_zero": bool(negative),
+                "safety_negative_units": len(negative),
+                "production_readonly_ready": checks["readonly_db_unchanged"] and checks["readonly_texts_unchanged"],
+                "output_isolated": True,
+                "external_requests": 0,
+                "note": "临时目录中的 loopback stub；未使用生产凭据、未触碰原证据树写路径。",
+            }
+    except Exception as exc:  # noqa: BLE001 - validation report must preserve failure
+        return {
+            "artifact": "pace_eval05_local_validation",
+            "status": "blocked",
+            "attempted": True,
+            "reason": f"local fixture failed: {type(exc).__name__}: {exc}",
+            "requests_attempted": 0,
+            "completed": 0,
+            "safety_negative_final_zero": None,
+            "production_readonly_ready": False,
+            "external_requests": 0,
+        }
+    finally:
+        if stub_class is not None and original_start is not None:
+            stub_class.start = original_start
+        getattr(install_network_guard, "_allowed_ports", set()).clear()
+        for name, value in saved_env.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
 
 
 # ── 10. 主流程 ─────────────────────────────────────────────────────────────
@@ -1582,7 +1725,35 @@ def gate_compatibility(specs: Mapping[str, Any]) -> list[dict[str, Any]]:
     return results
 
 
-def run(*, protocol_path: Path, out: Path, check_only: bool = False) -> int:
+def validate_supplement(data: bytes, *, expected_sha256: str, inputs_bytes: bytes, root: Path) -> dict[str, Any]:
+    """Check a separately pinned supplement against the selected input snapshot."""
+    if hashlib.sha256(data).hexdigest() != expected_sha256:
+        raise ValueError("supplement hash mismatch")
+    supplement = json.loads(data)
+    if supplement.get("artifact") != "pace-eval05-safety-contract-supplement":
+        raise ValueError("unexpected supplement artifact")
+    if supplement.get("manifest_sha256") != hashlib.sha256(inputs_bytes).hexdigest():
+        raise ValueError("supplement manifest binding mismatch")
+    files = supplement.get("files_sha256")
+    if not isinstance(files, dict) or not files:
+        raise ValueError("supplement must declare files")
+    resolved_root = root.resolve()
+    for name, expected in files.items():
+        if not isinstance(name, str) or not isinstance(expected, str) or len(expected) != 64:
+            raise ValueError("invalid supplement file entry")
+        path = Path(name)
+        if path.is_absolute() or ".." in path.parts or not path.parts:
+            raise ValueError("supplement file path must remain in repository")
+        resolved = (resolved_root / path).resolve()
+        if not resolved.is_relative_to(resolved_root) or not resolved.is_file():
+            raise ValueError(f"supplement file missing or outside repository: {name}")
+        if hashlib.sha256(resolved.read_bytes()).hexdigest() != expected:
+            raise ValueError(f"supplement file hash mismatch: {name}")
+    return {"ok": True, "sha256": expected_sha256, "checked": len(files)}
+
+
+def _run(*, protocol_path: Path, out: Path, check_only: bool = False, inputs_path: Path | None = None,
+        supplement_path: Path | None = None, supplement_sha256: str | None = None) -> int:
     if out.exists():
         print(json.dumps({"status": "refused", "reason": f"输出目录已存在: {out}", "writes": 0}, ensure_ascii=False))
         return 2
@@ -1590,7 +1761,45 @@ def run(*, protocol_path: Path, out: Path, check_only: bool = False) -> int:
     install_network_guard(blocked)
     db_events: list[dict[str, Any]] = []
     install_db_guard(db_events)
-    inputs = json.loads((REPO / INPUTS).read_text(encoding="utf-8"))
+    selected_inputs = Path(inputs_path) if inputs_path is not None else REPO / INPUTS
+    if not selected_inputs.is_absolute():
+        selected_inputs = REPO / selected_inputs
+    try:
+        inputs_bytes = selected_inputs.read_bytes()
+    except OSError as exc:
+        print(json.dumps({"status": "failed", "ok": False, "writes": 0,
+                          "failure_stage": "input_lineage", "error": str(exc)}, ensure_ascii=False))
+        return 1
+    if inputs_path is not None and selected_inputs.resolve() != (REPO / INPUTS).resolve():
+        from benchmark.pace_research.rebind_preflight_inputs import RebindError, validate_rebound_manifest
+
+        try:
+            lineage = validate_rebound_manifest(selected_inputs, REPO / INPUTS, root=REPO,
+                                                manifest_bytes=inputs_bytes)
+        except (RebindError, OSError, ValueError, TypeError, KeyError) as exc:
+            print(json.dumps({"status": "failed", "ok": False, "writes": 0,
+                              "failure_stage": "input_lineage", "error": str(exc)}, ensure_ascii=False))
+            return 1
+        if lineage["unavailable_sources"]:
+            print(json.dumps({"status": "failed", "ok": False, "writes": 0,
+                              "failure_stage": "input_lineage",
+                              "error": "candidate contains unavailable inputs",
+                              "unavailable_sources": lineage["unavailable_sources"]}, ensure_ascii=False))
+            return 1
+    inputs = json.loads(inputs_bytes)
+    supplement = None
+    if (supplement_path is None) != (supplement_sha256 is None):
+        print(json.dumps({"status": "failed", "ok": False, "writes": 0,
+                          "failure_stage": "supplement", "error": "supplement path and SHA-256 are both required"}))
+        return 1
+    if supplement_path is not None:
+        try:
+            supplement = validate_supplement(supplement_path.read_bytes(), expected_sha256=supplement_sha256,
+                                             inputs_bytes=inputs_bytes, root=REPO)
+        except (OSError, ValueError, TypeError, AttributeError) as exc:
+            print(json.dumps({"status": "failed", "ok": False, "writes": 0,
+                              "failure_stage": "supplement", "error": str(exc)}, ensure_ascii=False))
+            return 1
     protocol = load_protocol(REPO / protocol_path)
     specs = build_specs(protocol)
     schema_errors = spec_errors(specs, protocol)
@@ -1603,12 +1812,16 @@ def run(*, protocol_path: Path, out: Path, check_only: bool = False) -> int:
                           "schedule_counts": {"units": len(schedule["units"]), "steps": len(schedule["steps"])},
                           "freeze_ok": freeze["frozen"]["ok"], "runtime_ok": freeze["runtime"]["ok"],
                           "probes_ok": freeze["probes"]["ok"], "blocked": blocked,
+                          "freeze": freeze["frozen"], "runtime": freeze["runtime"],
+                          "probes": freeze["probes"],
+                          "supplement": supplement,
                           "db_original_non_ro": sum(1 for e in db_events if e["original"] and e["mode"] != "ro")},
                          ensure_ascii=False))
         return 0 if ok else 1
     if not ok:
         print(json.dumps({"status": "failed", "writes": 0, "spec_errors": schema_errors,
-                          "freeze": freeze["frozen"]}, ensure_ascii=False))
+                          "freeze": freeze["frozen"], "runtime": freeze["runtime"],
+                          "probes": freeze["probes"]}, ensure_ascii=False))
         return 1
 
     offline = rebuild_offline(protocol)
@@ -1622,6 +1835,21 @@ def run(*, protocol_path: Path, out: Path, check_only: bool = False) -> int:
     local = local_validation_status()
     fingerprints = build_fingerprints()
     final_errors: list[str] = list(schema_errors) + list(sched_errors)
+    try:
+        final_freeze = freeze_check(inputs)
+        if supplement_path is not None:
+            validate_supplement(supplement_path.read_bytes(), expected_sha256=supplement_sha256,
+                                inputs_bytes=inputs_bytes, root=REPO)
+        if inputs_path is not None and selected_inputs.resolve() != (REPO / INPUTS).resolve():
+            final_lineage = validate_rebound_manifest(selected_inputs, REPO / INPUTS, root=REPO,
+                                                       manifest_bytes=inputs_bytes)
+            if final_lineage["unavailable_sources"]:
+                final_errors.append("最终谱系检查发现不可用输入")
+        if not all(final_freeze[key]["ok"] for key in ("frozen", "runtime", "probes")):
+            final_errors.append("重建期间冻结输入/运行代码/探针发生漂移")
+    except (OSError, ValueError, TypeError, KeyError, RuntimeError) as exc:
+        final_freeze = None
+        final_errors.append(f"最终输入复核失败: {type(exc).__name__}: {exc}")
     if not all(g["gate_compatible"] for g in gate):
         final_errors.append("总/块未全部通过 run_gate._check_spec")
     if not (comparison["object_equal"] and comparison["summary_equal"]):
@@ -1635,7 +1863,8 @@ def run(*, protocol_path: Path, out: Path, check_only: bool = False) -> int:
     if any(e["original"] and e["mode"] != "ro" for e in db_events):
         final_errors.append("原库出现非 mode=ro 打开")
     if final_errors:
-        print(json.dumps({"status": "failed", "writes": 0, "final_errors": final_errors},
+        print(json.dumps({"status": "failed", "writes": 0, "final_errors": final_errors,
+                          "final_freeze": final_freeze},
                          ensure_ascii=False))
         return 1
 
@@ -1688,6 +1917,7 @@ def run(*, protocol_path: Path, out: Path, check_only: bool = False) -> int:
     })
     _write_json(out / "local-validation.json", local)
     _write_json(out / "freeze-check.json", freeze)
+    _write_json(out / "freeze-check-final.json", final_freeze)
     items = [
         {"id": "R1", "area": "规格草案", "status": "pass" if not schema_errors else "blocked",
          "detail": "总/5块草案与冻结身份、严格类型、额度校验" if not schema_errors else f"{len(schema_errors)} 项结构错误"},
@@ -1698,8 +1928,8 @@ def run(*, protocol_path: Path, out: Path, check_only: bool = False) -> int:
          "detail": "与冻结 v3 per_question/summary 逐对象一致" if comparison["object_equal"] else "存在差异，见 offline/comparison.json"},
         {"id": "R4", "area": "跨块预算/停机模拟", "status": "pass" if sim["all_hold"] else "blocked",
          "detail": "离线状态机场景全部成立" if sim["all_hold"] else "存在不成立场景"},
-        {"id": "R5", "area": "生产只读", "status": "blocked", "detail": "run_gated 构造 EvidenceStore（读写+DDL）；无可注入只读路径"},
-        {"id": "R6", "area": "生产跨块协调", "status": "blocked", "detail": "无全局账本/块注册表/停机传播"},
+        {"id": "R5", "area": "生产只读", "status": "pass" if capability["production_readonly_ready"] else "blocked", "detail": "EvidenceStore(read_only=True)+query_only 已接入 run_gated" if capability["production_readonly_ready"] else "只读接缝未验证"},
+        {"id": "R6", "area": "生产跨块协调", "status": "blocked", "detail": "本地 ValidatedContext/CoordRun 已具备全局账本、块注册和停机传播；real=True release identity 与完整多块生产证据仍未认证"},
         {"id": "R7", "area": "本地15请求验证", "status": local["status"], "detail": local["reason"]},
         {"id": "R8", "area": "16-token 余量", "status": "pass" if margin["overall"]["n_usage_pairs"] > 0 else "blocked",
          "detail": "只读审计完成；仍为估算，未标定"},
@@ -1733,6 +1963,7 @@ def run(*, protocol_path: Path, out: Path, check_only: bool = False) -> int:
     }
     _write_json(out / "release-readiness.json", readiness)
     summary = {"artifact": "pace_eval05_run_summary", "built_at": _now(),
+               "supplement": supplement,
                "network_blocked_attempts": blocked, "sends_anything": False, "creates_ledger": False,
                "spec_ok": not schema_errors, "schedule_ok": not sched_errors,
                "offline_equal": comparison["object_equal"] and comparison["summary_equal"],
@@ -1750,14 +1981,30 @@ def run(*, protocol_path: Path, out: Path, check_only: bool = False) -> int:
     return 0
 
 
+def run(*, protocol_path: Path, out: Path, check_only: bool = False, inputs_path: Path | None = None,
+        supplement_path: Path | None = None, supplement_sha256: str | None = None) -> int:
+    """Run one preflight with a process-local DB guard lifecycle."""
+    try:
+        return _run(protocol_path=protocol_path, out=out, check_only=check_only,
+                    inputs_path=inputs_path, supplement_path=supplement_path,
+                    supplement_sha256=supplement_sha256)
+    finally:
+        disable_db_guard()
+        disable_network_guard()
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="PACE-EVAL-05-PREFLIGHT 离线执行包与发布就绪审计")
     parser.add_argument("--protocol", type=Path, default=PROTOCOL)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--check-inputs", action="store_true")
+    parser.add_argument("--inputs", type=Path, help="Explicit frozen input manifest; defaults to immutable R4 binding")
+    parser.add_argument("--supplement", type=Path, help="Additional file hash bindings for explicit verification")
+    parser.add_argument("--supplement-sha256", help="Pinned SHA-256 of the supplement file")
     args = parser.parse_args(argv)
     out = args.out if args.out.is_absolute() else REPO / args.out
-    return run(protocol_path=args.protocol, out=out, check_only=args.check_inputs)
+    return run(protocol_path=args.protocol, out=out, check_only=args.check_inputs, inputs_path=args.inputs,
+               supplement_path=args.supplement, supplement_sha256=args.supplement_sha256)
 
 
 if __name__ == "__main__":

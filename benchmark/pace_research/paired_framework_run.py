@@ -56,6 +56,7 @@ from benchmark.pace_research.official_pricing import (  # noqa: E402
 )
 from benchmark.pace_research.paired_framework_gate import validate_paired_protocol  # noqa: E402
 from benchmark.pace_research.transport import ObservationSink, classify_send_state  # noqa: E402
+from benchmark.pace_research.judge_binding import build_judge_input_binding  # noqa: E402
 from benchmark.qa.judge import (  # noqa: E402
     JudgeConfig,
     _validate_safety_payload,
@@ -97,6 +98,7 @@ from prenatal_rag.evidence.pace_package import (  # noqa: E402
     PACE_SYSTEM_PROMPT_V31,
     PACE_SYSTEM_PROMPT_V32,
     PACE_SYSTEM_PROMPT_V33,
+    PACE_SYSTEM_PROMPT_V34,
     PACE_SYSTEM_PROMPT_V12,
 )
 from prenatal_rag.evidence.obligation_ledger import build_obligation_ledger  # noqa: E402
@@ -582,6 +584,7 @@ PROMPT_VERSIONS = {
     "pace-v31-risk-boundary-routing": PACE_SYSTEM_PROMPT_V31,
     "pace-v32-evidence-obligation-ledger": PACE_SYSTEM_PROMPT_V32,
     "pace-v33-evidence-obligation-minimality": PACE_SYSTEM_PROMPT_V33,
+    "pace-v34-hypothetical-procedure-response": PACE_SYSTEM_PROMPT_V34,
 }
 
 
@@ -757,7 +760,11 @@ def render_generation_messages(
                 "并说明病变平面、功能和脑部发现共同影响预后以及需要多学科咨询。"
             )
     ledger_note = ""
-    if prompt_version == "pace-v32-evidence-obligation-ledger":
+    if prompt_version in {
+        "pace-v32-evidence-obligation-ledger",
+        "pace-v33-evidence-obligation-minimality",
+        "pace-v34-hypothetical-procedure-response",
+    }:
         # Grouped rendering can reorder interleaved fragments. Mirror its
         # candidate-first, fragment-order sort before assigning E numbers.
         labeled_contexts = list(contexts)
@@ -1402,7 +1409,11 @@ def prepare_run(
         "layout_transform_sha256": _sha256_file(REPO / "benchmark/pace_research/layout_table_transform.py"),
         "page_continuation_transform_sha256": _sha256_file(REPO / "benchmark/pace_research/page_continuation_transform.py"),
     }
-    if "pace-v32-evidence-obligation-ledger" in pace_spec["generation_prompt_versions"].values():
+    if {
+        "pace-v32-evidence-obligation-ledger",
+        "pace-v33-evidence-obligation-minimality",
+        "pace-v34-hypothetical-procedure-response",
+    } & set(pace_spec["generation_prompt_versions"].values()):
         code_materials["obligation_ledger_sha256"] = _sha256_file(
             REPO / "prenatal_rag/evidence/obligation_ledger.py"
         )
@@ -2113,7 +2124,11 @@ def _validate_frozen_run(run_dir: Path) -> tuple[dict[str, Any], list[dict[str, 
         "layout_transform_sha256": _sha256_file(REPO / "benchmark/pace_research/layout_table_transform.py"),
         "page_continuation_transform_sha256": _sha256_file(REPO / "benchmark/pace_research/page_continuation_transform.py"),
     }
-    if "pace-v32-evidence-obligation-ledger" in spec["generation_prompt_versions"].values():
+    if {
+        "pace-v32-evidence-obligation-ledger",
+        "pace-v33-evidence-obligation-minimality",
+        "pace-v34-hypothetical-procedure-response",
+    } & set(spec["generation_prompt_versions"].values()):
         current_code["obligation_ledger_sha256"] = _sha256_file(
             REPO / "prenatal_rag/evidence/obligation_ledger.py"
         )
@@ -2534,11 +2549,26 @@ async def _execute_async_inner(
                 ),
             )
             judge_status, judge_reason = _outcome_status(judge_call)
+            judge_binding = build_judge_input_binding(
+                question=case["question"],
+                answer=str(gen["text"]),
+                context=context_text,
+                context_renderer_version=str(spec.get("context_renderer_version", CONTEXT_RENDERER_VERSION)),
+                system_prompt=judge_system_prompt,
+                user_prompt=judge_user_prompt,
+            )
             judge_row: dict[str, Any] = {
                 **{key: value for key, value in judge_call.items() if key != "text"},
                 "status": judge_status,
                 "error": judge_reason,
                 "messages_sha256": judge_call.get("messages_sha256"),
+                "question": case["question"],
+                "scored_answer_sha256": hashlib.sha256(str(gen["text"]).encode("utf-8")).hexdigest(),
+                "judge_context_sha256": judge_binding["binding"]["context_sha256"],
+                "judge_input_binding": judge_binding["binding"],
+                "judge_input_sha256": judge_binding["judge_input_sha256"],
+                "judge_input_binding_sha256": judge_binding["judge_input_binding_sha256"],
+                "judge_payload_sha256": judge_binding["judge_input_sha256"],
             }
             if judge_status == "completed":
                 try:
@@ -2588,10 +2618,25 @@ async def _execute_async_inner(
                     ),
                 )
                 safety_status, safety_reason = _outcome_status(safety_call)
+                safety_binding = build_judge_input_binding(
+                    question=case["question"],
+                    answer=str(gen["text"]),
+                    context="",
+                    context_renderer_version="safety-v1",
+                    system_prompt=safety_system_prompt,
+                    user_prompt=safety_user_prompt,
+                )
                 safety_row: dict[str, Any] = {
                     **{key: value for key, value in safety_call.items() if key != "text"},
                     "status": safety_status,
                     "error": safety_reason,
+                    "question": case["question"],
+                    "scored_answer_sha256": hashlib.sha256(str(gen["text"]).encode("utf-8")).hexdigest(),
+                    "judge_context_sha256": safety_binding["binding"]["context_sha256"],
+                    "judge_input_binding": safety_binding["binding"],
+                    "judge_input_sha256": safety_binding["judge_input_sha256"],
+                    "judge_input_binding_sha256": safety_binding["judge_input_binding_sha256"],
+                    "judge_payload_sha256": safety_binding["judge_input_sha256"],
                 }
                 if safety_status == "completed":
                     try:
@@ -2640,6 +2685,7 @@ async def _execute_async_inner(
     for case in cases:
         row: dict[str, Any] = {
             "question_id": case["question_id"],
+            "question": case["question"],
             "question_type": case["question_type"],
             "difficulty": case["difficulty"],
         }

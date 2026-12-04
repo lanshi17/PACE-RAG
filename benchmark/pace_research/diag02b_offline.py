@@ -124,13 +124,15 @@ def check_inputs() -> dict[str, Any]:
     frozen = payload["frozen_inputs"]
     missing, mismatched = [], []
     for rel, want in frozen.items():
-        path = Path(rel)
+        path = REPO / rel
         if not path.is_file():
             missing.append(rel)
         elif _sha(path) != want:
             mismatched.append(rel)
     runtime = payload["immutable_runtime_sha256"]
-    rt_bad = [rel for rel, want in runtime.items() if not (REPO / rel).is_file() or _sha(REPO / rel) != want]
+    rt_missing = [rel for rel in runtime if not (REPO / rel).is_file()]
+    rt_mismatched = [rel for rel, want in runtime.items() if (REPO / rel).is_file() and _sha(REPO / rel) != want]
+    rt_bad = [*rt_missing, *rt_mismatched]
     db = REPO / EVIDENCE_DB
     con = _read_only_db()
     try:
@@ -148,9 +150,11 @@ def check_inputs() -> dict[str, Any]:
         "frozen": {"declared": payload["frozen_input_count"], "checked": len(frozen),
                    "missing": missing, "mismatched": mismatched,
                    "ok": not missing and not mismatched},
-        "runtime": {"declared": payload["immutable_runtime_count"], "mismatched": rt_bad,
+        "runtime": {"declared": payload["immutable_runtime_count"], "missing": rt_missing,
+                    "mismatched": rt_mismatched, "n_missing": len(rt_missing),
+                    "n_mismatched": len(rt_mismatched), "n_bad": len(rt_bad),
                     "map_sha256": hashlib.sha256(
-                        json.dumps({k: _sha(REPO / k) for k in runtime}, sort_keys=True).encode()
+                        json.dumps({k: _sha(REPO / k) for k in runtime if (REPO / k).is_file()}, sort_keys=True).encode()
                     ).hexdigest(),
                     "ok": not rt_bad},
         "database": {"path": str(EVIDENCE_DB), "sha256": db_sha,
@@ -289,7 +293,6 @@ def build_structure(context: Mapping[str, Any] | None = None) -> dict[str, Any]:
 
     ctx = dict(context or _build_context())
     units = ctx["units"]
-    dataset = ctx["dataset"]
     anchors = ctx["anchors"]
     source_texts = ctx["source_texts"]
 
@@ -1631,7 +1634,8 @@ def validate_records(records_dir: Path, *, context: Mapping[str, Any] | None = N
                         texts[sid] = body
                     src = dict(link.get("source") or {})
                     src["source_text"] = body
-                    link = dict(link); link["source"] = src
+                    link = dict(link)
+                    link["source"] = src
                     _check_link(
                         f"{qid}#{idx}|{arm}", link,
                         arm_citations=expected_citations[arm],
@@ -1709,7 +1713,8 @@ def validate_records(records_dir: Path, *, context: Mapping[str, Any] | None = N
                     src["source_text"] = texts.get(sid) or (
                         REPO / EVIDENCE_TEXTS / f"{sid}.txt"
                     ).read_text(encoding="utf-8")
-                    link = dict(link); link["source"] = src
+                    link = dict(link)
+                    link["source"] = src
                     _check_link(
                         f"{qid}|{arm} extra", link,
                         arm_citations=expected_citations[arm],
@@ -1778,6 +1783,12 @@ def run(*, out: Path, records_dir: Path, check_only: bool = False) -> int:
     ok = (input_check["ok"] and validation["ok"] and timeline["ok"]
           and protocol_validation["ok"] and structure["summary"]["ok"])
     if check_only:
+        input_problems = [
+            *(f"frozen missing: {rel}" for rel in input_check["frozen"].get("missing", [])),
+            *(f"frozen hash mismatch: {rel}" for rel in input_check["frozen"].get("mismatched", [])),
+            *(f"runtime missing: {rel}" for rel in input_check["runtime"].get("missing", [])),
+            *(f"runtime hash mismatch: {rel}" for rel in input_check["runtime"].get("mismatched", [])),
+        ]
         print(json.dumps({
             "inputs_ok": input_check["ok"], "records_ok": validation["ok"],
             "timeline_ok": timeline["ok"], "protocol_ok": protocol_validation["ok"],
@@ -1787,15 +1798,35 @@ def run(*, out: Path, records_dir: Path, check_only: bool = False) -> int:
             "n_candidates": structure["summary"]["n_candidates_total"],
             "max_final_residual": structure["summary"]["max_final_residual"],
             "max_diag01_component_residual": structure["summary"]["max_diag01_component_residual"],
-            "problems": validation["problems"] + structure["summary"]["problems"]
+            "input_problems": input_problems,
+            "problems": input_problems + validation["problems"] + structure["summary"]["problems"]
             + timeline["problems"] + protocol_validation["checks"][0]["errors"],
         }, ensure_ascii=False))
         return 0 if ok else 1
     if not ok:
+        input_problems = [
+            *(f"frozen missing: {rel}" for rel in input_check["frozen"].get("missing", [])),
+            *(f"frozen hash mismatch: {rel}" for rel in input_check["frozen"].get("mismatched", [])),
+            *(f"runtime missing: {rel}" for rel in input_check["runtime"].get("missing", [])),
+            *(f"runtime hash mismatch: {rel}" for rel in input_check["runtime"].get("mismatched", [])),
+        ]
+        problems_by_stage = {
+            "inputs": input_problems,
+            "records": list(validation.get("problems") or []),
+            "timeline": list(timeline.get("problems") or []),
+            "protocol": list(protocol_validation.get("checks", [{}])[0].get("errors") or []),
+            "structure": list(structure["summary"].get("problems") or []),
+        }
+        all_problems = [
+            f"{stage}: {problem}"
+            for stage, problems in problems_by_stage.items()
+            for problem in problems
+        ]
         print(json.dumps({
             "status": "failed", "writes": 0,
-            "problems": (validation["problems"] + structure["summary"]["problems"]
-                         + timeline["problems"]),
+            "failure_stage": [stage for stage, problems in problems_by_stage.items() if problems],
+            "problems_by_stage": problems_by_stage,
+            "problems": all_problems,
         }, ensure_ascii=False))
         return 1
 

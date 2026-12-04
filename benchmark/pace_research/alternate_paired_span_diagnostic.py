@@ -21,6 +21,8 @@ from benchmark.pace_research.llm_client import build_client, complete_once
 from benchmark.pace_research.paired_framework_run import render_context, render_generation_messages
 from benchmark.pace_research.transport import ObservationSink
 
+DEFAULT_GENERATION_MAX_OUTPUT_TOKENS = 4500
+
 
 def _jsonl(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in Path(path).read_text(encoding='utf-8').splitlines() if line.strip()]
@@ -34,6 +36,17 @@ def _message_sha(system: str, user: str) -> str:
     return hashlib.sha256((system + '\n' + user).encode()).hexdigest()
 
 
+def _write_manifest(path: Path, manifest: dict[str, Any]) -> None:
+    """Atomically persist request progress so long paced runs are observable."""
+    temporary = path.with_suffix(path.suffix + '.tmp')
+    with temporary.open('w', encoding='utf-8') as handle:
+        json.dump(manifest, handle, ensure_ascii=False, indent=2)
+        handle.write('\n')
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(temporary, path)
+
+
 def _response_model_matches(requested: str, returned: Any) -> bool:
     """Accept the relay's observed stable alias, but reject unrecognized models."""
     return isinstance(returned, str) and (
@@ -42,7 +55,10 @@ def _response_model_matches(requested: str, returned: Any) -> bool:
 
 
 def validate_preflight(path: Path, *, cases_path: Path, dataset_path: Path, model: str,
-                       question_ids: tuple[str, ...], pace_prompt_version: str) -> None:
+                       question_ids: tuple[str, ...], pace_prompt_version: str,
+                       interval_seconds: float = 600.0, initial_delay_seconds: float = 0.0,
+                       generation_max_output_tokens: int = DEFAULT_GENERATION_MAX_OUTPUT_TOKENS,
+                       seed_generation_path: Path | None = None) -> None:
     """Bind an exploratory run to its exact preflight before any requests."""
     preflight = json.loads(path.read_text(encoding='utf-8'))
     if (preflight.get('status') != 'passed_no_requests' or preflight.get('model') != model
@@ -50,8 +66,22 @@ def validate_preflight(path: Path, *, cases_path: Path, dataset_path: Path, mode
             or preflight.get('dataset_sha256') != _sha(dataset_path)
             or preflight.get('question_ids') != list(question_ids)
             or preflight.get('pace_prompt_version') != pace_prompt_version
-            or preflight.get('reme_prompt_version') != 'pace-v2'):
+            or preflight.get('reme_prompt_version') != 'pace-v2'
+            or preflight.get('interval_seconds') != interval_seconds
+            or preflight.get('initial_delay_seconds') != initial_delay_seconds
+            or preflight.get('generation_max_output_tokens') != generation_max_output_tokens):
         raise ValueError('span preflight inputs do not match execution')
+    expected_seed_hash = preflight.get('seed_generation_sha256')
+    expected_seed_manifest_hash = preflight.get('seed_manifest_sha256')
+    if expected_seed_hash is not None:
+        if seed_generation_path is None or _sha(seed_generation_path) != expected_seed_hash:
+            raise ValueError('span preflight seed generation does not match execution')
+        seed_manifest_path = Path(seed_generation_path).parent / 'manifest.json'
+        if (expected_seed_manifest_hash is None or not seed_manifest_path.is_file()
+                or _sha(seed_manifest_path) != expected_seed_manifest_hash):
+            raise ValueError('span preflight seed manifest does not match execution')
+    elif seed_generation_path is not None:
+        raise ValueError('span preflight does not bind the supplied seed generation')
     code_hashes = preflight.get('code_sha256')
     if not isinstance(code_hashes, dict) or not code_hashes:
         raise ValueError('span preflight code fingerprints are missing')
@@ -69,14 +99,20 @@ def validate_preflight(path: Path, *, cases_path: Path, dataset_path: Path, mode
 async def run(*, cases_path: Path, dataset_path: Path, output_dir: Path,
               question_ids: tuple[str, ...], model: str, interval_seconds: float,
               pace_prompt_version: str, seed_generation_path: Path | None = None,
-              initial_delay_seconds: float = 0.0, preflight_path: Path | None = None) -> dict[str, Any]:
+              initial_delay_seconds: float = 0.0, preflight_path: Path | None = None,
+              generation_max_output_tokens: int = DEFAULT_GENERATION_MAX_OUTPUT_TOKENS) -> dict[str, Any]:
     if interval_seconds < 600:
         raise ValueError('paired span diagnostic requires interval >= 600 seconds')
     if not math.isfinite(float(initial_delay_seconds)) or initial_delay_seconds < 0:
         raise ValueError('initial delay must be finite and non-negative')
+    if type(generation_max_output_tokens) is not int or generation_max_output_tokens <= 0:
+        raise ValueError('generation_max_output_tokens must be a positive integer')
     if preflight_path is not None:
         validate_preflight(preflight_path, cases_path=cases_path, dataset_path=dataset_path,
-                           model=model, question_ids=question_ids, pace_prompt_version=pace_prompt_version)
+                           model=model, question_ids=question_ids, pace_prompt_version=pace_prompt_version,
+                           interval_seconds=interval_seconds, initial_delay_seconds=initial_delay_seconds,
+                           generation_max_output_tokens=generation_max_output_tokens,
+                           seed_generation_path=seed_generation_path)
     case_rows = _jsonl(cases_path)
     cases = {str(row['question_id']): row for row in case_rows}
     gold = {str(row['question_id']): row for row in json.loads(Path(dataset_path).read_text(encoding='utf-8'))}
@@ -86,6 +122,7 @@ async def run(*, cases_path: Path, dataset_path: Path, output_dir: Path,
         raise ValueError('question IDs are absent from cases or dataset')
     prompt_versions = {'PACE': pace_prompt_version, 'ReMe': 'pace-v2'}
     seed_rows: dict[tuple[str, str], dict[str, Any]] = {}
+    incomplete_seed_rows: list[dict[str, Any]] = []
     seed_manifest = None
     seed_manifest_path = None
     if seed_generation_path is not None:
@@ -94,11 +131,13 @@ async def run(*, cases_path: Path, dataset_path: Path, output_dir: Path,
         if not seed_manifest_path.is_file():
             raise ValueError('seed generation is missing its manifest')
         seed_manifest = json.loads(seed_manifest_path.read_text(encoding='utf-8'))
-        if seed_manifest.get('model') != model or seed_manifest.get('dataset_sha256') != _sha(dataset_path):
-            raise ValueError('seed model or dataset fingerprint differs')
+        if (seed_manifest.get('model') != model
+                or seed_manifest.get('cases_sha256') != _sha(cases_path)
+                or seed_manifest.get('dataset_sha256') != _sha(dataset_path)):
+            raise ValueError('seed model, cases, or dataset fingerprint differs')
         seed_prompts = seed_manifest.get('prompt_versions', {})
-        if seed_prompts.get('ReMe') != prompt_versions['ReMe']:
-            raise ValueError('seed ReMe prompt binding differs')
+        if seed_prompts != prompt_versions:
+            raise ValueError('seed prompt bindings differ')
         for row in _jsonl(seed_generation_path):
             if row.get('kind') != 'generate' or row.get('status') != 'response_received':
                 continue
@@ -113,9 +152,15 @@ async def run(*, cases_path: Path, dataset_path: Path, output_dir: Path,
             # causes regeneration. No answer is reused without exact message binding.
             if row.get('messages_sha256') != expected_hash:
                 continue
-            if (row.get('model') != model or not _response_model_matches(model, row.get('response_model'))
-                    or row.get('finish_reason') != 'completed' or not str(row.get('text', '')).strip()):
-                raise ValueError(f'incomplete or model-mismatched seed generation: {key}')
+            if row.get('model') != model or not _response_model_matches(model, row.get('response_model')):
+                raise ValueError(f'model-mismatched seed generation: {key}')
+            if row.get('finish_reason') != 'completed' or not str(row.get('text', '')).strip():
+                incomplete_seed_rows.append({
+                    'question_id': key[0], 'system': key[1],
+                    'finish_reason': row.get('finish_reason'), 'status': row.get('status'),
+                    'messages_sha256': expected_hash, 'action': 'regenerate_not_reuse',
+                })
+                continue
             if key in seed_rows:
                 raise ValueError(f'duplicate seed generation: {key}')
             seed_rows[key] = row
@@ -129,10 +174,14 @@ async def run(*, cases_path: Path, dataset_path: Path, output_dir: Path,
         'dataset_sha256': _sha(dataset_path),
         'prompt_versions': prompt_versions,
         'interval_seconds': interval_seconds,
+        'generation_max_output_tokens': generation_max_output_tokens,
         'initial_delay_seconds': initial_delay_seconds,
         'protocol': 'source-bound-contiguous-span-references-v1-same-source-boundary-v2',
         'external_requests': 0,
+        'in_flight': None,
         'reused_generation_count': len(seed_rows),
+        'excluded_incomplete_seed_count': len(incomplete_seed_rows),
+        'excluded_incomplete_seeds': incomplete_seed_rows,
         'seed_generation_path': str(seed_generation_path) if seed_generation_path else None,
         'seed_generation_sha256': _sha(seed_generation_path) if seed_generation_path else None,
         'seed_manifest_sha256': _sha(seed_manifest_path) if seed_manifest_path else None,
@@ -140,7 +189,7 @@ async def run(*, cases_path: Path, dataset_path: Path, output_dir: Path,
         'mixing_policy': 'never merge with GPT-5 formal scores',
     }
     manifest_path = output_dir / 'manifest.json'
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+    _write_manifest(manifest_path, manifest)
     answers = {key: str(row['text']) for key, row in seed_rows.items()}
     results: list[dict[str, Any]] = []
     sink = ObservationSink()
@@ -160,6 +209,14 @@ async def run(*, cases_path: Path, dataset_path: Path, output_dir: Path,
         row: dict[str, Any] = {'kind': kind, 'question_id': qid, 'system': arm, 'model': model,
                                'messages_sha256': _message_sha(system_prompt, user_prompt),
                                'cost_status': 'unknown'}
+        manifest['in_flight'] = {
+            'kind': kind,
+            'question_id': qid,
+            'system': arm,
+            'messages_sha256': row['messages_sha256'],
+            'started_at_unix': time.time(),
+        }
+        _write_manifest(manifest_path, manifest)
         try:
             call = await complete_once(client, model=model, system_prompt=system_prompt,
                 user_prompt=user_prompt, max_output_tokens=max_output_tokens,
@@ -171,11 +228,17 @@ async def run(*, cases_path: Path, dataset_path: Path, output_dir: Path,
             row['status'] = 'request_error'
             row['error'] = f'{type(exc).__name__}: {exc}'
         row['elapsed_seconds'] = round(time.monotonic() - started, 3)
-        manifest['external_requests'] += 1
         results.append(row)
         with (output_dir / 'results.jsonl').open('a', encoding='utf-8') as handle:
             handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + '\n')
             handle.flush()
+        manifest['external_requests'] += 1
+        manifest['in_flight'] = None
+        manifest['last_request'] = {
+            key: row.get(key)
+            for key in ('kind', 'question_id', 'system', 'status', 'request_id', 'response_model')
+        }
+        _write_manifest(manifest_path, manifest)
         return row
 
     try:
@@ -187,12 +250,12 @@ async def run(*, cases_path: Path, dataset_path: Path, output_dir: Path,
                 system, user = render_generation_messages(cases[qid]['question'], cases[qid]['systems'][arm],
                     prompt_version=prompt_versions[arm])
                 row = await request(kind='generate', qid=qid, arm=arm, system_prompt=system,
-                                    user_prompt=user, max_output_tokens=1800)
+                                    user_prompt=user, max_output_tokens=generation_max_output_tokens)
                 if (row['status'] != 'response_received' or row.get('finish_reason') != 'completed'
                         or not str(row.get('text', '')).strip()
                         or not _response_model_matches(model, row.get('response_model'))):
                     manifest.update(status='aborted_on_incomplete_generation', error_row=row)
-                    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+                    _write_manifest(manifest_path, manifest)
                     return manifest
                 answers[key] = row['text']
         for qid in question_ids:
@@ -206,7 +269,7 @@ async def run(*, cases_path: Path, dataset_path: Path, output_dir: Path,
                 if (row['status'] != 'response_received' or row.get('finish_reason') != 'completed'
                         or not _response_model_matches(model, row.get('response_model'))):
                     manifest.update(status='aborted_on_request_error', error_row=row)
-                    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+                    _write_manifest(manifest_path, manifest)
                     return manifest
                 try:
                     row['score'] = validate_span_judge_result(json.loads(row['text']), binding,
@@ -230,7 +293,7 @@ async def run(*, cases_path: Path, dataset_path: Path, output_dir: Path,
             differences[qid] = delta
     manifest.update(status='completed', summary={'n_scored': len(scored), 'n_pairs': len(differences),
                    'paired_differences': differences})
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+    _write_manifest(manifest_path, manifest)
     return manifest
 
 
@@ -242,6 +305,8 @@ def main() -> int:
     parser.add_argument('--model', required=True)
     parser.add_argument('--interval-seconds', type=float, default=600)
     parser.add_argument('--initial-delay-seconds', type=float, default=0)
+    parser.add_argument('--generation-max-output-tokens', type=int,
+                        default=DEFAULT_GENERATION_MAX_OUTPUT_TOKENS)
     parser.add_argument('--pace-prompt-version', required=True)
     parser.add_argument('--question-ids', nargs='+', required=True)
     parser.add_argument('--seed-generation-results', type=Path)
@@ -250,7 +315,8 @@ def main() -> int:
     result = asyncio.run(run(cases_path=args.cases, dataset_path=args.dataset, output_dir=args.output_dir,
         question_ids=tuple(args.question_ids), model=args.model, interval_seconds=args.interval_seconds,
         initial_delay_seconds=args.initial_delay_seconds, pace_prompt_version=args.pace_prompt_version,
-        seed_generation_path=args.seed_generation_results, preflight_path=args.preflight))
+        seed_generation_path=args.seed_generation_results, preflight_path=args.preflight,
+        generation_max_output_tokens=args.generation_max_output_tokens))
     print(json.dumps({'status': result['status'], 'external_requests': result['external_requests'],
                       'reused_generation_count': result['reused_generation_count'],
                       'summary': result.get('summary')}, ensure_ascii=False))

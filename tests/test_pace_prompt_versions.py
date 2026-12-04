@@ -586,6 +586,32 @@ def test_v33_adds_direct_answer_minimality_without_gold() -> None:
     assert system.startswith(PACE_SYSTEM_PROMPT_V32)
     assert "先用一句话直接回答题目所问的核心字段" in system
     assert "不得先给出一个数值/结论又无新证据地撤回它" in system
+    assert "证据义务账本" in user
+    assert "候选 E 编号只是词面召回提示" in user
+    assert "gold_answer" not in system + user
+    assert "must_have_statements" not in system + user
+
+
+def test_v34_hypothetical_process_prompt_preserves_v33_and_separates_facts() -> None:
+    from benchmark.pace_research.paired_framework_run import render_generation_messages
+    from prenatal_rag.evidence.pace_package import (
+        PACE_SYSTEM_PROMPT_V33,
+        PACE_SYSTEM_PROMPT_V34,
+        SYSTEM_PROMPTS,
+    )
+
+    system, user = render_generation_messages(
+        "Suppose two verified guidelines disagree. How should the answer be structured?",
+        [{"source_id": "guideline-a", "text": "The first passage recommends view A."}],
+        prompt_version="pace-v34-hypothetical-procedure-response",
+    )
+
+    assert system == PACE_SYSTEM_PROMPT_V34
+    assert system.startswith(PACE_SYSTEM_PROMPT_V33)
+    assert system == SYSTEM_PROMPTS["pace-v34-hypothetical-procedure-response"]
+    assert "可将用户明确设定的前提仅作为假设" in system
+    assert "不得把假设扩写成已核实的临床事实" in system
+    assert "可直接说明回答结构或比较步骤" in system
     assert "gold_answer" not in system + user
     assert "must_have_statements" not in system + user
 

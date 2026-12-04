@@ -519,11 +519,19 @@ def main(argv: list[str] | None = None) -> int:
         return result
 
     record["messages_check"] = _messages_check()
-    # 600 canonical 哈希对 R1 独立基准逐项比较
+    # 600 canonical 哈希对当前源码离线重建逐项比较。历史 R1 review
+    # 仍作为漂移诊断保留，但不能作为当前 R5 candidate 的通过门；R1
+    # 绑定的是旧源码/旧上下文选择，直接拿它阻断当前候选会把已知源码
+    # 漂移误报成协调器失败。
     full_out = root / "full" / "coordination" / "blocks"
     review = json.loads((REPO / "benchmark/results/pace_research/runtime/pace-runtime-ro01-review-20261102-v1/integration/offline-hashes.json").read_text(encoding="utf-8"))
+    from benchmark.pace_research.eval05_preflight import load_protocol as _load_current_protocol, rebuild_offline
+
+    current_offline = rebuild_offline(_load_current_protocol(), frozen_rules=False)
+    current_hashes = current_offline["hashes"]
     compared = 0
     mismatches = []
+    historical_drift = []
     units_all = []
     for b in full_blocks:
         path = full_out / b["block_id"] / "units.json"
@@ -534,10 +542,21 @@ def main(argv: list[str] | None = None) -> int:
         pkg = unit.get("package") or {}
         for field in ("canonical_messages_sha256", "system_prompt_sha256", "user_prompt_sha256", "evidence_block_sha256"):
             compared += 1
-            if pkg.get(field.replace("canonical_messages_sha256", "messages_sha256")) != review[key][field]:
+            package_field = field.replace("canonical_messages_sha256", "messages_sha256")
+            if pkg.get(package_field) != current_hashes[key][package_field]:
                 mismatches.append(f"{key}:{field}")
+            if pkg.get(package_field) != review[key][field]:
+                historical_drift.append(f"{key}:{field}")
     selection_600 = {"n_units": len(units_all), "hashes_compared": compared,
-                     "mismatches": mismatches[:20], "ok": not mismatches and compared == 600}
+                     "reference": "current-source-rebuild",
+                     "mismatches": mismatches[:20], "ok": not mismatches and compared == 600,
+                     "historical_review_reference": "pace-runtime-ro01-review-20261102-v1",
+                     "historical_drift_count": len(historical_drift),
+                     "historical_drift_sample": historical_drift[:20],
+                     "current_source_rebuild_units": current_offline["n_units"],
+                     "current_source_rebuild_hashes_sha256": sha_text(json.dumps(
+                         current_hashes, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+                     ))}
     (root / "full" / "selection-check.json").write_text(json.dumps(selection_600, ensure_ascii=False, indent=2) + "\n")
     record["selection_600"] = selection_600
 

@@ -226,7 +226,7 @@ def test_prepare_run_resolves_repo_relative_material_paths(tmp_path, monkeypatch
     assert validated[0]["protocol"]["request_interval_seconds"] == 5.0
 
 
-@pytest.mark.parametrize("version", ["pace-v11-compact-facet-contract", "pace-v12-atomic-coverage-concise"])
+@pytest.mark.parametrize("version", ["pace-v11-compact-facet-contract", "pace-v12-atomic-coverage-concise", "pace-v13-qualifier-fidelity", "pace-v14-branch-preserving", "pace-v15-branch-complete-contract", "pace-v16-branch-relevance-contract", "pace-v17-topic-neighbor-completeness", "pace-v18-relevance-gated-neighbors", "pace-v19-dating-qualifier-priority", "pace-v20-strict-gestational-boundary", "pace-v21-recommendation-strength-fidelity", "pace-v22-verbatim-modality-boundary"])
 def test_prepare_run_rejects_unsafe_caps_for_new_reme_plus_candidates(tmp_path, monkeypatch, version) -> None:
     monkeypatch.setenv("RAG_API_KEY", "test-key")
     monkeypatch.setenv("RAG_API_BASE", "https://relay.example/v1")
@@ -704,6 +704,42 @@ def test_continuation_rejects_changed_messages_or_aggregate_cap(tmp_path) -> Non
         )
 
 
+def test_partial_continuation_reuses_only_matching_question_rows(tmp_path) -> None:
+    parent = tmp_path / "parent"
+    parent.mkdir()
+    spec = {
+        "dataset_sha256": "dataset", "question_ids_sha256": "qids", "generation_model": "gpt-4.1-mini",
+        "judge_model": "gpt-5", "generation_prompt_version": "pace-v22", "judge_mode": "same-judge",
+        "judge_reasoning_effort": "low", "token_budget": 8192, "tokenizer": "o200k_base",
+        "provider": "openai", "route": "https://linxi.chat/v1", "pricing_sha256": "prices",
+        "context_renderer_version": "common-evidence-v1", "generation_max_output_tokens": 1400,
+        "judge_max_output_tokens": 1200, "safety_max_output_tokens": 600, "request_timeout_seconds": 180,
+        "generation_system_prompt_sha256": "gen", "judge_system_prompt_sha256": "judge",
+        "safety_system_prompt_sha256": "safety",
+    }
+    cases = [
+        {"question_id": "Q1", "generation_messages_sha256": {"PACE": "p1", "ReMe": "r1"}},
+        {"question_id": "Q2", "generation_messages_sha256": {"PACE": "p2-old", "ReMe": "r2"}},
+    ]
+    (parent / "protocol.json").write_text(json.dumps({"protocol": spec, "materials": {"dataset": {"sha256": "dataset"}}}), encoding="utf-8")
+    (parent / "cases.jsonl").write_text("".join(json.dumps(row) + "\n" for row in cases), encoding="utf-8")
+    (parent / "run-status.json").write_text(json.dumps({"status": "completed"}), encoding="utf-8")
+    (parent / "paired-results.json").write_text(json.dumps({"budget_ledger_state": {"known_actual_cost_usd": 0.1, "reserved_upper_bound_usd": 0.0}}), encoding="utf-8")
+    rows = []
+    for qid, arm, digest in (("Q1", "PACE", "p1"), ("Q1", "ReMe", "r1"), ("Q2", "PACE", "p2-old"), ("Q2", "ReMe", "r2")):
+        rows.append({"status": "response_received", "answer_status": "completed", "question_id": qid, "system": arm,
+                     "text": f"{qid}-{arm}", "messages_sha256": digest, "request_model": "gpt-4.1-mini",
+                     "response_model": "gpt-4.1-mini", "ledger_seq": len(rows) + 1})
+    (parent / "generation.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+    payload = {"protocol": spec, "cost_cap_usd": 1.0, "materials": {"dataset": {"sha256": "dataset"}}}
+    child_cases = [
+        {"question_id": "Q1", "generation_messages_sha256": {"PACE": "p1", "ReMe": "r1"}},
+        {"question_id": "Q2", "generation_messages_sha256": {"PACE": "p2-new", "ReMe": "r2"}},
+    ]
+    result = load_continuation_seed(parent, payload, child_cases, allow_partial_completed_generation_reuse=True)
+    assert set(result["seed_generation"]) == {("Q1", "PACE"), ("Q1", "ReMe"), ("Q2", "ReMe")}
+
+
 def test_completeness_ablation_can_reuse_only_reme_generation(tmp_path) -> None:
     parent = tmp_path / "parent"
     parent.mkdir()
@@ -890,3 +926,50 @@ def test_protocol_binds_nonzero_request_interval() -> None:
             request_interval_seconds=-1,
         )
 
+
+
+def test_seal_interrupted_run_is_offline_and_preserves_ledger(tmp_path):
+    from benchmark.pace_research.budget_ledger import BudgetLedger
+    from benchmark.pace_research.paired_framework_run import seal_interrupted_run
+    run = tmp_path / 'run'
+    run.mkdir()
+    ledger=BudgetLedger(run/'budget-ledger.jsonl',batch_id='paired-run',max_requests=2,cost_cap_usd=1.0)
+    seq=ledger.reserve(kind='generate',est_cost_usd=.2,meta={'x':1})
+    ledger.response(seq,actual_cost_usd=.1,usage={'prompt_tokens':1,'completion_tokens':1,'total_tokens':2})
+    (run/'protocol.json').write_text(json.dumps({'cost_cap_usd':1.0}))
+    (run/'preflight.json').write_text(json.dumps({'max_requests':2}))
+    (run/'run-status.json').write_text(json.dumps({'status':'generation_in_progress'}))
+    result=seal_interrupted_run(run,reason='operator stop')
+    assert result['status']=='operator_terminated'
+    assert result['budget_ledger_state']['known_actual_cost_usd']==.1
+    assert (run/'paired-run.closed.json').exists()
+    assert not (run/'paired-results.json').exists()
+    assert json.loads((run/'run-status.json').read_text())['status']=='operator_terminated'
+
+
+def test_seal_interrupted_refuses_active_owner(tmp_path):
+    import fcntl
+    from benchmark.pace_research.budget_ledger import BudgetLedger
+    from benchmark.pace_research.paired_framework_run import seal_interrupted_run
+    run = tmp_path / 'run'
+    run.mkdir()
+    BudgetLedger(run/'budget-ledger.jsonl', batch_id='paired-run', max_requests=1, cost_cap_usd=1.0)
+    (run/'protocol.json').write_text(json.dumps({'cost_cap_usd':1.0}))
+    (run/'preflight.json').write_text(json.dumps({'max_requests':1}))
+    with (run/'.execution.lock').open('a+') as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        with pytest.raises(RuntimeError, match='active'):
+            seal_interrupted_run(run, reason='test')
+    assert not (run/'paired-run.closed.json').exists()
+
+
+def test_seal_interrupted_rejects_preflight_without_ledger(tmp_path):
+    from benchmark.pace_research.paired_framework_run import seal_interrupted_run
+    run = tmp_path / 'run'
+    run.mkdir()
+    (run/'protocol.json').write_text(json.dumps({'cost_cap_usd':1.0}))
+    (run/'preflight.json').write_text(json.dumps({'max_requests':1}))
+    with pytest.raises((FileNotFoundError, ValueError)):
+        seal_interrupted_run(run, reason='not executed')
+    assert not (run/'paired-run.closed.json').exists()
+    assert not (run/'paired-run.manifest.json').exists()

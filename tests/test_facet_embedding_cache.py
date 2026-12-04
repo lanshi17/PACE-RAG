@@ -54,6 +54,26 @@ def test_load_base_vectors_rejects_different_frozen_cases(tmp_path) -> None:
         _load_base_vectors(cache, cases_path=cases, model="text-embedding-3-large", dimensions=3)
 
 
+def test_load_base_vectors_can_explicitly_reuse_compatible_vectors_across_case_sets(tmp_path) -> None:
+    cases = tmp_path / "cases.jsonl"
+    cases.write_text('{"question_id":"holdout","question":"q"}\n')
+    cache = tmp_path / "cache.json"
+    import hashlib
+    import json
+    facet_id = hashlib.sha256(b"facet").hexdigest()
+    cache.write_text(json.dumps({
+        "cases_sha256": "different",
+        "model": "text-embedding-3-large",
+        "dimensions": 3,
+        "facets": [{"facet_id": facet_id, "text": "facet"}],
+        "vectors": {facet_id: _encode([1.0, 2.0, 3.0])},
+    }))
+    assert _load_base_vectors(
+        cache, cases_path=cases, model="text-embedding-3-large", dimensions=3,
+        allow_case_set_mismatch=True,
+    ) == {facet_id: _encode([1.0, 2.0, 3.0])}
+
+
 def test_resume_rejects_unbound_state_before_request(tmp_path, monkeypatch) -> None:
     from types import SimpleNamespace
     import benchmark.pace_research.facet_embedding_cache as cache_module

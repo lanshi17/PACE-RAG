@@ -5,10 +5,8 @@ from __future__ import annotations
 import copy
 import json
 import os
-import socket
 import subprocess
 import sys
-from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -366,6 +364,16 @@ def test_offline_equivalence(offline) -> None:
     assert first["raw_message_tokens"] == 8018
 
 
+def test_current_source_offline_rebuild_is_available(protocol) -> None:
+    """运行时协调器需要与当前选择规则绑定的独立基线。"""
+    from benchmark.pace_research.eval05_preflight import rebuild_offline
+
+    current = rebuild_offline(protocol, frozen_rules=False)
+    assert current["n_units"] == 150
+    assert len(current["hashes"]) == 150
+    assert all(row["messages_sha256"] and row["evidence_block_sha256"] for row in current["hashes"].values())
+
+
 def test_simulation_matrix(protocol) -> None:
     from benchmark.pace_research.eval05_preflight import simulate
 
@@ -398,9 +406,11 @@ def test_production_audit() -> None:
     from benchmark.pace_research.eval05_preflight import audit_production
 
     audit = audit_production()
-    assert audit["findings"]["evidence_store_constructor"]["write_initialization_risk"] is True
+    assert audit["findings"]["evidence_store_constructor"]["read_only_supported"] is True
+    assert audit["findings"]["evidence_store_constructor"]["write_initialization_risk"] is False
     assert audit["findings"]["run_gated_constructs_store"]["line"]
-    assert audit["production_readonly_ready"] is False
+    assert audit["findings"]["run_gated_constructs_store"]["read_only"] is True
+    assert audit["production_readonly_ready"] is True
     assert audit["cross_block_coordination_ready"] is False
     assert audit["required_before_release"]
 
@@ -448,9 +458,9 @@ def test_inputs_bind_r2_count() -> None:
 def test_freeze_readonly(protocol) -> None:
     from benchmark.pace_research.eval05_preflight import freeze_check
 
-    inputs = json.loads((REPO / "docs/2026-11-07/pace-eval05-preflight-r4-inputs.json").read_text(encoding="utf-8"))
+    inputs = json.loads((REPO / "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json").read_text(encoding="utf-8"))
     check = freeze_check(inputs)
-    assert check["frozen"]["declared"] == 2034
+    assert check["frozen"]["declared"] == 2033
     assert check["frozen"]["ok"] is True
     assert check["runtime"]["ok"] is True
     assert check["probes"]["verified"] == 127
@@ -477,10 +487,8 @@ def _run_final(tmp_path, monkeypatch, offline_data, failure: str) -> int:
 
     monkeypatch.setattr(m, "rebuild_offline", lambda protocol: _copy.deepcopy(offline_data))
     if failure == "schedule":
-        real = m.schedule_errors
         monkeypatch.setattr(m, "schedule_errors", lambda s, p, o=None: ["injected schedule failure"])
     elif failure == "offline":
-        real_compare = m.compare_offline
         monkeypatch.setattr(m, "compare_offline", lambda rebuilt: {
             "object_equal": False, "summary_equal": True, "n_rows": 150,
             "frozen_per_question_sha256": "x", "rebuilt_per_question_sha256": "y",
@@ -488,7 +496,8 @@ def _run_final(tmp_path, monkeypatch, offline_data, failure: str) -> int:
             "byte_identical": False, "diffs": []})
     out = tmp_path / f"out-{failure}"
     rc = m.run(protocol_path=Path("benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/candidate-protocol.json"),
-               out=out)
+               out=out,
+               inputs_path=REPO / "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json")
     return rc, out
 
 
@@ -499,6 +508,68 @@ def test_final_validation_failures_write_nothing(tmp_path, monkeypatch, offline_
         assert not out.exists(), failure
 
 
+def test_final_freeze_drift_prevents_output(tmp_path, monkeypatch, offline_data, capsys) -> None:
+    from benchmark.pace_research import eval05_preflight as m
+
+    original = m.freeze_check
+    calls = 0
+
+    def drift_on_final(inputs):
+        nonlocal calls
+        calls += 1
+        result = original(inputs)
+        if calls == 2:
+            result["runtime"]["ok"] = False
+            result["runtime"]["n_mismatched"] = 1
+            result["runtime"]["mismatched"] = ["injected-change.py"]
+        return result
+
+    monkeypatch.setattr(m, "freeze_check", drift_on_final)
+    monkeypatch.setattr(m, "rebuild_offline", lambda _: copy.deepcopy(offline_data))
+    monkeypatch.setattr(m, "local_validation_status", lambda: {"status": "pass", "reason": "fixture"})
+    out = tmp_path / "drift"
+    rc = m.run(protocol_path=PROTOCOL, out=out,
+               inputs_path=REPO / "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json")
+    result = json.loads(capsys.readouterr().out)
+    assert rc == 1 and not out.exists() and calls == 2
+    assert result["final_freeze"]["runtime"]["mismatched"] == ["injected-change.py"]
+
+
+def test_final_supplement_drift_prevents_output(tmp_path, monkeypatch, offline_data, capsys) -> None:
+    import hashlib
+
+    from benchmark.pace_research import eval05_preflight as m
+
+    manifest = REPO / "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json"
+    supplement = tmp_path / "supplement.json"
+    supplement.write_text(json.dumps({
+        "artifact": "pace-eval05-safety-contract-supplement",
+        "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
+        "files_sha256": {"benchmark/pace_research/eval05_preflight.py": hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest()},
+    }))
+    digest = hashlib.sha256(supplement.read_bytes()).hexdigest()
+    original = m.validate_supplement
+    calls = 0
+
+    def drift_on_final(*args, **kwargs):
+        nonlocal calls
+        calls += 1
+        if calls == 2:
+            raise ValueError("injected supplement drift")
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(m, "validate_supplement", drift_on_final)
+    monkeypatch.setattr(m, "rebuild_offline", lambda _: copy.deepcopy(offline_data))
+    monkeypatch.setattr(m, "local_validation_status", lambda: {"status": "pass", "reason": "fixture"})
+    out = tmp_path / "supplement-drift"
+    rc = m.run(protocol_path=PROTOCOL, out=out,
+               inputs_path=manifest,
+               supplement_path=supplement, supplement_sha256=digest)
+    result = json.loads(capsys.readouterr().out)
+    assert rc == 1 and not out.exists() and calls == 2
+    assert any("injected supplement drift" in item for item in result["final_errors"])
+
+
 def test_run_normal_writes_package(tmp_path, monkeypatch, offline_data) -> None:
     import copy as _copy
 
@@ -507,12 +578,14 @@ def test_run_normal_writes_package(tmp_path, monkeypatch, offline_data) -> None:
     monkeypatch.setattr(m, "rebuild_offline", lambda protocol: _copy.deepcopy(offline_data))
     out = tmp_path / "normal"
     rc = m.run(protocol_path=Path("benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/candidate-protocol.json"),
-               out=out)
+               out=out,
+               inputs_path=REPO / "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json")
     assert rc == 0
     readiness = json.loads((out / "release-readiness.json").read_text(encoding="utf-8"))
     status = {i["id"]: i["status"] for i in readiness["items"]}
     assert status["R1"] == "pass" and status["R2"] == "pass" and status["R3"] == "pass"
-    assert status["R5"] == "blocked" and readiness["blocked_are_production_only"] is True
+    assert status["R5"] == "pass" and status["R7"] == "pass"
+    assert status["R6"] == "blocked" and readiness["blocked_are_production_only"] is True
 
 
 def test_cli_collision_refused(tmp_path) -> None:
@@ -522,6 +595,80 @@ def test_cli_collision_refused(tmp_path) -> None:
     assert proc.returncode == 2
     payload = json.loads(proc.stdout.strip().splitlines()[-1])
     assert payload["status"] == "refused" and payload["writes"] == 0
+
+
+def test_run_accepts_explicit_rebound_inputs_without_changing_default(monkeypatch, tmp_path) -> None:
+    from benchmark.pace_research import eval05_preflight as m
+
+    selected = REPO / "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json"
+    observed = {}
+
+    def fake_freeze(inputs):
+        observed["inputs"] = inputs
+        return {"frozen": {"ok": True}, "runtime": {"ok": True}, "probes": {"ok": True}}
+
+    monkeypatch.setattr(m, "freeze_check", fake_freeze)
+    monkeypatch.setattr(m, "spec_errors", lambda specs, protocol: ["stop-after-input-binding"])
+    rc = m.run(
+        protocol_path=Path("benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/candidate-protocol.json"),
+        out=tmp_path / "out",
+        check_only=True,
+        inputs_path=selected,
+    )
+    assert rc == 1
+    assert observed["inputs"]["task_id"] == "PACE-EVAL-05-PREFLIGHT-R6-HTTP-LINE-CURRENT"
+
+
+def test_explicit_inputs_rejects_omitted_source_entries_before_freeze(monkeypatch, tmp_path, capsys) -> None:
+    from benchmark.pace_research import eval05_preflight as m
+
+    source = REPO / "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json"
+    payload = json.loads(source.read_text(encoding="utf-8"))
+    path = next(iter(payload["frozen_inputs"]))
+    del payload["frozen_inputs"][path]
+    payload["frozen_input_count"] -= 1
+    payload["rebound_files"] = [item for item in payload["rebound_files"] if item != path]
+    candidate = tmp_path / "tampered.json"
+    candidate.write_text(json.dumps(payload), encoding="utf-8")
+    monkeypatch.setattr(m, "freeze_check", lambda _: pytest.fail("freeze must not run"))
+    out = tmp_path / "out"
+    rc = m.run(protocol_path=PROTOCOL, out=out, check_only=True, inputs_path=candidate)
+    assert rc == 1 and not out.exists()
+    assert json.loads(capsys.readouterr().out)["failure_stage"] == "input_lineage"
+
+
+def test_explicit_inputs_rejects_empty_manifest(tmp_path, capsys) -> None:
+    from benchmark.pace_research import eval05_preflight as m
+
+    candidate = tmp_path / "empty.json"
+    candidate.write_text(json.dumps({"frozen_inputs": {}, "immutable_runtime_sha256": {}}))
+    assert m.run(protocol_path=PROTOCOL, out=tmp_path / "out", check_only=True, inputs_path=candidate) == 1
+    assert json.loads(capsys.readouterr().out)["failure_stage"] == "input_lineage"
+
+
+def test_explicit_input_snapshot_is_used_after_file_changes(monkeypatch, tmp_path) -> None:
+    from benchmark.pace_research import eval05_preflight as m
+    from benchmark.pace_research import rebind_preflight_inputs as rebind
+
+    candidate = tmp_path / "candidate.json"
+    candidate.write_bytes((REPO / "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json").read_bytes())
+    real_validate = rebind.validate_rebound_manifest
+    observed = {}
+
+    def validate_then_replace(*args, **kwargs):
+        result = real_validate(*args, **kwargs)
+        candidate.write_text(json.dumps({"frozen_inputs": {}, "immutable_runtime_sha256": {}}))
+        return result
+
+    def fake_freeze(inputs):
+        observed["task_id"] = inputs["task_id"]
+        return {"frozen": {"ok": True}, "runtime": {"ok": True}, "probes": {"ok": True}}
+
+    monkeypatch.setattr(rebind, "validate_rebound_manifest", validate_then_replace)
+    monkeypatch.setattr(m, "freeze_check", fake_freeze)
+    monkeypatch.setattr(m, "spec_errors", lambda *_: ["stop"])
+    assert m.run(protocol_path=PROTOCOL, out=tmp_path / "out", check_only=True, inputs_path=candidate) == 1
+    assert observed["task_id"] == "PACE-EVAL-05-PREFLIGHT-R6-HTTP-LINE-CURRENT"
 
 
 def test_network_guard_blocks_non_loopback() -> None:

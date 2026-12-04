@@ -24,12 +24,9 @@ import sys
 import time
 from collections import Counter
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field
-from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Callable
-from zoneinfo import ZoneInfo
 
 REPO = Path(__file__).resolve().parents[2]
 if str(REPO) not in sys.path:
@@ -58,7 +55,6 @@ from benchmark.pace_research.pool_inputs import eligible_pool, fuse_row  # noqa:
 from benchmark.pace_research.s_variants import mmr_select  # noqa: E402
 from benchmark.pace_research.snapshot_wide_candidates import DEFAULT_DATASET  # noqa: E402
 from prenatal_rag.applicability import Applicability  # noqa: E402
-from prenatal_rag.citations.backref import build_citation_map, validate_answer_citations  # noqa: E402
 from prenatal_rag.conditions import classify_text, parse_query_conditions  # noqa: E402
 from prenatal_rag.evidence.joint_selection import (  # noqa: E402
     CONFIG_VERSION,
@@ -78,12 +74,7 @@ from prenatal_rag.evidence.pace_package import (  # noqa: E402
 )
 from prenatal_rag.evidence.selection import EvidenceBucket, EvidenceRole  # noqa: E402
 from prenatal_rag.evidence_store import EvidenceStore  # noqa: E402
-from benchmark.pace_research.qa_unit import (  # noqa: E402
-    GenerationResult,
-    JudgeResult,
-    UnitPlan,
-    run_unit,
-)
+from benchmark.pace_research.qa_unit import GenerationResult, UnitPlan, run_unit  # noqa: E402
 
 DEFAULT_SNAPSHOT = REPO / "benchmark" / "results" / "pace_research" / "r0" / "snapshot"
 DEFAULT_OUT = REPO / "benchmark" / "results" / "pace_research" / "eval" / "pace-eval01a-20261029-v1"
@@ -635,7 +626,8 @@ class _Stub:
         for key, value in options.items():
             if not hasattr(self, key):
                 raise ValueError(f"未知 stub 选项: {key}")
-            setattr(self, key, value)
+            # Replies consume the script; each run must own its own queue.
+            setattr(self, key, list(value) if key == "safety_script" else value)
 
     def _classify(self, body: Mapping[str, Any]) -> str:
         inputs = body.get("input") or []

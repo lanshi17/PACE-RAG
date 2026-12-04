@@ -24,6 +24,17 @@ def test_reference_only_policy_requires_bibliography_shape() -> None:
     ) is False
 
 
+def test_reference_only_policy_does_not_demote_body_followed_by_references() -> None:
+    text = (
+        "# Evidence 999\n"
+        "Guideline body: assess the fetal brain in the standard plane.\n"
+        "This recommendation directly describes the examination.\n"
+        + _references()
+    )
+
+    assert is_reference_only_anchor(text) is False
+
+
 def test_reference_only_policy_is_opt_in_and_keeps_candidate_auditable() -> None:
     question = {"question": "What should be assessed?", "question_type": "workflow_decision"}
     text = _references()

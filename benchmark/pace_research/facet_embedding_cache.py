@@ -61,11 +61,18 @@ def planned_facets(cases_path: Path) -> list[dict[str, str]]:
     return rows
 
 
-def _load_base_vectors(base_path: Path, *, cases_path: Path, model: str, dimensions: int) -> dict[str, str]:
+def _load_base_vectors(
+    base_path: Path,
+    *,
+    cases_path: Path,
+    model: str,
+    dimensions: int,
+    allow_case_set_mismatch: bool = False,
+) -> dict[str, str]:
     """Load a compatible cache so a planner revision embeds only new facets."""
     payload = json.loads(base_path.read_text(encoding="utf-8"))
     expected_cases_sha = hashlib.sha256(cases_path.read_bytes()).hexdigest()
-    if payload.get("cases_sha256") != expected_cases_sha:
+    if not allow_case_set_mismatch and payload.get("cases_sha256") != expected_cases_sha:
         raise ValueError("base cache was built from different frozen cases")
     if payload.get("model") != model or int(payload.get("dimensions", -1)) != int(dimensions):
         raise ValueError("base cache model or dimensions do not match the configured embedding model")
@@ -89,7 +96,7 @@ def _load_base_vectors(base_path: Path, *, cases_path: Path, model: str, dimensi
 
 
 def run(*, cases_path: Path, out_path: Path, state_path: Path, interval_seconds: float = 120.0,
-        base_cache_path: Path | None = None) -> dict[str, Any]:
+        base_cache_path: Path | None = None, allow_base_case_set_mismatch: bool = False) -> dict[str, Any]:
     if interval_seconds < MIN_INTERVAL_SECONDS:
         raise ValueError(f"interval must be at least {MIN_INTERVAL_SECONDS} seconds")
     if out_path.exists() and not state_path.exists():
@@ -123,6 +130,7 @@ def run(*, cases_path: Path, out_path: Path, state_path: Path, interval_seconds:
             cases_path=cases_path,
             model=env.embedding_model,
             dimensions=env.embedding_dimension,
+            allow_case_set_mismatch=allow_base_case_set_mismatch,
         )
         completed.update(inherited)
         reused_vector_count = len(inherited)
@@ -183,10 +191,13 @@ def main() -> int:
     parser.add_argument("--state", type=Path, default=DEFAULT_STATE)
     parser.add_argument("--base-cache", type=Path,
                         help="compatible completed cache; reuse matching vectors and embed only new planned facets")
+    parser.add_argument("--allow-base-case-set-mismatch", action="store_true",
+                        help="reuse vectors by facet identity across a deliberately separate frozen case set")
     parser.add_argument("--interval-seconds", type=float, default=120.0)
     args = parser.parse_args()
     print(json.dumps(run(cases_path=args.cases, out_path=args.out, state_path=args.state,
-                         interval_seconds=args.interval_seconds, base_cache_path=args.base_cache), ensure_ascii=False))
+                         interval_seconds=args.interval_seconds, base_cache_path=args.base_cache,
+                         allow_base_case_set_mismatch=args.allow_base_case_set_mismatch), ensure_ascii=False))
     return 0
 
 

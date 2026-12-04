@@ -73,8 +73,25 @@ def build_benchmark_conditions(
 
 def assert_comparable_conditions(left: dict[str, Any], right: dict[str, Any]) -> None:
     """Reject comparisons whose controlled inputs or evaluator settings differ."""
+    if any(not isinstance(key, str) for key in (*left, *right)):
+        raise ValueError("benchmark condition keys must be strings")
+
+    def canonical(value: Any) -> str:
+        try:
+            return json.dumps(
+                value,
+                ensure_ascii=False,
+                sort_keys=True,
+                separators=(",", ":"),
+                allow_nan=False,
+            )
+        except (TypeError, ValueError) as exc:
+            raise ValueError("benchmark conditions must contain finite JSON values") from exc
+
     mismatches = [
-        key for key in sorted(set(left) | set(right)) if left.get(key) != right.get(key)
+        key
+        for key in sorted(set(left) | set(right))
+        if key not in left or key not in right or canonical(left[key]) != canonical(right[key])
     ]
     if mismatches:
         raise ValueError("benchmark conditions differ: " + ", ".join(mismatches))

@@ -154,6 +154,20 @@ def test_run_local_failures_hard_stop_without_retry(tmp_path: Path) -> None:
         assert (out / f"local-eval-{scenario}.closed.json").is_file()
 
 
+def test_stub_fault_script_is_isolated_between_replays() -> None:
+    from benchmark.pace_research.pace_eval import _Stub
+
+    script = ["malformed"]
+    first = _Stub()
+    first.configure(safety_script=script)
+    first._reply("judge_safety", {"input": []})
+    second = _Stub()
+    second.configure(safety_script=script)
+    _, body, _ = second._reply("judge_safety", {"input": []})
+    assert script == ["malformed"]
+    assert json.loads(body)["violates_flags"] == "false"
+
+
 def _track_stores(monkeypatch):
     from prenatal_rag.evidence_store import store as store_module
 

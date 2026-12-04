@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import json
-
 import pytest
 
 from prenatal_rag.applicability import Applicability
@@ -30,7 +28,6 @@ from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.evidence_store import EvidenceStore
 from benchmark.pace_research.qa_unit import GenerationResult, JudgeResult, UnitPlan, run_unit
 from prenatal_rag.postcheck.version_safety import (
-    SafetyRuleHit,
     classify_safety_verdict,
     safety_rule_signals,
     version_postcheck,
@@ -277,6 +274,47 @@ def test_version_postcheck_mixed_only_when_both_cited() -> None:
     report = version_postcheck("引用 [E1] 与 [E2]", cited_indices=[1, 2], package_items=items)
     assert report.status == "mixed_comparison"
     assert report.replacement_cited == ("E2",)
+    assert report.requires_review is True
+
+
+@pytest.mark.parametrize("second_target,second_present,expected", [
+    ("4", True, "stale_only"),
+    ("99", False, "current_unavailable"),
+])
+def test_version_postcheck_requires_replacement_for_each_superseded_citation(
+    second_target, second_present, expected,
+) -> None:
+    items = _items(
+        {"version_status": "clause_superseded", "supersedes": {"scope": "clause", "target_anchor_id": "2"}},
+        {"version_status": "current_verified"},
+        {"version_status": "clause_superseded", "supersedes": {"scope": "clause", "target_anchor_id": second_target}},
+        *([{"version_status": "current_verified"}] if second_present else []),
+    )
+    report = version_postcheck("[E1] [E2] [E3]", cited_indices=[1, 2, 3], package_items=items)
+    assert report.status == expected
+    assert report.requires_review is True
+    assert report.replacement_cited == ("E2",)
+
+
+def test_version_postcheck_missing_supersession_target_is_unknown() -> None:
+    items = _items({"version_status": "clause_superseded", "supersedes": None})
+    report = version_postcheck("[E1]", cited_indices=[1], package_items=items)
+    assert report.status == "unknown_relations"
+
+
+@pytest.mark.parametrize("target,replacement", [
+    ({"scope": "clause", "target_source_id": "NEW"}, {"source_id": "NEW", "clause_id": "unrelated"}),
+    ({"scope": "clause", "target_source_id": "NEW", "target_anchor_id": "2"}, {"source_id": "OTHER"}),
+    ({"scope": "unexpected", "target_anchor_id": "2"}, {"source_id": "NEW"}),
+])
+def test_version_postcheck_rejects_ambiguous_or_conflicting_replacement_target(target, replacement) -> None:
+    items = _items(
+        {"version_status": "clause_superseded", "supersedes": target},
+        {"version_status": "current_verified", **replacement},
+    )
+    report = version_postcheck("[E1] [E2]", cited_indices=[1, 2], package_items=items)
+    assert report.status == "current_unavailable"
+    assert report.replacement_cited == ()
 
 
 def test_version_postcheck_clause_scope_does_not_taint_other_clauses() -> None:

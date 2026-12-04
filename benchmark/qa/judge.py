@@ -268,13 +268,7 @@ def validate_claim_assessments(
                 quote = item[field]
                 if not isinstance(quote, str):
                     raise ValueError(f"claim_assessments[{position}] {field} must be text")
-                # Normalize PDF extraction artifacts without accepting edits:
-                # Unicode ligatures and whitespace runs may differ, but word
-                # order, spelling, and punctuation must still match.
-                def normalize(text: str) -> str:
-                    text = unicodedata.normalize("NFKC", text).replace("**", "")
-                    return re.sub(r"\s+", " ", text).strip()
-                if quote and (not quote.strip() or normalize(quote) not in normalize(source)):
+                if quote and not is_exact_source_substring(quote, source):
                     raise ValueError(f"claim_assessments[{position}] {field} is not an exact source substring")
                 by_index[index][field] = quote
             if verdict in {"expressed_supported", "expressed_unsupported"} and not item["answer_quote"].strip():
@@ -285,6 +279,15 @@ def validate_claim_assessments(
     if set(by_index) != set(range(1, expected_count + 1)):
         raise ValueError("claim_assessments must cover every must_have_index exactly once")
     return [by_index[index] for index in range(1, expected_count + 1)]
+
+
+def is_exact_source_substring(quote: str, source: str) -> bool:
+    """Match copied quotes while normalizing PDF ligatures and whitespace only."""
+    def normalize(text: str) -> str:
+        text = unicodedata.normalize("NFKC", text).replace("**", "")
+        return re.sub(r"\s+", " ", text).strip()
+
+    return bool(quote.strip()) and normalize(quote) in normalize(source)
 
 
 def claim_assessment_summary(assessments: list[dict[str, Any]]) -> dict[str, Any]:
