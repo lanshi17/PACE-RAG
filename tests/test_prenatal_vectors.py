@@ -133,6 +133,21 @@ class TestRank:
         assert index.rank([1.0, 0.0]) == index.rank([1.0, 0.0])
 
 
+@pytest.mark.parametrize("nonfinite", [float("nan"), float("inf"), float("-inf")])
+def test_nonfinite_vectors_are_rejected(nonfinite, tmp_path) -> None:
+    with pytest.raises(ValueError, match="有限"):
+        VectorIndex(["a"], [[nonfinite, 1.0]])
+    index = VectorIndex(["a"], [[1.0, 0.0]])
+    with pytest.raises(ValueError, match="有限"):
+        index.rank([nonfinite, 0.0])
+    with pytest.raises(ValueError, match="有限"):
+        index.cosine("a", [0.0, nonfinite])
+    path = tmp_path / "vdb.json"
+    _write_vdb(path, 2, ["a"], struct.pack("<2f", nonfinite, 0.0))
+    with pytest.raises(ValueError, match="有限"):
+        VectorIndex.from_vdb_json(path)
+
+
 class TestDecodeMatrix:
     def test_little_endian_values(self) -> None:
         raw = struct.pack("<4f", 1.0, -2.0, 0.5, 3.0)

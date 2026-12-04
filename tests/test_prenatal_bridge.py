@@ -6,6 +6,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from hypothesis import given, settings, strategies as st
 
 from prenatal_rag.evidence_store import EvidenceStore
@@ -152,3 +154,48 @@ def test_inverse_contains_each_key(mapping) -> None:
     for key, anchor_id in mapping.items():
         assert bridge.chunk_to_anchor(key) == anchor_id
         assert key in bridge.anchor_to_chunks(anchor_id)
+
+
+def test_built_bridge_detects_anchor_text_drift(tmp_path) -> None:
+    store = _store(tmp_path, [("Doc-A", "nuchal translucency measurement")])
+    bridge = OverlapBridge.build({"a": "nuchal translucency measurement"}, store)
+    anchor = next(store.iter_chunks())
+    assert bridge.is_compatible([(anchor.anchor_id, anchor.source_id, anchor.text)])
+    assert not bridge.is_compatible([(anchor.anchor_id, anchor.source_id, "changed evidence text")])
+
+
+def test_direct_bridge_without_fingerprint_remains_compatible() -> None:
+    assert OverlapBridge({"a": 1}).is_compatible([(1, "source", "anything")])
+
+
+def test_built_bridge_detects_source_identity_drift(tmp_path) -> None:
+    store = _store(tmp_path, [("Doc-A", "same evidence text")])
+    bridge = OverlapBridge.build({"a": "same evidence text"}, store)
+    anchor = next(store.iter_chunks())
+    assert not bridge.is_compatible([(anchor.anchor_id, "Doc-B", anchor.text)])
+
+
+def test_built_bridge_detects_added_anchor(tmp_path) -> None:
+    store = _store(tmp_path, [("Doc-A", "first evidence")])
+    bridge = OverlapBridge.build({"a": "first evidence"}, store)
+    anchor = next(store.iter_chunks())
+    assert not bridge.is_compatible(
+        [
+            (anchor.anchor_id, anchor.source_id, anchor.text),
+            (anchor.anchor_id + 1, "Doc-B", "new evidence"),
+        ]
+    )
+
+
+def test_bind_attaches_full_truth_store_fingerprint(tmp_path) -> None:
+    store = _store(tmp_path, [("Doc-A", "same evidence")])
+    anchor = next(store.iter_chunks())
+    bridge = OverlapBridge({"a": anchor.anchor_id}).bind(store)
+    assert bridge.has_fingerprints
+    assert bridge.is_compatible([(anchor.anchor_id, anchor.source_id, anchor.text)])
+
+
+def test_bind_rejects_mapping_to_missing_truth_anchor(tmp_path) -> None:
+    store = _store(tmp_path, [("Doc-A", "same evidence")])
+    with pytest.raises(ValueError, match="anchors missing from truth store"):
+        OverlapBridge({"stale-projection": 999999}).bind(store)

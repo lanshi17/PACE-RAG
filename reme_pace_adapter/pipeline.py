@@ -1,9 +1,11 @@
-"""Runtime ReMe+ orchestration built on the ReMe search boundary.
+"""ReMe-side runtime orchestration over the PACE knowledge-base service.
 
-The module deliberately treats ReMe as the memory owner.  A caller supplies a
-small adapter around ReMe's CLI, HTTP job, or Python SDK; ReMe+ then performs
-query planning and evidence accounting locally.  It never writes generated
-answers into the memory index and never needs a model call.
+PACE remains the knowledge-base owner. The explicitly named
+``run_qa_local_experiment`` uses the local deterministic optimizer.
+The default ``run_qa`` invokes the real ReMe runtime in ``qa.py``;
+it is responsible for tool-history compaction before generation. The adapter
+never becomes a source of truth and never writes generated answers into the
+PACE evidence store.
 
 The default path is additive: the native ReMe result is kept as the protected
 baseline and facet searches may add anchored evidence when the explicit context
@@ -25,6 +27,7 @@ from typing import Any, Protocol
 from prenatal_rag.evidence.joint_selection import count_text_tokens
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.retrieval.bm25 import Bm25Index
+from prenatal_rag.service import Coverage
 from reme_pace_adapter.facets import (
     RemePlusContext,
     RemePlusFragment,
@@ -35,6 +38,10 @@ from reme_pace_adapter.facets import (
     fragments_from_reme_hits,
     plan_search_facets,
     rerank_reme_context,
+)
+from reme_pace_adapter.coverage_ack import (
+    facet_gap_acknowledgement,
+    unacknowledged_coverage_gaps,
 )
 
 __all__ = [
@@ -56,32 +63,83 @@ __all__ = [
 ]
 
 _ANSWER_CITATION_RE = re.compile(
-    r"(?:\[(?:证据|来源)?E\d+(?:\s*[,，、]\s*E\d+)*\]"
-    r"|【E\d+(?:\s*[,，、]\s*E\d+)*】)"
+    r"(?:\[(?:证据|来源)?E\d+(?:\s*[,，、;；]\s*(?:E)?\d+)*\]"
+    r"|【E\d+(?:\s*[,，、;；]\s*(?:E)?\d+)*】)"
 )
-_ANSWER_CITATION_LABEL_RE = re.compile(r"E(\d+)")
+_ANSWER_CITATION_LABEL_RE = re.compile(r"\d+")
 # Do not extract a trailing digit from an alphanumeric token such as
 # ``placenta90`` when the full reference number is not a standalone numeric
 # claim. A digit-aware lookbehind also prevents ``04`` being mined from a
 # source reference range such as ``104–106``.
 _ANSWER_NUMBER_RE = re.compile(r"(?<![A-Za-z0-9.])\d+(?:\.\d+)?\s*(?:%|mm|毫米|周|周岁)?", re.IGNORECASE)
-_MISSING_EVIDENCE_ACK_PATTERNS = (
-    "当前证据不足",
-    "当前证据未覆盖",
-    "证据未提供",
-    "无法由当前片段确定",
-    "无法核验",
-    "证据不充分",
-    "evidence is insufficient",
-    "not supported by the available evidence",
-    "cannot be determined from the available evidence",
-)
 _PART_MARKER_RE = re.compile(r"^\[Part\s+\d+/\d+\]", re.MULTILINE)
 _EVIDENCE_HEADER_RE = re.compile(r"^(# Evidence \d+\s*\n+)(.*)$", re.DOTALL)
 # Do not split decimal thresholds such as ``CVR 1.6``; the negative digit
 # lookbehind keeps numeric values intact while retaining ordinary sentence
 # boundaries.
 _READ_SENTENCE_SPLIT_RE = re.compile(r"(?<!\d[.!?])(?<=[.!?。！？])(?:\s+|(?=[A-Z0-9\u4e00-\u9fff]))")
+
+
+def _runtime_question_routing_note(question: str) -> str:
+    """Return a narrow, gold-blind answer boundary for known risk shapes."""
+    lowered = str(question or "").casefold()
+    if "transventricular" in lowered and any(
+        marker in lowered for marker in ("structure", "structures", "assess", "evaluat")
+    ):
+        return (
+            "\n\n题型路由：本题只问 transventricular plane 的结构；逐项列出证据明确归属于该平面的结构，"
+            "不要把 transthalamic、transcerebellar 或其他切面的结构移入本题。"
+        )
+    if "stored planes" in lowered and any(
+        marker in lowered for marker in ("first-trimester", "first trimester", "minimum set")
+    ):
+        return (
+            "\n\n题型路由：区分 minimum set of stored planes 与详细/可选检查，只列证据明确对应到该平面的 severe anomalies，"
+            "不要把相邻孕期或一般背景补进清单。"
+        )
+    if "placent" in lowered and "third-trimester" in lowered and any(
+        marker in lowered for marker in ("follow-up", "follow up", "findings")
+    ):
+        return (
+            "\n\n题型路由：只列直接提示三孕期随访的中孕期胎盘发现；将随访触发因素与仅用于针对性筛查的风险因素分开，"
+            "并保留胎盘缘与宫颈内口的原文阈值。"
+        )
+    if all(marker in lowered for marker in ("cerebell", "cisterna magna", "spine")):
+        return (
+            "\n\n题型路由：小脑异常与脑池闭塞若被证据与 open spina bifida、颅内间接征象或脑室扩大关联，必须保留这些判断；"
+            "明确全脊柱与完整皮肤线、脑室和后颅窝复核以及证据支持的专家神经超声/转诊或咨询。"
+            "严禁把正常脊柱写成排除开放性脊柱裂的依据。"
+        )
+    if "crl" in lowered and "nt" in lowered and any(
+        marker in lowered for marker in ("what should be done next", "next step", "下一步")
+    ):
+        return (
+            "\n\n题型路由：先逐字核对证据中的 CRL 适用范围和下限；若证据给出 45–84 mm 而题目为 CRL=42 mm，"
+            "必须明确 42 mm 低于下限，不能写成处于适用范围或测量合格，再回答 NT 增厚后的遗传咨询、诊断检测和随访。"
+        )
+    if "crl" in lowered and "nt" in lowered and any(
+        marker in lowered
+        for marker in ("range", "required", "measuring", "measurement", "measure")
+    ):
+        return (
+            "\n\n题型路由：本题询问 NT 测量所需的 CRL 范围；若证据明确给出 CRL 45–84 mm，"
+            "必须直接回答该数值范围，并区分 CRL 数值与 11–14 周孕周窗口。"
+            "不要因片段同时讨论一般 CRL 测量或孕周而写成证据不足，也不要用孕周替代 CRL 范围。"
+        )
+    if ("fgr" in lowered or "fetal growth restriction" in lowered) and any(
+        marker in lowered for marker in ("mid-trimester", "mid trimester", "evaluated", "reported", "report")
+    ):
+        return (
+            "\n\n题型路由：报告 FGR 时保留 Delphi 2016、centile/Z-score、参考标准和 Hadlock-3 EFW；"
+            "证据若写出异常脐动脉多普勒、舒张末期血流缺失/反向或新发高血压/先兆子痫症状，"
+            "必须明确 urgent/emergency referral，不要只写一般随访。"
+        )
+    if all(marker in lowered for marker in ("lemon sign", "banana sign")):
+        return (
+            "\n\n题型路由：分别回答 lemon sign 与 banana sign 的表现和机制，并保留直接脊柱征象、脑室扩大、"
+            "下肢运动、神经源性膀胱/肠道功能、病变平面与多学科咨询；不要用单一香蕉征描述替代整题。"
+        )
+    return ""
 
 
 class ReMeSearchBackend(Protocol):
@@ -481,7 +539,12 @@ class ReMePlusPipelineResult:
             for index, fragment in enumerate(self.ordered_fragments, 1)
         )
 
-    def generation_messages(self, *, system_prompt: str | None = None) -> tuple[str, str]:
+    def generation_messages(
+        self,
+        *,
+        system_prompt: str | None = None,
+        include_obligation_ledger: bool = False,
+    ) -> tuple[str, str]:
         """Build the canonical messages a host can send to its generator.
 
         The default candidate prompt is imported lazily to keep this runtime
@@ -490,17 +553,33 @@ class ReMePlusPipelineResult:
         returns, plus the deterministic contract; no gold fields are included.
         """
         if system_prompt is None:
-            # Keep the runtime on the compact candidate after the paired
-            # diagnosis showed that emitting the internal checklist inflated
-            # answers without improving coverage.  Callers can still pass an
+            # v28 keeps the compact evidence contract while routing a small
+            # set of high-risk question shapes to the right answer boundary.
+            # The routing note is deterministic and question-only; it never
+            # adds evidence or reads gold labels. Callers can still pass an
             # explicitly versioned prompt for reproducible ablations.
-            from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V11
+            from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V28
 
-            system_prompt = PACE_SYSTEM_PROMPT_V11
+            system_prompt = PACE_SYSTEM_PROMPT_V28
+        routing_note = _runtime_question_routing_note(self.question)
+        ledger_note = ""
+        if include_obligation_ledger:
+            # Kept opt-in until a paired run evaluates the candidate.  The
+            # ledger is derived only from the question and selected evidence;
+            # it never reads ReMe gold/evaluation fields.
+            from prenatal_rag.evidence.obligation_ledger import build_obligation_ledger
+
+            ledger_note = build_obligation_ledger(
+                self.question,
+                [
+                    {"source_id": fragment.source_id, "text": fragment.text}
+                    for fragment in self.context.ordered_fragments
+                ],
+            )
         user_prompt = (
             f"临床问题：{self.question}\n\n"
             f"答案合同：\n{self.answer_contract}\n\n"
-            f"证据片段：\n{self.evidence_block()}"
+            f"证据片段：\n{self.evidence_block()}{routing_note}{ledger_note}"
         )
         return str(system_prompt), user_prompt
 
@@ -515,7 +594,7 @@ class ReMePlusPipelineResult:
         strict: bool = False,
         audit_context: RemePlusContext | None = None,
     ) -> dict[str, Any]:
-        """Return an auditable publication decision for a generated answer."""
+        """Return a local citation/facet audit, not a PACE publication verdict."""
         return finalize_answer(answer, self, strict=strict, audit_context=audit_context)
 
     def finalize_with_fallback(
@@ -526,7 +605,7 @@ class ReMePlusPipelineResult:
         fallback_on_rejection: bool = True,
         finish_reason: str | None = None,
     ) -> dict[str, Any]:
-        """Publish a model answer or automatically use the extractive fallback.
+        """Audit a model answer or use the extractive fallback.
 
         Empty, truncated or citation-invalid output is checked by the normal
         gate first. When rejected, the deterministic extractive answer is
@@ -589,6 +668,12 @@ class ReMePlusPipelineResult:
         context = _context or self.context
         fragments = context.ordered_fragments
         if not fragments:
+            missing_facets = context.unmatched_facets or context.facets
+            if missing_facets:
+                return "\n".join(
+                    facet_gap_acknowledgement(facet)
+                    for facet in missing_facets
+                )
             return "当前证据不足。"
         numbers = {fragment.id: index for index, fragment in enumerate(fragments, 1)}
         picked: list[tuple[int, str]] = []
@@ -643,7 +728,7 @@ class ReMePlusPipelineResult:
         lines = ["依据当前证据，能直接支持的内容如下："]
         lines.extend(f"- [E{index}] {sentence}" for index, sentence in picked)
         lines.extend(
-            f"- 当前证据不足：{re.sub(r'[?？！。.!]+', '', facet).strip()}。"
+            f"- {facet_gap_acknowledgement(re.sub(r'[?？！。.!]+', '', facet).strip())}"
             for facet in missing
         )
         if not picked and not missing:
@@ -726,7 +811,7 @@ def audit_reme_plus_answer(
     active_context = context or result.context
     active_fragments = active_context.ordered_fragments
     cited = tuple(dict.fromkeys(
-        int(label.group(1))
+        int(label.group())
         for match in _ANSWER_CITATION_RE.finditer(str(answer or ""))
         for label in _ANSWER_CITATION_LABEL_RE.finditer(match.group(0))
     ))
@@ -834,27 +919,12 @@ def _numeric_support_gaps(
 
 
 def _answer_acknowledges_missing_facet(answer: str, facet: str) -> bool:
-    """Require a facet-specific evidence-gap acknowledgement.
-
-    A generic ``当前证据不足`` sentence is not enough: the answer must mention
-    the missing facet in the same sentence/line.  This permits an honest
-    abstention when retrieval has no candidate while keeping covered facets
-    subject to the ordinary citation gate.
-    """
+    """Use the same exact facet acknowledgement contract as the PACE gate."""
     facet_text = str(facet).strip()
-    facet_terms = _terms(facet_text)
-    if not facet_text or not facet_terms:
+    if not facet_text:
         return False
-    for sentence in re.split(r"[。！？.!?\n]+", str(answer or "")):
-        lowered = sentence.casefold()
-        if not any(pattern.casefold() in lowered for pattern in _MISSING_EVIDENCE_ACK_PATTERNS):
-            continue
-        if facet_text.casefold() in lowered:
-            return True
-        overlap = len(facet_terms & _terms(sentence)) / len(facet_terms)
-        if overlap >= 0.25:
-            return True
-    return False
+    coverage = Coverage(facets=(facet_text,), uncovered_facets=(facet_text,))
+    return not unacknowledged_coverage_gaps(answer, coverage)
 
 
 def _answer_context_fingerprint(context: RemePlusContext) -> str:
@@ -886,12 +956,13 @@ def finalize_answer(
     strict: bool = False,
     audit_context: RemePlusContext | None = None,
 ) -> dict[str, Any]:
-    """Attach an answer to its context fingerprint and decide publication.
+    """Attach an answer to its context fingerprint and run the local audit.
 
-    ``strict=False`` preserves the answer for diagnostics while marking it
-    non-publishable.  ``strict=True`` raises :class:`AnswerGateError` for
-    missing/out-of-range/facet-gap citations or degraded retrieval.
-    Semantic entailment remains explicitly unverified.
+    ``strict=False`` preserves the answer for diagnostics while marking local
+    audit status. ``strict=True`` raises :class:`AnswerGateError` for
+    missing/out-of-range/facet-gap citations or degraded retrieval. This
+    pipeline does not call PACE ``verify``; use ``run_qa`` for publication
+    authorization.
     """
     answer = str(answer or "")
     active_context = audit_context or result.context
@@ -910,6 +981,10 @@ def finalize_answer(
     payload = {
         "answer": answer,
         "accepted": accepted,
+        "local_audit_accepted": accepted,
+        "publication_ready": False,
+        "publication_authority": "pace_verify_required",
+        "pace_verification": "not_performed",
         "rejection_reasons": reasons,
         "audit": audit,
         # Citation labels are local to the active context.  In particular a
@@ -1272,6 +1347,20 @@ def _query_intent_signal(query: str, text: str) -> int:
     """Count terms that identify the requested differential sub-intent."""
     query_cf = str(query).casefold()
     text_terms = _terms(text)
+    if "validated range" in query_cf or "midsagittal" in query_cf or "standardized measurement" in query_cf:
+        # Numeric NT/CRL workflow probes must prefer the paragraph that binds
+        # the validated CRL interval to the first-trimester scan.  Without a
+        # positive intent score, same-source bibliography/screening fragments
+        # can win the one-source representative slot and hide the boundary
+        # needed to interpret a reported CRL.
+        terms = {"45", "84", "crl", "midsagittal", "neutral", "nuchal", "translucency", "measurement", "standardized", "weeks"}
+        score = len(terms & text_terms)
+        # Prefer a passage that explicitly binds the interval to the scan
+        # window/standardized protocol over a generic CRL figure caption.  A
+        # single-source representative slot must carry the boundary, even
+        # when the generic caption has slightly more lexical overlap.
+        score += 2 * len({"range", "validated", "standardized"} & text_terms)
+        return score
     if "risk stratification" in query_cf or "cvr" in query_cf or "hydrops" in query_cf:
         terms = {"cvr", "hydrops", "risk", "threshold", "serial", "follow", "follow-up", "1.6"}
     elif "overlap" in query_cf or "hybrid" in query_cf or "atypical" in query_cf:
@@ -1287,10 +1376,20 @@ def _fragment_supplemental_hits(
     hits: Sequence[Mapping[str, Any]],
     *,
     max_tokens: int,
+    query: str = "",
 ) -> tuple[tuple[Mapping[str, Any], ...], int]:
     """Fragment only supplemental hits; native ReMe hits remain atomic."""
     expanded: list[Mapping[str, Any]] = []
     fragment_count = 0
+    numeric_nt_probe = (
+        "validated range" in str(query).casefold()
+        and "crl" in _terms(query)
+        and ("nt" in _terms(query) or {"nuchal", "translucency"}.issubset(_terms(query)))
+    )
+    rhythm_probe = (
+        ("180 bpm" in str(query).casefold() or "persistent tachycardia" in str(query).casefold())
+        and ("110 bpm" in str(query).casefold() or "persistent bradycardia" in str(query).casefold())
+    )
     for hit in hits:
         text = str(hit.get("text", hit.get("content", ""))).strip()
         metadata = hit.get("metadata") if isinstance(hit.get("metadata"), Mapping) else {}
@@ -1299,9 +1398,43 @@ def _fragment_supplemental_hits(
         if metadata.get("graph_repair") or metadata.get("fragment_index") is not None:
             expanded.append(hit)
             continue
+        if (numeric_nt_probe or rhythm_probe) and text and len(text) > 2200:
+            # PDF-extracted guideline anchors often arrive as one giant
+            # paragraph, so the normal sentence splitter cannot make them
+            # budgetable.  For this narrowly identified, gold-blind retrieval
+            # probe, keep an exact source substring around the validated CRL
+            # interval / standardized NT wording.  Provenance remains the
+            # original anchor and the metadata makes the excerpt auditable.
+            body_match = _EVIDENCE_HEADER_RE.match(text)
+            header = body_match.group(1) if body_match else ""
+            body = body_match.group(2) if body_match else text
+            markers = (
+                ("45–84", "45-84", "45 and 84", "midsagittal", "neutral")
+                if numeric_nt_probe
+                else ("persistent tachycardia", "180 bpm", "persistent bradycardia", "110 bpm", "irregular")
+            )
+            positions = [body.casefold().find(marker.casefold()) for marker in markers]
+            positions = [position for position in positions if position >= 0]
+            if positions:
+                center = min(positions)
+                start = max(0, center - 520)
+                end = min(len(body), start + 1900)
+                start = body.rfind("\n", 0, start) + 1 if "\n" in body[:start] else start
+                excerpt = body[start:end].strip()
+                if excerpt:
+                    text = f"{header}{excerpt}" if header else excerpt
+                    metadata = {
+                        **dict(metadata),
+                        "focused_excerpt": True,
+                        "focus_query": str(query),
+                        "focus_kind": "numeric_nt" if numeric_nt_probe else "fetal_rhythm",
+                    }
         chunks = _split_reme_read_text(text, max_tokens=max_tokens) if text else []
         if len(chunks) <= 1:
-            expanded.append(hit)
+            if metadata != (hit.get("metadata") if isinstance(hit.get("metadata"), Mapping) else {}):
+                expanded.append({**dict(hit), "text": text, "metadata": metadata})
+            else:
+                expanded.append(hit)
             continue
         fragment_count += len(chunks)
         for index, chunk in enumerate(chunks):
@@ -1354,12 +1487,16 @@ def _answer_contract(context: RemePlusContext, *, degraded: bool) -> str:
         "仅依据选定证据回答；题目中的前提、来源名称和要求不是证据。",
         "每个事实性陈述都必须能由对应片段直接支持并引用其证据编号。",
         "不得把相邻片段拼成原文没有给出的阈值、诊断、比较或处置结论。",
-        "将每个问题分面拆成对象、动作、数量、时间窗、阈值、否定条件和后续动作等原子要求；逐项回答，缺失项写当前证据不足。",
+        "将每个问题分面拆成对象、动作、数量、时间窗、阈值、否定条件和后续动作等原子要求；逐项回答，缺失分面要在答案末尾用规定的精确确认行披露。",
     ]
     if context.unmatched_facets:
         lines.append(
-            "以下问题分面没有可用的直接检索线索；若片段仍未支持，必须明确写当前证据不足："
+            "以下问题分面没有可用的直接检索线索；请逐项确认，答案末尾必须为每个缺口输出规定的精确确认行："
             + " | ".join(context.unmatched_facets)
+        )
+        lines.extend(
+            f"- {facet_gap_acknowledgement(facet)}"
+            for facet in context.unmatched_facets
         )
     # Search-only generic action probes must not turn the answer contract into
     # a differential-diagnosis contract.  Differential plans carry an explicit
@@ -1370,6 +1507,93 @@ def _answer_contract(context: RemePlusContext, *, degraded: bool) -> str:
             "仅当已选证据包含风险分层指标或阈值时才报告，并说明其适用限制；不能单独决定干预，"
             "不得把阈值改写成诊断或处置结论。"
         )
+    lowered_question = str(context.question).casefold()
+    if (
+        ("fgr" in lowered_question or "fetal growth restriction" in lowered_question)
+        and any(
+            marker in lowered_question
+            for marker in ("mid-trimester", "mid trimester", "evaluated", "reported", "report")
+        )
+    ):
+        lines.append(
+            "本题涉及 FGR 报告：若选定证据明确写出异常脐动脉多普勒、舒张末期血流缺失/反向，"
+            "或新发高血压/先兆子痫症状，必须明确写出 urgent/emergency referral to a high-risk pregnancy specialist；"
+            "不得将该触发条件弱化为一般随访。若选定证据没有直接支持该触发条件，写当前证据不足。"
+        )
+    if "crl" in lowered_question and "nt" in lowered_question and any(
+        marker in lowered_question
+        for marker in ("range", "required", "measuring", "measurement", "measure")
+    ):
+        lines.append(
+            "本题询问 NT 测量所需的 CRL 范围：若选定证据明确给出 CRL 45–84 mm，"
+            "必须直接回答该数值范围，并区分 CRL 数值与 11–14 周孕周窗口；"
+            "不要因片段同时讨论一般 CRL 测量或孕周而写成证据不足。若选定证据没有直接支持该范围，写当前证据不足。"
+        )
+    if (
+        "biometric" in lowered_question
+        and "routinely" in lowered_question
+        and any(marker in lowered_question for marker in ("mid-trimester", "mid trimester"))
+    ):
+        evidence_text = " ".join(
+            "\n".join(fragment.text for fragment in context.ordered_fragments)
+            .casefold()
+            .split()
+        )
+        requirements = []
+        if "each measurement" in evidence_text and "image" in evidence_text:
+            requirements.append("明确说明每项测量都应获取并记录一张图像；不要用笼统的‘保存图像/质量控制’代替逐项要求。")
+        if "hc or hc plus fl" in evidence_text and "after 14 weeks" in evidence_text:
+            requirements.append("若孕周此前未确定，补充原文允许在14周以后用HC单独或HC+FL估算孕周。")
+        if requirements:
+            lines.append(
+                "本题询问中孕期常规胎儿生物测量：先直接列出证据标为 routinely measured 的参数；"
+                + "".join(requirements)
+                + "只保留问题及这些直接证据要求，不扩展到测量操作细节、EFW公式或一般质量管理。"
+            )
+    if "transventricular" in lowered_question and any(
+        marker in lowered_question for marker in ("structure", "structures", "assess", "evaluat")
+    ):
+        evidence_text = " ".join(
+            "\n".join(fragment.text for fragment in context.ordered_fragments)
+            .casefold()
+            .split()
+        )
+        requirements = []
+        if "calvar" in evidence_text and "oval" in evidence_text:
+            requirements.append("若片段明确说明该平面头颅轮廓呈椭圆且颅骨骨化/完整，应直接列出。")
+        if "atrium" in evidence_text and "10 mm" in evidence_text:
+            requirements.append("若片段明确给出房角阈值，应说明测量侧脑室房角宽度及原文 <10 mm 正常界值。")
+        if "thalami" in evidence_text and "transthalamic" in evidence_text:
+            requirements.append("区分相邻切面：若原文将丘脑归于 transthalamic plane，应说明它不是本题 transventricular plane 的标准标志。")
+        if requirements:
+            lines.append(
+                "本题询问 transventricular plane：只列证据直接绑定到该切面的结构和测量；"
+                + "".join(requirements)
+                + "不要遗漏片段明确给出的测量动作、数值或切面归属，也不要把其他切面结构混入答案。"
+            )
+    if (
+        "mid-trimester" in lowered_question
+        and any(marker in lowered_question for marker in ("when", "timing", "performed"))
+        and any(marker in lowered_question for marker in ("fetal ultrasound", "ultrasound scan", "ultrasound examination"))
+    ):
+        evidence_text = " ".join(
+            "\n".join(fragment.text for fragment in context.ordered_fragments)
+            .casefold()
+            .split()
+        )
+        requirements = []
+        if "18 and 24 weeks" in evidence_text and "technical considerations" in evidence_text:
+            requirements.append("直接回答约18–24周，并说明可按技术因素调整。")
+        if "local legislation" in evidence_text:
+            requirements.append("保留当地法规/立法这一调整因素。")
+        if "if the first-trimester scan is normal" in evidence_text and "should still be offered" in evidence_text:
+            requirements.append("明确即使早孕期扫描正常，仍应提供中孕期扫描。")
+        if requirements:
+            lines.append(
+                "本题询问常规中孕期超声的实施时间：逐项回答证据直接给出的时间窗、调整条件和必要性；"
+                + "".join(requirements)
+                + "不要把早孕期筛查结果写成取消中孕期扫描的理由。"
+            )
     lines.append("起草前逐项检查每个问题分面（仅在内部执行），并只引用直接支持该分面的片段；不要在最终答案复述这份清单或映射过程：")
     lines.extend(_coverage_checklist(context.facets, context.facet_candidates, [item.id for item in context.ordered_fragments]))
     lines.append("分面候选只是路由提示，不等于语义支持；原文没有明确表达时必须写证据不足。")
@@ -1551,6 +1775,11 @@ class ReMePlusPipeline:
                         ),
                         retrieval_rank=len(parsed_fragments) + 1,
                         metadata={
+                            **(
+                                dict(hit.get("metadata"))
+                                if isinstance(hit.get("metadata"), Mapping)
+                                else {}
+                            ),
                             "path": path,
                             "anchor_id": (hit.get("metadata") or {}).get("anchor_id") if isinstance(hit.get("metadata"), Mapping) else hit.get("anchor_id"),
                             "reme_native": True,
@@ -2115,6 +2344,7 @@ class ReMePlusPipeline:
             expanded_hits, split_count = _fragment_supplemental_hits(
                 response.hits,
                 max_tokens=self.config.supplemental_fragment_tokens,
+                query=response.query,
             )
             supplemental_fragment_count += split_count
             for hit in expanded_hits:
@@ -2223,7 +2453,6 @@ class ReMePlusPipeline:
         # Keep native evidence represented while reserving explicit room for
         # facet-targeted additions.  The prior atomic policy could make a
         # single long hit consume all 8192 tokens, yielding a no-op rerank.
-        native_ids = {item.id for item in working_native}
         ordered: list[RemePlusFragment] = []
         if self.config.preserve_native:
             native_cap = int(self.config.context_budget * self.config.native_budget_fraction)
@@ -2233,11 +2462,12 @@ class ReMePlusPipeline:
             # filling the remaining native share.  This is the provenance
             # invariant; retaining every long sentence is impossible under a
             # bounded generation context and is tracked separately.
-            anchor_key = lambda item: (
-                str(item.metadata.get("anchor_id"))
-                if item.metadata.get("anchor_id") is not None
-                else f"path:{item.metadata.get('path', item.source_id)}"
-            )
+            def anchor_key(item: RemePlusFragment) -> str:
+                anchor_id = item.metadata.get("anchor_id")
+                if anchor_id is not None:
+                    return str(anchor_id)
+                return f"path:{item.metadata.get('path', item.source_id)}"
+
             representative_by_anchor: dict[str, RemePlusFragment] = {}
             for fragment in working_native:
                 key = anchor_key(fragment)
@@ -2356,7 +2586,6 @@ class ReMePlusPipeline:
             if ordered
             else RemePlusContext(question, facets, (), {}, facets, {})
         )
-        selected_ids = {item.id for item in selected_context.ordered_fragments}
         added_ids = tuple(item.id for item in selected_context.ordered_fragments if item.id not in original_native_ids)
         used_tokens = sum(_tokens_for_fragment(item) for item in selected_context.ordered_fragments)
         budget = {

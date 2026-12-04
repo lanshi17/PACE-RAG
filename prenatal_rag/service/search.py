@@ -23,7 +23,7 @@ from prenatal_rag.evidence.joint_selection import (
 from prenatal_rag.evidence.metadata import MetadataIndex
 from prenatal_rag.evidence.pace_package import build_package_from_selection
 from prenatal_rag.evidence_store.store import EvidenceStore
-from prenatal_rag.retrieval.bm25 import Bm25Index, tokenize
+from prenatal_rag.retrieval.bm25 import Bm25Index
 from prenatal_rag.retrieval.bridge import OverlapBridge
 from prenatal_rag.retrieval.graph import LightRagChunkGraph
 from prenatal_rag.retrieval.pipeline import (
@@ -34,8 +34,17 @@ from prenatal_rag.retrieval.pipeline import (
 )
 from prenatal_rag.retrieval.rrf import RANKING_K, reciprocal_rank_fusion, top_k
 from prenatal_rag.retrieval.vectors import VectorIndex
-from prenatal_rag.service.candidates import RoleResolver, build_joint_candidates
-from prenatal_rag.service.contracts import Coverage, SearchRequest, SearchResponse
+from prenatal_rag.service.candidates import (
+    RoleResolver,
+    build_joint_candidates,
+    fragment_long_candidates,
+)
+from prenatal_rag.service.contracts import (
+    SCHEMA_VERSION,
+    Coverage,
+    SearchRequest,
+    SearchResponse,
+)
 
 __all__ = ["RetrievalConfigurationError", "search"]
 
@@ -81,19 +90,16 @@ def _coerce_chunk_id(value: Any) -> int:
 def _coverage(
     *,
     queries: Sequence[str],
-    items: Sequence[Any],
+    facet_evidence_indices: Mapping[str, Sequence[int]],
     missing_roles: Sequence[str],
     incomplete_reasons: Sequence[str],
     comparison_missing: Sequence[str],
 ) -> Coverage:
-    selected_tokens: set[str] = set()
-    for item in items:
-        selected_tokens.update(tokenize(item.text))
     facets = tuple(queries)
     uncovered = tuple(
         query
         for query in queries
-        if not (set(tokenize(query)) & selected_tokens)
+        if not facet_evidence_indices.get(query)
     )
     return Coverage(
         facets=facets,
@@ -131,6 +137,16 @@ def search(
         )
 
     missing_required: list[str] = []
+    if bm25 is not None and not bm25.is_compatible(
+        (chunk.anchor_id, chunk.source_id, chunk.text) for chunk in chunks
+    ):
+        missing_required.append("bm25_index_stale")
+    if bridge is not None and not bridge.is_compatible(
+        (chunk.anchor_id, chunk.source_id, chunk.text) for chunk in chunks
+    ):
+        missing_required.append("overlap_bridge_stale")
+    if bridge is not None and not bridge.has_fingerprints:
+        missing_required.append("overlap_bridge_unbound")
     if "bm25" not in request.channels:
         missing_required.append("bm25")
     if "vector" not in request.channels:
@@ -139,6 +155,8 @@ def search(
         missing_required.append("bm25_index")
     if vectors is None:
         missing_required.append("vector_index")
+    elif len(vectors) == 0:
+        missing_required.append("vector_index_empty")
     if bridge is None:
         missing_required.append("overlap_bridge")
     if embed_query is None:
@@ -154,6 +172,7 @@ def search(
     assert embed_query is not None
 
     queries = request.all_queries()
+    valid_anchor_ids = {chunk.anchor_id for chunk in chunks}
     retrieval_trace: list[dict[str, Any]] = []
     per_query_rankings: list[list[int]] = []
     graph_fused = False
@@ -161,12 +180,17 @@ def search(
         channel_counts: dict[str, int] = {}
         # Required base channels.  Both rankings are computed before any
         # optional graph signal is considered.
-        hits = bm25.search(query, k=request.candidate_limit)
+        hits = bm25.search(query, k=request.candidate_limit, candidates=valid_anchor_ids)
         bm25_rank = _ranking_ids(hits)
         channel_counts["bm25"] = len(bm25_rank)
+        query_vector = tuple(embed_query(query))
+        if not any(component != 0 for component in query_vector):
+            raise RetrievalConfigurationError(["query_embedding_zero"])
         vector_rank = EmbeddingChannel(index=vectors, bridge=bridge).rank(
-            embed_query(query), k=request.candidate_limit
+            query_vector, k=request.candidate_limit, candidates=valid_anchor_ids
         )
+        if not vector_rank:
+            raise RetrievalConfigurationError(["vector_projection_no_usable_anchors"])
         channel_counts["vector"] = len(vector_rank)
         base_fused = bm25_vector_rrf(
             bm25_rank, vector_rank, k=request.candidate_limit, rrf_k=RANKING_K
@@ -203,18 +227,32 @@ def search(
                 "stage": "query_recall",
                 "query": query,
                 "channels": dict(channel_counts),
+                # Deterministic diagnostics for retrieval-quality gates. These
+                # are ranks/IDs only; no gold labels or model scores leak into
+                # the service response.
+                "channel_top_ids": {
+                    "bm25": list(bm25_rank),
+                    "vector": list(vector_rank),
+                    "graph": list(graph_rank or []),
+                },
                 "channel_presence": {
                     "bm25": True,
                     "vector": True,
                     "graph": graph_rank is not None,
                 },
                 "candidate_count": len(fused),
+                "fused_candidate_ids": list(fused),
                 "base_fusion_count": len(base_fused),
                 "fusion_policy": fusion_policy,
                 "rrf_k": RANKING_K,
             }
         )
 
+    facet_candidate_ids = {
+        query: {str(anchor_id) for anchor_id in ranking}
+        for query, ranking in zip(queries, per_query_rankings, strict=True)
+    }
+    facet_attribution_basis = "per_query_bm25_vector_rrf_candidates"
     facet_reserve_ids: list[int] = []
     if len(per_query_rankings) == 1:
         candidate_ids: list[int] = list(per_query_rankings[0])
@@ -246,9 +284,9 @@ def search(
                 if added >= 2:
                     break
         # Insert reserves near the front of the selector ranking. Their RRF
-        # scores remain untouched; this only prevents a coverage-protected
-        # facet from receiving a low retrieval_rank that makes it impossible
-        # for the budgeted joint selector to consider.
+        # scores remain untouched; this only prevents a facet-specific passage
+        # from receiving a low retrieval_rank that makes it impossible for the
+        # budgeted joint selector to consider.
         reserve_slot = min(len(candidate_ids), max(1, request.k // 3))
         candidate_ids = (
             candidate_ids[:reserve_slot]
@@ -283,6 +321,48 @@ def search(
         source_roles=source_roles,
         facet_reserve_ids=frozenset(facet_reserve_ids),
     )
+    if request.fragment_threshold_tokens is not None:
+        chunks_by_id = {int(chunk.anchor_id): chunk for chunk in chunks}
+        candidates = fragment_long_candidates(
+            candidates,
+            chunks_by_id=chunks_by_id,
+            threshold_tokens=request.fragment_threshold_tokens,
+            max_fragment_tokens=request.fragment_max_tokens,
+        )
+        fragment_bm25 = Bm25Index.build(
+            (index, candidate.source_id, candidate.text)
+            for index, candidate in enumerate(candidates)
+        )
+        fragment_rankings = [list(range(len(candidates)))]
+        facet_fragment_ids: dict[str, set[str]] = {}
+        for query in queries:
+            ranking = [
+                int(hit.chunk_id)
+                for hit in fragment_bm25.search(query, k=len(candidates))
+            ]
+            fragment_rankings.append(ranking)
+            facet_fragment_ids[query] = {candidates[index].id for index in ranking}
+        fragment_order = [
+            _coerce_chunk_id(value)
+            for value in top_k(
+                reciprocal_rank_fusion(fragment_rankings, k=RANKING_K),
+                len(candidates),
+            )
+        ]
+        candidates = [candidates[index] for index in fragment_order]
+        facet_candidate_ids = facet_fragment_ids
+        facet_attribution_basis = "per_query_fragment_bm25_candidates"
+        retrieval_trace.append(
+            {
+                "stage": "fragment_candidate_rerank",
+                "fragment_threshold_tokens": request.fragment_threshold_tokens,
+                "fragment_max_tokens": request.fragment_max_tokens,
+                "input_anchor_candidate_count": len(candidate_ids),
+                "fragment_candidate_count": len(candidates),
+                "fusion_policy": "retrieved_anchor_rrf_order+facet_bm25_rrf",
+                "rrf_k": RANKING_K,
+            }
+        )
     config = JointSelectionConfig(
         k=request.k,
         token_budget=request.token_budget,
@@ -305,27 +385,47 @@ def search(
         token_budget=request.token_budget,
         count_tokens=count_tokens,
     )
+    facet_evidence_indices = {
+        query: [
+            item.index
+            for item in package.items
+            if (item.fragment_id or item.anchor_id) in candidate_keys
+        ]
+        for query, candidate_keys in facet_candidate_ids.items()
+    }
     coverage = _coverage(
         queries=queries,
-        items=package.items,
+        facet_evidence_indices=facet_evidence_indices,
         missing_roles=tuple(sorted(role.value for role in selection.missing_roles)),
         incomplete_reasons=selection.incomplete_reasons,
         comparison_missing=tuple(f"{group}/{side}" for group, side in selection.comparison.missing),
     )
+    retrieval_trace.append(
+        {
+            "stage": "facet_evidence_attribution",
+            "basis": facet_attribution_basis,
+            "definition": "selected evidence item was ranked for this query facet",
+            "facet_evidence_indices": facet_evidence_indices,
+        }
+    )
     trace = tuple(retrieval_trace + [dict(step) for step in package.trace])
+    budget = {
+        **package.budget,
+        "required_roles": sorted(role.value for role in request.required_roles),
+    }
     payload = {
-        "schema_version": "pace-kb-v1",
+        "schema_version": SCHEMA_VERSION,
         "question": request.question,
         "items": [item.as_dict() for item in package.items],
         "coverage": coverage.as_dict(),
-        "budget": dict(package.budget),
+        "budget": budget,
         "trace": [dict(step) for step in trace],
     }
     return SearchResponse(
         question=request.question,
         items=package.items,
         coverage=coverage,
-        budget=package.budget,
+        budget=budget,
         trace=trace,
         fingerprint=_sha256_payload(payload),
         evidence_block=package.evidence_block,

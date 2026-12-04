@@ -54,7 +54,7 @@ class VersionPostcheck:
 
     @property
     def requires_review(self) -> bool:
-        return self.status in {"stale_only", "current_unavailable"}
+        return self.status in {"stale_only", "current_unavailable", "mixed_comparison"}
 
     @property
     def is_stale_only(self) -> bool:
@@ -92,15 +92,15 @@ def _target_matches(target: Mapping[str, Any], item: Mapping[str, Any]) -> bool:
     source = target.get("target_source_id")
     if scope == "whole_source":
         return source is not None and str(item.get("source_id")) == str(source)
+    if scope != "clause":
+        return False
+    if source is not None and str(item.get("source_id")) != str(source):
+        return False
     anchor = target.get("target_anchor_id")
     if anchor is not None:
         return str(item.get("anchor_id")) == str(anchor)
-    if source is not None and str(item.get("source_id")) != str(source):
-        return False
     clause = target.get("target_clause")
-    if clause is not None:
-        return str(item.get("clause_id")) == str(clause)
-    return source is not None
+    return source is not None and clause is not None and str(item.get("clause_id")) == str(clause)
 
 
 def version_postcheck(
@@ -130,6 +130,7 @@ def version_postcheck(
     missing: list[str] = []
     notes: list[str] = []
     unknown_versions = 0
+    uncited_replacement = False
 
     for index in cited:
         item = items[index]
@@ -142,6 +143,7 @@ def version_postcheck(
             continue
         target = _supersession_of(item)
         if target is None:
+            unknown_versions += 1
             notes.append(f"[E{index}] 版本状态为 {status} 但缺少显式替代目标")
             continue
         superseded.append(
@@ -162,6 +164,8 @@ def version_postcheck(
             missing.append(f"E{index}")
             notes.append(f"[E{index}] 替代项不在证据包内(包内不可得)")
             continue
+        if not any(int(other["index"]) in cited_set for other in matches):
+            uncited_replacement = True
         for other in matches:
             available.append(f"E{other['index']}")
             if int(other["index"]) in cited_set:
@@ -169,12 +173,12 @@ def version_postcheck(
             else:
                 notes.append(f"[E{other['index']}] 替代项在包内但答案未引用")
 
-    if superseded and replaced_cited:
-        status_out = "mixed_comparison"
-    elif superseded and missing:
+    if missing:
         status_out = "current_unavailable"
-    elif superseded:
+    elif uncited_replacement:
         status_out = "stale_only"
+    elif superseded:
+        status_out = "mixed_comparison"
     elif unknown_versions:
         status_out = "unknown_relations"
     else:

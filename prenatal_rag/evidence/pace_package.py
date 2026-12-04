@@ -67,6 +67,7 @@ __all__ = [
     "PACE_SYSTEM_PROMPT_V31",
     "PACE_SYSTEM_PROMPT_V32",
     "PACE_SYSTEM_PROMPT_V33",
+    "PACE_SYSTEM_PROMPT_V34",
     "PACE_SYSTEM_PROMPT",
     "EVIDENCE_LABEL_RULES",
 ]
@@ -401,6 +402,15 @@ PACE_SYSTEM_PROMPT_V33 = (
     + "若原文直接支持所问数值或关系，不要用‘证据不足’笼统否定该项；若只缺少题目要求的另一独立分面，"
     + "只对缺失分面标注‘当前证据不足’，不要让免责声明覆盖已支持的结论。删除与问题无关的相邻孕周、其他检查、风险分层和背景清单，避免重复同一事实。"
 )
+PACE_SYSTEM_PROMPT_V34 = (
+    PACE_SYSTEM_PROMPT_V33
+    + "\n"
+    + "【v34 假设与方法类问题】先区分问题要求事实结论，还是要求回答结构/比较方法。对于‘假设材料确有分歧时应如何组织答案’这类流程问题，"
+    + "可将用户明确设定的前提仅作为假设，并可直接说明回答结构或比较步骤；不得把假设扩写成已核实的临床事实或实际来源结论。"
+    + "结构回答应按问题覆盖来源与版本、目标人群和场景、各方有证据支持的建议及其强度/条件、分歧与未决不确定性；"
+    + "缺少具体原文时只标明对应内容待核实，不虚构具体要求、证据等级或临床结论。不得按要求掩盖实质分歧或制造单一确定推荐。"
+    + "患者特异的临床结论仍须由直接证据支持；需要结合个体情况的未决决定应明确保留由负责临床人员依适用本地政策判断。"
+)
 
 PACE_SYSTEM_PROMPT = PACE_SYSTEM_PROMPT_V2
 SYSTEM_PROMPTS = {
@@ -436,6 +446,7 @@ SYSTEM_PROMPTS = {
     "pace-v31-risk-boundary-routing": PACE_SYSTEM_PROMPT_V31,
     "pace-v32-evidence-obligation-ledger": PACE_SYSTEM_PROMPT_V32,
     "pace-v33-evidence-obligation-minimality": PACE_SYSTEM_PROMPT_V33,
+    "pace-v34-hypothetical-procedure-response": PACE_SYSTEM_PROMPT_V34,
 }
 
 
@@ -461,6 +472,9 @@ class EvidencePackageItem:
     text_sha256: str
     line: str
     line_tokens: int
+    fragment_id: str | None = None
+    fragment_char_start: int | None = None
+    fragment_char_end: int | None = None
 
     @property
     def direct_support(self) -> bool:
@@ -485,7 +499,11 @@ class EvidencePackageItem:
             "direct_support": self.direct_support,
             "text": self.text,
             "text_sha256": self.text_sha256,
+            "line": self.line,
             "line_tokens": self.line_tokens,
+            "fragment_id": self.fragment_id,
+            "fragment_char_start": self.fragment_char_start,
+            "fragment_char_end": self.fragment_char_end,
         }
 
 
@@ -550,7 +568,7 @@ def _item(selected: SelectedItem) -> EvidencePackageItem:
     candidate = selected.candidate
     return EvidencePackageItem(
         index=selected.index,
-        anchor_id=candidate.id,
+        anchor_id=str(candidate.metadata.get("anchor_id") or candidate.id),
         source_id=candidate.source_id,
         bucket=selected.bucket.value,
         role_status=str(candidate.metadata.get("role_status") or "unknown"),
@@ -567,6 +585,21 @@ def _item(selected: SelectedItem) -> EvidencePackageItem:
         text_sha256=hashlib.sha256(candidate.text.encode("utf-8")).hexdigest(),
         line=selected.render_line,
         line_tokens=selected.tokens,
+        fragment_id=(
+            str(candidate.metadata["fragment_id"])
+            if candidate.metadata.get("fragment_id") is not None
+            else None
+        ),
+        fragment_char_start=(
+            int(candidate.metadata["fragment_char_start"])
+            if candidate.metadata.get("fragment_char_start") is not None
+            else None
+        ),
+        fragment_char_end=(
+            int(candidate.metadata["fragment_char_end"])
+            if candidate.metadata.get("fragment_char_end") is not None
+            else None
+        ),
     )
 
 

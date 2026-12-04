@@ -95,6 +95,8 @@ class VectorIndex:
             raise ValueError(
                 f"向量总长 {len(flat)} 与 {len(keys)}×{dimensions} 不符"
             )
+        if not all(math.isfinite(component) for component in flat):
+            raise ValueError("索引向量必须全部为有限数值")
         self._keys = keys
         self._dimensions = dimensions
         self._flat = flat
@@ -151,6 +153,8 @@ class VectorIndex:
             raise ValueError(
                 f"查询维度 {len(prepared)} 与索引维度 {self._dimensions} 不等"
             )
+        if not all(math.isfinite(component) for component in prepared):
+            raise ValueError("查询向量必须全部为有限数值")
         return prepared
 
     def _similarity(
@@ -164,6 +168,10 @@ class VectorIndex:
     def vector(self, key: str) -> tuple[float, ...]:
         """返回该 chunk 的向量；未知键抛 ``KeyError``。"""
         return tuple(self._row(self._positions[key]))
+
+    def has_direction(self, key: str) -> bool:
+        """Zero vectors have no cosine direction and cannot support retrieval."""
+        return self._norms[self._positions[key]] > 0.0
 
     def cosine(self, key: str, query: Sequence[float]) -> float:
         """返回该 chunk 与查询向量的余弦相似度。

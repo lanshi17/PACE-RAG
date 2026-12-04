@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import json
 import asyncio
-from dataclasses import dataclass
 from unittest.mock import patch
 
 import pytest
@@ -30,7 +29,6 @@ from reme_pace_adapter.pipeline import (
     _answer_contract,
 )
 from prenatal_rag.evidence_store import EvidenceStore
-from prenatal_rag.evidence.selection import EvidenceRole
 
 
 class FakeBackend:
@@ -513,6 +511,10 @@ def test_pipeline_degrades_without_failing_when_facet_search_errors() -> None:
     assert result.context.ordered_fragments
     assert result.uncovered_facets
     assert "证据不足" in result.answer_contract
+    assert all(
+        f"当前证据不足（未覆盖分面）：{facet}" in result.answer_contract
+        for facet in result.uncovered_facets
+    )
 
 
 def test_pipeline_marks_empty_native_reme_search_as_degraded() -> None:
@@ -894,6 +896,10 @@ def test_pipeline_exposes_missing_named_source_as_uncovered_facet() -> None:
     assert result.uncovered_facets
     assert any("Chinese" in facet for facet in result.uncovered_facets)
     assert "证据不足" in result.answer_contract
+    assert all(
+        f"当前证据不足（未覆盖分面）：{facet}" in result.answer_contract
+        for facet in result.uncovered_facets
+    )
     coverage_trace = next(item for item in result.trace if item.get("stage") == "facet_coverage")
     assert coverage_trace["uncovered_facets"] == list(result.uncovered_facets)
 
@@ -915,7 +921,10 @@ def test_answer_gate_allows_facet_specific_abstention_when_no_candidate_exists()
         source_manifest={20: "ISUOG-11-14w-2023"},
     ).run(question)
 
-    answer = "关于 ISUOG 和 Chinese guidelines 的差异，当前证据不足，无法由当前片段确定。"
+    answer = "\n".join(
+        f"证据缺口（未覆盖分面）：{facet}"
+        for facet in result.uncovered_facets
+    )
     audit = result.audit_answer(answer)
     assert audit["status"] == "uncovered_facets_acknowledged"
     assert audit["unacknowledged_missing_facets"] == []
@@ -937,12 +946,14 @@ def test_answer_gate_rejects_generic_abstention_without_naming_missing_facet() -
         source_manifest={20: "ISUOG-11-14w-2023"},
     ).run(question)
 
-    audit = result.audit_answer("当前证据不足。")
+    audit = result.audit_answer(
+        "Evidence is insufficient for ISUOG and Chinese guidelines' minimum requirements."
+    )
     assert audit["status"] == "no_citations"
     assert audit["unacknowledged_missing_facets"]
 
 
-def test_extractive_fallback_is_citation_complete_and_strict_publishable() -> None:
+def test_extractive_fallback_passes_local_citation_audit() -> None:
     question = "What does minimum examination include?"
     result = ReMePlusPipeline(
         FakeBackend({question: [hit("digest/anchors/20.md", "# Evidence 20\n\nMinimum examination includes the fetal head.")]}),
@@ -955,6 +966,9 @@ def test_extractive_fallback_is_citation_complete_and_strict_publishable() -> No
     assert "fetal head" in answer
     finalized = result.finalize_answer(answer, strict=True)
     assert finalized["accepted"] is True
+    assert finalized["local_audit_accepted"] is True
+    assert finalized["publication_ready"] is False
+    assert finalized["pace_verification"] == "not_performed"
 
 
 def test_extractive_fallback_keeps_a_larger_bounded_sentence_budget() -> None:
@@ -1093,10 +1107,11 @@ def test_answer_gate_accepts_cited_supported_facet_and_named_gap_for_uncovered_f
         ),
         config=ReMePlusPipelineConfig(search_limit=2, context_budget=512, facet_search=False),
     ).run(question)
-    answer = (
-        "Minimum examination includes the fetal head [E1]. "
-        "For action after abnormal findings, 当前证据不足。"
+    gap_lines = "\n".join(
+        f"当前证据不足（未覆盖分面）：{facet}"
+        for facet in result.uncovered_facets
     )
+    answer = "Minimum examination includes the fetal head [E1].\n" + gap_lines
 
     audit = result.audit_answer(answer)
     assert audit["status"] == "citation_routing_complete_with_uncovered"

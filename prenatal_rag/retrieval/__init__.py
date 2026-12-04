@@ -8,6 +8,7 @@ from prenatal_rag.retrieval.graph import LightRagChunkGraph
 from prenatal_rag.retrieval.pipeline import (
     EmbeddingChannel,
     GraphChannel,
+    bm25_vector_rrf,
     condition_seed_anchors,
     parallel_recall,
 )
@@ -18,6 +19,7 @@ __all__ = [
     "Bm25Index",
     "EmbeddingChannel",
     "GraphChannel",
+    "bm25_vector_rrf",
     "LightRagChunkGraph",
     "OverlapBridge",
     "RANKING_K",

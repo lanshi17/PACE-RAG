@@ -12,6 +12,7 @@ from prenatal_rag.evidence.joint_selection import (
     objective_value,
     select_joint,
 )
+from prenatal_rag.evidence.obligation_ledger import build_obligation_ledger
 from prenatal_rag.evidence.selection import (
     EvidenceBucket,
     EvidenceCandidate,
@@ -44,4 +45,5 @@ __all__ = [
     "select_evidence",
     "select_joint",
     "verify_version_citations",
+    "build_obligation_ledger",
 ]

@@ -22,9 +22,20 @@ from prenatal_rag.evidence.joint_selection import ComparisonRequirement
 from prenatal_rag.evidence.pace_package import EvidencePackageItem
 from prenatal_rag.evidence.selection import EvidenceRole
 
-SCHEMA_VERSION = "pace-kb-v1"
+# v2 defines facet coverage through query-to-selected-evidence attribution;
+# v1 used lexical overlap and could report unrelated shared terms as coverage.
+SCHEMA_VERSION = "pace-kb-v2"
 DEFAULT_REQUIRED_ROLES = frozenset({EvidenceRole.GUIDELINE})
-DEFAULT_CHANNELS = ("bm25", "graph", "vector")
+# Production retrieval is deliberately a two-channel contract.  Graph is an
+# optional third signal, but it can never stand in for either required base
+# channel.
+DEFAULT_CHANNELS = ("bm25", "vector")
+# The frozen gold-aware depth sweep found that a compact fused pool gives the
+# selector better claim coverage than a broad pool (top-8 vs top-32 per
+# channel) while preserving the mandatory two-channel RRF contract.  Callers
+# can still request a wider pool explicitly for a deliberate recall-first
+# workflow.
+DEFAULT_CANDIDATE_LIMIT = 8
 
 
 def _validate_positive(value: int, name: str) -> None:
@@ -53,6 +64,21 @@ def item_from_dict(payload: Mapping[str, Any]) -> EvidencePackageItem:
         text_sha256=str(payload.get("text_sha256") or ""),
         line=str(payload.get("line") or ""),
         line_tokens=int(payload.get("line_tokens") or 0),
+        fragment_id=(
+            str(payload["fragment_id"])
+            if payload.get("fragment_id") is not None
+            else None
+        ),
+        fragment_char_start=(
+            int(payload["fragment_char_start"])
+            if payload.get("fragment_char_start") is not None
+            else None
+        ),
+        fragment_char_end=(
+            int(payload["fragment_char_end"])
+            if payload.get("fragment_char_end") is not None
+            else None
+        ),
     )
 
 
@@ -65,12 +91,14 @@ class SearchRequest:
     conditions: QueryConditions = field(default_factory=QueryConditions)
     k: int = 16
     token_budget: int = 8192
-    candidate_limit: int = 32
+    candidate_limit: int = DEFAULT_CANDIDATE_LIMIT
     channels: tuple[str, ...] = DEFAULT_CHANNELS
     as_of_year: int | None = None
     required_roles: frozenset[EvidenceRole] = DEFAULT_REQUIRED_ROLES
     comparison_intent: bool = False
     comparison: ComparisonRequirement | None = None
+    fragment_threshold_tokens: int | None = None
+    fragment_max_tokens: int = 600
 
     def __post_init__(self) -> None:
         if not str(self.question).strip():
@@ -78,11 +106,20 @@ class SearchRequest:
         _validate_positive(self.k, "k")
         _validate_positive(self.token_budget, "token_budget")
         _validate_positive(self.candidate_limit, "candidate_limit")
+        if self.fragment_threshold_tokens is not None:
+            _validate_positive(self.fragment_threshold_tokens, "fragment_threshold_tokens")
+        _validate_positive(self.fragment_max_tokens, "fragment_max_tokens")
         unknown = set(self.channels) - {"bm25", "graph", "vector"}
         if unknown:
             raise ValueError(f"unknown channels: {sorted(unknown)}")
         if not self.channels:
             raise ValueError("channels must not be empty")
+        missing = {"bm25", "vector"} - set(self.channels)
+        if missing:
+            raise ValueError(
+                "production retrieval requires BM25 + vector channels; "
+                f"missing {sorted(missing)}"
+            )
         if any(not str(query).strip() for query in self.queries):
             raise ValueError("queries must not contain empty strings")
 
@@ -118,12 +155,19 @@ class SearchRequest:
             "required_roles": sorted(role.value for role in self.required_roles),
             "comparison_intent": self.comparison_intent,
             "comparison": self.comparison.as_dict() if self.comparison else None,
+            "fragment_threshold_tokens": self.fragment_threshold_tokens,
+            "fragment_max_tokens": self.fragment_max_tokens,
         }
 
 
 @dataclass(frozen=True)
 class Coverage:
-    """Facet/role/comparison coverage reported by the KB."""
+    """Facet retrieval, role and comparison coverage reported by the KB.
+
+    Facet coverage means at least one selected evidence item was retrieved for
+    that query facet. It does not claim that the item semantically entails an
+    answer claim; claim support is checked separately.
+    """
 
     facets: tuple[str, ...]
     uncovered_facets: tuple[str, ...] = ()
@@ -180,6 +224,8 @@ class VerifyRequest:
     def __post_init__(self) -> None:
         if not str(self.answer).strip():
             raise ValueError("answer must not be empty")
+        if type(self.safety_required) is not bool:
+            raise ValueError("safety_required must be a boolean")
 
 
 @dataclass(frozen=True)
@@ -191,6 +237,7 @@ class VerifyResponse:
     safety: Mapping[str, Any]
     publishable: bool
     semantic_support: str = "unverified"
+    claim_binding: Mapping[str, Any] = field(default_factory=dict)
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -199,6 +246,7 @@ class VerifyResponse:
             "safety": dict(self.safety),
             "publishable": self.publishable,
             "semantic_support": self.semantic_support,
+            "claim_binding": dict(self.claim_binding),
         }
 
 
@@ -232,6 +280,7 @@ __all__ = [
     "SCHEMA_VERSION",
     "DEFAULT_REQUIRED_ROLES",
     "DEFAULT_CHANNELS",
+    "DEFAULT_CANDIDATE_LIMIT",
     "item_from_dict",
     "SearchRequest",
     "Coverage",

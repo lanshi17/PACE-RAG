@@ -11,9 +11,10 @@
   再经同一个桥映回锚点空间（第三路召回，批次十一）；
 - :func:`condition_seed_anchors`：从查询条件三值分类里取"非明确不适用"
   的锚点作种子（空查询返回全量）；
-- :func:`parallel_recall`：把 BM25、图通道、（可选）向量通道的锚点排名
-  交给 RRF 合并并截断。禁止把不同通道的分数直接相加——只合并顺序
-  （见 rrf 模块文档）。
+- :func:`bm25_vector_rrf`：生产入口，固定把 BM25 与向量锚点排名交给
+  RRF 合并并截断；缺少任一路由由 service 层 fail-closed。
+- :func:`parallel_recall`：保留给旧版离线探针的通用多通道 RRF 原语。
+  禁止把不同通道的分数直接相加——只合并顺序（见 rrf 模块文档）。
 """
 
 from __future__ import annotations
@@ -26,7 +27,7 @@ from prenatal_rag.conditions.filter import QueryConditions, classify
 from prenatal_rag.evidence_store.store import EvidenceStore
 from prenatal_rag.retrieval.bridge import OverlapBridge
 from prenatal_rag.retrieval.graph import LightRagChunkGraph
-from prenatal_rag.retrieval.rrf import reciprocal_rank_fusion, top_k
+from prenatal_rag.retrieval.rrf import RANKING_K, reciprocal_rank_fusion, top_k
 from prenatal_rag.retrieval.vectors import VectorIndex
 
 
@@ -93,7 +94,7 @@ class EmbeddingChannel:
 
     与 :class:`GraphChannel` 共用同一个 :class:`OverlapBridge`：向量只在
     投影 chunk 空间排序，回映到真值层锚点后才有候选；无映射的 chunk 键
-    跳过，同一锚点只保留首次（向量排名最高）出现。
+    跳过，零向量无余弦方向也跳过，同一锚点只保留首次（向量排名最高）出现。
     """
 
     index: VectorIndex
@@ -117,6 +118,8 @@ class EmbeddingChannel:
         ranking: list[int] = []
         seen_anchors: set[int] = set()
         for chunk_key in self.index.rank(query_vector):
+            if not self.index.has_direction(chunk_key):
+                continue
             anchor_id = self.bridge.chunk_to_anchor(chunk_key)
             if anchor_id is None or anchor_id in seen_anchors:
                 continue
@@ -161,9 +164,34 @@ def parallel_recall(
     return top_k(reciprocal_rank_fusion(rankings), k)
 
 
+def bm25_vector_rrf(
+    bm25_ranking: Sequence[Hashable],
+    vector_ranking: Sequence[Hashable],
+    *,
+    k: int,
+    rrf_k: int = RANKING_K,
+) -> list[Hashable]:
+    """Fuse exactly the BM25 and vector rankings with RRF.
+
+    This is the production retrieval primitive.  The two arguments are
+    intentionally required (rather than optional) so callers cannot silently
+    fall back to a single retriever when one channel is unavailable.  Empty
+    *results* are valid (a query may have no lexical hit), while an unavailable
+    channel must be rejected by the service boundary before this function is
+    called.
+    """
+    if not isinstance(rrf_k, int) or rrf_k <= 0:
+        raise ValueError(f"RRF 常数 k 必须为正，实际 {rrf_k}")
+    return top_k(
+        reciprocal_rank_fusion([list(bm25_ranking), list(vector_ranking)], k=rrf_k),
+        k,
+    )
+
+
 __all__ = [
     "EmbeddingChannel",
     "GraphChannel",
+    "bm25_vector_rrf",
     "condition_seed_anchors",
     "parallel_recall",
 ]

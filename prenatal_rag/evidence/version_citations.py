@@ -25,14 +25,12 @@ PACE §7 版本时态的第三层。检索与选择层已保证被替代版本�
 
 from __future__ import annotations
 
-import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from enum import Enum
 
+from prenatal_rag.citation_syntax import extract_citations
 from prenatal_rag.evidence.supersession import SupersessionGraph
-
-_CITATION_RE = re.compile(r"\[E(\d+)\]")
 
 
 class VersionCitationStatus(str, Enum):
@@ -63,14 +61,7 @@ class VersionCitationReport:
 
 def _cited_indices(answer: str) -> list[int]:
     """按出现顺序返回答案中不重复的 ``[E{i}]`` 下标。"""
-    seen: set[int] = set()
-    out: list[int] = []
-    for match in _CITATION_RE.finditer(answer):
-        index = int(match.group(1))
-        if index not in seen:
-            seen.add(index)
-            out.append(index)
-    return out
+    return list(extract_citations(answer))
 
 
 def _dedup(values: list[str]) -> tuple[str, ...]:

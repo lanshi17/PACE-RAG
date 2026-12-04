@@ -45,6 +45,15 @@ class TestVerifyVersionCitations:
         assert report.current_cited == ("a2023",)
         assert report.missing_current == ()
 
+    def test_compound_citation_tracks_old_and_current_versions(self) -> None:
+        g = SupersessionGraph(_CHAIN, years=_YEARS)
+        report = verify_version_citations(
+            "结论见 [E1,E2]。", _ctx("a2006", "a2023"), g
+        )
+        assert report.status is VersionCitationStatus.CONSISTENT
+        assert report.cited_sources == ("a2006", "a2023")
+        assert report.current_cited == ("a2023",)
+
     def test_stale_only_when_current_available(self) -> None:
         g = SupersessionGraph(_CHAIN, years=_YEARS)
         report = verify_version_citations("依据 [E1]。", _ctx("a2006", "a2023"), g)

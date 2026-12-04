@@ -1,7 +1,7 @@
-"""ReMe+ evidence architecture: ReMe retrieval with PACE-grade evidence gates.
+"""ReMe+ context-window optimization over PACE evidence.
 
-ReMe remains the candidate-pool and durable-memory layer. This module adds a
-deterministic answer-time evidence layer:
+PACE owns retrieval and evidence truth. This module adds a deterministic
+answer-time context layer:
 
 1. split the user question into independent facets;
 2. fuse facet-specific fragment rankings with RRF;
@@ -32,6 +32,7 @@ from prenatal_rag.evidence.joint_selection import (
 )
 from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.retrieval.bm25 import Bm25Index
+from reme_pace_adapter.coverage_ack import facet_gap_acknowledgement
 
 __all__ = [
     "RemePlusConfig",
@@ -127,7 +128,7 @@ class RemePlusConfig:
 
 @dataclass(frozen=True)
 class RemePlusFragment:
-    """A fragment returned by ReMe or a ReMe-compatible memory search."""
+    """An anchored fragment supplied by a KB or context provider."""
 
     id: str
     text: str
@@ -163,7 +164,7 @@ class RemePlusResult:
 
 @dataclass(frozen=True)
 class RemePlusContext:
-    """ReMe-preserving context ranked for question facets without dropping evidence."""
+    """Bounded generation context ranked for question facets."""
 
     question: str
     facets: tuple[str, ...]
@@ -299,6 +300,27 @@ def plan_search_facets(question: str) -> tuple[str, ...]:
             "nuchal translucency NT thickness same transabdominal scan "
             "11 14 weeks corresponding fetal CRL 45 84 mm standardized "
             "measurement midsagittal neutral position repeat scan"
+        )
+        if _facet_key(probe) not in {_facet_key(item) for item in answer_facets}:
+            answer_facets = tuple(answer_facets) + (probe,)
+    numeric_nt_value = re.search(
+        r"\bnt\s*(?:=|:)?\s*(\d+(?:\.\d+)?)\s*mm\b", normalized
+    )
+    nt_follow_up = any(
+        marker in normalized
+        for marker in (
+            "next step",
+            "what should be done",
+            "workflow",
+            "further assessment",
+            "进一步",
+            "下一步",
+        )
+    )
+    if numeric_nt_value and nt_follow_up and float(numeric_nt_value.group(1)) >= 3.5:
+        probe = (
+            "increased nuchal translucency 3.5 mm fetal echocardiography "
+            "indication cardiac evaluation referral"
         )
         if _facet_key(probe) not in {_facet_key(item) for item in answer_facets}:
             answer_facets = tuple(answer_facets) + (probe,)
@@ -833,10 +855,15 @@ def build_answer_contract(result: RemePlusResult) -> str:
             "No selected passage has a lexical retrieval match for these question facets; verify evidence directly and if absent say the evidence is insufficient, without inference: "
             + " | ".join(result.uncovered_facets)
         )
+        lines.extend(
+            "Required final acknowledgement: "
+            + facet_gap_acknowledgement(facet, language="en")
+            for facet in result.uncovered_facets
+        )
     else:
         lines.append("Facet matches are retrieval cues only, not proof of support; verify every requested claim against the passage text before answering.")
     lines.append("Before drafting, check every facet exactly once and cite the passage that directly supports it:")
     lines.extend(_coverage_checklist(result.facets, result.facet_coverage, [item.id for item in result.selected]))
-    lines.append("A checklist entry is a routing hint only; if the passage does not state the requested fact, say the evidence is insufficient.")
+    lines.append("A checklist entry is a routing hint only; if the passage does not state the requested fact, say the evidence is insufficient and include the exact facet acknowledgement line required above.")
     lines.append("Do not merge adjacent fragments into a threshold, diagnosis, comparison, or clinical action unless the text states that relation directly.")
     return "\n".join(lines)

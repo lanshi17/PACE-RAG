@@ -153,3 +153,11 @@ def test_none_pool_means_no_filter() -> None:
 def test_empty_pool_returns_empty() -> None:
     index = _pool_index()
     assert index.search("nuchal translucency", k=3, candidates=set()) == []
+
+
+def test_source_scoped_index_is_compatible_with_full_store(tmp_path) -> None:
+    store = EvidenceStore(tmp_path / "store")
+    store.ingest_document("A", "SOURCE_ID: A\n\n## Page 1\n\nalpha", family_id="A")
+    store.ingest_document("B", "SOURCE_ID: B\n\n## Page 1\n\nbeta", family_id="B")
+    scoped = Bm25Index.from_store(store, source_id="A")
+    assert scoped.is_compatible((c.anchor_id, c.source_id, c.text) for c in store.iter_chunks())

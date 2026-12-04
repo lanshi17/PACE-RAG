@@ -112,6 +112,12 @@ class TestEmbeddingChannel:
         channel = EmbeddingChannel(_index(), OverlapBridge({}))
         assert channel.rank([1.0, 0.0]) == []
 
+    def test_zero_vector_is_excluded_before_anchor_deduplication(self) -> None:
+        index = VectorIndex(["zero", "opposite"], [[0.0, 0.0], [-1.0, 0.0]])
+        channel = EmbeddingChannel(index, OverlapBridge({"zero": 1, "opposite": 1}))
+        assert channel.rank([1.0, 0.0]) == [1]
+        assert EmbeddingChannel(index, OverlapBridge({"zero": 1})).rank([1.0, 0.0]) == []
+
     def test_dimension_mismatch_raises(self) -> None:
         channel = EmbeddingChannel(_index(), _bridge())
         with pytest.raises(ValueError, match="查询维度"):

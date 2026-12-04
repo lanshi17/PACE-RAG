@@ -12,6 +12,11 @@ from reme_pace_adapter.client import (
     InProcessPaceKbClient,
     PaceKbClient,
 )
+from reme_pace_adapter.context import (
+    ContextWindowOptimizer,
+    ContextWindowRequest,
+    ReMeContextOptimizer,
+)
 from reme_pace_adapter.facets import (
     RemePlusConfig,
     RemePlusContext,
@@ -25,6 +30,13 @@ from reme_pace_adapter.facets import (
     select_reme_plus,
 )
 from reme_pace_adapter.gate import PaceGateError, PublicationDecision, verify_and_decide
+from reme_pace_adapter.history_archive import HistoryArchiveError, SQLiteHistoryArchive
+from reme_pace_adapter.history_compaction import (
+    ReMeCompactionError,
+    compact_history,
+    create_reme_compaction_step,
+    protected_user_message,
+)
 from reme_pace_adapter.pipeline import (
     AnswerGateError,
     EvidenceStoreBackend,
@@ -43,13 +55,24 @@ from reme_pace_adapter.pipeline import (
     normalize_reme_traverse_response,
 )
 from reme_pace_adapter.prompt import DEFAULT_SYSTEM_PROMPT, generation_messages
-from reme_pace_adapter.qa import QaResult, run_qa
+from reme_pace_adapter.qa import (
+    HistoryQaResult,
+    QaResult,
+    create_answer_workflow,
+    create_local_experiment_workflow,
+    run_qa,
+    run_qa_local_experiment,
+    run_qa_with_reme,
+)
 from reme_pace_adapter.retrieval import PaceKbSearchBackend
 
 __all__ = [
     "PaceKbClient",
     "InProcessPaceKbClient",
     "HttpPaceKbClient",
+    "ContextWindowOptimizer",
+    "ContextWindowRequest",
+    "ReMeContextOptimizer",
     "PaceKbSearchBackend",
     "PaceGateError",
     "PublicationDecision",
@@ -57,7 +80,18 @@ __all__ = [
     "DEFAULT_SYSTEM_PROMPT",
     "generation_messages",
     "QaResult",
+    "HistoryQaResult",
+    "create_answer_workflow",
+    "create_local_experiment_workflow",
     "run_qa",
+    "run_qa_local_experiment",
+    "run_qa_with_reme",
+    "ReMeCompactionError",
+    "HistoryArchiveError",
+    "SQLiteHistoryArchive",
+    "compact_history",
+    "create_reme_compaction_step",
+    "protected_user_message",
     "RemePlusConfig",
     "RemePlusContext",
     "RemePlusFragment",

@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import math
 import re
 from collections.abc import Iterable
@@ -48,6 +49,7 @@ class Bm25Index:
         self._doc_len: list[int] = []
         self._avgdl: float = 0.0
         self._postings: dict[str, list[tuple[int, int]]] = {}
+        self._fingerprints: dict[int, tuple[str, str]] = {}
 
     @classmethod
     def build(
@@ -61,10 +63,15 @@ class Bm25Index:
         index = cls(k1=k1, b=b)
         seen: set[int] = set()
         total_len = 0
+        fingerprints: dict[int, tuple[str, str]] = {}
         for chunk_id, source_id, text in chunks:
             if chunk_id in seen:
                 raise ValueError(f"chunk_id 重复: {chunk_id}")
             seen.add(chunk_id)
+            fingerprints[int(chunk_id)] = (
+                str(source_id),
+                hashlib.sha256(str(text).encode("utf-8")).hexdigest(),
+            )
             tokens = tokenize(text)
             doc_idx = len(index._doc_ids)
             index._doc_ids.append((chunk_id, source_id))
@@ -77,7 +84,22 @@ class Bm25Index:
                 index._postings.setdefault(term, []).append((doc_idx, tf))
         if index._doc_ids:
             index._avgdl = total_len / len(index._doc_ids)
+        index._fingerprints = fingerprints
         return index
+
+    def is_compatible(self, chunks: Iterable[tuple[int, str, str]]) -> bool:
+        """Return whether indexed ids, sources and text still match the truth store."""
+        current = {
+            int(chunk_id): (
+                str(source_id),
+                hashlib.sha256(str(text).encode("utf-8")).hexdigest(),
+            )
+            for chunk_id, source_id, text in chunks
+        }
+        return all(
+            current.get(chunk_id) == fingerprint
+            for chunk_id, fingerprint in self._fingerprints.items()
+        )
 
     @classmethod
     def from_store(
@@ -103,7 +125,7 @@ class Bm25Index:
         query: str,
         k: int = 20,
         *,
-        candidates: set[str] | None = None,
+        candidates: set[int] | None = None,
     ) -> list[ScoredChunk]:
         """返回前 k 名；无命中词或空库返回空列表。
 

@@ -12,8 +12,9 @@ LightRAG 的 chunk 切分与真值层（EvidenceStore）的段落装箱不同，
 
 from __future__ import annotations
 
+import hashlib
 import re
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 
 from prenatal_rag.evidence_store.store import EvidenceStore
 from prenatal_rag.retrieval.bm25 import tokenize
@@ -43,9 +44,11 @@ class OverlapBridge:
         mapping: Mapping[str, int],
         *,
         jaccards: Mapping[str, float] | None = None,
+        anchor_fingerprints: Mapping[int, tuple[str, str]] | None = None,
     ) -> None:
         self._mapping = dict(mapping)
         self._jaccards = dict(jaccards or {})
+        self._anchor_fingerprints = dict(anchor_fingerprints or {})
         inverse: dict[int, list[str]] = {}
         for key, anchor_id in self._mapping.items():
             inverse.setdefault(anchor_id, []).append(key)
@@ -88,7 +91,52 @@ class OverlapBridge:
             if best_anchor is not None and best_jaccard >= min_jaccard:
                 mapping[key] = best_anchor
                 jaccards[key] = best_jaccard
-        return cls(mapping, jaccards=jaccards)
+        fingerprints = {
+            int(chunk.anchor_id): (
+                str(chunk.source_id),
+                hashlib.sha256(chunk.text.encode("utf-8")).hexdigest(),
+            )
+            for chunk in anchors
+        }
+        return cls(mapping, jaccards=jaccards, anchor_fingerprints=fingerprints)
+
+    def bind(self, store: EvidenceStore) -> "OverlapBridge":
+        """Bind an explicit mapping to the complete current truth-store snapshot."""
+        fingerprints = {
+            int(chunk.anchor_id): (
+                str(chunk.source_id),
+                hashlib.sha256(chunk.text.encode("utf-8")).hexdigest(),
+            )
+            for chunk in store.iter_chunks()
+        }
+        missing_anchors = sorted(set(self._mapping.values()) - set(fingerprints))
+        if missing_anchors:
+            raise ValueError(
+                f"bridge mapping references anchors missing from truth store: {missing_anchors}"
+            )
+        return OverlapBridge(
+            self._mapping,
+            jaccards=self._jaccards,
+            anchor_fingerprints=fingerprints,
+        )
+
+    def is_compatible(self, chunks: Iterable[tuple[int, str, str]]) -> bool:
+        """Return whether bridge-built source identities and text match the full truth store."""
+        if not self._anchor_fingerprints:
+            return True
+        current = {
+            int(anchor_id): (
+                str(source_id),
+                hashlib.sha256(str(text).encode("utf-8")).hexdigest(),
+            )
+            for anchor_id, source_id, text in chunks
+        }
+        return current == self._anchor_fingerprints
+
+    @property
+    def has_fingerprints(self) -> bool:
+        """Whether this bridge was built against a truth-store snapshot."""
+        return bool(self._anchor_fingerprints)
 
     def chunk_to_anchor(self, chunk_key: str) -> int | None:
         """返回投影 chunk 映射到的锚点 id；无映射返回 None。"""

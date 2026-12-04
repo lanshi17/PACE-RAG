@@ -67,6 +67,10 @@ class InProcessPaceKbClient:
     source_roles: RoleResolver | None = None
     count_tokens: Callable[[str], int] = count_text_tokens
 
+    def __post_init__(self) -> None:
+        if self.bridge is not None and not self.bridge.has_fingerprints:
+            self.bridge = self.bridge.bind(self.store)
+
     def search(self, request: SearchRequest) -> SearchResponse:
         return search(
             request,
@@ -166,12 +170,15 @@ class HttpPaceKbClient:
             "safety_required": request.safety_required,
         }
         response = self._post("/v1/verify", payload)
+        if type(response.get("publishable")) is not bool:
+            raise ValueError("PACE verify publishable must be a boolean")
         return VerifyResponse(
             citations=dict(response.get("citations") or {}),
             version=dict(response.get("version") or {}),
             safety=dict(response.get("safety") or {}),
-            publishable=bool(response.get("publishable")),
+            publishable=response["publishable"],
             semantic_support=str(response.get("semantic_support") or "unverified"),
+            claim_binding=dict(response.get("claim_binding") or {}),
         )
 
     def read(self, anchor_id: int) -> ReadResponse:

@@ -4,8 +4,8 @@
 span 锚点：
 
 - ``anchor_id`` 必须是数字锚点，且属于证据包里的 ``source_id``；
-- 锚点区间 ``[char_start, char_end)`` 落在加载的规范化文本内；
-- 证据包文本必须是该区间的切片；``text_sha256`` 与数据库记录一致。
+- 锚点区间 ``[char_start, char_end)`` 落在加载的规范化文本内，且完整锚点哈希与数据库一致；
+- 可选片段区间必须位于锚点内，证据包文本必须是该精确来源切片。
 
 任何不一致都显式抛 :class:`CitationMappingError`（fail-closed），不静默降级。
 答案侧状态明确区分：无引用、越界编号、映射失败、映射成功；语义支持一律
@@ -15,10 +15,11 @@ span 锚点：
 from __future__ import annotations
 
 import hashlib
-import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
+
+from prenatal_rag.citation_syntax import extract_citations
 
 from prenatal_rag.evidence.pace_package import EvidencePackageItem, PaceEvidencePackage
 
@@ -30,8 +31,6 @@ __all__ = [
     "validate_answer_citations",
     "CITATION_STATUSES",
 ]
-
-_CITATION_RE = re.compile(r"\[E(\d+)\]")
 
 CITATION_STATUSES = (
     "no_citations",
@@ -138,22 +137,44 @@ def build_citation_map(
                 f"[E{item.index}] 锚点 {anchor_id} 属于 {row['source_id']!r}，证据包记为 {item.source_id!r}"
             )
         text = source_cache.setdefault(item.source_id, store.load_text(item.source_id))
-        char_start, char_end = int(row["char_start"]), int(row["char_end"])
-        if not (0 <= char_start < char_end <= len(text)):
+        anchor_start, anchor_end = int(row["char_start"]), int(row["char_end"])
+        if not (0 <= anchor_start < anchor_end <= len(text)):
             raise CitationMappingError(
-                f"[E{item.index}] 锚点区间 [{char_start},{char_end}) 超出规范化文本长度 {len(text)}"
+                f"[E{item.index}] 锚点区间 [{anchor_start},{anchor_end}) 超出规范化文本长度 {len(text)}"
             )
+        anchor_text = text[anchor_start:anchor_end]
+        anchor_sha = hashlib.sha256(anchor_text.encode("utf-8")).hexdigest()
+        if anchor_sha != row["text_sha256"]:
+            raise CitationMappingError(
+                f"[E{item.index}] 锚点 {anchor_id} 的完整切片哈希与数据库记录不一致"
+            )
+        fragment_start = item.fragment_char_start
+        fragment_end = item.fragment_char_end
+        if (fragment_start is None) != (fragment_end is None):
+            raise CitationMappingError(
+                f"[E{item.index}] 片段起止偏移必须同时提供"
+            )
+        if fragment_start is None:
+            char_start, char_end = anchor_start, anchor_end
+        else:
+            assert fragment_end is not None
+            char_start, char_end = int(fragment_start), int(fragment_end)
+            if not (anchor_start <= char_start < char_end <= anchor_end):
+                raise CitationMappingError(
+                    f"[E{item.index}] 片段区间 [{char_start},{char_end}) 超出锚点 "
+                    f"[{anchor_start},{anchor_end})"
+                )
         span_text = text[char_start:char_end]
         if span_text != item.text:
             raise CitationMappingError(
-                f"[E{item.index}] 锚点 {anchor_id} 的切片与证据包文本不一致"
+                f"[E{item.index}] 锚点 {anchor_id} 的原文片段与证据包文本不一致"
                 f"（span={hashlib.sha256(span_text.encode()).hexdigest()[:12]},"
                 f" item={hashlib.sha256(item.text.encode()).hexdigest()[:12]}）"
             )
         span_sha = hashlib.sha256(span_text.encode("utf-8")).hexdigest()
-        if span_sha != row["text_sha256"]:
+        if span_sha != item.text_sha256:
             raise CitationMappingError(
-                f"[E{item.index}] 锚点 {anchor_id} 的切片哈希与数据库记录不一致"
+                f"[E{item.index}] 锚点 {anchor_id} 的片段哈希与证据包记录不一致"
             )
         document = None
         try:
@@ -183,13 +204,7 @@ def validate_answer_citations(
     citation_map: Mapping[int, CitationTarget] | None = None,
 ) -> CitationReport:
     """解析答案 ``[E#]`` 并核验编号范围与映射可用性。"""
-    indices: list[int] = []
-    seen: set[int] = set()
-    for match in _CITATION_RE.finditer(answer or ""):
-        value = int(match.group(1))
-        if value not in seen:
-            seen.add(value)
-            indices.append(value)
+    indices = list(extract_citations(answer))
     valid_range = {item.index for item in package.items}
     invalid = tuple(sorted(set(indices) - valid_range))
     mapped = tuple(sorted(set(indices) & valid_range))

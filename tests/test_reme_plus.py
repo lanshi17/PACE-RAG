@@ -72,6 +72,93 @@ def test_generic_action_probe_is_retrieval_only_and_excludes_interpretation_quer
     assert plan_search_facets(interpretation_question) == decompose_question(interpretation_question)
 
 
+def test_numeric_nt_workflow_adds_validated_crl_range_probe_without_new_answer_facet() -> None:
+    question = "At 11+0 weeks, CRL = 42 mm and NT = 3.5 mm are found. What should be done next?"
+    search_facets = plan_search_facets(question)
+    assert search_facets[0] == question
+    assert decompose_question(question) == (question,)
+    assert any(
+        "45 84 mm" in facet and "standardized measurement" in facet
+        for facet in search_facets[1:]
+    )
+
+
+def test_numeric_nt_workflow_adds_cardiac_evaluation_probe_without_new_obligation() -> None:
+    questions = (
+        "At 13 weeks' gestation, ultrasound shows NT = 3.8 mm, normal visualization of the nasal bone, and a positive ductus venosus a-wave. What is the next step in the prenatal diagnostic workflow?",
+        "At 11+0 weeks, CRL = 42 mm and NT = 3.5 mm are found. What should be done next?",
+    )
+    for question in questions:
+        search_facets = plan_search_facets(question)
+        assert search_facets[0] == question
+        assert decompose_question(question) == (question,)
+        assert any(
+            "fetal echocardiography" in facet
+            and "3.5 mm" in facet
+            and "increased nuchal translucency" in facet
+            for facet in search_facets[1:]
+        )
+
+
+def test_nt_cardiac_probe_requires_abnormal_threshold_and_followup_intent() -> None:
+    below_threshold = plan_search_facets(
+        "At 11+0 weeks NT = 3.4 mm. What should be done next?"
+    )
+    measurement_only = plan_search_facets(
+        "What CRL range is used when NT measures 3.8 mm?"
+    )
+
+    assert not any("fetal echocardiography" in facet for facet in below_threshold)
+    assert not any("fetal echocardiography" in facet for facet in measurement_only)
+
+
+def test_rhythm_workflow_adds_threshold_probe_without_new_answer_facet() -> None:
+    question = "Which fetal heart rhythm disturbances at the mid-trimester scan require further assessment?"
+    search_facets = plan_search_facets(question)
+    assert search_facets[0] == question
+    assert decompose_question(question) == (question,)
+    assert any("180 bpm" in facet and "110 bpm" in facet for facet in search_facets[1:])
+
+
+def test_specialized_plane_and_followup_probes_are_retrieval_only() -> None:
+    cases = {
+        "transventricular": "Which structures should be assessed in the transventricular plane?",
+        "stored": "What is the minimum set of stored planes for first-trimester screening, and which severe anomalies does each plane screen for?",
+        "placenta": "Which placental findings at the mid-trimester scan indicate the need for third-trimester follow-up?",
+        "posterior_fossa": "At the mid-trimester scan the cerebellum appears abnormal and the cisterna magna is obliterated, but the spine looks normal. What should be done?",
+    }
+    for marker, question in cases.items():
+        facets = plan_search_facets(question)
+        assert facets[0] == question
+        assert len(facets) >= 2, marker
+        assert marker != "stored" or any("minimum set stored planes" in facet for facet in facets[1:])
+    assert any("choroid plexus" in facet for facet in plan_search_facets(cases["transventricular"])[1:])
+    assert any("15 mm" in facet for facet in plan_search_facets(cases["placenta"])[1:])
+    assert any("targeted fetal neurosonography" in facet for facet in plan_search_facets(cases["posterior_fossa"])[1:])
+    assert any("atrium width" in facet and "less than 10 mm" in facet for facet in plan_search_facets(cases["transventricular"])[1:])
+    assert any("transthalamic plane" in facet for facet in plan_search_facets(cases["transventricular"])[1:])
+
+
+def test_fgr_probe_recovers_urgent_referral_triggers_without_new_answer_facet() -> None:
+    question = "How is fetal growth restriction evaluated and reported at the mid-trimester scan?"
+    facets = plan_search_facets(question)
+    assert facets[0] == question
+    assert any("Delphi 2016" in facet and "urgent referral" in facet for facet in facets[1:])
+
+
+def test_nt_crl_range_probe_covers_measurement_standard_questions() -> None:
+    question = "What crown-rump length (CRL) range is required when measuring nuchal translucency (NT)?"
+    facets = plan_search_facets(question)
+    assert facets[0] == question
+    assert any("45 84 mm" in facet and "standardized measurement" in facet for facet in facets[1:])
+
+
+def test_spina_bifida_sign_probe_preserves_mechanism_and_prognosis_terms() -> None:
+    question = "What are the sonographic findings and mechanisms of the lemon sign and banana sign in open spina bifida? What are the associated conditions and prognosis?"
+    facets = plan_search_facets(question)
+    assert any("frontal bone scalloping" in facet and "Chiari II" in facet and "prognosis" in facet for facet in facets[1:])
+
+
 def test_reme_plus_splits_chinese_independent_question_clauses() -> None:
     facets = decompose_question("中国指南最低要求是什么，以及临床上如何应用？")
 
@@ -108,6 +195,11 @@ def test_reme_plus_marks_uncovered_facet_without_gold_or_model_calls():
 
     assert result.uncovered_facets
     assert "evidence is insufficient" in build_answer_contract(result)
+    assert all(
+        f"Uncovered facet (insufficient evidence): {facet}"
+        in build_answer_contract(result)
+        for facet in result.uncovered_facets
+    )
 
 
 def test_reme_plus_does_not_route_isuog_passage_to_missing_chinese_guideline() -> None:

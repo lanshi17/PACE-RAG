@@ -24,7 +24,12 @@ from prenatal_rag.retrieval.bm25 import Bm25Index
 from prenatal_rag.retrieval.bridge import OverlapBridge
 from prenatal_rag.retrieval.graph import LightRagChunkGraph
 from prenatal_rag.retrieval.vectors import VectorIndex
-from prenatal_rag.service.contracts import SearchRequest, VerifyRequest, item_from_dict
+from prenatal_rag.service.contracts import (
+    DEFAULT_CANDIDATE_LIMIT,
+    SearchRequest,
+    VerifyRequest,
+    item_from_dict,
+)
 from prenatal_rag.service.read import read_anchor
 from prenatal_rag.service.search import search
 from prenatal_rag.service.verify import verify
@@ -66,14 +71,20 @@ def _search_request(payload: Mapping[str, Any]) -> SearchRequest:
         conditions=conditions,
         k=int(payload.get("k") or 16),
         token_budget=int(payload.get("token_budget") or 8192),
-        candidate_limit=int(payload.get("candidate_limit") or 32),
-        channels=tuple(str(item) for item in payload.get("channels") or ("bm25", "graph", "vector")),
+        candidate_limit=int(payload.get("candidate_limit") or DEFAULT_CANDIDATE_LIMIT),
+        channels=tuple(str(item) for item in payload.get("channels") or ("bm25", "vector")),
         as_of_year=(int(payload["as_of_year"]) if payload.get("as_of_year") is not None else None),
         required_roles=frozenset(
             EvidenceRole(str(role)) for role in payload.get("required_roles") or ("guideline",)
         ),
         comparison_intent=bool(payload.get("comparison_intent")),
         comparison=_comparison(payload.get("comparison")),
+        fragment_threshold_tokens=(
+            int(payload["fragment_threshold_tokens"])
+            if payload.get("fragment_threshold_tokens") is not None
+            else None
+        ),
+        fragment_max_tokens=int(payload.get("fragment_max_tokens") or 600),
     )
 
 
@@ -94,6 +105,8 @@ class PaceKbHttpService:
 
     def __post_init__(self) -> None:
         self._local = threading.local()
+        if self.bridge is not None and not self.bridge.has_fingerprints:
+            self.bridge = self.bridge.bind(self.store)
 
     def _request_store(self) -> EvidenceStore:
         """Open one read-only truth-store handle per serving thread."""
@@ -125,7 +138,7 @@ class PaceKbHttpService:
             items=items,
             as_of_year=(int(payload["as_of_year"]) if payload.get("as_of_year") is not None else None),
             safety_verdict=payload.get("safety_verdict"),
-            safety_required=bool(payload.get("safety_required", True)),
+            safety_required=payload.get("safety_required", True),
         )
         return verify(request, store=self._request_store()).as_dict()
 
