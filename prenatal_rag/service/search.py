@@ -153,6 +153,8 @@ def search(
         missing_required.append("vector")
     if bm25 is None:
         missing_required.append("bm25_index")
+    elif len(bm25) == 0:
+        missing_required.append("bm25_index_empty")
     if vectors is None:
         missing_required.append("vector_index")
     elif len(vectors) == 0:

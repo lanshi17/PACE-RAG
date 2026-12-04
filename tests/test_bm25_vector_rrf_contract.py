@@ -172,6 +172,40 @@ def test_search_fails_closed_when_bm25_text_is_stale(tmp_path: Path) -> None:
                    embed_query=lambda _: [1.0, 0.0])
 
 
+def test_search_fails_closed_when_a_chunk_was_added_after_the_build(tmp_path: Path) -> None:
+    from prenatal_rag.retrieval.bm25 import Bm25Index
+
+    with _store(tmp_path) as store:
+        chunk = next(store.iter_chunks())
+        bm25 = Bm25Index.build([(chunk.anchor_id, chunk.source_id, chunk.text)])
+        store.ingest_document(
+            "Guide-B", "## Page 1\n\nAdded after the index build.\n", family_id="Guide-B"
+        )
+        with pytest.raises(RetrievalConfigurationError, match="bm25_index_stale"):
+            search(
+                SearchRequest(question="nuchal translucency"),
+                store=store, bm25=bm25,
+                vectors=VectorIndex(["valid"], [[1.0, 0.0]]),
+                bridge=OverlapBridge({"valid": chunk.anchor_id}),
+                embed_query=lambda _: [1.0, 0.0],
+            )
+
+
+def test_search_fails_closed_when_the_bm25_index_is_empty(tmp_path: Path) -> None:
+    from prenatal_rag.retrieval.bm25 import Bm25Index
+
+    with _store(tmp_path) as store:
+        chunk = next(store.iter_chunks())
+        with pytest.raises(RetrievalConfigurationError, match="bm25_index_empty"):
+            search(
+                SearchRequest(question="nuchal translucency"),
+                store=store, bm25=Bm25Index.build([]),
+                vectors=VectorIndex(["valid"], [[1.0, 0.0]]),
+                bridge=OverlapBridge({"valid": chunk.anchor_id}),
+                embed_query=lambda _: [1.0, 0.0],
+            )
+
+
 def test_built_bridge_reports_stale_anchor_text(tmp_path: Path) -> None:
     with _store(tmp_path) as store:
         chunk = next(store.iter_chunks())

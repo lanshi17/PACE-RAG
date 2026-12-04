@@ -50,6 +50,10 @@ class Bm25Index:
         self._avgdl: float = 0.0
         self._postings: dict[str, list[tuple[int, int]]] = {}
         self._fingerprints: dict[int, tuple[str, str]] = {}
+        # A complete index covers the whole truth store, so drift includes
+        # chunks added after the build.  A deliberately source-scoped index
+        # only ever claims its own subset.
+        self._complete = True
 
     @classmethod
     def build(
@@ -58,9 +62,15 @@ class Bm25Index:
         *,
         k1: float = 1.5,
         b: float = 0.75,
+        complete: bool = True,
     ) -> "Bm25Index":
-        """构建索引；``chunks`` 产出 (chunk_id, source_id, text)，id 必须唯一。"""
+        """构建索引；``chunks`` 产出 (chunk_id, source_id, text)，id 必须唯一。
+
+        ``complete=False`` 声明这是有意取的子集（例如单来源索引），
+        兼容性检查只校验已索引的 chunk。
+        """
         index = cls(k1=k1, b=b)
+        index._complete = complete
         seen: set[int] = set()
         total_len = 0
         fingerprints: dict[int, tuple[str, str]] = {}
@@ -88,7 +98,12 @@ class Bm25Index:
         return index
 
     def is_compatible(self, chunks: Iterable[tuple[int, str, str]]) -> bool:
-        """Return whether indexed ids, sources and text still match the truth store."""
+        """Return whether indexed ids, sources and text still match the truth store.
+
+        A complete index must also see exactly the current chunk set: a chunk
+        added to the truth store after the build would otherwise be invisible
+        to retrieval while the index still reported itself current.
+        """
         current = {
             int(chunk_id): (
                 str(source_id),
@@ -96,6 +111,8 @@ class Bm25Index:
             )
             for chunk_id, source_id, text in chunks
         }
+        if self._complete and current.keys() != self._fingerprints.keys():
+            return False
         return all(
             current.get(chunk_id) == fingerprint
             for chunk_id, fingerprint in self._fingerprints.items()
@@ -118,6 +135,7 @@ class Bm25Index:
             ),
             k1=k1,
             b=b,
+            complete=source_id is None,
         )
 
     def search(
