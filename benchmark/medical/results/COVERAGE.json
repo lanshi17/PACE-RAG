@@ -109,20 +109,21 @@
       "faithfulness_judge": "quota-blocked"
     },
     "e7": {
-      "status": "blocked",
-      "reason": "generation quota; 5 ablation variants structurally verified"
+      "status": "partial",
+      "retrieval_ablation": "DONE quota-free. MedHopQA n=342, production RRF pool 50. ours_full ER@5/10/20 0.0073/0.0137/0.0262; ours_no_m1 0.0005/0.0011/0.0022 (exact dense row). M2/M3/M4 rank-identity on the static corpus. M3 tags 160/342 questions (mean 0.91 pairs in top-20) without reordering. Custom n=10: full CER@20 0.90, no_m1 CER@20 1.00. Live retrieve() top-20 match 24/24 strided questions, full and -M1.",
+      "answer_accuracy": "quota-blocked"
     }
   },
   "external_blocker": {
     "type": "relay LLM quota exhausted",
     "evidence": "401 Token quota exhausted on all generation requests incl. minimal",
-    "impact": "Ours in E1/E3, E6 faithfulness judging, E7 ablation",
+    "impact": "Ours answer accuracy in E1/E3, E6 faithfulness judging, E7 answer-accuracy ablation. E7 retrieval ablation is done.",
     "resolution": "refill relay account; resume_when_quota.py --loop auto-completes incrementally",
     "watcher_running": true,
     "current_relay_state": "connection-level failure beyond quota (conn-fail on all endpoints at last check)"
   },
   "framework_validations": {
-    "e7_ablation_behavioral": "ours_full drops old-v1+retracted evidence, ours_no_m2 keeps them - real mechanistic contrast confirmed quota-free",
+    "e7_ablation_behavioral": "retrieval ablation scored: M1 removal drops MedHopQA ER@20 0.0262 -> 0.0022; M2/M3/M4 do not change ranked IDs on the static corpus. M2 causal contrast remains the E4 update branch (10.0/0.0 vs 4.90/5.10 new/old in top-10).",
     "mirage_dataset_coverage": "all 5 datasets incl BioASQ (3207 questions total)",
     "resume_infrastructure": "covers complete matrix E1/E3/E4/E5/E6/E7, pre-flight validated",
     "retrieval_comparison": "6 systems quota-free, corrected content-based gold mapping"
@@ -131,10 +132,11 @@
     "BioASQ quota-free corpus + multi-system E2 comparison",
     "self-built multi-hop dataset + gold-injection evaluator",
     "retrieval-flip finding validating RRF fusion robustness",
-    "universal MedCPT offline embedding fallback"
+    "universal MedCPT offline embedding fallback",
+    "E7 retrieval ablation vs live OursPACE.retrieve (pool 50)"
   ],
   "mechanistic_validation_complete": {
-    "M1_rrf_fusion": "validated - retrieval-flip robustness across question types",
+    "M1_rrf_fusion": "validated - retrieval-flip across question types; ablation: removing M1 drops MedHopQA ER@20 from 0.0262 to 0.0022 and raises custom-set CER@20 from 0.90 to 1.00 (n=10)",
     "M2_version_retraction": "causally validated - pure-v2 retrieval vs neutral ablation + stale-exposure 0.0 vs 1.0",
     "M3_conflict": "validated - only Ours prefers correct v2 in version conflicts (baselines 0/20 resolution)",
     "M4_citation_abstention": "behavioral difference validated; full effect needs generation",

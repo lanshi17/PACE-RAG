@@ -9,8 +9,10 @@ reranker, 8K context budget, ≥3 repeats, mean + 95% CI + paired bootstrap.
 The relay LLM account hit **hard quota exhaustion** (`401 Token quota exhausted`,
 ≈\$0 remaining) partway through the multi-system generation run, and has not
 regenerated. No further generation is possible until the account is refilled.
-This blocks exactly the generation-dependent cells: **Ours + bgrag in E1/E3,
-E6 faithfulness judging, E7 ablation**. Everything quota-independent is complete.
+This blocks exactly the generation-dependent cells: **Ours + bgrag answer
+accuracy in E1/E3, E6 faithfulness judging, and E7 answer-accuracy ablation**.
+The retrieval half of E7 is done (below). Everything else quota-independent
+is complete.
 Refilling quota + re-running `runner/run_full.py` / `runner/run_e3_allsystems.py`
 finishes the matrix; generation caching makes it incremental (done work is kept).
 
@@ -135,11 +137,55 @@ retrieval in the E3 quota-free table above.
 **TREC-COVID**: requires CORD-19 corpus ingestion (~1.7 GB); out of scope this
 session (documented, not fabricated).
 
-## E6/E7 — blocked on generation quota (see blocker note)
+## E6 — faithfulness still blocked on generation quota
 
 E6 mechanical halves verified (BM25 citation-accuracy 0.0 — it does not cite;
-abstention accuracy-when-answered 0.82, coverage 1.0). Faithfulness LLM-judge and
-E7 ablation execution require generation the quota cannot afford.
+abstention accuracy-when-answered 0.82, coverage 1.0). The faithfulness LLM-judge
+still needs generation the quota cannot afford.
+
+## E7 — module ablation, retrieval half (quota-free)
+
+Answer accuracy of the five variants is still quota-blocked. Retrieval is not.
+MedHopQA, all 342 questions, same content-based gold as the corrected E3 table
+(0 empty-gold, mean 177 chunks). Each variant is the production `OursPACE`
+path: RRF (k=60) of the BM25 and dense top-50, version filter, then cut to k.
+Checked against live `retrieve()` on 24 questions strided across the set:
+top-20 IDs matched for full and for −M1 (0 mismatches). Vectorized BM25 scores
+match `BM25Okapi` (max abs diff 0 on a probe; top-50 IDs match on the same 24).
+
+| Variant | ER@5 | ER@10 | ER@20 | CER@20 |
+|---|---|---|---|---|
+| Ours full = −M2 = −M3 = −M4 | 0.0073 | 0.0137 | 0.0262 | 0 |
+| Ours −M1 (dense only) | 0.0005 | 0.0011 | 0.0022 | 0 |
+
+−M1 is exactly the published dense/MedCPT row (ER@20 0.0022). Dropping fusion
+costs 0.024 absolute ER@20 (11.8×). −M2, −M3 and −M4 do not change a single
+ranked ID on this corpus: it is single-version and has zero retractions, so M2
+is an identity; M3 only tags opposing claims (160/342 questions, mean 0.91
+pairs inside the top-20) and does not drop or reorder; M4 is citation and
+abstention at generation time.
+
+The earlier E3 scan's hybrid/Ours ER@20 was 0.0249. Fusing each channel's
+top-20 instead of top-50 changes the cut on 12 of the 24 probed questions, and
+that pool difference is the whole 0.0013 gap. Ordering is unchanged:
+BM25 0.041 > Ours 0.026 > dense 0.002. No variant retrieves a complete gold
+set (CER@20 0).
+
+Self-built natural-language 2-hop set (n=10; gold hop chunks injected, version
+1, not retracted):
+
+| Variant | ER@5 | ER@20 | CER@20 |
+|---|---|---|---|
+| Ours full = −M2 = −M3 = −M4 | 0.95 | 0.95 | 0.90 |
+| Ours −M1 (dense only) | 0.95 | 1.00 | 1.00 |
+
+Here dropping M1 *raises* complete-evidence recall. Same retrieval flip as E3:
+on terse ID queries fusion beats dense; on natural-language hops dense wins
+and fusion is the compromise that does not collapse on either. n=10, so the
+0.05 / 0.10 gap is one question.
+
+M2's causal cell is the E4 update branch, not this static corpus: with M2,
+top-10 is 10.0 new-version chunks and 0.0 old; without M2 it is 4.90 / 5.10.
 
 ## Methodological notes (important for interpretation)
 
