@@ -1,0 +1,121 @@
+{
+  "generated_by": "final coverage audit",
+  "evals": {
+    "e1": {
+      "status": "partial",
+      "systems_complete": [
+        "bm25"
+      ],
+      "systems_blocked": [
+        "dense",
+        "hybrid",
+        "medcpt",
+        "medrag",
+        "lightrag",
+        "ours"
+      ],
+      "datasets": {
+        "medmcqa": {
+          "accuracy": 0.8247,
+          "n": 500,
+          "repeats": 3
+        },
+        "medqa": {
+          "accuracy": 0.9547,
+          "n": 500,
+          "repeats": 3
+        },
+        "mmlu_med": {
+          "accuracy": 0.9489,
+          "n": 1089,
+          "repeats": 3
+        },
+        "pubmedqa": {
+          "accuracy": 0.7747,
+          "n": 500,
+          "repeats": 3
+        }
+      },
+      "blocker": "generation quota for non-BM25 systems"
+    },
+    "e3": {
+      "status": "partial",
+      "generation_complete_systems": [
+        "imedrag",
+        "lightrag",
+        "medcpt",
+        "medrag"
+      ],
+      "generation_partial_systems": [
+        "bm25",
+        "dense",
+        "hybrid",
+        "hipporag2"
+      ],
+      "generation_blocked_systems": [
+        "ours",
+        "bgrag"
+      ],
+      "retrieval_comparison_quota_free": {
+        "bm25": {
+          "ER20": 0.0563
+        },
+        "dense": {
+          "ER20": 0.0017
+        },
+        "hybrid_rrf": {
+          "ER20": 0.0353
+        },
+        "medcpt": {
+          "ER20": 0.0017
+        },
+        "lightrag": {
+          "ER20": 0.0344
+        },
+        "ours": {
+          "ER20": 0.0353
+        }
+      },
+      "blocker": "generation quota for ours/bgrag answer generation"
+    },
+    "e4": {
+      "status": "complete_2_systems",
+      "systems": [
+        "bm25",
+        "ours"
+      ],
+      "key_result": "ours stale-knowledge-rate 0.0 vs bm25 1.0",
+      "note": "matrix asks 6 systems; dense/hybrid/lightrag/hipporag2/bgrag need generation"
+    },
+    "e5": {
+      "status": "complete_2_systems",
+      "systems": [
+        "bm25",
+        "ours"
+      ],
+      "key_result": "ours ver_acc 0.667 conflict_f1 0.25 vs bm25 0.5/0.0",
+      "note": "matrix asks medrag/lightrag/bgrag additionally"
+    },
+    "e2": {
+      "status": "partial",
+      "bm25": "validated",
+      "multisystem": "covered by E3 retrieval comparison"
+    },
+    "e6": {
+      "status": "partial",
+      "mechanical": "verified",
+      "faithfulness_judge": "quota-blocked"
+    },
+    "e7": {
+      "status": "blocked",
+      "reason": "generation quota; 5 ablation variants structurally verified"
+    }
+  },
+  "external_blocker": {
+    "type": "relay LLM quota exhausted",
+    "evidence": "401 Token quota exhausted on all generation requests incl. minimal",
+    "impact": "Ours in E1/E3, E6 faithfulness judging, E7 ablation",
+    "resolution": "refill relay account; resume_when_quota.py --loop auto-completes incrementally",
+    "watcher_running": true
+  }
+}
