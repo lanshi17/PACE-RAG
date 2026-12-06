@@ -10,6 +10,7 @@ Common QA record:
 
 from __future__ import annotations
 
+import json
 import random
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
@@ -132,6 +133,32 @@ def load_mmlu_med(n: int = SAMPLE_SIZES["mmlu_med"]) -> list[QARecord]:
     return out
 
 
+def load_bioasq(n: int = -1) -> list[QARecord]:
+    """Load MIRAGE BioASQ-Y/N (618 yes/no questions) from the authoritative
+    benchmark.json. Binary yes/no answers presented as A=yes, B=no."""
+    import ast
+    path = DATA_ROOT / "mirage_benchmark.json"
+    data = json.loads(path.read_text(encoding="utf-8"))["bioasq"]
+    out = []
+    for i, (qkey, item) in enumerate(sorted(data.items())):
+        # options stored as a python-dict string {'A': 'yes', 'B': 'no'}
+        raw_opts = item.get("options", {})
+        if isinstance(raw_opts, str):
+            try:
+                raw_opts = ast.literal_eval(raw_opts)
+            except (ValueError, SyntaxError):
+                raw_opts = {"A": "yes", "B": "no"}
+        opts = {str(k): str(v) for k, v in raw_opts.items()}
+        ans = str(item.get("answer", ""))
+        out.append(QARecord(
+            qid=f"bioasq-{qkey}", question=str(item["question"]),
+            choices=opts, answer=ans, answer_text=opts.get(ans, ""),
+            dataset="bioasq", meta={"pmid": str(item.get("PMID", ""))},
+        ))
+    if 0 < n < len(out):
+        out = out[:n]
+    return out
+
 def load_medhopqa(split: str = "validation") -> list[QARecord]:
     df = pd.read_parquet(DATA_ROOT / "medhopqa" / f"{split}.parquet")
     out = []
@@ -167,6 +194,7 @@ def load_mirage(split_sizes: dict[str, int] | None = None) -> dict[str, list[QAR
         "medmcqa": load_medmcqa(sizes.get("medmcqa", SAMPLE_SIZES["medmcqa"])),
         "mmlu_med": load_mmlu_med(sizes.get("mmlu_med", SAMPLE_SIZES["mmlu_med"])),
         "pubmedqa": load_pubmedqa(sizes.get("pubmedqa", SAMPLE_SIZES["pubmedqa"])),
+        "bioasq": load_bioasq(sizes.get("bioasq", SAMPLE_SIZES.get("bioasq", -1))),
     }
 
 
