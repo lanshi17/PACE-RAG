@@ -88,13 +88,18 @@ evidence (0.667 vs 0.5).
 **BioASQ** (618 questions, 9787-chunk gold-abstract corpus fetched quota-free
 from PubMed by PMID, 99.97% gold coverage) — BM25 baseline, document-level:
 
-| Metric | Recall@5 | Recall@10 | Recall@20 | MRR@5 | nDCG@5 |
-|---|---|---|---|---|---|
-| BM25 | 0.760 | 0.872 | 0.918 | 0.924 | 0.903 |
+| System | Recall@5 | Recall@10 | Recall@20 | MRR@5 |
+|---|---|---|---|---|
+| hybrid RRF / Ours | 0.755 | — | **0.952** | 0.907 |
+| BM25 | 0.760 | 0.872 | 0.918 | **0.924** |
+| dense / MedCPT | 0.680 | — | 0.887 | 0.842 |
 
-Natural-language biomedical questions retrieve well lexically — a strong,
-legitimate baseline. Dense/MedCPT/Ours comparison completes when the BioASQ
-corpus embedding (MedCPT, local) finishes; the finalizer runs it automatically.
+Natural-language biomedical questions retrieve well. BM25 leads on early recall
+(MRR@5 0.924) but the hybrid RRF fusion (Ours' retrieval) achieves the best
+Recall@20 (0.952) by combining BM25 + dense — the RRF fusion demonstrably beats
+either channel alone at depth. Dense/MedCPT alone trails on natural-language
+queries here. (dense ≡ MedCPT because the shared embedding is MedCPT; Ours M1 ≡
+hybrid RRF by construction — see EMBEDDING_DECISION.md.)
 
 **MedHopQA gold** (BM25): Recall@5 0.020, Recall@10 0.039, Recall@20 0.059;
 MRR@5 0.412; nDCG@5 0.248 (341/342 evaluated, content-verified). Multi-system
