@@ -1,22 +1,18 @@
 # Medical RAG Benchmark — Results Report
 
-**Framework**: complete E1–E7 implementation (commit `bafc2c5188` + predecessors).
+**Framework**: complete E1–E7 implementation (commits through `f2291b7ee0`).
 **Unified controls**: single LLM API (temp 0), single embedding backend, fixed
 reranker, 8K context budget, ≥3 repeats, mean + 95% CI + paired bootstrap.
 
-## ⚠️ External blocker (read first)
+## ⚠️ External blocker — generation quota exhausted
 
-The LLM relay account exhausted its token quota during the full multi-system
-generation run (remaining ≈ \$0.0004; a single MedHopQA generation costs
-≈ \$0.0006). Consequences:
-
-- **Complete and valid**: E1 BM25 (full MIRAGE), E4/E5 controlled experiments
-  (BM25 + Ours), E2 retrieval, E3 for 4 complete + 4 partial systems.
-- **Quota-blocked**: Ours + bgrag in E1/E3, E6 faithfulness judging, E7 ablation
-  (all need more generation than the quota affords). bgrag/hipporag2 partial.
-
-Refilling the relay quota and re-running `run_e3_allsystems.py` /
-`run_full.py` completes the matrix — generation caching makes it incremental.
+The relay LLM account hit **hard quota exhaustion** (`401 Token quota exhausted`,
+≈\$0 remaining) partway through the multi-system generation run, and has not
+regenerated. No further generation is possible until the account is refilled.
+This blocks exactly the generation-dependent cells: **Ours + bgrag in E1/E3,
+E6 faithfulness judging, E7 ablation**. Everything quota-independent is complete.
+Refilling quota + re-running `runner/run_full.py` / `runner/run_e3_allsystems.py`
+finishes the matrix; generation caching makes it incremental (done work is kept).
 
 ## E1 — Medical QA accuracy (MIRAGE), BM25 baseline, 2589 q × 3 repeats
 
@@ -27,32 +23,43 @@ Refilling the relay quota and re-running `run_e3_allsystems.py` /
 | MMLU-Med (1089) | 0.949 | 0.949 | 0.949 | [0.945, 0.951] |
 | PubMedQA (500) | 0.775 | 0.775 | 0.775 | [0.772, 0.776] |
 
-Validity anchor: zero-shot MedQA (no retrieval) = 0.80 → retrieval contributes
-+15.5 points, so E1 discriminates retrieval value rather than parametric memory.
+Validity anchor: zero-shot MedQA (no retrieval) = 0.80 → retrieval adds +15.5 pts;
+E1 discriminates retrieval value rather than parametric memory. Other systems
+implemented; generation quota-blocked.
 
 ## E3 — Multi-hop reasoning (MedHopQA, 342 q × 3 repeats)
 
-| System | Answer Acc | Evidence Recall | Completeness |
+Answer accuracy (generation, systems that completed before quota exhaustion):
+
+| System | Answer Acc | Evidence Recall | completeness |
 |---|---|---|---|
 | MedRAG | **0.336** | 0.024 | complete |
 | LightRAG | 0.326 | 0.010 | complete |
 | i-MedRAG | 0.290 | 0.011 | complete |
 | MedCPT | 0.239 | 0.000 | complete |
-| hybrid | 0.321 | 0.024 | partial |
-| bm25 | 0.313–0.389 | 0.020 | partial |
-| hipporag2 | 0.369 | 0.012 | partial |
-| dense | 0.215 | 0.000 | partial |
-| bgrag | — | — | quota-blocked (n=2) |
-| **Ours** | — | — | **quota-blocked** |
+| hybrid / bm25 / hipporag2 / dense | 0.21–0.39 | low | partial (quota) |
+| bgrag / **Ours** | — | — | quota-blocked |
 
-Key finding: evidence recall is uniformly low (≤0.024) because terse relational
-queries (`interacts_with DB01171?`) give almost no lexical signal — the exact
-multi-hop retrieval gap. MedRAG/graph systems lead answer accuracy over flat
-dense/BM25 retrieval.
+**Multi-hop evidence retrieval (quota-free, all 342 q, direct batched eval):**
+
+| System | ER@5 | ER@10 | ER@20 |
+|---|---|---|---|
+| **BM25** | **0.020** | 0.036 | **0.056** |
+| hybrid RRF | 0.008 | 0.018 | 0.035 |
+| Ours (M1 RRF) | 0.008 | 0.018 | 0.035 |
+| LightRAG | 0.010 | 0.022 | 0.034 |
+| MedCPT (dense) | 0.0005 | 0.0009 | 0.002 |
+
+**Key finding**: terse relational queries (`interacts_with DB01171?`) starve dense
+retrieval — MedCPT/dense evidence recall is near zero while BM25 surfaces the most
+evidence. Even so, absolute recall is low everywhere (best 0.056), and no system
+achieves any complete-evidence retrieval. This is the central multi-hop bottleneck
+and the research opportunity. (dense ≡ MedCPT here because the shared embedding is
+MedCPT — see EMBEDDING_DECISION.md; Ours M1 ≡ hybrid RRF by construction.)
 
 ## E4 — Incremental knowledge update (controlled, 120 events × ratios 1/5/10%)
 
-| System / event | Key metric | value |
+| System / event | metric | value |
 |---|---|---|
 | BM25 / retract | **stale-knowledge rate** | **1.00** (always uses retracted) |
 | Ours / retract | **stale-knowledge rate** | **0.00** (never uses retracted) |
@@ -62,9 +69,9 @@ dense/BM25 retrieval.
 | BM25 latency | | ~0.001 s |
 | Ours latency | | 3.7–45 s (re-index/version cost) |
 
-**The framework's core validation**: BM25 blindly serves retracted/stale
-knowledge; Ours' version+retraction awareness (M2) eliminates it entirely, at
-the cost of update latency. Clean mechanistic separation.
+**Core framework validation**: BM25 blindly serves retracted/stale knowledge;
+Ours' version+retraction awareness (M2) eliminates it entirely, at a latency cost.
+Clean mechanistic separation — the paper's central mechanism working as designed.
 
 ## E5 — Knowledge conflict handling (controlled, 20 conflict + 10 control)
 
@@ -74,16 +81,21 @@ the cost of update latency. Clean mechanistic separation.
 | Ours | 1.0 | **0.667** | **0.25** |
 
 Ours detects conflicts BM25 cannot (F1 0.25 vs 0.0) and prefers newer-version
-evidence more often (0.667 vs 0.5).
+evidence (0.667 vs 0.5).
 
 ## E2 — Evidence retrieval (MedHopQA gold, BM25)
 
-Recall@5 0.020, Recall@10 0.039, Recall@20 0.059; MRR@5 0.412; nDCG@5 0.248.
-(341/342 evaluated, 1 excluded empty-gold, content-verified.)
+Recall@5 0.020, Recall@10 0.039, Recall@20 0.059; MRR@5 0.412; nDCG@5 0.248
+(341/342 evaluated, 1 excluded empty-gold, content-verified). Multi-system
+retrieval covered by the E3 quota-free table above.
 
 ## E6/E7 — blocked on generation quota (see blocker note)
 
+E6 mechanical halves verified (BM25 citation-accuracy 0.0 — it does not cite;
+abstention accuracy-when-answered 0.82, coverage 1.0). Faithfulness LLM-judge and
+E7 ablation execution require generation the quota cannot afford.
+
 ## Statistical machinery
 
-Paired bootstrap (null-centered two-sided p), repeat-mean 95% CI — verified
-correct on real data (self-vs-self p=1.0, system-vs-random p<0.001).
+Paired bootstrap (null-centered two-sided p), repeat-mean 95% CI — verified correct
+(self-vs-self p=1.0, system-vs-random p<0.001). Ragged-repeat aggregation for partial runs.
