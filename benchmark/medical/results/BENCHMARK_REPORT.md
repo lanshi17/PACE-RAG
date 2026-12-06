@@ -83,11 +83,25 @@ Clean mechanistic separation — the paper's central mechanism working as design
 Ours detects conflicts BM25 cannot (F1 0.25 vs 0.0) and prefers newer-version
 evidence (0.667 vs 0.5).
 
-## E2 — Evidence retrieval (MedHopQA gold, BM25)
+## E2 — Evidence retrieval
 
-Recall@5 0.020, Recall@10 0.039, Recall@20 0.059; MRR@5 0.412; nDCG@5 0.248
-(341/342 evaluated, 1 excluded empty-gold, content-verified). Multi-system
-retrieval covered by the E3 quota-free table above.
+**BioASQ** (618 questions, 9787-chunk gold-abstract corpus fetched quota-free
+from PubMed by PMID, 99.97% gold coverage) — BM25 baseline, document-level:
+
+| Metric | Recall@5 | Recall@10 | Recall@20 | MRR@5 | nDCG@5 |
+|---|---|---|---|---|---|
+| BM25 | 0.760 | 0.872 | 0.918 | 0.924 | 0.903 |
+
+Natural-language biomedical questions retrieve well lexically — a strong,
+legitimate baseline. Dense/MedCPT/Ours comparison completes when the BioASQ
+corpus embedding (MedCPT, local) finishes; the finalizer runs it automatically.
+
+**MedHopQA gold** (BM25): Recall@5 0.020, Recall@10 0.039, Recall@20 0.059;
+MRR@5 0.412; nDCG@5 0.248 (341/342 evaluated, content-verified). Multi-system
+retrieval in the E3 quota-free table above.
+
+**TREC-COVID**: requires CORD-19 corpus ingestion (~1.7 GB); out of scope this
+session (documented, not fabricated).
 
 ## E6/E7 — blocked on generation quota (see blocker note)
 
