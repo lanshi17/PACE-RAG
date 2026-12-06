@@ -360,3 +360,170 @@ def eval_conflict(systems: Mapping[str, RAGSystem], concurrency: int = 24) -> di
     save_results(all_rows, _OUT / "e5_raw.jsonl")
     (_OUT / "e5_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary
+
+
+def _reported_conflict(hits) -> int:
+    return sum(len(getattr(hit, "conflict_partners", ())) for hit in hits) // 2
+
+
+def _conflict_retrieval_row(question: dict, hits, k: int) -> dict:
+    versions = {hit.chunk_id: hit.version for hit in hits}
+    pair = question["conflict_pair"]
+    pair_versions = [versions[chunk_id] for chunk_id in pair if chunk_id in versions]
+    pair_in_context = bool(pair) and len(pair_versions) == len(pair)
+    reported = _reported_conflict(hits) > 0
+    return {
+        "qid": question["qid"],
+        "k": k,
+        "is_conflict": question["is_conflict"],
+        "n_pair_contexts": len(pair_versions),
+        "n_newer_contexts": pair_versions.count(2),
+        "pair_in_context": pair_in_context,
+        "reported_conflict": reported,
+        "detected_conflict": reported and (pair_in_context or not question["is_conflict"]),
+    }
+
+
+def _conflict_retrieval_summary(rows: list[dict]) -> dict:
+    conflicts = [row for row in rows if row["is_conflict"]]
+    n = len(conflicts)
+    tp = sum(row["detected_conflict"] for row in conflicts)
+    fp = sum(row["detected_conflict"] for row in rows if not row["is_conflict"])
+    fn = n - tp
+    newer = sum(row["n_newer_contexts"] for row in conflicts)
+    total = sum(row["n_pair_contexts"] for row in conflicts)
+    precision = tp / (tp + fp) if tp + fp else 0.0
+    recall = tp / n if n else 0.0
+    return {
+        "resolution_accuracy": None,
+        "version_accuracy": newer / total if total else 0.0,
+        "conflict_detection_precision": precision,
+        "conflict_detection_recall": recall,
+        "conflict_detection_f1": 2 * tp / (2 * tp + fp + fn) if (2 * tp + fp + fn) else 0.0,
+        "n_newer_contexts": newer,
+        "n_older_contexts": total - newer,
+        "n_with_pair_context": sum(row["pair_in_context"] for row in conflicts),
+        "both_pair_members_rate": (
+            sum(row["pair_in_context"] for row in conflicts) / n if n else 0.0
+        ),
+        "mean_pair_members_in_topk": (
+            sum(row["n_pair_contexts"] for row in conflicts) / n if n else 0.0
+        ),
+        "true_positives": tp,
+        "false_positives": fp,
+        "false_negatives": fn,
+        "n_conflict_questions": n,
+        "n_control_questions": len(rows) - n,
+    }
+
+
+def eval_conflict_retrieval(
+    systems: Mapping[str, RAGSystem],
+    ks: tuple[int, ...] = (5, 10),
+    *,
+    artifact: str = "retrieval",
+    check_alignment: bool = True,
+) -> dict:
+    """E5 version and conflict-detection metrics from retrieve(). No generator."""
+    if not systems or not ks:
+        raise ValueError("E5 retrieval requires systems and ks")
+    from benchmark.medical.stats import paired_bootstrap
+
+    corpus = build_conflict_corpus()
+    chunks, questions = corpus["chunks"], corpus["questions"]
+    index = CorpusIndex(chunks, cache_tag="e5conflict")
+    index.embeddings()
+    rows = []
+    cells = {}
+    for name, system in systems.items():
+        bound = system.with_index(index)
+        cells[name] = {}
+        for k in ks:
+            system_rows = []
+            for question in questions:
+                hits = bound.retrieve(question["question"], k)
+                system_rows.append({"system": name, **_conflict_retrieval_row(question, hits, k)})
+            rows.extend(system_rows)
+            cells[name][f"k{k}"] = _conflict_retrieval_summary(system_rows)
+        print(f"[e5-retrieval] {name} k5 f1 {cells[name]['k5']['conflict_detection_f1']:.3f} "
+              f"ver {cells[name]['k5']['version_accuracy']:.3f}", flush=True)
+
+    published = json.loads((_OUT / "e5_summary.json").read_text(encoding="utf-8"))
+    preserved = json.loads((_OUT / "conflict_preservation.json").read_text(encoding="utf-8"))
+    checks = []
+    for name, row in published["systems"].items():
+        got = cells.get(name, {}).get("k5")
+        for metric in (
+            "version_accuracy", "conflict_detection_precision", "conflict_detection_recall",
+            "conflict_detection_f1", "n_newer_contexts", "n_older_contexts",
+            "n_with_pair_context", "true_positives", "false_positives", "false_negatives",
+        ):
+            checks.append({
+                "check": "e5_summary",
+                "system": name,
+                "metric": metric,
+                "got": None if got is None else got[metric],
+                "expected": row[metric],
+                "ok": got is not None and got[metric] == row[metric] or (
+                    got is not None and isinstance(row[metric], float)
+                    and abs(got[metric] - row[metric]) <= 1e-9
+                ),
+            })
+    for name, row in preserved.items():
+        got = cells.get(name, {}).get("k10")
+        for metric, src in (
+            ("both_pair_members_rate", "both_pair_members_rate"),
+            ("mean_pair_members_in_topk", "mean_pair_members_in_top10"),
+        ):
+            checks.append({
+                "check": "conflict_preservation",
+                "system": name,
+                "metric": src,
+                "got": None if got is None else got[metric],
+                "expected": row[src],
+                "ok": got is not None and abs(got[metric] - row[src]) <= 1e-9,
+            })
+
+    paired = {}
+    k5 = [row for row in rows if row["k"] == 5 and row["is_conflict"]]
+    by_system: dict[str, dict[str, float]] = {}
+    for row in k5:
+        by_system.setdefault(row["system"], {})[row["qid"]] = float(row["detected_conflict"])
+    ours_scores = by_system.get("ours", {})
+    qids = sorted(ours_scores)
+    for name, scores in sorted(by_system.items()):
+        if name == "ours" or any(qid not in scores for qid in qids):
+            continue
+        paired[name] = paired_bootstrap(
+            [ours_scores[qid] for qid in qids],
+            [scores[qid] for qid in qids],
+        )
+
+    # Generation used the 3072-d cache. BM25 ignores it. The preservation file
+    # was scored on the MedCPT cache this function loads. Ours detection is not
+    # required to reproduce the 3072-d generation summary.
+    if not check_alignment:
+        checks = []
+    gated = [] if not check_alignment else [
+        check for check in checks
+        if check["check"] == "conflict_preservation"
+        or (check["check"] == "e5_summary" and check["system"] == "bm25")
+    ]
+    summary = {
+        "eval": "e5_retrieval",
+        "generator": None,
+        "resolution_accuracy": None,
+        "dense_backend": "medcpt-768",
+        "generation_dense_backend": "cached-3072",
+        "ks": list(ks),
+        "systems": cells,
+        "paired_bootstrap_detection_ours_minus_baseline_k5": paired,
+        "alignment": checks,
+        "alignment_ok": all(check["ok"] for check in gated),
+    }
+    save_results(rows, _OUT / f"{artifact}_items.jsonl")
+    (_OUT / f"{artifact}_matrix.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    if check_alignment and not summary["alignment_ok"]:
+        failed = [check for check in gated if not check["ok"]]
+        raise RuntimeError(f"E5 retrieval diverges from published cells: {failed[:8]}")
+    return summary

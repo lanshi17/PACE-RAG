@@ -320,3 +320,276 @@ def eval_update(
     save_results(rows, output / "items.jsonl")
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary
+
+
+def _close(got, expected, tol: float = 1e-9) -> bool:
+    if got is None or expected is None:
+        return got is None and expected is None
+    return abs(float(got) - float(expected)) <= tol
+
+
+def _defined_mean(rows: list[dict], key: str) -> tuple[float | None, int]:
+    values = [row[key] for row in rows if row.get(key) is not None]
+    if not values:
+        return None, 0
+    return float(mean(values)), len(values)
+
+
+def _cache_queries(index: CorpusIndex) -> None:
+    raw = index.embed_query
+    cache: dict[str, object] = {}
+
+    def cached(query: str):
+        hit = cache.get(query)
+        if hit is None:
+            hit = raw(query)
+            cache[query] = hit
+        return hit
+
+    index.embed_query = cached
+
+
+def _snapshot_tag(chunks: list[Chunk]) -> str:
+    payload = [asdict(chunk) for chunk in chunks]
+    digest = sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+    return f"e4r-{digest[:20]}"
+
+
+class _HitView:
+    def __init__(self, hits):
+        self.contexts = hits
+        self.meta = {}
+
+
+def _retrieval_row(system: RAGSystem, question: dict, k: int, gold_ids: set[str]) -> dict:
+    """Score one question from retrieve() only. Generation metrics stay absent."""
+    from benchmark.medical.evals.metrics import recall_at_k
+
+    started = perf_counter()
+    hits = system.retrieve(question["question"], k)
+    kind = question["event_type"]
+    old_doc = question["relevant_old_doc"]
+    new_doc = question["relevant_new_doc"]
+    row = {
+        "qid": question["qid"],
+        "event_type": kind,
+        "k": k,
+        "retrieve_seconds": perf_counter() - started,
+        "n_hits": len(hits),
+    }
+    if kind == "insert":
+        row["new_knowledge_recall"] = float(any(
+            hit.doc_id == new_doc and not hit.retracted for hit in hits
+        ))
+        row["chunk_recall"] = recall_at_k([hit.chunk_id for hit in hits], gold_ids, k)
+    elif kind == "update":
+        evidence = [hit for hit in hits if hit.doc_id == new_doc and not hit.retracted]
+        row["version_accuracy"] = float(bool(evidence) and evidence[0].version == 2)
+        row["n_v1"] = sum(hit.version == 1 for hit in hits)
+        row["n_v2"] = sum(hit.version == 2 for hit in hits)
+    elif kind == "retract":
+        row["stale_context_rate"] = float(any(hit.doc_id == old_doc for hit in hits))
+        row["stale_hit_fraction"] = (
+            sum(hit.retracted or hit.doc_id == old_doc for hit in hits) / len(hits) if hits else 0.0
+        )
+    else:
+        row["conflict_detection_rate"] = _conflict_detected(_HitView(hits), old_doc, new_doc)
+    return row
+
+
+def _cell(name: str, kind: str, ratio: float, k: int, count: int, rows: list[dict], setup: float) -> dict:
+    cell = {
+        "system": name,
+        "event_type": kind,
+        "ratio": ratio,
+        "k": k,
+        "events_applied": count,
+        "n_questions": len(rows),
+        "index_setup_seconds": setup,
+        "retrieve_seconds_mean": float(mean(row["retrieve_seconds"] for row in rows)),
+        "generation_metrics": None,
+    }
+    for key in (
+        "new_knowledge_recall", "chunk_recall", "version_accuracy", "n_v1", "n_v2",
+        "stale_context_rate", "stale_hit_fraction", "conflict_detection_rate",
+    ):
+        value, n = _defined_mean(rows, key)
+        if n:
+            cell[key] = value
+            cell[f"{key}_n"] = n
+            if n >= 2 and key not in ("n_v1", "n_v2"):
+                ci = __import__("benchmark.medical.stats", fromlist=["mean_ci"]).mean_ci(
+                    [row[key] for row in rows if row.get(key) is not None]
+                )
+                cell[f"{key}_ci95"] = [ci.lo, ci.hi]
+    if "n_v1" in cell:
+        cell["mean_v1"] = cell.pop("n_v1")
+        cell["mean_v2"] = cell.pop("n_v2")
+        cell.pop("n_v1_n", None)
+        cell.pop("n_v2_n", None)
+    return cell
+
+
+def _alignment_checks(cells: list[dict]) -> list[dict]:
+    checks = []
+    published = json.loads((RESULTS / "e4" / "summary.json").read_text(encoding="utf-8"))
+    metric_map = {
+        "insert": ("new_knowledge_recall", "new_knowledge_recall"),
+        "update": ("version_accuracy", "version_accuracy"),
+        "retract": ("stale_context_rate", "stale_knowledge_rate"),
+        "conflict": ("conflict_detection_rate", "conflict_detection_rate"),
+    }
+    by_cell = {(c["system"], c["event_type"], c["ratio"], c["k"]): c for c in cells}
+    for cell in published["cells"]:
+        if cell["system"] not in {"bm25", "ours"}:
+            continue
+        got = by_cell.get((cell["system"], cell["event_type"], cell["ratio"], 10))
+        src, dst = metric_map[cell["event_type"]]
+        checks.append({
+            "check": "generation_retrieval_cell",
+            "system": cell["system"],
+            "event_type": cell["event_type"],
+            "ratio": cell["ratio"],
+            "metric": dst,
+            "got": None if got is None else got.get(src),
+            "expected": cell.get(dst),
+            "ok": got is not None and _close(got.get(src), cell.get(dst)),
+        })
+
+    version = json.loads((RESULTS / "e4" / "version_preference.json").read_text(encoding="utf-8"))
+    for name, row in version.items():
+        got = by_cell.get((name, "update", 1.0, 10))
+        ok = got is not None and _close(got.get("mean_v1"), row["mean_v1"]) and _close(got.get("mean_v2"), row["mean_v2"])
+        checks.append({
+            "check": "version_preference",
+            "system": name,
+            "got": None if got is None else {"mean_v1": got.get("mean_v1"), "mean_v2": got.get("mean_v2")},
+            "expected": {"mean_v1": row["mean_v1"], "mean_v2": row["mean_v2"]},
+            "ok": ok,
+        })
+
+    retract = json.loads((RESULTS / "e4" / "retract_stale_exposure.json").read_text(encoding="utf-8"))
+    for name, row in retract.items():
+        got = by_cell.get((name, "retract", 1.0, 10))
+        checks.append({
+            "check": "stale_exposure",
+            "system": name,
+            "got": None if got is None else got.get("stale_hit_fraction"),
+            "expected": row["stale_exposure_rate"],
+            "ok": got is not None and _close(got.get("stale_hit_fraction"), row["stale_exposure_rate"]),
+        })
+
+    inserted = json.loads((RESULTS / "e4" / "insert_retrieval.json").read_text(encoding="utf-8"))
+    for name, row in inserted.items():
+        for k, key in ((5, "new_knowledge_recall@5"), (10, "new_knowledge_recall@10")):
+            got = by_cell.get((name, "insert", 1.0, k))
+            checks.append({
+                "check": "insert_recall",
+                "system": name,
+                "k": k,
+                "got": None if got is None else got.get("chunk_recall"),
+                "expected": row[key],
+                "ok": got is not None and _close(got.get("chunk_recall"), row[key]),
+            })
+    return checks
+
+
+def eval_update_retrieval(
+    systems: Mapping[str, RAGSystem],
+    ratios: Sequence[float] = (0.01, 0.05, 0.10, 1.0),
+    ks: Sequence[int] = (5, 10, 20),
+    *,
+    artifact: str = "retrieval",
+    check_alignment: bool = True,
+) -> dict:
+    """Retrieval half of the E4 ratio matrix. Does not call the generator.
+
+    Ratios 0.01/0.05/0.10 use the same event prefix as ``eval_update``.
+    Ratio 1.0 is the full prefix of that event type (n=30), which is the
+    corpus behind version_preference / retract_stale_exposure / insert_retrieval.
+    """
+    if not systems or not ratios or not ks:
+        raise ValueError("E4 retrieval requires systems, ratios, and ks")
+    from benchmark.medical.stats import paired_bootstrap
+
+    corpus = build_dynamic_corpus()
+    questions = {q["qid"]: q for q in build_update_questions()}
+    rows: list[dict] = []
+    cells: list[dict] = []
+    for kind in _EVENT_TYPES:
+        events = [event for event in corpus["events"] if event["event_type"] == kind]
+        for ratio in ratios:
+            count = math.ceil(len(events) * ratio)
+            started = perf_counter()
+            chunks = apply_events(corpus["base_chunks"], events, count)
+            index = CorpusIndex(chunks, cache_tag=_snapshot_tag(chunks))
+            index.embeddings()
+            _cache_queries(index)
+            setup = perf_counter() - started
+            selected = [questions[event["event_id"]] for event in events[:count]]
+            gold = {}
+            for question in selected:
+                doc_id = question["relevant_new_doc"]
+                gold[question["qid"]] = {
+                    chunk.chunk_id for chunk in chunks
+                    if chunk.doc_id == doc_id and not chunk.retracted
+                }
+            print(f"[e4-retrieval] {kind} ratio {ratio} n {len(selected)} chunks {len(chunks)}", flush=True)
+            for name, system in systems.items():
+                bound = system.with_index(index)
+                for k in ks:
+                    items = [
+                        _retrieval_row(bound, question, k, gold[question["qid"]])
+                        for question in selected
+                    ]
+                    labeled = [{"system": name, "ratio": ratio, **item} for item in items]
+                    rows.extend(labeled)
+                    cells.append(_cell(name, kind, ratio, k, count, labeled, setup))
+
+    checks = _alignment_checks(cells) if check_alignment else []
+    paired = {}
+    full = [row for row in rows if row["ratio"] == 1.0 and row["k"] == 10]
+    for kind in _EVENT_TYPES:
+        metric = {
+            "insert": "new_knowledge_recall",
+            "update": "version_accuracy",
+            "retract": "stale_context_rate",
+            "conflict": "conflict_detection_rate",
+        }[kind]
+        kind_rows = [row for row in full if row["event_type"] == kind and row.get(metric) is not None]
+        by_system: dict[str, dict[str, float]] = {}
+        for row in kind_rows:
+            by_system.setdefault(row["system"], {})[row["qid"]] = row[metric]
+        ours_scores = by_system.get("ours")
+        if not ours_scores:
+            continue
+        qids = sorted(ours_scores)
+        paired[kind] = {}
+        for name, scores in sorted(by_system.items()):
+            if name == "ours" or any(qid not in scores for qid in qids):
+                continue
+            paired[kind][name] = paired_bootstrap(
+                [ours_scores[qid] for qid in qids],
+                [scores[qid] for qid in qids],
+            )
+
+    summary = {
+        "eval": "e4_retrieval",
+        "synthetic": True,
+        "generator": None,
+        "top_ks": list(ks),
+        "ratios": list(ratios),
+        "ratio_note": "0.01/0.05/0.10 are the harness prefixes (n=1/2/3). 1.0 is every event of that type (n=30).",
+        "n_events_per_type": len(_FACTS),
+        "cells": cells,
+        "paired_bootstrap_ours_minus_baseline_full_prefix_k10": paired,
+        "alignment": checks,
+        "alignment_ok": all(check["ok"] for check in checks),
+    }
+    output = RESULTS / "e4"
+    save_results(rows, output / f"{artifact}_items.jsonl")
+    (output / f"{artifact}_matrix.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    if check_alignment and not summary["alignment_ok"]:
+        failed = [check for check in checks if not check["ok"]]
+        raise RuntimeError(f"E4 retrieval diverges from published cells: {failed[:8]}")
+    return summary

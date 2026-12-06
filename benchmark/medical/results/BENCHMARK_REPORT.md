@@ -31,16 +31,22 @@ implemented; generation quota-blocked.
 
 ## E3 — Multi-hop reasoning (MedHopQA, 342 q × 3 repeats)
 
-Answer accuracy (generation, systems that completed before quota exhaustion):
+Answer accuracy is the mean of per-question repeat means on the generation
+logs. Evidence recall in this table is the logged context overlap, not the
+quota-free scan below. Repeats are 3 except where the run stopped early.
 
-| System | Answer Acc | Evidence Recall | completeness |
-|---|---|---|---|
-| MedRAG | **0.336** | 0.024 | complete |
-| LightRAG | 0.326 | 0.010 | complete |
-| i-MedRAG | 0.290 | 0.011 | complete |
-| MedCPT | 0.239 | 0.000 | complete |
-| hybrid / bm25 / hipporag2 / dense | 0.21–0.39 | low | partial (quota) |
-| bgrag / **Ours** | — | — | quota-blocked |
+| System | Answer acc | Logged evidence recall | Repeats | Questions |
+|---|---|---|---|---|
+| MedRAG | 0.336 | 0.024 | 2–3 | 342 |
+| HippoRAG 2 | 0.335 | 0.016 | 1–3 | 342 |
+| LightRAG | 0.326 | 0.010 | 3 | 342 |
+| Hybrid | 0.325 | 0.024 | 1–3 | 342 |
+| BM25 | 0.324 | 0.020 | 2–3 | 342 |
+| i-MedRAG | 0.290 | 0.011 | 3 | 342 |
+| MedCPT | 0.239 | 0.001 | 3 | 342 |
+| Dense | 0.215 | 0.001 | 2–3 | 342 |
+| BG-RAG | — | — | 1 | 3 rows only, not a result |
+| **Ours** | — | — | — | quota-blocked |
 
 **Multi-hop evidence retrieval (quota-free, all 342 q, direct batched eval):**
 
@@ -64,7 +70,7 @@ empirical argument for the fusion design.
 
 **Key finding**: terse relational queries (`interacts_with DB01171?`) starve dense
 retrieval — MedCPT/dense evidence recall is near zero while BM25 surfaces the most
-evidence. Even so, absolute recall is low everywhere (best 0.056), and no system
+evidence. Even so, absolute recall is low everywhere (best ER@20 0.041), and no system
 achieves any complete-evidence retrieval. This is the central multi-hop bottleneck
 and the research opportunity. (dense ≡ MedCPT here because the shared embedding is
 MedCPT — see EMBEDDING_DECISION.md; Ours M1 ≡ hybrid RRF by construction.)
@@ -102,6 +108,33 @@ version/retraction-awareness module, not a confound. Retraction is consistent:
 Ours' stale-exposure rate is 0.0 vs 1.0 for all baselines (they surface retracted
 evidence regardless). This cross-validates the generation-based staleness result.
 
+The same retrieve() path now covers the ratio matrix without the generator.
+Nine systems, four event types, ratios 1/5/10% plus the full prefix, top-k
+5/10/20: 432 cells. Every published BM25/Ours generation cell that is a
+retrieval property matches, as do the earlier version-preference,
+stale-exposure, and insert-recall files (0 mismatches).
+
+At every ratio, insert recall is 1.0 for every system, and stale-context rate
+is 0.0 with M2 on and 1.0 with M2 off. The 1/5/10% prefixes are n=1/2/3, so
+they do not separate systems beyond that. On the full update prefix (n=30,
+top-10), the first live hit from the updated family is the new version for:
+
+| System | Version accuracy | New / old chunks in top-10 |
+|---|---|---|
+| Ours, Ours −M1, Ours −M3 | 1.00 | 10.00 / 0.00 (Ours −M1: 9.97 / 0.03) |
+| BM25, Ours −M2 | 0.80 | 4.53 / 5.47 and 4.90 / 5.10 |
+| BG-RAG | 0.67 | 4.87 / 5.13 |
+| LightRAG | 0.60 | 4.83 / 5.17 |
+| Dense, MedCPT | 0.53 | 5.03 / 4.97 |
+
+Paired bootstrap, Ours minus baseline, n=30: version accuracy +0.20 vs BM25
+and vs −M2 (95% CI [0.07, 0.33], p=0.010), +0.33 vs BG-RAG, +0.40 vs LightRAG,
++0.47 vs dense/MedCPT (all p<0.001). Stale-context rate is −1.00 against every
+system with M2 off (p<0.001). Conflict detection is 1.0 whenever M3 is on and
+has no value for the other systems, which do not emit the marker. Hybrid with
+the cross-encoder, HippoRAG 2, i-MedRAG, and MedRAG are not in this retrieval
+pass. Answer accuracy, freshness, and update accuracy still need generation.
+
 ## E5 — Knowledge conflict handling (controlled, 20 conflict + 10 control)
 
 | System | Resolution Acc | Version Acc | Conflict Detection F1 |
@@ -111,6 +144,26 @@ evidence regardless). This cross-validates the generation-based staleness result
 
 Ours detects conflicts BM25 cannot (F1 0.25 vs 0.0) and prefers newer-version
 evidence (0.667 vs 0.5).
+
+The 0.25 is the generation-time summary. Re-running retrieve() on the saved
+MedCPT index changes detection but not the version count. Retrieval-only,
+top-5, 20 conflicts:
+
+| System | Version acc | Detection F1 | Both pair members in top-10 |
+|---|---|---|---|
+| BM25, dense, MedCPT, LightRAG, BG-RAG | 0.500 | 0.00 | 1.00 |
+| Ours, Ours −M2 | 0.667 / 0.500 | 0.40 | 0.50 / 1.00 |
+| Ours −M1 | 0.667 | 0.26 | 0.50 |
+| Ours −M3 | 0.667 | 0.00 | 0.50 |
+
+Detection F1 0.40 vs every non-detecting system: paired difference +0.25,
+95% CI [0.10, 0.45], p=0.015, n=20. Dropping M3 removes every detection.
+Dropping M2 keeps detection and drops version accuracy to 0.50, and it is
+the only Ours variant that still returns both pair members. The earlier
+generation F1 of 0.25 used a 3072-d dense cache and is not this row.
+Resolution accuracy still needs generation. MedRAG and i-MedRAG are absent
+for the same reason as in E4. HippoRAG 2 is absent because its walk is the
+cost excluded from the E3 scan.
 
 ## E2 — Evidence retrieval
 
@@ -137,11 +190,21 @@ retrieval in the E3 quota-free table above.
 **TREC-COVID**: requires CORD-19 corpus ingestion (~1.7 GB); out of scope this
 session (documented, not fabricated).
 
-## E6 — faithfulness still blocked on generation quota
+## E6 — citation and abstention on the logs; faithfulness still blocked
 
-E6 mechanical halves verified (BM25 citation-accuracy 0.0 — it does not cite;
-abstention accuracy-when-answered 0.82, coverage 1.0). The faithfulness LLM-judge
-still needs generation the quota cannot afford.
+The faithfulness judge has not run. Citation accuracy and abstention use the
+E6 functions on the existing logs. Citation accuracy requires an `[E#]` marker
+in the answer, so a retrieved-id list stored in `citations` scores 0.
+
+| Log | Rows | Citation accuracy | Accuracy when answered | Coverage |
+|---|---|---|---|---|
+| E1 BM25 (2589 questions × 3) | 7767 | 0 | 0.892 | 1 |
+| E3 logged baselines | 7753 | 0 | the answer accuracies above | 1 |
+
+0.892 is the mean of all 7767 E1 rows. The dataset table above is those
+same rows split by dataset.
+No logged answer contains an `[E#]` marker. The earlier 0.82 figure was not
+this metric. Ours has no generation log. The judge remains quota-blocked.
 
 ## E7 — module ablation, retrieval half (quota-free)
 

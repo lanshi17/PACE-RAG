@@ -182,3 +182,49 @@ def eval_reliability(
     save_results(audit_rows, OUT / "e6_audit.jsonl")
     (OUT / "e6_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return summary
+
+
+def score_logged_outputs() -> dict[str, Any]:
+    """Citation accuracy and abstention on E1/E3 logs. Does not call the judge."""
+    grouped: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    rows_read = {}
+    for eval_name, path in (
+        ("e1", RESULTS / "e1" / "e1_raw.jsonl"),
+        ("e3", RESULTS / "e3" / "e3_raw.jsonl"),
+    ):
+        count = 0
+        if path.exists():
+            with path.open(encoding="utf-8") as handle:
+                for line in handle:
+                    if not line.strip():
+                        continue
+                    row = json.loads(line)
+                    count += 1
+                    grouped.setdefault((eval_name, row["system"]), []).append(row)
+        rows_read[eval_name] = count
+
+    systems = {}
+    for (eval_name, system), rows in sorted(grouped.items()):
+        marked = sum(bool(_CITATION.search(row.get("answer_text") or "")) for row in rows)
+        systems[f"{eval_name}:{system}"] = {
+            "eval": eval_name,
+            "system": system,
+            "n_rows": len(rows),
+            "n_questions": len({row["qid"] for row in rows}),
+            "citation_accuracy": mean(citation_accuracy(row) for row in rows),
+            "answers_with_citation_marker": marked / len(rows),
+            "abstention": abstention_accuracy(rows),
+            "faithfulness": None,
+        }
+    summary = {
+        "eval": "e6_mechanical",
+        "faithfulness_judge": "not_run",
+        "reason": "relay token quota exhausted",
+        "rows_read": rows_read,
+        "systems": systems,
+    }
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "mechanical_summary.json").write_text(
+        json.dumps(summary, indent=2) + "\n", encoding="utf-8",
+    )
+    return summary

@@ -1,0 +1,630 @@
+{
+  "eval": "e5_retrieval",
+  "generator": null,
+  "resolution_accuracy": null,
+  "dense_backend": "medcpt-768",
+  "generation_dense_backend": "cached-3072",
+  "ks": [
+    5,
+    10
+  ],
+  "systems": {
+    "bm25": {
+      "k5": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.5,
+        "conflict_detection_precision": 0.0,
+        "conflict_detection_recall": 0.0,
+        "conflict_detection_f1": 0.0,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 20,
+        "n_with_pair_context": 20,
+        "both_pair_members_rate": 1.0,
+        "mean_pair_members_in_topk": 2.0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      },
+      "k10": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.5,
+        "conflict_detection_precision": 0.0,
+        "conflict_detection_recall": 0.0,
+        "conflict_detection_f1": 0.0,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 20,
+        "n_with_pair_context": 20,
+        "both_pair_members_rate": 1.0,
+        "mean_pair_members_in_topk": 2.0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      }
+    },
+    "dense": {
+      "k5": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.5,
+        "conflict_detection_precision": 0.0,
+        "conflict_detection_recall": 0.0,
+        "conflict_detection_f1": 0.0,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 20,
+        "n_with_pair_context": 20,
+        "both_pair_members_rate": 1.0,
+        "mean_pair_members_in_topk": 2.0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      },
+      "k10": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.5,
+        "conflict_detection_precision": 0.0,
+        "conflict_detection_recall": 0.0,
+        "conflict_detection_f1": 0.0,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 20,
+        "n_with_pair_context": 20,
+        "both_pair_members_rate": 1.0,
+        "mean_pair_members_in_topk": 2.0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      }
+    },
+    "medcpt": {
+      "k5": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.5,
+        "conflict_detection_precision": 0.0,
+        "conflict_detection_recall": 0.0,
+        "conflict_detection_f1": 0.0,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 20,
+        "n_with_pair_context": 20,
+        "both_pair_members_rate": 1.0,
+        "mean_pair_members_in_topk": 2.0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      },
+      "k10": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.5,
+        "conflict_detection_precision": 0.0,
+        "conflict_detection_recall": 0.0,
+        "conflict_detection_f1": 0.0,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 20,
+        "n_with_pair_context": 20,
+        "both_pair_members_rate": 1.0,
+        "mean_pair_members_in_topk": 2.0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      }
+    },
+    "lightrag": {
+      "k5": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.5,
+        "conflict_detection_precision": 0.0,
+        "conflict_detection_recall": 0.0,
+        "conflict_detection_f1": 0.0,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 20,
+        "n_with_pair_context": 20,
+        "both_pair_members_rate": 1.0,
+        "mean_pair_members_in_topk": 2.0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      },
+      "k10": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.5,
+        "conflict_detection_precision": 0.0,
+        "conflict_detection_recall": 0.0,
+        "conflict_detection_f1": 0.0,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 20,
+        "n_with_pair_context": 20,
+        "both_pair_members_rate": 1.0,
+        "mean_pair_members_in_topk": 2.0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      }
+    },
+    "bgrag": {
+      "k5": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.5,
+        "conflict_detection_precision": 0.0,
+        "conflict_detection_recall": 0.0,
+        "conflict_detection_f1": 0.0,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 20,
+        "n_with_pair_context": 20,
+        "both_pair_members_rate": 1.0,
+        "mean_pair_members_in_topk": 2.0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      },
+      "k10": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.5,
+        "conflict_detection_precision": 0.0,
+        "conflict_detection_recall": 0.0,
+        "conflict_detection_f1": 0.0,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 20,
+        "n_with_pair_context": 20,
+        "both_pair_members_rate": 1.0,
+        "mean_pair_members_in_topk": 2.0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      }
+    },
+    "ours": {
+      "k5": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.6666666666666666,
+        "conflict_detection_precision": 1.0,
+        "conflict_detection_recall": 0.25,
+        "conflict_detection_f1": 0.4,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 10,
+        "n_with_pair_context": 10,
+        "both_pair_members_rate": 0.5,
+        "mean_pair_members_in_topk": 1.5,
+        "true_positives": 5,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      },
+      "k10": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.6666666666666666,
+        "conflict_detection_precision": 0.8333333333333334,
+        "conflict_detection_recall": 0.25,
+        "conflict_detection_f1": 0.38461538461538464,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 10,
+        "n_with_pair_context": 10,
+        "both_pair_members_rate": 0.5,
+        "mean_pair_members_in_topk": 1.5,
+        "true_positives": 5,
+        "false_positives": 1,
+        "false_negatives": 15,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      }
+    },
+    "ours_no_m1": {
+      "k5": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.6666666666666666,
+        "conflict_detection_precision": 1.0,
+        "conflict_detection_recall": 0.15,
+        "conflict_detection_f1": 0.2608695652173913,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 10,
+        "n_with_pair_context": 10,
+        "both_pair_members_rate": 0.5,
+        "mean_pair_members_in_topk": 1.5,
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 17,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      },
+      "k10": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.6666666666666666,
+        "conflict_detection_precision": 1.0,
+        "conflict_detection_recall": 0.25,
+        "conflict_detection_f1": 0.4,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 10,
+        "n_with_pair_context": 10,
+        "both_pair_members_rate": 0.5,
+        "mean_pair_members_in_topk": 1.5,
+        "true_positives": 5,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      }
+    },
+    "ours_no_m2": {
+      "k5": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.5,
+        "conflict_detection_precision": 1.0,
+        "conflict_detection_recall": 0.25,
+        "conflict_detection_f1": 0.4,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 20,
+        "n_with_pair_context": 20,
+        "both_pair_members_rate": 1.0,
+        "mean_pair_members_in_topk": 2.0,
+        "true_positives": 5,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      },
+      "k10": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.5,
+        "conflict_detection_precision": 1.0,
+        "conflict_detection_recall": 0.25,
+        "conflict_detection_f1": 0.4,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 20,
+        "n_with_pair_context": 20,
+        "both_pair_members_rate": 1.0,
+        "mean_pair_members_in_topk": 2.0,
+        "true_positives": 5,
+        "false_positives": 0,
+        "false_negatives": 15,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      }
+    },
+    "ours_no_m3": {
+      "k5": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.6666666666666666,
+        "conflict_detection_precision": 0.0,
+        "conflict_detection_recall": 0.0,
+        "conflict_detection_f1": 0.0,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 10,
+        "n_with_pair_context": 10,
+        "both_pair_members_rate": 0.5,
+        "mean_pair_members_in_topk": 1.5,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      },
+      "k10": {
+        "resolution_accuracy": null,
+        "version_accuracy": 0.6666666666666666,
+        "conflict_detection_precision": 0.0,
+        "conflict_detection_recall": 0.0,
+        "conflict_detection_f1": 0.0,
+        "n_newer_contexts": 20,
+        "n_older_contexts": 10,
+        "n_with_pair_context": 10,
+        "both_pair_members_rate": 0.5,
+        "mean_pair_members_in_topk": 1.5,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 20,
+        "n_conflict_questions": 20,
+        "n_control_questions": 10
+      }
+    }
+  },
+  "paired_bootstrap_detection_ours_minus_baseline_k5": {
+    "bgrag": {
+      "mean_diff": 0.25,
+      "ci_lo": 0.1,
+      "ci_hi": 0.45,
+      "p_value": 0.015298470152984701,
+      "n": 20,
+      "significant": true
+    },
+    "bm25": {
+      "mean_diff": 0.25,
+      "ci_lo": 0.1,
+      "ci_hi": 0.45,
+      "p_value": 0.015298470152984701,
+      "n": 20,
+      "significant": true
+    },
+    "dense": {
+      "mean_diff": 0.25,
+      "ci_lo": 0.1,
+      "ci_hi": 0.45,
+      "p_value": 0.015298470152984701,
+      "n": 20,
+      "significant": true
+    },
+    "lightrag": {
+      "mean_diff": 0.25,
+      "ci_lo": 0.1,
+      "ci_hi": 0.45,
+      "p_value": 0.015298470152984701,
+      "n": 20,
+      "significant": true
+    },
+    "medcpt": {
+      "mean_diff": 0.25,
+      "ci_lo": 0.1,
+      "ci_hi": 0.45,
+      "p_value": 0.015298470152984701,
+      "n": 20,
+      "significant": true
+    },
+    "ours_no_m1": {
+      "mean_diff": 0.1,
+      "ci_lo": 0.0,
+      "ci_hi": 0.25,
+      "p_value": 0.25717428257174285,
+      "n": 20,
+      "significant": false
+    },
+    "ours_no_m2": {
+      "mean_diff": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "p_value": 1.0,
+      "n": 20,
+      "significant": false
+    },
+    "ours_no_m3": {
+      "mean_diff": 0.25,
+      "ci_lo": 0.1,
+      "ci_hi": 0.45,
+      "p_value": 0.015298470152984701,
+      "n": 20,
+      "significant": true
+    }
+  },
+  "alignment": [
+    {
+      "check": "e5_summary",
+      "system": "bm25",
+      "metric": "version_accuracy",
+      "got": 0.5,
+      "expected": 0.5,
+      "ok": true
+    },
+    {
+      "check": "e5_summary",
+      "system": "bm25",
+      "metric": "conflict_detection_precision",
+      "got": 0.0,
+      "expected": 0.0,
+      "ok": true
+    },
+    {
+      "check": "e5_summary",
+      "system": "bm25",
+      "metric": "conflict_detection_recall",
+      "got": 0.0,
+      "expected": 0.0,
+      "ok": true
+    },
+    {
+      "check": "e5_summary",
+      "system": "bm25",
+      "metric": "conflict_detection_f1",
+      "got": 0.0,
+      "expected": 0.0,
+      "ok": true
+    },
+    {
+      "check": "e5_summary",
+      "system": "bm25",
+      "metric": "n_newer_contexts",
+      "got": 20,
+      "expected": 20,
+      "ok": true
+    },
+    {
+      "check": "e5_summary",
+      "system": "bm25",
+      "metric": "n_older_contexts",
+      "got": 20,
+      "expected": 20,
+      "ok": true
+    },
+    {
+      "check": "e5_summary",
+      "system": "bm25",
+      "metric": "n_with_pair_context",
+      "got": 20,
+      "expected": 20,
+      "ok": true
+    },
+    {
+      "check": "e5_summary",
+      "system": "bm25",
+      "metric": "true_positives",
+      "got": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "check": "e5_summary",
+      "system": "bm25",
+      "metric": "false_positives",
+      "got": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "check": "e5_summary",
+      "system": "bm25",
+      "metric": "false_negatives",
+      "got": 20,
+      "expected": 20,
+      "ok": true
+    },
+    {
+      "check": "e5_summary",
+      "system": "ours",
+      "metric": "version_accuracy",
+      "got": 0.6666666666666666,
+      "expected": 0.6666666666666666,
+      "ok": true
+    },
+    {
+      "check": "e5_summary",
+      "system": "ours",
+      "metric": "conflict_detection_precision",
+      "got": 1.0,
+      "expected": 0.75,
+      "ok": false
+    },
+    {
+      "check": "e5_summary",
+      "system": "ours",
+      "metric": "conflict_detection_recall",
+      "got": 0.25,
+      "expected": 0.15,
+      "ok": false
+    },
+    {
+      "check": "e5_summary",
+      "system": "ours",
+      "metric": "conflict_detection_f1",
+      "got": 0.4,
+      "expected": 0.25,
+      "ok": false
+    },
+    {
+      "check": "e5_summary",
+      "system": "ours",
+      "metric": "n_newer_contexts",
+      "got": 20,
+      "expected": 20,
+      "ok": true
+    },
+    {
+      "check": "e5_summary",
+      "system": "ours",
+      "metric": "n_older_contexts",
+      "got": 10,
+      "expected": 10,
+      "ok": true
+    },
+    {
+      "check": "e5_summary",
+      "system": "ours",
+      "metric": "n_with_pair_context",
+      "got": 10,
+      "expected": 10,
+      "ok": true
+    },
+    {
+      "check": "e5_summary",
+      "system": "ours",
+      "metric": "true_positives",
+      "got": 5,
+      "expected": 3,
+      "ok": false
+    },
+    {
+      "check": "e5_summary",
+      "system": "ours",
+      "metric": "false_positives",
+      "got": 0,
+      "expected": 1,
+      "ok": false
+    },
+    {
+      "check": "e5_summary",
+      "system": "ours",
+      "metric": "false_negatives",
+      "got": 15,
+      "expected": 17,
+      "ok": false
+    },
+    {
+      "check": "conflict_preservation",
+      "system": "bm25",
+      "metric": "both_pair_members_rate",
+      "got": 1.0,
+      "expected": 1.0,
+      "ok": true
+    },
+    {
+      "check": "conflict_preservation",
+      "system": "bm25",
+      "metric": "mean_pair_members_in_top10",
+      "got": 2.0,
+      "expected": 2.0,
+      "ok": true
+    },
+    {
+      "check": "conflict_preservation",
+      "system": "dense",
+      "metric": "both_pair_members_rate",
+      "got": 1.0,
+      "expected": 1.0,
+      "ok": true
+    },
+    {
+      "check": "conflict_preservation",
+      "system": "dense",
+      "metric": "mean_pair_members_in_top10",
+      "got": 2.0,
+      "expected": 2.0,
+      "ok": true
+    },
+    {
+      "check": "conflict_preservation",
+      "system": "ours",
+      "metric": "both_pair_members_rate",
+      "got": 0.5,
+      "expected": 0.5,
+      "ok": true
+    },
+    {
+      "check": "conflict_preservation",
+      "system": "ours",
+      "metric": "mean_pair_members_in_top10",
+      "got": 1.5,
+      "expected": 1.5,
+      "ok": true
+    },
+    {
+      "check": "conflict_preservation",
+      "system": "ours_no_m3",
+      "metric": "both_pair_members_rate",
+      "got": 0.5,
+      "expected": 0.5,
+      "ok": true
+    },
+    {
+      "check": "conflict_preservation",
+      "system": "ours_no_m3",
+      "metric": "mean_pair_members_in_top10",
+      "got": 1.5,
+      "expected": 1.5,
+      "ok": true
+    }
+  ],
+  "alignment_ok": true
+}

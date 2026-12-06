@@ -57,45 +57,35 @@
         "bgrag"
       ],
       "retrieval_comparison_quota_free": {
-        "bm25": {
-          "ER20": 0.0563
-        },
-        "dense": {
-          "ER20": 0.0017
-        },
-        "hybrid_rrf": {
-          "ER20": 0.0353
-        },
-        "medcpt": {
-          "ER20": 0.0017
-        },
-        "lightrag": {
-          "ER20": 0.0344
-        },
-        "ours": {
-          "ER20": 0.0353
-        }
+        "source": "e3/retrieval_comparison_accurate.json",
+        "bm25": {"ER20": 0.0414},
+        "lightrag": {"ER20": 0.0318},
+        "hybrid_rrf": {"ER20": 0.0249},
+        "ours": {"ER20": 0.0249},
+        "dense": {"ER20": 0.0022},
+        "medcpt": {"ER20": 0.0022}
       },
       "blocker": "generation quota for ours/bgrag answer generation",
       "custom_multihop_retrieval": "DONE: dense CER@20 1.00 > hybrid 0.90 > bm25 0.80 - retrieval-flip vs MedHopQA validates RRF robustness"
     },
     "e4": {
-      "status": "complete_2_systems",
-      "systems": [
-        "bm25",
-        "ours"
-      ],
-      "key_result": "ours stale-knowledge-rate 0.0 vs bm25 1.0",
-      "note": "controlled corpus intentionally small (60 chunks) - retrieval metrics trivial (all 1.0); meaningful measurement requires generation"
+      "status": "retrieval_matrix_complete_generation_partial",
+      "generation_systems": ["bm25", "ours"],
+      "retrieval_systems": ["bm25", "dense", "medcpt", "lightrag", "bgrag", "ours", "ours_no_m1", "ours_no_m2", "ours_no_m3"],
+      "retrieval_artifact": "e4/retrieval_matrix.json",
+      "alignment": "432 cells; published BM25/Ours retrieval cells and the earlier version, retract, and insert files match with 0 mismatches",
+      "key_result": "full prefix, top-10: Ours stale-context 0.0 and version accuracy 1.0; every M2-off system is 1.0 stale and 0.53-0.80 version accuracy. Insert recall is 1.0 for every system at every ratio.",
+      "not_in_retrieval_pass": ["hybrid_reranker", "hipporag2", "imedrag", "medrag"],
+      "generation_still_required": ["freshness_accuracy", "update_accuracy"]
     },
     "e5": {
-      "status": "complete_2_systems",
-      "systems": [
-        "bm25",
-        "ours"
-      ],
-      "key_result": "ours ver_acc 0.667 conflict_f1 0.25 vs bm25 0.5/0.0",
-      "note": "matrix asks medrag/lightrag/bgrag additionally"
+      "status": "retrieval_matrix_complete_generation_partial",
+      "generation_systems": ["bm25", "ours"],
+      "retrieval_systems": ["bm25", "dense", "medcpt", "lightrag", "bgrag", "ours", "ours_no_m1", "ours_no_m2", "ours_no_m3"],
+      "retrieval_artifact": "e5/retrieval_matrix.json",
+      "key_result": "MedCPT index, top-5: Ours detection F1 0.40 and version accuracy 0.667; baselines detection 0 and version accuracy 0.500. -M3 drops detection to 0. -M2 drops version accuracy to 0.500.",
+      "generation_summary_not_reproduced": "the saved generation F1 0.25 used a 3072-d dense cache; BM25 and the 768-d preservation file do match",
+      "generation_still_required": ["resolution_accuracy"]
     },
     "e2": {
       "status": "partial",
@@ -105,7 +95,7 @@
     },
     "e6": {
       "status": "partial",
-      "mechanical": "verified",
+      "mechanical": "logged, no judge. E1 BM25 7767 rows: citation accuracy 0, accuracy-when-answered 0.892, coverage 1. E3 baselines: citation accuracy 0, coverage 1. No answer contains an [E#] marker.",
       "faithfulness_judge": "quota-blocked"
     },
     "e7": {
@@ -116,11 +106,11 @@
   },
   "external_blocker": {
     "type": "relay LLM quota exhausted",
-    "evidence": "401 Token quota exhausted on all generation requests incl. minimal",
+    "evidence": "401 Token quota exhausted on a minimal chat completion this session",
     "impact": "Ours answer accuracy in E1/E3, E6 faithfulness judging, E7 answer-accuracy ablation. E7 retrieval ablation is done.",
     "resolution": "refill relay account; resume_when_quota.py --loop auto-completes incrementally",
     "watcher_running": true,
-    "current_relay_state": "connection-level failure beyond quota (conn-fail on all endpoints at last check)"
+    "current_relay_state": "401 Token quota exhausted. Watcher is running."
   },
   "framework_validations": {
     "e7_ablation_behavioral": "retrieval ablation scored: M1 removal drops MedHopQA ER@20 0.0262 -> 0.0022; M2/M3/M4 do not change ranked IDs on the static corpus. M2 causal contrast remains the E4 update branch (10.0/0.0 vs 4.90/5.10 new/old in top-10).",
