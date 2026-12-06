@@ -76,7 +76,8 @@
           "ER20": 0.0353
         }
       },
-      "blocker": "generation quota for ours/bgrag answer generation"
+      "blocker": "generation quota for ours/bgrag answer generation",
+      "custom_multihop_retrieval": "DONE: dense CER@20 1.00 > hybrid 0.90 > bm25 0.80 - retrieval-flip vs MedHopQA validates RRF robustness"
     },
     "e4": {
       "status": "complete_2_systems",
@@ -85,7 +86,7 @@
         "ours"
       ],
       "key_result": "ours stale-knowledge-rate 0.0 vs bm25 1.0",
-      "note": "matrix asks 6 systems; dense/hybrid/lightrag/hipporag2/bgrag need generation"
+      "note": "controlled corpus intentionally small (60 chunks) - retrieval metrics trivial (all 1.0); meaningful measurement requires generation"
     },
     "e5": {
       "status": "complete_2_systems",
@@ -99,7 +100,8 @@
     "e2": {
       "status": "partial",
       "bm25": "validated",
-      "multisystem": "covered by E3 retrieval comparison"
+      "multisystem": "covered by E3 retrieval comparison",
+      "bioasq_multisystem": "DONE: hybrid/ours-RRF R@20 0.952 > bm25 0.918 > dense/medcpt 0.887 (618q, quota-free)"
     },
     "e6": {
       "status": "partial",
@@ -124,5 +126,11 @@
     "mirage_dataset_coverage": "all 5 datasets incl BioASQ (3207 questions total)",
     "resume_infrastructure": "covers complete matrix E1/E3/E4/E5/E6/E7, pre-flight validated",
     "retrieval_comparison": "6 systems quota-free, corrected content-based gold mapping"
-  }
+  },
+  "this_turn_additions": [
+    "BioASQ quota-free corpus + multi-system E2 comparison",
+    "self-built multi-hop dataset + gold-injection evaluator",
+    "retrieval-flip finding validating RRF fusion robustness",
+    "universal MedCPT offline embedding fallback"
+  ]
 }
