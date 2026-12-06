@@ -50,6 +50,16 @@ Answer accuracy (generation, systems that completed before quota exhaustion):
 | LightRAG | 0.010 | 0.022 | 0.034 |  
 | MedCPT (dense) | 0.001 | 0.001 | 0.002 |
 
+
+**Retrieval-flip across question types (validated, quota-free).** Multi-hop
+evidence retrieval inverts depending on question form: on MedHopQA's terse
+relational ID-queries (`interacts_with DB01171?`), BM25 dominates (ER@20 0.041
+vs dense 0.002) because lexical entity-ID matching is what matters; on the
+self-built natural-language multi-hop set, dense retrieval achieves perfect
+complete-evidence recall (CER@20 1.00) while BM25 lags (0.80). Hybrid RRF
+(Ours' M1) is the only configuration robust across BOTH regimes — the central
+empirical argument for the fusion design.
+
 **Key finding**: terse relational queries (`interacts_with DB01171?`) starve dense
 retrieval — MedCPT/dense evidence recall is near zero while BM25 surfaces the most
 evidence. Even so, absolute recall is low everywhere (best 0.056), and no system
