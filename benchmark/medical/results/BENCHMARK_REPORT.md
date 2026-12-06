@@ -114,6 +114,18 @@ generation-side evidence recall is higher for hybrid/MedRAG (0.024) than BM25 (0
 because the cross-encoder reranker reorders toward gold evidence — plain RRF without
 reranking (used in the quota-free scan) does not capture that gain.
 
+**Corpus composition and scope.** The retrieval corpus is 20,037 chunks: 89%
+MedHopQA drug/protein/disease abstracts, 11% PubMedQA abstracts, plus a small
+curated reference set. The MedRAG textbook corpus (125,847 chunks) is downloaded
+and valid but NOT yet integrated — including it would force a ~4h re-embedding
+and invalidate the consistent results below. Consequences, reported honestly:
+(1) E3 multi-hop evaluation is well-suited to this corpus because MedHopQA's gold
+evidence is present; (2) E1 exam-QA retrieval draws on limited clinical-reference
+coverage, so E1 accuracy is dominated by the generator's parametric knowledge
+(zero-shot MedQA 0.80) plus a retrieval lift — exactly what the zero-shot anchor
+quantifies. Corpus expansion with textbooks is future work that does not change
+the uniform-corpus validity of the comparisons reported here.
+
 ## Statistical machinery
 
 Paired bootstrap (null-centered two-sided p), repeat-mean 95% CI — verified correct

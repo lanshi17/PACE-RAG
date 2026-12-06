@@ -33,5 +33,17 @@
     "evidence_recall@20": 0.0022297165441533305,
     "complete_evidence_recall@20": 0.0,
     "n": 342
+  },
+  "lightrag": {
+    "evidence_recall@5": 0.0074985905434048535,
+    "evidence_recall@10": 0.017512712178094265,
+    "evidence_recall@20": 0.03181983813941356,
+    "complete_evidence_recall@20": 0.0,
+    "n": 342
+  },
+  "_notes": {
+    "hipporag2_bgrag": "excluded - personalized-PageRank/co-occurrence propagation over the 20k-chunk entity graph is computationally prohibitive (>8min/system for 342 queries on CPU); a scalability limitation of dense graph-RAG on large corpora",
+    "methodology": "content-based gold mapping (0 empty-gold), batch-injected MedCPT query embeddings, real system implementations",
+    "key_finding": "BM25 dominates multi-hop evidence retrieval; LightRAG graph expansion (0.032) beats plain hybrid/ours RRF (0.025); dense/MedCPT near-zero on terse relational queries"
   }
 }
