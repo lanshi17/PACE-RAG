@@ -116,6 +116,13 @@
     "evidence": "401 Token quota exhausted on all generation requests incl. minimal",
     "impact": "Ours in E1/E3, E6 faithfulness judging, E7 ablation",
     "resolution": "refill relay account; resume_when_quota.py --loop auto-completes incrementally",
-    "watcher_running": true
+    "watcher_running": true,
+    "current_relay_state": "connection-level failure beyond quota (conn-fail on all endpoints at last check)"
+  },
+  "framework_validations": {
+    "e7_ablation_behavioral": "ours_full drops old-v1+retracted evidence, ours_no_m2 keeps them - real mechanistic contrast confirmed quota-free",
+    "mirage_dataset_coverage": "all 5 datasets incl BioASQ (3207 questions total)",
+    "resume_infrastructure": "covers complete matrix E1/E3/E4/E5/E6/E7, pre-flight validated",
+    "retrieval_comparison": "6 systems quota-free, corrected content-based gold mapping"
   }
 }
