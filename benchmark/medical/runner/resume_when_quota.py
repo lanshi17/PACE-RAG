@@ -65,6 +65,43 @@ def run_blocked_cells() -> None:
     run_e7(idx, ks=(5,), repeats=3, concurrency=16)
     print("[resume] E7 done", flush=True)
 
+    # E4/E5 full system matrix (matrix requires dense/hybrid/lightrag/hipporag2/bgrag
+    # + medrag for E5, not just bm25/ours). Controlled corpora are small so cheap.
+    print("[resume] E4/E5 full system matrix", flush=True)
+    try:
+        from benchmark.medical.evals.e4_update import eval_update
+        from benchmark.medical.evals.e5_conflict import eval_conflict
+        from benchmark.medical.systems.baselines import build_baselines
+        all_systems = dict(ag)
+        all_systems["ours"] = build_ours(idx)
+        for nm, sm in build_baselines(idx).items():
+            all_systems.setdefault(nm, sm)
+        eval_update(all_systems, ratios=(0.01, 0.05, 0.10), concurrency=12)
+        eval_conflict(all_systems, concurrency=12)
+        print("[resume] E4/E5 done", flush=True)
+    except Exception as exc:
+        print(f"[resume] E4/E5 error {exc}", flush=True)
+
+    # E6 reliability: faithfulness judging + citation/abstention over E1/E3 rows.
+    print("[resume] E6 reliability", flush=True)
+    try:
+        import json as _json
+        from benchmark.medical.evals.e6_reliability import eval_reliability
+        from benchmark.medical.runner.harness import RESULTS
+        gen_rows = []
+        for p in (RESULTS / "e1" / "e1_raw.jsonl", RESULTS / "e3" / "e3_raw.jsonl"):
+            if p.exists():
+                gen_rows.extend(_json.loads(line) for line in p.read_text().splitlines() if line.strip())
+        resolve = lambda cid: (idx.get(cid).text if idx.get(cid) else None)
+        from benchmark.medical.data_ops.datasets import load_mirage
+        all_records = []
+        for recs in load_mirage().values():
+            all_records.extend(recs)
+        eval_reliability(all_systems, all_records, gen_rows, concurrency=12, resolve_chunk_text=resolve)
+        print("[resume] E6 done", flush=True)
+    except Exception as exc:
+        print(f"[resume] E6 error {exc}", flush=True)
+
     from benchmark.medical.report import generate_report
     generate_report()
     print("[resume] report regenerated", flush=True)
