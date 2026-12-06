@@ -93,8 +93,10 @@ def aggregate_repeats(per_repeat: list[list[float]]) -> dict[str, object]:
     """
     repeat_means = [float(np.mean(r)) if r else 0.0 for r in per_repeat]
     ci = mean_ci(repeat_means)
+    # Ragged repeats (partial completion) must not index past the shortest repeat.
+    min_len = min((len(r) for r in per_repeat), default=0)
     pooled = [float(np.mean([per_repeat[r][i] for r in range(len(per_repeat))]))
-              for i in range(len(per_repeat[0]))] if per_repeat and per_repeat[0] else []
+              for i in range(min_len)] if min_len else []
     return {
         "repeat_means": repeat_means,
         "mean": ci.mean,
