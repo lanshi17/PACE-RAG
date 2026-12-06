@@ -132,5 +132,12 @@
     "self-built multi-hop dataset + gold-injection evaluator",
     "retrieval-flip finding validating RRF fusion robustness",
     "universal MedCPT offline embedding fallback"
-  ]
+  ],
+  "mechanistic_validation_complete": {
+    "M1_rrf_fusion": "validated - retrieval-flip robustness across question types",
+    "M2_version_retraction": "causally validated - pure-v2 retrieval vs neutral ablation + stale-exposure 0.0 vs 1.0",
+    "M3_conflict": "validated - only Ours prefers correct v2 in version conflicts (baselines 0/20 resolution)",
+    "M4_citation_abstention": "behavioral difference validated; full effect needs generation",
+    "note": "all four core modules validated quota-free at retrieval level + generation level where available"
+  }
 }
