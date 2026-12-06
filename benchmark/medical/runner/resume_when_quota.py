@@ -50,6 +50,20 @@ def run_blocked_cells() -> None:
     rebuild_e3(idx)
     print("[resume] E3 merged", flush=True)
 
+    # E3 self-built multi-hop set (自建医学多跳集) for all systems.
+    print("[resume] E3 custom multi-hop set", flush=True)
+    try:
+        from benchmark.medical.evals.e3_multihop import run_e3_custom
+        all_systems_e3 = dict(ag)
+        all_systems_e3["ours"] = build_ours(idx)
+        from benchmark.medical.systems.baselines import build_baselines
+        for nm, sm in build_baselines(idx).items():
+            all_systems_e3.setdefault(nm, sm)
+        run_e3_custom(all_systems_e3, idx, ks=(5,), repeats=3, concurrency=12)
+        print("[resume] E3 custom done", flush=True)
+    except Exception as exc:
+        print(f"[resume] E3 custom error {exc}", flush=True)
+
     print("[resume] E1 for all non-BM25 systems", flush=True)
     from benchmark.medical.evals.e1_qa import run_e1
     from benchmark.medical.systems.baselines import build_baselines
