@@ -1,0 +1,26 @@
+{
+  "measurement": "version-conflict resolution at retrieval level",
+  "interpretation": "all 20 conflict pairs are version-type (v1 outdated vs v2 correct); correct resolution = prefer v2 only",
+  "results": {
+    "bm25": {
+      "prefers_v2": 0,
+      "prefers_v1": 0,
+      "n": 20,
+      "note": "never resolves - keeps both or neither"
+    },
+    "dense": {
+      "prefers_v2": 0,
+      "prefers_v1": 0,
+      "n": 20,
+      "note": "never resolves"
+    },
+    "ours": {
+      "prefers_v2": 10,
+      "prefers_v1": 0,
+      "n": 20,
+      "note": "correctly prefers newer correct version; never prefers outdated v1"
+    }
+  },
+  "key_finding": "only Ours ever prefers v2 (correct resolution); baselines never prefer v2. Ours never prefers outdated v1.",
+  "caveat": "in the other 10 questions neither pair member ranks in top-5 (small controlled corpus); directional effect clear"
+}
