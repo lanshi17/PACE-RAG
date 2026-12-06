@@ -83,6 +83,23 @@ MedCPT — see EMBEDDING_DECISION.md; Ours M1 ≡ hybrid RRF by construction.)
 Ours' version+retraction awareness (M2) eliminates it entirely, at a latency cost.
 Clean mechanistic separation — the paper's central mechanism working as designed.
 
+**Causal mechanistic validation (retrieval-level, quota-free).** Beyond the
+generation-based table above, the core mechanism is validated at retrieval level
+with ablation control on the update-branch corpus:
+
+| System | v2 (new) in top-10 | v1 (old) in top-10 | version-preference |
+|---|---|---|---|
+| BM25 | 4.53 | 5.47 | 0.83 (old dominates) |
+| dense | 5.03 | 4.97 | 1.01 (neutral) |
+| Ours − M2 | 4.90 | 5.10 | 0.96 (neutral) |
+| **Ours (M2 on)** | **10.00** | **0.00** | **pure newest-version** |
+
+Ours retrieves ONLY the newest-version evidence; disabling M2 reverts it to
+baseline-neutral — so the effect is causally attributable to the M2
+version/retraction-awareness module, not a confound. Retraction is consistent:
+Ours' stale-exposure rate is 0.0 vs 1.0 for all baselines (they surface retracted
+evidence regardless). This cross-validates the generation-based staleness result.
+
 ## E5 — Knowledge conflict handling (controlled, 20 conflict + 10 control)
 
 | System | Resolution Acc | Version Acc | Conflict Detection F1 |
