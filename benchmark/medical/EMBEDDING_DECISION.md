@@ -31,3 +31,16 @@ encoder backend in `retrievers/base.py`; the cached index is keyed per backend.
 - Generator is the single shared LLM (temp 0) for all systems.
 - Reranker fixed, context budget 8K, top-K 5/10/20, ≥3 repeats, paired bootstrap.
 - BM25 baseline is embedding-independent and fully validated.
+
+## Addendum (post hoc verification)
+
+The relay `text-embedding-3-large` corpus embedding (emb-base.npy, 20037×3072)
+DID complete before quota exhaustion — verified valid (unit norms throughout).
+However, **query** embedding through the relay API is blocked alongside generation
+(401). Because retrieval requires encoding queries at runtime, the canonical relay
+configuration cannot operate while the account is exhausted, even though its corpus
+vectors exist. The MedCPT local backend is therefore not merely preferable but the
+only functional path under this blocker; it is dimensionally consistent end-to-end
+(768-dim corpus + query). If quota is restored, switching `embeddings()`/
+`embed_query()` back to the relay backend restores the canonical matrix
+configuration exactly; both backends' corpus vectors are cached.
