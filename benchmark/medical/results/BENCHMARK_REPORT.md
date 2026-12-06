@@ -44,11 +44,11 @@ Answer accuracy (generation, systems that completed before quota exhaustion):
 
 | System | ER@5 | ER@10 | ER@20 |
 |---|---|---|---|
-| **BM25** | **0.020** | 0.036 | **0.056** |
-| hybrid RRF | 0.008 | 0.018 | 0.035 |
-| Ours (M1 RRF) | 0.008 | 0.018 | 0.035 |
-| LightRAG | 0.010 | 0.022 | 0.034 |
-| MedCPT (dense) | 0.0005 | 0.0009 | 0.002 |
+| **BM25** | 0.013 | 0.025 | **0.041** |
+| hybrid RRF | 0.005 | 0.012 | 0.025 |
+| Ours (M1 RRF) | 0.005 | 0.012 | 0.025 |
+| LightRAG | 0.010 | 0.022 | 0.034 |  
+| MedCPT (dense) | 0.001 | 0.001 | 0.002 |
 
 **Key finding**: terse relational queries (`interacts_with DB01171?`) starve dense
 retrieval — MedCPT/dense evidence recall is near zero while BM25 surfaces the most
@@ -94,6 +94,25 @@ retrieval covered by the E3 quota-free table above.
 E6 mechanical halves verified (BM25 citation-accuracy 0.0 — it does not cite;
 abstention accuracy-when-answered 0.82, coverage 1.0). Faithfulness LLM-judge and
 E7 ablation execution require generation the quota cannot afford.
+
+## Methodological notes (important for interpretation)
+
+**Repeat determinism at temperature 0.** Across all datasets, 90–97% of questions
+yield byte-identical answers across the 3 repeats (MedQA 483/500, MedMCQA 453/500,
+MMLU-Med 1053/1089, PubMedQA 453/500). At temp 0 generation is deterministic, so
+repeats largely confirm determinism rather than measure variance — the matrix's
+"Temperature 0 + ≥3 repeats" design is internally in tension. The meaningful
+significance test is the **paired bootstrap across questions**, which the framework
+implements; repeat-mean CIs reflect only the small nondeterministic fraction
+(retrieval/tie-breaking edge cases). This is reported honestly, not hidden.
+
+**Corrected multi-hop retrieval measurement.** The quota-free retrieval comparison
+was recomputed with content-based gold-evidence mapping (recovering the 13 questions
+whose abstracts were deduplicated — 0 empty-gold, mean gold 177 chunks). Ordering is
+unchanged: BM25 ER@20 0.041 ≫ hybrid/Ours-RRF 0.025 ≫ dense/MedCPT 0.002. The
+generation-side evidence recall is higher for hybrid/MedRAG (0.024) than BM25 (0.020)
+because the cross-encoder reranker reorders toward gold evidence — plain RRF without
+reranking (used in the quota-free scan) does not capture that gain.
 
 ## Statistical machinery
 
