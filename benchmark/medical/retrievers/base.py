@@ -176,6 +176,16 @@ class CorpusIndex:
             self._emb = np.load(cache_file)
             return self._emb
         texts = [c.text for c in self.chunks]
+        # MedCPT is the only functional embedding backend while the relay is
+        # quota/connection-blocked: it encodes locally with no relay dependency.
+        # Use it for every corpus (not just "base") so dense retrieval works
+        # offline for BioASQ and the dynamic/controlled corpora too.
+        encode = _medcpt_batch_encoder()
+        if encode is not None:
+            self._emb = encode(texts)
+            np.save(cache_file, self._emb)
+            return self._emb
+        # relay embedding fallback (only reached if torch/MedCPT unavailable)
         vectors = []
         batch = 32
         for i in range(0, len(texts), batch):
@@ -194,10 +204,10 @@ class CorpusIndex:
 
     def embed_query(self, query: str) -> np.ndarray:
         medcpt_file = INDEX_DIR / "medcpt-corpus-emb.npy"
-        if self.cache_tag == "base" and medcpt_file.exists():
-            encode_q = _medcpt_query_encoder()
-            if encode_q is not None:
-                return encode_q(query)
+        # MedCPT query encoder works locally for every corpus while the relay is blocked.
+        encode_q = _medcpt_query_encoder()
+        if encode_q is not None:
+            return encode_q(query)
         key = "embq-" + query
         cached = cache_get("embed", key)
         if cached is not None:
