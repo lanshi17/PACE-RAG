@@ -32,8 +32,16 @@ def run_e7(
     if sample_per_dataset:
         datasets = {k: v[:sample_per_dataset] for k, v in datasets.items()}
 
-    all_rows: list[dict] = []
+    # Every ablation class is named "ours". The generation cache is keyed by
+    # that name, so leaving it unchanged would reuse the full system's answer
+    # for a variant whose retrieval or prompt differs. ours_full keeps "ours"
+    # and therefore reuses the E1 generation.
+    merged = _load_e7(OUT / "e7_raw.jsonl")
     for abl_name, system in ablations.items():
+        if abl_name != "ours_full":
+            system.NAME = abl_name
+        print(f"[e7] {abl_name}", flush=True)
+        abl_rows: list[dict] = []
         for ds_name, records in datasets.items():
             for k in ks:
                 for rep in range(repeats):
@@ -41,9 +49,31 @@ def run_e7(
                     for r in rows:
                         r["eval"] = "e7"
                         r["ablation"] = abl_name
-                    all_rows.extend(rows)
-    save_results(all_rows, OUT / "e7_raw.jsonl")
-    return summarize_e7(all_rows, ks=ks)
+                    abl_rows.extend(rows)
+                    print(f"[e7] {abl_name} {ds_name} k{k} r{rep} n={len(rows)}", flush=True)
+        merged = _merge_e7(merged, abl_rows)
+        save_results(merged, OUT / "e7_raw.jsonl")
+        summarize_e7(merged, ks=ks)
+    return summarize_e7(merged, ks=ks)
+
+
+def _load_e7(path) -> list[dict]:
+    if not path.exists():
+        return []
+    rows = []
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            if line.strip():
+                rows.append(json.loads(line))
+    return rows
+
+
+def _merge_e7(existing: list[dict], new_rows: list[dict]) -> list[dict]:
+    key = ("ablation", "dataset", "qid", "k", "repeat")
+    merged = {tuple(row.get(part) for part in key): row for row in existing}
+    for row in new_rows:
+        merged[tuple(row.get(part) for part in key)] = row
+    return list(merged.values())
 
 
 def summarize_e7(rows: list[dict], *, ks=(5,)) -> dict:

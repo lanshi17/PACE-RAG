@@ -67,9 +67,10 @@ def run_e3(
         records = records[:max_questions]
     gold_map = build_gold_map(index, split)
 
-    all_rows: list[dict] = []
+    merged = _load_e3(OUT / "e3_raw.jsonl")
     for sys_name, system in systems.items():
         print(f"[e3] {sys_name}", flush=True)
+        sys_rows: list[dict] = []
         for k in ks:
             for rep in range(repeats):
                 rows = evaluate_system(system, records, k=k, repeat=rep, concurrency=concurrency)
@@ -79,10 +80,11 @@ def run_e3(
                     retrieved = set(r.get("context_ids", []))
                     r["evidence_recall"] = evidence_recall(list(retrieved), gold)
                     r["complete_evidence_recall"] = complete_evidence_recall(list(retrieved), gold)
-                all_rows.extend(rows)
+                sys_rows.extend(rows)
                 print(f"[e3] {sys_name} k{k} r{rep} n={len(rows)}", flush=True)
-    merged = _merge_e3(_load_e3(OUT / "e3_raw.jsonl"), all_rows)
-    save_results(merged, OUT / "e3_raw.jsonl")
+        merged = _merge_e3(merged, sys_rows)
+        save_results(merged, OUT / "e3_raw.jsonl")
+        summarize_e3(merged, ks=ks)
     return summarize_e3(merged, ks=ks)
 
 
