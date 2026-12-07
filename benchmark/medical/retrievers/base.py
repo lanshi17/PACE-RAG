@@ -19,6 +19,7 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -63,7 +64,7 @@ def _cosine(query: np.ndarray, matrix: np.ndarray) -> np.ndarray:
 _MEDCPT_ARTICLE = None
 _MEDCPT_QUERY = None
 _MEDCPT_CHECKED = False
-
+_MEDCPT_LOCK = threading.Lock()
 
 def _medcpt_paths():
     from pathlib import Path as _P
@@ -76,24 +77,29 @@ def _load_medcpt():
     global _MEDCPT_CHECKED, _MEDCPT_ARTICLE, _MEDCPT_QUERY
     if _MEDCPT_CHECKED:
         return (_MEDCPT_QUERY, _MEDCPT_ARTICLE)
-    _MEDCPT_CHECKED = True
-    try:
-        from transformers import AutoTokenizer, AutoModel
-        import torch
-        torch.set_num_threads(max(1, (os.cpu_count() or 8) - 2))
-        qdir, adir = _medcpt_paths()
-        if not (qdir / "model.safetensors").exists() or not (adir / "model.safetensors").exists():
-            return (None, None)
-        qtok = AutoTokenizer.from_pretrained(str(qdir))
-        qmodel = AutoModel.from_pretrained(str(qdir)).eval()
-        atok = AutoTokenizer.from_pretrained(str(adir))
-        amodel = AutoModel.from_pretrained(str(adir)).eval()
-        _MEDCPT_QUERY = (qtok, qmodel, torch)
-        _MEDCPT_ARTICLE = (atok, amodel, torch)
-    except Exception:
-        _MEDCPT_QUERY = None
-        _MEDCPT_ARTICLE = None
-    return (_MEDCPT_QUERY, _MEDCPT_ARTICLE)
+    with _MEDCPT_LOCK:
+        if _MEDCPT_CHECKED:
+            return (_MEDCPT_QUERY, _MEDCPT_ARTICLE)
+        try:
+            from transformers import AutoTokenizer, AutoModel
+            import torch
+            torch.set_num_threads(max(1, (os.cpu_count() or 8) - 2))
+            qdir, adir = _medcpt_paths()
+            if (qdir / "model.safetensors").exists() and (adir / "model.safetensors").exists():
+                qtok = AutoTokenizer.from_pretrained(str(qdir))
+                qmodel = AutoModel.from_pretrained(str(qdir)).eval()
+                atok = AutoTokenizer.from_pretrained(str(adir))
+                amodel = AutoModel.from_pretrained(str(adir)).eval()
+                _MEDCPT_QUERY = (qtok, qmodel, torch)
+                _MEDCPT_ARTICLE = (atok, amodel, torch)
+            else:
+                _MEDCPT_QUERY = None
+                _MEDCPT_ARTICLE = None
+        except Exception:
+            _MEDCPT_QUERY = None
+            _MEDCPT_ARTICLE = None
+        _MEDCPT_CHECKED = True
+        return (_MEDCPT_QUERY, _MEDCPT_ARTICLE)
 
 
 def _mean_pool(model_out, inputs, torch):

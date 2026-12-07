@@ -27,23 +27,53 @@ def run_e1(
 ) -> dict:
     """Run E1 for every system × dataset × k × repeat. Returns summary dict.
 
-    systems: name -> RAGSystem instance.
+    systems: name -> RAGSystem instance. Existing rows in ``e1_raw.jsonl`` are
+    kept. A new row replaces an older row with the same system, dataset,
+    question, k, and repeat. The file is rewritten after each system, so a
+    killed run does not drop earlier systems.
     """
     datasets = datasets or load_mirage()
     if sample_per_dataset:
         datasets = {n: recs[:sample_per_dataset] for n, recs in datasets.items()}
 
-    all_rows: list[dict] = []
+    raw_path = OUT / "e1_raw.jsonl"
+    merged = _load_jsonl(raw_path)
     for sys_name, system in systems.items():
+        print(f"[e1] {sys_name}", flush=True)
+        sys_rows: list[dict] = []
         for ds_name, records in datasets.items():
             for k in ks:
                 for rep in range(repeats):
                     rows = evaluate_system(system, records, k=k, repeat=rep, concurrency=concurrency)
                     for r in rows:
                         r["eval"] = "e1"
-                    all_rows.extend(rows)
-    save_results(all_rows, OUT / "e1_raw.jsonl")
-    return summarize_e1(all_rows, ks=ks, repeats=repeats)
+                    sys_rows.extend(rows)
+                    print(f"[e1] {sys_name} {ds_name} k{k} r{rep} n={len(rows)}", flush=True)
+        merged = _merge_rows(merged, sys_rows)
+        save_results(merged, raw_path)
+        summarize_e1(merged, ks=ks, repeats=repeats)
+    return summarize_e1(merged, ks=ks, repeats=repeats)
+
+
+_ROW_KEY = ("system", "dataset", "qid", "k", "repeat")
+
+
+def _load_jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    rows = []
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            if line.strip():
+                rows.append(json.loads(line))
+    return rows
+
+
+def _merge_rows(existing: list[dict], new_rows: list[dict]) -> list[dict]:
+    merged = {tuple(row.get(key) for key in _ROW_KEY): row for row in existing}
+    for row in new_rows:
+        merged[tuple(row.get(key) for key in _ROW_KEY)] = row
+    return list(merged.values())
 
 
 def summarize_e1(rows: list[dict], *, ks=(5,), repeats: int = 3) -> dict:

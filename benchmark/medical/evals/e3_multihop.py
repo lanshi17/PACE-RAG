@@ -69,6 +69,7 @@ def run_e3(
 
     all_rows: list[dict] = []
     for sys_name, system in systems.items():
+        print(f"[e3] {sys_name}", flush=True)
         for k in ks:
             for rep in range(repeats):
                 rows = evaluate_system(system, records, k=k, repeat=rep, concurrency=concurrency)
@@ -79,8 +80,29 @@ def run_e3(
                     r["evidence_recall"] = evidence_recall(list(retrieved), gold)
                     r["complete_evidence_recall"] = complete_evidence_recall(list(retrieved), gold)
                 all_rows.extend(rows)
-    save_results(all_rows, OUT / "e3_raw.jsonl")
-    return summarize_e3(all_rows, ks=ks)
+                print(f"[e3] {sys_name} k{k} r{rep} n={len(rows)}", flush=True)
+    merged = _merge_e3(_load_e3(OUT / "e3_raw.jsonl"), all_rows)
+    save_results(merged, OUT / "e3_raw.jsonl")
+    return summarize_e3(merged, ks=ks)
+
+
+def _load_e3(path) -> list[dict]:
+    if not path.exists():
+        return []
+    rows = []
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            if line.strip():
+                rows.append(json.loads(line))
+    return rows
+
+
+def _merge_e3(existing: list[dict], new_rows: list[dict]) -> list[dict]:
+    key = ("system", "qid", "k", "repeat")
+    merged = {tuple(row.get(part) for part in key): row for row in existing}
+    for row in new_rows:
+        merged[tuple(row.get(part) for part in key)] = row
+    return list(merged.values())
 
 
 def summarize_e3(rows: list[dict], *, ks=(5,)) -> dict:

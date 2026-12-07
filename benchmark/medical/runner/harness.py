@@ -30,6 +30,19 @@ def _gen_key(system: str, qid: str, k: int, repeat: int) -> str:
     return f"gen|{system}|{qid}|k{k}|r{repeat}"
 
 
+def _reusable(cached: Any) -> bool:
+    """A cached row is reusable only when generation actually returned text.
+
+    Quota failures were cached with ``meta.error`` or an empty answer. Treating
+    those as hits would make a resumed run skip the question forever.
+    """
+    if not isinstance(cached, dict):
+        return False
+    meta = cached.get("meta") or {}
+    if isinstance(meta, dict) and meta.get("error"):
+        return False
+    return bool(str(cached.get("answer_text") or "").strip())
+
 def _record(system_name: str, rec: QARecord, k: int, repeat: int,
             out: SystemOutput | None, error: str | None) -> dict[str, Any]:
     base = {
@@ -89,7 +102,7 @@ def evaluate_system(
         async def one(i: int, rec: QARecord) -> None:
             key = _gen_key(system_name, rec.qid, k, repeat)
             cached = cache_get("gen", key)
-            if cached is not None:
+            if _reusable(cached):
                 outputs[i] = cached
                 return
             async with sem:
