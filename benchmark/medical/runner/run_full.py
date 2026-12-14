@@ -99,26 +99,21 @@ def main(argv=None):
         print(f"[full] E5 done {time.time()-t0:.0f}s", flush=True)
 
     if "e7" in args.evals:
-        from benchmark.medical.evals.e7_ablation import run_e7
+        from benchmark.medical.evals.e7_ablation import run_e7, run_e7_freshness
         print("[full] === E7 ablation ===", flush=True)
-        done["e7"] = run_e7(index, datasets=datasets, ks=tuple(args.ks),
+        done["e7"] = run_e7(index, ks=tuple(args.ks),
                             repeats=args.repeats, concurrency=args.concurrency,
                             sample_per_dataset=args.sample)
+        done["e7_freshness"] = run_e7_freshness(index, ks=tuple(args.ks),
+                                                repeats=args.repeats, concurrency=args.concurrency)
         print(f"[full] E7 done {time.time()-t0:.0f}s", flush=True)
 
     # E6 reliability reuses E1/E3 generation rows.
     if "e6" in args.evals:
-        from benchmark.medical.evals.e6_reliability import eval_reliability
+        from benchmark.medical.evals.e6_reliability import run_logged_reliability
         print("[full] === E6 reliability ===", flush=True)
         try:
-            gen_rows = []
-            for p in (RESULTS / "e1" / "e1_raw.jsonl", RESULTS / "e3" / "e3_raw.jsonl"):
-                if p.exists():
-                    gen_rows.extend(json.loads(line) for line in p.read_text().splitlines() if line.strip())
-            all_records = [r for recs in datasets.values() for r in recs]
-            resolve = lambda cid: (index.get(cid).text if index.get(cid) else None)
-            done["e6"] = eval_reliability(systems, all_records, gen_rows,
-                                          concurrency=args.concurrency, resolve_chunk_text=resolve)
+            done["e6"] = run_logged_reliability(systems, concurrency=args.concurrency, repeats=args.repeats)
         except Exception as exc:
             print(f"[full] E6 error {exc}", flush=True)
         print(f"[full] E6 done {time.time()-t0:.0f}s", flush=True)

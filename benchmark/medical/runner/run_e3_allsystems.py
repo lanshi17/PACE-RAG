@@ -35,10 +35,8 @@ def main():
     result = run_e3(systems, idx, ks=(5,), repeats=3, concurrency=20)
     print(f"[e3-all] DONE in {time.time()-t0:.0f}s", flush=True)
     for key, cell in result["cells"].items():
-        print(key,
-              "ans_acc", round(cell["answer_accuracy"]["mean"], 3),
-              "ev_recall", round(cell["evidence_recall"]["mean"], 3),
-              "complete_ev", round(cell["complete_evidence_recall"]["mean"], 3), flush=True)
+        print(key, "answer accuracy", cell["answer_accuracy"],
+              "valid attempts", cell["n_valid_attempts"], "complete", cell["complete"], flush=True)
 
 if __name__ == "__main__":
     main()

@@ -13,7 +13,6 @@ import glob
 import json
 from pathlib import Path
 
-from benchmark.medical.data_ops.datasets import load_medhopqa
 from benchmark.medical.evals.e3_multihop import build_gold_map, summarize_e3
 from benchmark.medical.evals.metrics import complete_evidence_recall, evidence_recall
 from benchmark.medical.runner.harness import RESULTS
@@ -59,23 +58,13 @@ def rebuild_e3(index, out_path: Path | None = None) -> dict:
     with out_path.open("w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    summary = summarize_e3(rows, ks=(5,))
-    # annotate validity
-    validity = {}
-    for s in sorted({r["system"] for r in rows}):
-        sub = [r for r in rows if r["system"] == s]
-        validity[s] = len(sub)
-    summary["valid_rows_per_system"] = validity
-    (OUT / "e3_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    return summary
+    return summarize_e3(rows, question_ids=gold_map.keys())
 
 
 if __name__ == "__main__":
     from benchmark.medical.retrievers.base import CorpusIndex
     idx = CorpusIndex()
     s = rebuild_e3(idx)
-    print("valid rows per system:", s["valid_rows_per_system"])
     for key, cell in sorted(s["cells"].items()):
-        print(f"{key:14s} ans_acc {cell['answer_accuracy']['mean']:.3f} "
-              f"ev_recall {cell['evidence_recall']['mean']:.3f} "
-              f"n={cell['n_questions']} reps={cell['n_repeats']}")
+        print(key, "answer accuracy", cell["answer_accuracy"],
+              "valid attempts", cell["n_valid_attempts"], "complete", cell["complete"])

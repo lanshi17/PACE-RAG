@@ -212,19 +212,28 @@ def load_trec_covid_topics() -> list[dict[str, str]]:
             "narrative": (t.findtext("narrative") or "").strip(),
         })
     return topics
+
+
 def load_trec_covid_qrels() -> dict[str, dict[str, int]]:
-    """qrels: topic -> {docid: relevance}."""
-    path = DATA_ROOT / "trec_covid" / "qrels.txt"
+    """TREC-COVID Complete cumulative judgments for the July 16 corpus."""
+    path = DATA_ROOT / "trec_covid" / "qrels-covid_d5_j0.5-5.txt"
     qrels: dict[str, dict[str, int]] = {}
-    last_round_topic = {}
-    for line in path.read_text().splitlines():
-        parts = line.split()
-        if len(parts) != 4:
-            continue
-        topic, _, docid, rel = parts
-        # qrels file across rounds; keep the round-3 cumulative judgment keyed by topic number
-        qrels.setdefault(topic, {})[docid] = int(rel)
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            topic, _, docid, rel = line.split()
+            grade = int(rel)
+            judgments = qrels.setdefault(topic, {})
+            if grade not in (-1, 0, 1, 2) or docid in judgments:
+                raise ValueError(f"Invalid TREC-COVID judgment for {topic}/{docid}: {rel}")
+            # Unjudged documents (-1) have zero gain, like absent qrels.
+            judgments[docid] = max(0, grade)
     return qrels
+
+
+def load_trec_covid_docids() -> set[str]:
+    """Official CORD-UID universe of TREC-COVID Complete."""
+    path = DATA_ROOT / "trec_covid" / "docids-rnd5.txt"
+    return set(path.read_text(encoding="utf-8").split())
 
 
 if __name__ == "__main__":

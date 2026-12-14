@@ -14,16 +14,25 @@ from __future__ import annotations
 
 import asyncio
 import json
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from benchmark.medical.data_ops.datasets import QARecord
 from benchmark.medical.evals.metrics import accuracy, exact_match, f1_score
 from benchmark.medical.infra import AsyncLLM, cache_get, cache_set
+from benchmark.medical.retrievers.shared_api import SharedAPIIndex
 from benchmark.medical.systems.base import RAGSystem, SystemOutput
 
 RESULTS = Path(__file__).resolve().parent.parent / "results"
 RESULTS.mkdir(parents=True, exist_ok=True)
+
+
+@dataclass(frozen=True)
+class GenerationRun:
+    """Artifact root keyed by the protocol; its basename also scopes disk cache."""
+
+    root: Path
 
 
 def _gen_key(system: str, qid: str, k: int, repeat: int) -> str:
@@ -39,9 +48,14 @@ def _reusable(cached: Any) -> bool:
     if not isinstance(cached, dict):
         return False
     meta = cached.get("meta") or {}
-    if isinstance(meta, dict) and meta.get("error"):
+    if "error" in meta:
         return False
     return bool(str(cached.get("answer_text") or "").strip())
+
+
+def is_quota_failure(row: dict[str, Any]) -> bool:
+    error = ((row.get("meta") or {}).get("error") or "").lower()
+    return "token quota exhausted" in error or "token quota is not enough" in error
 
 def _record(system_name: str, rec: QARecord, k: int, repeat: int,
             out: SystemOutput | None, error: str | None) -> dict[str, Any]:
@@ -76,18 +90,33 @@ def evaluate_system(
     k: int = 5,
     repeat: int = 0,
     concurrency: int = 24,
+    stop_on_quota: bool = False,
+    run: GenerationRun | None = None,
 ) -> list[dict[str, Any]]:
-    """Evaluate one system over records; returns ordered per-item scored dicts."""
+    """Return ordered attempts; optionally stop scheduling misses on quota failure."""
     system_name = system.NAME
+    cache_kind = "gen"
+    fingerprint = None
+    if run is not None:
+        if not isinstance(system.index, SharedAPIIndex):
+            raise TypeError("Scoped generation requires a shared API index")
+        cache_kind = f"gen-{run.root.name}"
+        fingerprint = system.index.corpus_fingerprint
+
+    def key_for(rec: QARecord) -> str:
+        key = _gen_key(system_name, rec.qid, k, repeat)
+        if fingerprint is None:
+            return key
+        return json.dumps((fingerprint, rec.dataset, key), ensure_ascii=False)
 
     async def _run() -> list[dict[str, Any]]:
         llm = AsyncLLM(concurrency=concurrency)
         sem = asyncio.Semaphore(concurrency)
+        quota_exhausted = False
         loop = asyncio.get_running_loop()
         outputs: list[dict[str, Any] | None] = [None] * len(records)
 
-        def _answer_sync(i: int, rec: QARecord) -> None:
-            key = _gen_key(system_name, rec.qid, k, repeat)
+        def _answer_sync(i: int, rec: QARecord, key: str) -> None:
             def generate(messages):
                 fut = asyncio.run_coroutine_threadsafe(llm.chat(messages), loop)
                 return fut.result(timeout=180)
@@ -96,17 +125,23 @@ def evaluate_system(
                 recd = _record(system_name, rec, k, repeat, out, None)
             except Exception as exc:
                 recd = _record(system_name, rec, k, repeat, None, str(exc))
-            cache_set("gen", key, recd)
+            cache_set(cache_kind, key, recd)
             outputs[i] = recd
 
         async def one(i: int, rec: QARecord) -> None:
-            key = _gen_key(system_name, rec.qid, k, repeat)
-            cached = cache_get("gen", key)
+            nonlocal quota_exhausted
+            key = key_for(rec)
+            cached = cache_get(cache_kind, key)
             if _reusable(cached):
                 outputs[i] = cached
                 return
             async with sem:
-                await asyncio.to_thread(_answer_sync, i, rec)
+                if quota_exhausted:
+                    return
+                await asyncio.to_thread(_answer_sync, i, rec, key)
+                row = outputs[i]
+                if stop_on_quota and row is not None and is_quota_failure(row):
+                    quota_exhausted = True
 
         await asyncio.gather(*(one(i, r) for i, r in enumerate(records)))
         await llm.close()

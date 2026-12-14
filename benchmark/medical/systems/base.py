@@ -24,6 +24,8 @@ from typing import Any
 from benchmark.medical.data_ops.datasets import QARecord
 from benchmark.medical.infra import CONTEXT_BUDGET_TOKENS, count_tokens, truncate_to_budget
 from benchmark.medical.retrievers.base import CorpusIndex, RetrievalHit
+from benchmark.medical.retrievers.shared_api import SharedAPIIndex
+from benchmark.medical.systems.context import pack_numbered_evidence
 
 
 @dataclass
@@ -77,6 +79,13 @@ class RAGSystem:
 
     # -- prompt construction ------------------------------------------------
     def build_context_block(self, hits: list[RetrievalHit], budget: int = CONTEXT_BUDGET_TOKENS) -> str:
+        return self._context_and_hits(hits, budget)[0]
+
+    def _context_and_hits(
+        self, hits: list[RetrievalHit], budget: int = CONTEXT_BUDGET_TOKENS,
+    ) -> tuple[str, list[RetrievalHit]]:
+        if isinstance(self.index, SharedAPIIndex):
+            return pack_numbered_evidence(hits, budget)
         lines = []
         used = 0
         for i, h in enumerate(hits):
@@ -91,7 +100,7 @@ class RAGSystem:
             used += cost
             if used >= budget:
                 break
-        return "\n\n".join(lines)
+        return "\n\n".join(lines), hits
 
     def mcq_prompt(self, record: QARecord, context_block: str) -> list[dict[str, str]]:
         # yes/no/maybe datasets (PubMedQA) use the tokens directly, not letters.
@@ -151,7 +160,7 @@ class RAGSystem:
         if record.dataset == "medhopqa":
             query = self._multihop_query(record)
         hits = self.retrieve(query, k)
-        context_block = self.build_context_block(hits)
+        context_block, evidence = self._context_and_hits(hits)
         # PubMedQA/MedHopQA supply their own gold context; RAG still retrieves.
         if record.dataset == "medhopqa":
             messages = self._format_mcq_prompt(record, context_block)
@@ -161,8 +170,8 @@ class RAGSystem:
         valid = list(record.choices.keys())
         choice = self.extract_choice(raw, valid)
         return SystemOutput(
-            answer_text=raw, choice=choice, contexts=hits,
-            citations=[h.chunk_id for h in hits],
+            answer_text=raw, choice=choice, contexts=evidence,
+            citations=[h.chunk_id for h in evidence],
         )
 
 

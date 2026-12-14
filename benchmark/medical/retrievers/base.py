@@ -301,10 +301,14 @@ def get_reranker():
         return None
 
 
-def rerank(query: str, hits: list[RetrievalHit], top: int) -> list[RetrievalHit]:
-    """Cross-encoder rerank; falls back to original order if unavailable."""
+def rerank(query: str, hits: list[RetrievalHit], top: int, *, required: bool = False) -> list[RetrievalHit]:
+    """Cross-encoder rerank, optionally failing instead of falling back to the input order."""
+    if not hits:
+        return []
     loaded = get_reranker()
-    if loaded is None or not hits:
+    if loaded is None:
+        if required:
+            raise RuntimeError("Required cross-encoder reranker is unavailable")
         return hits[:top]
     tok, model, torch = loaded
     pairs = [[query, h.text] for h in hits]
@@ -324,4 +328,6 @@ def rerank(query: str, hits: list[RetrievalHit], top: int) -> list[RetrievalHit]
             ))
         return out[:top]
     except Exception:
+        if required:
+            raise
         return hits[:top]

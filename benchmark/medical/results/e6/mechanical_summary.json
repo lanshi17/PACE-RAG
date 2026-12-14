@@ -1,93 +1,1429 @@
 {
   "eval": "e6_mechanical",
-  "faithfulness_judge": "not_run",
-  "reason": "relay token quota exhausted",
+  "faithfulness_judge": "not_run_in_mechanical_pass",
+  "denominator": "Completed scheduled outputs only; empty outputs and rows with meta.error are reported as failures.",
+  "target_repeats": 3,
   "rows_read": {
-    "e1": 7767,
-    "e3": 7753
+    "e1": 153936,
+    "e3": 12317
+  },
+  "excluded_out_of_scope_attempts": {
+    "e1": 0,
+    "e3": 5
   },
   "systems": {
+    "e1:bgrag": {
+      "eval": "e1",
+      "system": "bgrag",
+      "n_rows": 9621,
+      "n_questions": 3207,
+      "n_completed": 9621,
+      "n_failed": 0,
+      "n_abstained": 0,
+      "citation_accuracy": 0.0,
+      "answers_with_citation_marker": 0,
+      "abstention": {
+        "accuracy_when_answered": 0.8818210165263486,
+        "coverage": 1.0,
+        "combined_score": 0.8818210165263486
+      },
+      "cells": {
+        "bioasq|k5": {
+          "n_rows": 1854,
+          "n_questions": 618,
+          "n_completed": 1854,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8500539374325782,
+            "coverage": 1.0,
+            "combined_score": 0.8500539374325782
+          }
+        },
+        "medmcqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8146666666666667,
+            "coverage": 1.0,
+            "combined_score": 0.8146666666666667
+          }
+        },
+        "medqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.9473333333333334,
+            "coverage": 1.0,
+            "combined_score": 0.9473333333333334
+          }
+        },
+        "mmlu_med|k5": {
+          "n_rows": 3267,
+          "n_questions": 1089,
+          "n_completed": 3267,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.953168044077135,
+            "coverage": 1.0,
+            "combined_score": 0.953168044077135
+          }
+        },
+        "pubmedqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.7673333333333333,
+            "coverage": 1.0,
+            "combined_score": 0.7673333333333333
+          }
+        }
+      },
+      "faithfulness": null
+    },
     "e1:bm25": {
       "eval": "e1",
       "system": "bm25",
-      "n_rows": 7767,
-      "n_questions": 2589,
+      "n_rows": 28863,
+      "n_questions": 3207,
+      "n_completed": 18196,
+      "n_failed": 10667,
+      "n_abstained": 0,
       "citation_accuracy": 0.0,
-      "answers_with_citation_marker": 0.0,
+      "answers_with_citation_marker": 0,
       "abstention": {
-        "accuracy_when_answered": 0.8923651345435818,
+        "accuracy_when_answered": 0.8939327324686744,
         "coverage": 1.0,
-        "combined_score": 0.8923651345435818
+        "combined_score": 0.8939327324686744
+      },
+      "cells": {
+        "bioasq|k5": {
+          "n_rows": 1854,
+          "n_questions": 618,
+          "n_completed": 1854,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8435814455231931,
+            "coverage": 1.0,
+            "combined_score": 0.8435814455231931
+          }
+        },
+        "bioasq|k10": {
+          "n_rows": 1854,
+          "n_questions": 618,
+          "n_completed": 0,
+          "n_failed": 1854,
+          "n_abstained": 0,
+          "citation_accuracy": null,
+          "answers_with_citation_marker": null,
+          "abstention": null
+        },
+        "bioasq|k20": {
+          "n_rows": 1854,
+          "n_questions": 618,
+          "n_completed": 0,
+          "n_failed": 1854,
+          "n_abstained": 0,
+          "citation_accuracy": null,
+          "answers_with_citation_marker": null,
+          "abstention": null
+        },
+        "medmcqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1498,
+          "n_failed": 2,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8257676902536716,
+            "coverage": 1.0,
+            "combined_score": 0.8257676902536716
+          }
+        },
+        "medmcqa|k10": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8206666666666667,
+            "coverage": 1.0,
+            "combined_score": 0.8206666666666667
+          }
+        },
+        "medmcqa|k20": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8106666666666666,
+            "coverage": 1.0,
+            "combined_score": 0.8106666666666666
+          }
+        },
+        "medqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1494,
+          "n_failed": 6,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.9585006693440429,
+            "coverage": 1.0,
+            "combined_score": 0.9585006693440429
+          }
+        },
+        "medqa|k10": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.954,
+            "coverage": 1.0,
+            "combined_score": 0.954
+          }
+        },
+        "medqa|k20": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.9566666666666667,
+            "coverage": 1.0,
+            "combined_score": 0.9566666666666667
+          }
+        },
+        "mmlu_med|k5": {
+          "n_rows": 3267,
+          "n_questions": 1089,
+          "n_completed": 3260,
+          "n_failed": 7,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.950920245398773,
+            "coverage": 1.0,
+            "combined_score": 0.950920245398773
+          }
+        },
+        "mmlu_med|k10": {
+          "n_rows": 3267,
+          "n_questions": 1089,
+          "n_completed": 2590,
+          "n_failed": 677,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.949034749034749,
+            "coverage": 1.0,
+            "combined_score": 0.949034749034749
+          }
+        },
+        "mmlu_med|k20": {
+          "n_rows": 3267,
+          "n_questions": 1089,
+          "n_completed": 0,
+          "n_failed": 3267,
+          "n_abstained": 0,
+          "citation_accuracy": null,
+          "answers_with_citation_marker": null,
+          "abstention": null
+        },
+        "pubmedqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.7746666666666666,
+            "coverage": 1.0,
+            "combined_score": 0.7746666666666666
+          }
+        },
+        "pubmedqa|k10": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 0,
+          "n_failed": 1500,
+          "n_abstained": 0,
+          "citation_accuracy": null,
+          "answers_with_citation_marker": null,
+          "abstention": null
+        },
+        "pubmedqa|k20": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 0,
+          "n_failed": 1500,
+          "n_abstained": 0,
+          "citation_accuracy": null,
+          "answers_with_citation_marker": null,
+          "abstention": null
+        }
+      },
+      "faithfulness": null
+    },
+    "e1:dense": {
+      "eval": "e1",
+      "system": "dense",
+      "n_rows": 28863,
+      "n_questions": 3207,
+      "n_completed": 9612,
+      "n_failed": 19251,
+      "n_abstained": 0,
+      "citation_accuracy": 0.0,
+      "answers_with_citation_marker": 0,
+      "abstention": {
+        "accuracy_when_answered": 0.8855597170203912,
+        "coverage": 1.0,
+        "combined_score": 0.8855597170203912
+      },
+      "cells": {
+        "bioasq|k5": {
+          "n_rows": 1854,
+          "n_questions": 618,
+          "n_completed": 1854,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8581445523193096,
+            "coverage": 1.0,
+            "combined_score": 0.8581445523193096
+          }
+        },
+        "bioasq|k10": {
+          "n_rows": 1854,
+          "n_questions": 618,
+          "n_completed": 0,
+          "n_failed": 1854,
+          "n_abstained": 0,
+          "citation_accuracy": null,
+          "answers_with_citation_marker": null,
+          "abstention": null
+        },
+        "bioasq|k20": {
+          "n_rows": 1854,
+          "n_questions": 618,
+          "n_completed": 0,
+          "n_failed": 1854,
+          "n_abstained": 0,
+          "citation_accuracy": null,
+          "answers_with_citation_marker": null,
+          "abstention": null
+        },
+        "medmcqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8226666666666667,
+            "coverage": 1.0,
+            "combined_score": 0.8226666666666667
+          }
+        },
+        "medmcqa|k10": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 0,
+          "n_failed": 1500,
+          "n_abstained": 0,
+          "citation_accuracy": null,
+          "answers_with_citation_marker": null,
+          "abstention": null
+        },
+        "medmcqa|k20": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 0,
+          "n_failed": 1500,
+          "n_abstained": 0,
+          "citation_accuracy": null,
+          "answers_with_citation_marker": null,
+          "abstention": null
+        },
+        "medqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.952,
+            "coverage": 1.0,
+            "combined_score": 0.952
+          }
+        },
+        "medqa|k10": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 0,
+          "n_failed": 1500,
+          "n_abstained": 0,
+          "citation_accuracy": null,
+          "answers_with_citation_marker": null,
+          "abstention": null
+        },
+        "medqa|k20": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 0,
+          "n_failed": 1500,
+          "n_abstained": 0,
+          "citation_accuracy": null,
+          "answers_with_citation_marker": null,
+          "abstention": null
+        },
+        "mmlu_med|k5": {
+          "n_rows": 3267,
+          "n_questions": 1089,
+          "n_completed": 3258,
+          "n_failed": 9,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.9536525475751995,
+            "coverage": 1.0,
+            "combined_score": 0.9536525475751995
+          }
+        },
+        "mmlu_med|k10": {
+          "n_rows": 3267,
+          "n_questions": 1089,
+          "n_completed": 0,
+          "n_failed": 3267,
+          "n_abstained": 0,
+          "citation_accuracy": null,
+          "answers_with_citation_marker": null,
+          "abstention": null
+        },
+        "mmlu_med|k20": {
+          "n_rows": 3267,
+          "n_questions": 1089,
+          "n_completed": 0,
+          "n_failed": 3267,
+          "n_abstained": 0,
+          "citation_accuracy": null,
+          "answers_with_citation_marker": null,
+          "abstention": null
+        },
+        "pubmedqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.768,
+            "coverage": 1.0,
+            "combined_score": 0.768
+          }
+        },
+        "pubmedqa|k10": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 0,
+          "n_failed": 1500,
+          "n_abstained": 0,
+          "citation_accuracy": null,
+          "answers_with_citation_marker": null,
+          "abstention": null
+        },
+        "pubmedqa|k20": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 0,
+          "n_failed": 1500,
+          "n_abstained": 0,
+          "citation_accuracy": null,
+          "answers_with_citation_marker": null,
+          "abstention": null
+        }
+      },
+      "faithfulness": null
+    },
+    "e1:hipporag2": {
+      "eval": "e1",
+      "system": "hipporag2",
+      "n_rows": 9621,
+      "n_questions": 3207,
+      "n_completed": 9621,
+      "n_failed": 0,
+      "n_abstained": 0,
+      "citation_accuracy": 0.0,
+      "answers_with_citation_marker": 0,
+      "abstention": {
+        "accuracy_when_answered": 0.8728822367737241,
+        "coverage": 1.0,
+        "combined_score": 0.8728822367737241
+      },
+      "cells": {
+        "bioasq|k5": {
+          "n_rows": 1854,
+          "n_questions": 618,
+          "n_completed": 1854,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8511326860841424,
+            "coverage": 1.0,
+            "combined_score": 0.8511326860841424
+          }
+        },
+        "medmcqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8086666666666666,
+            "coverage": 1.0,
+            "combined_score": 0.8086666666666666
+          }
+        },
+        "medqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.9473333333333334,
+            "coverage": 1.0,
+            "combined_score": 0.9473333333333334
+          }
+        },
+        "mmlu_med|k5": {
+          "n_rows": 3267,
+          "n_questions": 1089,
+          "n_completed": 3267,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.9559228650137741,
+            "coverage": 1.0,
+            "combined_score": 0.9559228650137741
+          }
+        },
+        "pubmedqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.7086666666666667,
+            "coverage": 1.0,
+            "combined_score": 0.7086666666666667
+          }
+        }
+      },
+      "faithfulness": null
+    },
+    "e1:hybrid": {
+      "eval": "e1",
+      "system": "hybrid",
+      "n_rows": 9621,
+      "n_questions": 3207,
+      "n_completed": 9621,
+      "n_failed": 0,
+      "n_abstained": 0,
+      "citation_accuracy": 0.0,
+      "answers_with_citation_marker": 0,
+      "abstention": {
+        "accuracy_when_answered": 0.8876416172954994,
+        "coverage": 1.0,
+        "combined_score": 0.8876416172954994
+      },
+      "cells": {
+        "bioasq|k5": {
+          "n_rows": 1854,
+          "n_questions": 618,
+          "n_completed": 1854,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8473570658036678,
+            "coverage": 1.0,
+            "combined_score": 0.8473570658036678
+          }
+        },
+        "medmcqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8173333333333334,
+            "coverage": 1.0,
+            "combined_score": 0.8173333333333334
+          }
+        },
+        "medqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.9513333333333334,
+            "coverage": 1.0,
+            "combined_score": 0.9513333333333334
+          }
+        },
+        "mmlu_med|k5": {
+          "n_rows": 3267,
+          "n_questions": 1089,
+          "n_completed": 3267,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.9498010407101316,
+            "coverage": 1.0,
+            "combined_score": 0.9498010407101316
+          }
+        },
+        "pubmedqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8086666666666666,
+            "coverage": 1.0,
+            "combined_score": 0.8086666666666666
+          }
+        }
+      },
+      "faithfulness": null
+    },
+    "e1:imedrag": {
+      "eval": "e1",
+      "system": "imedrag",
+      "n_rows": 9621,
+      "n_questions": 3207,
+      "n_completed": 9620,
+      "n_failed": 1,
+      "n_abstained": 0,
+      "citation_accuracy": 0.0,
+      "answers_with_citation_marker": 0,
+      "abstention": {
+        "accuracy_when_answered": 0.8848232848232849,
+        "coverage": 1.0,
+        "combined_score": 0.8848232848232849
+      },
+      "cells": {
+        "bioasq|k5": {
+          "n_rows": 1854,
+          "n_questions": 618,
+          "n_completed": 1853,
+          "n_failed": 1,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8343227199136536,
+            "coverage": 1.0,
+            "combined_score": 0.8343227199136536
+          }
+        },
+        "medmcqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8173333333333334,
+            "coverage": 1.0,
+            "combined_score": 0.8173333333333334
+          }
+        },
+        "medqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.9546666666666667,
+            "coverage": 1.0,
+            "combined_score": 0.9546666666666667
+          }
+        },
+        "mmlu_med|k5": {
+          "n_rows": 3267,
+          "n_questions": 1089,
+          "n_completed": 3267,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.9543924089378635,
+            "coverage": 1.0,
+            "combined_score": 0.9543924089378635
+          }
+        },
+        "pubmedqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.7933333333333333,
+            "coverage": 1.0,
+            "combined_score": 0.7933333333333333
+          }
+        }
+      },
+      "faithfulness": null
+    },
+    "e1:lightrag": {
+      "eval": "e1",
+      "system": "lightrag",
+      "n_rows": 9621,
+      "n_questions": 3207,
+      "n_completed": 9621,
+      "n_failed": 0,
+      "n_abstained": 0,
+      "citation_accuracy": 0.0,
+      "answers_with_citation_marker": 0,
+      "abstention": {
+        "accuracy_when_answered": 0.8834840453175345,
+        "coverage": 1.0,
+        "combined_score": 0.8834840453175345
+      },
+      "cells": {
+        "bioasq|k5": {
+          "n_rows": 1854,
+          "n_questions": 618,
+          "n_completed": 1854,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.86084142394822,
+            "coverage": 1.0,
+            "combined_score": 0.86084142394822
+          }
+        },
+        "medmcqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.816,
+            "coverage": 1.0,
+            "combined_score": 0.816
+          }
+        },
+        "medqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.9493333333333334,
+            "coverage": 1.0,
+            "combined_score": 0.9493333333333334
+          }
+        },
+        "mmlu_med|k5": {
+          "n_rows": 3267,
+          "n_questions": 1089,
+          "n_completed": 3267,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.9516375880012243,
+            "coverage": 1.0,
+            "combined_score": 0.9516375880012243
+          }
+        },
+        "pubmedqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.7646666666666667,
+            "coverage": 1.0,
+            "combined_score": 0.7646666666666667
+          }
+        }
+      },
+      "faithfulness": null
+    },
+    "e1:medcpt": {
+      "eval": "e1",
+      "system": "medcpt",
+      "n_rows": 9621,
+      "n_questions": 3207,
+      "n_completed": 9621,
+      "n_failed": 0,
+      "n_abstained": 0,
+      "citation_accuracy": 0.0,
+      "answers_with_citation_marker": 0,
+      "abstention": {
+        "accuracy_when_answered": 0.8807816235318574,
+        "coverage": 1.0,
+        "combined_score": 0.8807816235318574
+      },
+      "cells": {
+        "bioasq|k5": {
+          "n_rows": 1854,
+          "n_questions": 618,
+          "n_completed": 1854,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8478964401294499,
+            "coverage": 1.0,
+            "combined_score": 0.8478964401294499
+          }
+        },
+        "medmcqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8173333333333334,
+            "coverage": 1.0,
+            "combined_score": 0.8173333333333334
+          }
+        },
+        "medqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.9486666666666667,
+            "coverage": 1.0,
+            "combined_score": 0.9486666666666667
+          }
+        },
+        "mmlu_med|k5": {
+          "n_rows": 3267,
+          "n_questions": 1089,
+          "n_completed": 3267,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.9519436792164064,
+            "coverage": 1.0,
+            "combined_score": 0.9519436792164064
+          }
+        },
+        "pubmedqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.762,
+            "coverage": 1.0,
+            "combined_score": 0.762
+          }
+        }
+      },
+      "faithfulness": null
+    },
+    "e1:medrag": {
+      "eval": "e1",
+      "system": "medrag",
+      "n_rows": 9621,
+      "n_questions": 3207,
+      "n_completed": 9621,
+      "n_failed": 0,
+      "n_abstained": 0,
+      "citation_accuracy": 0.0,
+      "answers_with_citation_marker": 0,
+      "abstention": {
+        "accuracy_when_answered": 0.8618646710321173,
+        "coverage": 1.0,
+        "combined_score": 0.8618646710321173
+      },
+      "cells": {
+        "bioasq|k5": {
+          "n_rows": 1854,
+          "n_questions": 618,
+          "n_completed": 1854,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8522114347357066,
+            "coverage": 1.0,
+            "combined_score": 0.8522114347357066
+          }
+        },
+        "medmcqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.8226666666666667,
+            "coverage": 1.0,
+            "combined_score": 0.8226666666666667
+          }
+        },
+        "medqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.9433333333333334,
+            "coverage": 1.0,
+            "combined_score": 0.9433333333333334
+          }
+        },
+        "mmlu_med|k5": {
+          "n_rows": 3267,
+          "n_questions": 1089,
+          "n_completed": 3267,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.9519436792164064,
+            "coverage": 1.0,
+            "combined_score": 0.9519436792164064
+          }
+        },
+        "pubmedqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.6353333333333333,
+            "coverage": 1.0,
+            "combined_score": 0.6353333333333333
+          }
+        }
+      },
+      "faithfulness": null
+    },
+    "e1:ours": {
+      "eval": "e1",
+      "system": "ours",
+      "n_rows": 28863,
+      "n_questions": 3207,
+      "n_completed": 28863,
+      "n_failed": 0,
+      "n_abstained": 22950,
+      "citation_accuracy": 0.4471468662301216,
+      "answers_with_citation_marker": 0.4471468662301216,
+      "abstention": {
+        "accuracy_when_answered": 0.8303737527481819,
+        "coverage": 0.2048643592142189,
+        "combined_score": 0.17011398676506254
+      },
+      "cells": {
+        "bioasq|k5": {
+          "n_rows": 1854,
+          "n_questions": 618,
+          "n_completed": 1854,
+          "n_failed": 0,
+          "n_abstained": 1688,
+          "citation_accuracy": 0.4395900755124056,
+          "answers_with_citation_marker": 0.4395900755124056,
+          "abstention": {
+            "accuracy_when_answered": 0.963855421686747,
+            "coverage": 0.0895361380798274,
+            "combined_score": 0.08629989212513485
+          }
+        },
+        "bioasq|k10": {
+          "n_rows": 1854,
+          "n_questions": 618,
+          "n_completed": 1854,
+          "n_failed": 0,
+          "n_abstained": 1663,
+          "citation_accuracy": 0.39428263214670983,
+          "answers_with_citation_marker": 0.39428263214670983,
+          "abstention": {
+            "accuracy_when_answered": 0.9633507853403142,
+            "coverage": 0.10302049622437973,
+            "combined_score": 0.09924487594390508
+          }
+        },
+        "bioasq|k20": {
+          "n_rows": 1854,
+          "n_questions": 618,
+          "n_completed": 1854,
+          "n_failed": 0,
+          "n_abstained": 1650,
+          "citation_accuracy": 0.40614886731391586,
+          "answers_with_citation_marker": 0.40614886731391586,
+          "abstention": {
+            "accuracy_when_answered": 0.9656862745098039,
+            "coverage": 0.11003236245954692,
+            "combined_score": 0.10625674217907227
+          }
+        },
+        "medmcqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 1461,
+          "citation_accuracy": 0.3446666666666667,
+          "answers_with_citation_marker": 0.3446666666666667,
+          "abstention": {
+            "accuracy_when_answered": 0.8205128205128205,
+            "coverage": 0.026,
+            "combined_score": 0.021333333333333333
+          }
+        },
+        "medmcqa|k10": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 1447,
+          "citation_accuracy": 0.2866666666666667,
+          "answers_with_citation_marker": 0.2866666666666667,
+          "abstention": {
+            "accuracy_when_answered": 0.8867924528301887,
+            "coverage": 0.035333333333333335,
+            "combined_score": 0.03133333333333333
+          }
+        },
+        "medmcqa|k20": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 1443,
+          "citation_accuracy": 0.26666666666666666,
+          "answers_with_citation_marker": 0.26666666666666666,
+          "abstention": {
+            "accuracy_when_answered": 0.8596491228070176,
+            "coverage": 0.038,
+            "combined_score": 0.03266666666666666
+          }
+        },
+        "medqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 1464,
+          "citation_accuracy": 0.416,
+          "answers_with_citation_marker": 0.416,
+          "abstention": {
+            "accuracy_when_answered": 0.9444444444444444,
+            "coverage": 0.024,
+            "combined_score": 0.02266666666666667
+          }
+        },
+        "medqa|k10": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 1448,
+          "citation_accuracy": 0.37533333333333335,
+          "answers_with_citation_marker": 0.37533333333333335,
+          "abstention": {
+            "accuracy_when_answered": 0.9615384615384616,
+            "coverage": 0.034666666666666665,
+            "combined_score": 0.03333333333333333
+          }
+        },
+        "medqa|k20": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 1433,
+          "citation_accuracy": 0.35533333333333333,
+          "answers_with_citation_marker": 0.35533333333333333,
+          "abstention": {
+            "accuracy_when_answered": 0.9552238805970149,
+            "coverage": 0.04466666666666667,
+            "combined_score": 0.042666666666666665
+          }
+        },
+        "mmlu_med|k5": {
+          "n_rows": 3267,
+          "n_questions": 1089,
+          "n_completed": 3267,
+          "n_failed": 0,
+          "n_abstained": 3043,
+          "citation_accuracy": 0.3501683501683502,
+          "answers_with_citation_marker": 0.3501683501683502,
+          "abstention": {
+            "accuracy_when_answered": 0.9508928571428571,
+            "coverage": 0.06856443220079583,
+            "combined_score": 0.06519742883379247
+          }
+        },
+        "mmlu_med|k10": {
+          "n_rows": 3267,
+          "n_questions": 1089,
+          "n_completed": 3267,
+          "n_failed": 0,
+          "n_abstained": 3010,
+          "citation_accuracy": 0.3042546678910315,
+          "answers_with_citation_marker": 0.3042546678910315,
+          "abstention": {
+            "accuracy_when_answered": 0.9455252918287937,
+            "coverage": 0.07866544230180594,
+            "combined_score": 0.0743801652892562
+          }
+        },
+        "mmlu_med|k20": {
+          "n_rows": 3267,
+          "n_questions": 1089,
+          "n_completed": 3267,
+          "n_failed": 0,
+          "n_abstained": 2972,
+          "citation_accuracy": 0.31986531986531985,
+          "answers_with_citation_marker": 0.31986531986531985,
+          "abstention": {
+            "accuracy_when_answered": 0.9559322033898305,
+            "coverage": 0.09029690847872666,
+            "combined_score": 0.08631772268135904
+          }
+        },
+        "pubmedqa|k5": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 89,
+          "citation_accuracy": 0.9693333333333334,
+          "answers_with_citation_marker": 0.9693333333333334,
+          "abstention": {
+            "accuracy_when_answered": 0.7859673990077959,
+            "coverage": 0.9406666666666667,
+            "combined_score": 0.7393333333333333
+          }
+        },
+        "pubmedqa|k10": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 68,
+          "citation_accuracy": 0.9706666666666667,
+          "answers_with_citation_marker": 0.9706666666666667,
+          "abstention": {
+            "accuracy_when_answered": 0.7912011173184358,
+            "coverage": 0.9546666666666667,
+            "combined_score": 0.7553333333333333
+          }
+        },
+        "pubmedqa|k20": {
+          "n_rows": 1500,
+          "n_questions": 500,
+          "n_completed": 1500,
+          "n_failed": 0,
+          "n_abstained": 71,
+          "citation_accuracy": 0.9646666666666667,
+          "answers_with_citation_marker": 0.9646666666666667,
+          "abstention": {
+            "accuracy_when_answered": 0.7788663400979706,
+            "coverage": 0.9526666666666667,
+            "combined_score": 0.742
+          }
+        }
       },
       "faithfulness": null
     },
     "e3:bgrag": {
       "eval": "e3",
       "system": "bgrag",
-      "n_rows": 3,
-      "n_questions": 3,
+      "n_rows": 1026,
+      "n_questions": 342,
+      "n_completed": 1026,
+      "n_failed": 0,
+      "n_abstained": 0,
       "citation_accuracy": 0.0,
-      "answers_with_citation_marker": 0.0,
+      "answers_with_citation_marker": 0,
       "abstention": {
-        "accuracy_when_answered": 1.0,
+        "accuracy_when_answered": 0.30116959064327486,
         "coverage": 1.0,
-        "combined_score": 1.0
+        "combined_score": 0.30116959064327486
+      },
+      "cells": {
+        "medhopqa|k5": {
+          "n_rows": 1026,
+          "n_questions": 342,
+          "n_completed": 1026,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.30116959064327486,
+            "coverage": 1.0,
+            "combined_score": 0.30116959064327486
+          }
+        }
       },
       "faithfulness": null
     },
     "e3:bm25": {
       "eval": "e3",
       "system": "bm25",
-      "n_rows": 1011,
+      "n_rows": 1026,
       "n_questions": 342,
+      "n_completed": 1026,
+      "n_failed": 0,
+      "n_abstained": 0,
       "citation_accuracy": 0.0,
-      "answers_with_citation_marker": 0.0,
+      "answers_with_citation_marker": 0,
       "abstention": {
-        "accuracy_when_answered": 0.32047477744807124,
+        "accuracy_when_answered": 0.3216374269005848,
         "coverage": 1.0,
-        "combined_score": 0.32047477744807124
+        "combined_score": 0.3216374269005848
+      },
+      "cells": {
+        "medhopqa|k5": {
+          "n_rows": 1026,
+          "n_questions": 342,
+          "n_completed": 1026,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.3216374269005848,
+            "coverage": 1.0,
+            "combined_score": 0.3216374269005848
+          }
+        }
       },
       "faithfulness": null
     },
     "e3:dense": {
       "eval": "e3",
       "system": "dense",
-      "n_rows": 1007,
+      "n_rows": 1026,
       "n_questions": 342,
+      "n_completed": 1026,
+      "n_failed": 0,
+      "n_abstained": 0,
       "citation_accuracy": 0.0,
-      "answers_with_citation_marker": 0.0,
+      "answers_with_citation_marker": 0,
       "abstention": {
-        "accuracy_when_answered": 0.21549155908639522,
+        "accuracy_when_answered": 0.21832358674463936,
         "coverage": 1.0,
-        "combined_score": 0.21549155908639522
+        "combined_score": 0.21832358674463936
+      },
+      "cells": {
+        "medhopqa|k5": {
+          "n_rows": 1026,
+          "n_questions": 342,
+          "n_completed": 1026,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.21832358674463936,
+            "coverage": 1.0,
+            "combined_score": 0.21832358674463936
+          }
+        }
       },
       "faithfulness": null
     },
     "e3:hipporag2": {
       "eval": "e3",
       "system": "hipporag2",
-      "n_rows": 620,
+      "n_rows": 1026,
       "n_questions": 342,
+      "n_completed": 1026,
+      "n_failed": 0,
+      "n_abstained": 0,
       "citation_accuracy": 0.0,
-      "answers_with_citation_marker": 0.0,
+      "answers_with_citation_marker": 0,
       "abstention": {
-        "accuracy_when_answered": 0.3387096774193548,
+        "accuracy_when_answered": 0.3313840155945419,
         "coverage": 1.0,
-        "combined_score": 0.3387096774193548
+        "combined_score": 0.3313840155945419
+      },
+      "cells": {
+        "medhopqa|k5": {
+          "n_rows": 1026,
+          "n_questions": 342,
+          "n_completed": 1026,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.3313840155945419,
+            "coverage": 1.0,
+            "combined_score": 0.3313840155945419
+          }
+        }
       },
       "faithfulness": null
     },
     "e3:hybrid": {
       "eval": "e3",
       "system": "hybrid",
-      "n_rows": 1011,
+      "n_rows": 1026,
       "n_questions": 342,
+      "n_completed": 1026,
+      "n_failed": 0,
+      "n_abstained": 0,
       "citation_accuracy": 0.0,
-      "answers_with_citation_marker": 0.0,
+      "answers_with_citation_marker": 0,
       "abstention": {
-        "accuracy_when_answered": 0.32146389713155293,
+        "accuracy_when_answered": 0.3235867446393762,
         "coverage": 1.0,
-        "combined_score": 0.32146389713155293
+        "combined_score": 0.3235867446393762
+      },
+      "cells": {
+        "medhopqa|k5": {
+          "n_rows": 1026,
+          "n_questions": 342,
+          "n_completed": 1026,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.3235867446393762,
+            "coverage": 1.0,
+            "combined_score": 0.3235867446393762
+          }
+        }
       },
       "faithfulness": null
     },
@@ -96,12 +1432,31 @@
       "system": "imedrag",
       "n_rows": 1026,
       "n_questions": 342,
+      "n_completed": 1026,
+      "n_failed": 0,
+      "n_abstained": 0,
       "citation_accuracy": 0.0,
-      "answers_with_citation_marker": 0.0,
+      "answers_with_citation_marker": 0,
       "abstention": {
         "accuracy_when_answered": 0.290448343079922,
         "coverage": 1.0,
         "combined_score": 0.290448343079922
+      },
+      "cells": {
+        "medhopqa|k5": {
+          "n_rows": 1026,
+          "n_questions": 342,
+          "n_completed": 1026,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.290448343079922,
+            "coverage": 1.0,
+            "combined_score": 0.290448343079922
+          }
+        }
       },
       "faithfulness": null
     },
@@ -110,12 +1465,31 @@
       "system": "lightrag",
       "n_rows": 1026,
       "n_questions": 342,
+      "n_completed": 1026,
+      "n_failed": 0,
+      "n_abstained": 0,
       "citation_accuracy": 0.0,
-      "answers_with_citation_marker": 0.0,
+      "answers_with_citation_marker": 0,
       "abstention": {
         "accuracy_when_answered": 0.3255360623781676,
         "coverage": 1.0,
         "combined_score": 0.3255360623781676
+      },
+      "cells": {
+        "medhopqa|k5": {
+          "n_rows": 1026,
+          "n_questions": 342,
+          "n_completed": 1026,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.3255360623781676,
+            "coverage": 1.0,
+            "combined_score": 0.3255360623781676
+          }
+        }
       },
       "faithfulness": null
     },
@@ -124,26 +1498,125 @@
       "system": "medcpt",
       "n_rows": 1026,
       "n_questions": 342,
+      "n_completed": 1026,
+      "n_failed": 0,
+      "n_abstained": 0,
       "citation_accuracy": 0.0,
-      "answers_with_citation_marker": 0.0,
+      "answers_with_citation_marker": 0,
       "abstention": {
         "accuracy_when_answered": 0.2387914230019493,
         "coverage": 1.0,
         "combined_score": 0.2387914230019493
+      },
+      "cells": {
+        "medhopqa|k5": {
+          "n_rows": 1026,
+          "n_questions": 342,
+          "n_completed": 1026,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.2387914230019493,
+            "coverage": 1.0,
+            "combined_score": 0.2387914230019493
+          }
+        }
       },
       "faithfulness": null
     },
     "e3:medrag": {
       "eval": "e3",
       "system": "medrag",
-      "n_rows": 1023,
+      "n_rows": 1026,
       "n_questions": 342,
+      "n_completed": 1026,
+      "n_failed": 0,
+      "n_abstained": 0,
       "citation_accuracy": 0.0,
-      "answers_with_citation_marker": 0.0,
+      "answers_with_citation_marker": 0,
       "abstention": {
-        "accuracy_when_answered": 0.3362658846529814,
+        "accuracy_when_answered": 0.3362573099415205,
         "coverage": 1.0,
-        "combined_score": 0.3362658846529814
+        "combined_score": 0.3362573099415205
+      },
+      "cells": {
+        "medhopqa|k5": {
+          "n_rows": 1026,
+          "n_questions": 342,
+          "n_completed": 1026,
+          "n_failed": 0,
+          "n_abstained": 0,
+          "citation_accuracy": 0.0,
+          "answers_with_citation_marker": 0,
+          "abstention": {
+            "accuracy_when_answered": 0.3362573099415205,
+            "coverage": 1.0,
+            "combined_score": 0.3362573099415205
+          }
+        }
+      },
+      "faithfulness": null
+    },
+    "e3:ours": {
+      "eval": "e3",
+      "system": "ours",
+      "n_rows": 3078,
+      "n_questions": 342,
+      "n_completed": 3078,
+      "n_failed": 0,
+      "n_abstained": 3056,
+      "citation_accuracy": 0.2953216374269006,
+      "answers_with_citation_marker": 0.2953216374269006,
+      "abstention": {
+        "accuracy_when_answered": 0.13636363636363635,
+        "coverage": 0.007147498375568551,
+        "combined_score": 0.0009746588693957114
+      },
+      "cells": {
+        "medhopqa|k5": {
+          "n_rows": 1026,
+          "n_questions": 342,
+          "n_completed": 1026,
+          "n_failed": 0,
+          "n_abstained": 1020,
+          "citation_accuracy": 0.30994152046783624,
+          "answers_with_citation_marker": 0.30994152046783624,
+          "abstention": {
+            "accuracy_when_answered": 0.16666666666666666,
+            "coverage": 0.005847953216374269,
+            "combined_score": 0.0009746588693957114
+          }
+        },
+        "medhopqa|k10": {
+          "n_rows": 1026,
+          "n_questions": 342,
+          "n_completed": 1026,
+          "n_failed": 0,
+          "n_abstained": 1020,
+          "citation_accuracy": 0.2719298245614035,
+          "answers_with_citation_marker": 0.2719298245614035,
+          "abstention": {
+            "accuracy_when_answered": 0.16666666666666666,
+            "coverage": 0.005847953216374269,
+            "combined_score": 0.0009746588693957114
+          }
+        },
+        "medhopqa|k20": {
+          "n_rows": 1026,
+          "n_questions": 342,
+          "n_completed": 1026,
+          "n_failed": 0,
+          "n_abstained": 1016,
+          "citation_accuracy": 0.30409356725146197,
+          "answers_with_citation_marker": 0.30409356725146197,
+          "abstention": {
+            "accuracy_when_answered": 0.1,
+            "coverage": 0.009746588693957114,
+            "combined_score": 0.0009746588693957114
+          }
+        }
       },
       "faithfulness": null
     }

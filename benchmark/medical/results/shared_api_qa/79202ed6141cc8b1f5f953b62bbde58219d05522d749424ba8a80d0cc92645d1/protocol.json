@@ -1,0 +1,21 @@
+{
+  "completion_max_tokens": 8192,
+  "context_accounting": "character estimate, not tokenizer-verified",
+  "context_budget_nominal": 8192,
+  "corpus_fingerprint": "797912f510254325c6fae8807e315c92af644d828a49c4d1b92a2b51bdabaac4",
+  "embedding_dimensions": 3072,
+  "embedding_model": "text-embedding-3-large",
+  "generation_code": "61311beffaf6d35025986d6da16fb9c89299b26727ec4b964f5c99832ae7eb81",
+  "generator_model": "gpt-6-luna:stable",
+  "medcpt_comparator": "local article/query encoders, mean pooling, L2 normalization",
+  "question_fingerprint": "4e2f547e5d6b755a834b70a2a84c8b73a8830553bac7cfec2b3f371148199e91",
+  "relay_endpoint_hash": "d4bd6b026feeb1c5d15dc07ee69e081a5fe507bc980d098919432aba998becc0",
+  "repeats": 3,
+  "reranker": "BAAI/bge-reranker-v2-m3",
+  "temperature": 0.0,
+  "top_k": [
+    5,
+    10,
+    20
+  ]
+}

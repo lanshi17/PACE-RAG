@@ -47,13 +47,15 @@ def e3_table() -> str:
     if not data:
         return "_E3 not run_"
     cells = data["cells"]
-    lines = ["| System | Answer Acc | Evidence Recall | Complete Ev Recall |", "|---|---|---|---|"]
-    for key in sorted(cells):
-        c = cells[key]
-        aa = c["answer_accuracy"]["mean"]
-        er = c["evidence_recall"]["mean"]
-        cer = c["complete_evidence_recall"]["mean"]
-        lines.append(f"| {c['system']} | {aa:.3f} | {er:.3f} | {cer:.3f} |")
+    lines = ["| System | K | Answer Acc | Evidence Recall | Complete Ev Recall | Complete |",
+             "|---|---:|---:|---:|---:|---|"]
+    for _, cell in sorted(cells.items()):
+        values = []
+        for name in ("answer_accuracy", "evidence_recall", "complete_evidence_recall"):
+            metric = cell[name]
+            values.append(f"{metric['mean']:.3f}" if metric else "—")
+        lines.append(f"| {cell['system']} | {cell['k']} | {' | '.join(values)} | "
+                     f"{'yes' if cell['complete'] else 'no'} |")
     return "\n".join(lines)
 
 

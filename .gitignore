@@ -40,3 +40,12 @@ coverage.json
 # medical benchmark caches and large artifacts (regenerable)
 benchmark/medical/results/_cache/
 benchmark/data/medical/
+
+# Raw per-item generation dumps: regenerable, and e1/e7 alone exceed GitHub's
+# 100 MB per-file cap. The *_summary.json files carry the scored numbers.
+benchmark/medical/results/**/*_raw*.jsonl
+benchmark/medical/results/**/generation/items.jsonl
+benchmark/medical/results/**/.generation.lock
+
+# Local agent session state
+.dsh-pi/

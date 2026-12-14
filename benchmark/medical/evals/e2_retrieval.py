@@ -7,11 +7,14 @@ from collections.abc import Callable, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from itertools import islice
+from pathlib import Path
+from typing import cast
 
 from benchmark.medical.data_ops.corpus import _chunk_text, build_base_corpus
 from benchmark.medical.data_ops.datasets import (
     QARecord,
     load_medhopqa,
+    load_trec_covid_docids,
     load_trec_covid_qrels,
     load_trec_covid_topics,
 )
@@ -19,7 +22,7 @@ from benchmark.medical.evals.metrics import mrr_at_k, ndcg_at_k, recall_at_k
 from benchmark.medical.infra import TOP_KS
 from benchmark.medical.retrievers.base import CorpusIndex, RetrievalHit
 from benchmark.medical.runner.harness import RESULTS, save_results
-from benchmark.medical.stats import MeanCI, mean_ci
+from benchmark.medical.stats import MeanCI, mean_ci, paired_bootstrap
 from benchmark.medical.systems.base import RAGSystem
 
 OUT = RESULTS / "e2"
@@ -86,7 +89,7 @@ def _evaluate_medhopqa(
     summaries: dict[str, dict[str, MeanCI]] = {}
     rows: list[dict] = []
     for name, system in systems.items():
-        retrieve = getattr(system, "retrieve", system)
+        retrieve = cast(Retriever, getattr(system, "retrieve", system))
 
         def score(question: QARecord) -> tuple[QARecord, dict[str, float], list[str] | None]:
             gold = gold_by_qid[question.qid]
@@ -142,6 +145,7 @@ def _evaluate_medhopqa(
         "n_excluded_empty_gold": len(excluded),
         "excluded_empty_gold_qids": excluded,
         "systems": summaries,
+        "ndcg_discount": "1 / log2(rank + 1), rank starts at 1",
     }, rows
 
 
@@ -170,39 +174,69 @@ def eval_retrieval(
     return summaries
 
 
-def _load_trec_covid() -> tuple[list[dict[str, str]], dict[str, dict[str, int]]]:
-    topics = load_trec_covid_topics()
-    qrels = load_trec_covid_qrels()
-    return topics, {topic["number"]: qrels.get(topic["number"], {}) for topic in topics}
-
-
-def trec_covid_relevance() -> dict[str, dict[str, int]]:
-    """Return original TREC-COVID judgments, keyed by topic and CORD-19 ID."""
-    _, qrels = _load_trec_covid()
-    return qrels
-
-
 def eval_trec_covid(
-    retriever_callable: Retriever, index: CorpusIndex, ks: tuple[int, ...] = TOP_KS,
+    systems: Mapping[str, RAGSystem], index: CorpusIndex, ks: tuple[int, ...] = TOP_KS,
+    *, protocol: dict | None = None, textless_docs: frozenset[str] = frozenset(),
+    output_dir: Path | None = None,
 ) -> dict:
-    """Retrieve for TREC-COVID topics without treating unmatched IDs as misses."""
+    """Score TREC-COVID Complete on the frozen July 16 document universe."""
     max_k = _max_k(ks)
-    topics, qrels = _load_trec_covid()
-    judged = {doc_id for judgments in qrels.values() for doc_id in judgments}
-    if not judged:
-        raise ValueError("No TREC-COVID judgments for the loaded topics")
-    matched = {chunk.doc_id for chunk in index.chunks if chunk.doc_id in judged}
-    return {
-        "coverage": len(matched) / len(judged),
-        "reason": None if matched else "cord19_docids_not_in_corpus",
-        "n_topics": len(topics),
-        "n_judged_docids": len(judged),
-        "n_covered_docids": len(matched),
-        "ks": ks,
-        "rankings": {
-            topic["number"]: [
-                hit.doc_id for hit in retriever_callable(topic["query"], max_k)[:max_k]
-            ]
-            for topic in topics
-        },
-    }
+    if not systems or len(set(ks)) != len(ks) or 10 not in ks:
+        raise ValueError("TREC-COVID needs systems and distinct cutoffs including 10")
+    topics = {topic["number"]: topic["query"] for topic in load_trec_covid_topics()}
+    qrels = load_trec_covid_qrels()
+    docids = load_trec_covid_docids()
+    indexed = {chunk.doc_id for chunk in index.chunks}
+    if indexed & textless_docs:
+        raise ValueError("TREC-COVID textless documents cannot have indexed chunks")
+    seen = indexed | textless_docs
+    if seen != docids:
+        raise ValueError(f"TREC-COVID needs the July 16 CORD-19 corpus: {len(docids - seen)} missing, "
+                         f"{len(seen - docids)} unexpected document IDs")
+    if topics.keys() != qrels.keys():
+        raise ValueError("TREC-COVID topic and cumulative-qrels IDs differ")
+    if any(not set(grades).issubset(docids) for grades in qrels.values()):
+        raise ValueError("TREC-COVID judgments refer to documents outside the frozen collection")
+    metrics = [f"{metric}@{k}" for k in ks for metric in ("recall", "mrr")] + ["ndcg@10"]
+    relevant = {qid: {docid for docid, grade in grades.items() if grade > 0} for qid, grades in qrels.items()}
+    rows = []
+    scores = {}
+    for name, system in systems.items():
+        bound = system.with_index(index)
+        per_metric: dict[str, list[float]] = {metric: [] for metric in metrics}
+        for qid, query in sorted(topics.items(), key=lambda item: int(item[0])):
+            retrieved = [hit.doc_id for hit in islice(bound.retrieve(query, max_k), max_k)]
+            if set(retrieved) - indexed:
+                raise ValueError(f"{name} returned a document not indexed in TREC-COVID Complete")
+            values = {}
+            for k in ks:
+                ranking = list(dict.fromkeys(retrieved[:k]))
+                values[f"recall@{k}"] = recall_at_k(ranking, relevant[qid], k)
+                values[f"mrr@{k}"] = mrr_at_k(ranking, relevant[qid], k)
+                if k == 10:
+                    values["ndcg@10"] = ndcg_at_k(ranking, qrels[qid], k)
+            for metric, value in values.items():
+                per_metric[metric].append(value)
+            rows.append({"system": name, "topic": qid, "retrieved_chunk_docids": retrieved, "metrics": values})
+        scores[name] = per_metric
+
+    paired = {}
+    if "ours" in scores:
+        paired = {name: {metric: paired_bootstrap(scores["ours"][metric], values)
+                         for metric, values in per_metric.items()}
+                  for name, per_metric in scores.items() if name != "ours"}
+    summary = {"eval": "e2_trec_covid", "collection": "TREC-COVID Complete", "cord19_release": "2020-07-16",
+               "n_topics": len(topics), "n_corpus_docs": len(docids), "n_corpus_chunks": len(index.chunks),
+               "n_indexed_docs": len(indexed), "n_textless_docs": len(textless_docs),
+               "n_qrels_for_textless_docs": sum(len(grades.keys() & textless_docs) for grades in qrels.values()),
+               "top_ks": list(ks), "cutoff_unit": "ranked chunks before CORD-UID deduplication",
+               "ranking_protocol": "prefixes of the max-K ranking", "protocol": protocol,
+               "ndcg_discount": "1 / log2(rank + 1), rank starts at 1",
+               "bootstrap_unit": "topic", "systems": {name: {metric: asdict(mean_ci(values))
+                                                               for metric, values in per_metric.items()}
+                                                      for name, per_metric in scores.items()},
+               "paired_ours_minus_baseline": paired}
+    output = output_dir if output_dir is not None else OUT / "trec_covid_complete"
+    save_results(rows, output / "items.jsonl")
+    (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return summary

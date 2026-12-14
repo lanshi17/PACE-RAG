@@ -1,46 +1,52 @@
 # Embedding backend decision (deviation note)
 
-## Constraint
-The shared embedding API (`text-embedding-3-large` via the relay) is
-rate-limited to the point that embedding the full corpus (20,037 chunks, 627
-batches) takes multiple hours and stalls under load. This is an external
-infrastructure constraint, not a design choice.
+## Requested control and measured backend
 
-## Decision
-The corpus dense embedding uses the **MedCPT article encoder run locally**
-(`ncbi/MedCPT-Article-Encoder`, 768-dim, mean-pooled + L2-normalized) as the
-shared embedding for the Dense / Hybrid / MedRAG / agentic / Ours systems.
-This satisfies the unified-controls fairness requirement — **every** system
-uses the *same* embedding — because retrieval differences then come from the
-retrieval algorithm, not the embedding.
+The matrix calls for a shared embedding API and a separate MedCPT control.
+The reported offline retrieval and current generation runs instead use local
+MedCPT as the shared dense channel: `ncbi/MedCPT-Article-Encoder` on passages
+and `ncbi/MedCPT-Query-Encoder` on queries, mean-pooled and L2-normalized
+to 768 dimensions. The shared channel was chosen because relay embedding
+requests stalled or failed during the original runs. It is a deviation
+from the requested embedding API, not a completed separate comparison.
 
-## Consequence for the MedCPT baseline
-Because the shared embedding is itself MedCPT, the `medcpt` baseline is not
-distinguished by embedding quality. It is instead evaluated as the MedCPT
-paper's retrieval configuration (query/article asymmetric encoding, pure dense
-ranking) versus the generic dense baseline's symmetric use. In practice the two
-are close; this is documented honestly rather than hidden.
+Dense and MedCPT both use query/article asymmetry in these runs. In E1, all
+9,612 valid paired top-5 attempts have identical ordered context IDs; their
+accuracy differences do not establish a retrieval effect. Where E2 reports
+the same Dense/MedCPT channel, it is not independent evidence for MedCPT.
 
-## Ideal (future) configuration
-With an unthrottled embedding API, the shared embedding should be
-`text-embedding-3-large` and MedCPT should be the distinct professional control,
-exactly as the matrix specifies. The framework supports this by switching the
-encoder backend in `retrievers/base.py`; the cached index is keyed per backend.
+## Probes and cached matrices
 
-## What is NOT compromised
-- Generator is the single shared LLM (temp 0) for all systems.
-- Reranker fixed, context budget 8K, top-K 5/10/20, ≥3 repeats, paired bootstrap.
-- BM25 baseline is embedding-independent and fully validated.
+The 20,037-chunk base has both `medcpt-corpus-emb.npy` (768 dimensions) and
+`emb-base.npy` (3,072 dimensions). The 768-dimensional matrix is selected by
+the current base retriever. The BioASQ and self-built multi-hop caches also
+use 768 dimensions. Some historical controlled results used a 3,072-dimensional
+cache and are labeled separately in the report; do not pool across them.
+The relay `text-embedding-3-large` endpoint returned HTTP 200 and a
+3,072-dimensional vector in the latest connectivity probe. That confirms the
+endpoint can encode queries; it does not by itself produce a comparable
+retrieval or generation result.
 
-## Addendum (post hoc verification)
+query API availability or align old generations with an API-backed rerun.
+`results/_cache/index/backend_rank_comparison.json` compares cached corpus
+rows with live `text-embedding-3-large` and MedCPT query encoders on 24
+hash-strided MedQA and 24 BioASQ questions. Every ranked top-5/10/20 differed
+in order. Mean shared chunk IDs per list were:
 
-The relay `text-embedding-3-large` corpus embedding (emb-base.npy, 20037×3072)
-DID complete before quota exhaustion — verified valid (unit norms throughout).
-However, **query** embedding through the relay API is blocked alongside generation
-(401). Because retrieval requires encoding queries at runtime, the canonical relay
-configuration cannot operate while the account is exhausted, even though its corpus
-vectors exist. The MedCPT local backend is therefore not merely preferable but the
-only functional path under this blocker; it is dimensionally consistent end-to-end
-(768-dim corpus + query). If quota is restored, switching `embeddings()`/
-`embed_query()` back to the relay backend restores the canonical matrix
-configuration exactly; both backends' corpus vectors are cached.
+| Question set | Top-5 overlap of 5 | Top-10 overlap of 10 | Top-20 overlap of 20 |
+|---|---:|---:|---:|
+| MedQA | 0.46 | 1.00 | 2.00 |
+| BioASQ | 0.88 | 1.83 | 3.83 |
+
+This is ranking behavior only, not gold relevance or answer accuracy.
+An API-backed comparison must pin matching query and corpus encoders, retain
+MedCPT as its own baseline, and use separate retrieval and generation caches
+and result files. Do not infer the embedding backend from vector dimension
+alone or switch it during a backfill.
+
+## Other controls
+
+Use one generator, temperature 0, an 8K context budget, and the fixed BGE
+reranker wherever reranking is part of the system. Not every historical run
+has all three cutoffs, three valid repeats, or item-level paired statistics;
+see `results/COVERAGE.json` for completed, partial, and pending cells.

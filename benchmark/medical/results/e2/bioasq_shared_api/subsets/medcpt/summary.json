@@ -1,0 +1,89 @@
+{
+  "eval": "e2_bioasq",
+  "n_questions": 618,
+  "top_ks": [
+    5,
+    10,
+    20
+  ],
+  "corpus_chunks": 9787,
+  "corpus_pmids": 3466,
+  "gold_reference_coverage": 0.999718785151856,
+  "cutoff_unit": "retrieved chunks before PMID deduplication",
+  "ranking_protocol": "prefixes of the max-K ranking",
+  "embedding": {
+    "model": null,
+    "dimensions": null,
+    "corpus_fingerprint": "062598f18de542197a32053927dc240fef664085b241b5dc82352c5b5b4c3b70",
+    "medcpt_comparator": "local article/query encoders, mean pooling, L2 normalization"
+  },
+  "ndcg_discount": "1 / log2(rank + 1), rank starts at 1",
+  "bootstrap_unit": "question",
+  "expected_systems": [
+    "bm25",
+    "dense",
+    "medcpt",
+    "hybrid_reranked",
+    "ours"
+  ],
+  "systems": {
+    "medcpt": {
+      "n_evaluated": 618,
+      "recall@5": {
+        "mean": 0.6335286079831269,
+        "ci_lo": 0.6042903089778983,
+        "ci_hi": 0.663720706540366,
+        "n": 618
+      },
+      "mrr@5": {
+        "mean": 0.8409924487594391,
+        "ci_lo": 0.8155319579288025,
+        "ci_hi": 0.8659654800431499,
+        "n": 618
+      },
+      "ndcg@5": {
+        "mean": 0.7488623688601996,
+        "ci_lo": 0.7236483358550952,
+        "ci_hi": 0.7729561792441905,
+        "n": 618
+      },
+      "recall@10": {
+        "mean": 0.7414264976967894,
+        "ci_lo": 0.7170319659849365,
+        "ci_hi": 0.766448818844162,
+        "n": 618
+      },
+      "mrr@10": {
+        "mean": 0.8438980068834439,
+        "ci_lo": 0.8193088784866699,
+        "ci_hi": 0.8686852750809061,
+        "n": 618
+      },
+      "ndcg@10": {
+        "mean": 0.766522749495036,
+        "ci_lo": 0.7440440287527116,
+        "ci_hi": 0.7885840335296335,
+        "n": 618
+      },
+      "recall@20": {
+        "mean": 0.8476801215124047,
+        "ci_lo": 0.8273769539187797,
+        "ci_hi": 0.8676961387508231,
+        "n": 618
+      },
+      "mrr@20": {
+        "mean": 0.8465591880569036,
+        "ci_lo": 0.8224223300799186,
+        "ci_hi": 0.870974402399481,
+        "n": 618
+      },
+      "ndcg@20": {
+        "mean": 0.7955267666129386,
+        "ci_lo": 0.7746519668587624,
+        "ci_hi": 0.8170918103717318,
+        "n": 618
+      }
+    }
+  },
+  "paired_ours_minus_baseline": {}
+}

@@ -1,0 +1,47 @@
+{
+  "system": "MedHopper",
+  "paper": "https://pubmed.ncbi.nlm.nih.gov/42594270/",
+  "code": "https://github.com/RustT883/MedHopper",
+  "release": "https://doi.org/10.5281/zenodo.18825836",
+  "artifact": "https://raw.githubusercontent.com/RustT883/MedHopper/master/MedHop_ablate.py",
+  "checks": [
+    {
+      "control": "generator",
+      "constant": "OLLAMA_MODEL",
+      "upstream_value": "myaniu/qwen2.5-1m:7b",
+      "expected": "myaniu/qwen2.5-1m:7b",
+      "matches_published_default": true
+    },
+    {
+      "control": "embedding",
+      "constant": "EMBED_MODEL",
+      "upstream_value": "abhinand/MedEmbed-small-v0.1",
+      "expected": "abhinand/MedEmbed-small-v0.1",
+      "matches_published_default": true
+    },
+    {
+      "control": "chroma",
+      "constant": "CHROMA_DIR",
+      "upstream_value": "./medrag_chroma_2",
+      "expected": "./medrag_chroma_2",
+      "matches_published_default": true
+    },
+    {
+      "control": "max_hops",
+      "constant": "MAX_HOPS",
+      "upstream_value": "3",
+      "expected": "3",
+      "matches_published_default": true
+    },
+    {
+      "control": "loop_bound",
+      "constant": "MAX_REPAIR_STEPS",
+      "upstream_value": "3",
+      "expected": "3",
+      "matches_published_default": true
+    }
+  ],
+  "uniform_controls_match": true,
+  "integration_status": "upstream_incompatible_without_adaptation",
+  "not_run_in_medical_matrix": true
+}

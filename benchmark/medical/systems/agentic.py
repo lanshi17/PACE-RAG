@@ -124,7 +124,7 @@ class IMedRAG(RAGSystem):
                 break
 
         hits = _rrf_fuse(rankings, 60)[:k]
-        context_block = self.build_context_block(hits)
+        context_block, evidence = self._context_and_hits(hits)
         if record.dataset == "medhopqa":
             prompt = self._format_mcq_prompt(record, context_block)
         else:
@@ -133,8 +133,8 @@ class IMedRAG(RAGSystem):
         return SystemOutput(
             answer_text=raw,
             choice=self.extract_choice(raw, list(record.choices)),
-            contexts=hits,
-            citations=[hit.chunk_id for hit in hits],
+            contexts=evidence,
+            citations=[hit.chunk_id for hit in evidence],
             meta={"retrieval_queries": queries},
         )
 

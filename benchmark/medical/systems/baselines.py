@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-import os
+import fcntl
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 
 import numpy as np
 
@@ -29,16 +28,19 @@ class DenseRAG(RAGSystem):
 
 class HybridRAG(RAGSystem):
     NAME = "hybrid"
+    REQUIRE_RERANKER: bool = False
 
     def retrieve(self, query: str, k: int) -> list[RetrievalHit]:
         if k <= 0:
             return []
         candidates = self.index.hybrid_retrieve(query, 4 * k)
-        return rerank(query, candidates, k) or candidates[:k]
+        return rerank(query, candidates, k, required=self.REQUIRE_RERANKER) or candidates[:k]
 
 
 class MedCPTRAG(RAGSystem):
     NAME = "medcpt"
+    _ARTICLE_BATCH_ROWS = 16
+    _ARTICLE_CHECKPOINT_ROWS = 512
 
     def __init__(self, index: CorpusIndex):
         super().__init__(index)
@@ -85,9 +87,16 @@ class MedCPTRAG(RAGSystem):
         if self._article_embeddings is not None:
             return self._article_embeddings
 
-        chunks = self.index.chunks
-        tag = getattr(self.index, "cache_tag", "base")
+        tag = self.index.cache_tag
         cache_file = INDEX_DIR / f"medcpt-emb-{tag}.npy"
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        with cache_file.with_suffix(".lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            self._article_embeddings = self._load_or_build_articles(cache_file, dim)
+            return self._article_embeddings
+
+    def _load_or_build_articles(self, cache_file: Path, dim: int) -> np.ndarray:
+        chunks = self.index.chunks
         shape = (len(chunks), dim)
         if cache_file.exists():
             try:
@@ -96,28 +105,38 @@ class MedCPTRAG(RAGSystem):
                 pass
             else:
                 if cached.shape == shape and cached.dtype == np.float32:
-                    self._article_embeddings = cached
                     return cached
 
-        embeddings = np.empty(shape, dtype=np.float32)
-        for start in range(0, len(chunks), 16):
-            stop = min(start + 16, len(chunks))
-            embeddings[start:stop] = self._encode(
-                [chunks[i].text for i in range(start, stop)], self._article_encoder,
-            )
+        partial = cache_file.with_suffix(".partial.npy")
+        progress = cache_file.with_suffix(".rows")
+        start = 0
+        if partial.exists() and progress.exists():
+            start = int(progress.read_text(encoding="ascii"))
+            embeddings = np.lib.format.open_memmap(partial, mode="r+")
+            if embeddings.shape != shape or embeddings.dtype != np.float32 or not 0 <= start <= len(chunks):
+                raise ValueError(f"Incompatible MedCPT index checkpoint: {partial}")
+        else:
+            progress.unlink(missing_ok=True)
+            embeddings = np.lib.format.open_memmap(partial, mode="w+", dtype=np.float32, shape=shape)
 
-        cache_file.parent.mkdir(parents=True, exist_ok=True)
-        with NamedTemporaryFile(dir=cache_file.parent, delete=False) as tmp:
-            tmp_path = Path(tmp.name)
-        try:
-            with tmp_path.open("wb") as stream:
-                np.save(stream, embeddings)
-            os.replace(tmp_path, cache_file)
-        finally:
-            tmp_path.unlink(missing_ok=True)
-
-        self._article_embeddings = embeddings
-        return embeddings
+        stride = self._ARTICLE_CHECKPOINT_ROWS
+        batch = self._ARTICLE_BATCH_ROWS
+        print(f"[medcpt-articles] {start}/{len(chunks)} rows in {partial.name}", flush=True)
+        for begin in range(start, len(chunks), stride):
+            end = min(begin + stride, len(chunks))
+            for first in range(begin, end, batch):
+                last = min(first + batch, end)
+                embeddings[first:last] = self._encode([chunk.text for chunk in chunks[first:last]], self._article_encoder)
+            embeddings.flush()
+            temporary = progress.with_suffix(".rows.tmp")
+            temporary.write_text(str(end), encoding="ascii")
+            temporary.replace(progress)
+            if end == len(chunks) or end % (stride * 16) == 0:
+                print(f"[medcpt-articles] {end}/{len(chunks)} rows encoded", flush=True)
+        del embeddings
+        partial.replace(cache_file)
+        progress.unlink(missing_ok=True)
+        return np.load(cache_file, mmap_mode="r", allow_pickle=False)
 
     def retrieve(self, query: str, k: int) -> list[RetrievalHit]:
         if k <= 0:

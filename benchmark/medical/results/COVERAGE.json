@@ -1,19 +1,29 @@
 {
   "generated_by": "final coverage audit",
+  "three_tier_evaluation": {
+    "report": "THREE_TIER_EVALUATION.md",
+    "matched_statistics": "THREE_TIER_MATCHED.json",
+    "datasets": ["MIRAGE MMLU-Med", "QAngaroo MedHop validation", "synthetic dynamic medical knowledge base"],
+    "paired_top5_questions": {"mmlu_med": 1079, "medhopqa": 342},
+    "original_e1_e7_matrix_complete": false
+  },
   "evals": {
     "e1": {
       "status": "partial",
-      "systems_complete": [
-        "bm25"
-      ],
-      "systems_blocked": [
-        "dense",
-        "hybrid",
-        "medcpt",
-        "medrag",
-        "lightrag",
-        "ours"
-      ],
+      "systems_with_logged_top5_runs": ["bm25", "dense", "hybrid", "medcpt", "medrag", "imedrag", "lightrag", "hipporag2", "bgrag", "ours"],
+      "bm25_top5": {"attempts": 9621, "empty_attempts": 15, "bioasq_valid_attempts": 1854},
+      "dense_failed_attempts": {"mmlu_med": 9},
+      "medcpt_top5": {"attempts": 9621, "empty_or_error": 0, "ordered_context_matches_with_dense": 9612, "comparable_dense_attempts": 9612},
+      "medrag_top5": {"empty_attempts": {"medqa": 0, "medmcqa": 0, "bioasq": 0}, "valid_cells": ["medqa", "medmcqa", "mmlu_med", "pubmedqa", "bioasq"]},
+      "medrag_backfill_valid_all_repeats": true,
+      "imedrag_top5": {"provider_blocked": {"bioasq": 1}, "valid_all_repeats": {"medqa": 500, "medmcqa": 500, "mmlu_med": 1089, "pubmedqa": 500, "bioasq": 617}},
+      "lightrag_top5": {"attempts": 9621, "empty_or_error": 0},
+      "hipporag2_top5": {"attempts": 9621, "empty_or_error": 0},
+      "bgrag_top5": {"attempts": 9621, "empty_or_error": 0},
+      "hybrid_empty_attempts": {"medqa": 0, "medmcqa": 0, "mmlu_med": 0, "pubmedqa": 0, "bioasq": 0},
+      "hybrid_backfill": {"retried_attempts": 5090, "restored": 5090, "failed": 0, "context_order": "replayed the unique logged shared order; no new cross-encoder ranking"},
+      "ours_top5": {"bioasq": {"valid_attempts": 1854, "initial_quota_failed_attempts": 1440, "status": "backfilled"}, "other_valid": {"medqa": 1500, "medmcqa": 1500, "mmlu_med": 3267, "pubmedqa": 1500}, "m4_abstentions": {"medqa": 1464, "medmcqa": 1461, "mmlu_med": 3043, "pubmedqa": 89, "bioasq": 1688}, "coverage": {"medqa": 0.024, "medmcqa": 0.026, "mmlu_med": 0.069, "pubmedqa": 0.941, "bioasq": 0.090}, "accuracy_when_answered": {"medqa": 0.9444, "medmcqa": 0.8205, "mmlu_med": 0.9509, "pubmedqa": 0.786, "bioasq": 0.9639}, "unconditional_accuracy": {"medqa": 0.0227, "medmcqa": 0.0213, "mmlu_med": 0.0652, "pubmedqa": 0.7393, "bioasq": 0.0863}},
+      "runs_not_yet_logged": [],
       "datasets": {
         "medmcqa": {
           "accuracy": 0.8247,
@@ -36,26 +46,21 @@
           "repeats": 3
         }
       },
-      "blocker": "generation quota for non-BM25 systems"
+      "question_summary": "e1/e1_summary.json",
+      "complete_cells": 59,
+      "target_cells": 150,
+      "paired_complete_cell_comparisons": 44,
+      "wider_cutoffs": {"ours_valid_attempts": 19242, "bm25_valid_attempts": 8590, "bm25_complete_datasets_at_both_cutoffs": ["medqa", "medmcqa"], "dense_valid_attempts": 0, "quota_failed_attempts": 29894},
+      "remaining": "Other wider-cutoff cells, top-5 generation failures, and the separate shared-API protocol."
     },
     "e3": {
       "status": "partial",
-      "generation_complete_systems": [
-        "imedrag",
-        "lightrag",
-        "medcpt",
-        "medrag"
-      ],
-      "generation_partial_systems": [
-        "bm25",
-        "dense",
-        "hybrid",
-        "hipporag2"
-      ],
-      "generation_blocked_systems": [
-        "ours",
-        "bgrag"
-      ],
+      "top5_complete_systems": ["bm25", "dense", "hybrid", "medcpt", "medrag", "imedrag", "lightrag", "hipporag2", "bgrag", "ours"],
+      "top5_valid_validation_attempts_per_system": 1026,
+      "top5_off_schedule_attempts": {"bm25": 5},
+      "generation_summary": "e3/e3_summary.json",
+      "ours_top5": {"attempts": 1026, "failed": 0, "abstained": 1020, "answer_accuracy": 0.0010, "logged_evidence_recall": 0.0115, "complete_evidence_recall": 0.0},
+      "bgrag_top5": {"attempts": 1026, "failed": 0, "abstained": 0, "answer_accuracy": 0.3012, "logged_evidence_recall": 0.0087, "complete_evidence_recall": 0.0},
       "retrieval_comparison_quota_free": {
         "source": "e3/retrieval_comparison_accurate.json",
         "bm25": {"ER20": 0.0414},
@@ -65,53 +70,75 @@
         "dense": {"ER20": 0.0022},
         "medcpt": {"ER20": 0.0022}
       },
-      "blocker": "generation quota for ours/bgrag answer generation",
-      "custom_multihop_retrieval": "DONE: dense CER@20 1.00 > hybrid 0.90 > bm25 0.80 - retrieval-flip vs MedHopQA validates RRF robustness"
+      "ours_wider_cutoffs": {"k10_valid": 1026, "k20_valid": 1026, "answer_accuracy": 0.0010, "logged_er10": 0.0205, "logged_er20": 0.0367, "complete_evidence_recall": 0},
+      "remaining_generation": "MedHopQA top-10/top-20 for systems other than Ours",
+      "custom_multihop_retrieval": "Dense CER@20 1.00 > hybrid 0.90 > BM25 0.80",
+      "custom_multihop_generation": {"status": "complete", "artifact": "e3/e3_custom_summary.json", "questions": 10, "systems": 8, "top_k": [5, 10, 20], "repeats": 3, "valid_attempts": 720, "complete_cells": 24}
     },
     "e4": {
-      "status": "retrieval_matrix_complete_generation_partial",
-      "generation_systems": ["bm25", "ours"],
+      "status": "controlled_generation_complete",
+      "generation_systems": ["bm25", "dense", "hybrid", "lightrag", "hipporag2", "bgrag", "ours"],
+      "generation_artifact": "e4/generation/summary.json",
+      "generation_protocol": {"top_k": [5, 10, 20], "repeats": 3, "valid_attempts": 1890, "complete_cells": 252, "ratio_prefix_questions": {"0.01": 1, "0.05": 2, "0.10": 3}, "conflict_controls_equal_prefix_size": true},
+      "generation_key_result": "At 10% top-10: insert recall/freshness, update accuracy, and resolution accuracy 1.0 broadly. Ours stale-knowledge 0 vs 1 and conflict F1 1 vs 0. Prefix CIs reflect 1-3 events, not population variation.",
       "retrieval_systems": ["bm25", "dense", "medcpt", "lightrag", "bgrag", "ours", "ours_no_m1", "ours_no_m2", "ours_no_m3"],
       "retrieval_artifact": "e4/retrieval_matrix.json",
       "alignment": "432 cells; published BM25/Ours retrieval cells and the earlier version, retract, and insert files match with 0 mismatches",
       "key_result": "full prefix, top-10: Ours stale-context 0.0 and version accuracy 1.0; every M2-off system is 1.0 stale and 0.53-0.80 version accuracy. Insert recall is 1.0 for every system at every ratio.",
       "not_in_retrieval_pass": ["hybrid_reranker", "hipporag2", "imedrag", "medrag"],
-      "generation_still_required": ["freshness_accuracy", "update_accuracy"]
+      "legacy_protocol": "Earlier BM25/Ours table predates repeated generation and remains evidence only for those systems and corpus snapshots."
     },
     "e5": {
-      "status": "retrieval_matrix_complete_generation_partial",
-      "generation_systems": ["bm25", "ours"],
+      "status": "controlled_generation_complete",
+      "generation_systems": ["bm25", "medrag", "lightrag", "bgrag", "ours"],
+      "generation_artifact": "e5/generation/e5_summary.json",
+      "generation_protocol": {"top_k": [5, 10, 20], "repeats": 3, "valid_attempts": 1350, "complete_cells": 15},
+      "generation_key_result": "All systems resolve 100% of the 20 positive questions at each cutoff. Ours version accuracy 0.750 vs 0.500; paired gain 0.25 [0.15, 0.35], p<0.001. Ours F1 0.182 / 0.174 / 0.154 vs 0; paired F1 intervals include zero.",
       "retrieval_systems": ["bm25", "dense", "medcpt", "lightrag", "bgrag", "ours", "ours_no_m1", "ours_no_m2", "ours_no_m3"],
       "retrieval_artifact": "e5/retrieval_matrix.json",
       "key_result": "MedCPT index, top-5: Ours detection F1 0.40 and version accuracy 0.667; baselines detection 0 and version accuracy 0.500. -M3 drops detection to 0. -M2 drops version accuracy to 0.500.",
-      "generation_summary_not_reproduced": "the saved generation F1 0.25 used a 3072-d dense cache; BM25 and the 768-d preservation file do match",
-      "generation_still_required": ["resolution_accuracy"]
+      "legacy_protocol": "Older scoring pooled the retrieved version counts and did not require tagging the specific gold pair; not directly comparable to the repeated generation matrix."
     },
     "e2": {
       "status": "partial",
-      "bm25": "validated",
-      "multisystem": "covered by E3 retrieval comparison",
-      "bioasq_multisystem": "DONE: hybrid/ours-RRF R@20 0.952 > bm25 0.918 > dense/medcpt 0.887 (618q, quota-free)"
+      "bioasq_controlled": {"artifact": "e2/bioasq_controlled/summary.json", "systems": ["bm25", "dense_medcpt", "hybrid_reranked", "ours"], "questions": 618, "corpus_chunks": 9787, "top_k": [5, 10, 20], "gold_coverage": 0.999718785151856, "cutoff_unit": "chunks before PMID deduplication", "key_result": "hybrid_reranked Recall@20 0.948, Ours 0.924, BM25 0.918, Dense/MedCPT 0.848"},
+      "legacy_multisystem": "e2/e2_bioasq_summary.json is plain RRF means, no CIs or reranker, and uses the old nDCG discount",
+      "ndcg_discount": "1 / log2(rank + 1), rank starts at 1; rescored controlled BioASQ and logged MedHopQA",
+      "bioasq_shared_api": {"status": "complete", "model": "text-embedding-3-large", "dimensions": 3072, "cached_corpus_vectors": 9787, "expected_corpus_vectors": 9787, "cached_query_vectors": 617, "expected_unique_query_vectors": 617, "artifact": "e2/bioasq_shared_api/summary.json", "questions": 618, "observations": 9270, "complete_cells": 45, "paired_contrasts": 36, "key_result": "Hybrid fixed reranker Recall@20 0.951, Ours 0.926, Dense shared API 0.886, BM25 0.918, MedCPT 0.848", "separate_medcpt": {"status": "complete", "artifact": "e2/bioasq_shared_api/subsets/medcpt/summary.json", "questions": 618, "observations": 1854, "corpus_vectors": 9787, "dimensions": 768, "recall_at_20": 0.8476801215124047}},
+      "trec_covid": {"status": "bm25_and_medcpt_complete_shared_embedding_in_progress", "bm25_artifact": "e2/trec_covid_subsets/bm25/summary.json", "medcpt_artifact": "e2/trec_covid_subsets/medcpt/summary.json", "dense_hybrid_ours": "shared_embedding_api_required", "shared_embedding_progress": {"cached_rows_at_last_check": 4864, "expected_rows": 324129, "last_check": "2026-12-14", "measured_rate_rows_per_minute": 704}},
+      "trec_covid_collection": {"name": "TREC-COVID Complete", "source": "https://ir.nist.gov/covidSubmit/data.html", "cord19_release": "2020-07-16", "topics": 50, "qrel_records": 69318, "official_cord_uids": 191175, "indexed_docs": 191132, "textless_docs": 43, "indexed_chunks": 324129, "runner": "benchmark.medical.runner.run_trec_covid", "official_metadata_url": "https://ai2-semanticscholar-cord-19.s3-us-west-2.amazonaws.com/2020-07-16/metadata.csv", "metadata_file": "benchmark/data/medical/trec_covid/metadata-2020-07-16.csv", "metadata_bytes": 269219095, "metadata_sha256": "bd93215b369d586169b119a7f51a6cf4c61485c68fa8a88ae99abe181393c16b"}
     },
     "e6": {
-      "status": "partial",
-      "mechanical": "logged, no judge. E1 BM25 7767 rows: citation accuracy 0, accuracy-when-answered 0.892, coverage 1. E3 baselines: citation accuracy 0, coverage 1. No answer contains an [E#] marker.",
-      "faithfulness_judge": "quota-blocked"
+      "status": "llm_judged_sample_complete",
+      "mechanical": {"artifact": "e6/mechanical_summary.json", "source_attempts": {"e1": 153936, "e3": 12317}, "excluded_off_schedule_e3": 5, "failures_reported_separately": true},
+      "faithfulness_judge": {"artifact": "e6/e6_summary.json", "scope": "up to 50 shared-seeded dataset/question/cutoff groups per system; every valid non-abstained repeat in a group", "judged_attempts": 1435, "unique_inputs": 608, "status": "complete"},
+      "human_review": {"status": "inputs_prepared_no_annotations", "audit": "e6/e6_audit.jsonl", "summary": "e6/e6_audit_summary.json", "unique_inputs": 608, "selected_answered_attempts": 1435, "rating_runner": "benchmark.medical.runner.score_human_e6", "minimum_distinct_reviewers_per_input": 2},
+      "matched_human_decision_review": {"status": "awaiting_human_annotations", "manifest": "e6/paired_review/manifest.json", "runner": "benchmark.medical.runner.human_e6_decisions", "top_k": 5, "questions": 30, "systems": 10, "attempts": 900, "abstained_attempts": 40, "answerability_items": 259, "answer_items": 297, "cited_answer_items": 50, "citation_occurrences": 64},
+      "paired_limitation": "10 shared MIRAGE dataset/question/cutoff groups per baseline; no requirement for identical answer or evidence and no paired CI excludes zero"
     },
     "e7": {
       "status": "partial",
       "retrieval_ablation": "DONE quota-free. MedHopQA n=342, production RRF pool 50. ours_full ER@5/10/20 0.0073/0.0137/0.0262; ours_no_m1 0.0005/0.0011/0.0022 (exact dense row). M2/M3/M4 rank-identity on the static corpus. M3 tags 160/342 questions (mean 0.91 pairs in top-20) without reordering. Custom n=10: full CER@20 0.90, no_m1 CER@20 1.00. Live retrieve() top-20 match 24/24 strided questions, full and -M1.",
-      "answer_accuracy": "quota-blocked"
+      "bioasq_retrieval_ablation": {"artifact": "e7/bioasq_retrieval/summary.json", "embedding": "local MedCPT", "questions": 618, "observations": 9270, "complete_cells": 15, "paired_contrasts": 12, "full_er20": 0.9244380622686885, "no_m1_er20": 0.8476801215124047, "m2_m3_m4_rank_identity": true},
+      "controlled_retrieval_ablation": {"artifact": "e7/controlled_retrieval/summary.json", "embedding": "local MedCPT", "scope": "E4 Insert/Update/Retract/Conflict at 1/5/10 percent plus all E5 questions; no generator", "observations": 900, "complete_cells": 195, "paired_contrasts": 156},
+      "answer_accuracy": {"status": "partial", "artifact": "e7/e7_summary.json", "initial_sweep": {"attempt_keys": 160155, "valid_attempts": 103498, "failed_attempts": 56657, "quota_failures": 56650, "cells": 105, "complete_cells": 66, "paired_contrasts": 45}, "fully_completed_variants": ["ours_full", "ours_no_m4"]},
+      "backfill": {"status": "102 of 105 cells complete", "complete_cells": 102, "cells": 105, "paired_contrasts": 81, "fully_completed_variants": ["ours_full", "ours_no_m2", "ours_no_m3", "ours_no_m4"], "ours_no_m1_provider_filtered": {"mmlu_med": {"k5": 10, "k10": 2, "k20": 3}}},
+      "freshness_accuracy": {"status": "complete", "artifact": "e7/freshness/summary.json", "valid_attempts": 270, "complete_cells": 45, "new_knowledge_recall": 1.0, "one_deviation": "ours_no_m2 ratio 0.05 k20 freshness 0.667 from two abstentions, not population-level evidence"}
     }
   },
   "external_blocker": {
-    "type": "relay LLM quota exhausted",
-    "evidence": "401 Token quota exhausted on a minimal chat completion this session",
-    "impact": "Ours answer accuracy in E1/E3, E6 faithfulness judging, E7 answer-accuracy ablation. E7 retrieval ablation is done.",
-    "resolution": "refill relay account; resume_when_quota.py --loop auto-completes incrementally",
-    "watcher_running": true,
-    "current_relay_state": "401 Token quota exhausted. Watcher is running."
+    "type": "relay completion quota and embedding HTTP 403",
+    "evidence": "29,894 E1 wide-cutoff quota failures; completion HTTP 403 quota; next BioASQ 64-row embedding batch requires $0.000112 while remaining quota fell from $0.000028 to $0.000010",
+    "impact": "Missing E1/E3 wide-cutoff baseline generations and no shared-API BioASQ retrieval scores",
+    "current_relay_state": "Quota failures above are historical. Paid full-matrix generation is paused; BioASQ corpus encoding finished before the scope change. No new relay probe was made."
   },
+  "p1_baselines": {
+    "microsoft_graphrag": {"status": "genuine_adapter_imports_retrieval_contract_no_medical_run"},
+    "pathrag": {"status": "native_engine_fixture_passed_embedding_blocked", "vector_storage_dependency": "nano-vectordb==0.0.4.3", "ollama_required": false, "medical_runner": "benchmark.medical.runner.run_shared_qa --stages p1_pathrag", "blocked_stage": "first corpus chunk batch shared embeddings"},
+    "medhopper": {"status": "upstream_controls_verified_no_medical_run", "source": "https://github.com/RustT883/MedHopper", "artifact": "p1_systems/medhopper_upstream.json", "blocking_controls": ["Ollama generator", "MedEmbed", "LangChain-Chroma store", "different retrieval loop"]}
+  },
+  "shared_api_qa": {"status": "quota_blocked_before_valid_attempts", "runner": "benchmark.medical.runner.run_shared_qa", "first_live_protocol": "shared_api_qa/79202ed6141cc8b1f5f953b62bbde58219d05522d749424ba8a80d0cc92645d1/protocol.json", "quota_failures": 1, "valid_attempts": 0, "wired_scopes": ["e1", "e3", "e3_custom", "e4", "e5", "e7", "e7_controlled"], "controlled_verification": "synthetic API fixtures, not live benchmark results"},
+  "context_budget": {"configured": 8192, "historical_accounting": "character-based estimate, not tokenizer-verified", "shared_api_qa_evidence_accounting": "rendered evidence block including labels/tags, exact o200k_base count", "generator_native_tokenizer_verified": false},
   "framework_validations": {
     "e7_ablation_behavioral": "retrieval ablation scored: M1 removal drops MedHopQA ER@20 0.0262 -> 0.0022; M2/M3/M4 do not change ranked IDs on the static corpus. M2 causal contrast remains the E4 update branch (10.0/0.0 vs 4.90/5.10 new/old in top-10).",
     "mirage_dataset_coverage": "all 5 datasets incl BioASQ (3207 questions total)",

@@ -14,6 +14,7 @@ from __future__ import annotations
 import re
 import string
 from collections import Counter
+from math import log2
 from typing import Iterable
 
 
@@ -63,7 +64,7 @@ def mrr_at_k(retrieved: list[str], relevant: set[str], k: int) -> float:
 
 
 def dcg_at_k(relevances: list[float], k: int) -> float:
-    return sum(rel / (1.0 if i == 0 else _log2(i + 1)) for i, rel in enumerate(relevances[:k]))
+    return sum(rel / log2(rank + 1) for rank, rel in enumerate(relevances[:k], start=1))
 
 
 def ndcg_at_k(retrieved: list[str], graded_relevance: dict[str, int], k: int) -> float:
@@ -74,12 +75,6 @@ def ndcg_at_k(retrieved: list[str], graded_relevance: dict[str, int], k: int) ->
     actual = dcg_at_k(rels, k)
     best = dcg_at_k(ideal, k)
     return actual / best if best else 0.0
-
-
-def _log2(x: float) -> float:
-    import math
-    return math.log2(x)
-
 
 # --- E3: multi-hop evidence metrics -----------------------------------------
 

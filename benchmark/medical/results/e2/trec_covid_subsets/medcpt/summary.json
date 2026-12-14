@@ -1,0 +1,86 @@
+{
+  "eval": "e2_trec_covid",
+  "collection": "TREC-COVID Complete",
+  "cord19_release": "2020-07-16",
+  "n_topics": 50,
+  "n_corpus_docs": 191175,
+  "n_corpus_chunks": 324129,
+  "n_indexed_docs": 191132,
+  "n_textless_docs": 43,
+  "n_qrels_for_textless_docs": 0,
+  "top_ks": [
+    5,
+    10,
+    20
+  ],
+  "cutoff_unit": "ranked chunks before CORD-UID deduplication",
+  "ranking_protocol": "prefixes of the max-K ranking",
+  "protocol": {
+    "text": "title and abstract; longest text per CORD-UID, ties resolved lexicographically",
+    "metadata_sha256": "bd93215b369d586169b119a7f51a6cf4c61485c68fa8a88ae99abe181393c16b",
+    "corpus_fingerprint": "520d8d61cdb1db10b3310a61abf516f2ddec24f324b417024f3b220e46eae3f1",
+    "expected_systems": [
+      "bm25",
+      "dense",
+      "medcpt",
+      "hybrid_reranked",
+      "ours"
+    ],
+    "evaluated_systems": [
+      "medcpt"
+    ],
+    "shared_api_embedding_model": null,
+    "shared_api_embedding_dimensions": null,
+    "medcpt_comparator": "local article/query encoders, mean pooling, L2 normalization",
+    "reranker": null
+  },
+  "ndcg_discount": "1 / log2(rank + 1), rank starts at 1",
+  "bootstrap_unit": "topic",
+  "systems": {
+    "medcpt": {
+      "recall@5": {
+        "mean": 0.006560385071734403,
+        "lo": 0.004884668963593796,
+        "hi": 0.008461231943829205,
+        "n": 50
+      },
+      "mrr@5": {
+        "mean": 0.7006666666666668,
+        "lo": 0.5906666666666667,
+        "hi": 0.8047166666666664,
+        "n": 50
+      },
+      "recall@10": {
+        "mean": 0.011810584020146486,
+        "lo": 0.008891332987752262,
+        "hi": 0.014973001365002087,
+        "n": 50
+      },
+      "mrr@10": {
+        "mean": 0.7060000000000001,
+        "lo": 0.59665,
+        "hi": 0.8073333333333333,
+        "n": 50
+      },
+      "recall@20": {
+        "mean": 0.021724705263438344,
+        "lo": 0.016912773206878534,
+        "hi": 0.026927857024499402,
+        "n": 50
+      },
+      "mrr@20": {
+        "mean": 0.7102170329670331,
+        "lo": 0.6026836996336996,
+        "hi": 0.8095408424908425,
+        "n": 50
+      },
+      "ndcg@10": {
+        "mean": 0.4564096868539126,
+        "lo": 0.3769267002625151,
+        "hi": 0.5406721664239713,
+        "n": 50
+      }
+    }
+  },
+  "paired_ours_minus_baseline": {}
+}

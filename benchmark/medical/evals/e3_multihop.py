@@ -13,24 +13,14 @@ corpus chunks carry doc_id `medhop-{split}-{row}`, gold evidence is derivable.
 from __future__ import annotations
 
 import json
+from collections.abc import Collection
 
 from benchmark.medical.data_ops.datasets import load_medhopqa
 from benchmark.medical.evals.metrics import complete_evidence_recall, evidence_recall
-from benchmark.medical.runner.harness import evaluate_system, save_results, RESULTS
-from benchmark.medical.stats import aggregate_repeats, mean_ci
+from benchmark.medical.runner.harness import RESULTS, GenerationRun, _reusable, evaluate_system, is_quota_failure, save_results
+from benchmark.medical.stats import mean_ci, paired_bootstrap
 
 OUT = RESULTS / "e3"
-
-
-def gold_evidence_for(record) -> set[str]:
-    """Gold evidence chunk ids for a MedHopQA record.
-
-    The corpus builder indexed validation row i under doc_id medhop-validation-{i}
-    and train row i under medhop-train-{i}. record.qid is like 'MH_dev_0'; the
-    row order in load_medhopqa matches corpus construction order, so we key by
-    the dataset row index carried in meta when available, else parse qid suffix.
-    """
-    return set()  # populated via build_gold_map using the index
 
 
 def build_gold_map(index, split: str = "validation") -> dict[str, set[str]]:
@@ -61,31 +51,53 @@ def run_e3(
     repeats: int = 3,
     concurrency: int = 24,
     max_questions: int | None = None,
+    run: GenerationRun | None = None,
 ) -> dict:
     records = load_medhopqa(split)
     if max_questions:
         records = records[:max_questions]
     gold_map = build_gold_map(index, split)
 
-    merged = _load_e3(OUT / "e3_raw.jsonl")
+    return _run_e3_cells("e3", systems, records, gold_map, ks, repeats, concurrency, run=run)
+
+
+def _run_e3_cells(eval_name, systems, records, gold_map, ks, repeats, concurrency, *, run=None) -> dict:
+    output = run.root / "e3" if run is not None else OUT
+    raw_path = output / f"{eval_name}_raw.jsonl"
+    merged = {(row["system"], row["qid"], row["k"], row["repeat"]): row for row in _load_e3(raw_path)}
+
+    def checkpoint() -> None:
+        temp_path = raw_path.with_suffix(".tmp")
+        save_results(list(merged.values()), temp_path)
+        temp_path.replace(raw_path)
+
     for sys_name, system in systems.items():
-        print(f"[e3] {sys_name}", flush=True)
-        sys_rows: list[dict] = []
+        print(f"[{eval_name}] {sys_name}", flush=True)
+        changed = False
         for k in ks:
             for rep in range(repeats):
-                rows = evaluate_system(system, records, k=k, repeat=rep, concurrency=concurrency)
-                for r in rows:
-                    r["eval"] = "e3"
-                    gold = gold_map.get(r["qid"], set())
-                    retrieved = set(r.get("context_ids", []))
-                    r["evidence_recall"] = evidence_recall(list(retrieved), gold)
-                    r["complete_evidence_recall"] = complete_evidence_recall(list(retrieved), gold)
-                sys_rows.extend(rows)
-                print(f"[e3] {sys_name} k{k} r{rep} n={len(rows)}", flush=True)
-        merged = _merge_e3(merged, sys_rows)
-        save_results(merged, OUT / "e3_raw.jsonl")
-        summarize_e3(merged, ks=ks)
-    return summarize_e3(merged, ks=ks)
+                pending = [record for record in records
+                           if not _reusable(merged.get((sys_name, record.qid, k, rep)))]
+                if not pending:
+                    continue
+                rows = evaluate_system(system, pending, k=k, repeat=rep, concurrency=concurrency,
+                                       stop_on_quota=True, run=run)
+                for row in rows:
+                    row["eval"] = eval_name
+                    gold = gold_map[row["qid"]]
+                    retrieved = row["context_ids"]
+                    row["evidence_recall"] = evidence_recall(retrieved, gold)
+                    row["complete_evidence_recall"] = complete_evidence_recall(retrieved, gold)
+                    merged[row["system"], row["qid"], k, rep] = row
+                changed |= bool(rows)
+                print(f"[{eval_name}] {sys_name} k{k} r{rep} attempted={len(rows)}/{len(pending)}", flush=True)
+                if any(map(is_quota_failure, rows)):
+                    checkpoint()
+                    _summarize_e3(eval_name, list(merged.values()), gold_map.keys(), repeats, output_dir=output)
+                    raise RuntimeError(f"{eval_name} relay quota exhausted at {sys_name}/k{k}/r{rep}; checkpoint saved")
+        if changed:
+            checkpoint()
+    return _summarize_e3(eval_name, list(merged.values()), gold_map.keys(), repeats, output_dir=output)
 
 
 def _load_e3(path) -> list[dict]:
@@ -99,40 +111,66 @@ def _load_e3(path) -> list[dict]:
     return rows
 
 
-def _merge_e3(existing: list[dict], new_rows: list[dict]) -> list[dict]:
-    key = ("system", "qid", "k", "repeat")
-    merged = {tuple(row.get(part) for part in key): row for row in existing}
-    for row in new_rows:
-        merged[tuple(row.get(part) for part in key)] = row
-    return list(merged.values())
+def summarize_e3(rows: list[dict], *, question_ids: Collection[str], repeats: int = 3) -> dict:
+    """Scope raw logs to the target split and bootstrap per-question repeat means."""
+    return _summarize_e3("e3", rows, question_ids, repeats)
 
 
-def summarize_e3(rows: list[dict], *, ks=(5,)) -> dict:
-    groups: dict[tuple, list[dict]] = {}
-    for r in rows:
-        groups.setdefault((r["system"], r["k"], r["repeat"]), []).append(r)
-    cell: dict[tuple, dict[int, list[dict]]] = {}
-    for (system, k, rep), items in groups.items():
-        cell.setdefault((system, k), {})[rep] = items
+def _summarize_e3(eval_name: str, rows: list[dict], question_ids: Collection[str], repeats: int, *, output_dir=None) -> dict:
+    groups: dict[tuple[str, int], dict[tuple[str, int], dict]] = {}
+    excluded = 0
+    for row in rows:
+        qid, rep = row["qid"], row["repeat"]
+        if qid not in question_ids or not 0 <= rep < repeats:
+            excluded += 1
+            continue
+        attempts = groups.setdefault((row["system"], row["k"]), {})
+        key = qid, rep
+        if key in attempts:
+            raise ValueError(f"Duplicate E3 attempt: {row['system']}, k{row['k']}, {key}")
+        attempts[key] = row
 
-    summary: dict[str, dict] = {}
-    for (system, k), repmap in sorted(cell.items()):
-        key = f"{system}|k{k}"
-        reps = sorted(repmap)
-        acc = [[it["acc"] for it in repmap[r]] for r in reps]
-        er = [[it["evidence_recall"] for it in repmap[r]] for r in reps]
-        cer = [[it["complete_evidence_recall"] for it in repmap[r]] for r in reps]
-        summary[key] = {
-            "system": system, "k": k,
-            "answer_accuracy": aggregate_repeats(acc),
-            "evidence_recall": aggregate_repeats(er),
-            "complete_evidence_recall": aggregate_repeats(cer),
-            "n_questions": len(repmap.get(reps[0], [])) if reps else 0,
-            "n_repeats": len(reps),
+    metrics = {"answer_accuracy": "acc", "evidence_recall": "evidence_recall",
+               "complete_evidence_recall": "complete_evidence_recall"}
+    expected = len(question_ids) * repeats
+    summary = {}
+    complete: dict[tuple[str, int], dict[str, list[float]]] = {}
+    for (system, k), attempts in sorted(groups.items()):
+        by_question: dict[str, list[dict]] = {}
+        valid_repeats = set()
+        for (qid, rep), row in attempts.items():
+            if 'error' in (row.get('meta') or {}) or not (row.get('answer_text') or '').strip():
+                continue
+            by_question.setdefault(qid, []).append(row)
+            valid_repeats.add(rep)
+        valid = sum(map(len, by_question.values()))
+        scores = {
+            name: [sum(row[field] for row in items) / len(items) for _, items in sorted(by_question.items())]
+            for name, field in metrics.items()
         }
-    out = {"eval": "e3", "cells": summary}
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "e3_summary.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+        cell = {
+            "system": system, "k": k, "n_questions": len(by_question), "n_repeats": len(valid_repeats),
+            "n_valid_attempts": valid, "n_failed_attempts": len(attempts) - valid,
+            "n_missing_attempts": expected - len(attempts), "complete": valid == expected,
+        }
+        for name, values in scores.items():
+            ci = mean_ci(values) if values else None
+            cell[name] = {"mean": ci.mean, "ci_lo": ci.lo, "ci_hi": ci.hi} if ci else None
+        summary[f"{system}|k{k}"] = cell
+        if cell["complete"]:
+            complete[system, k] = scores
+
+    paired = {}
+    for (system, k), baseline in complete.items():
+        ours = complete.get(("ours", k))
+        if system != "ours" and ours is not None:
+            paired[f"{system}|k{k}"] = {name: paired_bootstrap(ours[name], baseline[name]) for name in metrics}
+    out = {"eval": eval_name, "target_questions": len(question_ids), "target_repeats": repeats,
+           "excluded_out_of_scope_attempts": excluded, "bootstrap_unit": "question",
+           "cells": summary, "paired_ours_minus_baseline": paired}
+    output = output_dir if output_dir is not None else OUT
+    output.mkdir(parents=True, exist_ok=True)
+    (output / f"{eval_name}_summary.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     return out
 
 
@@ -145,6 +183,7 @@ def run_e3_custom(
     ks: tuple[int, ...] = (5,),
     repeats: int = 3,
     concurrency: int = 24,
+    run: GenerationRun | None = None,
 ) -> dict:
     """Evaluate multi-hop reasoning on the self-built 2-hop dataset.
 
@@ -156,11 +195,18 @@ def run_e3_custom(
     This is the correct multi-hop measurement: retrieval must find BOTH pieces
     of evidence, and generation must synthesize them.
     """
-    import json as _json
+    aug_index, records, gold_map = prepare_custom_multihop(index)
+    bound = {name: system.with_index(aug_index) for name, system in systems.items()}
+    return _run_e3_cells("e3_custom", bound, records, gold_map, ks, repeats, concurrency, run=run)
+
+
+def prepare_custom_multihop(index):
+    """Return the augmented index, reference questions and two-hop gold IDs."""
     from benchmark.medical.data_ops.corpus import Chunk
     from benchmark.medical.data_ops.datasets import QARecord
     from benchmark.medical.data_ops.multihop_dataset import load_multihop_custom
     from benchmark.medical.retrievers.base import CorpusIndex
+    from benchmark.medical.retrievers.shared_api import SharedAPIIndex
 
     items = load_multihop_custom()
 
@@ -180,7 +226,8 @@ def run_e3_custom(
 
     # Re-point every system at the augmented corpus.
     aug_chunks = list(index.chunks) + hop_chunks
-    aug_index = CorpusIndex(aug_chunks, cache_tag="multihop-aug")
+    index_type = SharedAPIIndex if isinstance(index, SharedAPIIndex) else CorpusIndex
+    aug_index = index_type(aug_chunks, cache_tag="multihop-aug")
 
     records = [
         QARecord(
@@ -191,44 +238,4 @@ def run_e3_custom(
         for it in items
     ]
 
-    all_rows: list[dict] = []
-    for sys_name, system in systems.items():
-        bound = system.with_index(aug_index) if hasattr(system, "with_index") else system
-        for k in ks:
-            for rep in range(repeats):
-                rows = evaluate_system(bound, records, k=k, repeat=rep, concurrency=concurrency)
-                for r in rows:
-                    r["eval"] = "e3_custom"
-                    gold = gold_map.get(r["qid"], set())
-                    retrieved = set(r.get("context_ids", []))
-                    r["evidence_recall"] = evidence_recall(list(retrieved), gold)
-                    r["complete_evidence_recall"] = complete_evidence_recall(list(retrieved), gold)
-                all_rows.extend(rows)
-    save_results(all_rows, OUT / "e3_custom_raw.jsonl")
-
-    groups: dict[tuple, list[dict]] = {}
-    for r in all_rows:
-        groups.setdefault((r["system"], r["k"], r["repeat"]), []).append(r)
-    cell: dict[tuple, dict[int, list[dict]]] = {}
-    for (system, k, rep), rows in groups.items():
-        cell.setdefault((system, k), {})[rep] = rows
-    summary: dict[str, dict] = {}
-    for (system, k), repmap in sorted(cell.items()):
-        key = f"{system}|k{k}"
-        reps = sorted(repmap)
-        acc = [[it["acc"] for it in repmap[r]] for r in reps]
-        er = [[it["evidence_recall"] for it in repmap[r]] for r in reps]
-        cer = [[it["complete_evidence_recall"] for it in repmap[r]] for r in reps]
-        summary[key] = {
-            "system": system, "k": k,
-            "answer_accuracy": aggregate_repeats(acc),
-            "evidence_recall": aggregate_repeats(er),
-            "complete_evidence_recall": aggregate_repeats(cer),
-            "n_questions": len(repmap.get(reps[0], [])) if reps else 0,
-            "n_repeats": len(reps),
-        }
-    out = {"eval": "e3_custom", "cells": summary, "dataset": "multihop_custom",
-           "n_items": len(items)}
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "e3_custom_summary.json").write_text(_json.dumps(out, indent=2), encoding="utf-8")
-    return out
+    return aug_index, records, gold_map

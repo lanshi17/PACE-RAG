@@ -16,14 +16,20 @@ from dataclasses import asdict, replace
 from datetime import date, timedelta
 from functools import partial
 from hashlib import sha256
+from pathlib import Path
 from statistics import mean
 from time import perf_counter
 
+import numpy as np
+
 from benchmark.medical.data_ops.corpus import Chunk, _chunk_text
 from benchmark.medical.data_ops.datasets import QARecord
-from benchmark.medical.infra import EMBEDDING_MODEL, chat_completion
+from benchmark.medical.infra import COMPLETION_MODEL, EMBEDDING_MODEL, TOP_KS, cache_get, cache_set, chat_completion
 from benchmark.medical.retrievers.base import CorpusIndex
-from benchmark.medical.runner.harness import RESULTS, save_results
+from benchmark.medical.retrievers.shared_api import SharedAPIIndex
+from benchmark.medical.runner.harness import RESULTS, GenerationRun, save_results
+from benchmark.medical.stats import mean_ci, paired_bootstrap
+from benchmark.medical.stats.controlled import bootstrap_ci95, conflict_f1_bootstrap, paired_conflict_f1, question_scores
 from benchmark.medical.systems.base import RAGSystem, SystemOutput
 
 
@@ -32,9 +38,8 @@ _METRICS = {
     "insert": ("new_knowledge_recall", "freshness_accuracy"),
     "update": ("update_accuracy", "version_accuracy"),
     "retract": ("stale_knowledge_rate",),
-    "conflict": ("conflict_detection_rate",),
+    "conflict": ("resolution_accuracy",),
 }
-_TOP_K = 10
 _BASE_DATE = date(2025, 1, 1)
 _SOURCE = "Beacon Methods Group (synthetic)"
 _COMPETING_SOURCE = "Beacon Independent Review (synthetic)"
@@ -190,7 +195,7 @@ def _conflict_detected(out: SystemOutput, old_doc: str, new_doc: str) -> float |
     return None
 
 
-def _evaluate_question(system: RAGSystem, question: dict) -> dict:
+def _evaluate_question(system: RAGSystem, question: dict, *, k: int, repeat: int, cache_scope: tuple) -> dict:
     choices = question["choices"]
     answer = next(key for key, value in choices.items() if value == question["gold_after"])
     record = QARecord(
@@ -203,13 +208,17 @@ def _evaluate_question(system: RAGSystem, question: dict) -> dict:
         nonlocal query_finished
         if query_finished is None:
             query_finished = perf_counter()
-        answer_text = chat_completion(messages, temperature=0.0)
-        if not answer_text.strip():
-            raise RuntimeError(f"empty completion for {record.qid}")
+        cache_key = json.dumps((COMPLETION_MODEL, cache_scope, record.qid, k, repeat, messages), ensure_ascii=False)
+        answer_text = cache_get("e4_gen", cache_key)
+        if answer_text is None:
+            answer_text = chat_completion(messages, temperature=0.0)
+            if not answer_text.strip():
+                raise RuntimeError(f"empty completion for {record.qid}")
+            cache_set("e4_gen", cache_key, answer_text)
         return answer_text
 
     started = perf_counter()
-    out = system.answer_question(record, _TOP_K, generate)
+    out = system.answer_question(record, k, generate)
     query_elapsed = (query_finished if query_finished is not None else perf_counter()) - started
     prediction = None if out.abstained else choices.get(out.choice.strip().upper())
     old_doc = question["relevant_old_doc"]
@@ -217,6 +226,7 @@ def _evaluate_question(system: RAGSystem, question: dict) -> dict:
     kind = question["event_type"]
     row = {
         **question,
+        "repeat": repeat,
         "prediction": prediction,
         "answer_text": out.answer_text,
         "choice": out.choice,
@@ -241,82 +251,126 @@ def _evaluate_question(system: RAGSystem, question: dict) -> dict:
         row["stale_answer"] = prediction == question["gold_before"]
         row["stale_knowledge_rate"] = float(row["stale_context"] or row["stale_answer"])
     else:
-        row["conflict_detection_rate"] = _conflict_detected(out, old_doc, new_doc)
+        positive = question["is_conflict"]
+        row["conflict_signal"] = bool(_conflict_detected(out, old_doc, new_doc)) if positive else (
+            any(getattr(hit, "conflict_partners", ()) for hit in out.contexts)
+            or bool(out.meta.get("conflict_pairs") or out.meta.get("conflict_detected"))
+        )
+        row["resolution_accuracy"] = float(prediction == question["gold_after"]) if positive else None
     return row
 
 
 def _cache_tag(system_name: str, chunks: list[Chunk]) -> str:
     data = (EMBEDDING_MODEL, system_name, [asdict(chunk) for chunk in chunks])
     digest = sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
-    return f"e4-{digest}"
+    return f"e4-gen-{digest}"
 
 
 def eval_update(
     systems: Mapping[str, RAGSystem], ratios: Sequence[float] = (0.01, 0.05, 0.10), concurrency: int = 8,
+    *, ks: Sequence[int] = TOP_KS, repeats: int = 3, event_types: Sequence[str] = _EVENT_TYPES,
+    output_dir: Path | None = None, run: GenerationRun | None = None,
 ) -> dict:
-    """Run type-specific event prefixes and persist item rows plus cell means.
+    """Score each system on the same type-specific snapshot and repeat schedule.
 
-    Each ratio selects ceil(ratio * events of that type), so positive ratios
-    never give empty cells. Latency is materialization + index construction +
-    the first query up to final generation (including lazy index setup); disk
-    caches may be warm. Later questions run with bounded concurrency against
-    the same snapshot. Version accuracy scores the first active context of the
-    relevant family; missing it is a miss. Unsupported diagnostics are null.
+    Use a ceiling so low ratios select at least one event; report the realized
+    fraction. Conflict controls are unchanged topics in the same snapshot.
+    Latency excludes generation: setup plus the first pre-generation query at
+    each cutoff. Later cutoffs can reuse a warm index; raw rows retain timings.
     """
     if not systems or not ratios or any(not 0 < ratio <= 1 for ratio in ratios):
         raise ValueError("E4 requires systems and ratios in (0, 1]")
-    if concurrency < 1:
-        raise ValueError("concurrency must be positive")
+    if concurrency < 1 or repeats < 1 or not ks or any(k < 1 for k in ks):
+        raise ValueError("E4 requires positive repeats, concurrency, and cutoffs")
+    if not event_types or any(kind not in _EVENT_TYPES for kind in event_types):
+        raise ValueError("E4 requires valid update event types")
 
     corpus = build_dynamic_corpus()
     questions = {q["qid"]: q for q in build_update_questions()}
     rows = []
     cells = []
+    paired = []
     with ThreadPoolExecutor(max_workers=concurrency) as pool:
-        for kind in _EVENT_TYPES:
+        for kind in event_types:
             events = [event for event in corpus["events"] if event["event_type"] == kind]
             for ratio in ratios:
                 count = math.ceil(len(events) * ratio)
+                snapshot = events[count - 1]["timestamp"]
                 selected = [
-                    {**questions[event["event_id"]], "event_timestamp": event["timestamp"]}
+                    {**questions[event["event_id"]], "snapshot_timestamp": snapshot,
+                     "event_timestamp": event["timestamp"], "is_conflict": kind == "conflict"}
                     for event in events[:count]
                 ]
+                if kind == "conflict":
+                    for event in events[count:2 * count]:
+                        q = questions[event["event_id"]]
+                        selected.append({**q, "qid": f"{q['qid']}-control", "is_conflict": False,
+                                         "gold_after": q["gold_before"], "snapshot_timestamp": snapshot})
+
+                scores: dict[tuple[str, int], dict] = {}
+                f1_scores: dict[tuple[str, int], tuple[float, np.ndarray]] = {}
                 for name, system in systems.items():
                     started = perf_counter()
                     chunks = apply_events(corpus["base_chunks"], events, count)
-                    index = CorpusIndex(chunks, cache_tag=_cache_tag(name, chunks))
+                    if run is None:
+                        tag = _cache_tag(name, chunks)
+                        index = CorpusIndex(chunks, cache_tag=tag)
+                        cache_scope = (tag, ratio)
+                    else:
+                        shared = SharedAPIIndex(chunks, cache_tag="medical-e4")
+                        index = shared
+                        cache_scope = (run.root.name, name, shared.corpus_fingerprint, ratio)
                     bound = system.with_index(index)
                     setup_elapsed = perf_counter() - started
-                    # Let lazy retrievers initialize once instead of racing on their caches.
-                    evaluate = partial(_evaluate_question, bound)
-                    items = [evaluate(selected[0])]
-                    items.extend(pool.map(evaluate, selected[1:]))
-                    batch_elapsed = perf_counter() - started
-                    labels = {"system": name, "event_type": kind, "ratio": ratio, "events_applied": count}
-                    rows.extend({**item, **labels} for item in items)
-                    cell = {
-                        **labels,
-                        "effective_ratio": count / len(events),
-                        "n_questions": len(items),
-                        "update_latency_seconds": setup_elapsed + items[0]["query_latency_seconds"],
-                        "index_setup_seconds": setup_elapsed,
-                        "batch_elapsed_seconds": batch_elapsed,
-                    }
-                    for metric in _METRICS[kind]:
-                        measured = [item[metric] for item in items if item[metric] is not None]
-                        cell[metric] = mean(measured) if measured else None
-                        cell[f"{metric}_n"] = len(measured)
-                    cells.append(cell)
+                    for k in ks:
+                        labels = {"system": name, "event_type": kind, "ratio": ratio, "k": k,
+                                  "events_applied": count, "snapshot_timestamp": snapshot}
+                        items = []
+                        for repeat in range(repeats):
+                            evaluate = partial(_evaluate_question, bound, k=k, repeat=repeat, cache_scope=cache_scope)
+                            # Establish the lazy index before sending the remaining questions in parallel.
+                            items.append(evaluate(selected[0]))
+                            items.extend(pool.map(evaluate, selected[1:]))
+                        rows.extend({**item, **labels} for item in items)
+                        cell = {**labels, "effective_ratio": count / len(events),
+                                "n_questions": len(selected), "n_repeats": repeats,
+                                "n_conflict_controls": len(selected) - count,
+                                "index_setup_seconds": setup_elapsed,
+                                "update_latency_seconds": setup_elapsed + items[0]["query_latency_seconds"]}
+                        scores[name, k] = cell_scores = {m: question_scores(items, m) for m in _METRICS[kind]}
+                        for metric, by_qid in cell_scores.items():
+                            ci = mean_ci(list(by_qid.values()))
+                            cell[metric] = ci.mean
+                            cell[f"{metric}_ci95"] = [ci.lo, ci.hi]
+                            cell[f"{metric}_n"] = ci.n
+                        if kind == "conflict":
+                            f1 = conflict_f1_bootstrap(items)
+                            cell["conflict_detection_f1"] = f1[0] if f1 else None
+                            cell["conflict_detection_f1_ci95"] = bootstrap_ci95(f1[1]) if f1 else None
+                            if f1 is not None:
+                                f1_scores[name, k] = f1
+                        cells.append(cell)
+                    print(f"[e4] {kind} ratio={ratio:g} {name}: n={len(selected)}, k={tuple(ks)}, repeats={repeats}", flush=True)
 
-    summary = {
-        "synthetic": True,
-        "base_documents": len(_FACTS),
-        "n_events": len(corpus["events"]),
-        "n_questions": len(questions),
-        "top_k": _TOP_K,
-        "cells": cells,
-    }
-    output = RESULTS / "e4"
+                for (name, k), baseline in scores.items():
+                    ours = scores.get(("ours", k))
+                    if name == "ours" or ours is None:
+                        continue
+                    stats = {m: paired_bootstrap(list(ours[m].values()), [by_qid[q] for q in ours[m]])
+                             for m, by_qid in baseline.items()}
+                    if (name, k) in f1_scores:
+                        stats["conflict_detection_f1"] = paired_conflict_f1(
+                            f1_scores["ours", k], f1_scores[name, k], len(selected),
+                        )
+                    paired.append({"baseline": name, "event_type": kind, "ratio": ratio, "k": k, "metrics": stats})
+
+    summary = {"synthetic": True, "base_documents": len(_FACTS), "n_events": len(corpus["events"]),
+               "n_questions": len(questions), "top_ks": list(ks), "repeats": repeats,
+               "event_types": list(event_types),
+               "bootstrap_unit": "question (stratified by label for conflict F1)",
+               "cells": cells, "paired_ours_minus_baseline": paired}
+    root = run.root if run is not None else RESULTS
+    output = output_dir if output_dir is not None else root / "e4" / "generation"
     save_results(rows, output / "items.jsonl")
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary

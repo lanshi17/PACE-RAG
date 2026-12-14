@@ -1,0 +1,266 @@
+{
+  "eval": "e7_bioasq_retrieval",
+  "n_questions": 618,
+  "n_chunks": 9787,
+  "embedding": "local MedCPT",
+  "cutoff_unit": "ranked chunks before PMID deduplication",
+  "top_ks": [
+    5,
+    10,
+    20
+  ],
+  "bootstrap_unit": "question",
+  "systems": {
+    "ours_full": {
+      "k5": {
+        "evidence_recall": {
+          "mean": 0.7107162101147417,
+          "lo": 0.6828905106368007,
+          "hi": 0.7366507996486372,
+          "n": 618
+        },
+        "same_ranked_ids_as_full": 618
+      },
+      "k10": {
+        "evidence_recall": {
+          "mean": 0.8293280903778848,
+          "lo": 0.8082484754407216,
+          "hi": 0.8482152452727405,
+          "n": 618
+        },
+        "same_ranked_ids_as_full": 618
+      },
+      "k20": {
+        "evidence_recall": {
+          "mean": 0.9244380622686885,
+          "lo": 0.910161579812092,
+          "hi": 0.9366126418055425,
+          "n": 618
+        },
+        "same_ranked_ids_as_full": 618
+      }
+    },
+    "ours_no_m1": {
+      "k5": {
+        "evidence_recall": {
+          "mean": 0.6335286079831269,
+          "lo": 0.6042903089778983,
+          "hi": 0.663720706540366,
+          "n": 618
+        },
+        "same_ranked_ids_as_full": 1
+      },
+      "k10": {
+        "evidence_recall": {
+          "mean": 0.7414264976967894,
+          "lo": 0.7170319659849365,
+          "hi": 0.766448818844162,
+          "n": 618
+        },
+        "same_ranked_ids_as_full": 0
+      },
+      "k20": {
+        "evidence_recall": {
+          "mean": 0.8476801215124047,
+          "lo": 0.8273769539187797,
+          "hi": 0.8676961387508231,
+          "n": 618
+        },
+        "same_ranked_ids_as_full": 0
+      }
+    },
+    "ours_no_m2": {
+      "k5": {
+        "evidence_recall": {
+          "mean": 0.7107162101147417,
+          "lo": 0.6828905106368007,
+          "hi": 0.7366507996486372,
+          "n": 618
+        },
+        "same_ranked_ids_as_full": 618
+      },
+      "k10": {
+        "evidence_recall": {
+          "mean": 0.8293280903778848,
+          "lo": 0.8082484754407216,
+          "hi": 0.8482152452727405,
+          "n": 618
+        },
+        "same_ranked_ids_as_full": 618
+      },
+      "k20": {
+        "evidence_recall": {
+          "mean": 0.9244380622686885,
+          "lo": 0.910161579812092,
+          "hi": 0.9366126418055425,
+          "n": 618
+        },
+        "same_ranked_ids_as_full": 618
+      }
+    },
+    "ours_no_m3": {
+      "k5": {
+        "evidence_recall": {
+          "mean": 0.7107162101147417,
+          "lo": 0.6828905106368007,
+          "hi": 0.7366507996486372,
+          "n": 618
+        },
+        "same_ranked_ids_as_full": 618
+      },
+      "k10": {
+        "evidence_recall": {
+          "mean": 0.8293280903778848,
+          "lo": 0.8082484754407216,
+          "hi": 0.8482152452727405,
+          "n": 618
+        },
+        "same_ranked_ids_as_full": 618
+      },
+      "k20": {
+        "evidence_recall": {
+          "mean": 0.9244380622686885,
+          "lo": 0.910161579812092,
+          "hi": 0.9366126418055425,
+          "n": 618
+        },
+        "same_ranked_ids_as_full": 618
+      }
+    },
+    "ours_no_m4": {
+      "k5": {
+        "evidence_recall": {
+          "mean": 0.7107162101147417,
+          "lo": 0.6828905106368007,
+          "hi": 0.7366507996486372,
+          "n": 618
+        },
+        "same_ranked_ids_as_full": 618
+      },
+      "k10": {
+        "evidence_recall": {
+          "mean": 0.8293280903778848,
+          "lo": 0.8082484754407216,
+          "hi": 0.8482152452727405,
+          "n": 618
+        },
+        "same_ranked_ids_as_full": 618
+      },
+      "k20": {
+        "evidence_recall": {
+          "mean": 0.9244380622686885,
+          "lo": 0.910161579812092,
+          "hi": 0.9366126418055425,
+          "n": 618
+        },
+        "same_ranked_ids_as_full": 618
+      }
+    }
+  },
+  "paired_full_minus_ablation": {
+    "ours_no_m1": {
+      "k5": {
+        "mean_diff": 0.07718760213161503,
+        "ci_lo": 0.0593691926065879,
+        "ci_hi": 0.09578939193237532,
+        "p_value": 9.999000099990002e-05,
+        "n": 618,
+        "significant": true
+      },
+      "k10": {
+        "mean_diff": 0.08790159268109558,
+        "ci_lo": 0.06986822545500372,
+        "ci_hi": 0.10623530170770029,
+        "p_value": 9.999000099990002e-05,
+        "n": 618,
+        "significant": true
+      },
+      "k20": {
+        "mean_diff": 0.07675794075628366,
+        "ci_lo": 0.06078965756666729,
+        "ci_hi": 0.09342811123611584,
+        "p_value": 9.999000099990002e-05,
+        "n": 618,
+        "significant": true
+      }
+    },
+    "ours_no_m2": {
+      "k5": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 618,
+        "significant": false
+      },
+      "k10": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 618,
+        "significant": false
+      },
+      "k20": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 618,
+        "significant": false
+      }
+    },
+    "ours_no_m3": {
+      "k5": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 618,
+        "significant": false
+      },
+      "k10": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 618,
+        "significant": false
+      },
+      "k20": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 618,
+        "significant": false
+      }
+    },
+    "ours_no_m4": {
+      "k5": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 618,
+        "significant": false
+      },
+      "k10": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 618,
+        "significant": false
+      },
+      "k20": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 618,
+        "significant": false
+      }
+    }
+  }
+}

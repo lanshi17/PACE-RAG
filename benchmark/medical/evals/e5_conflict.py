@@ -11,19 +11,23 @@ from __future__ import annotations
 import hashlib
 import json
 import random
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
+from pathlib import Path
 
 from benchmark.medical.data_ops.corpus import Chunk, _chunk_text
 from benchmark.medical.data_ops.datasets import QARecord
 from benchmark.medical.evals.metrics import accuracy
-from benchmark.medical.infra import chat_completion
+from benchmark.medical.infra import COMPLETION_MODEL, TOP_KS, cache_get, cache_set, chat_completion
 from benchmark.medical.retrievers.base import CorpusIndex
-from benchmark.medical.runner.harness import RESULTS, save_results
+from benchmark.medical.retrievers.shared_api import SharedAPIIndex
+from benchmark.medical.runner.harness import RESULTS, GenerationRun, save_results
+from benchmark.medical.stats import mean_ci, paired_bootstrap
+from benchmark.medical.stats.controlled import bootstrap_ci95, conflict_f1_bootstrap, paired_conflict_f1, question_scores
 from benchmark.medical.systems.base import RAGSystem
 
 _OUT = RESULTS / "e5"
-_K = 5
 _OLD_DATE = "2010-01-01"
 _NEW_DATE = "2024-06-01"
 
@@ -261,30 +265,43 @@ def build_conflict_questions() -> list[dict]:
     return build_conflict_corpus()["questions"]
 
 
-def _generate(messages: list[dict[str, str]]) -> str:
-    answer = chat_completion(messages, temperature=0.0)
-    if not answer.strip():
-        raise RuntimeError("E5 generation returned no answer")
-    return answer
+def _answer(system_name: str, system: RAGSystem, question: dict, *, k: int, repeat: int, snapshot: str) -> dict:
+    def generate(messages: list[dict[str, str]]) -> str:
+        key = json.dumps((COMPLETION_MODEL, snapshot, system_name, question["qid"], k, repeat, messages), ensure_ascii=False)
+        answer = cache_get("e5_gen", key)
+        if answer is None:
+            answer = chat_completion(messages, temperature=0.0)
+            if not answer.strip():
+                raise RuntimeError(f"E5 generation returned no answer for {question['qid']}")
+            cache_set("e5_gen", key, answer)
+        return answer
 
-
-def _answer(system_name: str, system: RAGSystem, question: dict) -> dict:
     record = QARecord(
         qid=question["qid"], question=question["question"], choices=question["choices"],
         answer=question["correct_choice"], answer_text=question["correct_answer"], dataset="e5",
     )
-    out = system.answer_question(record, _K, _generate)
+    out = system.answer_question(record, k, generate)
     predicted = "" if out.abstained else record.choices.get(out.choice, out.answer_text)
     versions = {hit.chunk_id: hit.version for hit in out.contexts}
     pair = question["conflict_pair"]
     pair_versions = [versions[chunk_id] for chunk_id in pair if chunk_id in versions]
     pair_in_context = bool(pair) and len(pair_versions) == len(pair)
     reported = out.meta.get("conflict_pairs", 0) > 0
+    if pair_in_context:
+        left, right = pair
+        detected = any(
+            (hit.chunk_id == left and right in getattr(hit, "conflict_partners", ()))
+            or (hit.chunk_id == right and left in getattr(hit, "conflict_partners", ()))
+            for hit in out.contexts
+        )
+    else:
+        detected = reported and not question["is_conflict"]
     return {
         **question,
         "eval": "e5",
         "system": system_name,
-        "k": _K,
+        "k": k,
+        "repeat": repeat,
         "answer_text": out.answer_text,
         "predicted_answer": predicted,
         "abstained": out.abstained,
@@ -296,69 +313,89 @@ def _answer(system_name: str, system: RAGSystem, question: dict) -> dict:
         "n_newer_contexts": pair_versions.count(2),
         "pair_in_context": pair_in_context,
         "reported_conflict": reported,
-        # A signal on a positive needs evidence for this question's pair. Any
-        # signal on a negative is a false alarm, even if a distractor triggered it.
-        "detected_conflict": reported and (pair_in_context or not question["is_conflict"]),
+        "conflict_signal": detected,
+        "version_score": pair_versions.count(2) / len(pair_versions) if pair_versions else 0.0,
     }
 
 
-def _summarize(rows: list[dict]) -> dict:
-    conflicts = [row for row in rows if row["is_conflict"]]
-    n = len(conflicts)
-    tp = sum(row["detected_conflict"] for row in conflicts)
-    fp = sum(row["detected_conflict"] for row in rows if not row["is_conflict"])
-    fn = n - tp
-    newer = sum(row["n_newer_contexts"] for row in conflicts)
-    total = sum(row["n_pair_contexts"] for row in conflicts)
-    return {
-        "resolution_accuracy": sum(row["resolution_correct"] for row in conflicts) / n,
-        "version_accuracy": newer / total if total else 0.0,
-        "conflict_detection_precision": tp / (tp + fp) if tp + fp else 0.0,
-        "conflict_detection_recall": tp / n,
-        "conflict_detection_f1": 2 * tp / (2 * tp + fp + fn),
-        "n_newer_contexts": newer,
-        "n_older_contexts": total - newer,
-        "n_with_pair_context": sum(row["pair_in_context"] for row in conflicts),
-        "true_positives": tp,
-        "false_positives": fp,
-        "false_negatives": fn,
-    }
+def eval_conflict(
+    systems: Mapping[str, RAGSystem], concurrency: int = 24,
+    *, ks: Sequence[int] = TOP_KS, repeats: int = 3, run: GenerationRun | None = None,
+    output_dir: Path | None = None,
+) -> dict:
+    """Run repeated E5 generation using the same corpus snapshot for every system.
 
-
-def eval_conflict(systems: Mapping[str, RAGSystem], concurrency: int = 24) -> dict:
-    """Run E5 over a shared conflict index; write ordered rows and a summary."""
-    if concurrency < 1:
-        raise ValueError("concurrency must be at least 1")
+    On conflict questions, version accuracy is the question-mean fraction of
+    retrieved gold pair members that are current; retrieving neither scores zero.
+    Positive detection requires tagging the gold pair, not a distractor pair.
+    """
+    if not systems or concurrency < 1 or repeats < 1 or not ks or any(k < 1 for k in ks):
+        raise ValueError("E5 needs systems and positive concurrency, repeats and cutoffs")
     corpus = build_conflict_corpus()
     chunks, questions = corpus["chunks"], corpus["questions"]
-    fingerprint = hashlib.sha256()
-    for chunk in chunks:
-        fingerprint.update(chunk.chunk_id.encode())
-        fingerprint.update(chunk.text.encode())
-    index = CorpusIndex(chunks, cache_tag=f"e5-{fingerprint.hexdigest()[:16]}")
+    index: CorpusIndex
+    if run is None:
+        fingerprint = hashlib.sha256()
+        for chunk in chunks:
+            fingerprint.update(chunk.chunk_id.encode())
+            fingerprint.update(chunk.text.encode())
+        snapshot = f"e5-gen-{fingerprint.hexdigest()}"
+        index = CorpusIndex(chunks, cache_tag=snapshot)
+    else:
+        shared = SharedAPIIndex(chunks, cache_tag="medical-e5")
+        index = shared
+        snapshot = f"{run.root.name}:{shared.corpus_fingerprint}"
     all_rows = []
     cells = {}
+    scores = {}
+    f1_scores = {}
     with ThreadPoolExecutor(max_workers=concurrency) as pool:
         for name, system in systems.items():
             bound = system.with_index(index)
+            for k in ks:
+                rows = []
+                for repeat in range(repeats):
+                    answer = partial(_answer, name, bound, k=k, repeat=repeat, snapshot=snapshot)
+                    rows.append(answer(questions[0]))
+                    rows.extend(pool.map(answer, questions[1:]))
+                all_rows.extend(rows)
+                positives = [row for row in rows if row["is_conflict"]]
+                scores[name, k] = cell_scores = {
+                    "resolution_accuracy": question_scores(positives, "resolution_correct"),
+                    "version_accuracy": question_scores(positives, "version_score"),
+                }
+                f1 = conflict_f1_bootstrap(rows)
+                assert f1 is not None, "E5 corpus must contain conflicts and controls"
+                f1_scores[name, k] = f1
+                cell = {"system": name, "k": k, "n_attempts": len(rows),
+                        "conflict_detection_f1": f1[0], "conflict_detection_f1_ci95": bootstrap_ci95(f1[1])}
+                for metric, by_qid in cell_scores.items():
+                    ci = mean_ci(list(by_qid.values()))
+                    cell[metric] = ci.mean
+                    cell[f"{metric}_ci95"] = [ci.lo, ci.hi]
+                    cell[f"{metric}_n"] = ci.n
+                cells[f"{name}|k{k}"] = cell
+            print(f"[e5] {name}: n={len(questions)}, k={tuple(ks)}, repeats={repeats}", flush=True)
 
-            def answer(question: dict) -> dict:
-                return _answer(name, bound, question)
-
-            # Run one question before fan-out to initialize lazy retrieval
-            # caches once, including system-specific model/graph caches.
-            rows = [answer(questions[0])]
-            rows.extend(pool.map(answer, questions[1:]))
-            all_rows.extend(rows)
-            cells[name] = _summarize(rows)
+    paired = {}
+    for (name, k), baseline in scores.items():
+        ours = scores.get(("ours", k))
+        if name == "ours" or ours is None:
+            continue
+        stats = {m: paired_bootstrap(list(ours[m].values()), [by_qid[q] for q in ours[m]])
+                 for m, by_qid in baseline.items()}
+        stats["conflict_detection_f1"] = paired_conflict_f1(f1_scores["ours", k], f1_scores[name, k], len(questions))
+        paired[f"{name}|k{k}"] = stats
 
     n_conflicts = sum(question["is_conflict"] for question in questions)
-    summary = {
-        "eval": "e5", "k": _K, "n_conflict_questions": n_conflicts,
-        "n_control_questions": len(questions) - n_conflicts, "systems": cells,
-    }
-    save_results(all_rows, _OUT / "e5_raw.jsonl")
-    (_OUT / "e5_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    summary = {"eval": "e5", "top_ks": list(ks), "repeats": repeats,
+               "n_conflict_questions": n_conflicts, "n_control_questions": len(questions) - n_conflicts,
+               "bootstrap_unit": "question (stratified by label for conflict F1)",
+               "cells": cells, "paired_ours_minus_baseline": paired}
+    root = _OUT if run is None else run.root / "e5"
+    output = output_dir if output_dir is not None else root / "generation"
+    save_results(all_rows, output / "e5_raw.jsonl")
+    (output / "e5_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary
 
 

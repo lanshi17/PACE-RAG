@@ -1,0 +1,60 @@
+{
+  "status": "awaiting_human_annotations",
+  "reviewer_instructions": {
+    "answerability": "JSONL fields audit_id, reviewer_id, answerable. Mark true only when the evidence supports a unique answer without outside knowledge.",
+    "answers": "JSONL fields audit_id, reviewer_id, supports. supports is a boolean array aligned to citation_occurrences; each true label means that citation supports its associated claim.",
+    "minimum_distinct_reviewer_ids": 2,
+    "tie_policy": "A tied reviewer vote is unresolved and excluded from scores."
+  },
+  "scope": "top-5 MIRAGE; matched questions; all three repeats",
+  "evidence_scope": "reconstructed full chunks in logged order, not the original packed prompts",
+  "sampling": {
+    "bioasq|any_ours_abstention": {
+      "eligible": 569,
+      "selected": 3
+    },
+    "bioasq|ours_answered_all": {
+      "eligible": 48,
+      "selected": 3
+    },
+    "medmcqa|any_ours_abstention": {
+      "eligible": 486,
+      "selected": 3
+    },
+    "medmcqa|ours_answered_all": {
+      "eligible": 12,
+      "selected": 3
+    },
+    "medqa|any_ours_abstention": {
+      "eligible": 488,
+      "selected": 3
+    },
+    "medqa|ours_answered_all": {
+      "eligible": 9,
+      "selected": 3
+    },
+    "mmlu_med|any_ours_abstention": {
+      "eligible": 1018,
+      "selected": 3
+    },
+    "mmlu_med|ours_answered_all": {
+      "eligible": 61,
+      "selected": 3
+    },
+    "pubmedqa|any_ours_abstention": {
+      "eligible": 52,
+      "selected": 3
+    },
+    "pubmedqa|ours_answered_all": {
+      "eligible": 448,
+      "selected": 3
+    }
+  },
+  "n_questions": 30,
+  "n_attempts": 900,
+  "n_abstained_attempts": 40,
+  "items": {
+    "answerability": 259,
+    "answers": 297
+  }
+}

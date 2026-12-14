@@ -10,7 +10,9 @@ from datetime import datetime, timezone
 from benchmark.medical.data_ops.datasets import QARecord
 from benchmark.medical.infra import CONTEXT_BUDGET_TOKENS, count_tokens, truncate_to_budget
 from benchmark.medical.retrievers.base import RetrievalHit, _rrf_fuse
+from benchmark.medical.retrievers.shared_api import SharedAPIIndex
 from benchmark.medical.systems.base import RAGSystem, SystemOutput
+from benchmark.medical.systems.context import pack_numbered_evidence
 
 
 _RRF_K = 60
@@ -182,8 +184,14 @@ class OursPACE(RAGSystem):
             budget -= cost + overhead
         return "\n\n".join(lines), included
 
-    def build_context_block(self, hits: list[RetrievalHit], budget: int = CONTEXT_BUDGET_TOKENS) -> str:
-        return self._pack_context(hits, budget)[0]
+    def _context_and_hits(
+        self, hits: list[RetrievalHit], budget: int = CONTEXT_BUDGET_TOKENS,
+    ) -> tuple[str, list[RetrievalHit]]:
+        if isinstance(self.index, SharedAPIIndex):
+            return pack_numbered_evidence(
+                hits, budget, tag=lambda hit: "[Potential conflict] " if isinstance(hit, _ConflictHit) else "",
+            )
+        return self._pack_context(hits, budget)
 
     def mcq_prompt(self, record: QARecord, context_block: str) -> list[dict[str, str]]:
         if not self.enable_m4:
@@ -208,7 +216,7 @@ class OursPACE(RAGSystem):
     def answer_question(self, record: QARecord, k: int, generate) -> SystemOutput:
         query = self._multihop_query(record) if record.dataset == "medhopqa" else record.question
         hits = self.retrieve(query, k)
-        context_block, evidence = self._pack_context(hits)
+        context_block, evidence = self._context_and_hits(hits)
         conflict_pairs = sum(len(hit.conflict_partners) for hit in hits if isinstance(hit, _ConflictHit)) // 2
         meta = {
             "conflict_pairs": conflict_pairs,
