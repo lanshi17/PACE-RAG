@@ -122,14 +122,18 @@ abstentions count as incorrect. Accuracy, EM, and F1 coincide in these cells.
 
 | Dataset | Ours accuracy / EM / F1 [95% CI] | Ours minus BM25 accuracy [paired 95% CI] |
 |---|---|---|
-| MedQA | 0.0227 [0.0113, 0.0360] | −0.9320 [−0.9520, −0.9100] |
-| MedMCQA | 0.0213 [0.0100, 0.0347] | −0.8033 [−0.8353, −0.7700] |
-| MMLU-Med | 0.0652 [0.0520, 0.0802] | −0.8837 [−0.9014, −0.8647] |
+| MedQA | 0.0227 [0.0113, 0.0360] | — |
+| MedMCQA | 0.0213 [0.0100, 0.0347] | — |
+| MMLU-Med | 0.0652 [0.0520, 0.0802] | — |
 | PubMedQA | 0.7393 [0.7040, 0.7733] | −0.0353 [−0.0620, −0.0087] |
 | BioASQ | 0.0863 [0.0658, 0.1073] | −0.7573 [−0.7891, −0.7255] |
 
-Question-paired p<0.001 for the first three comparisons; p=0.0092 for
-PubMedQA. Against Hybrid on PubMedQA, Ours is −0.0693 [−0.0947, −0.0447],
+A dash in the paired column means BM25 has no complete top-5 cell on that
+dataset (MedQA 1,494/1,500 valid attempts, MedMCQA 1,498/1,500, MMLU-Med
+3,260/3,267), and `summarize_e1` pairs only complete cells; the dash is a
+missing contrast, not a zero difference. Only PubMedQA and BioASQ are
+question-paired at top-5, with p=0.0092 and p<0.001 respectively. Against
+Hybrid on PubMedQA, Ours is −0.0693 [−0.0947, −0.0447],
 p<0.001. The wide gaps on the exam datasets reflect low answer coverage.
 On BioASQ the difference is also significant (p<0.001): Ours answers
 166/1,854 attempts and gets 160 correct. All ten probed MedQA queries passed

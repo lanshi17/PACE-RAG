@@ -54,12 +54,18 @@ def paired_bootstrap(
 
     Returns the mean difference, its 95% CI, and a two-sided p-value for the
     null hypothesis that the mean difference is zero. Items must be aligned
-    (same questions in the same order).
+    (same questions in the same order); a ragged pair is rejected rather than
+    truncated, because silently dropping items fabricates a contrast.
     """
     a = np.asarray(ours, dtype=float)
     b = np.asarray(baseline, dtype=float)
-    n = min(len(a), len(b))
-    a, b = a[:n], b[:n]
+    if a.shape != b.shape:
+        raise ValueError(
+            f"paired_bootstrap needs equal-length aligned lists; got {a.size} and {b.size}"
+        )
+    n = int(a.size)
+    if n == 0:
+        raise ValueError("paired_bootstrap needs at least one paired item")
     diff = a - b
     observed = float(diff.mean())
     rng = np.random.default_rng(seed)
