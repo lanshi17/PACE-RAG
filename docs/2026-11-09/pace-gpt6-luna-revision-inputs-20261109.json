@@ -1,0 +1,27 @@
+{
+  "artifact": "PACE-GPT6-LUNA-OFFLINE-INPUTS-20261109-v1",
+  "created_at": "2026-11-09",
+  "external_requests": 0,
+  "historical_batches_untouched": true,
+  "files": {
+    "benchmark/pace_research/official_pricing.py": "a99f4f8a11ab0989d0c185eced545de3020ba1ee63a781045b00afe7d64767b0",
+    "benchmark/pace_research/run_gate.py": "cfa91b44a95218bf87e7e016ed482e276329b59343e5698c5b798009ec6febaf",
+    "benchmark/pace_research/pace_eval.py": "266393ded6d3bc0ab7a650881497094e027b5f072b442cac09dfbd67e394285e",
+    "benchmark/pace_research/llm_client.py": "896dccb9ebced0689874ee8baa1a4167f72d1c627f0a7cdee22aa772dd1ff883",
+    "benchmark/qa/judge.py": "98bd9f30254e50ca13ab5a3d2c32d5d1877950be0933e5800bdab22e1124264a",
+    "benchmark/pace_research/gpt6_luna_candidate.py": "852b7e99b352c91acd03b4bbd289c9d65d25b10daa58a203daa07dde2d302ddd",
+    "tests/test_gpt6_luna_revision.py": "8ae145981b994aa44526ca9124290543394431941cc3e98203bc5720a46e3096"
+  },
+  "model_registry": {
+    "model": "gpt-6-luna:stable",
+    "status": "identified_unresolved",
+    "provider": null,
+    "route": null,
+    "credential_env": null,
+    "endpoint": {
+      "method": "POST",
+      "path": "/v1/responses"
+    },
+    "official_pricing": null
+  }
+}

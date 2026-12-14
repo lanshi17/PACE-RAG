@@ -1,0 +1,252 @@
+{
+  "artifact": "pace-experiment-frontier-registry-v8",
+  "status": "completed_local_offline_registry",
+  "external_requests": 0,
+  "current": {
+    "index": {
+      "path": "docs/2026-12-02/pace-current-experiment-index-v149.json",
+      "sha256": "3260e5522010467e70ce14c89eff4e30c860996f1892c25a254d9ca58be31b9b"
+    },
+    "audit": {
+      "path": "docs/2026-12-02/pace-current-experiment-audit-v137.json",
+      "sha256": "b355efed17179c18c96203b46fe62edbc4eca22185cb0583d6f370196b7892f1"
+    },
+    "production_ready": false
+  },
+  "retained_policy": {
+    "rrf_k": 60,
+    "candidate_limit": 8,
+    "mandatory_reme": true,
+    "reason": "depth 8 is retained; no candidate variant passed stable proxy gates"
+  },
+  "depth_frontier": {
+    "4": {
+      "source_recall": 0.91,
+      "claim_overlap": 0.8635,
+      "mean_tokens": 4981.72
+    },
+    "6": {
+      "source_recall": 0.95,
+      "claim_overlap": 0.8812,
+      "mean_tokens": 6782.14
+    },
+    "8": {
+      "source_recall": 0.96,
+      "claim_overlap": 0.8866,
+      "mean_tokens": 7528.08
+    },
+    "10": {
+      "source_recall": 0.96,
+      "claim_overlap": 0.8795,
+      "mean_tokens": 7520.84
+    },
+    "12": {
+      "source_recall": 0.96,
+      "claim_overlap": 0.88,
+      "mean_tokens": 7539.88
+    },
+    "16": {
+      "source_recall": 0.97,
+      "claim_overlap": 0.8654,
+      "mean_tokens": 7567.32
+    },
+    "32": {
+      "source_recall": 0.99,
+      "claim_overlap": 0.862,
+      "mean_tokens": 7713.88
+    },
+    "48": {
+      "source_recall": 1.0,
+      "claim_overlap": 0.8437,
+      "mean_tokens": 7770.04
+    }
+  },
+  "real_service_replay": {
+    "questions": 50,
+    "mean_source_recall": 0.95,
+    "mean_claim_overlap": 0.8851,
+    "external_requests": 0
+  },
+  "rejected_variants": {
+    "facet_endpoint_reserve": {
+      "head_only": {
+        "claim_overlap_delta": -0.0049,
+        "claim_overlap_ci": [
+          -0.0157,
+          0.0029
+        ],
+        "source_recall_delta": 0.01,
+        "promotion_allowed": false
+      },
+      "tail_only": {
+        "claim_overlap_delta": -0.0011,
+        "claim_overlap_ci": [
+          -0.0066,
+          0.004
+        ],
+        "source_recall_delta": 0.0,
+        "promotion_allowed": false
+      },
+      "head_and_tail": {
+        "claim_overlap_delta": -0.0068,
+        "claim_overlap_ci": [
+          -0.0178,
+          0.0009
+        ],
+        "source_recall_delta": 0.01,
+        "promotion_allowed": false
+      }
+    },
+    "cross_framework_superiority": {
+      "supported": false,
+      "reason": "candidate depth and context stages were not aligned"
+    }
+  },
+  "readiness": {
+    "ready_for_execution": false,
+    "ready_for_promotion": false,
+    "blockers": [
+      "independent_candidate_not_ready",
+      "execution_gate_blocked"
+    ]
+  },
+  "holdout": {
+    "independent_candidate_available": false
+  },
+  "reme": {
+    "real_integration_executable": false,
+    "reason": "reme_sdk_missing_from_local_environment"
+  },
+  "retrieval_implementation": {
+    "status": "verified_local_offline",
+    "files": {
+      "bm25": {
+        "path": "prenatal_rag/retrieval/bm25.py",
+        "sha256": "3f9afba1aa48670211453222e3d48244da3b6402c186d649b1b76309c5c82066"
+      },
+      "bridge": {
+        "path": "prenatal_rag/retrieval/bridge.py",
+        "sha256": "f1752dfb4e2268c3a67e7bc05c77e0f5bf953461851586b4bf4a8f79b2bf89fb"
+      },
+      "search": {
+        "path": "prenatal_rag/service/search.py",
+        "sha256": "a0014486fc6552c45467bc19ab38f44eabd157d86d655da700ff6828380d453a"
+      },
+      "pipeline": {
+        "path": "prenatal_rag/retrieval/pipeline.py",
+        "sha256": "beb76794d8497abdbce8a8a48079f37d03352add2a42635a5307e76252bdbcaa"
+      },
+      "rrf": {
+        "path": "prenatal_rag/retrieval/rrf.py",
+        "sha256": "3fae43afcbaab219907dcbec159629047bb382584710f25f1e134bc106a1ed94"
+      },
+      "regression_tests": {
+        "path": "tests/test_bm25_vector_rrf_contract.py",
+        "sha256": "f559e14cea63490affcb1bf95cd8abd1acb79f69d8563bef99bbdea905516df1"
+      },
+      "bridge_tests": {
+        "path": "tests/test_prenatal_bridge.py",
+        "sha256": "8f0541a9d8d976a6b278ab41f0ad69539c8561525cc5598712c65708959fcedb"
+      },
+      "service_facet_replay_runner": {
+        "path": "benchmark/pace_research/service_facet_replay.py",
+        "sha256": "a02451daf68f01170b0b0f866c6f30e7052a4769b737ff0b6850d2b669f9bdf1"
+      },
+      "reme_inprocess_client": {
+        "path": "reme_pace_adapter/client.py",
+        "sha256": "32766d6bf953b9496723a22c5bc0cb98e94a1472af10d4bfc24b5f50234aa68b"
+      }
+    }
+  },
+  "provenance": {
+    "current_index": {
+      "path": "docs/2026-12-02/pace-current-experiment-index-v149.json",
+      "sha256": "3260e5522010467e70ce14c89eff4e30c860996f1892c25a254d9ca58be31b9b"
+    },
+    "current_audit": {
+      "path": "docs/2026-12-02/pace-current-experiment-audit-v137.json",
+      "sha256": "b355efed17179c18c96203b46fe62edbc4eca22185cb0583d6f370196b7892f1"
+    },
+    "readiness": {
+      "path": "docs/2026-12-03/pace-experiment-readiness-summary-v4.json",
+      "sha256": "22dc2d3a7ed4c8d07bb55df544f7f1533891457ad34e269d5abbd910153eff31"
+    },
+    "depth_sweep": {
+      "path": "docs/2026-12-03/pace-rrf-depth-sweep-v2.json",
+      "sha256": "3fc74ee28dc8430fdceebe7809b47ef4dd9c11297b2d4595309b0d650b0995cc"
+    },
+    "facet_reserve": {
+      "path": "docs/2026-12-03/pace-facet-endpoint-reserve-factorial-current-v1.json",
+      "sha256": "1f88ed07ddf21f4551af655a477427743f038988e27d4cda7943667ed9341fcc"
+    },
+    "facet_reserve_decision": {
+      "path": "docs/2026-12-03/pace-facet-endpoint-reserve-frontier-note-v1.json",
+      "sha256": "537326349af065c96619d1c2d7c72259b9f55b0e12d15e0d2bf4a4f31604edce"
+    },
+    "holdout_inventory": {
+      "path": "docs/2026-12-03/pace-holdout-candidate-inventory-v1.json",
+      "sha256": "ec9d815ebe783c278de08ac32440f65c566f48d473103bc3630221b4bfb2157d"
+    },
+    "reme_probe": {
+      "path": "docs/2026-12-03/pace-reme-sdk-runtime-probe-v1.json",
+      "sha256": "dbfea6c678f88e6bbb93ef33d18d872a686cb47993a16885c38c0ce308ccd05f"
+    },
+    "corrected_frontier": {
+      "path": "docs/2026-12-03/pace-experiment-frontier-corrected-v2.json",
+      "sha256": "49441384d059ae4e9873ce3368b2158ba1a3ff519b4cb55a1544332dc10e9bd8"
+    },
+    "retrieval_binding": {
+      "path": "docs/2026-12-03/pace-retrieval-implementation-binding-v1.json",
+      "sha256": "457beffd8a9805b5cb6a44dd5e5f901e258a406e0a7929e81812393a9c2a90aa"
+    },
+    "service_facet_replay": {
+      "path": "docs/2026-12-03/pace-service-facet-replay-current-v4.json",
+      "sha256": "0565ac215647fbe88452bae4af6dce30a608fe0eff538e0759ec2aa57343448a"
+    },
+    "service_facet_channel_comparison": {
+      "path": "docs/2026-12-03/pace-service-facet-channel-comparison-v2.json",
+      "sha256": "50e2512bf72a8007d6c13e7a8d79b315b78924bb1d460c7b56a440038be88bbb"
+    },
+    "service_facet_channel_runner": {
+      "path": "benchmark/pace_research/service_facet_channel_comparison.py",
+      "sha256": "22232f74553d166fab9b870fac7ec2738c0b2968f4a839d448211fffed180789"
+    }
+  },
+  "limitations": [
+    "All candidate results are development or post-hoc retrieval proxies.",
+    "No independent holdout, answer-level semantic Judge, or expert safety review is complete.",
+    "This registry never authorizes production promotion.",
+    "The paired channel comparison is a public development-set retrieval proxy; it does not establish framework-level superiority.",
+    "This snapshot is bound to current ledger v149 and readiness v4; later source changes require a new registry revision."
+  ],
+  "retrieval_channel_comparison": {
+    "question_count": 50,
+    "selected_claim_overlap": {
+      "bm25": 0.8863,
+      "vector": 0.8384,
+      "rrf": 0.8851
+    },
+    "selected_source_recall": {
+      "bm25": 0.91,
+      "vector": 0.87,
+      "rrf": 0.95
+    },
+    "rrf_vs_bm25_claim_overlap_ci": [
+      -0.0178,
+      0.0128
+    ],
+    "rrf_vs_vector_claim_overlap_ci": [
+      0.0192,
+      0.0779
+    ],
+    "rrf_vs_best_single_claim_overlap_ci": [
+      -0.0306,
+      -0.001
+    ],
+    "rrf_vs_vector_source_recall_ci": [
+      0.02,
+      0.15
+    ],
+    "decision": "local_proxy_advantage_over_vector_only; no stable advantage over BM25 or per-question best single; not SOTA evidence"
+  }
+}

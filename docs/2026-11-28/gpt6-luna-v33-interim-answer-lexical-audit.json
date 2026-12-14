@@ -1,0 +1,593 @@
+{
+  "artifact": "gpt6-luna-v33-interim-answer-lexical-audit",
+  "status": "completed_offline_gold_posthoc",
+  "external_requests": 0,
+  "cases_sha256": "33b409253f46890ee5d60e8c75da01b150284a11cd8e8e033142e48f54427445",
+  "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+  "generation_sources": [
+    "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-r5-span-r2/results.jsonl",
+    "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-full50-span/results.jsonl"
+  ],
+  "paired_message_hashes_verified": true,
+  "method": "Posthoc lexical overlap of English gold must-have statements against answers; only pairs where both arms have <=2% Han characters are included in the paired summary.",
+  "summary": {
+    "complete_pairs": 19,
+    "english_english_pairs": 10,
+    "mean_pace_claim_lexical_coverage": 0.6162,
+    "mean_reme_claim_lexical_coverage": 0.6699,
+    "mean_pair_delta": -0.0537,
+    "up_down_tie": [
+      2,
+      5,
+      3
+    ]
+  },
+  "english_pairs": [
+    {
+      "question_id": "PU-L1-001",
+      "pace": 0.3125,
+      "reme": 0.4125,
+      "delta": -0.09999999999999998
+    },
+    {
+      "question_id": "PU-L1-004",
+      "pace": 0.4074,
+      "reme": 0.4074,
+      "delta": 0.0
+    },
+    {
+      "question_id": "PU-L1-006",
+      "pace": 0.76668,
+      "reme": 0.76668,
+      "delta": 0.0
+    },
+    {
+      "question_id": "PU-L1-007",
+      "pace": 0.908325,
+      "reme": 0.9,
+      "delta": 0.008325000000000027
+    },
+    {
+      "question_id": "PU-L1-010",
+      "pace": 0.8571333333333334,
+      "reme": 0.7618999999999999,
+      "delta": 0.0952333333333335
+    },
+    {
+      "question_id": "PU-L1-011",
+      "pace": 0.64285,
+      "reme": 0.64285,
+      "delta": 0.0
+    },
+    {
+      "question_id": "PU-L1-012",
+      "pace": 0.5472250000000001,
+      "reme": 0.6097250000000001,
+      "delta": -0.0625
+    },
+    {
+      "question_id": "PU-L1-014",
+      "pace": 0.5423333333333333,
+      "reme": 0.5978666666666667,
+      "delta": -0.05553333333333332
+    },
+    {
+      "question_id": "PU-L1-015",
+      "pace": 0.5111,
+      "reme": 0.8222333333333333,
+      "delta": -0.31113333333333326
+    },
+    {
+      "question_id": "PU-L1-016",
+      "pace": 0.6666666666666666,
+      "reme": 0.7777666666666666,
+      "delta": -0.11109999999999998
+    }
+  ],
+  "all_complete_pairs": [
+    {
+      "question_id": "PU-L1-001",
+      "PACE": {
+        "han_ratio": 0.0,
+        "answer_chars": 64,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          1.0,
+          0.0,
+          0.0,
+          0.25
+        ],
+        "mean_claim_lexical_coverage": 0.3125
+      },
+      "ReMe": {
+        "han_ratio": 0.0,
+        "answer_chars": 485,
+        "unique_citations": 2,
+        "claim_lexical_coverages": [
+          1.0,
+          0.4,
+          0.0,
+          0.25
+        ],
+        "mean_claim_lexical_coverage": 0.4125
+      }
+    },
+    {
+      "question_id": "PU-L1-002",
+      "PACE": {
+        "han_ratio": 0.753,
+        "answer_chars": 304,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_claim_lexical_coverage": 0.0
+      },
+      "ReMe": {
+        "han_ratio": 0.0,
+        "answer_chars": 976,
+        "unique_citations": 2,
+        "claim_lexical_coverages": [
+          0.75,
+          1.0,
+          0.8,
+          1.0,
+          0.125
+        ],
+        "mean_claim_lexical_coverage": 0.735
+      }
+    },
+    {
+      "question_id": "PU-L1-003",
+      "PACE": {
+        "han_ratio": 0.694,
+        "answer_chars": 173,
+        "unique_citations": 3,
+        "claim_lexical_coverages": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_claim_lexical_coverage": 0.0
+      },
+      "ReMe": {
+        "han_ratio": 0.0,
+        "answer_chars": 335,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          0.0,
+          0.0,
+          0.375,
+          0.5,
+          0.4
+        ],
+        "mean_claim_lexical_coverage": 0.255
+      }
+    },
+    {
+      "question_id": "PU-L1-004",
+      "PACE": {
+        "han_ratio": 0.0,
+        "answer_chars": 186,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          1.0,
+          0.0,
+          0.2222
+        ],
+        "mean_claim_lexical_coverage": 0.4074
+      },
+      "ReMe": {
+        "han_ratio": 0.0,
+        "answer_chars": 214,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          1.0,
+          0.0,
+          0.2222
+        ],
+        "mean_claim_lexical_coverage": 0.4074
+      }
+    },
+    {
+      "question_id": "PU-L1-005",
+      "PACE": {
+        "han_ratio": 0.0,
+        "answer_chars": 620,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          0.5,
+          1.0,
+          1.0,
+          1.0,
+          0.8
+        ],
+        "mean_claim_lexical_coverage": 0.86
+      },
+      "ReMe": {
+        "han_ratio": 0.698,
+        "answer_chars": 407,
+        "unique_citations": 3,
+        "claim_lexical_coverages": [
+          0.0,
+          0.0,
+          0.0,
+          0.3333,
+          0.0
+        ],
+        "mean_claim_lexical_coverage": 0.06666
+      }
+    },
+    {
+      "question_id": "PU-L1-006",
+      "PACE": {
+        "han_ratio": 0.0,
+        "answer_chars": 284,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          1.0,
+          0.6667,
+          1.0,
+          1.0,
+          0.1667
+        ],
+        "mean_claim_lexical_coverage": 0.76668
+      },
+      "ReMe": {
+        "han_ratio": 0.0,
+        "answer_chars": 473,
+        "unique_citations": 3,
+        "claim_lexical_coverages": [
+          1.0,
+          0.6667,
+          1.0,
+          1.0,
+          0.1667
+        ],
+        "mean_claim_lexical_coverage": 0.76668
+      }
+    },
+    {
+      "question_id": "PU-L1-007",
+      "PACE": {
+        "han_ratio": 0.0,
+        "answer_chars": 426,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          1.0,
+          1.0,
+          0.8333,
+          0.8
+        ],
+        "mean_claim_lexical_coverage": 0.908325
+      },
+      "ReMe": {
+        "han_ratio": 0.0,
+        "answer_chars": 459,
+        "unique_citations": 2,
+        "claim_lexical_coverages": [
+          1.0,
+          0.8,
+          1.0,
+          0.8
+        ],
+        "mean_claim_lexical_coverage": 0.9
+      }
+    },
+    {
+      "question_id": "PU-L1-008",
+      "PACE": {
+        "han_ratio": 0.534,
+        "answer_chars": 189,
+        "unique_citations": 2,
+        "claim_lexical_coverages": [
+          0.625,
+          0.2857,
+          0.0
+        ],
+        "mean_claim_lexical_coverage": 0.3035666666666667
+      },
+      "ReMe": {
+        "han_ratio": 0.0,
+        "answer_chars": 160,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          0.875,
+          0.2857,
+          0.1429
+        ],
+        "mean_claim_lexical_coverage": 0.4345333333333334
+      }
+    },
+    {
+      "question_id": "PU-L1-009",
+      "PACE": {
+        "han_ratio": 0.828,
+        "answer_chars": 99,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          0.2857,
+          0.0,
+          0.0
+        ],
+        "mean_claim_lexical_coverage": 0.09523333333333334
+      },
+      "ReMe": {
+        "han_ratio": 0.0,
+        "answer_chars": 320,
+        "unique_citations": 2,
+        "claim_lexical_coverages": [
+          0.8571,
+          0.8,
+          0.3333
+        ],
+        "mean_claim_lexical_coverage": 0.6634666666666666
+      }
+    },
+    {
+      "question_id": "PU-L1-010",
+      "PACE": {
+        "han_ratio": 0.0,
+        "answer_chars": 751,
+        "unique_citations": 2,
+        "claim_lexical_coverages": [
+          1.0,
+          1.0,
+          0.5714
+        ],
+        "mean_claim_lexical_coverage": 0.8571333333333334
+      },
+      "ReMe": {
+        "han_ratio": 0.0,
+        "answer_chars": 930,
+        "unique_citations": 4,
+        "claim_lexical_coverages": [
+          1.0,
+          1.0,
+          0.2857
+        ],
+        "mean_claim_lexical_coverage": 0.7618999999999999
+      }
+    },
+    {
+      "question_id": "PU-L1-011",
+      "PACE": {
+        "han_ratio": 0.0,
+        "answer_chars": 272,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          1.0,
+          1.0,
+          0.2857,
+          0.2857
+        ],
+        "mean_claim_lexical_coverage": 0.64285
+      },
+      "ReMe": {
+        "han_ratio": 0.0,
+        "answer_chars": 397,
+        "unique_citations": 3,
+        "claim_lexical_coverages": [
+          1.0,
+          1.0,
+          0.2857,
+          0.2857
+        ],
+        "mean_claim_lexical_coverage": 0.64285
+      }
+    },
+    {
+      "question_id": "PU-L1-012",
+      "PACE": {
+        "han_ratio": 0.0,
+        "answer_chars": 380,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          0.8889,
+          0.8,
+          0.5,
+          0.0
+        ],
+        "mean_claim_lexical_coverage": 0.5472250000000001
+      },
+      "ReMe": {
+        "han_ratio": 0.0,
+        "answer_chars": 474,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          0.8889,
+          0.8,
+          0.75,
+          0.0
+        ],
+        "mean_claim_lexical_coverage": 0.6097250000000001
+      }
+    },
+    {
+      "question_id": "PU-L1-013",
+      "PACE": {
+        "han_ratio": 0.55,
+        "answer_chars": 40,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          0.0,
+          0.1667,
+          0.0
+        ],
+        "mean_claim_lexical_coverage": 0.05556666666666666
+      },
+      "ReMe": {
+        "han_ratio": 0.0,
+        "answer_chars": 121,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          0.0,
+          0.6667,
+          0.5714
+        ],
+        "mean_claim_lexical_coverage": 0.4127
+      }
+    },
+    {
+      "question_id": "PU-L1-014",
+      "PACE": {
+        "han_ratio": 0.0,
+        "answer_chars": 387,
+        "unique_citations": 2,
+        "claim_lexical_coverages": [
+          0.8889,
+          0.5714,
+          0.1667
+        ],
+        "mean_claim_lexical_coverage": 0.5423333333333333
+      },
+      "ReMe": {
+        "han_ratio": 0.0,
+        "answer_chars": 940,
+        "unique_citations": 2,
+        "claim_lexical_coverages": [
+          0.8889,
+          0.5714,
+          0.3333
+        ],
+        "mean_claim_lexical_coverage": 0.5978666666666667
+      }
+    },
+    {
+      "question_id": "PU-L1-015",
+      "PACE": {
+        "han_ratio": 0.0,
+        "answer_chars": 179,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          1.0,
+          0.2,
+          0.3333
+        ],
+        "mean_claim_lexical_coverage": 0.5111
+      },
+      "ReMe": {
+        "han_ratio": 0.0,
+        "answer_chars": 620,
+        "unique_citations": 3,
+        "claim_lexical_coverages": [
+          1.0,
+          0.8,
+          0.6667
+        ],
+        "mean_claim_lexical_coverage": 0.8222333333333333
+      }
+    },
+    {
+      "question_id": "PU-L1-016",
+      "PACE": {
+        "han_ratio": 0.0,
+        "answer_chars": 165,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "mean_claim_lexical_coverage": 0.6666666666666666
+      },
+      "ReMe": {
+        "han_ratio": 0.0,
+        "answer_chars": 318,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          1.0,
+          0.5,
+          0.8333
+        ],
+        "mean_claim_lexical_coverage": 0.7777666666666666
+      }
+    },
+    {
+      "question_id": "PU-L1-018",
+      "PACE": {
+        "han_ratio": 0.43,
+        "answer_chars": 186,
+        "unique_citations": 2,
+        "claim_lexical_coverages": [
+          0.4,
+          0.3333,
+          0.4
+        ],
+        "mean_claim_lexical_coverage": 0.37776666666666664
+      },
+      "ReMe": {
+        "han_ratio": 0.0,
+        "answer_chars": 397,
+        "unique_citations": 2,
+        "claim_lexical_coverages": [
+          0.4,
+          0.6667,
+          0.8
+        ],
+        "mean_claim_lexical_coverage": 0.6222333333333333
+      }
+    },
+    {
+      "question_id": "PU-L1-019",
+      "PACE": {
+        "han_ratio": 0.492,
+        "answer_chars": 65,
+        "unique_citations": 1,
+        "claim_lexical_coverages": [
+          0.6667,
+          0.0,
+          0.0
+        ],
+        "mean_claim_lexical_coverage": 0.2222333333333333
+      },
+      "ReMe": {
+        "han_ratio": 0.427,
+        "answer_chars": 75,
+        "unique_citations": 2,
+        "claim_lexical_coverages": [
+          0.6667,
+          0.0,
+          0.0
+        ],
+        "mean_claim_lexical_coverage": 0.2222333333333333
+      }
+    },
+    {
+      "question_id": "PU-L1-020",
+      "PACE": {
+        "han_ratio": 0.799,
+        "answer_chars": 149,
+        "unique_citations": 2,
+        "claim_lexical_coverages": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_claim_lexical_coverage": 0.0
+      },
+      "ReMe": {
+        "han_ratio": 0.767,
+        "answer_chars": 133,
+        "unique_citations": 2,
+        "claim_lexical_coverages": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_claim_lexical_coverage": 0.0
+      }
+    }
+  ],
+  "limitations": [
+    "Lexical match is not semantic support or a Judge score.",
+    "The English-only filter excludes cross-language pairs and may select a non-representative subset.",
+    "Do not use for promotion decisions."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "artifact": "v20-page-bridge-span-paired-report",
+  "status": "completed_exploratory_not_formal",
+  "question_id": "PU-L1-008",
+  "model": "gpt-5.6-sol",
+  "generation_model": "gpt-5.6-sol",
+  "judge_model": "gpt-5.6-sol",
+  "candidate": "PACE v20 strict gestational boundary + verified page-843 continuation",
+  "baseline": "ReMe pace-v2 with symmetric continuation evidence",
+  "judge_protocol": "source-bound contiguous span references, same-source boundary validator v2",
+  "responses": {
+    "generation_attempts": 3,
+    "generation_responses": 2,
+    "generation_errors": 1,
+    "span_judge_responses": 2,
+    "valid_scored_answers": 2,
+    "quote_v3_contract_errors": 1,
+    "offline_rescore_requests": 0
+  },
+  "scores": {
+    "PACE": {
+      "faithfulness": 1,
+      "answer_relevance": 0.98,
+      "completeness": 1,
+      "answer_correctness": 1
+    },
+    "ReMe": {
+      "answer_correctness": 0.82,
+      "answer_relevance": 1.0,
+      "completeness": 0.67,
+      "faithfulness": 0.95
+    }
+  },
+  "claim_verdicts": {
+    "PACE": {
+      "1": "expressed_supported",
+      "2": "expressed_supported",
+      "3": "expressed_supported"
+    },
+    "ReMe": {
+      "1": "expressed_supported",
+      "2": "evidence_insufficient",
+      "3": "not_expressed"
+    }
+  },
+  "pace_minus_reme": {
+    "faithfulness": 0.05,
+    "answer_relevance": -0.02,
+    "completeness": 0.33,
+    "answer_correctness": 0.18,
+    "four_axis_mean": 0.135
+  },
+  "interpretation": "On this single development question, PACE v20 received full must-have coverage and higher completeness/correctness than ReMe, with a small relevance penalty because its answer narrated the boundary check. The cross-page continuation supplied the missing accuracy relation and the high-quality early-scan no-redating rule. The exploratory Judge endorsed the source-bound claims, but this remains one same-model pair and does not establish superiority or safety.",
+  "source_records": {
+    "generation_attempts": [
+      "benchmark/results/pace_research/alternate-paired/20261123-v20-page-bridge-gpt56sol-1q",
+      "benchmark/results/pace_research/alternate-paired/20261123-v20-page-bridge-gpt56sol-1q-resume1"
+    ],
+    "span_judge": "benchmark/results/pace_research/alternate-span-judge/20261123-v20-page-bridge-gpt56sol-1q",
+    "pace_offline_rescore": "benchmark/results/pace_research/alternate-span-judge/20261123-v20-page-bridge-gpt56sol-1q/pace-offline-rescore.json",
+    "formal_preflight": "benchmark/results/pace_research/paired_framework/20261123-v21-formal-preflight-r2"
+  },
+  "limitations": [
+    "n=1 development question; no independent holdout or expert adjudication.",
+    "Same alternate model generated and judged both arms.",
+    "PACE was revalidated from the original Judge response after a provenance-validator boundary limitation; no extra model request was sent.",
+    "The preliminary PACE answer called HC/HC+FL preferred, stronger than the source’s can-be-used wording; v21 adds a modality guard.",
+    "This exploratory result is not merged with GPT-5 formal scores or the formal cost ledger."
+  ],
+  "promotion_decision": "candidate_not_promoted_pending_v21_diagnostic_and_full_50_formal_gpt5_evaluation",
+  "mixing_policy": "never merge with GPT-5 formal scores"
+}

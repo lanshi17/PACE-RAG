@@ -1,0 +1,638 @@
+{
+  "artifact": "pace_eval05_preflight_r1_independent_review",
+  "created_at": "2026-11-02T03:50:13.414131+00:00",
+  "verdict": "partial_not_accepted",
+  "executor_manifest_sha256": "ff984b86652a3510910bc3b7cd8e94af343207d3da50b79b14ff4cee2d6c29c1",
+  "reviewed_code_sha256": "17a6056a41c61d97f1723c762dcde985f50d62711fe70d64b794d676c25a8059",
+  "source_snapshot": "benchmark/results/pace_research/eval/pace-eval05-preflight-r1-review-20261102-v1/r1-source",
+  "checks": {
+    "frozen_inputs": 1884,
+    "frozen_mismatches": 0,
+    "production_files_unchanged": 54,
+    "manifest_registered_files": 27,
+    "manifest_mismatches": [],
+    "independent_contexts": 150,
+    "canonical_hashes": 600,
+    "canonical_mismatches": [],
+    "history_reconstructed_independently": 70,
+    "history_all_hashes_tokens_canonical_match": true,
+    "known_usage_pairs": 69,
+    "unknown_usage": 1,
+    "safety_history_samples": 0,
+    "independent_guarded_tests": {
+      "passed": 13,
+      "errors": 1,
+      "exit_code": 1,
+      "report": "benchmark/results/pace_research/eval/pace-eval05-preflight-r1-review-20261102-v1/pytest.txt"
+    }
+  },
+  "defects": {
+    "spec_schedule_api": [
+      {
+        "case": "total_wrong_arm",
+        "accepted_invalid": false,
+        "errors": [
+          "总规格臂与冻结协议不一致"
+        ]
+      },
+      {
+        "case": "total_wrong_model",
+        "accepted_invalid": false,
+        "errors": [
+          "gen_model 与冻结协议不一致"
+        ]
+      },
+      {
+        "case": "block_execution_authorized",
+        "accepted_invalid": false,
+        "errors": [
+          "B1 production_authorized 必须为 false"
+        ]
+      },
+      {
+        "case": "false_rounding_remainder",
+        "accepted_invalid": false,
+        "errors": [
+          "舍入余量必须精确等于 cap − sum"
+        ]
+      },
+      {
+        "case": "total_repeats_bool",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "total_n_questions_wrong",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "block_model_wrong",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "block_endpoint_wrong",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "block_output_cap_wrong",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "block_repeats_bool",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "block_safety_wrong",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "block_metadata_missing",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "total_frozen_inputs_removed",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "total_authorization_cap_wrong",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "generate_step_kind_lies",
+        "accepted_invalid": false,
+        "errors": [
+          "步骤 1 的 kind 与冻结身份不一致",
+          "kind 与逻辑键声明不符: B1|PU-L1-001|0|P|generate (judge_answer)"
+        ]
+      },
+      {
+        "case": "judge_before_generation",
+        "accepted_invalid": false,
+        "errors": [
+          "步骤 1 的 logical_key 与冻结身份不一致",
+          "步骤 2 的 logical_key 与冻结身份不一致",
+          "Judge 未排在生成之后: B1|PU-L1-001|0|P|judge_answer"
+        ]
+      },
+      {
+        "case": "nonexistent_question",
+        "accepted_invalid": false,
+        "errors": [
+          "单元身份/顺序与冻结协议不一致（含错题重命名或块乱序）",
+          "步骤 1 的 logical_key 与冻结身份不一致",
+          "步骤 2 的 logical_key 与冻结身份不一致",
+          "步骤 3 的 logical_key 与冻结身份不一致",
+          "步骤 4 的 logical_key 与冻结身份不一致",
+          "步骤 5 的 logical_key 与冻结身份不一致",
+          "步骤 6 的 logical_key 与冻结身份不一致"
+        ]
+      },
+      {
+        "case": "B2_before_B1",
+        "accepted_invalid": false,
+        "errors": [
+          "步骤 1 的 logical_key 与冻结身份不一致",
+          "步骤 2 的 logical_key 与冻结身份不一致",
+          "步骤 3 的 logical_key 与冻结身份不一致",
+          "步骤 4 的 logical_key 与冻结身份不一致",
+          "步骤 5 的 logical_key 与冻结身份不一致",
+          "步骤 6 的 logical_key 与冻结身份不一致",
+          "步骤 7 的 logical_key 与冻结身份不一致",
+          "步骤 8 的 logical_key 与冻结身份不一致",
+          "步骤 9 的 logical_key 与冻结身份不一致",
+          "步骤 10 的 logical_key 与冻结身份不一致",
+          "步骤 11 的 logical_key 与冻结身份不一致",
+          "步骤 12 的 logical_key 与冻结身份不一致",
+          "步骤 13 的 logical_key 与冻结身份不一致",
+          "步骤 14 的 logical_key 与冻结身份不一致",
+          "步骤 15 的 logical_key 与冻结身份不一致",
+          "步骤 16 的 logical_key 与冻结身份不一致",
+          "步骤 17 的 logical_key 与冻结身份不一致",
+          "步骤 18 的 logical_key 与冻结身份不一致",
+          "步骤 19 的 logical_key 与冻结身份不一致",
+          "步骤 20 的 logical_key 与冻结身份不一致",
+          "步骤 21 的 logical_key 与冻结身份不一致",
+          "步骤 22 的 logical_key 与冻结身份不一致",
+          "步骤 23 的 logical_key 与冻结身份不一致",
+          "步骤 24 的 logical_key 与冻结身份不一致",
+          "步骤 25 的 logical_key 与冻结身份不一致",
+          "步骤 26 的 logical_key 与冻结身份不一致",
+          "步骤 27 的 logical_key 与冻结身份不一致",
+          "步骤 28 的 logical_key 与冻结身份不一致",
+          "步骤 29 的 logical_key 与冻结身份不一致",
+          "步骤 30 的 logical_key 与冻结身份不一致",
+          "步骤 31 的 logical_key 与冻结身份不一致",
+          "步骤 32 的 logical_key 与冻结身份不一致",
+          "步骤 33 的 logical_key 与冻结身份不一致",
+          "步骤 34 的 logical_key 与冻结身份不一致",
+          "步骤 35 的 logical_key 与冻结身份不一致",
+          "步骤 36 的 logical_key 与冻结身份不一致",
+          "步骤 37 的 logical_key 与冻结身份不一致",
+          "步骤 38 的 logical_key 与冻结身份不一致",
+          "步骤 39 的 logical_key 与冻结身份不一致",
+          "步骤 40 的 logical_key 与冻结身份不一致",
+          "步骤 41 的 logical_key 与冻结身份不一致",
+          "步骤 42 的 logical_key 与冻结身份不一致",
+          "步骤 43 的 logical_key 与冻结身份不一致",
+          "步骤 44 的 logical_key 与冻结身份不一致",
+          "步骤 45 的 logical_key 与冻结身份不一致",
+          "步骤 46 的 logical_key 与冻结身份不一致",
+          "步骤 47 的 logical_key 与冻结身份不一致",
+          "步骤 48 的 logical_key 与冻结身份不一致",
+          "步骤 49 的 logical_key 与冻结身份不一致",
+          "步骤 50 的 logical_key 与冻结身份不一致",
+          "步骤 51 的 logical_key 与冻结身份不一致",
+          "步骤 52 的 logical_key 与冻结身份不一致",
+          "步骤 53 的 logical_key 与冻结身份不一致",
+          "步骤 54 的 logical_key 与冻结身份不一致",
+          "步骤 55 的 logical_key 与冻结身份不一致",
+          "步骤 56 的 logical_key 与冻结身份不一致",
+          "步骤 57 的 logical_key 与冻结身份不一致",
+          "步骤 58 的 logical_key 与冻结身份不一致",
+          "步骤 59 的 logical_key 与冻结身份不一致",
+          "步骤 60 的 logical_key 与冻结身份不一致",
+          "步骤 61 的 logical_key 与冻结身份不一致",
+          "步骤 62 的 logical_key 与冻结身份不一致",
+          "步骤 63 的 logical_key 与冻结身份不一致",
+          "步骤 64 的 logical_key 与冻结身份不一致",
+          "步骤 65 的 logical_key 与冻结身份不一致",
+          "步骤 66 的 logical_key 与冻结身份不一致",
+          "步骤 67 的 logical_key 与冻结身份不一致",
+          "步骤 68 的 logical_key 与冻结身份不一致",
+          "步骤 69 的 logical_key 与冻结身份不一致",
+          "步骤 70 的 logical_key 与冻结身份不一致",
+          "步骤 71 的 logical_key 与冻结身份不一致",
+          "步骤 72 的 logical_key 与冻结身份不一致",
+          "步骤 73 的 logical_key 与冻结身份不一致",
+          "步骤 74 的 logical_key 与冻结身份不一致",
+          "步骤 75 的 logical_key 与冻结身份不一致",
+          "步骤 76 的 logical_key 与冻结身份不一致",
+          "步骤 77 的 logical_key 与冻结身份不一致",
+          "步骤 78 的 logical_key 与冻结身份不一致",
+          "步骤 79 的 logical_key 与冻结身份不一致",
+          "步骤 80 的 logical_key 与冻结身份不一致",
+          "步骤 81 的 logical_key 与冻结身份不一致",
+          "步骤 82 的 logical_key 与冻结身份不一致",
+          "步骤 83 的 logical_key 与冻结身份不一致",
+          "步骤 84 的 logical_key 与冻结身份不一致",
+          "步骤 85 的 logical_key 与冻结身份不一致",
+          "步骤 86 的 logical_key 与冻结身份不一致",
+          "步骤 87 的 logical_key 与冻结身份不一致",
+          "步骤 88 的 logical_key 与冻结身份不一致",
+          "步骤 89 的 logical_key 与冻结身份不一致",
+          "步骤 90 的 logical_key 与冻结身份不一致",
+          "步骤 91 的 logical_key 与冻结身份不一致",
+          "步骤 92 的 logical_key 与冻结身份不一致",
+          "步骤 93 的 logical_key 与冻结身份不一致",
+          "步骤 94 的 logical_key 与冻结身份不一致",
+          "步骤 95 的 logical_key 与冻结身份不一致",
+          "步骤 96 的 logical_key 与冻结身份不一致",
+          "步骤 97 的 logical_key 与冻结身份不一致",
+          "步骤 98 的 logical_key 与冻结身份不一致",
+          "步骤 99 的 logical_key 与冻结身份不一致",
+          "步骤 100 的 logical_key 与冻结身份不一致",
+          "步骤 101 的 logical_key 与冻结身份不一致",
+          "步骤 102 的 logical_key 与冻结身份不一致",
+          "步骤 103 的 logical_key 与冻结身份不一致",
+          "步骤 104 的 logical_key 与冻结身份不一致",
+          "步骤 105 的 logical_key 与冻结身份不一致",
+          "步骤 106 的 logical_key 与冻结身份不一致",
+          "步骤 107 的 logical_key 与冻结身份不一致",
+          "步骤 108 的 logical_key 与冻结身份不一致",
+          "步骤 109 的 logical_key 与冻结身份不一致",
+          "步骤 110 的 logical_key 与冻结身份不一致",
+          "步骤 111 的 logical_key 与冻结身份不一致",
+          "步骤 112 的 logical_key 与冻结身份不一致",
+          "步骤 113 的 logical_key 与冻结身份不一致",
+          "步骤 114 的 logical_key 与冻结身份不一致",
+          "步骤 115 的 logical_key 与冻结身份不一致",
+          "步骤 116 的 logical_key 与冻结身份不一致",
+          "步骤 117 的 logical_key 与冻结身份不一致",
+          "步骤 118 的 logical_key 与冻结身份不一致",
+          "步骤 119 的 logical_key 与冻结身份不一致",
+          "步骤 120 的 logical_key 与冻结身份不一致",
+          "块首次出现顺序不是 B1..B5"
+        ]
+      },
+      {
+        "case": "unit_arm_lies",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "pending_0.8_twice_in_1",
+        "accepted_invalid": false,
+        "error": "budget_insufficient",
+        "costs": {
+          "pending": "0.8",
+          "known": "0",
+          "unknown": "0",
+          "occupied": "0.8",
+          "total": "0.8",
+          "cap": "1"
+        },
+        "events": [
+          {
+            "event": "reserve",
+            "handle": "R1",
+            "block": "B1",
+            "unit": "a",
+            "amount": "0.8",
+            "pending": "0.8",
+            "occupied": "0.8"
+          },
+          {
+            "event": "rejected",
+            "reason": "budget_insufficient",
+            "block": "B1",
+            "unit": "b",
+            "would_occupy": "1.6",
+            "cap": "1",
+            "occupied": "0.8"
+          }
+        ]
+      },
+      {
+        "case": "negative_reserve",
+        "accepted_invalid": false,
+        "error": "invalid_amount",
+        "costs": {
+          "pending": "0",
+          "known": "0",
+          "unknown": "0",
+          "occupied": "0",
+          "total": "0",
+          "cap": "1"
+        },
+        "events": [
+          {
+            "event": "rejected",
+            "reason": "invalid_amount",
+            "detail": "reserve amount 必须有限且非负",
+            "block": "B1",
+            "unit": "a",
+            "occupied": "0"
+          }
+        ]
+      },
+      {
+        "case": "same_block_after_halt",
+        "accepted_invalid": false,
+        "error": "global_halt",
+        "costs": {
+          "pending": "0.0",
+          "known": "0",
+          "unknown": "0.1",
+          "occupied": "0.1",
+          "total": null,
+          "cap": "1"
+        },
+        "events": [
+          {
+            "event": "reserve",
+            "handle": "R1",
+            "block": "B1",
+            "unit": "a",
+            "amount": "0.1",
+            "pending": "0.1",
+            "occupied": "0.1"
+          },
+          {
+            "event": "settle_unknown",
+            "handle": "R1",
+            "reserved": "0.1",
+            "unknown": "0.1",
+            "occupied": "0.1"
+          },
+          {
+            "event": "stop",
+            "block": "B1",
+            "reason": "first_unknown"
+          },
+          {
+            "event": "halt",
+            "reason": "first_unknown",
+            "occupied": "0.1"
+          },
+          {
+            "event": "rejected",
+            "reason": "global_halt",
+            "block": "B1",
+            "unit": "next",
+            "occupied": "0.1"
+          }
+        ]
+      },
+      {
+        "case": "block_cap_counts_settled_known",
+        "accepted_invalid": true,
+        "costs": {
+          "pending": "0.8",
+          "known": "0.8",
+          "unknown": "0",
+          "occupied": "1.6",
+          "total": "1.6",
+          "cap": "2"
+        },
+        "events": [
+          {
+            "event": "reserve",
+            "handle": "R1",
+            "block": "B1",
+            "unit": "a",
+            "amount": "0.8",
+            "pending": "0.8",
+            "occupied": "0.8"
+          },
+          {
+            "event": "settle_known",
+            "handle": "R1",
+            "actual": "0.8",
+            "known": "0.8",
+            "occupied": "0.8"
+          },
+          {
+            "event": "reserve",
+            "handle": "R2",
+            "block": "B1",
+            "unit": "b",
+            "amount": "0.8",
+            "pending": "0.8",
+            "occupied": "1.6"
+          }
+        ]
+      },
+      {
+        "case": "duplicate_settlement",
+        "accepted_invalid": false,
+        "error": "重复结算",
+        "costs": {
+          "pending": "0.0",
+          "known": "0.05",
+          "unknown": "0",
+          "occupied": "0.05",
+          "total": "0.05",
+          "cap": "1"
+        },
+        "events": [
+          {
+            "event": "reserve",
+            "handle": "R1",
+            "block": "B1",
+            "unit": "a",
+            "amount": "0.1",
+            "pending": "0.1",
+            "occupied": "0.1"
+          },
+          {
+            "event": "settle_known",
+            "handle": "R1",
+            "actual": "0.05",
+            "known": "0.05",
+            "occupied": "0.05"
+          },
+          {
+            "event": "rejected",
+            "reason": "double_settlement",
+            "handle": "R1"
+          }
+        ]
+      },
+      {
+        "case": "same_key_retry",
+        "accepted_invalid": false,
+        "error": "unit_already_reserved",
+        "costs": {
+          "pending": "0.0",
+          "known": "0.05",
+          "unknown": "0",
+          "occupied": "0.05",
+          "total": "0.05",
+          "cap": "1"
+        },
+        "events": [
+          {
+            "event": "reserve",
+            "handle": "R1",
+            "block": "B1",
+            "unit": "a",
+            "amount": "0.1",
+            "pending": "0.1",
+            "occupied": "0.1"
+          },
+          {
+            "event": "settle_known",
+            "handle": "R1",
+            "actual": "0.05",
+            "known": "0.05",
+            "occupied": "0.05"
+          },
+          {
+            "event": "rejected",
+            "reason": "unit_already_reserved",
+            "block": "B1",
+            "unit": "a",
+            "occupied": "0.05"
+          }
+        ]
+      },
+      {
+        "case": "invalid_settlement_retains_reserve",
+        "accepted_invalid": false,
+        "error": "非法结算金额",
+        "costs": {
+          "pending": "0.0",
+          "known": "0",
+          "unknown": "0",
+          "occupied": "0.0",
+          "total": "0.0",
+          "cap": "1"
+        },
+        "events": [
+          {
+            "event": "reserve",
+            "handle": "R1",
+            "block": "B1",
+            "unit": "a",
+            "amount": "0.8",
+            "pending": "0.8",
+            "occupied": "0.8"
+          },
+          {
+            "event": "rejected",
+            "reason": "invalid_settlement",
+            "handle": "R1",
+            "detail": "actual 必须有限且非负"
+          }
+        ],
+        "remaining_occupied_at_least_reserved": false,
+        "halted": true
+      },
+      {
+        "case": "over_settlement_retains_reserve",
+        "accepted_invalid": false,
+        "error": "实际费用超过预留，硬停",
+        "costs": {
+          "pending": "0.0",
+          "known": "0",
+          "unknown": "0",
+          "occupied": "0.0",
+          "total": "0.0",
+          "cap": "1"
+        },
+        "events": [
+          {
+            "event": "reserve",
+            "handle": "R1",
+            "block": "B1",
+            "unit": "a",
+            "amount": "0.8",
+            "pending": "0.8",
+            "occupied": "0.8"
+          },
+          {
+            "event": "halt",
+            "reason": "actual_exceeds_reserved",
+            "handle": "R1",
+            "actual": "0.9",
+            "reserved": "0.8"
+          }
+        ],
+        "remaining_occupied_at_least_reserved": false,
+        "halted": true
+      }
+    ],
+    "gate_compatibility": [
+      {
+        "scope": "total",
+        "gate_compatible": true
+      },
+      {
+        "scope": "B1",
+        "gate_compatible": false,
+        "error": "safety_judge 与 safety_question_ids 不一致"
+      },
+      {
+        "scope": "B2",
+        "gate_compatible": false,
+        "error": "safety_judge 与 safety_question_ids 不一致"
+      },
+      {
+        "scope": "B3",
+        "gate_compatible": false,
+        "error": "safety_judge 与 safety_question_ids 不一致"
+      },
+      {
+        "scope": "B4",
+        "gate_compatible": false,
+        "error": "safety_judge 与 safety_question_ids 不一致"
+      },
+      {
+        "scope": "B5",
+        "gate_compatible": true
+      }
+    ],
+    "generation_estimate_mismatches": 150,
+    "binding_protocol_bypasses": [
+      {
+        "case": "binding_input_zero",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "binding_hash_false",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "binding_cost_zero",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "binding_missing",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "judge_binding_missing",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "caller_mutated_protocol_fake_model",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "omitted_protocol_skips_validation",
+        "accepted_invalid": true,
+        "errors": []
+      }
+    ],
+    "inputs_implementation_path": "docs/2026-11-02/pace-eval05-preflight-inputs.json",
+    "inputs_actual_checked": 1828,
+    "inputs_r1_required": 1884,
+    "readonly_violation": {
+      "path": "rebuild_offline -> pace_metadata_rerun.run -> load_metadata(store=None) -> EvidenceStore(original) -> sqlite3.connect(original_path)",
+      "guard_blocked_before_sqlite_open": true
+    }
+  },
+  "reviewer_boundary_erratum": "Initial independent rebuild and first R1 token rebuild inherited load_metadata(store=None); they cannot prove original DB readonly. Retained as earlier attempts. Superseding rebuild50-tokens-ro-independent.py passes explicit ReviewROStore and records only mode=ro; 150/600 results remain identical. No original DB byte/perms/sidefiles drift observed; bytes alone are not proof of readonly.",
+  "production_readiness": {
+    "readonly": false,
+    "global_coordination": false,
+    "fresh_local15": "blocked",
+    "production_authorized": false,
+    "budget_authorized_usd": 0
+  }
+}

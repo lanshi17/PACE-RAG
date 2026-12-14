@@ -1,0 +1,20 @@
+{
+  "artifact": "pace-publication-verdict-wording-validation",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "change": "Positive publication decision reason is pace_gates_passed rather than verified; semantic_support is preserved in serialized PACE verdict. Publication behavior is unchanged.",
+  "validation": {
+    "tests_passed": 65,
+    "suite": "tests/test_reme_pace_adapter.py tests/test_coverage_acknowledgement.py tests/test_context_optimizer.py tests/test_reme_qa_contract.py tests/test_service_boundary.py",
+    "ruff_compile_diff_check": "passed"
+  },
+  "limitations": [
+    "Reason string is an API compatibility change for callers matching the old exact value.",
+    "Passing the existing gates does not establish semantic support, clinical safety, or production readiness."
+  ],
+  "source_sha256": {
+    "reme_pace_adapter/gate.py": "47190919c75ad672c68c61b2ad39fda86699ef3a190e301f24a886c03024afba",
+    "tests/test_reme_pace_adapter.py": "a8b13f1b17d04606404b97f431d1ac99bdc3f4bc75e512b08e15b95f10f85bdd",
+    "tests/test_coverage_acknowledgement.py": "29173b252a2fb084306ef301850a813fac2ac574db7b9e2ad8776c06287a3a41"
+  }
+}

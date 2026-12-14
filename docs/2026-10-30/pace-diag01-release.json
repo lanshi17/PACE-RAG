@@ -1,0 +1,81 @@
+{
+  "artifact": "pace_task_release",
+  "task_id": "PACE-DIAG-01",
+  "released_at": "2026-10-30T16:57:39.142922+08:00",
+  "status": "released; executable zero-external-request task",
+  "role": "reviewer publishes and accepts; executor implements and diagnoses",
+  "files": {
+    "docs/2026-10-30/pace-eval04-review.md": "43aef1e3b7ed5241b7c13de46cee51dc8c99871f80c9a91208114649ebee6473",
+    "docs/2026-10-30/pace-eval04-review-evidence.json": "560b4f7a543091106080b04621ab96e4ea024c513388fadf3603e43e0983b365",
+    "docs/2026-10-30/pace-diag-01-task.md": "175e0462b2434cf188860853272e951db70ce96f5047381f606c4f72af11c7c4",
+    "docs/2026-10-30/pace-diag01-inputs.json": "4cb4d51e0ad10ef9b715ffb2efa028896873cae2c879fb64d6aaec438456aaae"
+  },
+  "review": {
+    "full50_question_evaluation": "not achieved;63/309 success responses,31/150 completed",
+    "stop_and_seal": "accepted",
+    "known_exact_official_price_usd": "1.44507175",
+    "unknown_cost_entries": 1,
+    "unknown_associated_reservation_usd": "0.05157",
+    "total_cost_usd": null,
+    "independent_tests": {
+      "summary": "727 passed in 50.46s",
+      "exit_code": 0,
+      "log_sha256": "585ba50dab2b6cc125fc3d57ea3e31aa93879fb15743e434b7f964a47737fae1",
+      "command": "NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest tests/test_pace_*.py tests/test_official_pricing.py tests/test_qa_judge_env.py tests/test_qa_scoring_required.py tests/test_prenatal_*.py -o addopts='' -q -p no:cacheprovider"
+    },
+    "hash_checks": 259,
+    "paired_questions": 10,
+    "paired_levels": [
+      "L1"
+    ],
+    "local_and_production_current_gate": "passed",
+    "remaining": [
+      "B1 Holm monotonicity and duplicate-input exclusion",
+      "B2 verified_target_missing in-corpus-side validation",
+      "B3 wrapped transport exception provenance and unknown-delivery classification"
+    ]
+  },
+  "published_task": {
+    "scope": [
+      "limited analysis/metadata/transport fixes",
+      "new local SDK fixtures and no-network regression",
+      "versioned analysis/reconciliation annotations",
+      "all10 L1 paired-case score and text diagnosis",
+      "unexecuted next-study proposal"
+    ],
+    "model_request_cap": 0,
+    "embedding_request_cap": 0,
+    "paid_budget_usd": 0,
+    "frozen_input_files": 74,
+    "delivery_dir": "benchmark/results/pace_research/diagnostics/pace-diag01-20261030-v1",
+    "production_batch_id": null,
+    "production_acceptance_allowed": false,
+    "production_ledger_allowed": false
+  },
+  "preserve": [
+    "all frozen data and historical outputs",
+    "selector objective/weights and eligibility",
+    "prompt/scoring formula",
+    "pricing and production transport settings",
+    "16-token estimate and unfrozen B/c/S status"
+  ],
+  "verification": {
+    "all_74_inputs_and_259_review_hashes_match": true,
+    "manifest_prefixes_match_user_delivery": true,
+    "new_markdown_links_resolve": true,
+    "implementation_and_material_fingerprints_unchanged_by_reviewer": true,
+    "new_diagnostic_output_dir_not_created_by_reviewer": true
+  },
+  "new_paid_batch_released": false,
+  "production_acceptance_created": false,
+  "production_ledger_created": false,
+  "implementation_changes_by_reviewer": false,
+  "external_model_requests_by_reviewer": 0,
+  "embedding_requests_by_reviewer": 0,
+  "provider_reply_required": false,
+  "B_c_S": "not frozen",
+  "message_overhead_tokens": {
+    "value": 16,
+    "status": "estimate; not calibrated"
+  }
+}

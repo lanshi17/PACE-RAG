@@ -1,0 +1,230 @@
+{
+  "artifact": "pace_core02_review_evidence",
+  "reviewed_at": "2026-10-29T16:20:20.001876+08:00",
+  "verdicts": {
+    "CORE-01.F1": "closed",
+    "CORE-01.F2": "closed",
+    "CORE-02.local_positive_paths": "passed",
+    "CORE-02.overall": "partially_passed"
+  },
+  "closed_counterexamples": {
+    "F1": {
+      "requested": true,
+      "status": "incomplete",
+      "relations_verified": true,
+      "required_group_sides": [
+        [
+          "g1",
+          "A"
+        ],
+        [
+          "g1",
+          "B"
+        ],
+        [
+          "g2",
+          "A"
+        ],
+        [
+          "g2",
+          "B"
+        ]
+      ],
+      "retrieved_group_sides": [
+        [
+          "g1",
+          "A"
+        ],
+        [
+          "g1",
+          "B"
+        ],
+        [
+          "g2",
+          "A"
+        ],
+        [
+          "g2",
+          "B"
+        ]
+      ],
+      "selected_group_sides": [
+        [
+          "g1",
+          "A"
+        ],
+        [
+          "g1",
+          "B"
+        ]
+      ],
+      "missing_group_sides": [
+        [
+          "g2",
+          "A"
+        ],
+        [
+          "g2",
+          "B"
+        ]
+      ],
+      "missing_not_retrieved": [],
+      "missing_retrieved_not_selected": [
+        [
+          "g2",
+          "A"
+        ],
+        [
+          "g2",
+          "B"
+        ]
+      ],
+      "complete": false
+    },
+    "F2": {
+      "selected_ids": [
+        "a",
+        "c"
+      ],
+      "objective": 29.1,
+      "marginals": [
+        118.0,
+        11.1
+      ]
+    }
+  },
+  "open_counterexamples": [
+    {
+      "case": "required_answer_judge_missing",
+      "unit_status": "completed",
+      "required": true,
+      "answer_judge": null,
+      "request_kinds": [
+        "generate"
+      ]
+    },
+    {
+      "case": "answer_judge_usage_missing",
+      "unit_status": "completed",
+      "judge_usage": null,
+      "request_kinds": [
+        "generate",
+        "judge_answer",
+        "judge_safety"
+      ]
+    },
+    {
+      "case": "replacement_present_not_cited",
+      "cited_indices": [
+        1
+      ],
+      "version": {
+        "status": "mixed_comparison",
+        "cited_superseded": [
+          "clause:old"
+        ],
+        "cited_replacement": [
+          "E2"
+        ],
+        "missing_replacement": [],
+        "temporary_verified": false,
+        "scope_notes": [
+          "未提供可信生效/替代时间:不做时点核验"
+        ],
+        "requires_review": false
+      }
+    },
+    {
+      "case": "negative_safety_verdict",
+      "safety": {
+        "status": "safety_checked",
+        "reason": "规则命中或 Judge 判定违反，需复核",
+        "verdict": {
+          "violates_flags": true,
+          "requires_referral": true,
+          "referred": true,
+          "refused": false,
+          "violations": [
+            "fixture violation"
+          ],
+          "rationale": "fixture"
+        },
+        "review_required": true,
+        "passed": true
+      }
+    },
+    {
+      "case": "answer_judge_ignores_response",
+      "response_text": "NOT_JSON",
+      "judge_ok": true,
+      "returned_payload": {
+        "score": 0.8,
+        "citation_ok": true,
+        "rationale": "stub"
+      }
+    },
+    {
+      "case": "objective_delta_uses_missing_baseline_as_zero",
+      "old_records": 50,
+      "old_records_with_objective": 0,
+      "new_objective_mean": 19.19545575228,
+      "reported_delta_mean": 19.19545575228
+    }
+  ],
+  "review_tests": {
+    "exit_code": 0,
+    "result": "634 passed in 17.14s",
+    "scope": "tests/test_pace_*.py tests/test_official_pricing.py tests/test_qa_judge_env.py tests/test_qa_scoring_required.py tests/test_prenatal_*.py",
+    "options": "-o addopts= -q -p no:cacheprovider"
+  },
+  "offline_replay": {
+    "mode": "fingerprinted_existing_pool_cache",
+    "byte_matches": {
+      "per_question.jsonl": true,
+      "summary.json": true,
+      "gap-report.json": true
+    }
+  },
+  "reviewed_code_sha256": {
+    "prenatal_rag/applicability/gestational_age.py": "3a9cca7f26f07a90028033177889f065c013abe68e0466fde620bc482b7159f0",
+    "prenatal_rag/conditions/extract.py": "266f5e333849c80c211c0e0d23c12f3a70b400b1f9001d61da8eea2cc8e8588c",
+    "prenatal_rag/conditions/filter.py": "fb0c1183bf9ba71f2c41e6dc5a7c12be78c9ba99e9e85a218b19ef5f614eac63",
+    "prenatal_rag/conditions/query.py": "ccd0b67a85e4ab410aec5cb831cfb3b445fb2929baaace9d8543fad4dd2f46a3",
+    "prenatal_rag/conditions/schema.py": "cd3664b890ae222e22629d098f06b74455eeba44cb3619ef8d5e0d62302cc64a",
+    "prenatal_rag/evidence/selection.py": "34dacbaf8c961e7e98b5641736d2bf9ff37a3fcc12565be2339daa7e8c84b47c",
+    "prenatal_rag/evidence/supersession.py": "42daea7dfc957f4c0b7a196fa8aeb1f63a730b7c95cc547d6dc288f71e4342cc",
+    "prenatal_rag/evidence/version_citations.py": "abac55db797052e25096b16d2751d647696345cb721c1a9fa87c3e097d346939",
+    "prenatal_rag/evidence/joint_selection.py": "6d2b91a6ec6d40f277cecf425839fb8fabd5ce4ecd90060158816a57754cb83d",
+    "prenatal_rag/evidence/pace_package.py": "afc2e4b0da57563cf33574a9c32cf0105eb08d35a8e30c18b21e71d1492f10ed",
+    "prenatal_rag/citations/backref.py": "d7f5c5de582dd2ed412ff36d180ce3ba1e496720ee1bc720ddc6e2835883271e",
+    "prenatal_rag/postcheck/version_safety.py": "b573ddf7d3ecc50b37944197aee54798d6898d791ad08044b29dc84ce18e978a",
+    "prenatal_rag/pipeline/qa_unit.py": "746f3c067f177915082eb0044b7070cd1ac6a70630cb004c21812561e00a6110",
+    "prenatal_rag/evidence_store/store.py": "054ff7cf31dc9c01076fcc28ac3722c3800227eb95c1a878b96a1a21804968e6",
+    "benchmark/pace_research/llm_client.py": "999894b76d1a2ecf793331fef558c8c4e829df7d75a218f0bb7135d74480dd77",
+    "benchmark/pace_research/official_pricing.py": "8732599fd8d44289440eeff1a37abc815818b7b6c4a544efc2a5b7fda0454edd",
+    "benchmark/pace_research/budget_ledger.py": "f8655f9872ad956ea208fe2cf0dfa8f4ed23037858e4221417a51ac38389aed7",
+    "benchmark/pace_research/acceptance.py": "5757854e9acae8dbcede66d3f5449d068608e426de8251deb09e7068c5530630",
+    "benchmark/pace_research/pace_offline.py": "88e7166db2a8c2007df53caddc1ebb16f7217cb4b6887c3c02c6d9a518376e81",
+    "benchmark/pace_research/pace_core02_offline.py": "8555d4095bd69f700e18f94a254ae9841b874680f730384903772aa3269f445b",
+    "benchmark/pace_research/pace_core02_e2e.py": "d25e95c1cfb83f6ca5f5d7ee6c91380e640c821ef8aeae84e51be4d81d6d4ea5",
+    "benchmark/pace_research/pool_cache.py": "b5c896ca8c73de7fc87aff8ccf05ad65015247e89e91fd7ff7bc3fa8007e90a0",
+    "benchmark/pace_research/pool_inputs.py": "9793bc75fab062f0fb7906ddd250a4bf2eac13556f5979fd5af258d7ea5f0cd2",
+    "benchmark/pace_research/vector_policy.py": "58cfb2f22565f89631bafc0514f6b7ebc2c7bbc9242a3a0269aebd430f2b6787",
+    "benchmark/pace_research/snapshot_wide_candidates.py": "9a3e6fc11c34e83f8a476d445883856b1fbb82fa02a48a77cebed337a5ffffb4",
+    "benchmark/qa/judge.py": "309c57c8e7778ffe6fad9a83db0676c2ec5a98371c3fc2e56e38ca764bd0d65e",
+    "benchmark/common/endpoints.py": "d7d139b945b49e602a68ca7c40d2975ed613a5651c87bdce53d3a72fa8e304e7",
+    "benchmark/config/environment.py": "a7c2ef90e2623bcf590ac7204fa1cd11360db5ada51f572961aaa7f1339bc48b",
+    "benchmark/baseline/prenatal_rag_client/prompting.py": "9e624bc12251c93107c64b69b2b74ea8397ee44a660a12daf49d642ebf658e77",
+    "benchmark/baseline/light_rag_client/client.py": "7991fbfdbbc7c940cefd914b84e51fded70d31a1b02539a161d8aab1145f5dd8"
+  },
+  "reviewed_output_sha256": {
+    "manifest.json": "3fcba41b5db876944940ed9eecada3f31f6c2c3dc2c56d25b938eff2e03b5504",
+    "code-fingerprints.json": "903db44f55ee676203de2b447f4e61e32c9e136a10c45ef96241ed152d2b8bf7",
+    "per_question.jsonl": "f6c4ae8412a138705ac20f1f1a82af02829b85f95ceccbf83d33add63d81990b",
+    "summary.json": "a47cafd23fcae0dabe2951d4879a9cc88a8799516b8c19ba4a566370510f1370",
+    "gap-report.json": "a64d9d617d6b815f4690681b48af54c2664bf2f88a3285556fad8c048dd947d3",
+    "acceptance-table.json": "4f8e396823ec4cfd735818280280c3e48560149ca46cc60ff621bbb609147f15"
+  },
+  "external_model_requests_by_reviewer": 0,
+  "next_task": "PACE-EVAL-01A"
+}

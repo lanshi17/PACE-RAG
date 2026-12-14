@@ -1,0 +1,74 @@
+{
+  "artifact": "pace-offline-failure-reporting-validation",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "scope": "Make historical frozen-snapshot drift explicit in offline diagnostics without rewriting frozen artifacts.",
+  "changes": {
+    "diag02b": "Failure output now reports failure_stage, problems_by_stage, and concrete frozen/runtime missing or hash-mismatch entries instead of an empty problems array.",
+    "eval05": "freeze_check now separates missing from mismatched inputs and reports n_missing/n_mismatched/n_bad while preserving read-only behavior and existing ok semantics.",
+    "tests": "Added focused assertions for both reporting contracts.",
+    "diag02b_output_schema": [
+      "failure_stage",
+      "problems_by_stage",
+      "problems",
+      "input_problems (check_only)"
+    ],
+    "eval05_output_schema": [
+      "frozen.missing",
+      "frozen.mismatched",
+      "frozen.n_missing",
+      "frozen.n_mismatched",
+      "frozen.n_bad"
+    ],
+    "diag02b_path_resolution": "Frozen input paths are resolved against REPO, so check_inputs() produces identical drift results when invoked from another current working directory.",
+    "runtime_categories": "Both diag02b and eval05 now separate runtime missing and mismatched files; missing files are never hashed, preventing secondary FileNotFoundError masking the original drift.",
+    "eval05_failure_payload": "Both --check-inputs and normal failure paths now include freeze, runtime, and probes sections, so runtime/probe failures cannot be hidden behind a frozen-only summary.",
+    "explicit_inputs_binding": "eval05 explicit --inputs support is included in the failure-reporting contract."
+  },
+  "validation": {
+    "command": ".venv/bin/pytest -q tests/test_offline_failure_reporting.py tests/test_paired_framework_run.py tests/test_reme_plus_promotion_gate.py tests/test_judge_binding.py tests/test_bm25_vector_rrf_contract.py tests/test_history_archive.py tests/test_reme_qa_contract.py",
+    "tests_passed": 109,
+    "external_requests": 0,
+    "ruff": "passed",
+    "py_compile": "passed",
+    "git_diff_check": "passed",
+    "tests_collected": 109,
+    "test_breakdown": {
+      "tests/test_offline_failure_reporting.py": 5,
+      "tests/test_paired_framework_run.py": 47,
+      "tests/test_reme_plus_promotion_gate.py": 37,
+      "tests/test_judge_binding.py": 4,
+      "tests/test_bm25_vector_rrf_contract.py": 7,
+      "tests/test_history_archive.py": 2,
+      "tests/test_reme_qa_contract.py": 7
+    },
+    "failure_path_smoke": {
+      "diag02b_check_only": "exit 1 with input_problems containing frozen missing/hash/runtime mismatch entries",
+      "diag02b_normal": "exit 1 with failure_stage=[\"inputs\"] and non-empty problems_by_stage.inputs",
+      "eval05_freeze_check": "read-only; separates 1 missing and 36 mismatched frozen inputs"
+    },
+    "focused_diagnostics_tests": 2,
+    "cross_working_directory_smoke": "passed from /tmp; same database digest and frozen/runtime drift lists",
+    "eval05_cli_smoke": "passed; exit 1 with freeze/runtime/probes sections and zero writes"
+  },
+  "historical_drift_observed": {
+    "diag02b_frozen_missing": 1,
+    "diag02b_frozen_mismatched": 36,
+    "diag02b_runtime_mismatched": 16,
+    "eval05_r4_frozen_missing": 1,
+    "eval05_r4_frozen_mismatched": 36,
+    "historical_artifacts_modified": false,
+    "diag02b_runtime_missing": 0,
+    "eval05_r4_runtime_missing": 0,
+    "eval05_r4_runtime_mismatched": 15
+  },
+  "limitations": [
+    "The historical freeze failures remain intentionally unresolved; repairing them requires a separately authorized new freeze or a fresh rerun.",
+    "No external model, network, embedding service, or online judge was used."
+  ],
+  "source_sha256": {
+    "benchmark/pace_research/diag02b_offline.py": "6693970e1fa5a5005e8f3a0b653bf3be7dad198e475585ab3311860a12e6f5fa",
+    "benchmark/pace_research/eval05_preflight.py": "191252cd22bdf44121b253ba356087f2743644f66f289c077254e4f26d3a9879",
+    "tests/test_offline_failure_reporting.py": "0e99d168c1b7fa176b8715bbc57d41d7c19caf3b9e07f2359abfe38593177bd7"
+  }
+}

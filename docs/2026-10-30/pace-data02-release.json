@@ -1,0 +1,47 @@
+{
+  "artifact": "pace_task_release",
+  "released_at": "2026-10-30T10:48:30.915461+08:00",
+  "role": "reviewer publishes and accepts; executor implements and runs",
+  "review": {
+    "path": "docs/2026-10-30/pace-eval02-data01-review.md",
+    "sha256": "47ebad2bafbb8eab6ef2f73c1844c3f245b5188b74f57306f6a9afbe4cc06b13",
+    "evidence_path": "docs/2026-10-30/pace-eval02-data01-review-evidence.json",
+    "evidence_sha256": "ed5b91432011e60b7689d7adcf41fe9d9760c295297c8b44fe1a0e20e7cffccc"
+  },
+  "published_task": {
+    "task_id": "PACE-DATA-02",
+    "path": "docs/2026-10-30/pace-data-02-task.md",
+    "sha256": "1af9f21df64c893c9981b7a5aeb4619a8bf00a972887a9406c566292e92d35cd",
+    "scope": "versioned metadata corrections, real2013/2023 family integration, strict parsing, runtime binding, local shared-loop and 50question offline replay",
+    "model_request_cap": 0,
+    "embedding_request_cap": 0,
+    "paid_budget_usd": 0
+  },
+  "concrete_objective": "Resolve the existing2013/2023 cardiac-guideline family in the real corpus and demonstrate metadata -> selection -> citation/version postcheck, with strict provenance and bound runtime inputs",
+  "prerequisites": [
+    "EVAL-02 is sealed; use current local source corpus; no provider reply required"
+  ],
+  "acceptance_dimensions": [
+    "exact source identity and substantive role spans",
+    "strict bool/enums/identity/relation validation",
+    "old-to-new scope-correct mapping and comparison plumbing",
+    "actual file-byte and metadata-directory binding before artifacts or sending",
+    "real-text local15request/6unit shared-loop and 150record offline replay"
+  ],
+  "preserve": [
+    "all sealed historical batches and acceptances",
+    "DATA-01 data and reports",
+    "P_v2 objective weights and k/B/c/lambda",
+    "official pricing and existing stop/settlement/safety-quality semantics"
+  ],
+  "new_paid_batch_released": false,
+  "production_acceptance_created": false,
+  "production_ledger_created": false,
+  "external_model_requests_by_reviewer": 0,
+  "implementation_changes_by_reviewer": false,
+  "B_c_S": "not frozen",
+  "message_overhead_tokens": {
+    "value": 16,
+    "status": "estimate; not recalibrated"
+  }
+}

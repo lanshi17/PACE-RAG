@@ -1,0 +1,25 @@
+{
+  "artifact": "reme-plus-paired-evaluation-preflight",
+  "status": "passed_no_requests_sent",
+  "run_dir": "tmp/reme-plus-paired-preflight-20261116-v2",
+  "external_requests": 0,
+  "question_count": 1,
+  "question_ids_sha256": "959025d510405c4d828a3f9bf4613f67f71aa2bc56823ea6a989308c1e2dfa7a",
+  "reserved_cost_usd_upper_bound": 0.069994,
+  "generation_model": "gpt-4.1-mini",
+  "judge_model": "gpt-5",
+  "route": "https://linxi.chat/v1",
+  "prompt_versions": {
+    "PACE": "pace-reme-plus-facet-contract",
+    "ReMe": "pace-v2"
+  },
+  "context_renderer_version": "common-evidence-v1",
+  "token_budget": 8192,
+  "generation_max_output_tokens": 200,
+  "judge_max_output_tokens": 200,
+  "safety_max_output_tokens": 50,
+  "generation_cases_exclude_gold": true,
+  "native_and_candidate_contexts_frozen": true,
+  "paired_framework_protocol_sha256": "b423e8ff8aa7f04c7dcd6a1825f19eb451c118539a6d194ec441c146eab96704",
+  "interpretation": "This is only a binding/preflight artifact; it does not establish answer-quality superiority and must not be executed under the sealed budget."
+}

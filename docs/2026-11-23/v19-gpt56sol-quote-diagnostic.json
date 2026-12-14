@@ -1,0 +1,16 @@
+{
+  "artifact": "v19-gpt56sol-quote-diagnostic",
+  "status": "completed_no_valid_pairs",
+  "source_manifest": "benchmark/results/pace_research/alternate-paired/20261123-v19-gpt56sol-2q/manifest.json",
+  "model": "gpt-5.6-sol",
+  "questions": 2,
+  "generation_responses": 4,
+  "judge_responses": 4,
+  "valid_judgments": 1,
+  "contract_errors": 3,
+  "valid_pairs": 0,
+  "paired_difference": null,
+  "finding": "Judge rewrote or normalized source excerpts beyond the quote contract; for example the extracted source has '13.A n\\n  image should' while the Judge quoted 'An image should'. The quote gate correctly rejected these outputs.",
+  "interpretation": "No comparison can be drawn. Quote validation establishes provenance, not entailment; relaxing the contract or treating the raw scores as valid would be misleading.",
+  "next_step": "Evaluate the separate source-bound span-reference Judge protocol on the same frozen answers; keep its results distinct from the registered GPT-5 quote protocol."
+}

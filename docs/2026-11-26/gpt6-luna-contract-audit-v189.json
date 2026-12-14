@@ -1,0 +1,21 @@
+{
+  "artifact": "alternate-judge-contract-audit",
+  "source": "benchmark/results/pace_research/alternate_judge/gpt6-luna-probe-20261126-r1/results.jsonl",
+  "n_rows": 11,
+  "categories": {
+    "quote_substring_contract": 2,
+    "scored": 7,
+    "truncated_or_malformed_json": 2
+  },
+  "scored_rows": 7,
+  "contract_error_rows": 4,
+  "request_error_rows": 0,
+  "request_response_models": [
+    [
+      "gpt-6-luna:stable",
+      "gpt-6-luna"
+    ]
+  ],
+  "policy": "Only rows with status=scored are eligible for exploratory summaries; contract failures remain unscored.",
+  "external_requests": 0
+}

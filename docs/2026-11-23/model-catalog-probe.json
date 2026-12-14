@@ -1,0 +1,17 @@
+{
+  "artifact": "relay-model-catalog-probe",
+  "status": "completed_catalog_only",
+  "request_type": "GET /models",
+  "request_count": 1,
+  "model_count": 63,
+  "candidate_models": [
+    {"id": "gpt-5.6-sol", "role": "closest registered-family fallback candidate", "formal_status": "not_substituted"},
+    {"id": "gpt-6.2-astra", "role": "higher-capability exploratory candidate", "formal_status": "not_substituted"},
+    {"id": "gpt-6.2-sol", "role": "current alternate diagnostic model", "formal_status": "exploratory_only"}
+  ],
+  "gpt5_route_probe": {
+    "status": 503,
+    "artifact": "docs/2026-11-23/gpt5-route-probe-20261123.json"
+  },
+  "decision": "retain frozen GPT-5 formal protocol; use catalog candidates only for separately labeled exploratory diagnostics"
+}

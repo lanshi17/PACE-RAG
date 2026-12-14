@@ -1,0 +1,22 @@
+{
+  "artifact": "pace-fragment-rank-archive-validation",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "verification": "Compared all per-question scores, aggregate metrics, win/tie/loss counts and paired bootstrap intervals from archive replay with the prior sensitivity result; exact equality. The replay validates uncompressed context hashes and original truth-store text offsets.",
+  "datasets": {
+    "dev50": 50,
+    "pre12": 12
+  },
+  "sha256": {
+    "docs/2026-12-02/pace-fragment-rank-lexical-sensitivity.json": "fa01a9f5ab8e0f42d44b2b4c95fc8575ca847832353a90beb9cf9c89aad4b64b",
+    "docs/2026-12-02/pace-fragment-rank-archive-replay.json": "1533a8bfa97073cf05cf05134ba01a3c6710d3b51678227a58f6639282d53adb",
+    "docs/2026-12-02/pace-fragment-rank-archive-replay.py": "db987d003f9b769ad4cb491ba858ee4295fe011e24bdec9cbb67a2a007eab5d6",
+    "docs/2026-12-02/pace-fragment-rank-dev50-baseline-context.json.gz": "6d78a494d24447ccccfd67876b46103b86eb5be8d8838118ea59422abc81bdb9",
+    "docs/2026-12-02/pace-fragment-rank-dev50-candidate-context.json.gz": "ea9cc34397f1b946517f6eab8811a76b6b5e8fd35f4748e054192a912b14ff04",
+    "docs/2026-12-02/pace-fragment-rank-pre-contexts.json.gz": "1a05973e22a7409970f3960823e1a724b80b8b22994b989a8f4519142030e472"
+  },
+  "limitations": [
+    "Replay still requires the separately hash-bound dataset, evidence-store SQLite and source code; archived contexts alone are not a self-contained environment.",
+    "Identical proxy results establish reproducibility only, not semantic or clinical validity."
+  ]
+}

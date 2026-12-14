@@ -1,0 +1,21 @@
+{
+  "artifact": "pace-production-citation-contract-static-audit",
+  "status": "completed_static_audit",
+  "external_requests": 0,
+  "checks": {
+    "package_items_have_index": true,
+    "package_citation_index_exists": true,
+    "reme_preserves_item_line": true,
+    "prompt_uses_evidence_block": true,
+    "service_validates_indices": true
+  },
+  "source_sha256": {
+    "prenatal_rag/evidence/pace_package.py": "666b0a0641f94628acb1eecca4d500150ef664a4bd9d7bf3bac3cbc288faecb5",
+    "reme_pace_adapter/context.py": "ad43e8c956be2ca18f4dbbc773222c53e25f2a7c979a91b1f948268142181aa8",
+    "reme_pace_adapter/prompt.py": "c0e6d86e898999a99c40628a468ada46029489f01d00f2912fd58963708d4de3",
+    "prenatal_rag/service/verify.py": "2b9a4cbfdb3fe5dc1bd22594a609786e2720e3b42f588a26ffff041b21c4e1ad"
+  },
+  "limitations": [
+    "Static source audit only; no generation or verify runtime call was made."
+  ]
+}

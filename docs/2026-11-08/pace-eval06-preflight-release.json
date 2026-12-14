@@ -1,0 +1,31 @@
+{
+  "artifact": "pace_task_release",
+  "task_id": "PACE-EVAL-06-PREFLIGHT-01",
+  "status": "preflight_accepted_pending_production_authorization",
+  "published_at": "2026-11-08T20:40:00+08:00",
+  "task_path": "docs/2026-11-08/pace-eval06-preflight-task.md",
+  "task_sha256": "051cfea10546282acadafc3bf02a252225e688564767e535710d273551b757ee",
+  "fixed_inputs": {
+    "docs/2026-10-30/pace-eval04-20261030-v1-spec.json": "5fbc35899105d60e4b07719483da2ae8928ef7f2dbc73c09419979f952a398c1",
+    "benchmark/results/pace_research/diagnostics/pace-diag02br4r2-20261108-v1/manifest.json": "5c10825c10905be03fa209b53c3ddb57d8d525af67404d355c938d10443bfab5",
+    "docs/2026-11-07/pace-eval05-preflight-r4-inputs.json": "e13cb64e3851769a4415acac43969a96e3af48e2f920687669037ca0a760cd22"
+  },
+  "current_code_fingerprints": {
+    "benchmark/pace_research/pace_eval.py": "8b06f933327a90e8da9cfe1a33a34c0949af3923966249d8b995ede9101c4bb2",
+    "benchmark/pace_research/run_gate.py": "5253a4dabbd378a1c1cc19a0bdc3608a8e9c1a538c4765ea111dd2aacb865819",
+    "prenatal_rag/evidence/metadata.py": "5c83865de42501ee0892b108877eba6347be36436cf7ab2ae25d7060abbe6434",
+    "prenatal_rag/evidence_store/store.py": "0edca92c56a3dcf2ed58f7f56f91925794d10cc743da008f9d4edc2f94bcd0e4"
+  },
+  "production_authorized": false,
+  "executed": false,
+  "model_requests": 0,
+  "embedding_requests": 0,
+  "requires_independent_acceptance": true,
+  "implementer": "@deepseek-ai/dsh-mcp-client",
+  "history_immutable": true,
+  "delivery_path": "docs/2026-11-08/pace-eval06-preflight-delivery.md",
+  "acceptance_path": "docs/2026-11-08/pace-eval06-preflight-acceptance.md",
+  "external_requests": 0,
+  "combined_test_result": "133 passed",
+  "guard_isolation": "independent subprocess; production guard unchanged"
+}

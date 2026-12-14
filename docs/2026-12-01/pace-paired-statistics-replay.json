@@ -1,0 +1,196 @@
+{
+  "artifact": "pace-paired-statistics-replay",
+  "status": "completed_local_offline_audit",
+  "external_requests": 0,
+  "expected_questions": 50,
+  "replayed": 9,
+  "skipped_noncompleted_or_partial": 147,
+  "incompatible": [
+    "benchmark/results/pace_research/paired_framework/20261114-gpt41mini-judge-retry-v1/paired-results.json",
+    "benchmark/results/pace_research/paired_framework/20261117-reme-plus-gpt41mini-gpt5-quote-v2-full50-cont7/paired-results.json",
+    "benchmark/results/pace_research/paired_framework/20261117-reme-plus-gpt41mini-gpt5-quote-v2-full50-cont8/paired-results.json",
+    "benchmark/results/pace_research/paired_framework/20261117-reme-plus-gpt41mini-gpt5-quote-v2-full50-cont9/paired-results.json",
+    "benchmark/results/pace_research/paired_framework/20261117-reme-plus-gpt5-quote-cont11/paired-results.json"
+  ],
+  "runs": [
+    {
+      "path": "benchmark/results/pace_research/paired_framework/20261114-gpt41mini-judge-retry-v3/paired-results.json",
+      "sha256": "4a9c9d16b5a19e409087f704e9415cb017d99c28cd1234885da1b16a4707a43a",
+      "differences": [],
+      "composite_mean_difference": -0.017,
+      "composite_ci": [
+        -0.0399,
+        0.0049
+      ],
+      "promotion_status": "promotion_rejected",
+      "promotion_reasons": [
+        "axis_regression:faithfulness",
+        "axis_regression:completeness",
+        "axis_regression:answer_correctness",
+        "composite_mean_not_positive",
+        "composite_ci_includes_zero",
+        "composite_sign_test_not_significant"
+      ]
+    },
+    {
+      "path": "benchmark/results/pace_research/paired_framework/20261115-pace-fragment-grouped-renderer-v1-r2/paired-results.json",
+      "sha256": "d36cc202319c774cb5f57573923171c8e1c03d65a8ea45294cd343b2bc685562",
+      "differences": [],
+      "composite_mean_difference": -0.0025,
+      "composite_ci": [
+        -0.0261,
+        0.0271
+      ],
+      "promotion_status": "promotion_rejected",
+      "promotion_reasons": [
+        "axis_regression:faithfulness",
+        "axis_regression:answer_relevance",
+        "axis_regression:completeness",
+        "composite_mean_not_positive",
+        "composite_ci_includes_zero",
+        "composite_sign_test_not_significant"
+      ]
+    },
+    {
+      "path": "benchmark/results/pace_research/paired_framework/20261115-pace-v5-no-diversity-context-v1-r4/paired-results.json",
+      "sha256": "f568e186571359597832e2b46b4c893a6161023911b228e00de6c3188a55657b",
+      "differences": [],
+      "composite_mean_difference": -0.0641,
+      "composite_ci": [
+        -0.1185,
+        -0.0146
+      ],
+      "promotion_status": "promotion_rejected",
+      "promotion_reasons": [
+        "axis_regression:faithfulness",
+        "axis_regression:answer_relevance",
+        "axis_regression:completeness",
+        "axis_regression:answer_correctness",
+        "composite_mean_not_positive",
+        "composite_ci_includes_zero",
+        "composite_sign_test_not_significant"
+      ]
+    },
+    {
+      "path": "benchmark/results/pace_research/paired_framework/20261115-pacev3-completeness-v4/paired-results.json",
+      "sha256": "a32f6e2c9ad0711ee8f22cf170e856fe018de73dffb4e28973fd659f65b6d874",
+      "differences": [],
+      "composite_mean_difference": -0.0171,
+      "composite_ci": [
+        -0.0385,
+        0.0038
+      ],
+      "promotion_status": "promotion_rejected",
+      "promotion_reasons": [
+        "axis_regression:faithfulness",
+        "axis_regression:answer_relevance",
+        "axis_regression:completeness",
+        "axis_regression:answer_correctness",
+        "composite_mean_not_positive",
+        "composite_ci_includes_zero",
+        "composite_sign_test_not_significant"
+      ]
+    },
+    {
+      "path": "benchmark/results/pace_research/paired_framework/20261115-pacev4-evidence-linked-v1-r1/paired-results.json",
+      "sha256": "6228cff5f1c80bfec742b12e843a555c7f610e0bfd168e57d9fe607207a137ad",
+      "differences": [],
+      "composite_mean_difference": -0.0252,
+      "composite_ci": [
+        -0.0472,
+        -0.0045
+      ],
+      "promotion_status": "promotion_rejected",
+      "promotion_reasons": [
+        "axis_regression:faithfulness",
+        "axis_regression:answer_relevance",
+        "axis_regression:completeness",
+        "axis_regression:answer_correctness",
+        "composite_mean_not_positive",
+        "composite_ci_includes_zero",
+        "composite_sign_test_not_significant"
+      ]
+    },
+    {
+      "path": "benchmark/results/pace_research/paired_framework/20261115-pacev5-concise-only-gpt41-v1-r1/paired-results.json",
+      "sha256": "27a4fea3ecd3ead79d906de9f1c564315f28d550d0f823d1b967f3db7bbb1789",
+      "differences": [],
+      "composite_mean_difference": -0.0,
+      "composite_ci": [
+        -0.028,
+        0.0273
+      ],
+      "promotion_status": "promotion_rejected",
+      "promotion_reasons": [
+        "axis_regression:faithfulness",
+        "axis_regression:answer_correctness",
+        "composite_mean_not_positive",
+        "composite_ci_includes_zero",
+        "composite_sign_test_not_significant"
+      ]
+    },
+    {
+      "path": "benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1/paired-results.json",
+      "sha256": "a46fe9510ab3c8c041f84cc8ef18764a411c8718aad2f7c93d417bf350ce2554",
+      "differences": [],
+      "composite_mean_difference": -0.0063,
+      "composite_ci": [
+        -0.0315,
+        0.0172
+      ],
+      "promotion_status": "promotion_rejected",
+      "promotion_reasons": [
+        "axis_regression:faithfulness",
+        "axis_regression:answer_relevance",
+        "axis_regression:answer_correctness",
+        "composite_mean_not_positive",
+        "composite_ci_includes_zero",
+        "composite_sign_test_not_significant"
+      ]
+    },
+    {
+      "path": "benchmark/results/pace_research/paired_framework/20261124-v22-formal-judge-gpt41mini-noquote-cont5/paired-results.json",
+      "sha256": "c549af1485a72858f81d42360ab665892e84926f57737c5cc609456fe4f211d5",
+      "differences": [],
+      "composite_mean_difference": 0.0027,
+      "composite_ci": [
+        -0.0033,
+        0.0105
+      ],
+      "promotion_status": "promotion_rejected",
+      "promotion_reasons": [
+        "axis_regression:faithfulness",
+        "composite_ci_includes_zero",
+        "composite_sign_test_not_significant"
+      ]
+    },
+    {
+      "path": "benchmark/results/pace_research/paired_framework/20261124-v22-rewrite-stage-formal/paired-results.json",
+      "sha256": "6cfe08ab9d5badaceaa672a6d0acbbdd4bbf21994669e9dc9aa9f54e1b09dfb1",
+      "differences": [],
+      "composite_mean_difference": -0.0004,
+      "composite_ci": [
+        -0.009,
+        0.0087
+      ],
+      "promotion_status": "promotion_rejected",
+      "promotion_reasons": [
+        "axis_regression:faithfulness",
+        "axis_regression:completeness",
+        "composite_mean_not_positive",
+        "composite_ci_includes_zero",
+        "composite_sign_test_not_significant"
+      ]
+    }
+  ],
+  "limitations": [
+    "Replay uses the current runner implementation; agreement does not independently validate the statistical algorithm.",
+    "Saved Judge scores and protocol identity are not independently verified; results do not establish clinical safety or superiority.",
+    "Only completed runs whose saved summary reports the expected paired count are selected."
+  ],
+  "source_sha256": "7aaadf036be5b4e605a85ccb0a085f7cce497b6fd5e80bb2fd12da572a6065fc",
+  "dependency_sha256": {
+    "paired_framework_run.py": "480c130212e69b66650ca3228fbbf92113972efe74270cd286537ad5480d41ce",
+    "reme_plus_promotion_gate.py": "1e29a0b581fe5337855ae42c11f524594a8b504fd1b27433ca005269bccbe591"
+  }
+}

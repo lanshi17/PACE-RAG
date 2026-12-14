@@ -1,0 +1,81 @@
+{
+  "artifact": "pace-iteration-status-v138",
+  "date": "2026-11-26",
+  "objective": "gold-and-experiment-driven PACE iteration against ReMe",
+  "production_retrieval_contract": {
+    "required_channels": [
+      "bm25",
+      "vector"
+    ],
+    "fusion": "reciprocal_rank_fusion",
+    "rrf_k": 60,
+    "single_channel_fallback": false
+  },
+  "formal_runs": {
+    "v28": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v28-formal-preflight-arm-specific",
+      "status": "aborted_on_request_error",
+      "generation_requests_completed": 100,
+      "expected_generation_requests": 100,
+      "judge_rows_observed": 100,
+      "scored_answer_judges": 0,
+      "safety_rows_observed": 6,
+      "scored_safety_judges": 0,
+      "fatal_reason": "first GPT-5 Judge request PU-L1-001/ReMe returned HTTP 429 upstream saturation",
+      "promotion_status": "not_claimed"
+    },
+    "v28_judge_recovery": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery",
+      "parent_run_dir": "benchmark/results/pace_research/paired_framework/20261125-v28-formal-preflight-arm-specific",
+      "status": "aborted_on_request_error",
+      "generation_reused": 100,
+      "judge_rows_observed": 100,
+      "scored_answer_judges": 1,
+      "safety_rows_observed": 0,
+      "request_errors": 0,
+      "ledger_responses": 1,
+      "latest_judge_question": "PU-L1-001",
+      "latest_judge_system": "PACE",
+      "actual_recovery_cost_usd": 0.01964875,
+      "request_interval_seconds": 600,
+      "promotion_status": "not_claimed",
+      "fatal_reason": "second Judge response hit finish_reason=max_output_tokens at 1800 output cap"
+    },
+    "v28_judge_recovery2": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery2",
+      "parent_run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery",
+      "status": "aborted_on_request_error",
+      "judge_max_output_tokens": 3000,
+      "generation_reused": 100,
+      "scored_answer_judges": 1,
+      "fatal_reason": "first retry returned HTTP 429 rate limit; no retry sent",
+      "request_errors": 1,
+      "promotion_status": "not_claimed"
+    },
+    "v28_judge_recovery3": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery3",
+      "parent_run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery2",
+      "status": "answer_judging_in_progress",
+      "judge_max_output_tokens": 3000,
+      "generation_reused": 100,
+      "request_interval_seconds": 600,
+      "promotion_status": "not_claimed",
+      "judge_rows_observed": 4,
+      "scored_answer_judges": 4,
+      "ledger_responses": 3,
+      "actual_recovery3_cost_usd": 0.07743625,
+      "latest_judge_question": "PU-L1-003",
+      "latest_judge_system": "ReMe",
+      "request_errors": 0
+    }
+  },
+  "offline_diagnostics": {
+    "rrf_k": 60,
+    "top8_macro_claim_overlap": 0.8866,
+    "top32_selected_gold_source_recall": 0.99
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "Judge recovery3 is in progress; 4/100 answer Judge rows are scored/reused."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "artifact": "reme-plus-fallback-parity-iteration",
+  "date": "2026-11-17",
+  "status": "offline_fallback_parity_verified",
+  "change": {
+    "bm25_fix": "sort unique query terms before score accumulation to remove Python hash-seed drift",
+    "fallback_context": "retain raw native context for deterministic emergency fallback and audit it with a separate answer-context fingerprint"
+  },
+  "audit": "tmp/reme-plus-v50-fallback-paired-audit.json",
+  "runtime_audit": {
+    "seed_0": "tmp/reme-plus-pipeline-offline-audit-20261117-v52.json",
+    "seed_123": "tmp/reme-plus-pipeline-offline-audit-20261117-v52-seed123.json",
+    "sha256_equal": true,
+    "rows_equal": true,
+    "mean_lexical_coverage_delta": 0.007317222222222197,
+    "native_preservation_failure_count": 0
+  },
+  "question_count": 50,
+  "external_requests": 0,
+  "results": {
+    "reme_plus_mean_claim_lexical_coverage": 0.6701772222222222,
+    "reme_mean_claim_lexical_coverage": 0.6701772222222222,
+    "aggregate_claim_delta_plus_minus_reme": 0.0,
+    "mean_question_delta_plus_minus_reme": 0.0,
+    "positive_questions": 0,
+    "negative_questions": 0,
+    "tied_questions": 50,
+    "reme_plus_strict_accepted": 50,
+    "reme_strict_accepted": 50
+  },
+  "reproducibility": {
+    "hash_seeds": [0, 123],
+    "fallback_metric_equal": true,
+    "bm25_test": "tests/test_prenatal_bm25.py::TestBm25Index::test_query_term_accumulation_uses_stable_term_order"
+  },
+  "limitations": [
+    "This evaluates the deterministic failure fallback only, not generated model answers.",
+    "Lexical coverage is a text proxy and does not establish semantic correctness.",
+    "No promotion or superiority claim is made."
+  ],
+  "superiority_claim": false
+}

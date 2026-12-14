@@ -1,0 +1,43 @@
+{
+  "artifact": "pace-reme-boundary-regression",
+  "status": "completed_local_offline_regression",
+  "external_requests": 0,
+  "scope": "Regression of the mandatory real-ReMe QA boundary, local experiment escape hatch, PACE publication gate, history compaction/archive, and mandatory BM25+vector RRF service contract.",
+  "asserted_invariants": [
+    "default run_qa dispatches to run_qa_with_reme and requires history/source recovery/decision model/token counter/generation callback",
+    "legacy create_answer_workflow fails closed; local deterministic workflow remains explicitly named",
+    "ReMe compaction protects the current PACE evidence message and rejects unsafe or unrecoverable mutations",
+    "PACE verification and publication gate run after generation",
+    "BM25 and vector channels are mandatory and are fused with fixed RRF policy",
+    "history archive is content addressed and integrity checked"
+  ],
+  "validation": {
+    "command": ".venv/bin/pytest -q tests/test_reme_pace_adapter.py tests/test_reme_plus.py tests/test_reme_plus_pipeline.py tests/test_context_optimizer.py tests/test_history_archive.py tests/test_reme_qa_contract.py tests/test_bm25_vector_rrf_contract.py tests/test_offline_failure_reporting.py",
+    "tests_collected": 143,
+    "tests_passed": 143,
+    "external_requests": 0,
+    "runtime_environment": "repository .venv; no package installation and no network access",
+    "ruff": "passed for all modified Python files",
+    "git_diff_check": "passed",
+    "compileall": "passed for all modified Python files",
+    "post_format_regression": {
+      "boundary_suite_tests": 143,
+      "boundary_suite_passed": 143,
+      "layout_and_paired_runner_subset_passed": true
+    }
+  },
+  "boundary_notes": [
+    "The installed environment does not contain the optional reme package; the contract suite verifies fail-closed behavior and uses deterministic stubs for the adapter path.",
+    "This report does not claim formal model superiority or clinical safety."
+  ],
+  "source_sha256": {
+    "reme_pace_adapter/qa.py": "46714ad0b71b2d6744b8aa4496d7d0498e0cdb097720efaaef9ee8b03ff24496",
+    "reme_pace_adapter/history_compaction.py": "36a72368110d91498077834e66be94d74594a5a0b1edc30c7dafe4ccd4a25c1e",
+    "reme_pace_adapter/history_archive.py": "e5917a2f299323d587182afb0e5c72946475c107297d243f092b1654ad138b60",
+    "prenatal_rag/service/search.py": "6a42c5db8c1d09277d9fa97261daff6c227534ca5b6a00769d372303c24645f1",
+    "prenatal_rag/retrieval/pipeline.py": "84ab78de14fe399d7ae95d043506c110d456332f477e69801e54e138be803db8",
+    "tests/test_reme_qa_contract.py": "75ff54779ad769a58ed2bf9ebf4cef352f7390a2780fc17d69db568b8b389a4e",
+    "tests/test_reme_pace_adapter.py": "87b5e827f136789fd5fae6a9f1067f7a8619c1fdebf9be5634465c5455dc3b88",
+    "tests/test_bm25_vector_rrf_contract.py": "9e8a79540169386d1026b45a961c26af4634e2c0a171248e5eb98dad2ad9eaf5"
+  }
+}

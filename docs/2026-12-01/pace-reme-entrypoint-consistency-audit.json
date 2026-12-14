@@ -1,0 +1,23 @@
+{
+  "artifact": "pace-reme-entrypoint-consistency-audit",
+  "status": "completed_local_static_audit",
+  "external_requests": 0,
+  "finding": "Documentation and module docstrings previously described synchronous run_qa/create_answer_workflow as ReMe paths although they invoke only the local deterministic optimizer. They now distinguish compatibility paths from real run_qa_with_reme.",
+  "real_reme_entrypoint": "reme_pace_adapter.qa.run_qa_with_reme",
+  "compatibility_entrypoints": [
+    "reme_pace_adapter.qa.run_qa",
+    "reme_pace_adapter.qa.create_answer_workflow"
+  ],
+  "validation": {
+    "focused_tests_passed": 23,
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "source_sha256": {
+    "README.md": "893f38507285040cb30c2b2b229408124378b7366c74d9a600b93c0a6d2c90d5",
+    "reme_pace_adapter/qa.py": "5cb59e0f3f10efeaaea4227f7484d01245d4199884a7ec171419a6b625468c7f",
+    "reme_pace_adapter/pipeline.py": "c8a7914f328b11b9f5a7bdba692d8ac1307862835fba2d0d8fb8c410e352c464",
+    "docs/architecture/pace-context-separation.md": "96c4417a417aa5e654f59da5042e77ab169579ba164dd7abbdf4ee0cd2cba66b",
+    "docs/2026-12-01/pace-current-state-summary.md": "b26f79a2be770827f1fa806ddf03eb82020ad908780eb5f3fefa7304ed437fda"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "artifact": "pace-context-contract-static-audit",
+  "status": "completed_static_audit",
+  "external_requests": 0,
+  "checks": {
+    "optimizer_keeps_question": true,
+    "optimizer_keeps_item_indices": true,
+    "prompt_uses_optimized_block": true,
+    "workflow_verifies_optimized_items": true,
+    "response_has_coverage": true
+  },
+  "source_sha256": {
+    "prenatal_rag/application/answer.py": "3d5303ca6fbcec57c206ac33888dfa923c116bdaffa8acfe57404a16193a67c2",
+    "reme_pace_adapter/context.py": "ad43e8c956be2ca18f4dbbc773222c53e25f2a7c979a91b1f948268142181aa8",
+    "reme_pace_adapter/prompt.py": "c0e6d86e898999a99c40628a468ada46029489f01d00f2912fd58963708d4de3",
+    "prenatal_rag/service/contracts.py": "4f8c9dfee785d00729bf5349f8699bcb5aa78063ec4f819f52636abdd0f960b8"
+  },
+  "limitations": [
+    "Static source audit only; no runtime optimizer or prompt rendering check was run."
+  ]
+}

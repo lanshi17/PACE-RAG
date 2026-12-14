@@ -1,0 +1,143 @@
+{
+  "artifact": "pace-iteration-status-v228",
+  "date": "2026-11-27",
+  "goal_status": "active",
+  "model_preference": "gpt-6-luna:stable",
+  "retrieval": {
+    "prompt_candidate": "pace-v33-evidence-obligation-minimality",
+    "fusion": "BM25 + vector RRF k=60",
+    "candidate_limit": 8,
+    "facet_cache": {
+      "path": "benchmark/results/pace_research/facet_embeddings/20261127-v33-planned-facets.json",
+      "status": "completed",
+      "facet_count": 119,
+      "external_requests": 2,
+      "reused_vector_count": 109,
+      "model": "text-embedding-3-large",
+      "dimensions": 3072
+    },
+    "service_replay": {
+      "path": "docs/2026-11-27/pace-service-facet-replay-v33-r5.json",
+      "questions": 50,
+      "mean_macro_claim_overlap": 0.8819,
+      "mean_gold_source_recall": 0.94,
+      "mean_anchor_count": 6.6,
+      "mean_query_recall_stages": 2.4
+    },
+    "candidate_limit_sweep": {
+      "path": "docs/2026-11-27/pace-service-facet-candidate-limit-sweep-v33.json",
+      "summary": {
+        "8": {
+          "questions": 50,
+          "mean_macro_claim_overlap": 0.8819,
+          "mean_gold_source_recall": 0.94,
+          "mean_anchor_count": 6.6,
+          "over_budget_cases": 0
+        },
+        "12": {
+          "questions": 50,
+          "mean_macro_claim_overlap": 0.8834,
+          "mean_gold_source_recall": 0.92,
+          "mean_anchor_count": 6.46,
+          "over_budget_cases": 0,
+          "vs_limit8": {
+            "mean_claim_overlap_delta": 0.0015,
+            "n_claim_overlap_up": 9,
+            "n_down": 11,
+            "n_tied": 30,
+            "mean_source_recall_delta": -0.02,
+            "n_anchor_sets_changed": 49
+          }
+        },
+        "16": {
+          "questions": 50,
+          "mean_macro_claim_overlap": 0.8562,
+          "mean_gold_source_recall": 0.94,
+          "mean_anchor_count": 6.46,
+          "over_budget_cases": 0,
+          "vs_limit8": {
+            "mean_claim_overlap_delta": -0.0257,
+            "n_claim_overlap_up": 8,
+            "n_down": 20,
+            "n_tied": 22,
+            "mean_source_recall_delta": 0.0,
+            "n_anchor_sets_changed": 50
+          }
+        }
+      }
+    },
+    "interpretation": "Increasing candidate_limit to 12 yielded +0.0015 claim-overlap proxy but reduced source recall by 0.02; limit 16 reduced claim-overlap proxy by 0.0257. Keep 8 for the current frozen evaluation.",
+    "candidate_limit_gold_flag_sensitivity": {
+      "excluded_question_ids": [
+        "PU-L1-001",
+        "PU-L2-028"
+      ],
+      "summary": {
+        "8": {
+          "questions": 48,
+          "mean_macro_claim_overlap": 0.8856,
+          "mean_gold_source_recall": 0.9479
+        },
+        "12": {
+          "questions": 48,
+          "mean_macro_claim_overlap": 0.8829,
+          "mean_gold_source_recall": 0.9271
+        },
+        "16": {
+          "questions": 48,
+          "mean_macro_claim_overlap": 0.8575,
+          "mean_gold_source_recall": 0.9479
+        }
+      },
+      "interpretation": "The candidate_limit=8 setting remains ahead of 12/16 after excluding the two primary-source-audit flags."
+    }
+  },
+  "full50_gpt6_luna_span_diagnostic": {
+    "status": "running",
+    "output_dir": "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-full50-span",
+    "model": "gpt-6-luna:stable",
+    "question_count": 50,
+    "interval_seconds": 600,
+    "planned_external_requests": 188,
+    "requests_received": 1,
+    "judge_rows": 0,
+    "reused_generation_count": 12,
+    "preflight": "docs/2026-11-27/gpt6-luna-v33-full50-span-preflight.json",
+    "preflight_status": "passed_no_requests",
+    "cases_sha256": "33b409253f46890ee5d60e8c75da01b150284a11cd8e8e033142e48f54427445",
+    "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "scope": "exploratory only; no mixing with registered GPT-5 scores",
+    "cost_status": "unknown_no_registered_official_price"
+  },
+  "validation": {
+    "preflight": "passed_no_requests; all 50 PACE anchor lists match frozen v33-r5 replay",
+    "generation_gold_isolation": "passed; evaluation/gold absent from generation cases",
+    "generation_message_count": 100,
+    "max_generation_input_tokens": 10088,
+    "evidence_token_budget": 8192,
+    "cache_sha256_matches_replay": true
+  },
+  "gold_quality_flags": [
+    "PU-L1-001: CRL/NT wording needs primary-source adjudication",
+    "PU-L2-028: first-trimester Doppler wording needs primary-source adjudication"
+  ],
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "Full 50-question same-model paired generation and span Judge is still running; prior 6-question development sample is insufficient."
+  },
+  "next": "Let the frozen 600-second-interval evaluation finish, then report contract failures, verified response models, valid pairs, paired axis deltas, uncertainty, and sensitivity excluding gold-flagged items.",
+  "prior_six_question_diagnostic": {
+    "path": "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-r5-span-r2/manifest.json",
+    "n_pairs": 6,
+    "four_axis_mean_delta": 0.0263,
+    "wins": 2,
+    "losses": 4,
+    "after_excluding_primary_source_flagged_qid_PU-L1-001": {
+      "n_pairs": 5,
+      "four_axis_mean_delta": -0.0235,
+      "wins": 1,
+      "losses": 4
+    },
+    "interpretation": "The apparent +0.0263 mean depends on PU-L1-001, whose gold boundary is under primary-source audit; the remaining five average -0.0235. This is exploratory and not a promotion result."
+  }
+}

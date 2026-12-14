@@ -1,0 +1,22 @@
+{
+  "artifact": "pace-generator-input-mutation-guard",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "finding": "A generator callback could mutate the message list containing protected PACE evidence and still cause the answer to be verified against the original PACE items.",
+  "change": "Pass a deep copy of the prepared messages to the callback, compare the copy with the saved snapshot after return, and refuse verification if it changed.",
+  "validation": {
+    "local_tests_passed": 23,
+    "real_reme_pace_offline_integration": "passed",
+    "new_test_failed_before_fix": true,
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "The guard detects changes left in the supplied message object when the callback returns; it cannot inspect an external provider request or detect an altered copy sent by the callback.",
+    "Generation has already run before mutations are detected; the check stops verification and publication, not a request already made."
+  ],
+  "source_sha256": {
+    "reme_pace_adapter/qa.py": "0585acc65610eb45add77338b5f032f2f93e9ae1b33be34041b9b2a9bc926953",
+    "tests/test_reme_qa_contract.py": "74b96317b983452b5a232a88a0ae8b40d5a49c02b310a119a25868b151722b58"
+  }
+}

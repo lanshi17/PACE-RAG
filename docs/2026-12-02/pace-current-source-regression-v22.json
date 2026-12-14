@@ -1,0 +1,57 @@
+{
+  "artifact": "pace-current-source-regression-v22",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "scope": "Claim guard polarity and PACE publication-gate regression, plus restricted-loopback R6 preflight using v25 supplement.",
+  "pytest": "16 focused claim guard and publication integration tests passed; pytest exit code 0",
+  "compileall": "passed for claim_guard.py, polarity challenge and focused tests",
+  "polarity_challenge": {
+    "n_cases": 12,
+    "n_polarity_challenges": 6,
+    "n_polarity_challenges_flagged": 6,
+    "n_control_cases": 6,
+    "n_control_false_positives": 0,
+    "all_expected_outcomes": true
+  },
+  "historical_replay": {
+    "PACE": {
+      "n_questions": 50,
+      "review_required": 47,
+      "uncited_claims": 212,
+      "numeric_or_boundary_gaps": 30,
+      "risky_claims": 243
+    },
+    "ReMe": {
+      "n_questions": 50,
+      "review_required": 50,
+      "uncited_claims": 297,
+      "numeric_or_boundary_gaps": 23,
+      "risky_claims": 324
+    }
+  },
+  "preflight": "passed_local_offline: 150 offline rows equal frozen baseline; 309 steps; 70/70 history reconstruction; 0 network-blocked attempts; 0 original DB non-readonly opens; production_ready=false",
+  "non_blocking_setup_attempts": [
+    "v24 supplement rejected a stale claim_guard.py hash before starting; v25 corrected the pinned hash.",
+    "Direct script-path entry failed module import before starting; module entry succeeded."
+  ],
+  "input_sha256": {
+    "prenatal_rag/postcheck/claim_guard.py": "6d344662990467032ac9990298daa9476d6239e01017379c7f9ce75a155b85f1",
+    "benchmark/pace_research/claim_guard_polarity_challenge.py": "749d967723a900659abcf40b5fd3f2c3f79823aa4b160802018e15a127331c67",
+    "benchmark/pace_research/claim_guard_audit.py": "115517fd88ac7af583635a3822a30406cb954951a39bfadd25b6fe246e87e2c2",
+    "tests/test_claim_guard.py": "0645277779d85fa232e3bf28071def7baf51a929cc5a3c399a18524d0190a23e",
+    "tests/test_polarity_publication_integration.py": "119db6d768f4d579d14161ce4f0662c7c568e2d07f9d6ef4fe3e883dfaa6ab3f",
+    "docs/2026-12-02/pace-claim-guard-polarity-challenge-v3.json": "33df0581c27b46834c834c28c01e84f57bab502979ce39fd8c6d4bbabf9abbd9",
+    "docs/2026-12-02/pace-claim-guard-polarity-historical-replay-v2.json": "bb453bbd19ba16cde5a9750a2e2484fcddfd57d2d15981fb21814ea8d698f4fb",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v25.json": "9876803e623d59d08c84a3286df59f0b866e13f35b1285a4cf540b4b15960396",
+    "docs/2026-12-02/pace-eval05-r6-restricted-loopback-v25-validation.json": "4aa20abd3e4d00b1de8aaa37bc2612a31bbe57331a3c1711242144bd3f7c2666"
+  },
+  "limitations": [
+    "Synthetic cases test narrow lexical polarity cues, not semantic entailment or clinical correctness.",
+    "Historical replay has no independent correctness labels and is not an accuracy estimate.",
+    "Semantic review remains pending; production_ready=false."
+  ],
+  "supersedes": {
+    "path": "docs/2026-12-02/pace-current-source-regression-v21.json",
+    "sha256": "8b7241f07f0bef0ffe35f75018d2d84cc006aad0839a4c4de71ea45940c7a60b"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "artifact": "pace-eval05-explicit-input-lineage-gate",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "behavior": "Explicit non-default manifests are validated against the fixed R4 source before freeze_check; unavailable retained inputs fail closed.",
+  "validation": {
+    "pytest_command": ".venv/bin/pytest -q tests/test_pace_eval05_preflight.py tests/test_rebind_preflight_inputs.py tests/test_offline_failure_reporting.py",
+    "tests_passed": 42,
+    "empty_and_omitted_inputs_rejected_before_freeze": true,
+    "r5_cli_check_inputs": "passed: 2033 frozen, 54 runtime, 127 probes",
+    "ruff_compile_diff_check": "passed"
+  },
+  "limitations": [
+    "Only direct rebinds from the fixed R4 source are accepted by this entrypoint; later lineage revisions require a separately implemented anchored chain.",
+    "Local checks do not establish production readiness."
+  ],
+  "source_sha256": {
+    "benchmark/pace_research/eval05_preflight.py": "b1f1a9230e2ed2d7352aea6adbed982d59ec0c63d17d9046582c76c94c006534",
+    "benchmark/pace_research/rebind_preflight_inputs.py": "06f07204cac14fb4788ec551c35c772cf6690426284d931c1f04fdd6ad510f78",
+    "tests/test_pace_eval05_preflight.py": "2b62ddca5367d77170b74c76199e92eb3a0a0074031bb9fd01b0da037a5bf489",
+    "tests/test_rebind_preflight_inputs.py": "e025c74450316be8e5ffc1a6dd8c9c340cb92c627d36d461a18b438ab522d442",
+    "tests/test_offline_failure_reporting.py": "0e99d168c1b7fa176b8715bbc57d41d7c19caf3b9e07f2359abfe38593177bd7"
+  }
+}

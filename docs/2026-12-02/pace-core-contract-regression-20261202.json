@@ -1,0 +1,24 @@
+{
+  "artifact": "pace-core-contract-regression-20261202",
+  "status": "completed_local_validation",
+  "external_requests": 0,
+  "tests_passed": 45,
+  "scope": [
+    "BM25 plus vector RRF contract",
+    "PACE service boundary and verify",
+    "default real ReMe QA contract",
+    "history compaction and archive recovery",
+    "benchmark protocol",
+    "promotion gate confidence and safety checks"
+  ],
+  "ruff": "passed",
+  "git_diff_check": "passed",
+  "static_audit_index_hashes": {
+    "indexed": 58,
+    "mismatches": 0
+  },
+  "limitations": [
+    "This focused suite does not repair or validate historical diag02b/eval05 frozen snapshot drift.",
+    "No model, embedding or external HTTP request was made."
+  ]
+}

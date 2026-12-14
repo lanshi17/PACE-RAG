@@ -1,0 +1,82 @@
+{
+  "artifact": "pace_diag02b_independent_review",
+  "status": "not_accepted",
+  "created_at": "2026-10-31T23:59:25.639584+08:00",
+  "executor": {
+    "pid": 1431158,
+    "session_id": "session-14fbf79f-1eb6-43c9-9231-14321ae9fc4f",
+    "task_id": "PACE-DIAG-02B",
+    "provider": "qwen",
+    "model": "deepseek-v4.1-flash-1017",
+    "started_at": "2026-10-31T23:22:30.414806+08:00",
+    "finished_at": "2026-10-31T23:54:16.880497+08:00",
+    "exit_code": 0,
+    "state": "exited"
+  },
+  "implementation_edits": false,
+  "checks": {
+    "frozen": {
+      "count": 1217,
+      "mismatches": []
+    },
+    "runtime": {
+      "count": 54,
+      "mismatches": []
+    },
+    "original_probes": {
+      "count": 127,
+      "mismatches": []
+    }
+  },
+  "delivery_manifest_sha256": "ca1d69281c7ee2aaa0d08d602f11e03c1326842b186a2eef2945d55d81f0997d",
+  "review_dir": "benchmark/results/pace_research/diagnostics/pace-diag02b-review-20261031-v1",
+  "review_manifest_sha256": "5059582390887a2fb55c13d493e4d0b86346f9bbf1010e5c4f9f87c41fababcc",
+  "counterexamples": {
+    "text": "benchmark/results/pace_research/diagnostics/pace-diag02b-review-20261031-v1/text-counterexamples.json",
+    "validators": "benchmark/results/pace_research/diagnostics/pace-diag02b-review-20261031-v1/validator-probes.json",
+    "accepted_invalid_count": 12,
+    "original_code_archived": "benchmark/results/pace_research/diagnostics/pace-diag02b-review-20261031-v1/initial-source"
+  },
+  "dsh_report": {
+    "tests": {
+      "path": "benchmark/results/pace_research/diagnostics/pace-diag02b-20261031-v1/metering/pytest-report-20261031-diag02b.txt",
+      "sha256": "ea2ed3845ed3ce17739c3233eee293bb6c1121c162e18009f7b903c6a7ea6a5b",
+      "summary": "773 passed in 74.09s (0:01:14)",
+      "exit_line": "exit=0",
+      "counts": {
+        "passed": 773,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "independent_full_regression": "not repeated: concrete semantic and validator failures already disqualify; final R1 will receive full independent regression",
+  "timeline_independent": {
+    "artifact": "independent_eval04_timeline_expectations",
+    "source": "benchmark/results/pace_research/eval/pace-eval04-20261030-v1/ledger.jsonl",
+    "sha256": "0b8ca01a30b936417c47cc461e1d2bf11fa60fd83d977f17c3eef57417757697",
+    "events": 128,
+    "reserves": 64,
+    "settlements": 64,
+    "responses": 63,
+    "errors": 1,
+    "known_cost_usd_decimal": "1.44507175",
+    "unknown_associated_reserved_decimal": "0.05157",
+    "total_cost_usd": null,
+    "last": {
+      "reserve_seq": 126,
+      "settlement_seq": 127,
+      "elapsed_decimal": "61.9984803",
+      "reserve_utc": "2026-10-30T08:34:56.363910+00:00",
+      "settlement_utc": "2026-10-30T08:35:58.362390+00:00",
+      "reserve_local": "2026-10-30T16:34:56.363910+08:00",
+      "settlement_local": "2026-10-30T16:35:58.362390+08:00",
+      "raw_sent": true,
+      "raw_error_kind": "sent",
+      "raw_http_status": null,
+      "cause": "unknown"
+    }
+  },
+  "production_authorization": false,
+  "B_c_S_frozen": false
+}

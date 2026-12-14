@@ -1,0 +1,15 @@
+{
+  "artifact": "pace-history-qa-result-serialization",
+  "status": "completed_local_validation",
+  "external_requests": 0,
+  "change": "Added HistoryQaResult.as_dict with the exact generated messages (deep-copied), search response, answer and PACE gate decision.",
+  "validation": {
+    "tests_passed": 20,
+    "serialization_copy_isolation": "passed",
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "Serialized messages may contain host-specific tool payloads; callers remain responsible for redaction and storage policy."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "artifact": "pace-current-source-regression-v13",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "pytest": "118 current-source/review-contract tests passed including semantic-field-compatible 50-case three-arm replay",
+  "compileall": "passed",
+  "ruff": "not available in authorized local .venv; no package installation or network access performed",
+  "input_sha256": {
+    "benchmark/pace_research/eval05_preflight.py": "15550be00ef67f869c23426ab0b1b4231472b4e7021e79814d2b57c346710ddf",
+    "tests/test_eval05_current_source_manifest.py": "7f5cc6e08660ef61526bff38aa5fbdc46b5c60f0d8bd1ef99faeccb1e34672f2",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v14.json": "17bdd23bfb6ac98e192e601875d85d16dcf1fbcc6d9352f497c7b37f414a606f",
+    "benchmark/pace_research/fragment_rank_policy_replay_check.py": "e62723cf98ce709589743b915479f60f4ffe755039690ff11d9f5a1d5d59c3e7",
+    "tests/test_fragment_rank_policy.py": "6181a3b7391af0eab8295fb00cbc7d93d36106af948376d2955743535542dd8f",
+    "docs/2026-12-02/pace-fragment-policy-replay-check-v2.json": "e49d73e7f8dbe290f8b15facc57393f02f207734f9e76c4cd276de38905f4abe"
+  },
+  "limitations": [
+    "Full repository collection remains subject to optional baseline dependency gaps and historical frozen snapshot drift.",
+    "Production readiness remains false.",
+    "No model, embedding or external HTTP request was made."
+  ],
+  "supersedes": {
+    "path": "docs/2026-12-02/pace-current-source-regression-v12.json",
+    "sha256": "fae84d32b30d8542b4a50edf789727ff80a86c3828dd9e11bf64792f98bfb86a"
+  },
+  "fragment_replay_artifact": "docs/2026-12-02/pace-fragment-policy-replay-check-v2.json"
+}

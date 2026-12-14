@@ -1,0 +1,116 @@
+{
+  "artifact": "pace-iteration-status-v229",
+  "date": "2026-11-27",
+  "goal_status": "active",
+  "model_preference": "gpt-6-luna:stable",
+  "retrieval_candidate": {
+    "code_path": "prenatal_rag/service/search.py",
+    "policy": "Keep the highest-ranked unseen anchor for each non-primary planned facet as a reserve; append it after the query-level BM25+vector RRF prefix; use existing explicit facet-reserve bonus.",
+    "rrf": "BM25 + vector RRF; RRF k=60 at both retrieval and query fusion.",
+    "status": "experimental_not_promoted",
+    "regression_test": "tests/test_service_boundary.py::test_query_facet_reserve_keeps_first_unseen_specialist_candidate",
+    "validation": "retrieval/RRF/service focused pytest suite passed.",
+    "offline_replays": {
+      "baseline_r5": {
+        "path": "docs/2026-11-27/pace-service-facet-replay-v33-r5.json",
+        "summary": {
+          "questions": 50,
+          "mean_macro_claim_overlap": 0.8819,
+          "mean_gold_source_recall": 0.94,
+          "mean_anchor_count": 6.6,
+          "mean_query_recall_stages": 2.4
+        }
+      },
+      "two_per_facet_r6": {
+        "path": "docs/2026-11-27/pace-service-facet-replay-v33-r6-reserve-fix.json",
+        "summary": {
+          "questions": 50,
+          "mean_macro_claim_overlap": 0.8652,
+          "mean_gold_source_recall": 0.94,
+          "mean_anchor_count": 6.44,
+          "mean_query_recall_stages": 2.4
+        }
+      },
+      "one_per_all_queries_r7": {
+        "path": "docs/2026-11-27/pace-service-facet-replay-v33-r7-one-reserve.json",
+        "summary": {
+          "questions": 50,
+          "mean_macro_claim_overlap": 0.8798,
+          "mean_gold_source_recall": 0.95,
+          "mean_anchor_count": 6.62,
+          "mean_query_recall_stages": 2.4
+        }
+      },
+      "one_per_specialist_facet_r8": {
+        "path": "docs/2026-11-27/pace-service-facet-replay-v33-r8-specialist-only-reserve.json",
+        "summary": {
+          "questions": 50,
+          "mean_macro_claim_overlap": 0.8819,
+          "mean_gold_source_recall": 0.94,
+          "mean_anchor_count": 6.56,
+          "mean_query_recall_stages": 2.4
+        }
+      },
+      "one_per_specialist_tail_r9": {
+        "path": "docs/2026-11-27/pace-service-facet-replay-v33-r9-tail-reserve.json",
+        "summary": {
+          "questions": 50,
+          "mean_macro_claim_overlap": 0.8797,
+          "mean_gold_source_recall": 0.94,
+          "mean_anchor_count": 6.54,
+          "mean_query_recall_stages": 2.4
+        }
+      }
+    },
+    "readout": "The two-reserve variant regressed. The current one-per-specialist tail variant recovered the source recall but did not improve the macro lexical proxy over baseline; it rescued anchor 267 for PU-L1-018 while changing other contexts, including a decline on PU-L3-032. Keep as a candidate only until paired answer/Judge evaluation."
+  },
+  "candidate_depth_sweep": {
+    "path": "docs/2026-11-27/pace-service-facet-candidate-limit-sweep-v33.json",
+    "limit8": {
+      "questions": 50,
+      "mean_macro_claim_overlap": 0.8819,
+      "mean_gold_source_recall": 0.94,
+      "mean_anchor_count": 6.6,
+      "mean_query_recall_stages": 2.4
+    },
+    "limit12": {
+      "mean_macro_claim_overlap": 0.8834,
+      "mean_gold_source_recall": 0.92
+    },
+    "limit16": {
+      "mean_macro_claim_overlap": 0.8562,
+      "mean_gold_source_recall": 0.94
+    },
+    "decision": "Keep candidate_limit=8; a broader pool alone is not an improvement."
+  },
+  "full50_gpt6_luna_baseline_diagnostic": {
+    "status": "running",
+    "output_dir": "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-full50-span",
+    "model": "gpt-6-luna:stable",
+    "question_count": 50,
+    "interval_seconds": 600,
+    "planned_external_requests": 188,
+    "requests_received": 4,
+    "scored_rows": 0,
+    "reused_generation_count": 12,
+    "cases_sha256": "33b409253f46890ee5d60e8c75da01b150284a11cd8e8e033142e48f54427445",
+    "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "context_version": "frozen v33-r5; subsequent retrieval reserve changes do not alter this run",
+    "scope": "exploratory only; do not merge with formal GPT-5 scores"
+  },
+  "validation": {
+    "all_retrieval_rrf_service_tests": "passed",
+    "offline_candidate_replays": "completed with zero relay requests",
+    "preflight": "all 50 context anchors aligned with v33-r5 replay; generation case gold-isolation passed",
+    "ruff_pyright": "not installed in the project virtual environment"
+  },
+  "gold_primary_source_review": {
+    "PU-L1-001": "The cited source supports the 45-84 mm NT/scan relationship; the gold 13+6 endpoint still needs independent support.",
+    "PU-L2-028": "The gold routine-Doppler safety wording needs expert/source adjudication."
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "Full gpt-6-luna 50-question same-model generation and Judge is running; reserve candidate has only proxy replay evidence."
+  },
+  "next": "Finish the frozen baseline full50 run, compute paired valid-score differences and contract/model-readback rates, then evaluate reserve changes with gpt-6-luna before promotion."
+}

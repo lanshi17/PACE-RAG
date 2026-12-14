@@ -1,0 +1,149 @@
+{
+  "artifact": "PACE-REAL-50-PREP-20261109",
+  "created_at": "2026-11-09T04:13:19.476722+00:00",
+  "candidate_root": "benchmark/results/pace_research/runtime/pace-real50-prep-20261109-v1",
+  "candidate_files": [
+    {
+      "path": "acceptances/B1.json",
+      "sha256": "116cf586bc8796921b890f7d938525a0c055c14455cab15f080a07ca23d12930",
+      "bytes": 17947
+    },
+    {
+      "path": "acceptances/B2.json",
+      "sha256": "0c086f3692b2a73668c33add1c1066b0729d20a6cd46f28f1760627829292c31",
+      "bytes": 17947
+    },
+    {
+      "path": "acceptances/B3.json",
+      "sha256": "72ddfb773b69ba997094f8d4b988ff89564c4b5e04ba58883f9c0d6f9a1c1a4d",
+      "bytes": 17947
+    },
+    {
+      "path": "acceptances/B4.json",
+      "sha256": "4228911d4c64a591455e8d31b617d648524c92206185917aa0aa1215dbc3832b",
+      "bytes": 17947
+    },
+    {
+      "path": "acceptances/B5.json",
+      "sha256": "4a767f8d8e7923fa3a5cc7eb628efca5f528c669b0d45531d6e31ed1d717eb03",
+      "bytes": 18007
+    },
+    {
+      "path": "candidate.json",
+      "sha256": "a0c5c0e89fb66ceac032c651c7b3fa71fd68988f60e4b19905453d94bb4272d2",
+      "bytes": 1888
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "477623a1db70e586a7189b4264fd79df174829d7a598dec7970ed558da787e74",
+      "bytes": 22826
+    },
+    {
+      "path": "prerequisite-report.json",
+      "sha256": "7f9b83e1318d302088d99aeab9b7bd27d23eebec543f8de89b4264d62d454b8e",
+      "bytes": 8641
+    },
+    {
+      "path": "specs/B1.json",
+      "sha256": "1e144056c323c86b6759bfce4336dae4a153ac0ace0f55af15611cd39e0f3f07",
+      "bytes": 6245
+    },
+    {
+      "path": "specs/B2.json",
+      "sha256": "0a2e69f1bb766259a1897770ed3b79b96e85910f2122e0509f7b795c9a58941b",
+      "bytes": 6245
+    },
+    {
+      "path": "specs/B3.json",
+      "sha256": "424a96ba36635a5adc4c63104f8ece1dba0c78410ceea753748b4168e7f94dfc",
+      "bytes": 6245
+    },
+    {
+      "path": "specs/B4.json",
+      "sha256": "0c0d0b7d6651490cd2e76676178beac0d28baaeccf68d0092df1bf46c3945e12",
+      "bytes": 6245
+    },
+    {
+      "path": "specs/B5.json",
+      "sha256": "601a36b5fd0fceb5781b2916ca8eade8b28e5abfdd2115625c794e8a69525fc9",
+      "bytes": 6297
+    }
+  ],
+  "preview": {
+    "status": "preview_only_not_approved",
+    "ok": false,
+    "checks": {
+      "bundle": false,
+      "protocol_hash": true,
+      "run_id": true,
+      "blocks_5": true,
+      "requests_309": true,
+      "budget_20": true,
+      "questions_50": true,
+      "block_questions": true,
+      "block_order": true,
+      "specs_full": true,
+      "safety": true,
+      "prices": true,
+      "metadata_actual": true,
+      "metadata_manifest": true,
+      "cache_actual": true,
+      "code_current": true,
+      "material_current": true,
+      "acceptances": true,
+      "report": true,
+      "proposed_flags": true
+    },
+    "bundle_error": "ModuleNotFoundError: No module named 'dotenv'",
+    "authorization": {
+      "production_authorized": false,
+      "release_record": null
+    },
+    "note": "preview 不创建执行目录/registry claim/ledger，不解析凭据，不返回 ValidatedContext。"
+  },
+  "route": {
+    "url": "https://linxi.chat/v1",
+    "dns": [
+      "linxi.chat",
+      [],
+      [
+        "40.160.33.47"
+      ]
+    ],
+    "check": {
+      "status": 404,
+      "note": "base path reachable; HTTP error is expected for non-resource GET; no model endpoint called"
+    }
+  },
+  "credentials": {
+    "PACE_REAL_GENERATE_KEY": {
+      "present": false,
+      "length": 0
+    },
+    "PACE_REAL_JUDGE_KEY": {
+      "present": false,
+      "length": 0
+    },
+    "RAG_API_KEY": {
+      "present": false,
+      "length": 0
+    },
+    "JUDGE_API_KEY": {
+      "present": false,
+      "length": 0
+    },
+    "OPENAI_API_KEY": {
+      "present": false,
+      "length": 0
+    }
+  },
+  "model_requests_sent": 0,
+  "production_authorized": false,
+  "executed": false,
+  "gate_status": "BLOCKED_PENDING_INDEPENDENT_GATE",
+  "blockers": [
+    "preview.bundle=false: ModuleNotFoundError: No module named dotenv",
+    "required production credentials are absent in current environment",
+    "independent acceptance/reviewer release index is absent by design"
+  ]
+}

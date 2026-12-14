@@ -1,0 +1,40 @@
+{
+  "artifact": "pace-benchmark-condition-comparison-fix-validation",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "changes": [
+    "Benchmark condition comparison now rejects missing keys even when the other side contains explicit null.",
+    "Benchmark condition values are compared by canonical JSON, so booleans and integers cannot compare equal by Python coercion.",
+    "Non-string top-level keys and non-finite or non-JSON values fail closed."
+  ],
+  "validation": {
+    "pytest": {
+      "command": ".venv/bin/python -m pytest -q tests/test_common_benchmark_protocol.py tests/test_paired_framework_gate.py",
+      "result": "11 passed"
+    },
+    "ruff": {
+      "command": "ruff check benchmark/common/benchmark_protocol.py tests/test_common_benchmark_protocol.py",
+      "result": "passed"
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  },
+  "source_sha256": {
+    "benchmark/common/benchmark_protocol.py": "f535c4447cd6f7294aeaa99cfd31756d4c8edafda83e507c3e019509d02ad99c",
+    "tests/test_common_benchmark_protocol.py": "26cfa959a122c2a14dd7160014669ce77fa61fde7020e4cd710fec052d4e7983"
+  },
+  "coverage": [
+    "Matching condition maps remain comparable independent of nested mapping insertion order.",
+    "Different values and missing keys are rejected.",
+    "Explicit null is distinct from an absent key.",
+    "JSON true is distinct from integer 1.",
+    "NaN is rejected as a non-finite experimental condition.",
+    "Existing paired-framework gate tests pass."
+  ],
+  "limitations": [
+    "No model, external HTTP, cross-framework benchmark, or production release run was performed.",
+    "This validates comparison-condition integrity; it does not establish that any retrieval or answer strategy is superior."
+  ]
+}

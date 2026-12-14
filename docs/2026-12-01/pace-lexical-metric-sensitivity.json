@@ -1,0 +1,185 @@
+{
+  "artifact": "pace-lexical-metric-sensitivity",
+  "status": "completed_local_offline_audit",
+  "external_requests": 0,
+  "input_sha256": {
+    "docs/2026-12-01/pace-lexical-metric-audit.json": "f8a85b3bfc14094ef7d2090f528a17e8cea4529e1299be5a75a3b9516f49293b",
+    "/data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/pace_research/lexical_metric_sensitivity.py": "73abe0f7e2490771ee7bc5ef956ad9e7619d89416c4910e54ab4a437343fd2ec",
+    "benchmark/report/bm25_vector_rrf_ablation.py": "1ea3f4b0a0d30417dceede91d3f788e56ba2c478d1ac0d5a88163bd7a8f8d9de"
+  },
+  "question_count": 50,
+  "metrics": {
+    "legacy_substring_union": {
+      "baseline_mean": 0.8834,
+      "arms": {
+        "successor_reserve_only": {
+          "mean": 0.8873,
+          "mean_delta": 0.0039,
+          "wins_ties_losses": [
+            3,
+            47,
+            0
+          ],
+          "paired_bootstrap_95_ci": [
+            0.0,
+            0.0096
+          ],
+          "superiority_supported": false,
+          "regressed_question_ids": []
+        },
+        "superseded_omission_only": {
+          "mean": 0.8845,
+          "mean_delta": 0.0011,
+          "wins_ties_losses": [
+            2,
+            47,
+            1
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.005,
+            0.0075
+          ],
+          "superiority_supported": false,
+          "regressed_question_ids": [
+            "PU-L3-032"
+          ]
+        },
+        "successor_reserve_plus_omission": {
+          "mean": 0.8854,
+          "mean_delta": 0.002,
+          "wins_ties_losses": [
+            3,
+            46,
+            1
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0041,
+            0.0084
+          ],
+          "superiority_supported": false,
+          "regressed_question_ids": [
+            "PU-L3-032"
+          ]
+        }
+      }
+    },
+    "exact_token_union": {
+      "baseline_mean": 0.851,
+      "arms": {
+        "successor_reserve_only": {
+          "mean": 0.8539,
+          "mean_delta": 0.0029,
+          "wins_ties_losses": [
+            3,
+            47,
+            0
+          ],
+          "paired_bootstrap_95_ci": [
+            0.0,
+            0.008
+          ],
+          "superiority_supported": false,
+          "regressed_question_ids": []
+        },
+        "superseded_omission_only": {
+          "mean": 0.8521,
+          "mean_delta": 0.0011,
+          "wins_ties_losses": [
+            2,
+            47,
+            1
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.005,
+            0.0075
+          ],
+          "superiority_supported": false,
+          "regressed_question_ids": [
+            "PU-L3-032"
+          ]
+        },
+        "successor_reserve_plus_omission": {
+          "mean": 0.852,
+          "mean_delta": 0.001,
+          "wins_ties_losses": [
+            3,
+            46,
+            1
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0051,
+            0.0074
+          ],
+          "superiority_supported": false,
+          "regressed_question_ids": [
+            "PU-L3-032"
+          ]
+        }
+      }
+    },
+    "best_single_anchor_exact": {
+      "baseline_mean": 0.7625,
+      "arms": {
+        "successor_reserve_only": {
+          "mean": 0.7676,
+          "mean_delta": 0.005,
+          "wins_ties_losses": [
+            3,
+            46,
+            1
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0006,
+            0.0136
+          ],
+          "superiority_supported": false,
+          "regressed_question_ids": [
+            "PU-L2-028"
+          ]
+        },
+        "superseded_omission_only": {
+          "mean": 0.7628,
+          "mean_delta": 0.0003,
+          "wins_ties_losses": [
+            2,
+            46,
+            2
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0097,
+            0.0105
+          ],
+          "superiority_supported": false,
+          "regressed_question_ids": [
+            "PU-L1-002",
+            "PU-L2-017"
+          ]
+        },
+        "successor_reserve_plus_omission": {
+          "mean": 0.7622,
+          "mean_delta": -0.0003,
+          "wins_ties_losses": [
+            2,
+            45,
+            3
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0102,
+            0.0099
+          ],
+          "superiority_supported": false,
+          "regressed_question_ids": [
+            "PU-L1-002",
+            "PU-L2-017",
+            "PU-L2-028"
+          ]
+        }
+      }
+    }
+  },
+  "limitations": [
+    "All three scores are lexical proxies, not semantic support or clinical correctness.",
+    "Best single-anchor overlap can understate legitimate multi-source support.",
+    "Post-hoc development set; bootstrap intervals are descriptive, not promotion evidence."
+  ]
+}

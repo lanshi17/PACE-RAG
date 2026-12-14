@@ -1,0 +1,17 @@
+{
+  "artifact": "pace-reme-compaction-audit-metadata",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "change": "Expose ReMe compaction schema, changed flag, reason, budget status, stats and decision summaries through HistoryQaResult.compaction and as_dict.",
+  "validation": {
+    "focused_tests_passed": 22,
+    "real_reme_pace_offline_integration": "passed",
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "Metadata may include usage and host-provided source references; callers own redaction and retention.",
+    "A budget-exceeded exception still stops generation before a HistoryQaResult is returned.",
+    "No external model or service was called."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "artifact": "v16-alternate-paired-report",
+  "status": "completed_exploratory_not_formal",
+  "source_manifest": "benchmark/results/pace_research/alternate-paired/20261122-v16-gpt62sol-4q/manifest.json",
+  "model": "gpt-6.2-sol",
+  "questions": 4,
+  "requests": 16,
+  "scored_pairs": 4,
+  "mean_pace_minus_reme": {
+    "faithfulness": 0.01,
+    "answer_relevance": 0.0025,
+    "completeness": -0.0175,
+    "answer_correctness": -0.0225,
+    "four_axis_mean": -0.0069
+  },
+  "paired_differences": {
+    "PU-L1-004": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "answer_correctness": 0.0,
+      "four_axis_mean": 0.0
+    },
+    "PU-L1-008": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.01,
+      "completeness": -0.07,
+      "answer_correctness": -0.1,
+      "four_axis_mean": -0.04
+    },
+    "PU-L1-009": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "answer_correctness": 0.0,
+      "four_axis_mean": 0.0
+    },
+    "PU-L2-025": {
+      "faithfulness": 0.04,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "answer_correctness": 0.01,
+      "four_axis_mean": 0.0125
+    }
+  },
+  "interpretation": "Same alternate model for both arms and Judge; exploratory development evidence only. Not merged with GPT-5 formal scores and not clinical adjudication.",
+  "promotion_decision": "reject_formal_promotion_pending_registered_protocol_and_independent_holdout"
+}

@@ -1,0 +1,879 @@
+{
+  "artifact": "pace-reme-endpoint-reserve-posthoc-audit",
+  "status": "completed_local_offline",
+  "external_requests": 0,
+  "gold_isolation": "All four frozen context arms were validated before the gold dataset was read.",
+  "inputs_sha256": {
+    "/data/yangzs/Projects/01_Platform/06_PACE_RAG/docs/2026-12-02/pace-reme-endpoint-reserve-current-preflight-v1.json": "e0a3605f0cd781cade336b948f23ac732bf364a8282bb760d3bf7fa3fb92651c",
+    "/data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/qa/dataset/unified_62_seed42.json": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6"
+  },
+  "summary": {
+    "baseline": {
+      "cases": 12,
+      "mean_claim_lexical_coverage": 0.6472,
+      "mean_gold_source_recall": 0.7083,
+      "mean_context_tokens": 7697.0
+    },
+    "head_only": {
+      "cases": 12,
+      "mean_claim_lexical_coverage": 0.6534,
+      "mean_gold_source_recall": 0.7083,
+      "mean_context_tokens": 7656.3,
+      "paired_claim_lexical_coverage": {
+        "mean_delta": 0.0063,
+        "wins_ties_losses": [
+          1,
+          10,
+          1
+        ],
+        "paired_bootstrap_95_ci": [
+          -0.007,
+          0.0258
+        ],
+        "superiority_supported": false
+      },
+      "paired_gold_source_recall": {
+        "mean_delta": 0.0,
+        "wins_ties_losses": [
+          0,
+          12,
+          0
+        ],
+        "paired_bootstrap_95_ci": [
+          0.0,
+          0.0
+        ],
+        "superiority_supported": false
+      }
+    },
+    "tail_only": {
+      "cases": 12,
+      "mean_claim_lexical_coverage": 0.6506,
+      "mean_gold_source_recall": 0.7083,
+      "mean_context_tokens": 7721.0,
+      "paired_claim_lexical_coverage": {
+        "mean_delta": 0.0035,
+        "wins_ties_losses": [
+          1,
+          11,
+          0
+        ],
+        "paired_bootstrap_95_ci": [
+          0.0,
+          0.0104
+        ],
+        "superiority_supported": false
+      },
+      "paired_gold_source_recall": {
+        "mean_delta": 0.0,
+        "wins_ties_losses": [
+          0,
+          12,
+          0
+        ],
+        "paired_bootstrap_95_ci": [
+          0.0,
+          0.0
+        ],
+        "superiority_supported": false
+      }
+    },
+    "head_and_tail": {
+      "cases": 12,
+      "mean_claim_lexical_coverage": 0.6569,
+      "mean_gold_source_recall": 0.7083,
+      "mean_context_tokens": 7717.8,
+      "paired_claim_lexical_coverage": {
+        "mean_delta": 0.0097,
+        "wins_ties_losses": [
+          2,
+          9,
+          1
+        ],
+        "paired_bootstrap_95_ci": [
+          -0.0046,
+          0.0297
+        ],
+        "superiority_supported": false
+      },
+      "paired_gold_source_recall": {
+        "mean_delta": 0.0,
+        "wins_ties_losses": [
+          0,
+          12,
+          0
+        ],
+        "paired_bootstrap_95_ci": [
+          0.0,
+          0.0
+        ],
+        "superiority_supported": false
+      }
+    }
+  },
+  "decision": {
+    "promote_head_only": false,
+    "promote_tail_only": false,
+    "promote_head_and_tail": false,
+    "reason": "Endpoint reserve effects are context proxies only; no answer-level, semantic, safety or clinical evidence authorizes promotion.",
+    "retain_candidate_limit": 8,
+    "retain_rrf_k": 60,
+    "mandatory_reme": true
+  },
+  "rows": [
+    {
+      "case_id": "PU-L3-PRE007",
+      "arm": "baseline",
+      "mean_claim_lexical_coverage": 0.4398,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7922,
+      "context_anchor_ids": [
+        33,
+        514,
+        674,
+        397,
+        533,
+        626,
+        399,
+        548
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE007",
+      "arm": "head_only",
+      "mean_claim_lexical_coverage": 0.4398,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7922,
+      "context_anchor_ids": [
+        33,
+        514,
+        674,
+        397,
+        533,
+        626,
+        399,
+        548
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE007",
+      "arm": "tail_only",
+      "mean_claim_lexical_coverage": 0.4398,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7922,
+      "context_anchor_ids": [
+        33,
+        514,
+        674,
+        397,
+        533,
+        626,
+        399,
+        548
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE007",
+      "arm": "head_and_tail",
+      "mean_claim_lexical_coverage": 0.4398,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7922,
+      "context_anchor_ids": [
+        33,
+        514,
+        674,
+        397,
+        533,
+        626,
+        399,
+        548
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE011",
+      "arm": "baseline",
+      "mean_claim_lexical_coverage": 0.5306,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7899,
+      "context_anchor_ids": [
+        514,
+        264,
+        399,
+        263,
+        262,
+        396,
+        400,
+        273
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE011",
+      "arm": "head_only",
+      "mean_claim_lexical_coverage": 0.5306,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7899,
+      "context_anchor_ids": [
+        514,
+        264,
+        399,
+        263,
+        262,
+        396,
+        400,
+        273
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE011",
+      "arm": "tail_only",
+      "mean_claim_lexical_coverage": 0.5306,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7899,
+      "context_anchor_ids": [
+        514,
+        264,
+        399,
+        263,
+        262,
+        396,
+        400,
+        273
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE011",
+      "arm": "head_and_tail",
+      "mean_claim_lexical_coverage": 0.5306,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7899,
+      "context_anchor_ids": [
+        514,
+        264,
+        399,
+        263,
+        262,
+        396,
+        400,
+        273
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE012",
+      "arm": "baseline",
+      "mean_claim_lexical_coverage": 0.5945,
+      "gold_source_recall": 0.0,
+      "context_tokens": 8076,
+      "context_anchor_ids": [
+        141,
+        227,
+        578,
+        627,
+        548
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE012",
+      "arm": "head_only",
+      "mean_claim_lexical_coverage": 0.5667,
+      "gold_source_recall": 0.0,
+      "context_tokens": 7731,
+      "context_anchor_ids": [
+        141,
+        227,
+        491,
+        584,
+        625,
+        578
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE012",
+      "arm": "tail_only",
+      "mean_claim_lexical_coverage": 0.5945,
+      "gold_source_recall": 0.0,
+      "context_tokens": 8076,
+      "context_anchor_ids": [
+        141,
+        227,
+        578,
+        627,
+        548
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE012",
+      "arm": "head_and_tail",
+      "mean_claim_lexical_coverage": 0.5667,
+      "gold_source_recall": 0.0,
+      "context_tokens": 7731,
+      "context_anchor_ids": [
+        141,
+        227,
+        491,
+        584,
+        625,
+        578
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE001",
+      "arm": "baseline",
+      "mean_claim_lexical_coverage": 0.6917,
+      "gold_source_recall": 1.0,
+      "context_tokens": 7805,
+      "context_anchor_ids": [
+        538,
+        271,
+        421,
+        293,
+        294,
+        292,
+        422
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE001",
+      "arm": "head_only",
+      "mean_claim_lexical_coverage": 0.6917,
+      "gold_source_recall": 1.0,
+      "context_tokens": 7805,
+      "context_anchor_ids": [
+        292,
+        538,
+        421,
+        271,
+        293,
+        294,
+        422
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE001",
+      "arm": "tail_only",
+      "mean_claim_lexical_coverage": 0.6917,
+      "gold_source_recall": 1.0,
+      "context_tokens": 7805,
+      "context_anchor_ids": [
+        538,
+        271,
+        421,
+        293,
+        294,
+        292,
+        422
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE001",
+      "arm": "head_and_tail",
+      "mean_claim_lexical_coverage": 0.6917,
+      "gold_source_recall": 1.0,
+      "context_tokens": 7805,
+      "context_anchor_ids": [
+        292,
+        538,
+        271,
+        421,
+        294,
+        422,
+        293
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE003",
+      "arm": "baseline",
+      "mean_claim_lexical_coverage": 0.9259,
+      "gold_source_recall": 1.0,
+      "context_tokens": 7627,
+      "context_anchor_ids": [
+        273,
+        69,
+        621,
+        400,
+        10,
+        70,
+        399
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE003",
+      "arm": "head_only",
+      "mean_claim_lexical_coverage": 0.9259,
+      "gold_source_recall": 1.0,
+      "context_tokens": 7627,
+      "context_anchor_ids": [
+        273,
+        69,
+        621,
+        400,
+        10,
+        70,
+        399
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE003",
+      "arm": "tail_only",
+      "mean_claim_lexical_coverage": 0.9259,
+      "gold_source_recall": 1.0,
+      "context_tokens": 7627,
+      "context_anchor_ids": [
+        273,
+        69,
+        621,
+        400,
+        10,
+        70,
+        399
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE003",
+      "arm": "head_and_tail",
+      "mean_claim_lexical_coverage": 0.9259,
+      "gold_source_recall": 1.0,
+      "context_tokens": 7627,
+      "context_anchor_ids": [
+        273,
+        69,
+        621,
+        400,
+        10,
+        70,
+        399
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE005",
+      "arm": "baseline",
+      "mean_claim_lexical_coverage": 0.819,
+      "gold_source_recall": 1.0,
+      "context_tokens": 8015,
+      "context_anchor_ids": [
+        397,
+        684,
+        473,
+        264,
+        542,
+        263
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE005",
+      "arm": "head_only",
+      "mean_claim_lexical_coverage": 0.819,
+      "gold_source_recall": 1.0,
+      "context_tokens": 8015,
+      "context_anchor_ids": [
+        397,
+        684,
+        473,
+        264,
+        542,
+        263
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE005",
+      "arm": "tail_only",
+      "mean_claim_lexical_coverage": 0.819,
+      "gold_source_recall": 1.0,
+      "context_tokens": 8015,
+      "context_anchor_ids": [
+        397,
+        684,
+        473,
+        264,
+        542,
+        263
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE005",
+      "arm": "head_and_tail",
+      "mean_claim_lexical_coverage": 0.819,
+      "gold_source_recall": 1.0,
+      "context_tokens": 8015,
+      "context_anchor_ids": [
+        397,
+        684,
+        473,
+        264,
+        542,
+        263
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE002",
+      "arm": "baseline",
+      "mean_claim_lexical_coverage": 0.9394,
+      "gold_source_recall": 1.0,
+      "context_tokens": 7576,
+      "context_anchor_ids": [
+        405,
+        225,
+        11,
+        558,
+        69,
+        403
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE002",
+      "arm": "head_only",
+      "mean_claim_lexical_coverage": 0.9394,
+      "gold_source_recall": 1.0,
+      "context_tokens": 7576,
+      "context_anchor_ids": [
+        405,
+        225,
+        11,
+        558,
+        69,
+        403
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE002",
+      "arm": "tail_only",
+      "mean_claim_lexical_coverage": 0.9394,
+      "gold_source_recall": 1.0,
+      "context_tokens": 7576,
+      "context_anchor_ids": [
+        405,
+        225,
+        11,
+        558,
+        69,
+        403
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE002",
+      "arm": "head_and_tail",
+      "mean_claim_lexical_coverage": 0.9394,
+      "gold_source_recall": 1.0,
+      "context_tokens": 7576,
+      "context_anchor_ids": [
+        405,
+        225,
+        11,
+        558,
+        69,
+        403
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE008",
+      "arm": "baseline",
+      "mean_claim_lexical_coverage": 0.8184,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7487,
+      "context_anchor_ids": [
+        291,
+        399,
+        539,
+        420,
+        542,
+        547,
+        422
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE008",
+      "arm": "head_only",
+      "mean_claim_lexical_coverage": 0.8184,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7487,
+      "context_anchor_ids": [
+        291,
+        399,
+        539,
+        420,
+        542,
+        547,
+        422
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE008",
+      "arm": "tail_only",
+      "mean_claim_lexical_coverage": 0.8184,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7487,
+      "context_anchor_ids": [
+        291,
+        399,
+        539,
+        420,
+        542,
+        547,
+        422
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE008",
+      "arm": "head_and_tail",
+      "mean_claim_lexical_coverage": 0.8184,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7487,
+      "context_anchor_ids": [
+        291,
+        399,
+        539,
+        420,
+        542,
+        547,
+        422
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE006",
+      "arm": "baseline",
+      "mean_claim_lexical_coverage": 0.3796,
+      "gold_source_recall": 1.0,
+      "context_tokens": 7975,
+      "context_anchor_ids": [
+        534,
+        268,
+        420,
+        292,
+        543,
+        542,
+        533
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE006",
+      "arm": "head_only",
+      "mean_claim_lexical_coverage": 0.3796,
+      "gold_source_recall": 1.0,
+      "context_tokens": 7975,
+      "context_anchor_ids": [
+        534,
+        268,
+        420,
+        292,
+        543,
+        542,
+        533
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE006",
+      "arm": "tail_only",
+      "mean_claim_lexical_coverage": 0.3796,
+      "gold_source_recall": 1.0,
+      "context_tokens": 7975,
+      "context_anchor_ids": [
+        534,
+        268,
+        420,
+        292,
+        543,
+        542,
+        533
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE006",
+      "arm": "head_and_tail",
+      "mean_claim_lexical_coverage": 0.3796,
+      "gold_source_recall": 1.0,
+      "context_tokens": 7975,
+      "context_anchor_ids": [
+        534,
+        268,
+        420,
+        292,
+        543,
+        542,
+        533
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE010",
+      "arm": "baseline",
+      "mean_claim_lexical_coverage": 0.3929,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7798,
+      "context_anchor_ids": [
+        493,
+        114,
+        405,
+        584,
+        326,
+        69,
+        548
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE010",
+      "arm": "head_only",
+      "mean_claim_lexical_coverage": 0.496,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7655,
+      "context_anchor_ids": [
+        118,
+        492,
+        405,
+        584,
+        326,
+        114
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE010",
+      "arm": "tail_only",
+      "mean_claim_lexical_coverage": 0.3929,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7798,
+      "context_anchor_ids": [
+        493,
+        114,
+        405,
+        584,
+        326,
+        69,
+        548
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE010",
+      "arm": "head_and_tail",
+      "mean_claim_lexical_coverage": 0.496,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7655,
+      "context_anchor_ids": [
+        118,
+        492,
+        405,
+        584,
+        326,
+        114
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE004",
+      "arm": "baseline",
+      "mean_claim_lexical_coverage": 0.5992,
+      "gold_source_recall": 1.0,
+      "context_tokens": 6661,
+      "context_anchor_ids": [
+        146,
+        511,
+        406,
+        266,
+        95,
+        512
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE004",
+      "arm": "head_only",
+      "mean_claim_lexical_coverage": 0.5992,
+      "gold_source_recall": 1.0,
+      "context_tokens": 6661,
+      "context_anchor_ids": [
+        146,
+        511,
+        406,
+        266,
+        95,
+        512
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE004",
+      "arm": "tail_only",
+      "mean_claim_lexical_coverage": 0.6409,
+      "gold_source_recall": 1.0,
+      "context_tokens": 6949,
+      "context_anchor_ids": [
+        406,
+        146,
+        266,
+        515,
+        95
+      ]
+    },
+    {
+      "case_id": "PU-L4-PRE004",
+      "arm": "head_and_tail",
+      "mean_claim_lexical_coverage": 0.6409,
+      "gold_source_recall": 1.0,
+      "context_tokens": 7398,
+      "context_anchor_ids": [
+        511,
+        146,
+        406,
+        266,
+        515
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE009",
+      "arm": "baseline",
+      "mean_claim_lexical_coverage": 0.6349,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7523,
+      "context_anchor_ids": [
+        533,
+        222,
+        326,
+        587,
+        489,
+        291
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE009",
+      "arm": "head_only",
+      "mean_claim_lexical_coverage": 0.6349,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7523,
+      "context_anchor_ids": [
+        533,
+        222,
+        326,
+        587,
+        489,
+        291
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE009",
+      "arm": "tail_only",
+      "mean_claim_lexical_coverage": 0.6349,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7523,
+      "context_anchor_ids": [
+        533,
+        222,
+        326,
+        587,
+        489,
+        291
+      ]
+    },
+    {
+      "case_id": "PU-L3-PRE009",
+      "arm": "head_and_tail",
+      "mean_claim_lexical_coverage": 0.6349,
+      "gold_source_recall": 0.5,
+      "context_tokens": 7523,
+      "context_anchor_ids": [
+        533,
+        222,
+        326,
+        587,
+        489,
+        291
+      ]
+    }
+  ],
+  "limitations": [
+    "Lexical claim overlap and source-ID recall are retrieval/context proxies, not entailment or answer quality.",
+    "No answer generation, Judge, semantic review or safety verdict was performed."
+  ]
+}

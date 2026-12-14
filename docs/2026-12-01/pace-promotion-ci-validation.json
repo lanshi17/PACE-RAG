@@ -1,0 +1,18 @@
+{
+  "artifact": "pace-promotion-ci-validation",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "finding": "The promotion gate previously accepted confidence intervals with a finite positive lower endpoint even if the upper endpoint was NaN or the bounds were reversed.",
+  "change": "Require exactly two finite numeric endpoints in nondecreasing order for each answer axis and composite; reject booleans and strings.",
+  "validation": {
+    "regression_tests_passed": 63,
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "initial_system_python": "collection failed: missing dotenv and tiktoken; project virtual environment passed"
+  },
+  "scope": "Validation of gate inputs only; no evidence of answer quality improvement or promotion.",
+  "source_sha256": {
+    "benchmark/pace_research/reme_plus_promotion_gate.py": "838daac1240604e77a66b1f5c3ca26afdd04d5063c674f65b3f623add55e1427",
+    "tests/test_reme_plus_promotion_gate.py": "1851538d8cf2b20400e328c96b95f385a4fdda964625b8a2086d59270e513938"
+  }
+}

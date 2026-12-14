@@ -1,0 +1,92 @@
+{
+  "artifact": "pace-current-source-regression-v27",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "scope": "Temporal phrase and ordinal-week polarity recall probe, conservative numeric-polarity controls, PACE publication integration and restricted offline R6 preflight.",
+  "pytest": "42 focused claim guard, publication gate, frontier sweep/holdout, supplement and network guard tests passed; exit code 0",
+  "ruff": "passed on changed Python source and focused tests",
+  "compileall": "passed on changed Python source and focused tests",
+  "polarity_challenge": {
+    "n_cases": 31,
+    "n_polarity_challenges": 16,
+    "n_polarity_challenges_flagged": 16,
+    "n_control_cases": 15,
+    "n_control_false_positives": 0,
+    "all_expected_outcomes": true
+  },
+  "historical_replay": {
+    "question_count": 50,
+    "system_records": 100,
+    "polarity_flagged_claims": 0,
+    "polarity_flagged_questions": 0,
+    "historical_guard_summary": {
+      "PACE": {
+        "n_questions": 50,
+        "review_required": 47,
+        "uncited_claims": 212,
+        "numeric_or_boundary_gaps": 30,
+        "risky_claims": 242
+      },
+      "ReMe": {
+        "n_questions": 50,
+        "review_required": 50,
+        "uncited_claims": 297,
+        "numeric_or_boundary_gaps": 23,
+        "risky_claims": 320
+      }
+    }
+  },
+  "temporal_variant_comparison": {
+    "variants": 6,
+    "v26_detected": 0,
+    "v27_detected": 6,
+    "v27_expected_outcomes": true
+  },
+  "preflight": "passed_local_offline: 150/150 rows equal frozen baseline; 309 steps; 70/70 history reconstruction; 0 blocked network attempts; 0 original DB non-readonly opens; production_ready=false",
+  "setup_disclosure": "An initial suite run correctly rejected stale v26 supplement selection and stale index hash bindings; state and supplement were advanced to v28 before final verification.",
+  "input_sha256": {
+    "prenatal_rag/postcheck/claim_guard.py": "58590bef7984996f89a5065af5a0d180688d4fbac23f274d9d9c515f99bd7a0b",
+    "benchmark/pace_research/claim_guard_polarity_challenge.py": "668ae0b2f93e06e4fc9c7ae476dfccbe3f3ec522f876c9cea010d369bef8c978",
+    "benchmark/pace_research/claim_guard_audit.py": "115517fd88ac7af583635a3822a30406cb954951a39bfadd25b6fe246e87e2c2",
+    "tests/test_claim_guard.py": "b65eaf0301634700325c3b95a13a0bbeb73ca5cb6bf61c53d904539c3e704af4",
+    "tests/test_polarity_publication_integration.py": "96c258eaf57d54e1e09c7b426e8a3bff1d20e3db9e50ac05b8e9e7c4c5b9fd50",
+    "tests/test_eval05_current_source_manifest.py": "cff50a8986c5cf22c02baaf0bb111b77301bf87b2b4a3e23355b480693a61e44",
+    "tests/test_eval05_supplement.py": "b5ae9657f6088b864da00fcc3e4027cf91df7913839005487550496ca169ae58",
+    "tests/test_eval05_offline_network_guard.py": "7fb889e1e85be17fa9a5de085291ae77061311b586665b4197df96db2157a3fe",
+    "tests/test_current_experiment_audit.py": "4bdd9a155265f07c76ee13efb68a70099ae5de9d70fa795ca7816423fac655c9",
+    "docs/2026-12-02/pace-claim-guard-polarity-challenge-v5.json": "80a4fe2adcd868eb33225d94228d624420a780356d8b6c9c04a3ffe0ff2da839",
+    "docs/2026-12-02/pace-claim-guard-polarity-historical-replay-v4.json": "04a6b8bf71c1c31003d0cd56794f5ebe6e421ecbfbc1c0d44bbdf2839e90ca32",
+    "docs/2026-12-02/pace-claim-guard-temporal-variant-comparison-v1.json": "03eb2e83cd2a3cbc5a370f93cee7367b5c76506ec2eb1ef75b3a2efc4a0c928a",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v28.json": "a35572c4cb053c3328874aad3b79287c524bc4416efd9597392f401f45d3d180",
+    "docs/2026-12-02/pace-eval05-r6-restricted-loopback-v28-validation.json": "7ca5acefd3d28d22fde2217e31b5742feb532ed6f62fcc56a720d02e3c8ee4fb",
+    "docs/2026-12-02/pace-claim-guard-polarity-challenge-v6.json": "94018829b29644a39f91c4a8698771f6940671cd5e40abbdc34cd6a81e9cf69a",
+    "docs/2026-12-02/pace-claim-guard-polarity-historical-replay-v5.json": "0e875f40ffab8198ce4f36fd633e4af1916d59936f7bb185ca0099c6b692164f",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v29.json": "373a733a1d2f1d35bf8ffd3fb0cdbfb4ecd58ee7033ffb87379cc1c9be4726f3",
+    "docs/2026-12-02/pace-eval05-r6-restricted-loopback-v29-validation.json": "cf191900a4ccb1aa895b1828439c85539aa61f654da4d09ee31b367578cec104",
+    "benchmark/pace_research/frontier_gate_sweep.py": "13232fec8512b489d8fea40b319abea9ae985dc9c77cc56cd0d9b40976d23874",
+    "benchmark/pace_research/frontier_holdout.py": "4133e36eb9f9ee992515e0d01f1e89a06c277cb4f1f3fadb94112d2da7f5cee9",
+    "tests/test_frontier_gate_sweep.py": "47a393094ca2b763810d4427dcbccd52add270dcceb0386962b5254043c0ce2e",
+    "tests/test_frontier_holdout.py": "73ac0a2259766a9e559be6653fc45922c20cdcb9d16025523edc4dea47c14db5",
+    "docs/2026-12-02/pace-frontier-gate-sweep-current-v1.json": "484adadf53359d0f0de2e17ba3ccae8bf3d8b30afd5d1d4d617b18794ca78cc9",
+    "docs/2026-12-02/pace-frontier-holdout-current-v1.json": "3a685998f672d961b4505d045d63fc01b4c7262ae8ddc20ea46b86de27b8f560",
+    "docs/2026-12-02/pace-frontier-gate-holdout-current-v1.json": "2ee3e4da88937334783ce253d784802ffe7a50361312dd268a354645ef023548",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v30.json": "9a286bbb0802be0532ed2a374b77d60f701f76de16cd2d176cb14cf1283b3688",
+    "docs/2026-12-02/pace-eval05-r6-restricted-loopback-v30-validation.json": "ef1b8897b93a6943be008f2cfeff21300414c92c1f9a6b7d887f81249b4d44d7"
+  },
+  "limitations": [
+    "The temporal variant challenge is curated and narrow; it does not estimate general multilingual recall.",
+    "Historical outputs have no independent semantic labels; zero polarity flags does not establish correctness or safety.",
+    "Semantic review remains 0/648; production_ready=false."
+  ],
+  "supersedes": {
+    "path": "docs/2026-12-02/pace-current-source-regression-v26.json",
+    "sha256": "fbab4da9b88d8b5dea800b110b52a1a8e338c9b2e4353d0275eeefff646e0383"
+  },
+  "gate_holdout_decision": {
+    "adopt_threshold_gate": false,
+    "retain_candidate_limit": 8,
+    "retain_rrf_k": 60,
+    "retain_production_path": "PACE retrieval/verification plus mandatory ReMe context processing",
+    "reason": "Development proxy gain did not replicate on fixed holdout; no answer-level or semantic evidence authorizes a production change."
+  }
+}

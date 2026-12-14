@@ -1,0 +1,124 @@
+{
+  "artifact": "pace-goal-audit-v11",
+  "status": "current_local_offline_audit",
+  "external_requests": 0,
+  "goal": "实验驱动框架,不断优化",
+  "items": [
+    {
+      "id": "architecture_boundary",
+      "status": "verified",
+      "requirement": "PACE owns retrieval/evidence verification; ReMe is QA context processing, not RAG",
+      "evidence": [
+        "state",
+        "answer_workflow",
+        "reme_qa",
+        "reme_context"
+      ]
+    },
+    {
+      "id": "fixed_rrf",
+      "status": "verified",
+      "requirement": "BM25 and vector retrieval use fixed RRF",
+      "evidence": [
+        "search",
+        "rrf"
+      ]
+    },
+    {
+      "id": "mandatory_context_processing",
+      "status": "verified",
+      "requirement": "QA paths optimize context before generation",
+      "evidence": [
+        "reme_qa",
+        "reme_context",
+        "regression"
+      ]
+    },
+    {
+      "id": "publication_fail_closed",
+      "status": "verified",
+      "requirement": "Citation/version/safety/claim binding gates are shared and fail closed",
+      "evidence": [
+        "answer_workflow",
+        "gate",
+        "verify",
+        "regression"
+      ]
+    },
+    {
+      "id": "offline_reproducibility",
+      "status": "verified",
+      "requirement": "Current-source manifest, supplement, frozen/runtime/probes and full preflight are bound",
+      "evidence": [
+        "preflight",
+        "index"
+      ]
+    },
+    {
+      "id": "fragment_experiment",
+      "status": "exploratory",
+      "requirement": "Fragment ranking candidates have reproducible paired proxy results",
+      "evidence": [
+        "index",
+        "review_packet"
+      ]
+    },
+    {
+      "id": "semantic_review",
+      "status": "blocked_pending_review",
+      "requirement": "Semantic evidence review before candidate promotion",
+      "evidence": [
+        "review_packet",
+        "review_summary"
+      ]
+    },
+    {
+      "id": "production_readiness",
+      "status": "not_ready",
+      "requirement": "Production release readiness",
+      "evidence": [
+        "preflight",
+        "state"
+      ]
+    }
+  ],
+  "evidence_sha256": {
+    "preflight": "cea3e82f8c7e3a8c4998e27a5c6da6de1501935e5519e9dfaaf3bef5826c375d",
+    "regression": "3e5f435891b46dcd42d48edcf0d7a334b0b2e40aeb3658948da6edffb2d28956",
+    "answer_workflow": "1a3b64b2e43164357b31648e9cc7f34a7e9eda442ef5bff9441efc757f56f3fd",
+    "search": "7ddefd98d285e04e7f615b37fc5f2eac37ace2f10b496f9f1e2f289535750e27",
+    "reme_qa": "249c4a7b34e8fda9f32aaa91fa4dcd1f6efdb64848b08547ee34bacbab4d09fc",
+    "reme_context": "eb4ef1871cdb2b8843297909a004f2213149393aaa8e0f50d52329dec957ccc8",
+    "rrf": "beb76794d8497abdbce8a8a48079f37d03352add2a42635a5307e76252bdbcaa",
+    "gate": "7b7ffba67ff10b82eb676f9615832282b61194c6985ece3147bb6c941803d688",
+    "verify": "7439fa9e10cf2ad2496d152159b755c1f0f2bd5dd993124a290fb14c2e48c7b7",
+    "review_packet": "ab443075b5081514f53495273e5c720a49016a6747c8e9bef426a9e3ebd52485",
+    "review_summary": "fc62427ac7ca4ed9bba4969e6466f385df1a901e31d8a073b37e9290d76d49de",
+    "supplement": "08a053bb348e33b355b8cd7efb78b9c0c400bb71ddde9075dc5f9ff2f78a85ec",
+    "fragment_policy_replay_check": "e49d73e7f8dbe290f8b15facc57393f02f207734f9e76c4cd276de38905f4abe",
+    "depth_sweep": "e27e18113b3e16e25c6edce77538d161f6ade77c40e3eb328e7560691a949694",
+    "claim_guard": "45562fef79f318635935ae1bdcb88daacdd7e1e4557d22599a4a350a3e35f5da",
+    "polarity_challenge": "28d346ff098d7aa59a8b3a80ea1545d845856bee24504f08a6c597a62f969319",
+    "polarity_historical_replay": "34241bae38a1ce161de56c2fd46bec3d8040057bb22056ef0164aab3e728a7cb",
+    "polarity_integration_test": "3de05cf4a1e539a085a0d16e1f62598ecbe30db2dd213eb89505082a69ec2045",
+    "network_guard_test": "349e3d152dc4b4e946ff6b43b00214da5e1abad706a8619fcca3e2d4c9b95500"
+  },
+  "missing": [],
+  "next_actions": [
+    "Keep external model and clinical superiority claims blocked pending authorized semantic review.",
+    "Use R6 manifest plus v22 supplement for offline preflight; create a higher revision after source drift.",
+    "Retain local-only LiteLLM model cost map and restricted loopback-port allowlist.",
+    "Keep candidate_limit=8 until semantic/holdout evidence supports a different depth."
+  ],
+  "limitations": [
+    "This audit proves repository state and local evidence bindings, not clinical superiority.",
+    "No external model/service or production deployment was exercised.",
+    "One preflight attempted a LiteLLM price-map fetch via an inherited proxy and failed; subsequent rerun forced the local map and removed proxy environment variables.",
+    "A v20 preflight previously attempted remote LiteLLM price-map retrieval through an inherited proxy; v22 forced local prices, removed proxy variables and rejected unregistered loopback destinations."
+  ],
+  "state_doc_hash_policy": "State document is intentionally excluded because it references the audit; all other evidence is hash-bound.",
+  "supersedes": {
+    "path": "docs/2026-12-02/pace-goal-audit-v10.json",
+    "sha256": "72d0771331643531b91467af236f930e9f323c289b442f713f952d70e7244438"
+  }
+}

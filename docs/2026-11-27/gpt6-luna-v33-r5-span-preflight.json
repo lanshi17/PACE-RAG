@@ -1,0 +1,52 @@
+{
+  "artifact": "gpt6-luna-v33-r5-span-preflight",
+  "status": "passed_no_requests",
+  "model": "gpt-6-luna:stable",
+  "cases_path": "benchmark/results/pace_research/paired_framework/20261127-v33-gpt6-span-context-preflight/cases.jsonl",
+  "cases_sha256": "33b409253f46890ee5d60e8c75da01b150284a11cd8e8e033142e48f54427445",
+  "dataset_path": "benchmark/qa/dataset/unified_62_seed42.json",
+  "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+  "question_ids": [
+    "PU-L1-001",
+    "PU-L1-013",
+    "PU-L1-015",
+    "PU-L1-018",
+    "PU-L1-019",
+    "PU-L1-020"
+  ],
+  "pace_prompt_version": "pace-v33-evidence-obligation-minimality",
+  "reme_prompt_version": "pace-v2",
+  "code_sha256": {
+    "benchmark/pace_research/paired_framework_run.py": "2d54a58d718df48c7b968ed4ca9ab03818848e1ebff8570715e560bd3f8e53fa",
+    "prenatal_rag/evidence/obligation_ledger.py": "8c4364b2fcb23ae0bab3d40d01762f5867bda17614e54cf630c57eb139ff40bb",
+    "benchmark/pace_research/alternate_paired_span_diagnostic.py": "d27aa42e921a87050bbfbf664877fc9b39c3062b67f49065013a89be92ad2da6",
+    "benchmark/pace_research/judge_span_refs.py": "3ae234619e7e8035c9f5dcdbba43d44af3930fdac00f2ba95dd04561ee55ae91"
+  },
+  "generation_messages_sha256": {
+    "PU-L1-001": {
+      "PACE": "7526c3e7510a9b1a9b2659cd760d27485612ba100a3db3813b1f264c9e9f3c92",
+      "ReMe": "d14f9b5062ecc36155a1a680988aef542ee7013a53cf7f9c2d08c9ae226a3311"
+    },
+    "PU-L1-013": {
+      "PACE": "052923c3384ca4e9c8398485c0e1229f44d5ca04ebb44781ac0972bb48ea3852",
+      "ReMe": "5e7e5e45d5dbcd0f2f4a977d15bc9a2f2d938b1d22da0711a39437e8ccdd1a25"
+    },
+    "PU-L1-015": {
+      "PACE": "4daba0bad898a06c84cafce1bb5989778217b296ffafc2d14ab4b2ea6dbe5ef9",
+      "ReMe": "661bb8031528ec9b3648bcac115ffdc611ede066185118f6dc82db61b5c97433"
+    },
+    "PU-L1-018": {
+      "PACE": "ef5f2e1ce5a3964e3c19e19b662df4247eb37e33da2ce0d3e270efbe05365118",
+      "ReMe": "9ee997217b065f8fedd2cffdacefceada86c54f4f138a46614ca8e83bb940799"
+    },
+    "PU-L1-019": {
+      "PACE": "f188e1979629e624d44392ced52972ebdc4eb783eca11b158916e44d2213d9c6",
+      "ReMe": "2556c402ad0dd6f311606b42b76be141fc8cdc5d0b451112abc641dd7de6864d"
+    },
+    "PU-L1-020": {
+      "PACE": "ab04b31a850fd29276e57e6b0bc9e3169dc1abb4f5e59b3164d5bc6635f83dd4",
+      "ReMe": "b77e2ea61572e4422705967a9ba2079c191e1d8dd3b55520c1a3a40807c5fd44"
+    }
+  },
+  "external_requests": 0
+}

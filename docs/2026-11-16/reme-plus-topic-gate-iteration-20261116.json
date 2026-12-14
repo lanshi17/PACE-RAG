@@ -1,0 +1,76 @@
+{
+  "artifact": "reme-plus-topic-gate-iteration-20261116",
+  "status": "implemented_offline_validated_answer_quality_not_reverified",
+  "changes": [
+    "differential supplemental candidates require a named lesion/topic term",
+    "generic questions remain ungated",
+    "off-topic Doppler/twin passages are excluded before packing",
+    "same-hit query provenance remains merged",
+    "differential answer contract checks discriminator, auxiliary morphology, overlap exceptions, and evidence-backed risk thresholds; the differential topic gate recognizes CPAM/CCAM and pulmonary sequestration/BPS aliases"
+  ],
+  "offline_gold_blind_audit": {
+    "artifact": "tmp/reme-plus-pipeline-offline-audit-20261116-v20.json",
+    "external_requests": 0,
+    "question_count": 50,
+    "mean_lexical_coverage_delta": 0.0018583333333332952,
+    "source_recall_delta": 0.010000000000000009,
+    "native_preservation_failure_count": 0,
+    "mean_added_fragments": 0.38,
+    "q024": {
+      "question_id": "PU-L3-024",
+      "native_count": 16,
+      "selected_count": 14,
+      "added_count": 3,
+      "read_repair_count": 0,
+      "facet_count": 1,
+      "uncovered_facets": 0,
+      "uncovered_facet_text": [],
+      "native_preserved": true,
+      "native_mean_lexical_coverage": 0.8091,
+      "reme_plus_mean_lexical_coverage": 0.8636400000000001,
+      "native_source_recall": 0.5,
+      "reme_plus_source_recall": 1.0,
+      "status": "complete",
+      "fingerprint": "e9a84b2cd8bb39660d5e2439add2555117228031c30c7f81382d1dda0c1529ad",
+      "differential_topic_gate_skipped": 20,
+      "supplemental_query_candidate_counts": {
+        "fetal echogenic chest mass CPAM type III pulmonary sequestration differential diagnosis distinguishing features blood supply Doppler morphology": 17,
+        "fetal echogenic chest mass CPAM type III pulmonary sequestration differential diagnosis overlap atypical features hybrid lesion exceptions": 18,
+        "fetal echogenic chest mass CPAM type III pulmonary sequestration differential diagnosis risk stratification CVR threshold hydrops serial follow-up": 17
+      }
+    },
+    "interpretation": "retrieval proxies only; no answer-level superiority claim",
+    "config": {
+      "search_limit": 8,
+      "max_candidates": 32,
+      "context_budget": 8192,
+      "rrf_k": 60,
+      "whole_question_weight": 0.5,
+      "read_repair_on_parts": true,
+      "max_read_repairs": 2,
+      "preserve_native": true,
+      "native_fragmentation": true,
+      "native_fragment_tokens": 900,
+      "native_budget_fraction": 0.7,
+      "supplemental_sources_per_query": 2,
+      "differential_topic_gate": true,
+      "coverage_repair": false,
+      "repair_min_score": 0.25,
+      "repair_margin": 0.1
+    },
+    "differential_topic_gate_skipped_count": 77
+  },
+  "validation": {
+    "targeted_tests": "passed",
+    "compileall": "passed",
+    "git_diff_check": "passed",
+    "answer_contract_regression": "passed for differential and generic questions",
+    "alias_topic_gate_regression": "passed"
+  },
+  "endpoint_evidence": {
+    "last_attempt": "TLS EndOfStream/SSLEOFError before HTTP response",
+    "retry_preflight": "rejected_budget_before_requests",
+    "answer_judge_scores_added": 0
+  },
+  "superiority_claim": false
+}

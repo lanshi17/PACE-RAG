@@ -1,0 +1,37 @@
+{
+  "artifact": "v19-alternate-paired-report",
+  "status": "completed_exploratory_not_formal",
+  "source_manifest": "benchmark/results/pace_research/alternate-paired/20261123-v19-gpt62sol-2q/manifest.json",
+  "model": "gpt-6.2-sol",
+  "pace_prompt_version": "pace-v19-dating-qualifier-priority",
+  "reme_prompt_version": "pace-v2",
+  "questions": 2,
+  "requests": 8,
+  "scored_pairs": 2,
+  "mean_pace_minus_reme": {
+    "faithfulness": 0.01,
+    "answer_relevance": 0.02,
+    "completeness": 0.46,
+    "answer_correctness": 0.15,
+    "four_axis_mean": 0.16
+  },
+  "paired_differences": {
+    "PU-L1-004": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.67,
+      "answer_correctness": 0.2,
+      "four_axis_mean": 0.2175
+    },
+    "PU-L1-008": {
+      "faithfulness": 0.02,
+      "answer_relevance": 0.04,
+      "completeness": 0.25,
+      "answer_correctness": 0.1,
+      "four_axis_mean": 0.1025
+    }
+  },
+  "interpretation": "v19 adds a task-specific priority for directly supported dating qualifiers. On the two-question diagnostic it improved all four axes over ReMe on both pairs, while retaining the v18 relevance gate. The sample is too small and uses the same alternate model for generation and judging; this is exploratory evidence only.",
+  "promotion_decision": "reject_formal_promotion_pending_registered_gpt5_protocol_full50_and_independent_holdout",
+  "mixing_policy": "never merge with GPT-5 formal scores or official price ledger"
+}

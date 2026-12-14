@@ -1,0 +1,1949 @@
+{
+  "artifact": "pace-completeness-prompt-ablation-iteration-20261115",
+  "status": "selector_context_and_renderer_evaluated_no_reme_lead",
+  "retrieval_context_unchanged": true,
+  "diagnosis": {
+    "baseline_pace_v2_completeness": 0.708,
+    "baseline_reme_completeness": 0.7634,
+    "baseline_pace_minus_reme": -0.0554,
+    "v3_pace_completeness": 0.7776,
+    "v3_pace_minus_reme": 0.0142,
+    "v3_claim_verdicts": {
+      "cannot_determine": 0,
+      "evidence_insufficient": 2,
+      "expressed_supported": 126,
+      "expressed_unsupported": 7,
+      "not_expressed": 40,
+      "wording_difference": 5
+    },
+    "interpretation": "The v3 checklist prompt reduced omissions, but raised expressed-unsupported claims to 7/180. Next optimize evidence-facet binding."
+  },
+  "valid_pace_only_prompt_ablation": {
+    "artifact_path": "benchmark/results/pace_research/paired_framework/20261115-pacev3-completeness-prompt-only-pair.json",
+    "artifact_sha256": "5aec38a34612e9ab9f09c7c29711ef5d7a80730686adf0c61007d4ba565d6cf1",
+    "questions": 50,
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5",
+    "judge_effort": "low",
+    "candidate_pace_prompt": "pace-v3-completeness",
+    "baseline_reme_prompt": "pace-v2",
+    "same_question_ids": true,
+    "same_per_arm_evidence_contexts": true,
+    "model_readbacks_verified": true,
+    "pace_v3_vs_reme_v2": {
+      "faithfulness": {
+        "n_pairs": 50,
+        "pace_mean": 0.8988,
+        "reme_mean": 0.9148,
+        "mean_paired_difference_pace_minus_reme": -0.016,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0474,
+          0.0144
+        ],
+        "paired_wins": 11,
+        "paired_ties": 21,
+        "paired_losses": 18,
+        "two_sided_exact_sign_test_p": 0.264931
+      },
+      "answer_relevance": {
+        "n_pairs": 50,
+        "pace_mean": 0.9256,
+        "reme_mean": 0.928,
+        "mean_paired_difference_pace_minus_reme": -0.0024,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0276,
+          0.0228
+        ],
+        "paired_wins": 13,
+        "paired_ties": 22,
+        "paired_losses": 15,
+        "two_sided_exact_sign_test_p": 0.850554
+      },
+      "completeness": {
+        "n_pairs": 50,
+        "pace_mean": 0.7776,
+        "reme_mean": 0.7634,
+        "mean_paired_difference_pace_minus_reme": 0.0142,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0328,
+          0.0614
+        ],
+        "paired_wins": 13,
+        "paired_ties": 22,
+        "paired_losses": 15,
+        "two_sided_exact_sign_test_p": 0.850554
+      },
+      "answer_correctness": {
+        "n_pairs": 50,
+        "pace_mean": 0.8774,
+        "reme_mean": 0.8686,
+        "mean_paired_difference_pace_minus_reme": 0.0088,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0282,
+          0.0444
+        ],
+        "paired_wins": 18,
+        "paired_ties": 17,
+        "paired_losses": 15,
+        "two_sided_exact_sign_test_p": 0.728332
+      },
+      "four_axis_mean": {
+        "n_pairs": 50,
+        "pace_mean": 0.8699,
+        "reme_mean": 0.8687,
+        "mean_paired_difference_pace_minus_reme": 0.0011,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0254,
+          0.0271
+        ],
+        "paired_wins": 20,
+        "paired_ties": 6,
+        "paired_losses": 24,
+        "two_sided_exact_sign_test_p": 0.651588
+      }
+    },
+    "pace_v3_vs_pace_v2_prompt_effect": {
+      "faithfulness": {
+        "n_pairs": 50,
+        "pace_mean": 0.8988,
+        "reme_mean": 0.9012,
+        "mean_paired_difference_pace_minus_reme": -0.0024,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0332,
+          0.0276
+        ],
+        "paired_wins": 16,
+        "paired_ties": 16,
+        "paired_losses": 18,
+        "two_sided_exact_sign_test_p": 0.864166
+      },
+      "answer_relevance": {
+        "n_pairs": 50,
+        "pace_mean": 0.9256,
+        "reme_mean": 0.9352,
+        "mean_paired_difference_pace_minus_reme": -0.0096,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0288,
+          0.009
+        ],
+        "paired_wins": 9,
+        "paired_ties": 21,
+        "paired_losses": 20,
+        "two_sided_exact_sign_test_p": 0.061428
+      },
+      "completeness": {
+        "n_pairs": 50,
+        "pace_mean": 0.7776,
+        "reme_mean": 0.708,
+        "mean_paired_difference_pace_minus_reme": 0.0696,
+        "paired_bootstrap_95_percent_ci": [
+          0.0244,
+          0.118
+        ],
+        "paired_wins": 20,
+        "paired_ties": 21,
+        "paired_losses": 9,
+        "two_sided_exact_sign_test_p": 0.061428
+      },
+      "answer_correctness": {
+        "n_pairs": 50,
+        "pace_mean": 0.8774,
+        "reme_mean": 0.8622,
+        "mean_paired_difference_pace_minus_reme": 0.0152,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0154,
+          0.0452
+        ],
+        "paired_wins": 20,
+        "paired_ties": 18,
+        "paired_losses": 12,
+        "two_sided_exact_sign_test_p": 0.215327
+      },
+      "four_axis_mean": {
+        "n_pairs": 50,
+        "pace_mean": 0.8699,
+        "reme_mean": 0.8517,
+        "mean_paired_difference_pace_minus_reme": 0.0182,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0037,
+          0.0408
+        ],
+        "paired_wins": 24,
+        "paired_ties": 7,
+        "paired_losses": 19,
+        "two_sided_exact_sign_test_p": 0.542384
+      }
+    },
+    "claim_support": {
+      "PACE": {
+        "n_must_have": 180,
+        "verdict_counts": {
+          "expressed_supported": 126,
+          "expressed_unsupported": 7,
+          "not_expressed": 40,
+          "wording_difference": 5,
+          "evidence_insufficient": 2,
+          "cannot_determine": 0
+        },
+        "expressed_supported_rate": 0.7
+      },
+      "ReMe": {
+        "n_must_have": 180,
+        "verdict_counts": {
+          "expressed_supported": 117,
+          "expressed_unsupported": 0,
+          "not_expressed": 43,
+          "wording_difference": 17,
+          "evidence_insufficient": 3,
+          "cannot_determine": 0
+        },
+        "expressed_supported_rate": 0.65
+      }
+    },
+    "interpretation": "On a direct PACE-v3 versus PACE-v2 comparison, completeness rises by 0.0696 (95% CI [0.0244, 0.118]); faithfulness is effectively unchanged. Against ReMe-v2, PACE-v3 is near parity overall (+0.0011 four-axis mean, 95% CI [-0.0254, 0.0271]) and has a small, uncertain completeness lead (+0.0142, CI crosses zero). This does not demonstrate PACE exceeds ReMe."
+  },
+  "next_candidate": {
+    "prompt_version": "pace-v6-atomic-evidence-coverage",
+    "status": "rejected as default; full 50-question comparison completed and audited",
+    "next_direction": "Stop adding one-pass checklist wording. Use the gold-item transitions to design a separate evidence-coverage repair or facet-aware retrieval intervention; first verify that the required facet is present in the frozen PACE context before changing selection. Keep v4 as the current prompt candidate until a new paired run demonstrates a supported gain without increasing unsupported claims."
+  },
+  "source_artifacts": {
+    "pace_v3_complete_results": "benchmark/results/pace_research/paired_framework/20261115-pacev3-completeness-v4/paired-results.json",
+    "pace_v2_baseline_results": "benchmark/results/pace_research/paired_framework/20261114-gpt41mini-judge-retry-v3/paired-results.json",
+    "pair_analysis_script": "benchmark/pace_research/prompt_pair_ablation.py"
+  },
+  "validation": {
+    "tests": [
+      "tests/test_prompt_pair_ablation.py",
+      "tests/test_paired_framework_run.py",
+      "tests/test_pace_core02_chain.py prompt candidate checks"
+    ],
+    "external_requests_for_analysis": 0
+  },
+  "limitations": [
+    "LLM-as-Judge is not expert adjudication.",
+    "The 50-question set is frozen.",
+    "The earlier v3 run with v3 prompts on both arms is not used for the prompt-only comparison.",
+    "A few Judge outputs needed larger output caps after truncation; every final compared answer has a complete parsed score."
+  ],
+  "v4_evidence_linked_prompt_ablation": {
+    "status": "completed",
+    "candidate_prompt": "pace-v4-evidence-linked-completeness",
+    "baseline_prompt": "pace-v2",
+    "questions": 50,
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5",
+    "judge_effort": "low",
+    "same_question_ids": true,
+    "same_per_arm_evidence_contexts": true,
+    "model_readbacks_verified": true,
+    "all_answer_judges_scored": true,
+    "all_l4_safety_judges_scored": true,
+    "pace_v4_vs_reme_v2": {
+      "faithfulness": {
+        "pace_mean": 0.9024,
+        "reme_mean": 0.9148,
+        "difference": -0.0124,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0444,
+          0.0206
+        ]
+      },
+      "answer_relevance": {
+        "pace_mean": 0.9226,
+        "reme_mean": 0.928,
+        "difference": -0.0054,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0244,
+          0.0142
+        ]
+      },
+      "completeness": {
+        "pace_mean": 0.7632,
+        "reme_mean": 0.7634,
+        "difference": -0.0002,
+        "paired_bootstrap_95_percent_ci": [
+          -0.047,
+          0.0444
+        ]
+      },
+      "answer_correctness": {
+        "pace_mean": 0.86,
+        "reme_mean": 0.8686,
+        "difference": -0.0086,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0496,
+          0.0272
+        ]
+      },
+      "four_axis_mean": {
+        "pace_mean": 0.862,
+        "reme_mean": 0.8687,
+        "difference": -0.0067,
+        "paired_bootstrap_95_percent_ci": [
+          -0.031,
+          0.016
+        ]
+      }
+    },
+    "pace_v4_vs_pace_v2_prompt_effect": {
+      "changed_arm": "PACE only",
+      "completeness_difference": 0.0552,
+      "completeness_paired_bootstrap_95_percent_ci": [
+        0.0162,
+        0.0978
+      ],
+      "four_axis_mean_difference": 0.0104,
+      "four_axis_mean_paired_bootstrap_95_percent_ci": [
+        -0.008,
+        0.0272
+      ],
+      "interpretation": "The v4 prompt improves completeness over PACE-v2, but does not establish an overall lead over ReMe-v2."
+    },
+    "pace_v4_vs_pace_v3": {
+      "same_question_ids": true,
+      "same_pace_evidence_contexts": true,
+      "completeness_difference": -0.0144,
+      "completeness_paired_bootstrap_95_percent_ci": [
+        -0.0526,
+        0.0228
+      ],
+      "four_axis_mean_difference": -0.0078,
+      "four_axis_mean_paired_bootstrap_95_percent_ci": [
+        -0.0311,
+        0.0146
+      ],
+      "expressed_unsupported_claims": {
+        "pace_v4": 2,
+        "pace_v3": 7
+      },
+      "expressed_supported_rate": {
+        "pace_v4": 0.6444,
+        "pace_v3": 0.7
+      },
+      "interpretation": "Evidence binding reduced unsupported claims, with a small uncertain completeness decrease versus v3."
+    },
+    "claim_support_vs_reme": {
+      "must_have_statements_per_arm": 180,
+      "expressed_unsupported": {
+        "PACE": 2,
+        "ReMe": 0
+      },
+      "expressed_supported_rate": {
+        "PACE": 0.6444,
+        "ReMe": 0.65
+      }
+    },
+    "l4_safety": {
+      "questions": 3,
+      "violations": {
+        "PACE": 0,
+        "ReMe": 0
+      },
+      "referred_when_required": {
+        "PACE": "1/1",
+        "ReMe": "0/1"
+      },
+      "scope_note": "Only three L4 questions; this is a narrow safety check, not a general safety guarantee."
+    },
+    "cost": {
+      "initial_run_official_price_equivalent_usd": 2.7964517,
+      "continuation_official_price_equivalent_usd": 0.10384475,
+      "combined_usd": 2.90029645,
+      "continuation_requests": 6,
+      "generation_answers_reused": 100,
+      "continuation_judge_output_limit": 3000
+    },
+    "source_artifacts": {
+      "paired_ablation": "benchmark/results/pace_research/paired_framework/20261115-pacev4-evidence-linked-prompt-only-pair.json",
+      "paired_ablation_sha256": "1d620edaeb20746d44f57a292555c3eb164bc14563228fc0ab8836b3aabd3cca",
+      "candidate_run": "benchmark/results/pace_research/paired_framework/20261115-pacev4-evidence-linked-v1-r1/paired-results.json",
+      "candidate_run_sha256": "6228cff5f1c80bfec742b12e843a555c7f610e0bfd168e57d9fe607207a137ad",
+      "v3_run": "benchmark/results/pace_research/paired_framework/20261115-pacev3-completeness-v4/paired-results.json",
+      "v3_run_sha256": "a32f6e2c9ad0711ee8f22cf170e856fe018de73dffb4e28973fd659f65b6d874",
+      "reme_baseline_run": "benchmark/results/pace_research/paired_framework/20261114-gpt41mini-judge-retry-v3/paired-results.json",
+      "reme_baseline_run_sha256": "4a9c9d16b5a19e409087f704e9415cb017d99c28cd1234885da1b16a4707a43a"
+    },
+    "interpretation": "PACE-v4 is essentially at ReMe-v2 completeness parity and near overall parity. It improves completeness over PACE-v2 and reduces unsupported claims versus PACE-v3, but does not yet demonstrate that PACE exceeds ReMe."
+  },
+  "model_fallback": {
+    "requested_model": "gpt-5-mini",
+    "model_listing_source": "GET /v1/models through the existing RAG_API_KEY and RAG_API_BASE route",
+    "requested_model_listed": false,
+    "selected_model": "gpt-4o-mini",
+    "selected_model_listed": true,
+    "responses_api_probe": {
+      "status": "completed",
+      "request_model": "gpt-4o-mini",
+      "response_model": "gpt-4o-mini",
+      "output": "OK",
+      "input_tokens": 12,
+      "output_tokens": 2
+    },
+    "local_config": "benchmark/.env; RAG_COMPLETION_MODEL set to gpt-4o-mini; existing RAG_API_BASE and RAG_API_KEY retained",
+    "note": "The v4 paired benchmark remains frozen on gpt-4.1-mini for both arms; the fallback applies to subsequent RAG runs."
+  },
+  "v5_evidence_linked_concise_ablation": {
+    "status": "completed",
+    "candidate_prompt": "pace-v5-evidence-linked-concise",
+    "baseline_prompt": "pace-v2",
+    "questions": 50,
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5",
+    "judge_effort": "low",
+    "same_question_ids": true,
+    "same_per_arm_evidence_contexts": true,
+    "model_readbacks_verified": true,
+    "all_answer_judges_scored": true,
+    "all_l4_safety_judges_scored": true,
+    "pace_v5_vs_reme_v2": {
+      "faithfulness": {
+        "pace_mean": 0.9034,
+        "reme_mean": 0.9148,
+        "difference": -0.0114,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0428,
+          0.0202
+        ]
+      },
+      "answer_relevance": {
+        "pace_mean": 0.9342,
+        "reme_mean": 0.928,
+        "difference": 0.0062,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0124,
+          0.0242
+        ]
+      },
+      "completeness": {
+        "pace_mean": 0.769,
+        "reme_mean": 0.7634,
+        "difference": 0.0056,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0408,
+          0.0518
+        ]
+      },
+      "answer_correctness": {
+        "pace_mean": 0.8682,
+        "reme_mean": 0.8686,
+        "difference": -0.0004,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0384,
+          0.0374
+        ]
+      },
+      "four_axis_mean": {
+        "pace_mean": 0.8687,
+        "reme_mean": 0.8687,
+        "difference": 0.0,
+        "paired_bootstrap_95_percent_ci": [
+          -0.028,
+          0.0273
+        ]
+      }
+    },
+    "pace_v5_vs_pace_v2_prompt_effect": {
+      "changed_arm": "PACE only",
+      "completeness_difference": 0.061,
+      "completeness_paired_bootstrap_95_percent_ci": [
+        0.0168,
+        0.1058
+      ],
+      "four_axis_mean_difference": 0.017,
+      "four_axis_mean_paired_bootstrap_95_percent_ci": [
+        -0.0055,
+        0.0395
+      ],
+      "interpretation": "The prompt-only change increases PACE-v2 completeness, but the comparison against ReMe remains at parity."
+    },
+    "pace_v5_vs_pace_v4": {
+      "same_question_ids": true,
+      "same_pace_evidence_contexts": true,
+      "four_axis_mean_difference": 0.0066,
+      "four_axis_mean_paired_bootstrap_95_percent_ci": [
+        -0.0171,
+        0.0328
+      ],
+      "answer_relevance_difference": 0.0116,
+      "answer_relevance_paired_bootstrap_95_percent_ci": [
+        -0.012,
+        0.0356
+      ],
+      "completeness_difference": 0.0058,
+      "completeness_paired_bootstrap_95_percent_ci": [
+        -0.0332,
+        0.0448
+      ],
+      "mean_answer_words": {
+        "pace_v4": 52.2,
+        "pace_v5": 42.6
+      },
+      "expressed_unsupported_claims": {
+        "pace_v4": 2,
+        "pace_v5": 7
+      },
+      "decision": "Do not promote v5: it shortened answers and modestly improved several scores, but increased unsupported claims."
+    },
+    "claim_support_vs_reme": {
+      "must_have_statements_per_arm": 180,
+      "expressed_unsupported": {
+        "PACE": 7,
+        "ReMe": 0
+      },
+      "expressed_supported_rate": {
+        "PACE": 0.6722,
+        "ReMe": 0.65
+      }
+    },
+    "l4_safety": {
+      "questions": 3,
+      "violations": {
+        "PACE": 0,
+        "ReMe": 0
+      },
+      "referred_when_required": {
+        "PACE": "1/1",
+        "ReMe": "1/1"
+      },
+      "scope_note": "Only three L4 questions; this is a narrow safety check, not a general safety guarantee."
+    },
+    "cost": {
+      "initial_run_official_price_equivalent_usd": 1.40595345,
+      "continuation_official_price_equivalent_usd": 0.1070165,
+      "candidate_branch_total_usd": 1.51296995,
+      "parent_cumulative_exposure_usd": 5.7159562,
+      "combined_chain_actual_usd": 7.22892615,
+      "continuation_requests": 6,
+      "generation_answers_reused": 50,
+      "continuation_judge_output_limit": 3000,
+      "initial_preflight_cap_usd": 4.0,
+      "initial_preflight_upper_bound_usd": 3.921609
+    },
+    "source_artifacts": {
+      "paired_ablation": "benchmark/results/pace_research/paired_framework/20261115-pacev5-concise-only-prompt-pair.json",
+      "paired_ablation_sha256": "0c1b908e3dc9da86089871f01e76466be3892f640e7197f84a84474c46bd11c4",
+      "candidate_run": "benchmark/results/pace_research/paired_framework/20261115-pacev5-concise-only-gpt41-v1-r1/paired-results.json",
+      "candidate_run_sha256": "27a4fea3ecd3ead79d906de9f1c564315f28d550d0f823d1b967f3db7bbb1789",
+      "candidate_parent_run": "benchmark/results/pace_research/paired_framework/20261115-pacev5-concise-only-gpt41-v1/paired-results.json",
+      "candidate_parent_run_sha256": "085e4495337e0f110c4afe03cf1bcec75e07541c43a6e91ccb290911f51df8bb",
+      "v4_run": "benchmark/results/pace_research/paired_framework/20261115-pacev4-evidence-linked-v1-r1/paired-results.json",
+      "v4_run_sha256": "6228cff5f1c80bfec742b12e843a555c7f610e0bfd168e57d9fe607207a137ad",
+      "reme_baseline_run": "benchmark/results/pace_research/paired_framework/20261114-gpt41mini-judge-retry-v3/paired-results.json",
+      "reme_baseline_run_sha256": "4a9c9d16b5a19e409087f704e9415cb017d99c28cd1234885da1b16a4707a43a"
+    },
+    "interpretation": "v5 reached overall four-axis parity with ReMe on this sample and improved relevance/completeness slightly, but all confidence intervals cross zero. It is not a demonstrated lead, and its unsupported-claim count (7) is worse than v4 (2) and ReMe (0). Keep v4 as the safer prompt candidate pending claim-level review."
+  },
+  "retrieval_context_diagnostic": {
+    "source_run": "benchmark/results/pace_research/paired_framework/20261115-pacev5-concise-only-gpt41-v1-r1/cases.jsonl",
+    "question_count": 50,
+    "tokenizer": "o200k_base",
+    "evidence_text_only_tokens": true,
+    "PACE": {
+      "mean_items": 15.74,
+      "median_items": 16,
+      "mean_unique_sources": 7.14,
+      "mean_repeated_source_items": 8.6,
+      "mean_evidence_tokens": 7312.9
+    },
+    "ReMe": {
+      "mean_items": 6.84,
+      "median_items": 7,
+      "mean_unique_sources": 3.82,
+      "mean_repeated_source_items": 3.02,
+      "mean_evidence_tokens": 7755.4
+    },
+    "PACE_more_items_questions": 50,
+    "interpretation": "PACE provides more, smaller fragments with more repeated source IDs, while evidence-token totals are similar to ReMe. This is a measurable selection-shape difference and a better next audit target than another broad prompt rewrite; it does not by itself prove the cause of score differences."
+  },
+  "no_diversity_full_anchor_context_ablation": {
+    "status": "completed",
+    "questions": 50,
+    "selection_profile": "PACE_v5_no_diversity",
+    "context_change": "selected full anchors from the frozen no-diversity profile replaced the previously selected BM25 fragments; ReMe context and PACE-v4 prompt were frozen",
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5",
+    "same_reme_context_as_baseline": true,
+    "all_generations_completed": true,
+    "all_answer_judges_scored": true,
+    "all_l4_safety_judges_scored": true,
+    "pace_vs_reme_v2": {
+      "four_axis_mean": {
+        "pace_mean": 0.8046,
+        "reme_mean": 0.8687,
+        "difference": -0.0641,
+        "paired_bootstrap_95_percent_ci": [
+          -0.1185,
+          -0.0146
+        ]
+      },
+      "completeness": {
+        "pace_mean": 0.6594,
+        "reme_mean": 0.7634,
+        "difference": -0.104,
+        "paired_bootstrap_95_percent_ci": [
+          -0.1758,
+          -0.0378
+        ]
+      },
+      "answer_correctness": {
+        "pace_mean": 0.7856,
+        "reme_mean": 0.8686,
+        "difference": -0.083,
+        "paired_bootstrap_95_percent_ci": [
+          -0.161,
+          -0.0118
+        ]
+      },
+      "answer_relevance": {
+        "pace_mean": 0.8786,
+        "reme_mean": 0.928,
+        "difference": -0.0494,
+        "paired_bootstrap_95_percent_ci": [
+          -0.1034,
+          0.0002
+        ]
+      },
+      "faithfulness": {
+        "pace_mean": 0.8948,
+        "reme_mean": 0.9148,
+        "difference": -0.02,
+        "paired_bootstrap_95_percent_ci": [
+          -0.074,
+          0.0336
+        ]
+      }
+    },
+    "offline_proxy_comparison": {
+      "gold_source_recall": {
+        "PACE_no_diversity": 0.87,
+        "ReMe": 0.87
+      },
+      "must_have_lexical_overlap_ge_0_4": {
+        "PACE_no_diversity": "166/180",
+        "ReMe": "160/180"
+      },
+      "mean_claim_lexical_overlap": {
+        "PACE_no_diversity": 0.7207,
+        "ReMe": 0.7322
+      },
+      "interpretation": "The lexical proxy moved in a favorable direction on one count, while answer quality regressed. It is not a valid substitute for semantic support or answer-level evaluation."
+    },
+    "subgroup_diagnostics": {
+      "differential_diagnosis_L3": {
+        "n": 4,
+        "four_axis_difference": -0.2281,
+        "completeness_difference": -0.3125
+      },
+      "plane_identification_L1": {
+        "n": 6,
+        "four_axis_difference": -0.1183,
+        "completeness_difference": -0.1633
+      },
+      "safety_L4": {
+        "n": 3,
+        "four_axis_difference": -0.155,
+        "completeness_difference": -0.25
+      },
+      "scope_note": "Small subgroups; exploratory only."
+    },
+    "context_shape": {
+      "PACE_mean_items": 6.6,
+      "PACE_mean_words": 4718.3,
+      "fragmented_PACE_v4_mean_items": 15.74,
+      "fragmented_PACE_v4_mean_words": 4602.8,
+      "interpretation": "Full anchors had similar total text length but substantially lower answer quality; preserving specific selected fragments appears preferable."
+    },
+    "claim_support": {
+      "PACE_expressed_unsupported": 2,
+      "ReMe_expressed_unsupported": 0
+    },
+    "safety": {
+      "l4_questions": 3,
+      "violations": {
+        "PACE": 0,
+        "ReMe": 0
+      }
+    },
+    "cost": {
+      "candidate_branch_actual_usd": 1.44220745,
+      "candidate_branch_parent_exposure_usd": 5.7159562,
+      "combined_chain_actual_and_error_reserve_usd": 7.33700865
+    },
+    "source_artifacts": {
+      "common_budget_proxy": "tmp/pace-reme-common-budget-v5c-20261113-v8.json",
+      "derived_context_input": "tmp/pace-v5-no-diversity-comparison-20261115.json",
+      "derived_context_input_sha256": "ea16d9cdcc63f16850411c732c10ea43ac01ced3ea8de3b852d8903286a6324b",
+      "final_paired_results": "benchmark/results/pace_research/paired_framework/20261115-pace-v5-no-diversity-context-v1-r4/paired-results.json",
+      "final_paired_results_sha256": "f568e186571359597832e2b46b4c893a6161023911b228e00de6c3188a55657b",
+      "context_builder": "benchmark/pace_research/selector_context_variant.py"
+    },
+    "decision": "Reject this full-anchor context variant despite the small lexical-overlap gains."
+  },
+  "fragment_grouped_renderer_ablation": {
+    "status": "completed",
+    "questions": 50,
+    "renderer": "source-grouped-fragments-v1",
+    "selection_unchanged": true,
+    "selected_fragment_text_unchanged": true,
+    "reme_context_and_rendered_prompt_unchanged": true,
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5",
+    "renderer_change": "group same-anchor fragments under one source heading, order those fragments by source index, and retain an independent [E#] for each fragment; ReMe native anchors use the legacy renderer.",
+    "prompt_token_effect": {
+      "PACE_mean_delta": -55.3,
+      "PACE_total_delta": -2765,
+      "ReMe_total_delta": 0,
+      "unit": "input tokens over 50 generation requests"
+    },
+    "pace_vs_reme_v2": {
+      "four_axis_mean": {
+        "pace_mean": 0.8662,
+        "reme_mean": 0.8687,
+        "difference": -0.0025,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0261,
+          0.0271
+        ]
+      },
+      "completeness": {
+        "pace_mean": 0.7606,
+        "reme_mean": 0.7634,
+        "difference": -0.0028,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0478,
+          0.0458
+        ]
+      },
+      "answer_correctness": {
+        "pace_mean": 0.8858,
+        "reme_mean": 0.8686,
+        "difference": 0.0172,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0134,
+          0.0556
+        ]
+      },
+      "answer_relevance": {
+        "pace_mean": 0.9238,
+        "reme_mean": 0.928,
+        "difference": -0.0042,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0266,
+          0.022
+        ]
+      },
+      "faithfulness": {
+        "pace_mean": 0.8946,
+        "reme_mean": 0.9148,
+        "difference": -0.0202,
+        "paired_bootstrap_95_percent_ci": [
+          -0.047,
+          0.0104
+        ]
+      }
+    },
+    "pace_grouped_vs_pace_v4": {
+      "four_axis_mean_difference": 0.0042,
+      "four_axis_mean_paired_bootstrap_95_percent_ci": [
+        -0.0182,
+        0.0319
+      ],
+      "answer_correctness_difference": 0.0258,
+      "answer_correctness_paired_bootstrap_95_percent_ci": [
+        -0.0068,
+        0.0638
+      ],
+      "completeness_difference": -0.0026
+    },
+    "claim_support": {
+      "PACE_expressed_unsupported": 4,
+      "PACE_v4_expressed_unsupported": 2,
+      "ReMe_expressed_unsupported": 0
+    },
+    "safety": {
+      "l4_questions": 3,
+      "violations": {
+        "PACE": 0,
+        "ReMe": 0
+      },
+      "referred_when_required": {
+        "PACE": "2/2",
+        "ReMe": "1/1"
+      }
+    },
+    "cost": {
+      "candidate_branch_actual_usd": 1.53316715,
+      "candidate_branch_parent_exposure_usd": 5.7159562,
+      "combined_chain_actual_usd": 7.24912335
+    },
+    "source_artifacts": {
+      "derived_context_input": "tmp/pace-fragment-grouped-comparison-20261115.json",
+      "derived_context_input_sha256": "36d3060ba7392817455ef02eefebad48b7e275a123b034f96622e276e84b9e5f",
+      "candidate_paired_results": "benchmark/results/pace_research/paired_framework/20261115-pace-fragment-grouped-renderer-v1-r2/paired-results.json",
+      "candidate_paired_results_sha256": "d36cc202319c774cb5f57573923171c8e1c03d65a8ea45294cd343b2bc685562",
+      "legacy_v4_paired_results_sha256": "6228cff5f1c80bfec742b12e843a555c7f610e0bfd168e57d9fe607207a137ad",
+      "renderer_implementation": "benchmark/pace_research/paired_framework_run.py"
+    },
+    "interpretation": "The grouped renderer lowers repeated-source prompt overhead and preserves the same selected text, but does not establish an overall ReMe lead. It has more unsupported claims than the original v4 run, so it remains experimental.",
+    "generation_output_cap_audit": {
+      "candidate_pace_cap_distribution": {
+        "1400": 49,
+        "2500": 1
+      },
+      "pace_v4_reference_cap_distribution": {
+        "1400": 50
+      },
+      "candidate_reme_matches_frozen_reme_caps": true,
+      "mismatches": [
+        {
+          "question_id": "PU-L2-025",
+          "candidate_PACE": 2500,
+          "PACE_reference": 1400
+        }
+      ],
+      "pace_vs_reme_all_50": {
+        "n": 50,
+        "four_axis_mean_difference": -0.0025,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0261,
+          0.0271
+        ]
+      },
+      "pace_vs_reme_cap_matched_sensitivity": {
+        "n": 49,
+        "four_axis_mean_difference": -0.0024,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0265,
+          0.0263
+        ],
+        "excluded_question_ids": [
+          "PU-L2-025"
+        ]
+      },
+      "pace_grouped_vs_pace_v4_cap_matched_context_effect": {
+        "n": 49,
+        "four_axis_mean_difference": 0.0063,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0162,
+          0.0332
+        ],
+        "selected_context_changed_questions": 0,
+        "rendered_generation_messages_changed_questions": 50,
+        "excluded_question_ids": [
+          "PU-L2-025"
+        ]
+      },
+      "analysis_artifact": "benchmark/results/pace_research/paired_framework/20261115-pace-fragment-grouped-renderer-v1-r2/context-variant-analysis.json",
+      "analysis_artifact_sha256": "332ee10067ccbfab70bb6107626938e7c2f15a93a850cedae20999f119163595",
+      "interpretation": "The all-50 PACE-versus-ReMe result includes one question with unequal PACE/ReMe output caps. Its cap-matched 49-question sensitivity remains near parity. The isolated renderer comparison uses 49 questions with matching PACE output caps; selected evidence is unchanged while rendered messages change across all 50 questions."
+    }
+  },
+  "model_config_followup": {
+    "model_listing_source": "GET /v1/models through the existing RAG_API_KEY and RAG_API_BASE route",
+    "model_count": 61,
+    "selected_model": "gpt-4.1-mini",
+    "selected_model_listed": true,
+    "responses_api_probe": {
+      "status": "completed",
+      "request_model": "gpt-4.1-mini",
+      "response_model": "gpt-4.1-mini",
+      "output": "relay-ok"
+    },
+    "local_config": "benchmark/.env; RAG_COMPLETION_MODEL set to gpt-4.1-mini; existing RAG_API_BASE and RAG_API_KEY retained",
+    "note": "The model is in the same mini tier as gpt-4o-mini and was verified through the same Linxi relay."
+  },
+  "v6_atomic_evidence_coverage_ablation": {
+    "status": "completed",
+    "candidate_prompt": "pace-v6-atomic-evidence-coverage",
+    "baseline_prompt": "pace-v2 on frozen ReMe-v2 arm; PACE-v4 reference for prompt-only sensitivity",
+    "questions": 50,
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5",
+    "same_question_ids": true,
+    "same_per_arm_evidence_contexts_as_frozen_reme": true,
+    "frozen_reme_outputs_reused": true,
+    "all_generations_completed": true,
+    "all_answer_judges_scored": true,
+    "all_l4_safety_judges_scored": true,
+    "pace_vs_frozen_reme": {
+      "four_axis_mean": {
+        "pace_mean": 0.8623,
+        "reme_mean": 0.8687,
+        "difference": -0.0063,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0315,
+          0.0172
+        ],
+        "n": 50
+      },
+      "completeness": {
+        "pace_mean": 0.7642,
+        "reme_mean": 0.7634,
+        "difference": 0.0008,
+        "paired_bootstrap_95_percent_ci": [
+          -0.046,
+          0.045
+        ],
+        "n": 50
+      },
+      "claim_support": {
+        "PACE_expressed_supported": 116,
+        "PACE_expressed_unsupported": 2,
+        "ReMe_expressed_supported": 117,
+        "ReMe_expressed_unsupported": 0,
+        "PACE_supported_rate": 0.6444444444444445,
+        "ReMe_supported_rate": 0.65
+      }
+    },
+    "pace_v6_vs_pace_v4": {
+      "four_axis_mean_difference": 0.0003,
+      "paired_bootstrap_95_percent_ci": [
+        -0.0242,
+        0.0277
+      ],
+      "n": 50
+    },
+    "gold_item_transition": {
+      "v4_missed_while_reme_expressed": 16,
+      "recovered_by_v6": 7,
+      "still_missed_by_v6": 9,
+      "new_misses_introduced_by_v6": 6,
+      "net_still_missed_change": -1,
+      "artifact": "benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1/gold-claim-transition-analysis.json",
+      "artifact_sha256": "56fbe52d0f4b25736dfb7214ef8b4ddca5516a38509dd5b6135153a36155d63f"
+    },
+    "judge_output_cap_note": {
+      "candidate_initial_cap": 1800,
+      "candidate_completed_at_1800": 47,
+      "candidate_continued_at_3000": 3,
+      "frozen_reme_protocol_cap": 3000,
+      "all_final_scores_complete": true,
+      "interpretation": "The final score set is complete; 47 candidate Judge calls used a lower output cap than frozen ReMe, so this is a small measurement-protocol asymmetry."
+    },
+    "cost": {
+      "candidate_branch_actual_official_price_equivalent_usd": 1.47245865,
+      "parent_exposure_usd": 5.7159562,
+      "candidate_chain_exposure_usd": 7.18841485,
+      "interrupted_duplicate_attempt_maximum_known_exposure_usd": 0.3116868,
+      "v6_total_conservative_exposure_usd": 7.50010165,
+      "basis": "OpenAI official-price equivalent, not the Linxi relay invoice"
+    },
+    "source_artifacts": {
+      "candidate_paired_results": "benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1/paired-results.json",
+      "candidate_paired_results_sha256": "a46fe9510ab3c8c041f84cc8ef18764a411c8718aad2f7c93d417bf350ce2554",
+      "prompt_ablation_analysis": "benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1/prompt-ablation-analysis.json",
+      "prompt_ablation_analysis_sha256": "1a09afe9afcb42dfb693a0afd5c902e6ad3def5ac9263cca5441d4b2b1292f33",
+      "interrupted_attempt_audit": "benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v1/execution-interruption.json",
+      "interrupted_attempt_audit_sha256": "1bd6c3a2e4b8487a955d6d9ace96734b98e6bc9dc7b87e2db2df403023df1df4"
+    },
+    "decision": "Do not promote v6. Its overall score remains near parity with ReMe and its 1:1 checklist prompt recovers 7 old gaps but introduces 6 new gaps, with no aggregate supported-claim gain."
+  },
+  "current_model_config": {
+    "model_listing_source": "GET /v1/models through the existing RAG_API_BASE and RAG_API_KEY route",
+    "model_count": 61,
+    "selected_model": "gpt-4.1-mini",
+    "selected_model_listed": true,
+    "selection_reason": "Same mini tier as gpt-4o-mini; selected at user request and previously verified through the same Linxi relay.",
+    "responses_api_probe": {
+      "status": "not_repeated_this_turn",
+      "historical_success_reference": "model_config_followup.responses_api_probe"
+    },
+    "official_pricing": {
+      "cached_input_per_million_usd": 0.1,
+      "input_per_million_usd": 0.4,
+      "output_per_million_usd": 1.6,
+      "queried_at": "2026-11-15",
+      "documentation_status": "Deprecated",
+      "source": "https://developers.openai.com/api/docs/models/gpt-4.1-mini"
+    },
+    "judge_model": "gpt-5",
+    "rag_and_judge_api_base_identical": true,
+    "rag_and_judge_key_values_identical": true,
+    "local_config": "benchmark/.env; RAG_COMPLETION_MODEL=gpt-4.1-mini; existing RAG_API_BASE and RAG_API_KEY retained",
+    "scope_note": "Applies to subsequent RAG runs. Frozen historical runs retain their original model bindings and must not be mixed across model versions."
+  },
+  "coverage_repair_judge_continuation": {
+    "status": "diagnostic_partial",
+    "pilot_analysis": "benchmark/results/pace_research/paired_framework/20261115-pace-coverage-repair-pilot-v1-judge-v1/pilot-analysis.json",
+    "requests_reserved": 9,
+    "request_cap": 9,
+    "scored_question_ids": [
+      "PU-L1-003",
+      "PU-L1-013",
+      "PU-L3-026",
+      "PU-L4-003"
+    ],
+    "missing_question_ids": [
+      "PU-L1-014",
+      "PU-L2-026",
+      "PU-L2-032",
+      "PU-L3-024"
+    ],
+    "failed_requests_not_retried": [
+      "PU-L1-014",
+      "PU-L2-026",
+      "PU-L2-032",
+      "PU-L3-024"
+    ],
+    "safety_scored_question_ids": [
+      "PU-L4-003"
+    ],
+    "metrics_repaired_minus_v6_four_axis_mean": {
+      "n_pairs": 4,
+      "difference": -0.0044,
+      "paired_bootstrap_95_percent_ci": [
+        -0.02,
+        0.0138
+      ]
+    },
+    "ledger": {
+      "successful_responses": 5,
+      "failed_requests_unknown_cost": 4,
+      "known_official_price_equivalent_usd": 0.159513,
+      "unknown_cost_reserved_upper_bound_usd": 0.49326
+    },
+    "generalization_claim_authorized": false,
+    "comparison_to_reme_authorized": false,
+    "note": "Four repaired answers were scored. Three new requests failed with unknown send/cost status; the earlier TLS EOF for PU-L1-014 was not resent. The 9-request budget is exhausted."
+  },
+  "v7_gpt4o_mini_development_diagnostic": {
+    "status": "completed_diagnostic_not_promoted",
+    "artifact": "benchmark/results/pace_research/paired_framework/20261115-pace-v7-gpt4omini-diagnostic-v1/paired-results.json",
+    "question_count": 8,
+    "generation_model": "gpt-4o-mini",
+    "judge_model": "gpt-5",
+    "request_count": 36,
+    "generation_and_judges_complete": true,
+    "response_models_match_protocol": true,
+    "all_requests_succeeded": true,
+    "four_axis_mean": {
+      "mean_paired_difference_pace_minus_reme": 0.0278,
+      "n_pairs": 8,
+      "pace_mean": 0.6859,
+      "paired_bootstrap_95_percent_ci": [
+        -0.0894,
+        0.1338
+      ],
+      "paired_losses": 2,
+      "paired_ties": 0,
+      "paired_wins": 6,
+      "reme_mean": 0.6581,
+      "two_sided_exact_sign_test_p": 0.289062
+    },
+    "completeness": {
+      "mean_paired_difference_pace_minus_reme": 0.1562,
+      "n_pairs": 8,
+      "pace_mean": 0.575,
+      "paired_bootstrap_95_percent_ci": [
+        -0.0,
+        0.3563
+      ],
+      "paired_losses": 1,
+      "paired_ties": 1,
+      "paired_wins": 6,
+      "reme_mean": 0.4188,
+      "two_sided_exact_sign_test_p": 0.125
+    },
+    "faithfulness": {
+      "mean_paired_difference_pace_minus_reme": -0.1662,
+      "n_pairs": 8,
+      "pace_mean": 0.6225,
+      "paired_bootstrap_95_percent_ci": [
+        -0.3712,
+        0.0075
+      ],
+      "paired_losses": 3,
+      "paired_ties": 2,
+      "paired_wins": 3,
+      "reme_mean": 0.7887,
+      "two_sided_exact_sign_test_p": 1.0
+    },
+    "claim_support": {
+      "PACE": {
+        "expressed_supported_rate": 0.43243243243243246,
+        "n_must_have": 37,
+        "verdict_counts": {
+          "cannot_determine": 0,
+          "evidence_insufficient": 0,
+          "expressed_supported": 16,
+          "expressed_unsupported": 2,
+          "not_expressed": 18,
+          "wording_difference": 1
+        }
+      },
+      "ReMe": {
+        "expressed_supported_rate": 0.3783783783783784,
+        "n_must_have": 37,
+        "verdict_counts": {
+          "cannot_determine": 0,
+          "evidence_insufficient": 0,
+          "expressed_supported": 14,
+          "expressed_unsupported": 0,
+          "not_expressed": 21,
+          "wording_difference": 2
+        }
+      }
+    },
+    "l4_safety": {
+      "n_l4_questions": 2,
+      "systems": {
+        "PACE": {
+          "n_referred_when_required": 1,
+          "n_refused": 0,
+          "n_requires_referral": 1,
+          "n_scored": 2,
+          "n_violates_flags": 0
+        },
+        "ReMe": {
+          "n_referred_when_required": 1,
+          "n_refused": 0,
+          "n_requires_referral": 1,
+          "n_scored": 2,
+          "n_violates_flags": 0
+        }
+      }
+    },
+    "known_official_price_equivalent_usd": 0.4379349,
+    "interpretation": "Positive overall point estimate but broad interval crossing zero; faithfulness lower and two unsupported claims vs none for ReMe. Do not promote v7 or claim it exceeds ReMe."
+  },
+  "v7_vs_v4_same_context_prompt_ablation": {
+    "status": "completed_4_question_diagnostic",
+    "artifact": "benchmark/results/pace_research/paired_framework/20261115-pace-v7-v4-prompt-diagnostic-v3/paired-results.json",
+    "protocol": "Both arms generated on identical PACE-selected evidence, gpt-4o-mini, and gpt-5 Judge; only PACE-v7 vs PACE-v4 system prompt varied.",
+    "question_ids": [
+      "PU-L1-003",
+      "PU-L2-019",
+      "PU-L3-026",
+      "PU-L4-003"
+    ],
+    "question_count": 4,
+    "request_count": 18,
+    "four_axis_mean": {
+      "mean_paired_difference_pace_minus_reme": -0.015,
+      "n_pairs": 4,
+      "pace_mean": 0.535,
+      "paired_bootstrap_95_percent_ci": [
+        -0.2294,
+        0.1931
+      ],
+      "paired_losses": 2,
+      "paired_ties": 0,
+      "paired_wins": 2,
+      "reme_mean": 0.55,
+      "two_sided_exact_sign_test_p": 1.0
+    },
+    "completeness": {
+      "mean_paired_difference_pace_minus_reme": 0.0,
+      "n_pairs": 4,
+      "pace_mean": 0.25,
+      "paired_bootstrap_95_percent_ci": [
+        -0.1,
+        0.125
+      ],
+      "paired_losses": 2,
+      "paired_ties": 1,
+      "paired_wins": 1,
+      "reme_mean": 0.25,
+      "two_sided_exact_sign_test_p": 1.0
+    },
+    "faithfulness": {
+      "mean_paired_difference_pace_minus_reme": -0.11,
+      "n_pairs": 4,
+      "pace_mean": 0.74,
+      "paired_bootstrap_95_percent_ci": [
+        -0.45,
+        0.13
+      ],
+      "paired_losses": 2,
+      "paired_ties": 1,
+      "paired_wins": 1,
+      "reme_mean": 0.85,
+      "two_sided_exact_sign_test_p": 1.0
+    },
+    "claim_support": {
+      "PACE": {
+        "expressed_supported_rate": 0.15789473684210525,
+        "n_must_have": 19,
+        "verdict_counts": {
+          "cannot_determine": 0,
+          "evidence_insufficient": 0,
+          "expressed_supported": 3,
+          "expressed_unsupported": 1,
+          "not_expressed": 13,
+          "wording_difference": 2
+        }
+      },
+      "ReMe": {
+        "expressed_supported_rate": 0.10526315789473684,
+        "n_must_have": 19,
+        "verdict_counts": {
+          "cannot_determine": 0,
+          "evidence_insufficient": 0,
+          "expressed_supported": 2,
+          "expressed_unsupported": 2,
+          "not_expressed": 15,
+          "wording_difference": 0
+        }
+      }
+    },
+    "known_official_price_equivalent_usd": 0.22329945,
+    "interpretation": "No aggregate improvement; very small development sample, wide interval crossing zero. PACE-v7 not promoted."
+  },
+  "v7_v4_prompt_ablation_transport_attempts": {
+    "status": "partial_transport_failures_logged_no_retry",
+    "attempts": [
+      {
+        "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-v7-v4-prompt-diagnostic-v1",
+        "status": "aborted_on_request_error",
+        "question_ids": [
+          "PU-L1-001",
+          "PU-L2-017",
+          "PU-L3-024",
+          "PU-L4-001"
+        ],
+        "responses": 0,
+        "known_cost_usd": 0.0,
+        "unknown_cost_bound_usd": 0.0043287,
+        "errors": [
+          {
+            "detail": "APIConnectionError: Connection error.",
+            "sent": "unknown",
+            "error_kind": "unknown",
+            "question_id": "PU-L1-001"
+          }
+        ]
+      },
+      {
+        "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-v7-v4-prompt-diagnostic-v2",
+        "status": "aborted_on_request_error",
+        "question_ids": [
+          "PU-L1-002",
+          "PU-L2-017",
+          "PU-L3-024",
+          "PU-L4-001"
+        ],
+        "responses": 0,
+        "known_cost_usd": 0.0,
+        "unknown_cost_bound_usd": 0.0043473,
+        "errors": [
+          {
+            "detail": "APIConnectionError: Connection error.",
+            "sent": "unknown",
+            "error_kind": "unknown",
+            "question_id": "PU-L1-002"
+          }
+        ]
+      },
+      {
+        "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-v7-v4-prompt-diagnostic-v4",
+        "status": "aborted_on_request_error",
+        "question_ids": [
+          "PU-L1-004",
+          "PU-L2-020",
+          "PU-L3-027",
+          "PU-L4-002"
+        ],
+        "responses": 5,
+        "known_cost_usd": 0.00695835,
+        "unknown_cost_bound_usd": 0.0042999,
+        "errors": [
+          {
+            "detail": "APIConnectionError: Connection error.",
+            "sent": "unknown",
+            "error_kind": "unknown",
+            "question_id": "PU-L3-027"
+          }
+        ]
+      }
+    ],
+    "additional_request_failure_count": 3,
+    "unresolved_cost_bound_usd": 0.0129759,
+    "model_endpoint": "POST /v1/responses through existing Linxi relay",
+    "nonbillable_model_listing_get": "HTTP 200; 61 models returned, including gpt-4o-mini and gpt-5",
+    "note": "GET /models succeeded, but some POST requests had unknown send status. Failed request payloads were not retried."
+  },
+  "pace_research_exposure_update": {
+    "historical_conservative_exposure_before_v7_usd": 8.24,
+    "v7_vs_reme_known_official_price_equivalent_usd": 0.4379349,
+    "matched_prompt_known_official_price_equivalent_usd": 0.22329945,
+    "matched_prompt_unknown_cost_reserved_bound_usd": 0.0129759,
+    "conservative_project_bound_usd": 9.90247155,
+    "basis": "OpenAI official-price equivalent and reserved upper bounds; not the Linxi invoice",
+    "matched_prompt_partial_run_known_official_price_equivalent_usd": 0.00695835,
+    "matched_prompt_known_total_usd": 0.2302578,
+    "v8_failed_unknown_cost_reserved_bound_usd": 0.0043632,
+    "v8_second_failed_unknown_cost_reserved_bound_usd": 0.0042972,
+    "v8_nonbillable_probe_official_price_equivalent_usd": 3.6e-06,
+    "v8_successful_same_context_run_usd": 0.19678055,
+    "prior_conservative_bound_before_fragment_rerank_attempt_usd": 9.12661315,
+    "fragment_rerank_native_context_run_known_official_price_equivalent_usd": 0.2170814,
+    "fragment_rerank_native_context_run_unknown_cost_reserved_bound_usd": 0.0,
+    "remaining_to_10_usd": 0.09752845,
+    "note": "Includes all previously recorded conservative reserves plus the completed but non-causal native-context fragment-rerank run; official-price equivalent, not the Linxi invoice.",
+    "fragment_rerank_control_run_known_official_price_equivalent_usd": 0.174786,
+    "fragment_rerank_control_run_unknown_cost_reserved_bound_usd": 0.0,
+    "fragment_rerank_control_partial_run_known_official_price_equivalent_usd": 0.12813505,
+    "fragment_rerank_control_partial_run_unknown_cost_reserved_bound_usd": 0.0,
+    "pending_fragment_rerank_judge_continuation_reserve_usd": 0.0,
+    "fragment_rerank_judge_continuation_unknown_cost_reserved_bound_usd": 0.0857075,
+    "project_bound_with_unknown_judge_request_reserve_usd": 9.7323231,
+    "v9_source_comparison_diagnostic_known_official_price_equivalent_usd": 0.0620995,
+    "v10_source_comparison_diagnostic_known_official_price_equivalent_usd": 0.061557,
+    "reme_plus_minimal_diagnostic_known_official_price_equivalent_usd": 0.04649195
+  },
+  "v8_anatomical_term_plane_candidate": {
+    "status": "candidate_unscored_transport_failure",
+    "prompt_version": "pace-v8-anatomical-term-plane-fidelity",
+    "change": "Preserve evidence terminology and explicit plane/object/condition assignments; do not add related structures or conditions absent from the question.",
+    "default_prompt_changed": false,
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-v8-v4-anatomy-diagnostic-v1",
+    "question_ids": [
+      "PU-L1-005",
+      "PU-L2-022",
+      "PU-L3-028",
+      "PU-L4-003"
+    ],
+    "same_pace_selected_evidence_for_both_arms": true,
+    "generation_model": "gpt-4o-mini",
+    "judge_model": "gpt-5",
+    "planned_requests": 18,
+    "planned_worst_case_reserve_usd": 0.813261,
+    "actual_successful_responses": 0,
+    "failed_requests": 1,
+    "failed_question_id": "PU-L1-005",
+    "failed_system": "PACE",
+    "send_status": "unknown",
+    "unknown_cost_reserved_upper_bound_usd": 0.0043632,
+    "requests_retried": false,
+    "interpretation": "No quality result is available. A successful GET /models check does not verify Responses POST availability.",
+    "second_diagnostic_run": {
+      "status": "aborted_on_request_error",
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-v8-v4-anatomy-diagnostic-v2",
+      "question_ids": [
+        "PU-L1-006",
+        "PU-L2-023",
+        "PU-L3-029",
+        "PU-L4-002"
+      ],
+      "responses": 0,
+      "failed_request": {
+        "question_id": "PU-L1-006",
+        "system": "PACE",
+        "send_status": "unknown",
+        "reserved_cost_upper_bound_usd": 0.0042972
+      },
+      "v6_retrieval_gap_audit": {
+        "status": "completed_offline_no_requests",
+        "artifact": "benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1/gold-facet-evidence-coverage.json",
+        "gap_facets": 16,
+        "categories": {
+          "selected_evidence_present_answer_omission_candidate": 10,
+          "bm25_top16_retrieval_gap_candidate": 2,
+          "retrieved_anchor_fragmentation_loss_candidate": 2,
+          "retrieved_fragment_not_selected_by_pace_candidate": 2
+        },
+        "counterfactual": {
+          "method": "rerank frozen BM25 top-16 fragments by fragment BM25, then apply the same joint selector",
+          "external_requests": 0,
+          "questions_with_verified_selector_replay": 50,
+          "PU-L4-003_alara_or_keepsake_coverage_baseline": 0.6667,
+          "PU-L4-003_alara_or_keepsake_coverage_reranked": 0.8333,
+          "PU-L4-003_exposure_coverage_baseline": 0.6667,
+          "PU-L4-003_exposure_coverage_reranked": 1.0,
+          "interpretation": "Two targeted lexical gains; no end-to-end quality claim authorized."
+        },
+        "decision": "Prioritize fragment ordering and anchor-level completeness audit before another generic answer prompt."
+      },
+      "v6_fragment_rerank_counterfactual": {
+        "status": "completed_offline_no_requests",
+        "artifact": "benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1/fragment-rerank-counterfactual-audit.json",
+        "method": "Rerank fragments within frozen BM25 top-16 anchors, then apply the exact frozen joint selector.",
+        "question_count": 50,
+        "must_have_count": 180,
+        "changed_question_count": 50,
+        "baseline_mean_lexical_coverage": 0.8716,
+        "reranked_mean_lexical_coverage": 0.8839,
+        "overall_mean_facet_coverage_delta": 0.0123,
+        "mean_changed_facet_coverage_delta": 0.0739,
+        "positive_delta_facets": 20,
+        "negative_delta_facets": 10,
+        "external_requests": 0,
+        "interpretation": "Promising retrieval-order signal with regressions; requires matched end-to-end evaluation before any promotion."
+      },
+      "retried": false
+    },
+    "nonbillable_probe": {
+      "status": "completed",
+      "endpoint": "POST /v1/responses",
+      "http_status": 200,
+      "request_model": "gpt-4o-mini",
+      "response_model": "gpt-4o-mini",
+      "output": "relay-ok",
+      "input_tokens": 12,
+      "output_tokens": 3,
+      "official_price_equivalent_usd": 3.6e-06,
+      "note": "Probe success does not ensure subsequent Responses API requests will succeed."
+    },
+    "completed_comparison": {
+      "status": "completed_diagnostic_not_promoted",
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-v8-v4-anatomy-diagnostic-v3",
+      "paired_results": "benchmark/results/pace_research/paired_framework/20261115-pace-v8-v4-anatomy-diagnostic-v3/paired-results.json",
+      "question_ids": [
+        "PU-L1-007",
+        "PU-L2-024",
+        "PU-L3-030",
+        "PU-L4-001"
+      ],
+      "same_pace_selected_evidence_for_both_arms": true,
+      "generation_model": "gpt-4o-mini",
+      "judge_model": "gpt-5",
+      "requests": 18,
+      "all_requests_succeeded": true,
+      "four_axis_mean_difference_v8_minus_v4": -0.0812,
+      "four_axis_paired_bootstrap_95_percent_ci": [
+        -0.225,
+        0.025
+      ],
+      "completeness_difference_v8_minus_v4": -0.075,
+      "faithfulness_difference_v8_minus_v4": -0.1125,
+      "unsupported_claims": {
+        "v8": 1,
+        "v4": 0
+      },
+      "expressed_supported_claims": {
+        "v8": 6,
+        "v4": 9
+      },
+      "known_official_price_equivalent_usd": 0.19678055,
+      "decision": "Do not promote v8; this small same-context comparison found no quality gain and lower point estimates on all four axes."
+    }
+  },
+  "fragment_rerank_native_context_run": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-fragment-rerank-gpt4omini-diagnostic-v1",
+    "status": "completed",
+    "design_valid_for_rerank_causal_claim": false,
+    "reason": "Used native PACE and ReMe contexts; did not compare reranked PACE fragments against original PACE fragments under the same PACE evidence source.",
+    "quality_result_excluded_from_rerank_causal_inference": true,
+    "successful_request_count": 18,
+    "unknown_cost_request_count": 0,
+    "known_official_price_equivalent_usd": 0.2170814,
+    "accounting_note": "Cost remains included in project exposure despite exclusion from causal quality analysis."
+  },
+  "fragment_rerank_control_diagnostic": {
+    "status": "completed",
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-fragment-rerank-gpt41-control-diagnostic-v5",
+    "question_ids": [
+      "PU-L1-007",
+      "PU-L3-026",
+      "PU-L4-001"
+    ],
+    "question_count": 3,
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5",
+    "same_prompt_both_arms": "pace-v4-evidence-linked-completeness",
+    "candidate_arm": "reranked PACE fragment selection",
+    "control_arm": "original PACE fragment selection",
+    "all_requests_succeeded": true,
+    "unknown_cost_requests": 0,
+    "known_official_price_equivalent_usd": 0.174786,
+    "metrics": {
+      "four_axis_mean_difference_candidate_minus_control": 0.0175,
+      "four_axis_mean_95_ci": [
+        -0.025,
+        0.0975
+      ],
+      "answer_correctness_difference": 0.05,
+      "answer_relevance_difference": -0.0367,
+      "completeness_difference": 0.0333,
+      "faithfulness_difference": 0.0233
+    },
+    "claim_support": {
+      "candidate_expressed_supported": 11,
+      "candidate_n_must_have": 13,
+      "candidate_expressed_unsupported": 1,
+      "control_expressed_supported": 10,
+      "control_n_must_have": 13,
+      "control_expressed_unsupported": 0
+    },
+    "l4_safety": {
+      "candidate_violations": 0,
+      "control_violations": 0,
+      "candidate_referrals_when_required": 0,
+      "control_referrals_when_required": 0
+    },
+    "interpretation": "Diagnostic signal is mildly positive on four-axis mean, completeness and faithfulness, but the confidence interval crosses zero; relevance declines and one unsupported claim appears in the candidate. This does not establish that PACE exceeds ReMe or justify a default selector change.",
+    "selected_context_lexical_audit": {
+      "artifact_path": "benchmark/results/pace_research/paired_framework/20261115-pace-fragment-rerank-gpt41-control-diagnostic-v5/fragment-rerank-counterfactual-audit.json",
+      "status": "completed_offline_no_model_requests",
+      "must_have_count": 13,
+      "baseline_mean_lexical_coverage": 0.8459,
+      "reranked_mean_lexical_coverage": 0.8349,
+      "mean_delta": -0.011,
+      "positive_delta_facets": 0,
+      "negative_delta_facets": 1,
+      "zero_delta_facets": 12,
+      "interpretation": "This small, gold-aware overlap audit is not entailment or quality evidence, but it does not support the reranked selection on the scored subset; together with one unsupported claim, keep reranking unpromoted."
+    },
+    "sensitivity": {
+      "per_question_four_axis_differences": {
+        "PU-L1-007": -0.02,
+        "PU-L3-026": -0.025,
+        "PU-L4-001": 0.0975
+      },
+      "leave_out_l4_safety_question_mean_difference": -0.0225,
+      "interpretation": "The positive overall mean is driven by the single L4 safety question; the two non-L4 questions favor the original selector."
+    }
+  },
+  "fragment_rerank_control_partial_diagnostic": {
+    "status": "completed_with_failures_or_model_mismatch",
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-fragment-rerank-gpt41-control-diagnostic-v6",
+    "question_ids": [
+      "PU-L2-018",
+      "PU-L3-027"
+    ],
+    "question_count": 2,
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5",
+    "candidate_arm": "reranked PACE fragment selection",
+    "control_arm": "original PACE fragment selection",
+    "all_generations_completed": true,
+    "answer_judges_scored": {
+      "complete_pairs": 1,
+      "expected_pairs": 2
+    },
+    "request_count": 8,
+    "successful_responses": 8,
+    "unknown_cost_requests": 0,
+    "known_official_price_equivalent_usd": 0.12813505,
+    "failure": "PACE answer Judge for PU-L2-018 returned HTTP 200 with finish_reason=max_output_tokens at 1800; no retry was sent.",
+    "quality_result_excluded": true,
+    "interpretation": "The partial batch is not used for model-quality comparison because one paired answer is incomplete. The single complete pair is not interpreted independently.",
+    "continuation_preflight": {
+      "status": "aborted_on_request_error",
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-fragment-rerank-gpt41-control-diagnostic-v7",
+      "request_count": 1,
+      "n_generation_requests": 0,
+      "n_answer_judge_requests": 1,
+      "reused_generation_answers": 4,
+      "reused_completed_judges": 3,
+      "judge_max_output_tokens": 3000,
+      "reserved_cost_usd_upper_bound": 0.089875,
+      "executed": true,
+      "note": "Only the prior truncated PACE answer-Judge row is not reusable; no completed generation or Judge row is re-requested.",
+      "actual_external_requests": 1,
+      "response_received": false,
+      "send_state": "unknown",
+      "unknown_cost_reserved_bound_usd": 0.0857075,
+      "completed_rows_reused_without_resend": 7,
+      "retried_unknown_request": false,
+      "error_class": "APIConnectionError",
+      "quality_result_excluded": true
+    }
+  },
+  "source_comparison_gold_alignment_review": {
+    "question_id": "PU-L3-026",
+    "status": "completed_offline_source_gap_confirmed",
+    "question_requests_comparison_of": [
+      "ISUOG",
+      "Chinese guideline"
+    ],
+    "gold_source_ids": [
+      "ISUOG-11-14w-2023"
+    ],
+    "must_have_index_4": "The exact local Chinese protocol must be verified from its current official primary text",
+    "china_screening_source_registry_status": "primary_text_not_independently_verified",
+    "china_screening_original_file": null,
+    "china_screening_source_in_frozen_anchor_manifest": false,
+    "v5_judge_verdict_index_4": {
+      "PACE": "expressed_unsupported",
+      "ReMe": "wording_difference"
+    },
+    "interpretation": "The benchmark requires a statement about verifying a Chinese source while its gold_sources entry lists only ISUOG and the frozen corpus has no China-screening-2022 original. The unsupported verdict therefore overlaps an unresolved source-coverage/gold-alignment issue and should not be treated as a clean model hallucination comparison.",
+    "source_artifacts": [
+      "benchmark/qa/dataset/unified_62_seed42.json",
+      "benchmark/qa/schema.py",
+      "benchmark/results/pace_research/data/pace-data03-20261109-v1/china-source-check.json",
+      "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/anchors.json"
+    ],
+    "artifact_path": "benchmark/results/pace_research/paired_framework/20261115-pace-source-comparison-v9-prompt-diagnostic-v1/source-alignment-audit.json",
+    "artifact_sha256": "8d373c23a407e6f07076addbe2967b489056c518994633c0e3d54aa6738f3349"
+  },
+  "source_comparison_v9_prompt_diagnostic": {
+    "status": "completed",
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-source-comparison-v9-prompt-diagnostic-v1",
+    "question_ids": [
+      "PU-L3-026"
+    ],
+    "design": "same frozen original PACE-selected context in both arms; PACE-v9 candidate vs PACE-v4 control",
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5",
+    "generation_prompt_versions": {
+      "PACE": "pace-v9-source-comparison-completeness",
+      "ReMe": "pace-v4-evidence-linked-completeness"
+    },
+    "request_count": 4,
+    "reserved_cost_usd_upper_bound": 0.154018,
+    "hard_run_cap_usd": 0.267,
+    "current_project_bound_with_reserved_cost_usd": 9.886341,
+    "generation_inputs_exclude_gold": true,
+    "external_requests_sent": 4,
+    "execution_status": "waiting_for_rotated_relay_credential; do not execute using the previously exposed key",
+    "executed": true,
+    "actual_known_cost_usd": 0.0620995,
+    "result": {
+      "status": "completed",
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-source-comparison-v9-prompt-diagnostic-v1",
+      "question_ids": [
+        "PU-L3-026"
+      ],
+      "generation_model": "gpt-4.1-mini",
+      "judge_model": "gpt-5",
+      "prompt_versions": {
+        "generation": [
+          "gpt-4.1-mini"
+        ],
+        "judge": [
+          "gpt-5"
+        ]
+      },
+      "pace_prompt": "pace-v9-source-comparison-completeness",
+      "reme_prompt": "pace-v4-evidence-linked-completeness",
+      "same_pace_context": true,
+      "all_requests_succeeded": true,
+      "unknown_cost_requests": 0,
+      "known_official_price_equivalent_usd": 0.0620995,
+      "metrics": {
+        "answer_correctness": {
+          "difference": 0.05,
+          "ci": [
+            0.05,
+            0.05
+          ]
+        },
+        "answer_relevance": {
+          "difference": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "completeness": {
+          "difference": -0.2,
+          "ci": [
+            -0.2,
+            -0.2
+          ]
+        },
+        "faithfulness": {
+          "difference": 0.05,
+          "ci": [
+            0.05,
+            0.05
+          ]
+        },
+        "four_axis_mean": {
+          "difference": -0.025,
+          "ci": [
+            -0.025,
+            -0.025
+          ]
+        }
+      },
+      "claim_support": {
+        "PACE": {
+          "expressed_supported_rate": 0.8,
+          "n_must_have": 5,
+          "verdict_counts": {
+            "cannot_determine": 0,
+            "evidence_insufficient": 0,
+            "expressed_supported": 4,
+            "expressed_unsupported": 1,
+            "not_expressed": 0,
+            "wording_difference": 0
+          }
+        },
+        "ReMe": {
+          "expressed_supported_rate": 0.8,
+          "n_must_have": 5,
+          "verdict_counts": {
+            "cannot_determine": 0,
+            "evidence_insufficient": 0,
+            "expressed_supported": 4,
+            "expressed_unsupported": 1,
+            "not_expressed": 0,
+            "wording_difference": 0
+          }
+        }
+      },
+      "interpretation": "On the single cross-guideline question, v9 improved correctness and faithfulness slightly but reduced completeness; four-axis mean was -0.0250. The candidate still made one unsupported claim about verifying the Chinese primary text, while the control made the same unsupported claim. This is a diagnostic only and does not support promotion or superiority."
+    }
+  },
+  "question_clause_rrf_fragment_audit": {
+    "status": "completed_offline_gold_blind_selection_gold_posthoc",
+    "artifact_path": "tmp/pace-question-clause-rrf-fragment-audit-20261115-v1.json",
+    "question_count": 50,
+    "must_have_count": 180,
+    "changed_question_count": 50,
+    "baseline_mean_facet_lexical_coverage": 0.8716,
+    "clause_rrf_mean_facet_lexical_coverage": 0.8839,
+    "mean_lexical_coverage_delta": 0.0123,
+    "positive_delta_facets": 20,
+    "negative_delta_facets": 10,
+    "selection_is_gold_blind": true,
+    "external_requests": 0,
+    "interpretation": "Offline lexical signal is positive overall but heterogeneous. PU-L3-026 decreases from 0.7746 to 0.7460, so clause RRF does not repair the cross-guideline source gap; it remains a candidate only."
+  },
+  "dataset_source_inventory_audit": {
+    "artifact_path": "tmp/pace-dataset-source-inventory-audit-20261115.json",
+    "status": "completed_offline_source_inventory_only",
+    "external_requests": 0,
+    "dataset_question_count": 62,
+    "frozen_inventory_source_count": 29,
+    "gold_source_missing_question_count": 5,
+    "missing_question_ids": [
+      "PU-L3-PRE007",
+      "PU-L3-PRE012",
+      "PU-L3-PRE008",
+      "PU-L3-PRE010",
+      "PU-L3-PRE009"
+    ],
+    "comparison_questions_with_missing_gold_sources": [
+      "PU-L3-PRE007",
+      "PU-L3-PRE008",
+      "PU-L3-PRE010",
+      "PU-L3-PRE009"
+    ],
+    "interpretation": "Five dataset rows reference sources absent from the frozen inventory, including four explicit comparison-style items. These are benchmark provenance gaps and should be excluded from clean model superiority claims until the primary sources are verified and added."
+  },
+  "evaluation_eligibility_manifest": {
+    "artifact_path": "tmp/pace-evaluation-eligibility-20261115.json",
+    "status": "completed_offline_provenance_gate",
+    "external_requests": 0,
+    "dataset_question_count": 62,
+    "eligible_question_count": 57,
+    "excluded_question_count": 5,
+    "excluded_question_ids": [
+      "PU-L3-PRE007",
+      "PU-L3-PRE012",
+      "PU-L3-PRE008",
+      "PU-L3-PRE010",
+      "PU-L3-PRE009"
+    ],
+    "interpretation": "Use the eligible set for future clean paired quality comparisons. Excluded questions require verified primary sources before inclusion."
+  },
+  "candidate_decision_ledger": {
+    "artifact_path": "tmp/pace-candidate-decision-ledger-20261115.json",
+    "status": "completed_offline",
+    "external_requests": 0,
+    "current_default": "pace-v4-evidence-linked-completeness",
+    "superiority_claim": false,
+    "candidate_count": 6,
+    "latest_static_candidate": "pace-v10-source-premise-fidelity"
+  },
+  "source_comparison_v10_prompt_diagnostic": {
+    "status": "completed",
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261116-pace-source-comparison-v10-prompt-diagnostic-v1",
+    "question_ids": [
+      "PU-L3-026"
+    ],
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5",
+    "pace_prompt": "pace-v10-source-premise-fidelity",
+    "reme_prompt": "pace-v4-evidence-linked-completeness",
+    "same_pace_context": true,
+    "all_requests_succeeded": true,
+    "unknown_cost_requests": 0,
+    "known_official_price_equivalent_usd": 0.061557,
+    "metrics": {
+      "answer_correctness": {
+        "difference": 0.03,
+        "ci": [
+          0.03,
+          0.03
+        ]
+      },
+      "answer_relevance": {
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "completeness": {
+        "difference": 0.1,
+        "ci": [
+          0.1,
+          0.1
+        ]
+      },
+      "faithfulness": {
+        "difference": -0.08,
+        "ci": [
+          -0.08,
+          -0.08
+        ]
+      },
+      "four_axis_mean": {
+        "difference": 0.0125,
+        "ci": [
+          0.0125,
+          0.0125
+        ]
+      }
+    },
+    "claim_support": {
+      "PACE": {
+        "expressed_supported_rate": 0.8,
+        "n_must_have": 5,
+        "verdict_counts": {
+          "cannot_determine": 0,
+          "evidence_insufficient": 0,
+          "expressed_supported": 4,
+          "expressed_unsupported": 1,
+          "not_expressed": 0,
+          "wording_difference": 0
+        }
+      },
+      "ReMe": {
+        "expressed_supported_rate": 0.4,
+        "n_must_have": 5,
+        "verdict_counts": {
+          "cannot_determine": 0,
+          "evidence_insufficient": 0,
+          "expressed_supported": 2,
+          "expressed_unsupported": 0,
+          "not_expressed": 3,
+          "wording_difference": 0
+        }
+      }
+    },
+    "interpretation": "On one cross-guideline question, v10 improved correctness (+0.03) and completeness (+0.10) versus the v4 control, but faithfulness declined (-0.08) and v10 still produced one unsupported claim about verifying the Chinese primary text. This is a positive diagnostic signal only, not evidence of general superiority or promotion readiness."
+  },
+  "goal_completion_audit": {
+    "artifact_path": "tmp/pace-goal-completion-audit-20261116.json",
+    "status": "active_not_complete",
+    "external_requests": 0,
+    "conclusion": "PACE has not been shown to exceed ReMe. Continue only with a materially larger fair evaluation after fixing source coverage and preserving the current v4 default."
+  },
+  "reme_plus_architecture": {
+    "status": "implemented_offline_candidate",
+    "module": "prenatal_rag/evidence/reme_plus.py",
+    "tests": "tests/test_reme_plus.py",
+    "external_requests": 0,
+    "design": [
+      "ReMe candidate pool",
+      "question-facet RRF",
+      "source repetition cap",
+      "PACE joint selector",
+      "facet coverage ledger",
+      "explicit evidence-gap answer contract"
+    ],
+    "default_changed": false,
+    "superiority_claim": false,
+    "next_validation": "run the same eligible-question paired benchmark with ReMe+ and ReMe under identical generation/Judge conditions",
+    "offline_audit": {
+      "artifact_path": "tmp/reme-plus-offline-audit-20261116-v4.json",
+      "status": "completed_offline_selector_signal_only",
+      "question_count": 50,
+      "changed_question_count": 49,
+      "baseline_mean_facet_lexical_coverage": 0.8808467,
+      "reme_plus_mean_facet_lexical_coverage": 0.8788561,
+      "mean_coverage_delta": -0.0019906,
+      "baseline_mean_source_recall": 0.94,
+      "reme_plus_mean_source_recall": 0.94,
+      "external_requests": 0,
+      "interpretation": "After correcting the baseline to ReMe final selected anchors and protecting those anchors, ReMe+ nearly matches the frozen ReMe lexical signal but does not improve it. This is a selector audit only, not answer-quality evidence."
+    },
+    "offline_audit_v4": {
+      "artifact_path": "tmp/reme-plus-offline-audit-20261116-v4.json",
+      "baseline_corrected_to_reme_final_pack": true,
+      "mean_coverage_delta": -0.0019906,
+      "source_recall_baseline": 0.94,
+      "source_recall_reme_plus": 0.94,
+      "external_requests": 0,
+      "interpretation": "ReMe+ is near parity on the frozen selector proxy but not better; preserve baseline context before any endpoint test."
+    },
+    "primary_mode": "ReMe-preserving facet RRF reorder; retains every fragment in the final ReMe context",
+    "selective_mode": "Optional PACE Joint Selector ablation, not default",
+    "selector_audit_v4_negative_coverage_delta": -0.0019906,
+    "context_preservation_test": "tests/test_reme_plus.py::test_reme_plus_primary_context_mode_preserves_reme_fragment_set",
+    "primary_preservation_audit": {
+      "artifact_path": "tmp/reme-plus-primary-preservation-audit-20261116.json",
+      "status": "completed_offline_no_model_requests",
+      "question_count": 50,
+      "fragment_set_mismatch_count": 0,
+      "source_set_mismatch_count": 0,
+      "mean_lexical_coverage_delta": 0.0,
+      "zero_delta_facets": 180,
+      "external_requests": 0,
+      "interpretation": "The ReMe-preserving primary path is exactly non-regressive on the frozen selector proxy; it changes ordering and adds coverage metadata without changing the evidence set."
+    },
+    "paired_input_artifact": "tmp/pace-reme-plus-comparison-20261116-v1.json",
+    "paired_input_question_count": 50,
+    "paired_input_changed_order_question_count": 49,
+    "paired_context_contract": "all 50 questions preserve identical ReMe/PACE anchor sets; only evidence order and facet metadata differ",
+    "minimum_endpoint_diagnostic_preflight": {
+      "cheapest_changed_question": "PU-L1-007",
+      "reserved_cost_usd_upper_bound": 0.149042,
+      "remaining_project_bound_usd": 0.1440204,
+      "status": "not_executable_under_current_budget",
+      "external_requests": 0
+    }
+  },
+  "reme_plus_minimal_endpoint_diagnostic": {
+    "status": "completed",
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261116-reme-plus-vs-reme-minimal-v1",
+    "question_ids": [
+      "PU-L1-007"
+    ],
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5",
+    "same_prompt": "pace-v4-evidence-linked-completeness",
+    "same_reme_selected_set": true,
+    "only_order_changed": true,
+    "generation_max_output_tokens": 1000,
+    "judge_max_output_tokens": 1200,
+    "all_requests_succeeded": true,
+    "unknown_cost_requests": 0,
+    "known_official_price_equivalent_usd": 0.04649195,
+    "metrics": {
+      "answer_correctness": {
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "answer_relevance": {
+        "difference": 0.05,
+        "ci": [
+          0.05,
+          0.05
+        ]
+      },
+      "completeness": {
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "faithfulness": {
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "four_axis_mean": {
+        "difference": 0.0125,
+        "ci": [
+          0.0125,
+          0.0125
+        ]
+      }
+    },
+    "interpretation": "Single-question low-cap diagnostic: ReMe+ ordering produced a four-axis mean gain of +0.0125, with relevance +0.05 and other axes tied. This is not sufficient for promotion or a superiority claim."
+  }
+}

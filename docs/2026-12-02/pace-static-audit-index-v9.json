@@ -1,0 +1,34 @@
+{
+  "artifact": "pace-static-audit-index-v9",
+  "parent_index": {
+    "path": "docs/2026-12-02/pace-static-audit-index-v8.json",
+    "sha256": "7c1281af260345a84d782bdd7fb70d1b47a8e10733a6a6505e13f7b8e627750a"
+  },
+  "artifacts": [
+    {
+      "path": "prenatal_rag/retrieval/vectors.py",
+      "sha256": "d60c911761a71f1fff02ef4774dff9e364d7c17680ca231fad39f0284be393d2"
+    },
+    {
+      "path": "prenatal_rag/retrieval/pipeline.py",
+      "sha256": "beb76794d8497abdbce8a8a48079f37d03352add2a42635a5307e76252bdbcaa"
+    },
+    {
+      "path": "prenatal_rag/service/search.py",
+      "sha256": "7ddefd98d285e04e7f615b37fc5f2eac37ace2f10b496f9f1e2f289535750e27"
+    },
+    {
+      "path": "tests/test_prenatal_pipeline.py",
+      "sha256": "11631b57f25f60d88516b1a15aa560c218ac3e10bdf772e2b118eaeba00d472d"
+    },
+    {
+      "path": "tests/test_bm25_vector_rrf_contract.py",
+      "sha256": "d87a6f3ae45c2d9a9c165c237d5ca95a5a94c01109e94cbcdbf21f5c8d63d370"
+    },
+    {
+      "path": "docs/2026-12-02/pace-zero-vector-projection-validation.json",
+      "sha256": "4390d046ba2cde5d4c7bf27514b34ac2177544401f11f8b204d20d698776830d"
+    }
+  ],
+  "external_requests": 0
+}

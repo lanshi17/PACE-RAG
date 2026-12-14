@@ -1,0 +1,22 @@
+{
+  "artifact": "pace-reme-generation-answer-type-contract",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "changes": [
+    "Reject non-string answer objects before PACE verification in QA entrypoints.",
+    "Regression-check serialized gate reason and semantic_support on the ReMe QA contract path."
+  ],
+  "validation": {
+    "tests_passed": 58,
+    "suite": "tests/test_reme_qa_contract.py tests/test_reme_pace_adapter.py tests/test_reme_history_compaction.py tests/test_coverage_acknowledgement.py tests/test_history_archive.py",
+    "ruff_compile_diff_check": "passed"
+  },
+  "limitations": [
+    "QA contract tests use local ReMe stubs; real SDK behavior and model calls were not exercised.",
+    "Semantic support remains unverified by PACE."
+  ],
+  "source_sha256": {
+    "reme_pace_adapter/qa.py": "8e07091dcc11d111df13822e254400ff9fb0963a2e4bb0d5283990d132875fd5",
+    "tests/test_reme_qa_contract.py": "3d7341805b80b8591a9349e6d9cccf31623a78aecbe5c8b95ac15145fffcc6a3"
+  }
+}

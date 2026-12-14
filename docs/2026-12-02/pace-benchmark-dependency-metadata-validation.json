@@ -1,0 +1,52 @@
+{
+  "artifact": "pace-benchmark-dependency-metadata-validation",
+  "status": "completed_local_offline_metadata_validation",
+  "external_requests": 0,
+  "changes": {
+    "optional_group": "benchmark",
+    "declared": [
+      "httpx>=0.28.1",
+      "litellm>=1.92.0",
+      "openai>=2.54.0",
+      "python-dotenv>=1.2.2",
+      "tiktoken>=0.13.0"
+    ],
+    "lock_root_entries": [
+      "httpx",
+      "litellm",
+      "openai",
+      "python-dotenv",
+      "tiktoken"
+    ],
+    "documentation": "README records explicit benchmark dependencies and the offline lock limitation."
+  },
+  "validation": {
+    "command": ".venv/bin/pytest -q tests/test_benchmark_dependency_metadata.py",
+    "tests_collected": 3,
+    "tests_passed": 3,
+    "external_requests": 0,
+    "local_versions": {
+      "httpx": "0.28.1",
+      "openai": "2.54.0",
+      "python-dotenv": "1.2.2",
+      "tiktoken": "0.13.0",
+      "litellm": "1.92.0"
+    },
+    "toml_metadata_consistent": true,
+    "ruff": "passed",
+    "py_compile": "passed",
+    "git_diff_check": "passed",
+    "uv_lock_check_offline": "blocked_by_uncached_graphrag; no network used",
+    "lock_root_extras_consistent": true,
+    "setuptools_core_metadata": "passed; Provides-Extra benchmark and all five conditional Requires-Dist entries observed"
+  },
+  "limitations": [
+    "The existing lock resolution includes GraphRAG and cannot be fully re-resolved offline without its registry artifacts in the local cache."
+  ],
+  "source_sha256": {
+    "pyproject.toml": "229615589f2eed3e37e9cdb34babd89cd8d0a851c09a19ea8ce10e1274cb7ee6",
+    "uv.lock": "6eab618ee2add4922b56a3852bffe6804157a1d42a10dbef755e2a93ccc5672a",
+    "README.md": "346141088e1fd0234e18dd1fcec7318085b5cf7105abed0b32a3ccb1144322f5",
+    "tests/test_benchmark_dependency_metadata.py": "0e89bcc34634cd9be32f00efd1be71623299aea9b25e69e40a383f7b65a20c47"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "artifact": "pace-reme-answer-paired-attempt-20261114",
+  "status": "aborted_before_any_answer",
+  "scope": "single-turn evidence-grounded answer quality on a frozen common 50-question set",
+  "reme": {
+    "version": "0.4.2.3",
+    "commit": "b13034ba2ff7339bb03df4fa4ee130b47a731c6c"
+  },
+  "protocol": {
+    "generation_model": "gpt-5-mini",
+    "judge_model": "gpt-5",
+    "provider": "openai",
+    "route": "https://linxi.chat/v1",
+    "question_count": 50,
+    "token_budget": 8192,
+    "tokenizer": "o200k_base",
+    "generation_prompt_version": "pace-v2",
+    "context_renderer_version": "common-evidence-v1",
+    "safety_judge": "L4 only"
+  },
+  "preflight": {
+    "status": "passed",
+    "external_requests": 0,
+    "max_requests": 206,
+    "generation_requests": 100,
+    "answer_judge_requests": 100,
+    "safety_judge_requests": 6,
+    "cost_cap_usd": 10.0,
+    "reserved_cost_usd_upper_bound": 6.395069,
+    "reservation_safety_factor": 2.0
+  },
+  "metadata_probe": {
+    "method": "GET /v1/models",
+    "generation_http_status": 200,
+    "generation_model_listed": false,
+    "judge_http_status": 200,
+    "judge_model_listed": true
+  },
+  "attempt": {
+    "generation_requests_reserved": 23,
+    "confirmed_http_404_model_not_found": 21,
+    "send_status_unknown": 2,
+    "generation_answers_received": 0,
+    "judge_requests_sent": 0,
+    "actual_usage_known": false,
+    "actual_gateway_invoice_known": false,
+    "budget_ledger_is_accounting_reserve_not_invoice": true
+  },
+  "materials": {
+    "attempt_failure": "benchmark/results/pace_research/paired_framework/20261114-gpt5mini-v2/attempt-failure.json",
+    "attempt_failure_sha256": "0663c6c946614b1368a23579272d920ce56d2ea6ec76a721aa8479db2c33ec2c",
+    "new_preflight_protocol": "benchmark/results/pace_research/paired_framework/20261114-gpt5mini-v3/protocol.json",
+    "new_preflight_protocol_sha256": "a99d3a74020755ec2499b88faef9bf5a375f9400998c6508882950673726123f",
+    "new_preflight": "benchmark/results/pace_research/paired_framework/20261114-gpt5mini-v3/preflight.json",
+    "new_preflight_sha256": "d1133a83dc743f591806ba8e5d236b8035655cbe2142fc7bdda05f2a3fd7cdbd"
+  },
+  "blocker": "The generator API token has no available channel for gpt-5-mini. Configure the token group in Linxi; the Judge token already lists gpt-5.",
+  "interpretation": "No answer-level comparison or claim that PACE exceeds ReMe is supported by this run."
+}

@@ -1,0 +1,90 @@
+{
+  "artifact": "pace-iteration-status-v63",
+  "date": "2026-11-25",
+  "objective": "gold-and-experiment-driven PACE iteration against ReMe",
+  "production_retrieval_contract": {
+    "required_channels": ["bm25", "vector"],
+    "fusion": "reciprocal_rank_fusion",
+    "rrf_k": 60,
+    "single_channel_fallback": false,
+    "graph": "optional additive signal after mandatory BM25+vector RRF"
+  },
+  "depth_sweep": {
+    "external_requests": 0,
+    "tested_per_channel_depths": [4, 6, 8, 10, 12, 16, 32, 48],
+    "rrf_k": 60,
+    "selected_context": {
+      "top8_macro_claim_overlap": 0.8866,
+      "top8_pooled_claim_overlap": 0.8775,
+      "top8_claims_ge_0_4": "177/180",
+      "top8_selected_gold_source_recall": 0.96,
+      "top8_questions_with_any_gold_source": "50/50",
+      "top8_max_tokens": 7870,
+      "top32_macro_claim_overlap": 0.862,
+      "top32_selected_gold_source_recall": 0.99,
+      "top32_max_tokens": 7879
+    },
+    "interpretation": "Top-8 is a promising context-coverage versus source-recall candidate. RRF was not proven to beat the best single retriever per question on all retrieval metrics."
+  },
+  "top8_candidate": {
+    "builder": "benchmark/pace_research/rrf_context_candidate.py",
+    "comparison": "benchmark/results/pace_research/context_candidates/20261125-bm25-vector-rrf-top8-context-v1.json",
+    "sha256": "b5f49725f7df73842a97462b38afd3105c628bf44a0616d279c6d050c82f6bbe",
+    "question_count": 50,
+    "candidate_k_per_channel": 8,
+    "rrf_k": 60,
+    "external_requests": 0,
+    "deterministic_rebuild_verified": true
+  },
+  "formal_runs": {
+    "v28": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v28-formal-preflight-arm-specific",
+      "status": "generation_in_progress",
+      "generation_rows_observed": 22,
+      "completed_generation_rows": 22,
+      "questions_with_output": 11,
+      "latest_response_utc": "2026-11-25T13:09:23Z",
+      "judge_rows_observed": 0,
+      "last_request_reservation_utc": "2026-11-25T13:09:02Z",
+      "next_request_earliest_utc": "2026-11-25T13:19:02Z",
+      "request_interval_seconds": 600,
+      "active_pid": 458972
+    },
+    "v31_top32": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v31-formal-preflight-rrf-context",
+      "status": "passed_no_requests_sent",
+      "external_requests": 0,
+      "reserved_cost_usd_upper_bound": 7.856265,
+      "cost_cap_usd": 50.0,
+      "request_interval_seconds": 600
+    },
+    "v32_top8": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v32-formal-preflight-rrf-top8-context",
+      "status": "passed_no_requests_sent",
+      "external_requests": 0,
+      "question_count": 50,
+      "max_requests": 206,
+      "reserved_cost_usd_upper_bound": 7.826481,
+      "cost_cap_usd": 50.0,
+      "request_interval_seconds": 600,
+      "generation_model": "gpt-4.1-mini",
+      "judge_model": "gpt-5",
+      "pace_prompt_version": "pace-v30-gold-gap-evidence-routing",
+      "reme_prompt_version": "pace-v22-verbatim-modality-boundary",
+      "all_contexts_within_8192_tokens": true,
+      "all_generation_prompts_exclude_gold": true,
+      "start_condition": "Wait for v28 generation and Judge stages to finish, then honor the 600-second shared-relay interval."
+    }
+  },
+  "validation": {
+    "targeted_tests": "81 passed",
+    "ruff": "passed",
+    "pyright": "0 errors, 0 warnings",
+    "top8_rebuild": "identical JSON; 50 questions; 0 external requests",
+    "git_diff_check": "passed"
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "v28 has not reached Judge scoring. v31 and v32 are offline preflights only; the RRF depth sweep measures lexical/source proxies rather than answer quality."
+  }
+}

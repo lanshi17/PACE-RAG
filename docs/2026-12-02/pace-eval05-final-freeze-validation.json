@@ -1,0 +1,22 @@
+{
+  "artifact": "pace-eval05-final-freeze-validation",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "checks": {
+    "pytest_passed": 44,
+    "drift_before_output": "rejected with no output",
+    "full_r5_preflight": "passed",
+    "final_frozen": 2033,
+    "final_runtime": 54,
+    "final_probes": 127,
+    "production_ready": false,
+    "ruff_compile_diff_check": "passed"
+  },
+  "limitations": [
+    "Start/end verification does not prevent transient changes that are reverted between checks or lock files during output."
+  ],
+  "source_sha256": {
+    "benchmark/pace_research/eval05_preflight.py": "728acb6c4576201110add9eb1800b1b5d39f6b414690fbef0926245813ba8e09",
+    "tests/test_pace_eval05_preflight.py": "e6f971e991241da648e2eb8d5b15326e21607b11a6d16e52c1f7d1578ae0bd34"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "artifact": "pace-experiment-framework-joint-regression",
+  "status": "completed_local_offline_regression",
+  "external_requests": 0,
+  "scope": "Joint regression after explicit benchmark dependency metadata was added.",
+  "validation": {
+    "command": ".venv/bin/pytest -q tests/test_benchmark_dependency_metadata.py tests/test_reme_pace_adapter.py tests/test_reme_plus.py tests/test_reme_plus_pipeline.py tests/test_context_optimizer.py tests/test_history_archive.py tests/test_reme_qa_contract.py tests/test_bm25_vector_rrf_contract.py tests/test_offline_failure_reporting.py tests/test_paired_framework_run.py tests/test_reme_plus_promotion_gate.py tests/test_judge_binding.py",
+    "tests_collected": 241,
+    "tests_passed": 241,
+    "external_requests": 0,
+    "ruff": "passed for all modified Python files",
+    "compileall": "passed",
+    "git_diff_check": "passed",
+    "dependency_versions": {
+      "httpx": "0.28.1",
+      "litellm": "1.92.0",
+      "openai": "2.54.0",
+      "python-dotenv": "1.2.2",
+      "tiktoken": "0.13.0"
+    },
+    "test_count_note": "Includes explicit eval05 --inputs, rebind validator, dependency metadata, and setuptools Core Metadata tests."
+  },
+  "contracts": [
+    "explicit benchmark extras match uv.lock root optional entries",
+    "default QA requires real ReMe compaction inputs and fails closed when SDK unavailable",
+    "PACE publication verification follows generation",
+    "BM25+vector RRF remains mandatory and deterministic",
+    "Judge and L4 safety input bindings remain verified",
+    "offline freeze diagnostics remain read-only and categorized",
+    "preflight rebind creates new immutable lineage and independently validates available hashes"
+  ],
+  "limitations": [
+    "uv lock --check --offline cannot fully resolve existing GraphRAG dependencies because registry artifacts are absent from the local cache; no network was used."
+  ],
+  "source_sha256": {
+    "pyproject.toml": "229615589f2eed3e37e9cdb34babd89cd8d0a851c09a19ea8ce10e1274cb7ee6",
+    "uv.lock": "6eab618ee2add4922b56a3852bffe6804157a1d42a10dbef755e2a93ccc5672a",
+    "README.md": "346141088e1fd0234e18dd1fcec7318085b5cf7105abed0b32a3ccb1144322f5",
+    "tests/test_benchmark_dependency_metadata.py": "0e89bcc34634cd9be32f00efd1be71623299aea9b25e69e40a383f7b65a20c47",
+    "benchmark/pace_research/rebind_preflight_inputs.py": "134d5f90e72e30f19ed72ac1d440a4cf253bc771aa59162d1e4595d0d538a982",
+    "tests/test_rebind_preflight_inputs.py": "b17beec5a559e158d73d3a1071caadbf53231e6c15a4d837ea902eade224bb14"
+  }
+}

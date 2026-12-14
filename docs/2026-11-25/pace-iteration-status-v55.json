@@ -1,0 +1,32 @@
+{
+  "artifact": "pace-iteration-status-v55",
+  "date": "2026-11-25",
+  "objective": "gold-and-experiment-driven PACE iteration against ReMe",
+  "changes": [
+    {
+      "area": "retrieval",
+      "change": "fixed BM25 + vector RRF with RRF k=60; graph remains additive; missing required resources fail closed"
+    },
+    {
+      "area": "answer_contract",
+      "change": "FGR mid-trimester questions now require explicit urgent/emergency referral when selected evidence contains abnormal umbilical Doppler or hypertensive symptoms, and require evidence insufficiency when it does not"
+    }
+  ],
+  "offline_evidence": {
+    "artifact": "benchmark/results/corpus-condition-20260915/bm25_vector_rrf_ablation.json",
+    "n": 50,
+    "rrf_k": 60,
+    "candidate_limit": 32,
+    "formal_promotion_supported": false,
+    "reason": "RRF ties best-single Recall, loses source precision, and facet-term CI crosses zero"
+  },
+  "validation": {
+    "command": "python -m compileall -q prenatal_rag reme_pace_adapter benchmark/report/bm25_vector_rrf_ablation.py && git diff --check && .venv/bin/pytest -q tests/test_prenatal_pipeline.py tests/test_prenatal_rrf.py tests/test_bm25_vector_rrf_contract.py tests/test_prenatal_vectors.py tests/test_prenatal_bm25.py tests/test_service_boundary.py tests/test_reme_plus.py tests/test_reme_plus_pipeline.py",
+    "result": "all 191 tests passed; compileall passed; git diff --check passed"
+  },
+  "formal_gate": {
+    "status": "pending",
+    "judge": "gpt-5",
+    "known_blocker": "route saturation / HTTP 429; no formal requests sent"
+  }
+}

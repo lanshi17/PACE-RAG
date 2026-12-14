@@ -1,0 +1,79 @@
+{
+  "artifact": "pace-iteration-status-v107",
+  "date": "2026-11-25",
+  "objective": "gold-and-experiment-driven PACE iteration against ReMe",
+  "production_retrieval_contract": {
+    "required_channels": [
+      "bm25",
+      "vector"
+    ],
+    "fusion": "reciprocal_rank_fusion",
+    "rrf_k": 60,
+    "single_channel_fallback": false
+  },
+  "formal_runs": {
+    "v28": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v28-formal-preflight-arm-specific",
+      "status": "generation_in_progress",
+      "protocol_question_count": 50,
+      "expected_generation_requests": 100,
+      "generation_rows_observed": 69,
+      "completed_generation_rows": 69,
+      "questions_with_output": 35,
+      "paired_questions_completed": 35,
+      "latest_response_utc": "2026-11-25T20:59:12.208487Z",
+      "latest_response_http_status": 200,
+      "judge_rows_observed": 0,
+      "last_request_reservation_utc": "2026-11-25T20:59:06.922570Z",
+      "next_request_earliest_utc": "2026-11-25T21:09:06.922570Z",
+      "request_interval_seconds": 600,
+      "active_pid": 458972,
+      "generation_remaining": 31,
+      "errors": 0
+    },
+    "v31_top32": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v31-formal-preflight-rrf-context",
+      "status": "passed_no_requests_sent",
+      "external_requests": 0,
+      "reserved_cost_usd_upper_bound": 7.856265
+    },
+    "v32_top8": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v32-formal-preflight-rrf-top8-context",
+      "status": "passed_no_requests_sent",
+      "external_requests": 0,
+      "reserved_cost_usd_upper_bound": 7.826481
+    }
+  },
+  "offline_diagnostics": {
+    "depth_sweep": "benchmark/results/pace_research/context_candidates/20261125-rrf-retrieval-depth-sweep-v2.json",
+    "top8": {
+      "selected_gold_source_recall": 0.96,
+      "macro_claim_overlap": 0.8866,
+      "claims_ge_0_4": "177/180"
+    },
+    "top32": {
+      "selected_gold_source_recall": 0.99,
+      "macro_claim_overlap": 0.862,
+      "claims_ge_0_4": "175/180"
+    },
+    "rrf_constant_sweep": {
+      "depth": 8,
+      "constants": [
+        1,
+        5,
+        10,
+        20,
+        40,
+        60,
+        100,
+        200
+      ],
+      "external_requests": 0,
+      "same_order_for_all": true
+    }
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "Generation is 69/100; Judge scoring has not started."
+  }
+}

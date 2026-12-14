@@ -1,0 +1,227 @@
+{
+  "artifact": "pace-coord01-r5-current-source-local-validation",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "command": ".venv/bin/python -m benchmark.pace_research.coord01_local --out <isolated-temp-dir>",
+  "output_isolated": true,
+  "runs": {
+    "small": {
+      "run_id": "local-coord01-small-20261202T065428-2118285",
+      "status": "closed",
+      "halt_reason": null,
+      "pending": "0E-8",
+      "known": "0.13699000",
+      "unknown": "0",
+      "known_upper": "0",
+      "known_exact": "0.13699000",
+      "n_exact": 15,
+      "n_upper": 0,
+      "n_unknown": 0,
+      "occupied": "0.13699000",
+      "requests": 15,
+      "next_index": 15,
+      "total_if_final": "0.13699000",
+      "sealed_blocks": [
+        "B1",
+        "B2"
+      ]
+    },
+    "full": {
+      "run_id": "local-coord01-full-20261202T065428-2118285",
+      "status": "closed",
+      "halt_reason": null,
+      "pending": "0E-8",
+      "known": "3.34771750",
+      "unknown": "0",
+      "known_upper": "0",
+      "known_exact": "3.34771750",
+      "n_exact": 309,
+      "n_upper": 0,
+      "n_unknown": 0,
+      "occupied": "3.34771750",
+      "requests": 309,
+      "next_index": 309,
+      "total_if_final": "3.34771750",
+      "sealed_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5"
+      ]
+    }
+  },
+  "checks": {
+    "small_15_6": true,
+    "full_309_150": true,
+    "selection_600": true,
+    "paired_50": true,
+    "two_block_halt": true,
+    "messages_309": true,
+    "faults_all": true
+  },
+  "selection_600": {
+    "n_units": 150,
+    "hashes_compared": 600,
+    "reference": "current-source-rebuild",
+    "mismatches": [],
+    "ok": true,
+    "historical_review_reference": "pace-runtime-ro01-review-20261102-v1",
+    "historical_drift_count": 60,
+    "historical_drift_sample": [
+      "PU-L1-002|P|0:canonical_messages_sha256",
+      "PU-L1-002|P|0:user_prompt_sha256",
+      "PU-L1-002|P|0:evidence_block_sha256",
+      "PU-L1-003|P|0:canonical_messages_sha256",
+      "PU-L1-003|P|0:user_prompt_sha256",
+      "PU-L1-003|P|0:evidence_block_sha256",
+      "PU-L1-011|P|0:canonical_messages_sha256",
+      "PU-L1-011|P|0:user_prompt_sha256",
+      "PU-L1-011|P|0:evidence_block_sha256",
+      "PU-L1-012|P|0:canonical_messages_sha256",
+      "PU-L1-012|P|0:user_prompt_sha256",
+      "PU-L1-012|P|0:evidence_block_sha256",
+      "PU-L1-015|P|0:canonical_messages_sha256",
+      "PU-L1-015|P|0:user_prompt_sha256",
+      "PU-L1-015|P|0:evidence_block_sha256",
+      "PU-L1-016|P|0:canonical_messages_sha256",
+      "PU-L1-016|P|0:user_prompt_sha256",
+      "PU-L1-016|P|0:evidence_block_sha256",
+      "PU-L2-018|P|0:canonical_messages_sha256",
+      "PU-L2-018|P|0:user_prompt_sha256"
+    ],
+    "current_source_rebuild_units": 150,
+    "current_source_rebuild_hashes_sha256": "d9489173a8cc7606992fd54193ee16adbeb951624b4d7afd75f20759403de090"
+  },
+  "messages_check": {
+    "n": 309,
+    "generation": 150,
+    "answer_judge": 150,
+    "safety_judge": 9,
+    "ok": true,
+    "mismatches": []
+  },
+  "paired_analysis": {
+    "path": "full/paired-analysis.json",
+    "n_complete_pairs": 50,
+    "n_excluded": 0,
+    "label": "local stub wiring only; not a model-effect estimate"
+  },
+  "fault_matrix": {
+    "count": 19,
+    "all_passed": true,
+    "cases": {
+      "generate429": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "judge_invalid": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "safety_invalid": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "safety_usage_missing": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "judge_usage_missing": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "unknown_usage": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "over_reservation": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "global_cap_reject": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "block_cap_reject": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "global_reserve_fail": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "global_reserve_checkpoint_fail": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "global_settle_fail": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "local_reserve_fail": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "scoring_fail": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "partial_fail": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "report_fail": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "local_settle_fail": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "generate_disconnect": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      },
+      "two_block_429": {
+        "halted": true,
+        "b2_absent": true,
+        "b1_artifacts": true
+      }
+    }
+  },
+  "known_runtime_warnings": [
+    "local stub responses with null usage trigger a local litellm/pydantic serializer warning; no network request occurred"
+  ],
+  "production_ready": false,
+  "release_blocked_items": [
+    "R6"
+  ],
+  "source_sha256": {
+    "benchmark/pace_research/coord01_local.py": "deaa22a7ee78115c40c948059a61e71994d3e1146ced3a77924d2c8e4d9491e2",
+    "benchmark/pace_research/coord_coordinator.py": "8b24b233d3bf96e93d9f457de571cdd69b9fdb4401f8ecff0c5fc55b3d89b710",
+    "benchmark/pace_research/coord_ledger.py": "840f76ddd41803442ef82c6ec8b864811d54d01159d59c860cf0e2789fc8cd1e",
+    "benchmark/pace_research/eval05_preflight.py": "c0ddebc0b09c3a6e1b49f47f4237b58aed83391ad112d621112aa716bd0ddca4",
+    "tests/test_pace_coord01.py": "e9561a87d2f1729e8d07fa66c40ccc060f6f1f7c60c259096c80e5af80d047d9",
+    "tests/test_pace_coord_integration.py": "26d3e85efb950af4639d21b43b968f208d3df7cdc0b60f909fa0364b2b96b469",
+    "tests/test_pace_eval05_preflight.py": "3695e6b251c193d1895b39fec2cecf5ac418f3b3bcbcc2d6a9a499a26c40a239"
+  }
+}

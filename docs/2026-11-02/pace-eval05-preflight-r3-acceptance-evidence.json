@@ -1,0 +1,145 @@
+{
+  "artifact": "pace_eval05_preflight_r3_independent_acceptance",
+  "verdict": "accepted_preflight_with_production_blockers",
+  "created_at": "2026-11-02T04:29:29.524893+00:00",
+  "executor_manifest_sha256": "150f13066231beec8b86902ec74c3443b98aa698ae1e92fbd5067c00e1aed070",
+  "code": {
+    "module_sha256": "aac236f7621e6b110b4efa8ac94f5f7a350859b4124b22e53509bd56af69a7c9",
+    "tests_sha256": "737cf3fabc91016e1d4c3622ee36ee123b782f873a3018302a255a1d2a129236"
+  },
+  "checks": {
+    "tests": {
+      "passed": 20,
+      "failed": 0,
+      "exit_code": 0,
+      "report_sha256": "2d919580a11ac79cbd94f4498eed4355aeee4275bc5ce80830b9cc842bcab11e"
+    },
+    "freeze": {
+      "inputs": 2034,
+      "mismatches": 0,
+      "runtime_files": 54,
+      "db_sha256": "d80135bce68032793c572b265babaa678a1425e4cc4969d24d7ede16612bf581",
+      "sidefiles": 0
+    },
+    "offline": {
+      "contexts": 150,
+      "canonical_hashes": 600,
+      "message_binding_mismatches": [],
+      "generation_estimate_mismatches": []
+    },
+    "history": {
+      "n_reconstructed": 70,
+      "n_mismatch": 0,
+      "usage_pairs": 69,
+      "diff_min": -6,
+      "diff_max": -6,
+      "unknown": 1,
+      "safety_samples": 0,
+      "safety_zero": true,
+      "db_events": []
+    },
+    "manifest": {
+      "registered": 30,
+      "mismatches": []
+    },
+    "late_failure": [
+      {
+        "case": "invalid_bound_input",
+        "return_code": 1,
+        "error": null,
+        "out_exists": false,
+        "files": [],
+        "passed": true
+      },
+      {
+        "case": "gate_mismatch",
+        "return_code": 1,
+        "error": null,
+        "out_exists": false,
+        "files": [],
+        "passed": true
+      }
+    ],
+    "binding_probes": [
+      {
+        "case": "binding_input_zero",
+        "accepted_invalid": false,
+        "errors": [
+          "生成 input_tokens 必须为正整数: B1|PU-L1-001|0|P|generate",
+          "生成 token 与重建消息不符: B1|PU-L1-001|0|P|generate"
+        ]
+      },
+      {
+        "case": "binding_hash_false",
+        "accepted_invalid": false,
+        "errors": [
+          "生成 reserve 摘要与重build不符: B1|PU-L1-001|0|P|generate"
+        ]
+      },
+      {
+        "case": "binding_cost_zero",
+        "accepted_invalid": false,
+        "errors": [
+          "生成估算金额必须为正: B1|PU-L1-001|0|P|generate",
+          "生成估算金额与官方价重算不符: B1|PU-L1-001|0|P|generate"
+        ]
+      },
+      {
+        "case": "binding_missing",
+        "accepted_invalid": false,
+        "errors": [
+          "生成步骤缺 known_estimate 绑定: B1|PU-L1-001|0|P|generate"
+        ]
+      },
+      {
+        "case": "judge_binding_missing",
+        "accepted_invalid": false,
+        "errors": [
+          "Judge 必须 runtime_required: B1|PU-L1-001|0|P|judge_answer",
+          "Judge binding cap 不是 4096: B1|PU-L1-001|0|P|judge_answer"
+        ]
+      },
+      {
+        "case": "top_level_output_cap_wrong",
+        "accepted_invalid": false,
+        "errors": [
+          "顶层 output_cap_tokens 不符: B1|PU-L1-001|0|P|generate",
+          "binding cap 与顶层不一致: B1|PU-L1-001|0|P|generate"
+        ]
+      },
+      {
+        "case": "unit_generate_step_wrong",
+        "accepted_invalid": false,
+        "errors": [
+          "单元 generate_step 不符: B1|PU-L1-001|0|P"
+        ]
+      },
+      {
+        "case": "caller_protocol_coherent_fake_question",
+        "accepted_invalid": false,
+        "errors": [
+          "protocol 与冻结 candidate 身份不一致：不能跳过身份校验"
+        ]
+      }
+    ],
+    "production": {
+      "production_ready": false,
+      "readonly": false,
+      "cross_block": false,
+      "local15": "blocked",
+      "batch_id": null,
+      "budget_authorized_usd": 0
+    }
+  },
+  "acceptance_table": {
+    "final_validation_zero_output": "pass",
+    "schedule_identity_and_binding": "pass",
+    "spec_types_and_version": "pass",
+    "budget_exception_hardstop": "pass",
+    "readonly_offline_boundary": "pass",
+    "history_reconstruction": "pass",
+    "production_readonly": "blocked",
+    "cross_block_coordination": "blocked",
+    "fresh_local15": "blocked"
+  }
+}

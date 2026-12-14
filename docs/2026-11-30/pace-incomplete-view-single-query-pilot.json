@@ -1,0 +1,383 @@
+{
+  "artifact": "pace-incomplete-view-retrieval-single-query-pilot",
+  "status": "completed_no_requests",
+  "external_requests": 0,
+  "question_id": "PU-L2-020",
+  "question": "What should be done if the mid-trimester examination cannot be completed according to the guidelines?",
+  "planned_queries": [
+    "What should be done if the mid-trimester examination cannot be completed according to the guidelines?",
+    "What should be done if the mid-trimester examination cannot be completed according to the guidelines? follow-up reassessment referral management counseling"
+  ],
+  "retrieval": {
+    "channels": [
+      "bm25",
+      "vector"
+    ],
+    "fusion_policy": "bm25_vector_rrf+query_level_rrf",
+    "rrf_k": 60,
+    "candidate_k_per_channel": 8,
+    "result_k": 16
+  },
+  "gold_isolation": "Both arms were retrieved and frozen before gold source/claim coverage and target-anchor rank were computed.",
+  "inputs_sha256": {
+    "dataset": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "facet_cache": "0ca9df93d1e005abb87c1339781a2980d37920239661bc3b305bb4566224bcdd",
+    "planner_code": "cad5b54538863c1eb318c9ec65d749129d32265753eef67316888c1a4c4201b6",
+    "evidence_store": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736",
+    "vector_projection": "25f43c669deb238a04945b86695138b24d5747758e03fc63946280343dc63ed9"
+  },
+  "arms": {
+    "question_only": {
+      "anchor_ids": [
+        264,
+        397,
+        263,
+        262,
+        274,
+        396,
+        273
+      ],
+      "macro_claim_overlap": 1.0,
+      "gold_source_recall": 1.0,
+      "selected_anchor_count": 7,
+      "selected_tokens": 7555,
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What should be done if the mid-trimester examination cannot be completed according to the guidelines?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_top_ids": {
+            "bm25": [
+              397,
+              264,
+              396,
+              262,
+              263,
+              39,
+              373,
+              274
+            ],
+            "vector": [
+              263,
+              262,
+              264,
+              273,
+              270,
+              647,
+              648,
+              274
+            ],
+            "graph": []
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "candidate_ids": [
+            264,
+            263,
+            262,
+            274,
+            397,
+            396,
+            273,
+            270
+          ],
+          "facet_reserve_count": 0,
+          "facet_reserve_per_query": 2,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "step": 1,
+          "anchor_id": "264",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 108.4,
+          "objective_after": 8.4,
+          "tokens": 1109,
+          "used_tokens": 1109,
+          "source_count": 1
+        },
+        {
+          "step": 2,
+          "anchor_id": "397",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 1.9,
+          "objective_after": 10.3,
+          "tokens": 1187,
+          "used_tokens": 2296,
+          "source_count": 1
+        },
+        {
+          "step": 3,
+          "anchor_id": "263",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 1.375,
+          "objective_after": 11.675,
+          "tokens": 1021,
+          "used_tokens": 3317,
+          "source_count": 2
+        },
+        {
+          "step": 4,
+          "anchor_id": "262",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 1.25,
+          "objective_after": 12.925,
+          "tokens": 986,
+          "used_tokens": 4303,
+          "source_count": 3
+        },
+        {
+          "step": 5,
+          "anchor_id": "274",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 1.125,
+          "objective_after": 14.05,
+          "tokens": 1372,
+          "used_tokens": 5675,
+          "source_count": 4
+        },
+        {
+          "step": 6,
+          "anchor_id": "396",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 0.875,
+          "objective_after": 14.925,
+          "tokens": 1005,
+          "used_tokens": 6680,
+          "source_count": 2
+        },
+        {
+          "step": 7,
+          "anchor_id": "273",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 0.75,
+          "objective_after": 15.675,
+          "tokens": 875,
+          "used_tokens": 7555,
+          "source_count": 5
+        }
+      ],
+      "target_anchor_id": 264,
+      "target_anchor_rank": 1
+    },
+    "planned_facets": {
+      "anchor_ids": [
+        270,
+        397,
+        264,
+        263,
+        273,
+        262,
+        274
+      ],
+      "macro_claim_overlap": 1.0,
+      "gold_source_recall": 1.0,
+      "selected_anchor_count": 7,
+      "selected_tokens": 7514,
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What should be done if the mid-trimester examination cannot be completed according to the guidelines?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_top_ids": {
+            "bm25": [
+              397,
+              264,
+              396,
+              262,
+              263,
+              39,
+              373,
+              274
+            ],
+            "vector": [
+              263,
+              262,
+              264,
+              273,
+              270,
+              647,
+              648,
+              274
+            ],
+            "graph": []
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_recall",
+          "query": "What should be done if the mid-trimester examination cannot be completed according to the guidelines? follow-up reassessment referral management counseling",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_top_ids": {
+            "bm25": [
+              264,
+              397,
+              263,
+              273,
+              586,
+              584,
+              577,
+              579
+            ],
+            "vector": [
+              405,
+              273,
+              263,
+              647,
+              264,
+              262,
+              648,
+              274
+            ],
+            "graph": []
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 2,
+          "candidate_count": 9,
+          "candidate_ids": [
+            264,
+            263,
+            273,
+            397,
+            262,
+            270,
+            274,
+            405,
+            396
+          ],
+          "facet_reserve_count": 1,
+          "facet_reserve_per_query": 2,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "step": 1,
+          "anchor_id": "270",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 108.844444444,
+          "objective_after": 8.844444444,
+          "tokens": 964,
+          "used_tokens": 964,
+          "source_count": 1
+        },
+        {
+          "step": 2,
+          "anchor_id": "397",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 2.066666667,
+          "objective_after": 10.911111111,
+          "tokens": 1187,
+          "used_tokens": 2151,
+          "source_count": 1
+        },
+        {
+          "step": 3,
+          "anchor_id": "264",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 1.5,
+          "objective_after": 12.411111111,
+          "tokens": 1109,
+          "used_tokens": 3260,
+          "source_count": 2
+        },
+        {
+          "step": 4,
+          "anchor_id": "263",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 1.388888889,
+          "objective_after": 13.8,
+          "tokens": 1021,
+          "used_tokens": 4281,
+          "source_count": 3
+        },
+        {
+          "step": 5,
+          "anchor_id": "273",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 1.277777778,
+          "objective_after": 15.077777778,
+          "tokens": 875,
+          "used_tokens": 5156,
+          "source_count": 4
+        },
+        {
+          "step": 6,
+          "anchor_id": "262",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 1.055555556,
+          "objective_after": 16.133333334,
+          "tokens": 986,
+          "used_tokens": 6142,
+          "source_count": 5
+        },
+        {
+          "step": 7,
+          "anchor_id": "274",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 0.833333333,
+          "objective_after": 16.966666667,
+          "tokens": 1372,
+          "used_tokens": 7514,
+          "source_count": 6
+        }
+      ],
+      "target_anchor_id": 264,
+      "target_anchor_rank": 3
+    }
+  },
+  "interpretation": "The generic incomplete-exam target anchor is selected in both arms. Planned facets move it from rank 1 to rank 3 without changing lexical claim overlap or gold-source recall; this pilot does not support promotion."
+}

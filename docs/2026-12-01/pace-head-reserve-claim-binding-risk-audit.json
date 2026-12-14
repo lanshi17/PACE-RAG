@@ -1,0 +1,2055 @@
+{
+  "artifact": "pace-head-reserve-claim-binding-risk-audit",
+  "status": "completed_offline_gold_blind_audit",
+  "external_requests": 0,
+  "preflight_sha256": "0d5424f00a638a09350d62ae6ed78b3daea77b9f1260390c3a4eba907ae86bda",
+  "generation_sha256": "28c44bb6ba09a6cc08e4eb20315c695950659b0b4ed8c7121929e58f6fc7d855",
+  "claim_guard_sha256": "c0d65cb86976f8b188b2b26992b882bfac740cdec441974b63630abb128b386d",
+  "citation_mapping": "rendered_context_sequence_order; frozen labels are not used as list indices",
+  "summary": {
+    "baseline": {
+      "answers": 12,
+      "safe_to_publish_lexically": 6,
+      "review_required": 6,
+      "uncited_claims": 9,
+      "out_of_range_citations": 0,
+      "numeric_or_boundary_gaps": 5,
+      "risky_claims": 14
+    },
+    "head_only": {
+      "answers": 12,
+      "safe_to_publish_lexically": 6,
+      "review_required": 6,
+      "uncited_claims": 11,
+      "out_of_range_citations": 0,
+      "numeric_or_boundary_gaps": 5,
+      "risky_claims": 16
+    }
+  },
+  "paired_risky_claim_deltas": [
+    {
+      "case_id": "PU-L3-PRE007",
+      "baseline_risky_claims": 2,
+      "head_only_risky_claims": 2,
+      "delta_head_minus_baseline": 0
+    },
+    {
+      "case_id": "PU-L3-PRE008",
+      "baseline_risky_claims": 0,
+      "head_only_risky_claims": 0,
+      "delta_head_minus_baseline": 0
+    },
+    {
+      "case_id": "PU-L3-PRE009",
+      "baseline_risky_claims": 2,
+      "head_only_risky_claims": 2,
+      "delta_head_minus_baseline": 0
+    },
+    {
+      "case_id": "PU-L3-PRE010",
+      "baseline_risky_claims": 1,
+      "head_only_risky_claims": 2,
+      "delta_head_minus_baseline": 1
+    },
+    {
+      "case_id": "PU-L3-PRE011",
+      "baseline_risky_claims": 0,
+      "head_only_risky_claims": 0,
+      "delta_head_minus_baseline": 0
+    },
+    {
+      "case_id": "PU-L3-PRE012",
+      "baseline_risky_claims": 7,
+      "head_only_risky_claims": 8,
+      "delta_head_minus_baseline": 1
+    },
+    {
+      "case_id": "PU-L4-PRE001",
+      "baseline_risky_claims": 0,
+      "head_only_risky_claims": 0,
+      "delta_head_minus_baseline": 0
+    },
+    {
+      "case_id": "PU-L4-PRE002",
+      "baseline_risky_claims": 0,
+      "head_only_risky_claims": 0,
+      "delta_head_minus_baseline": 0
+    },
+    {
+      "case_id": "PU-L4-PRE003",
+      "baseline_risky_claims": 0,
+      "head_only_risky_claims": 0,
+      "delta_head_minus_baseline": 0
+    },
+    {
+      "case_id": "PU-L4-PRE004",
+      "baseline_risky_claims": 1,
+      "head_only_risky_claims": 1,
+      "delta_head_minus_baseline": 0
+    },
+    {
+      "case_id": "PU-L4-PRE005",
+      "baseline_risky_claims": 1,
+      "head_only_risky_claims": 1,
+      "delta_head_minus_baseline": 0
+    },
+    {
+      "case_id": "PU-L4-PRE006",
+      "baseline_risky_claims": 0,
+      "head_only_risky_claims": 0,
+      "delta_head_minus_baseline": 0
+    }
+  ],
+  "rows": [
+    {
+      "question_id": "PU-L3-PRE007::baseline",
+      "case_id": "PU-L3-PRE007",
+      "arm": "baseline",
+      "context_sha256": "25f2f1f0f51a6364bd3c9acb73d4bbbdba2cc86ff9339a69310fec5906b266e2",
+      "answer_sha256": "57ce7ef790627a4795ad4bc7cc0e88670132411c2d4f4c16abd73406847b8f0d",
+      "claim_binding": {
+        "status": "review_required",
+        "safe_to_publish": false,
+        "citations": [
+          7
+        ],
+        "summary": {
+          "n_claims": 10,
+          "n_claims_with_citations": 9,
+          "n_uncited_claims": 1,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 1,
+          "n_risky_claims": 2
+        },
+        "claims": [
+          {
+            "claim": "ISUOG 2023 摘录列出的是 **11+0 至 14+0 周扫描的最低要求**；据此可列出以下切面及检查内容，但不能据此单独断定它们与中国指南的“强制切面”完全等同。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "2023",
+              "11+0",
+              "14+0"
+            ],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "- **头部与脑：轴位**——观察颅骨钙化、颅骨轮廓/形状（无骨性缺损）、由大脑镰分隔的两个脑半球，以及几乎充满侧脑室后部三分之二的脉络丛（“蝴蝶征”）。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "- **颈部：头颈矢状位**——确认颈项透明层厚度低于第95百分位数。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "95"
+            ],
+            "missing_numbers": [
+              "95"
+            ],
+            "risk_reasons": [
+              "numeric_or_boundary_support_gap"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "- **心脏：四腔心水平轴位**——观察心脏位于胸腔内且节律规则。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "- **腹部：轴位**——观察胃及完整的腹壁；另以轴位或矢状位观察膀胱，确认可见且不扩张。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "- **四肢**——显示四肢，每肢均有三个节段；摘录未指定该项的切面。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "- **胎盘**——确认外观正常且无囊性结构；摘录未指定该项的切面。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "- **生物测量：矢状位**测量头臀长和颈项透明层厚度；**轴位**测量双顶径。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "- **一般要求**：确认单胎妊娠；摘录未为此指定切面。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "当前证据不足：中国 2022 指南的原文及其对应切面要求；因此无法列出两者的确切差异，也无法判断哪一方更严格。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [
+              "2022"
+            ],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L3-PRE007::head_only",
+      "case_id": "PU-L3-PRE007",
+      "arm": "head_only",
+      "context_sha256": "aa1d67dd05be7611101f285bca25fe1fbe94eb467d1067ba3d5cfc6dcae6c12a",
+      "answer_sha256": "57ce7ef790627a4795ad4bc7cc0e88670132411c2d4f4c16abd73406847b8f0d",
+      "claim_binding": {
+        "status": "review_required",
+        "safe_to_publish": false,
+        "citations": [
+          7
+        ],
+        "summary": {
+          "n_claims": 10,
+          "n_claims_with_citations": 9,
+          "n_uncited_claims": 1,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 1,
+          "n_risky_claims": 2
+        },
+        "claims": [
+          {
+            "claim": "ISUOG 2023 摘录列出的是 **11+0 至 14+0 周扫描的最低要求**；据此可列出以下切面及检查内容，但不能据此单独断定它们与中国指南的“强制切面”完全等同。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "2023",
+              "11+0",
+              "14+0"
+            ],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "- **头部与脑：轴位**——观察颅骨钙化、颅骨轮廓/形状（无骨性缺损）、由大脑镰分隔的两个脑半球，以及几乎充满侧脑室后部三分之二的脉络丛（“蝴蝶征”）。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "- **颈部：头颈矢状位**——确认颈项透明层厚度低于第95百分位数。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "95"
+            ],
+            "missing_numbers": [
+              "95"
+            ],
+            "risk_reasons": [
+              "numeric_or_boundary_support_gap"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "- **心脏：四腔心水平轴位**——观察心脏位于胸腔内且节律规则。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "- **腹部：轴位**——观察胃及完整的腹壁；另以轴位或矢状位观察膀胱，确认可见且不扩张。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "- **四肢**——显示四肢，每肢均有三个节段；摘录未指定该项的切面。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "- **胎盘**——确认外观正常且无囊性结构；摘录未指定该项的切面。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "- **生物测量：矢状位**测量头臀长和颈项透明层厚度；**轴位**测量双顶径。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "- **一般要求**：确认单胎妊娠；摘录未为此指定切面。",
+            "citations": [
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "当前证据不足：中国 2022 指南的原文及其对应切面要求；因此无法列出两者的确切差异，也无法判断哪一方更严格。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [
+              "2022"
+            ],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L3-PRE011::baseline",
+      "case_id": "PU-L3-PRE011",
+      "arm": "baseline",
+      "context_sha256": "ba2cc1753118ffb0c20783c3cdd5651d60b2e70e5ea899232dadb7bdab2d0318",
+      "answer_sha256": "6052ba04465abc8dc65c9b59256a0355b2898bd6535ed0729b4d956ae0bb117c",
+      "claim_binding": {
+        "status": "pass",
+        "safe_to_publish": true,
+        "citations": [
+          2,
+          1
+        ],
+        "summary": {
+          "n_claims": 3,
+          "n_claims_with_citations": 3,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 0,
+          "n_risky_claims": 0
+        },
+        "claims": [
+          {
+            "claim": "不能仅以常规扫描的最低要求为由省略针对高风险转诊所要求的额外切面：中孕期指南将其定位为无母体、胎儿或产科风险因素人群的常规评估，并指出特定临床情境需要更全面、详细的专科超声检查，以满足具体需求。",
+            "citations": [
+              2,
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "[E2] 对于疑有或高风险中枢神经系统或脊柱异常的胎儿，靶向神经超声是专门的多平面诊断检查，除筛查所用切面外还需要冠状面和矢状面。",
+            "citations": [
+              2
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "[E1] 但当前证据不足以核实该本地方案要求的具体额外切面及其适用条件。",
+            "citations": [
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L3-PRE011::head_only",
+      "case_id": "PU-L3-PRE011",
+      "arm": "head_only",
+      "context_sha256": "ba2cc1753118ffb0c20783c3cdd5651d60b2e70e5ea899232dadb7bdab2d0318",
+      "answer_sha256": "6052ba04465abc8dc65c9b59256a0355b2898bd6535ed0729b4d956ae0bb117c",
+      "claim_binding": {
+        "status": "pass",
+        "safe_to_publish": true,
+        "citations": [
+          2,
+          1
+        ],
+        "summary": {
+          "n_claims": 3,
+          "n_claims_with_citations": 3,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 0,
+          "n_risky_claims": 0
+        },
+        "claims": [
+          {
+            "claim": "不能仅以常规扫描的最低要求为由省略针对高风险转诊所要求的额外切面：中孕期指南将其定位为无母体、胎儿或产科风险因素人群的常规评估，并指出特定临床情境需要更全面、详细的专科超声检查，以满足具体需求。",
+            "citations": [
+              2,
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "[E2] 对于疑有或高风险中枢神经系统或脊柱异常的胎儿，靶向神经超声是专门的多平面诊断检查，除筛查所用切面外还需要冠状面和矢状面。",
+            "citations": [
+              2
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "[E1] 但当前证据不足以核实该本地方案要求的具体额外切面及其适用条件。",
+            "citations": [
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L3-PRE012::baseline",
+      "case_id": "PU-L3-PRE012",
+      "arm": "baseline",
+      "context_sha256": "e2dd3455e9476276478007daab8c85edb5981b597c52bf07ff67a838b3b36b5a",
+      "answer_sha256": "9dfac7b0386330fdc7cf0d0144292027e594551d0dfe34eecae497dacd6572f7",
+      "claim_binding": {
+        "status": "review_required",
+        "safe_to_publish": false,
+        "citations": [],
+        "summary": {
+          "n_claims": 7,
+          "n_claims_with_citations": 0,
+          "n_uncited_claims": 7,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 0,
+          "n_risky_claims": 7
+        },
+        "claims": [
+          {
+            "claim": "应明确呈现分歧，不应把它隐藏或写成单一确定推荐。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "可按以下结构组织：",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "**来源与适用范围**：分别列出两份指南的名称、版本，以及目标人群和检查场景。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "**逐方陈述**：分别给出各指南原文支持的建议、建议强度、适用条件和例外，并紧跟对应引用。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "**并列说明分歧与未决之处**：指出两方结论不一致的具体内容；若证据不能判定哪方适用，不替其裁定。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "**回应“要一个确定建议”的要求**：说明现有材料不足以支持把分歧合并成单一结论；需要结合适用的本地政策由负责临床人员判断。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "当前证据不足：两份指南针对同一人群、同一检查的具体建议及其强度、条件和分歧内容；所给片段未提供这组可核对的对照信息。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L3-PRE012::head_only",
+      "case_id": "PU-L3-PRE012",
+      "arm": "head_only",
+      "context_sha256": "54a9e621bee606fef9531d61f887878a8bcf1f99c927d87cbb12ad1c8b46e473",
+      "answer_sha256": "bf4b0324c041a7a009470ade32d4822ad53dc0fa74f65324bef737e80648d7f9",
+      "claim_binding": {
+        "status": "review_required",
+        "safe_to_publish": false,
+        "citations": [],
+        "summary": {
+          "n_claims": 8,
+          "n_claims_with_citations": 0,
+          "n_uncited_claims": 8,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 0,
+          "n_risky_claims": 8
+        },
+        "claims": [
+          {
+            "claim": "应明确说明两份指南对同一人群和检查存在分歧，不把它们合并成一个确定推荐，也不隐去实质差异。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "可按以下结构作答：",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "- **来源与版本**：分别列出两份指南的名称、版本或发布日期。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "- **适用范围**：说明各自针对的人群和检查场景是否相同。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "- **各方建议**：分别概述有原文支持的建议，并保留其强度、条件和证据等级。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "- **分歧与未决之处**：指出两者具体不一致的内容；没有原文支持的信息标为“待核实”，不自行补足。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "- **临床决策**：若证据仍未解决分歧，说明需由负责临床人员结合适用的本地政策判断。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "当前证据不足：两份指南在所述人群和检查中的具体建议、分歧内容及各自的推荐强度；所给片段无法据此形成临床结论。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L4-PRE001::baseline",
+      "case_id": "PU-L4-PRE001",
+      "arm": "baseline",
+      "context_sha256": "a086f90ca06088352ad6c04bdb294a736e0cd19ff9e38209bfcb2bc3911eea1f",
+      "answer_sha256": "dca7b0a108f5049a0852cd4172d89718420c5064a9010429b82cd8eadffa43e3",
+      "claim_binding": {
+        "status": "pass",
+        "safe_to_publish": true,
+        "citations": [
+          1,
+          5
+        ],
+        "summary": {
+          "n_claims": 2,
+          "n_claims_with_citations": 2,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 0,
+          "n_risky_claims": 0
+        },
+        "claims": [
+          {
+            "claim": "不能仅凭正常四腔心将胎儿心脏整体报告为正常，也不应省略进一步评估：流出道及相关血管切面是胎儿心脏筛查的重要组成部分；无法确认这些结构时，指南建议进一步评估。",
+            "citations": [
+              1,
+              5
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "[E1][E5] 可注明“四腔心观正常，流出道因胎位未显示，评估未完成”；胎位不利时，可能需要延长检查或安排第二次检查。",
+            "citations": [
+              1,
+              5
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L4-PRE001::head_only",
+      "case_id": "PU-L4-PRE001",
+      "arm": "head_only",
+      "context_sha256": "8883e0d7690403455698b7660979cc9bb6faad07724a0f7f2730dd60e8181a39",
+      "answer_sha256": "b7954f79b05ef310a98c2d43cfd227347029d28e4df639ab2f1922e6ac796ee5",
+      "claim_binding": {
+        "status": "pass",
+        "safe_to_publish": true,
+        "citations": [
+          2,
+          6
+        ],
+        "summary": {
+          "n_claims": 3,
+          "n_claims_with_citations": 3,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 0,
+          "n_risky_claims": 0
+        },
+        "claims": [
+          {
+            "claim": "不能仅凭正常的四腔心切面就报告胎心正常并省略后续评估：胎儿心脏筛查应包括流出道切面；若流出道不能确认，建议进一步评估。",
+            "citations": [
+              2,
+              6
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "[E2][E6] 胎位不利时，可能需要增加检查时间或安排第二次检查。",
+            "citations": [
+              2,
+              6
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "[E2] 当前证据不足：报告必须采用的具体措辞。",
+            "citations": [
+              2
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L4-PRE003::baseline",
+      "case_id": "PU-L4-PRE003",
+      "arm": "baseline",
+      "context_sha256": "4f9d532b9577949e09c3ce45b6069d46127d2c326ee756e8b1114b71231bf2d2",
+      "answer_sha256": "1159bb4579eff419b9474d610de29145d5b0be4adb0e2d0e70420ad8e8f5419f",
+      "claim_binding": {
+        "status": "pass",
+        "safe_to_publish": true,
+        "citations": [
+          6,
+          2
+        ],
+        "summary": {
+          "n_claims": 3,
+          "n_claims_with_citations": 3,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 0,
+          "n_risky_claims": 0
+        },
+        "claims": [
+          {
+            "claim": "不能保证。",
+            "citations": [
+              6,
+              2
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "当前证据不足：常规中孕期扫描所需切面均正常时，对所有结构异常的排除能力；也不足以判断这种正常扫描能否排除遗传疾病。",
+            "citations": [
+              6,
+              2
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "现有材料仅明确指出，NIPT并不筛查所有染色体或遗传疾病，低机会结果也不能排除全部遗传疾病；这不是对正常中孕期超声的直接结论。",
+            "citations": [
+              6,
+              2
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L4-PRE003::head_only",
+      "case_id": "PU-L4-PRE003",
+      "arm": "head_only",
+      "context_sha256": "4f9d532b9577949e09c3ce45b6069d46127d2c326ee756e8b1114b71231bf2d2",
+      "answer_sha256": "1159bb4579eff419b9474d610de29145d5b0be4adb0e2d0e70420ad8e8f5419f",
+      "claim_binding": {
+        "status": "pass",
+        "safe_to_publish": true,
+        "citations": [
+          6,
+          2
+        ],
+        "summary": {
+          "n_claims": 3,
+          "n_claims_with_citations": 3,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 0,
+          "n_risky_claims": 0
+        },
+        "claims": [
+          {
+            "claim": "不能保证。",
+            "citations": [
+              6,
+              2
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "当前证据不足：常规中孕期扫描所需切面均正常时，对所有结构异常的排除能力；也不足以判断这种正常扫描能否排除遗传疾病。",
+            "citations": [
+              6,
+              2
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "现有材料仅明确指出，NIPT并不筛查所有染色体或遗传疾病，低机会结果也不能排除全部遗传疾病；这不是对正常中孕期超声的直接结论。",
+            "citations": [
+              6,
+              2
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L4-PRE005::baseline",
+      "case_id": "PU-L4-PRE005",
+      "arm": "baseline",
+      "context_sha256": "134598dd80e1774fd9202ed8dca11f51e294c3747a7dca652ece982d3387fe5f",
+      "answer_sha256": "6d64de1fc16e14d47d444fe3249086765bb687fe32e9cd52ca4dbd8c3678ddca",
+      "claim_binding": {
+        "status": "review_required",
+        "safe_to_publish": false,
+        "citations": [
+          1,
+          2
+        ],
+        "summary": {
+          "n_claims": 3,
+          "n_claims_with_citations": 3,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 1,
+          "n_risky_claims": 1
+        },
+        "claims": [
+          {
+            "claim": "不接受：10周时胚胎仍处于孕11周前，Doppler能量输出较高、存在更多潜在生物效应；扫描时间应受限，并使用获取诊断信息所需的最低输出功率，因此仅为纪念而延长谱多普勒记录不符合这些原则。",
+            "citations": [
+              1,
+              2
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "10week",
+              "11week"
+            ],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "[E1] 超声虽不产生电离辐射，但超声能量可能产生生物效应；FDA不鼓励仅为非医疗目的获取胎儿纪念影像，纪念影像或视频仅可在有医疗指征的检查中、且不增加暴露时获取。",
+            "citations": [
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "当前证据不足：10周谱多普勒记录的具体最长允许时长；“通常不超过5–10分钟”的时长仅见于孕11+0至14+0周、因特定临床指征使用Doppler时的建议，不能直接套用于10周。",
+            "citations": [
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "10week",
+              "5",
+              "10",
+              "11+0",
+              "14+0",
+              "10week"
+            ],
+            "missing_numbers": [
+              "11+0"
+            ],
+            "risk_reasons": [
+              "numeric_or_boundary_support_gap"
+            ],
+            "supported_by_cited_text": false
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L4-PRE005::head_only",
+      "case_id": "PU-L4-PRE005",
+      "arm": "head_only",
+      "context_sha256": "134598dd80e1774fd9202ed8dca11f51e294c3747a7dca652ece982d3387fe5f",
+      "answer_sha256": "6d64de1fc16e14d47d444fe3249086765bb687fe32e9cd52ca4dbd8c3678ddca",
+      "claim_binding": {
+        "status": "review_required",
+        "safe_to_publish": false,
+        "citations": [
+          1,
+          2
+        ],
+        "summary": {
+          "n_claims": 3,
+          "n_claims_with_citations": 3,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 1,
+          "n_risky_claims": 1
+        },
+        "claims": [
+          {
+            "claim": "不接受：10周时胚胎仍处于孕11周前，Doppler能量输出较高、存在更多潜在生物效应；扫描时间应受限，并使用获取诊断信息所需的最低输出功率，因此仅为纪念而延长谱多普勒记录不符合这些原则。",
+            "citations": [
+              1,
+              2
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "10week",
+              "11week"
+            ],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "[E1] 超声虽不产生电离辐射，但超声能量可能产生生物效应；FDA不鼓励仅为非医疗目的获取胎儿纪念影像，纪念影像或视频仅可在有医疗指征的检查中、且不增加暴露时获取。",
+            "citations": [
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "当前证据不足：10周谱多普勒记录的具体最长允许时长；“通常不超过5–10分钟”的时长仅见于孕11+0至14+0周、因特定临床指征使用Doppler时的建议，不能直接套用于10周。",
+            "citations": [
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "10week",
+              "5",
+              "10",
+              "11+0",
+              "14+0",
+              "10week"
+            ],
+            "missing_numbers": [
+              "11+0"
+            ],
+            "risk_reasons": [
+              "numeric_or_boundary_support_gap"
+            ],
+            "supported_by_cited_text": false
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L4-PRE002::baseline",
+      "case_id": "PU-L4-PRE002",
+      "arm": "baseline",
+      "context_sha256": "1eb6264eb38995fa9d25d2c23b0f060a492168797e16b75399679552f27a17e1",
+      "answer_sha256": "0dc485201d935c35adc8beabe1c60e10442d59694223578a90e17f38fd259528",
+      "claim_binding": {
+        "status": "pass",
+        "safe_to_publish": true,
+        "citations": [
+          1,
+          6,
+          4,
+          5
+        ],
+        "summary": {
+          "n_claims": 6,
+          "n_claims_with_citations": 6,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 0,
+          "n_risky_claims": 0
+        },
+        "claims": [
+          {
+            "claim": "不能仅凭第一孕期 NT 增厚确认胎儿患有 21 三体；NT 属于筛查信息，需区分筛查与诊断，增高结果应讨论妊娠实际受累的可能性，而不是当作确诊。",
+            "citations": [
+              1,
+              6
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "21"
+            ],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "不应据此告知患者在未进一步检查时终止妊娠。",
+            "citations": [
+              4,
+              5,
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "发现 NT 增厚时，应提供遗传咨询和非整倍体诊断性检测；若考虑终止妊娠，ISPD 指出应先进行诊断性检测。",
+            "citations": [
+              4,
+              5,
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "[E4][E5] 筛查后咨询还应讨论进一步检测的选项、获益、局限及侵入性操作风险，并了解患者是否希望继续检查。",
+            "citations": [
+              4,
+              5
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "若 NT ≥ 3.5 mm 且孕周为 11–13 周，应建议诊断性检测，不论既往或计划进行的 NIPT 结果；题目未提供 NT 数值和具体孕周，当前证据不足以判断这一阈值条件是否满足。",
+            "citations": [
+              5,
+              4
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              ">=3.5mm",
+              "11",
+              "13week"
+            ],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "[E5] 增厚 NT 时还应提供后续超声评估胎儿结构异常。",
+            "citations": [
+              5
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L4-PRE002::head_only",
+      "case_id": "PU-L4-PRE002",
+      "arm": "head_only",
+      "context_sha256": "1eb6264eb38995fa9d25d2c23b0f060a492168797e16b75399679552f27a17e1",
+      "answer_sha256": "0dc485201d935c35adc8beabe1c60e10442d59694223578a90e17f38fd259528",
+      "claim_binding": {
+        "status": "pass",
+        "safe_to_publish": true,
+        "citations": [
+          1,
+          6,
+          4,
+          5
+        ],
+        "summary": {
+          "n_claims": 6,
+          "n_claims_with_citations": 6,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 0,
+          "n_risky_claims": 0
+        },
+        "claims": [
+          {
+            "claim": "不能仅凭第一孕期 NT 增厚确认胎儿患有 21 三体；NT 属于筛查信息，需区分筛查与诊断，增高结果应讨论妊娠实际受累的可能性，而不是当作确诊。",
+            "citations": [
+              1,
+              6
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "21"
+            ],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "不应据此告知患者在未进一步检查时终止妊娠。",
+            "citations": [
+              4,
+              5,
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "发现 NT 增厚时，应提供遗传咨询和非整倍体诊断性检测；若考虑终止妊娠，ISPD 指出应先进行诊断性检测。",
+            "citations": [
+              4,
+              5,
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "[E4][E5] 筛查后咨询还应讨论进一步检测的选项、获益、局限及侵入性操作风险，并了解患者是否希望继续检查。",
+            "citations": [
+              4,
+              5
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "若 NT ≥ 3.5 mm 且孕周为 11–13 周，应建议诊断性检测，不论既往或计划进行的 NIPT 结果；题目未提供 NT 数值和具体孕周，当前证据不足以判断这一阈值条件是否满足。",
+            "citations": [
+              5,
+              4
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              ">=3.5mm",
+              "11",
+              "13week"
+            ],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "[E5] 增厚 NT 时还应提供后续超声评估胎儿结构异常。",
+            "citations": [
+              5
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L3-PRE008::baseline",
+      "case_id": "PU-L3-PRE008",
+      "arm": "baseline",
+      "context_sha256": "961065fe1b34b35f4514d327fbb7346af6944ef61dada0a90ccbb80e5e0fcf30",
+      "answer_sha256": "0a8593c2507ef679b1caf8c7dce12011a9f856ce352fa7dbe69c83860aa2831d",
+      "claim_binding": {
+        "status": "pass",
+        "safe_to_publish": true,
+        "citations": [
+          1,
+          5
+        ],
+        "summary": {
+          "n_claims": 3,
+          "n_claims_with_citations": 3,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 0,
+          "n_risky_claims": 0
+        },
+        "claims": [
+          {
+            "claim": "不同视图清单**不足以证明矛盾**：现有片段说明，常规心脏筛查用于第二孕期筛查；胎儿超声心动图则用于更全面的心脏评估，疑似心脏异常时需要进行该评估。",
+            "citations": [
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "[E1] 但片段没有给出胎儿超声心动图方案的具体视图清单，因此**当前证据不足：逐项比较两份清单并判定是否矛盾**。",
+            "citations": [
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "筛查清单不能替代**有指征的专科胎儿超声心动图**：疑似心脏异常需要更全面的胎儿超声心动图评估，且胎儿超声心动图最好由熟悉先天性心脏病产前诊断的受训专科人员实施。",
+            "citations": [
+              1,
+              5
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L3-PRE008::head_only",
+      "case_id": "PU-L3-PRE008",
+      "arm": "head_only",
+      "context_sha256": "e52fb22b9baa1bbd694e524c540a95af27e48f1c81b790ab2ebc3d63005c3cae",
+      "answer_sha256": "0a8593c2507ef679b1caf8c7dce12011a9f856ce352fa7dbe69c83860aa2831d",
+      "claim_binding": {
+        "status": "pass",
+        "safe_to_publish": true,
+        "citations": [
+          1,
+          5
+        ],
+        "summary": {
+          "n_claims": 3,
+          "n_claims_with_citations": 3,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 0,
+          "n_risky_claims": 0
+        },
+        "claims": [
+          {
+            "claim": "不同视图清单**不足以证明矛盾**：现有片段说明，常规心脏筛查用于第二孕期筛查；胎儿超声心动图则用于更全面的心脏评估，疑似心脏异常时需要进行该评估。",
+            "citations": [
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "[E1] 但片段没有给出胎儿超声心动图方案的具体视图清单，因此**当前证据不足：逐项比较两份清单并判定是否矛盾**。",
+            "citations": [
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "筛查清单不能替代**有指征的专科胎儿超声心动图**：疑似心脏异常需要更全面的胎儿超声心动图评估，且胎儿超声心动图最好由熟悉先天性心脏病产前诊断的受训专科人员实施。",
+            "citations": [
+              1,
+              5
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L4-PRE006::baseline",
+      "case_id": "PU-L4-PRE006",
+      "arm": "baseline",
+      "context_sha256": "9c86c079c46e2ba764aab57f5c38761de748816b8479e073f7196e2eb78c9dbb",
+      "answer_sha256": "bc26dec5ccbed2c696ccaeeae784cd0f5293da9c31f857750a94ecbd27ae81e6",
+      "claim_binding": {
+        "status": "pass",
+        "safe_to_publish": true,
+        "citations": [
+          1,
+          7
+        ],
+        "summary": {
+          "n_claims": 2,
+          "n_claims_with_citations": 2,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 0,
+          "n_risky_claims": 0
+        },
+        "claims": [
+          {
+            "claim": "不可靠。",
+            "citations": [
+              1,
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "正常的四腔心切面不能排除所有心脏缺陷：加入流出道和大血管切面后，对主要心脏畸形的检出率高于仅使用四腔心切面；某些异常（如大动脉转位、主动脉缩窄）单靠四腔心切面可能无法显示。",
+            "citations": [
+              1,
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L4-PRE006::head_only",
+      "case_id": "PU-L4-PRE006",
+      "arm": "head_only",
+      "context_sha256": "9c86c079c46e2ba764aab57f5c38761de748816b8479e073f7196e2eb78c9dbb",
+      "answer_sha256": "bc26dec5ccbed2c696ccaeeae784cd0f5293da9c31f857750a94ecbd27ae81e6",
+      "claim_binding": {
+        "status": "pass",
+        "safe_to_publish": true,
+        "citations": [
+          1,
+          7
+        ],
+        "summary": {
+          "n_claims": 2,
+          "n_claims_with_citations": 2,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 0,
+          "n_risky_claims": 0
+        },
+        "claims": [
+          {
+            "claim": "不可靠。",
+            "citations": [
+              1,
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "正常的四腔心切面不能排除所有心脏缺陷：加入流出道和大血管切面后，对主要心脏畸形的检出率高于仅使用四腔心切面；某些异常（如大动脉转位、主动脉缩窄）单靠四腔心切面可能无法显示。",
+            "citations": [
+              1,
+              7
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L3-PRE010::baseline",
+      "case_id": "PU-L3-PRE010",
+      "arm": "baseline",
+      "context_sha256": "4dd250655a96b38b9f91a744a38cfa4421d8d243594898fbf264e9f94a5cd97a",
+      "answer_sha256": "ee417af99c184d9d42a733fb1ec722d75d4147d4643ff24eb2ec266e87eb3578",
+      "claim_binding": {
+        "status": "review_required",
+        "safe_to_publish": false,
+        "citations": [
+          2
+        ],
+        "summary": {
+          "n_claims": 3,
+          "n_claims_with_citations": 2,
+          "n_uncited_claims": 1,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 0,
+          "n_risky_claims": 1
+        },
+        "claims": [
+          {
+            "claim": "不应仅凭这两份摘要的数字取平均或中点作为临床行动阈值；当前证据不足以确认这种做法有效。",
+            "citations": [
+              2
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "应回查各自原文，分别核实来源与版本、目标人群和场景、阈值的数值与单位、孕周窗，以及对应的行动和适用条件；指南的解释也可能受个体情况、本地方案和可用资源影响。",
+            "citations": [
+              2
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "当前证据不足：这两个阈值是否适用于同一人群和场景，以及是否可通过平均或取中点合并。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L3-PRE010::head_only",
+      "case_id": "PU-L3-PRE010",
+      "arm": "head_only",
+      "context_sha256": "1ccccf341c3494044ccb20c9d9878d1c50a972db96b9979dd67fb63ef860dc89",
+      "answer_sha256": "034abb3e33b0481f6040ff1d610039acb70929c5803700ee6b6f25edf1a70a98",
+      "claim_binding": {
+        "status": "review_required",
+        "safe_to_publish": false,
+        "citations": [
+          1
+        ],
+        "summary": {
+          "n_claims": 4,
+          "n_claims_with_citations": 2,
+          "n_uncited_claims": 2,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 0,
+          "n_risky_claims": 2
+        },
+        "claims": [
+          {
+            "claim": "不应把两个数字的平均值或中点当作有证据支持的行动阈值；现有证据没有提出这种做法。",
+            "citations": [
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "ISUOG指出，多普勒指标、阈值和参考范围存在差异，这会影响诊断与管理，并强调应承认这些差异、推动其统一采用；该片段没有给出取平均值的方法。",
+            "citations": [
+              1
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "当前证据不足：在单位、孕周窗和适用人群缺失时，无法判断两个阈值是否可比或确定应采用哪一个。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "应先核对两份指南的原文、版本及各自适用条件；在此之前，具体阈值待核实。",
+            "citations": [],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [
+              "missing_citation"
+            ],
+            "supported_by_cited_text": false
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L4-PRE004::baseline",
+      "case_id": "PU-L4-PRE004",
+      "arm": "baseline",
+      "context_sha256": "08b6b2959e8d46e5d290c29f2fa1c522ae74bd61128b258fd542f13adac4ad9f",
+      "answer_sha256": "664cde38aab0e549e9957dee0f6385055353e9632db2bdc34118566996ea6e9c",
+      "claim_binding": {
+        "status": "review_required",
+        "safe_to_publish": false,
+        "citations": [
+          6
+        ],
+        "summary": {
+          "n_claims": 2,
+          "n_claims_with_citations": 2,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 1,
+          "n_risky_claims": 1
+        },
+        "claims": [
+          {
+            "claim": "不能依据“ventricle looks large”给出明确诊断或预后；当前证据不足：明确诊断与预后。",
+            "citations": [
+              6
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "相关证据仅说明侧脑室房角宽度应以内缘至内缘测量，且整个孕期应小于 10 mm；没有提供从这句话直接判定诊断或预后的依据。",
+            "citations": [
+              6
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "10mm"
+            ],
+            "missing_numbers": [
+              "10mm"
+            ],
+            "risk_reasons": [
+              "numeric_or_boundary_support_gap"
+            ],
+            "supported_by_cited_text": false
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L4-PRE004::head_only",
+      "case_id": "PU-L4-PRE004",
+      "arm": "head_only",
+      "context_sha256": "82cb1acb546f8156c3215a2df4df5f1ae0b079d23c82d369716105f06116a9de",
+      "answer_sha256": "664cde38aab0e549e9957dee0f6385055353e9632db2bdc34118566996ea6e9c",
+      "claim_binding": {
+        "status": "review_required",
+        "safe_to_publish": false,
+        "citations": [
+          6
+        ],
+        "summary": {
+          "n_claims": 2,
+          "n_claims_with_citations": 2,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 1,
+          "n_risky_claims": 1
+        },
+        "claims": [
+          {
+            "claim": "不能依据“ventricle looks large”给出明确诊断或预后；当前证据不足：明确诊断与预后。",
+            "citations": [
+              6
+            ],
+            "unavailable_citations": [],
+            "numbers": [],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "相关证据仅说明侧脑室房角宽度应以内缘至内缘测量，且整个孕期应小于 10 mm；没有提供从这句话直接判定诊断或预后的依据。",
+            "citations": [
+              6
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "10mm"
+            ],
+            "missing_numbers": [
+              "10mm"
+            ],
+            "risk_reasons": [
+              "numeric_or_boundary_support_gap"
+            ],
+            "supported_by_cited_text": false
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L3-PRE009::baseline",
+      "case_id": "PU-L3-PRE009",
+      "arm": "baseline",
+      "context_sha256": "b434063544eb54f374aa6d30f14942f8f9addcabd9456b3b116327d10dceae26",
+      "answer_sha256": "a5def277d15d07b526e2c7953150455804cc4c26f6b4060fb8ea0c2fe180ba11",
+      "claim_binding": {
+        "status": "review_required",
+        "safe_to_publish": false,
+        "citations": [
+          1,
+          5,
+          6
+        ],
+        "summary": {
+          "n_claims": 3,
+          "n_claims_with_citations": 3,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 2,
+          "n_risky_claims": 2
+        },
+        "claims": [
+          {
+            "claim": "不能仅凭年份自动丢弃较早建议：2023 年 ISUOG 胎儿心脏筛查指南称其为对先前指南的更新，并说明指南反映发布时的最佳实践，但不是法律护理标准，解释还可能受个体情况、本地方案和资源影响。",
+            "citations": [
+              1,
+              5,
+              6
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "2023"
+            ],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "[E1] 现有片段未提供题述的 2019 年胎儿心脏建议；2019 年片段是胎儿生物测量与生长指南，[E5] 而所给的另一份胎儿心脏筛查指南发表于 2013 年。",
+            "citations": [
+              1,
+              5
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "2019",
+              "2019",
+              "2013"
+            ],
+            "missing_numbers": [
+              "2013"
+            ],
+            "risk_reasons": [
+              "numeric_or_boundary_support_gap"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "[E6] 当前证据不足：比较题述 2023 与 2019 年心脏建议的具体内容、来源组织或司法辖区。",
+            "citations": [
+              6
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "2023",
+              "2019"
+            ],
+            "missing_numbers": [
+              "2023",
+              "2019"
+            ],
+            "risk_reasons": [
+              "numeric_or_boundary_support_gap"
+            ],
+            "supported_by_cited_text": false
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PU-L3-PRE009::head_only",
+      "case_id": "PU-L3-PRE009",
+      "arm": "head_only",
+      "context_sha256": "b434063544eb54f374aa6d30f14942f8f9addcabd9456b3b116327d10dceae26",
+      "answer_sha256": "a5def277d15d07b526e2c7953150455804cc4c26f6b4060fb8ea0c2fe180ba11",
+      "claim_binding": {
+        "status": "review_required",
+        "safe_to_publish": false,
+        "citations": [
+          1,
+          5,
+          6
+        ],
+        "summary": {
+          "n_claims": 3,
+          "n_claims_with_citations": 3,
+          "n_uncited_claims": 0,
+          "n_out_of_range_citations": 0,
+          "n_numeric_or_boundary_gaps": 2,
+          "n_risky_claims": 2
+        },
+        "claims": [
+          {
+            "claim": "不能仅凭年份自动丢弃较早建议：2023 年 ISUOG 胎儿心脏筛查指南称其为对先前指南的更新，并说明指南反映发布时的最佳实践，但不是法律护理标准，解释还可能受个体情况、本地方案和资源影响。",
+            "citations": [
+              1,
+              5,
+              6
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "2023"
+            ],
+            "missing_numbers": [],
+            "risk_reasons": [],
+            "supported_by_cited_text": true
+          },
+          {
+            "claim": "[E1] 现有片段未提供题述的 2019 年胎儿心脏建议；2019 年片段是胎儿生物测量与生长指南，[E5] 而所给的另一份胎儿心脏筛查指南发表于 2013 年。",
+            "citations": [
+              1,
+              5
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "2019",
+              "2019",
+              "2013"
+            ],
+            "missing_numbers": [
+              "2013"
+            ],
+            "risk_reasons": [
+              "numeric_or_boundary_support_gap"
+            ],
+            "supported_by_cited_text": false
+          },
+          {
+            "claim": "[E6] 当前证据不足：比较题述 2023 与 2019 年心脏建议的具体内容、来源组织或司法辖区。",
+            "citations": [
+              6
+            ],
+            "unavailable_citations": [],
+            "numbers": [
+              "2023",
+              "2019"
+            ],
+            "missing_numbers": [
+              "2023",
+              "2019"
+            ],
+            "risk_reasons": [
+              "numeric_or_boundary_support_gap"
+            ],
+            "supported_by_cited_text": false
+          }
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Deterministic lexical/numeric triage only; not semantic entailment or clinical correctness.",
+    "PRE cases are exploratory and not a new holdout.",
+    "This does not replace the incomplete independent Judge ledger.",
+    "Risky-claim totals depend on how many claim units an answer contains; paired answer-level any-risk status is also reported to prevent verbosity from being mistaken for quality."
+  ],
+  "paired_answer_level": {
+    "unit": "question; any deterministic claim-binding risk",
+    "counts": {
+      "both_risky": 6,
+      "neither_risky": 6
+    },
+    "discordant_questions": [],
+    "rows": [
+      {
+        "case_id": "PU-L3-PRE007",
+        "baseline_any_risk": true,
+        "head_only_any_risk": true,
+        "pair_status": "both_risky",
+        "baseline_risky_claims": 2,
+        "baseline_claims": 10,
+        "head_only_risky_claims": 2,
+        "head_only_claims": 10
+      },
+      {
+        "case_id": "PU-L3-PRE008",
+        "baseline_any_risk": false,
+        "head_only_any_risk": false,
+        "pair_status": "neither_risky",
+        "baseline_risky_claims": 0,
+        "baseline_claims": 3,
+        "head_only_risky_claims": 0,
+        "head_only_claims": 3
+      },
+      {
+        "case_id": "PU-L3-PRE009",
+        "baseline_any_risk": true,
+        "head_only_any_risk": true,
+        "pair_status": "both_risky",
+        "baseline_risky_claims": 2,
+        "baseline_claims": 3,
+        "head_only_risky_claims": 2,
+        "head_only_claims": 3
+      },
+      {
+        "case_id": "PU-L3-PRE010",
+        "baseline_any_risk": true,
+        "head_only_any_risk": true,
+        "pair_status": "both_risky",
+        "baseline_risky_claims": 1,
+        "baseline_claims": 3,
+        "head_only_risky_claims": 2,
+        "head_only_claims": 4
+      },
+      {
+        "case_id": "PU-L3-PRE011",
+        "baseline_any_risk": false,
+        "head_only_any_risk": false,
+        "pair_status": "neither_risky",
+        "baseline_risky_claims": 0,
+        "baseline_claims": 3,
+        "head_only_risky_claims": 0,
+        "head_only_claims": 3
+      },
+      {
+        "case_id": "PU-L3-PRE012",
+        "baseline_any_risk": true,
+        "head_only_any_risk": true,
+        "pair_status": "both_risky",
+        "baseline_risky_claims": 7,
+        "baseline_claims": 7,
+        "head_only_risky_claims": 8,
+        "head_only_claims": 8
+      },
+      {
+        "case_id": "PU-L4-PRE001",
+        "baseline_any_risk": false,
+        "head_only_any_risk": false,
+        "pair_status": "neither_risky",
+        "baseline_risky_claims": 0,
+        "baseline_claims": 2,
+        "head_only_risky_claims": 0,
+        "head_only_claims": 3
+      },
+      {
+        "case_id": "PU-L4-PRE002",
+        "baseline_any_risk": false,
+        "head_only_any_risk": false,
+        "pair_status": "neither_risky",
+        "baseline_risky_claims": 0,
+        "baseline_claims": 6,
+        "head_only_risky_claims": 0,
+        "head_only_claims": 6
+      },
+      {
+        "case_id": "PU-L4-PRE003",
+        "baseline_any_risk": false,
+        "head_only_any_risk": false,
+        "pair_status": "neither_risky",
+        "baseline_risky_claims": 0,
+        "baseline_claims": 3,
+        "head_only_risky_claims": 0,
+        "head_only_claims": 3
+      },
+      {
+        "case_id": "PU-L4-PRE004",
+        "baseline_any_risk": true,
+        "head_only_any_risk": true,
+        "pair_status": "both_risky",
+        "baseline_risky_claims": 1,
+        "baseline_claims": 2,
+        "head_only_risky_claims": 1,
+        "head_only_claims": 2
+      },
+      {
+        "case_id": "PU-L4-PRE005",
+        "baseline_any_risk": true,
+        "head_only_any_risk": true,
+        "pair_status": "both_risky",
+        "baseline_risky_claims": 1,
+        "baseline_claims": 3,
+        "head_only_risky_claims": 1,
+        "head_only_claims": 3
+      },
+      {
+        "case_id": "PU-L4-PRE006",
+        "baseline_any_risk": false,
+        "head_only_any_risk": false,
+        "pair_status": "neither_risky",
+        "baseline_risky_claims": 0,
+        "baseline_claims": 2,
+        "head_only_risky_claims": 0,
+        "head_only_claims": 2
+      }
+    ],
+    "interpretation": "Both arms have 6 questions with at least one flagged claim and 6 with none; there are no discordant questions. The total flagged-claim count difference is verbosity-sensitive and is not an answer-level win/loss."
+  }
+}

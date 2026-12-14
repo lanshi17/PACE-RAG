@@ -1,0 +1,42 @@
+{
+  "artifact": "pace-iteration-status-v57",
+  "date": "2026-11-25",
+  "objective": "gold-and-experiment-driven PACE iteration against ReMe",
+  "gold_driven_finding": {
+    "question_id": "PU-L1-004",
+    "prior_alternate_paired_difference": {
+      "faithfulness": -0.01,
+      "answer_relevance": 0.0,
+      "completeness": -0.3,
+      "answer_correctness": -0.04,
+      "four_axis_mean": -0.0875
+    },
+    "judge_finding": "PACE failed to state that an image should be documented for each measurement; the gold also requires the HC or HC+FL dating fallback after 14 weeks.",
+    "evidence_basis": "The selected ISUOG mid-trimester anchor directly states both requirements.",
+    "repair": "Add question-shape routing only when the retrieved evidence contains the per-measurement image and/or after-14-week dating statements. Explicitly preserve those atomic requirements and suppress unrelated measurement technique, EFW formula, or generic quality-control expansion."
+  },
+  "implemented": {
+    "paired_renderer": "benchmark/pace_research/paired_framework_run.py",
+    "runtime_answer_contract": "reme_pace_adapter/pipeline.py",
+    "gold_blind": true,
+    "evidence_conditioned": true,
+    "formal_run_mutated": false
+  },
+  "formal_run": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v28-formal-preflight-arm-specific",
+    "status_at_artifact_creation": "generation_in_progress",
+    "generation_rows": 9,
+    "judge_rows": 0,
+    "latest_observed": "PU-L1-005 / PACE HTTP 200"
+  },
+  "validation": {
+    "tests": "tests/test_pace_prompt_versions.py tests/test_paired_framework_run.py tests/test_reme_plus.py tests/test_reme_plus_pipeline.py",
+    "result": "all passed",
+    "compileall": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "The 50-question GPT-5 formal paired run is still in progress and has not reached Judge scoring.",
+    "This repair requires a new preflight and formal run to claim measured improvement."
+  ]
+}

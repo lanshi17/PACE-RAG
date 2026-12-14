@@ -1,0 +1,17 @@
+{
+  "artifact": "pace-current-source-regression-v10",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "pytest": "review tools, current-source manifest and core02 E2E subset passed",
+  "ruff": "passed",
+  "supplement_binding": "v9",
+  "input_sha256": {
+    "benchmark/pace_research/eval05_preflight.py": "15550be00ef67f869c23426ab0b1b4231472b4e7021e79814d2b57c346710ddf",
+    "tests/test_eval05_current_source_manifest.py": "7b5bae9415389d6aa2d4c8c2d60455dd6b0e069a9846a9558bacaffd737f80e3",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v9.json": "7dfee37d68242b48bc50e4700e779c67f634731d045f11b0fed23443bc70ec13"
+  },
+  "limitations": [
+    "Full source regression remains v9 scope with historical snapshot and baseline exclusions.",
+    "Production readiness remains false."
+  ]
+}

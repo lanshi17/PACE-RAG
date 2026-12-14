@@ -1,0 +1,74 @@
+{
+  "artifact": "pace-iteration-status-v60",
+  "date": "2026-11-25",
+  "objective": "gold-and-experiment-driven PACE iteration against ReMe",
+  "production_retrieval_contract": {
+    "required_channels": ["bm25", "vector"],
+    "fusion": "reciprocal_rank_fusion",
+    "rrf_k": 60,
+    "single_channel_fallback": false,
+    "graph": "optional additive signal after mandatory BM25+vector RRF"
+  },
+  "retrieval_evidence": {
+    "artifact": "benchmark/results/corpus-condition-20260915/bm25_vector_rrf_ablation.json",
+    "question_count": 50,
+    "recall_at_32": {
+      "bm25": 0.91,
+      "vector": 0.9,
+      "bm25_vector_rrf": 0.91
+    },
+    "rrf_source_precision": 0.1131,
+    "interpretation": "Keep RRF as the required production policy; the current offline ablation does not establish stable superiority over both single retrievers."
+  },
+  "candidate": {
+    "pace_prompt_version": "pace-v30-gold-gap-evidence-routing",
+    "reme_prompt_version": "pace-v22-verbatim-modality-boundary",
+    "changes": [
+      "Bind CRL/NT numerical ranges to retrieved evidence for measurement-standard questions.",
+      "Require image evidence per biometric measurement and apply the HC/HC+FL dating fallback only after 14 weeks when supported by context.",
+      "Route transventricular structure, ventricular threshold, and imaging-plane claims through focused evidence context.",
+      "Preserve the second-trimester scan requirement when a first-trimester scan is normal."
+    ]
+  },
+  "current_formal_run": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v28-formal-preflight-arm-specific",
+    "status": "generation_in_progress",
+    "generation_rows_observed": 15,
+    "completed_generation_rows": 15,
+    "questions_with_output": 8,
+    "latest_response_utc": "2026-11-25T11:59:09Z",
+    "latest_response_http_status": 200,
+    "judge_rows_observed": 0,
+    "request_interval_seconds": 600,
+    "next_request_earliest_utc": "2026-11-25T12:09:01Z",
+    "context_retrieval_channel": "BM25 only",
+    "context_scope": "isolated chunking/selection experiment; not the production PACE default",
+    "run_status_json_lags": true,
+    "progress_source_of_truth": ["generation.jsonl", "budget-ledger.jsonl"]
+  },
+  "next_formal_candidate": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v30-formal-preflight-evidence-bound",
+    "preflight_status": "passed_no_requests_sent",
+    "execution_status": "held_for_rebuild",
+    "hold_reason": "Its specialized context snapshot is BM25-only; rebuild the candidate contexts from the required BM25+vector RRF pool before a production-architecture comparison.",
+    "external_requests": 0,
+    "question_count": 50,
+    "max_requests": 206,
+    "reserved_cost_usd_upper_bound": 7.851309,
+    "cost_cap_usd": 100.0,
+    "request_interval_seconds": 600,
+    "all_contexts_within_8192_tokens": true,
+    "all_generation_prompts_exclude_gold": true,
+    "start_condition": "Do not execute this frozen snapshot. After v28 closes, rebuild contexts using the fixed BM25+vector RRF retrieval path, rerun preflight, and preserve the 600-second shared-relay cadence."
+  },
+  "validation": {
+    "tests": "tests/test_bm25_vector_rrf_contract.py tests/test_prenatal_rrf.py",
+    "result": "22 passed",
+    "git_diff_check": "passed",
+    "external_requests_during_validation": 0
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "The current GPT-5 paired run has not reached Judge scoring, and the fixed-RRF ablation does not show superiority over every single retriever."
+  }
+}

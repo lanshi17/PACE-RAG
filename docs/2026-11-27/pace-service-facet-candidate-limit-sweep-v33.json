@@ -1,0 +1,2791 @@
+{
+  "artifact": "pace-service-facet-candidate-limit-sweep-v33",
+  "status": "completed_no_requests",
+  "question_count": 50,
+  "candidate_limits": [
+    8,
+    12,
+    16
+  ],
+  "retrieval_k": 16,
+  "rrf_k": 60,
+  "external_requests": 0,
+  "cases_sha256": "d03e0535fa3fa35cefc7cdcc23e5589d31eacebf4e211786bc78c1d732109702",
+  "facet_cache_sha256": "0ca9df93d1e005abb87c1339781a2980d37920239661bc3b305bb4566224bcdd",
+  "gold_isolation": "Every retrieval context at all limits frozen before gold was read.",
+  "summary": {
+    "8": {
+      "questions": 50,
+      "mean_macro_claim_overlap": 0.8819,
+      "mean_gold_source_recall": 0.94,
+      "mean_anchor_count": 6.6,
+      "over_budget_cases": 0
+    },
+    "12": {
+      "questions": 50,
+      "mean_macro_claim_overlap": 0.8834,
+      "mean_gold_source_recall": 0.92,
+      "mean_anchor_count": 6.46,
+      "over_budget_cases": 0,
+      "vs_limit8": {
+        "mean_claim_overlap_delta": 0.0015,
+        "n_claim_overlap_up": 9,
+        "n_down": 11,
+        "n_tied": 30,
+        "mean_source_recall_delta": -0.02,
+        "n_anchor_sets_changed": 49
+      }
+    },
+    "16": {
+      "questions": 50,
+      "mean_macro_claim_overlap": 0.8562,
+      "mean_gold_source_recall": 0.94,
+      "mean_anchor_count": 6.46,
+      "over_budget_cases": 0,
+      "vs_limit8": {
+        "mean_claim_overlap_delta": -0.0257,
+        "n_claim_overlap_up": 8,
+        "n_down": 20,
+        "n_tied": 22,
+        "mean_source_recall_delta": 0.0,
+        "n_anchor_sets_changed": 50
+      }
+    }
+  },
+  "rows": {
+    "8": {
+      "PU-L1-001": {
+        "question_id": "PU-L1-001",
+        "macro_claim_overlap": 0.9375,
+        "gold_source_recall": 0.5,
+        "anchor_count": 6,
+        "evidence_tokens": 7762,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          407,
+          579,
+          558,
+          512,
+          398,
+          399
+        ]
+      },
+      "PU-L1-002": {
+        "question_id": "PU-L1-002",
+        "macro_claim_overlap": 0.885,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7467,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          536,
+          292,
+          273,
+          402,
+          534,
+          294,
+          535
+        ]
+      },
+      "PU-L1-003": {
+        "question_id": "PU-L1-003",
+        "macro_claim_overlap": 0.96,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7899,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          402,
+          586,
+          511,
+          95,
+          269,
+          509,
+          510,
+          90
+        ]
+      },
+      "PU-L1-004": {
+        "question_id": "PU-L1-004",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 8005,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          264,
+          398,
+          491,
+          266,
+          490,
+          489,
+          263
+        ]
+      },
+      "PU-L1-005": {
+        "question_id": "PU-L1-005",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7671,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          265,
+          398,
+          659,
+          512,
+          399,
+          264,
+          511
+        ]
+      },
+      "PU-L1-006": {
+        "question_id": "PU-L1-006",
+        "macro_claim_overlap": 0.93334,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7965,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          511,
+          265,
+          398,
+          490,
+          660,
+          266,
+          512
+        ]
+      },
+      "PU-L1-007": {
+        "question_id": "PU-L1-007",
+        "macro_claim_overlap": 0.9,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7431,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          266,
+          398,
+          490,
+          659,
+          265,
+          264,
+          273
+        ]
+      },
+      "PU-L1-008": {
+        "question_id": "PU-L1-008",
+        "macro_claim_overlap": 0.8095333333333334,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7985,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          69,
+          398,
+          264,
+          489,
+          15,
+          266,
+          265
+        ]
+      },
+      "PU-L1-009": {
+        "question_id": "PU-L1-009",
+        "macro_claim_overlap": 0.8889,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7615,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          405,
+          263,
+          647,
+          579,
+          262,
+          273,
+          264
+        ]
+      },
+      "PU-L1-010": {
+        "question_id": "PU-L1-010",
+        "macro_claim_overlap": 0.9629666666666666,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7566,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          646,
+          494,
+          273,
+          399,
+          262,
+          264,
+          263
+        ]
+      },
+      "PU-L1-011": {
+        "question_id": "PU-L1-011",
+        "macro_claim_overlap": 0.745225,
+        "gold_source_recall": 0.5,
+        "anchor_count": 7,
+        "evidence_tokens": 7939,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          422,
+          294,
+          534,
+          538,
+          542,
+          535,
+          291
+        ]
+      },
+      "PU-L1-012": {
+        "question_id": "PU-L1-012",
+        "macro_claim_overlap": 0.9375,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7988,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          541,
+          296,
+          534,
+          423,
+          539,
+          268,
+          294
+        ]
+      },
+      "PU-L1-013": {
+        "question_id": "PU-L1-013",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7966,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          583,
+          271,
+          649,
+          512,
+          273,
+          582,
+          272,
+          263
+        ]
+      },
+      "PU-L1-014": {
+        "question_id": "PU-L1-014",
+        "macro_claim_overlap": 0.709,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7966,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          619,
+          273,
+          649,
+          70,
+          583,
+          405,
+          650,
+          267
+        ]
+      },
+      "PU-L1-015": {
+        "question_id": "PU-L1-015",
+        "macro_claim_overlap": 0.9444333333333333,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7916,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          267,
+          264,
+          583,
+          266,
+          403,
+          271,
+          273
+        ]
+      },
+      "PU-L1-016": {
+        "question_id": "PU-L1-016",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7487,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          269,
+          512,
+          93,
+          262,
+          401,
+          268,
+          272,
+          273
+        ]
+      },
+      "PU-L1-017": {
+        "question_id": "PU-L1-017",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7854,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          273,
+          403,
+          262,
+          267,
+          263,
+          274,
+          268
+        ]
+      },
+      "PU-L1-018": {
+        "question_id": "PU-L1-018",
+        "macro_claim_overlap": 0.8777666666666667,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7838,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          494,
+          234,
+          656,
+          266,
+          621,
+          660,
+          661
+        ]
+      },
+      "PU-L1-019": {
+        "question_id": "PU-L1-019",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7134,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          622,
+          266,
+          490,
+          660,
+          491,
+          494
+        ]
+      },
+      "PU-L1-020": {
+        "question_id": "PU-L1-020",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 8014,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          270,
+          541,
+          423,
+          294,
+          584,
+          538,
+          268
+        ]
+      },
+      "PU-L2-017": {
+        "question_id": "PU-L2-017",
+        "macro_claim_overlap": 0.85778,
+        "gold_source_recall": 0.5,
+        "anchor_count": 6,
+        "evidence_tokens": 7634,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          579,
+          404,
+          558,
+          405,
+          403,
+          400
+        ]
+      },
+      "PU-L2-018": {
+        "question_id": "PU-L2-018",
+        "macro_claim_overlap": 0.8920600000000001,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7844,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          70,
+          11,
+          264,
+          399,
+          542,
+          491,
+          511
+        ]
+      },
+      "PU-L2-019": {
+        "question_id": "PU-L2-019",
+        "macro_claim_overlap": 0.8078,
+        "gold_source_recall": 0.5,
+        "anchor_count": 5,
+        "evidence_tokens": 7460,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          407,
+          558,
+          228,
+          403,
+          365
+        ]
+      },
+      "PU-L2-020": {
+        "question_id": "PU-L2-020",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7367,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          270,
+          397,
+          264,
+          263,
+          273,
+          262,
+          274
+        ]
+      },
+      "PU-L2-022": {
+        "question_id": "PU-L2-022",
+        "macro_claim_overlap": 0.9333333333333332,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7095,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          583,
+          271,
+          648,
+          536,
+          293,
+          268,
+          273
+        ]
+      },
+      "PU-L2-023": {
+        "question_id": "PU-L2-023",
+        "macro_claim_overlap": 0.9166666666666666,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7665,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          294,
+          267,
+          403,
+          648,
+          271,
+          535,
+          402
+        ]
+      },
+      "PU-L2-024": {
+        "question_id": "PU-L2-024",
+        "macro_claim_overlap": 0.9333333333333332,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7553,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          650,
+          273,
+          406,
+          274,
+          651,
+          652,
+          649,
+          268
+        ]
+      },
+      "PU-L2-025": {
+        "question_id": "PU-L2-025",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7926,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          266,
+          115,
+          493,
+          117,
+          118,
+          267
+        ]
+      },
+      "PU-L2-026": {
+        "question_id": "PU-L2-026",
+        "macro_claim_overlap": 0.9629666666666666,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7930,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          10,
+          263,
+          228,
+          405,
+          264,
+          12
+        ]
+      },
+      "PU-L2-027": {
+        "question_id": "PU-L2-027",
+        "macro_claim_overlap": 0.7777666666666666,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 8044,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          267,
+          582,
+          403,
+          542,
+          365,
+          584
+        ]
+      },
+      "PU-L2-028": {
+        "question_id": "PU-L2-028",
+        "macro_claim_overlap": 0.645825,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7529,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          546,
+          370,
+          297,
+          397,
+          536,
+          298
+        ]
+      },
+      "PU-L2-029": {
+        "question_id": "PU-L2-029",
+        "macro_claim_overlap": 0.8125,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7369,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          558,
+          405,
+          298,
+          586,
+          557,
+          404
+        ]
+      },
+      "PU-L2-030": {
+        "question_id": "PU-L2-030",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 5,
+        "evidence_tokens": 7034,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          403,
+          586,
+          558,
+          14,
+          404
+        ]
+      },
+      "PU-L2-031": {
+        "question_id": "PU-L2-031",
+        "macro_claim_overlap": 0.9444333333333333,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7298,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          660,
+          577,
+          120,
+          404,
+          267,
+          15
+        ]
+      },
+      "PU-L2-032": {
+        "question_id": "PU-L2-032",
+        "macro_claim_overlap": 0.8967999999999999,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 6873,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          271,
+          400,
+          272,
+          401,
+          273,
+          399,
+          263
+        ]
+      },
+      "PU-L2-033": {
+        "question_id": "PU-L2-033",
+        "macro_claim_overlap": 0.9047666666666667,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7614,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          70,
+          267,
+          398,
+          271,
+          272,
+          273,
+          399,
+          403
+        ]
+      },
+      "PU-L2-034": {
+        "question_id": "PU-L2-034",
+        "macro_claim_overlap": 0.9,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7170,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          262,
+          650,
+          619,
+          405,
+          274,
+          651,
+          273
+        ]
+      },
+      "PU-L3-024": {
+        "question_id": "PU-L3-024",
+        "macro_claim_overlap": 0.64546,
+        "gold_source_recall": 0.5,
+        "anchor_count": 7,
+        "evidence_tokens": 7100,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          581,
+          688,
+          232,
+          578,
+          298,
+          540,
+          268
+        ]
+      },
+      "PU-L3-025": {
+        "question_id": "PU-L3-025",
+        "macro_claim_overlap": 0.4740333333333333,
+        "gold_source_recall": 1.0,
+        "anchor_count": 3,
+        "evidence_tokens": 7614,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          513,
+          98,
+          276
+        ]
+      },
+      "PU-L3-026": {
+        "question_id": "PU-L3-026",
+        "macro_claim_overlap": 0.79682,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7974,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          338,
+          403,
+          264,
+          141,
+          472,
+          399,
+          400
+        ]
+      },
+      "PU-L3-027": {
+        "question_id": "PU-L3-027",
+        "macro_claim_overlap": 0.5904666666666666,
+        "gold_source_recall": 0.5,
+        "anchor_count": 7,
+        "evidence_tokens": 6382,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          540,
+          302,
+          423,
+          688,
+          539,
+          298,
+          538
+        ]
+      },
+      "PU-L3-028": {
+        "question_id": "PU-L3-028",
+        "macro_claim_overlap": 0.7672,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7904,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          13,
+          98,
+          512,
+          272,
+          511,
+          93
+        ]
+      },
+      "PU-L3-029": {
+        "question_id": "PU-L3-029",
+        "macro_claim_overlap": 0.7778,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7384,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          402,
+          511,
+          272,
+          512,
+          509,
+          510,
+          513,
+          269
+        ]
+      },
+      "PU-L3-030": {
+        "question_id": "PU-L3-030",
+        "macro_claim_overlap": 0.8916666666666666,
+        "gold_source_recall": 1.0,
+        "anchor_count": 5,
+        "evidence_tokens": 7840,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          538,
+          296,
+          539,
+          541,
+          301
+        ]
+      },
+      "PU-L3-031": {
+        "question_id": "PU-L3-031",
+        "macro_claim_overlap": 0.9153333333333333,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 8011,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          421,
+          536,
+          301,
+          45,
+          36,
+          422,
+          40
+        ]
+      },
+      "PU-L3-032": {
+        "question_id": "PU-L3-032",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7376,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          577,
+          542,
+          292,
+          273,
+          405,
+          421
+        ]
+      },
+      "PU-L3-033": {
+        "question_id": "PU-L3-033",
+        "macro_claim_overlap": 0.8967999999999999,
+        "gold_source_recall": 1.0,
+        "anchor_count": 5,
+        "evidence_tokens": 7810,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          175,
+          580,
+          515,
+          674,
+          513
+        ]
+      },
+      "PU-L4-001": {
+        "question_id": "PU-L4-001",
+        "macro_claim_overlap": 0.88095,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7887,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          590,
+          405,
+          263,
+          684,
+          188,
+          584
+        ]
+      },
+      "PU-L4-002": {
+        "question_id": "PU-L4-002",
+        "macro_claim_overlap": 0.9666666666666667,
+        "gold_source_recall": 1.0,
+        "anchor_count": 5,
+        "evidence_tokens": 7454,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          621,
+          405,
+          684,
+          188,
+          542
+        ]
+      },
+      "PU-L4-003": {
+        "question_id": "PU-L4-003",
+        "macro_claim_overlap": 0.8125,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7972,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          492,
+          684,
+          587,
+          403,
+          548,
+          264
+        ]
+      }
+    },
+    "12": {
+      "PU-L1-001": {
+        "question_id": "PU-L1-001",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 0.5,
+        "anchor_count": 7,
+        "evidence_tokens": 7843,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          11,
+          69,
+          398,
+          558,
+          512,
+          327,
+          400
+        ]
+      },
+      "PU-L1-002": {
+        "question_id": "PU-L1-002",
+        "macro_claim_overlap": 0.925,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 8012,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          296,
+          534,
+          402,
+          648,
+          273,
+          292,
+          293
+        ]
+      },
+      "PU-L1-003": {
+        "question_id": "PU-L1-003",
+        "macro_claim_overlap": 0.96,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7437,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          537,
+          401,
+          511,
+          95,
+          269,
+          509,
+          510,
+          90
+        ]
+      },
+      "PU-L1-004": {
+        "question_id": "PU-L1-004",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7402,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          493,
+          271,
+          398,
+          659,
+          264,
+          266,
+          491
+        ]
+      },
+      "PU-L1-005": {
+        "question_id": "PU-L1-005",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7601,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          265,
+          398,
+          659,
+          512,
+          490,
+          399,
+          264
+        ]
+      },
+      "PU-L1-006": {
+        "question_id": "PU-L1-006",
+        "macro_claim_overlap": 0.93334,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7665,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          603,
+          265,
+          398,
+          490,
+          660,
+          512,
+          535,
+          659
+        ]
+      },
+      "PU-L1-007": {
+        "question_id": "PU-L1-007",
+        "macro_claim_overlap": 0.9,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7836,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          577,
+          266,
+          398,
+          490,
+          660,
+          265,
+          264
+        ]
+      },
+      "PU-L1-008": {
+        "question_id": "PU-L1-008",
+        "macro_claim_overlap": 0.8095333333333334,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7952,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          400,
+          264,
+          489,
+          15,
+          398,
+          266,
+          399
+        ]
+      },
+      "PU-L1-009": {
+        "question_id": "PU-L1-009",
+        "macro_claim_overlap": 0.8777666666666667,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7393,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          403,
+          263,
+          647,
+          493,
+          579,
+          370
+        ]
+      },
+      "PU-L1-010": {
+        "question_id": "PU-L1-010",
+        "macro_claim_overlap": 0.9629666666666666,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7481,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          489,
+          294,
+          273,
+          399,
+          646,
+          262,
+          264
+        ]
+      },
+      "PU-L1-011": {
+        "question_id": "PU-L1-011",
+        "macro_claim_overlap": 0.709525,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7579,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          539,
+          421,
+          294,
+          270,
+          538,
+          534,
+          535
+        ]
+      },
+      "PU-L1-012": {
+        "question_id": "PU-L1-012",
+        "macro_claim_overlap": 0.9375,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7992,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          293,
+          539,
+          423,
+          268,
+          538,
+          296,
+          294
+        ]
+      },
+      "PU-L1-013": {
+        "question_id": "PU-L1-013",
+        "macro_claim_overlap": 0.9444333333333333,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7974,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          577,
+          271,
+          649,
+          512,
+          273,
+          582,
+          266
+        ]
+      },
+      "PU-L1-014": {
+        "question_id": "PU-L1-014",
+        "macro_claim_overlap": 0.7936666666666667,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7687,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          646,
+          327,
+          273,
+          70,
+          405,
+          583,
+          649,
+          650
+        ]
+      },
+      "PU-L1-015": {
+        "question_id": "PU-L1-015",
+        "macro_claim_overlap": 0.9444333333333333,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7967,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          398,
+          266,
+          491,
+          271,
+          268,
+          267,
+          273,
+          272
+        ]
+      },
+      "PU-L1-016": {
+        "question_id": "PU-L1-016",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7958,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          674,
+          268,
+          512,
+          93,
+          401,
+          270,
+          272,
+          273
+        ]
+      },
+      "PU-L1-017": {
+        "question_id": "PU-L1-017",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7651,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          273,
+          403,
+          590,
+          646,
+          262,
+          267,
+          263
+        ]
+      },
+      "PU-L1-018": {
+        "question_id": "PU-L1-018",
+        "macro_claim_overlap": 0.7555666666666667,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7874,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          115,
+          656,
+          266,
+          621,
+          512,
+          225,
+          660
+        ]
+      },
+      "PU-L1-019": {
+        "question_id": "PU-L1-019",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 5,
+        "evidence_tokens": 8087,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          496,
+          266,
+          660,
+          492,
+          265
+        ]
+      },
+      "PU-L1-020": {
+        "question_id": "PU-L1-020",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7825,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          297,
+          579,
+          538,
+          423,
+          268,
+          294,
+          296
+        ]
+      },
+      "PU-L2-017": {
+        "question_id": "PU-L2-017",
+        "macro_claim_overlap": 0.89778,
+        "gold_source_recall": 0.5,
+        "anchor_count": 5,
+        "evidence_tokens": 7500,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          228,
+          578,
+          404,
+          558,
+          401
+        ]
+      },
+      "PU-L2-018": {
+        "question_id": "PU-L2-018",
+        "macro_claim_overlap": 0.86348,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7857,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          9,
+          272,
+          36,
+          399,
+          542,
+          491,
+          511,
+          70
+        ]
+      },
+      "PU-L2-019": {
+        "question_id": "PU-L2-019",
+        "macro_claim_overlap": 0.89092,
+        "gold_source_recall": 0.5,
+        "anchor_count": 6,
+        "evidence_tokens": 7723,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          396,
+          11,
+          578,
+          558,
+          365,
+          228
+        ]
+      },
+      "PU-L2-020": {
+        "question_id": "PU-L2-020",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7859,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          264,
+          397,
+          647,
+          586,
+          263,
+          273,
+          262
+        ]
+      },
+      "PU-L2-022": {
+        "question_id": "PU-L2-022",
+        "macro_claim_overlap": 0.9333333333333332,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7834,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          422,
+          271,
+          538,
+          648,
+          293,
+          580,
+          273
+        ]
+      },
+      "PU-L2-023": {
+        "question_id": "PU-L2-023",
+        "macro_claim_overlap": 0.9166666666666666,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7499,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          649,
+          399,
+          271,
+          535,
+          294,
+          513,
+          648,
+          273
+        ]
+      },
+      "PU-L2-024": {
+        "question_id": "PU-L2-024",
+        "macro_claim_overlap": 0.9333333333333332,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7553,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          650,
+          273,
+          406,
+          274,
+          651,
+          652,
+          649,
+          268
+        ]
+      },
+      "PU-L2-025": {
+        "question_id": "PU-L2-025",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7553,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          398,
+          122,
+          266,
+          493,
+          117,
+          115
+        ]
+      },
+      "PU-L2-026": {
+        "question_id": "PU-L2-026",
+        "macro_claim_overlap": 0.8592666666666666,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7747,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          424,
+          273,
+          10,
+          69,
+          228,
+          405,
+          298
+        ]
+      },
+      "PU-L2-027": {
+        "question_id": "PU-L2-027",
+        "macro_claim_overlap": 0.7777666666666666,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7860,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          267,
+          582,
+          403,
+          542,
+          365,
+          11
+        ]
+      },
+      "PU-L2-028": {
+        "question_id": "PU-L2-028",
+        "macro_claim_overlap": 0.79165,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7822,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          292,
+          547,
+          69,
+          403,
+          542,
+          297,
+          541
+        ]
+      },
+      "PU-L2-029": {
+        "question_id": "PU-L2-029",
+        "macro_claim_overlap": 0.78125,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7421,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          558,
+          405,
+          298,
+          586,
+          542,
+          557
+        ]
+      },
+      "PU-L2-030": {
+        "question_id": "PU-L2-030",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 5,
+        "evidence_tokens": 7433,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          404,
+          586,
+          558,
+          14,
+          587
+        ]
+      },
+      "PU-L2-031": {
+        "question_id": "PU-L2-031",
+        "macro_claim_overlap": 0.9444333333333333,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7795,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          365,
+          273,
+          120,
+          404,
+          15,
+          661,
+          660
+        ]
+      },
+      "PU-L2-032": {
+        "question_id": "PU-L2-032",
+        "macro_claim_overlap": 0.8967999999999999,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7988,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          406,
+          271,
+          405,
+          583,
+          272,
+          273,
+          400,
+          399
+        ]
+      },
+      "PU-L2-033": {
+        "question_id": "PU-L2-033",
+        "macro_claim_overlap": 0.9523666666666667,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7570,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          10,
+          267,
+          403,
+          649,
+          224,
+          444
+        ]
+      },
+      "PU-L2-034": {
+        "question_id": "PU-L2-034",
+        "macro_claim_overlap": 0.9,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7408,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          264,
+          649,
+          619,
+          405,
+          274,
+          650,
+          273
+        ]
+      },
+      "PU-L3-024": {
+        "question_id": "PU-L3-024",
+        "macro_claim_overlap": 0.8091000000000002,
+        "gold_source_recall": 0.5,
+        "anchor_count": 1,
+        "evidence_tokens": 7991,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          686
+        ]
+      },
+      "PU-L3-025": {
+        "question_id": "PU-L3-025",
+        "macro_claim_overlap": 0.34959999999999997,
+        "gold_source_recall": 0.0,
+        "anchor_count": 1,
+        "evidence_tokens": 7991,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          686
+        ]
+      },
+      "PU-L3-026": {
+        "question_id": "PU-L3-026",
+        "macro_claim_overlap": 0.7642800000000001,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7965,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          587,
+          490,
+          263,
+          399,
+          542,
+          141
+        ]
+      },
+      "PU-L3-027": {
+        "question_id": "PU-L3-027",
+        "macro_claim_overlap": 0.5904666666666666,
+        "gold_source_recall": 0.5,
+        "anchor_count": 7,
+        "evidence_tokens": 7570,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          540,
+          297,
+          424,
+          688,
+          588,
+          539,
+          541
+        ]
+      },
+      "PU-L3-028": {
+        "question_id": "PU-L3-028",
+        "macro_claim_overlap": 0.7301666666666667,
+        "gold_source_recall": 0.5,
+        "anchor_count": 5,
+        "evidence_tokens": 7727,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          123,
+          648,
+          98,
+          512,
+          13
+        ]
+      },
+      "PU-L3-029": {
+        "question_id": "PU-L3-029",
+        "macro_claim_overlap": 0.8148333333333334,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7782,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          586,
+          511,
+          272,
+          95,
+          402,
+          512,
+          509
+        ]
+      },
+      "PU-L3-030": {
+        "question_id": "PU-L3-030",
+        "macro_claim_overlap": 0.8916666666666666,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7940,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          271,
+          538,
+          296,
+          426,
+          539,
+          541
+        ]
+      },
+      "PU-L3-031": {
+        "question_id": "PU-L3-031",
+        "macro_claim_overlap": 0.9153333333333333,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 8011,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          421,
+          536,
+          301,
+          45,
+          422,
+          36,
+          40
+        ]
+      },
+      "PU-L3-032": {
+        "question_id": "PU-L3-032",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7622,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          270,
+          298,
+          542,
+          405,
+          425,
+          292
+        ]
+      },
+      "PU-L3-033": {
+        "question_id": "PU-L3-033",
+        "macro_claim_overlap": 0.8518666666666667,
+        "gold_source_recall": 1.0,
+        "anchor_count": 5,
+        "evidence_tokens": 7852,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          682,
+          95,
+          515,
+          180,
+          509
+        ]
+      },
+      "PU-L4-001": {
+        "question_id": "PU-L4-001",
+        "macro_claim_overlap": 0.88095,
+        "gold_source_recall": 1.0,
+        "anchor_count": 4,
+        "evidence_tokens": 7974,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          408,
+          620,
+          263,
+          684
+        ]
+      },
+      "PU-L4-002": {
+        "question_id": "PU-L4-002",
+        "macro_claim_overlap": 0.9666666666666667,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7759,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          365,
+          584,
+          397,
+          684,
+          620,
+          263
+        ]
+      },
+      "PU-L4-003": {
+        "question_id": "PU-L4-003",
+        "macro_claim_overlap": 0.8125,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7885,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          647,
+          684,
+          587,
+          403,
+          548,
+          264
+        ]
+      }
+    },
+    "16": {
+      "PU-L1-001": {
+        "question_id": "PU-L1-001",
+        "macro_claim_overlap": 0.9375,
+        "gold_source_recall": 0.5,
+        "anchor_count": 6,
+        "evidence_tokens": 7638,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          266,
+          398,
+          558,
+          10,
+          512,
+          489
+        ]
+      },
+      "PU-L1-002": {
+        "question_id": "PU-L1-002",
+        "macro_claim_overlap": 0.885,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7929,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          292,
+          534,
+          271,
+          402,
+          648,
+          294,
+          293
+        ]
+      },
+      "PU-L1-003": {
+        "question_id": "PU-L1-003",
+        "macro_claim_overlap": 0.78666,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7472,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          539,
+          94,
+          511,
+          401,
+          542,
+          269,
+          509
+        ]
+      },
+      "PU-L1-004": {
+        "question_id": "PU-L1-004",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7852,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          512,
+          582,
+          264,
+          490,
+          398,
+          659,
+          273
+        ]
+      },
+      "PU-L1-005": {
+        "question_id": "PU-L1-005",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 8039,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          268,
+          401,
+          659,
+          512,
+          490,
+          89,
+          509
+        ]
+      },
+      "PU-L1-006": {
+        "question_id": "PU-L1-006",
+        "macro_claim_overlap": 0.93334,
+        "gold_source_recall": 1.0,
+        "anchor_count": 9,
+        "evidence_tokens": 7863,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          91,
+          494,
+          265,
+          398,
+          660,
+          512,
+          603,
+          535,
+          659
+        ]
+      },
+      "PU-L1-007": {
+        "question_id": "PU-L1-007",
+        "macro_claim_overlap": 0.9,
+        "gold_source_recall": 1.0,
+        "anchor_count": 5,
+        "evidence_tokens": 7977,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          408,
+          266,
+          660,
+          489,
+          327
+        ]
+      },
+      "PU-L1-008": {
+        "question_id": "PU-L1-008",
+        "macro_claim_overlap": 0.8095333333333334,
+        "gold_source_recall": 1.0,
+        "anchor_count": 4,
+        "evidence_tokens": 7444,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          264,
+          408,
+          493,
+          15
+        ]
+      },
+      "PU-L1-009": {
+        "question_id": "PU-L1-009",
+        "macro_claim_overlap": 0.8777666666666667,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 8054,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          654,
+          577,
+          263,
+          493,
+          403,
+          370
+        ]
+      },
+      "PU-L1-010": {
+        "question_id": "PU-L1-010",
+        "macro_claim_overlap": 0.7533,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7531,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          423,
+          69,
+          273,
+          399,
+          294,
+          489,
+          646
+        ]
+      },
+      "PU-L1-011": {
+        "question_id": "PU-L1-011",
+        "macro_claim_overlap": 0.709525,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7875,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          424,
+          294,
+          538,
+          270,
+          534,
+          535,
+          422,
+          423
+        ]
+      },
+      "PU-L1-012": {
+        "question_id": "PU-L1-012",
+        "macro_claim_overlap": 0.9375,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7999,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          533,
+          296,
+          423,
+          270,
+          539,
+          538,
+          540,
+          535
+        ]
+      },
+      "PU-L1-013": {
+        "question_id": "PU-L1-013",
+        "macro_claim_overlap": 0.9444333333333333,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7597,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          398,
+          271,
+          582,
+          649,
+          512,
+          273,
+          266
+        ]
+      },
+      "PU-L1-014": {
+        "question_id": "PU-L1-014",
+        "macro_claim_overlap": 0.7936666666666667,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7775,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          268,
+          406,
+          586,
+          649,
+          70,
+          370,
+          493
+        ]
+      },
+      "PU-L1-015": {
+        "question_id": "PU-L1-015",
+        "macro_claim_overlap": 0.9444333333333333,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7996,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          660,
+          266,
+          583,
+          399,
+          491,
+          271,
+          268,
+          272
+        ]
+      },
+      "PU-L1-016": {
+        "question_id": "PU-L1-016",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7794,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          399,
+          268,
+          512,
+          93,
+          674,
+          422,
+          273,
+          272
+        ]
+      },
+      "PU-L1-017": {
+        "question_id": "PU-L1-017",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7965,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          273,
+          403,
+          590,
+          646,
+          467,
+          262,
+          267
+        ]
+      },
+      "PU-L1-018": {
+        "question_id": "PU-L1-018",
+        "macro_claim_overlap": 0.7555666666666667,
+        "gold_source_recall": 1.0,
+        "anchor_count": 5,
+        "evidence_tokens": 8013,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          496,
+          474,
+          266,
+          660,
+          656
+        ]
+      },
+      "PU-L1-019": {
+        "question_id": "PU-L1-019",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7939,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          659,
+          492,
+          266,
+          622,
+          231,
+          115
+        ]
+      },
+      "PU-L1-020": {
+        "question_id": "PU-L1-020",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7703,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          538,
+          294,
+          423,
+          268,
+          584,
+          542,
+          547
+        ]
+      },
+      "PU-L2-017": {
+        "question_id": "PU-L2-017",
+        "macro_claim_overlap": 0.92222,
+        "gold_source_recall": 0.5,
+        "anchor_count": 5,
+        "evidence_tokens": 7273,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          120,
+          68,
+          404,
+          586,
+          558
+        ]
+      },
+      "PU-L2-018": {
+        "question_id": "PU-L2-018",
+        "macro_claim_overlap": 0.8301400000000001,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7642,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          601,
+          13,
+          144,
+          373,
+          399,
+          542,
+          70
+        ]
+      },
+      "PU-L2-019": {
+        "question_id": "PU-L2-019",
+        "macro_claim_overlap": 0.78962,
+        "gold_source_recall": 0.5,
+        "anchor_count": 5,
+        "evidence_tokens": 7294,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          266,
+          558,
+          401,
+          365,
+          228
+        ]
+      },
+      "PU-L2-020": {
+        "question_id": "PU-L2-020",
+        "macro_claim_overlap": 0.8889,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7738,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          442,
+          370,
+          264,
+          397,
+          648,
+          586
+        ]
+      },
+      "PU-L2-022": {
+        "question_id": "PU-L2-022",
+        "macro_claim_overlap": 0.8222333333333333,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7375,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          266,
+          122,
+          421,
+          538,
+          648,
+          293
+        ]
+      },
+      "PU-L2-023": {
+        "question_id": "PU-L2-023",
+        "macro_claim_overlap": 0.9166666666666666,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7606,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          264,
+          648,
+          402,
+          535,
+          294,
+          89,
+          271
+        ]
+      },
+      "PU-L2-024": {
+        "question_id": "PU-L2-024",
+        "macro_claim_overlap": 0.8916666666666666,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7714,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          190,
+          650,
+          273,
+          406,
+          366,
+          274,
+          651
+        ]
+      },
+      "PU-L2-025": {
+        "question_id": "PU-L2-025",
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7712,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          123,
+          493,
+          266,
+          114,
+          117,
+          115
+        ]
+      },
+      "PU-L2-026": {
+        "question_id": "PU-L2-026",
+        "macro_claim_overlap": 0.8518666666666667,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7627,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          223,
+          577,
+          10,
+          263,
+          69,
+          405
+        ]
+      },
+      "PU-L2-027": {
+        "question_id": "PU-L2-027",
+        "macro_claim_overlap": 0.7777666666666666,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7860,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          267,
+          582,
+          403,
+          542,
+          365,
+          11
+        ]
+      },
+      "PU-L2-028": {
+        "question_id": "PU-L2-028",
+        "macro_claim_overlap": 0.708325,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7190,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          401,
+          540,
+          297,
+          542,
+          423,
+          541,
+          298
+        ]
+      },
+      "PU-L2-029": {
+        "question_id": "PU-L2-029",
+        "macro_claim_overlap": 0.84375,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7337,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          558,
+          405,
+          578,
+          298,
+          542,
+          11
+        ]
+      },
+      "PU-L2-030": {
+        "question_id": "PU-L2-030",
+        "macro_claim_overlap": 0.9166666666666666,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7694,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          270,
+          404,
+          586,
+          558,
+          14,
+          584
+        ]
+      },
+      "PU-L2-031": {
+        "question_id": "PU-L2-031",
+        "macro_claim_overlap": 0.9444333333333333,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7675,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          542,
+          120,
+          404,
+          267,
+          661,
+          15
+        ]
+      },
+      "PU-L2-032": {
+        "question_id": "PU-L2-032",
+        "macro_claim_overlap": 0.8889,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7867,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          511,
+          267,
+          403,
+          583,
+          69,
+          271,
+          272
+        ]
+      },
+      "PU-L2-033": {
+        "question_id": "PU-L2-033",
+        "macro_claim_overlap": 0.7381000000000001,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7791,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          406,
+          267,
+          404,
+          649,
+          224,
+          444,
+          70
+        ]
+      },
+      "PU-L2-034": {
+        "question_id": "PU-L2-034",
+        "macro_claim_overlap": 0.9,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7413,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          646,
+          274,
+          619,
+          405,
+          649,
+          650,
+          273
+        ]
+      },
+      "PU-L3-024": {
+        "question_id": "PU-L3-024",
+        "macro_claim_overlap": 0.70728,
+        "gold_source_recall": 0.5,
+        "anchor_count": 5,
+        "evidence_tokens": 8026,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          545,
+          405,
+          582,
+          688,
+          298
+        ]
+      },
+      "PU-L3-025": {
+        "question_id": "PU-L3-025",
+        "macro_claim_overlap": 0.5732,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7573,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          403,
+          94,
+          512,
+          587,
+          268,
+          37,
+          325
+        ]
+      },
+      "PU-L3-026": {
+        "question_id": "PU-L3-026",
+        "macro_claim_overlap": 0.74602,
+        "gold_source_recall": 1.0,
+        "anchor_count": 8,
+        "evidence_tokens": 7973,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          341,
+          678,
+          548,
+          399,
+          268,
+          141,
+          472,
+          400
+        ]
+      },
+      "PU-L3-027": {
+        "question_id": "PU-L3-027",
+        "macro_claim_overlap": 0.5904666666666666,
+        "gold_source_recall": 0.5,
+        "anchor_count": 7,
+        "evidence_tokens": 7622,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          540,
+          298,
+          423,
+          688,
+          588,
+          539,
+          541
+        ]
+      },
+      "PU-L3-028": {
+        "question_id": "PU-L3-028",
+        "macro_claim_overlap": 0.6931333333333333,
+        "gold_source_recall": 0.5,
+        "anchor_count": 5,
+        "evidence_tokens": 7915,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          292,
+          401,
+          98,
+          512,
+          13
+        ]
+      },
+      "PU-L3-029": {
+        "question_id": "PU-L3-029",
+        "macro_claim_overlap": 0.8703666666666666,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7947,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          511,
+          268,
+          95,
+          402,
+          648,
+          512,
+          272
+        ]
+      },
+      "PU-L3-030": {
+        "question_id": "PU-L3-030",
+        "macro_claim_overlap": 0.8916666666666666,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7981,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          270,
+          538,
+          296,
+          426,
+          539,
+          534
+        ]
+      },
+      "PU-L3-031": {
+        "question_id": "PU-L3-031",
+        "macro_claim_overlap": 0.9153333333333333,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7807,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          421,
+          536,
+          301,
+          45,
+          422,
+          537
+        ]
+      },
+      "PU-L3-032": {
+        "question_id": "PU-L3-032",
+        "macro_claim_overlap": 0.7619000000000001,
+        "gold_source_recall": 1.0,
+        "anchor_count": 5,
+        "evidence_tokens": 7561,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          493,
+          546,
+          69,
+          292,
+          405
+        ]
+      },
+      "PU-L3-033": {
+        "question_id": "PU-L3-033",
+        "macro_claim_overlap": 0.9074,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 7813,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          181,
+          586,
+          515,
+          674,
+          95,
+          509
+        ]
+      },
+      "PU-L4-001": {
+        "question_id": "PU-L4-001",
+        "macro_claim_overlap": 0.88095,
+        "gold_source_recall": 1.0,
+        "anchor_count": 5,
+        "evidence_tokens": 7897,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          675,
+          264,
+          405,
+          684,
+          148
+        ]
+      },
+      "PU-L4-002": {
+        "question_id": "PU-L4-002",
+        "macro_claim_overlap": 0.9,
+        "gold_source_recall": 1.0,
+        "anchor_count": 6,
+        "evidence_tokens": 8021,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          619,
+          397,
+          263,
+          684,
+          365,
+          577
+        ]
+      },
+      "PU-L4-003": {
+        "question_id": "PU-L4-003",
+        "macro_claim_overlap": 0.770825,
+        "gold_source_recall": 1.0,
+        "anchor_count": 7,
+        "evidence_tokens": 7901,
+        "within_evidence_budget": true,
+        "anchor_ids": [
+          662,
+          263,
+          684,
+          587,
+          403,
+          548,
+          557
+        ]
+      }
+    },
+    "focus": {
+      "PU-L1-015": {
+        "8": {
+          "question_id": "PU-L1-015",
+          "macro_claim_overlap": 0.9444333333333333,
+          "gold_source_recall": 1.0,
+          "anchor_count": 7,
+          "evidence_tokens": 7916,
+          "within_evidence_budget": true,
+          "anchor_ids": [
+            267,
+            264,
+            583,
+            266,
+            403,
+            271,
+            273
+          ]
+        },
+        "12": {
+          "question_id": "PU-L1-015",
+          "macro_claim_overlap": 0.9444333333333333,
+          "gold_source_recall": 1.0,
+          "anchor_count": 8,
+          "evidence_tokens": 7967,
+          "within_evidence_budget": true,
+          "anchor_ids": [
+            398,
+            266,
+            491,
+            271,
+            268,
+            267,
+            273,
+            272
+          ]
+        },
+        "16": {
+          "question_id": "PU-L1-015",
+          "macro_claim_overlap": 0.9444333333333333,
+          "gold_source_recall": 1.0,
+          "anchor_count": 8,
+          "evidence_tokens": 7996,
+          "within_evidence_budget": true,
+          "anchor_ids": [
+            660,
+            266,
+            583,
+            399,
+            491,
+            271,
+            268,
+            272
+          ]
+        }
+      },
+      "PU-L1-018": {
+        "8": {
+          "question_id": "PU-L1-018",
+          "macro_claim_overlap": 0.8777666666666667,
+          "gold_source_recall": 1.0,
+          "anchor_count": 7,
+          "evidence_tokens": 7838,
+          "within_evidence_budget": true,
+          "anchor_ids": [
+            494,
+            234,
+            656,
+            266,
+            621,
+            660,
+            661
+          ]
+        },
+        "12": {
+          "question_id": "PU-L1-018",
+          "macro_claim_overlap": 0.7555666666666667,
+          "gold_source_recall": 1.0,
+          "anchor_count": 7,
+          "evidence_tokens": 7874,
+          "within_evidence_budget": true,
+          "anchor_ids": [
+            115,
+            656,
+            266,
+            621,
+            512,
+            225,
+            660
+          ]
+        },
+        "16": {
+          "question_id": "PU-L1-018",
+          "macro_claim_overlap": 0.7555666666666667,
+          "gold_source_recall": 1.0,
+          "anchor_count": 5,
+          "evidence_tokens": 8013,
+          "within_evidence_budget": true,
+          "anchor_ids": [
+            496,
+            474,
+            266,
+            660,
+            656
+          ]
+        }
+      },
+      "PU-L2-028": {
+        "8": {
+          "question_id": "PU-L2-028",
+          "macro_claim_overlap": 0.645825,
+          "gold_source_recall": 1.0,
+          "anchor_count": 6,
+          "evidence_tokens": 7529,
+          "within_evidence_budget": true,
+          "anchor_ids": [
+            546,
+            370,
+            297,
+            397,
+            536,
+            298
+          ]
+        },
+        "12": {
+          "question_id": "PU-L2-028",
+          "macro_claim_overlap": 0.79165,
+          "gold_source_recall": 1.0,
+          "anchor_count": 7,
+          "evidence_tokens": 7822,
+          "within_evidence_budget": true,
+          "anchor_ids": [
+            292,
+            547,
+            69,
+            403,
+            542,
+            297,
+            541
+          ]
+        },
+        "16": {
+          "question_id": "PU-L2-028",
+          "macro_claim_overlap": 0.708325,
+          "gold_source_recall": 1.0,
+          "anchor_count": 7,
+          "evidence_tokens": 7190,
+          "within_evidence_budget": true,
+          "anchor_ids": [
+            401,
+            540,
+            297,
+            542,
+            423,
+            541,
+            298
+          ]
+        }
+      },
+      "PU-L3-024": {
+        "8": {
+          "question_id": "PU-L3-024",
+          "macro_claim_overlap": 0.64546,
+          "gold_source_recall": 0.5,
+          "anchor_count": 7,
+          "evidence_tokens": 7100,
+          "within_evidence_budget": true,
+          "anchor_ids": [
+            581,
+            688,
+            232,
+            578,
+            298,
+            540,
+            268
+          ]
+        },
+        "12": {
+          "question_id": "PU-L3-024",
+          "macro_claim_overlap": 0.8091000000000002,
+          "gold_source_recall": 0.5,
+          "anchor_count": 1,
+          "evidence_tokens": 7991,
+          "within_evidence_budget": true,
+          "anchor_ids": [
+            686
+          ]
+        },
+        "16": {
+          "question_id": "PU-L3-024",
+          "macro_claim_overlap": 0.70728,
+          "gold_source_recall": 0.5,
+          "anchor_count": 5,
+          "evidence_tokens": 8026,
+          "within_evidence_budget": true,
+          "anchor_ids": [
+            545,
+            405,
+            582,
+            688,
+            298
+          ]
+        }
+      },
+      "PU-L3-025": {
+        "8": {
+          "question_id": "PU-L3-025",
+          "macro_claim_overlap": 0.4740333333333333,
+          "gold_source_recall": 1.0,
+          "anchor_count": 3,
+          "evidence_tokens": 7614,
+          "within_evidence_budget": true,
+          "anchor_ids": [
+            513,
+            98,
+            276
+          ]
+        },
+        "12": {
+          "question_id": "PU-L3-025",
+          "macro_claim_overlap": 0.34959999999999997,
+          "gold_source_recall": 0.0,
+          "anchor_count": 1,
+          "evidence_tokens": 7991,
+          "within_evidence_budget": true,
+          "anchor_ids": [
+            686
+          ]
+        },
+        "16": {
+          "question_id": "PU-L3-025",
+          "macro_claim_overlap": 0.5732,
+          "gold_source_recall": 1.0,
+          "anchor_count": 7,
+          "evidence_tokens": 7573,
+          "within_evidence_budget": true,
+          "anchor_ids": [
+            403,
+            94,
+            512,
+            587,
+            268,
+            37,
+            325
+          ]
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Development-set gold-aware diagnostic; no holdout generalization.",
+    "Lexical overlap and source recall are proxies, not semantic answer quality or safety."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "artifact": "pace-eval05-safety-contract-supplement",
+  "status": "recorded_local_offline",
+  "external_requests": 0,
+  "manifest_path": "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json",
+  "manifest_sha256": "1d55f935aac7879622848855aa8d871bccd039a8a105ae7d17b1ac42f25cb616",
+  "files_sha256": {
+    "benchmark/pace_research/eval05_preflight.py": "15550be00ef67f869c23426ab0b1b4231472b4e7021e79814d2b57c346710ddf",
+    "benchmark/pace_research/fragment_facet_routing_ablation.py": "10d91fb107bcc37f9f5b409e4186199678a86d5f201d72b21bd399eaabe43e13",
+    "benchmark/pace_research/fragment_multilingual_probe.py": "9f3095646c5e85bb90ac4267c2c2e6fc7507556a309dd044f4b68351e35aabb6",
+    "benchmark/pace_research/fragment_rank_policy.py": "b7f77340471ce73c02447550e32922b3956a0628d8a015ba41cceba793f587a5",
+    "benchmark/pace_research/fragment_rank_policy_replay_check.py": "e0aa414ba9243d4532714142ee9ddc8a75f0e4b22dc42188708d307feb9421b7",
+    "benchmark/pace_research/fragment_rank_review_blind.py": "1e6a345add901e93823fe51bda819d1241cd506ab8c68093c6fe4d3fbcb1f490",
+    "benchmark/pace_research/fragment_rank_review_csv.py": "dd917ae97fd693845d5f33cb2ae792cfdcee0b4dda526d0f1dcfb7d8e1f57315",
+    "benchmark/pace_research/fragment_rank_review_html.py": "2d1e292ba0a0934a5ccbe5d15e9be47798150b5b9e9663970b6d636190ae079b",
+    "benchmark/pace_research/fragment_rank_review_packet.py": "006f052e9c1946239cec84846039bd518dd40cbfb7316626853f94a59584aa86",
+    "benchmark/pace_research/fragment_rank_review_packet_three_arm.py": "9be8dbe2fc59d1180a9dfdef5155d64e98e9ebc4545137a956200df65d3be48b",
+    "benchmark/pace_research/fragment_rank_review_summary.py": "ad2e6a06203a1bcf53b54835afbdf4258f258a6d55d9c429fe22ec1add673c36",
+    "benchmark/pace_research/fragment_rank_review_validate.py": "6234608332356468ab10560a479df90059868cedb871ce20b6d6a1b15d0be2ce",
+    "docs/2026-12-02/pace-fragment-rank-three-arm-review-packet.json.gz": "ab443075b5081514f53495273e5c720a49016a6747c8e9bef426a9e3ebd52485",
+    "prenatal_rag/application/answer.py": "1a3b64b2e43164357b31648e9cc7f34a7e9eda442ef5bff9441efc757f56f3fd",
+    "prenatal_rag/evidence/pace_package.py": "cbc2196e5414085c8e6330bbac32e801d1ebc2927e657095183ce076cfae16c9",
+    "prenatal_rag/service/contracts.py": "4b2711f2d170165dc83b321dc61e0e4248ebb3a065172b9f5616a915c1317799",
+    "prenatal_rag/service/http.py": "62bc6a4435d4a7bdecd828b48553b6305fc0627c286b5790e671cf2793a4960f",
+    "prenatal_rag/service/verify.py": "7439fa9e10cf2ad2496d152159b755c1f0f2bd5dd993124a290fb14c2e48c7b7",
+    "reme_pace_adapter/context.py": "eb4ef1871cdb2b8843297909a004f2213149393aaa8e0f50d52329dec957ccc8",
+    "reme_pace_adapter/gate.py": "7b7ffba67ff10b82eb676f9615832282b61194c6985ece3147bb6c941803d688",
+    "tests/test_application_workflow.py": "5ba0c9f0bf6763a90d3da907e07c380b831e0ac9716f9a85534ca1235070ccfa",
+    "tests/test_context_optimizer.py": "19da3fa5d37cf39b04f4cdb9fb1cac81080764f621104ffaa2bac2aa93f5a8c8",
+    "tests/test_eval05_supplement.py": "b5ae9657f6088b864da00fcc3e4027cf91df7913839005487550496ca169ae58",
+    "tests/test_fragment_rank_policy.py": "7109cda76d2a6c9d8cb3a7bc3b2b5cac106cae7e15c1b3dea9effef8ccbe540c",
+    "tests/test_fragment_rank_review_blind.py": "ddb5ce7af8011efb38bd77e32e44daa3b182f78d38a4c3caaaffb53cd2fb9998",
+    "tests/test_fragment_rank_review_csv.py": "b51bb422a0ae091e4becffb1afd09e2737a4faf346eaf908992d505724274780",
+    "tests/test_fragment_rank_review_html.py": "2c6db02b715b0e9798d93c5c9098be77879eee0a89919469bca86ae9a3a8ec3c",
+    "tests/test_fragment_rank_review_summary.py": "44276399c26d5270cc673dc451a6b9af553b571fa7424a793a65b8c6998d5b26",
+    "tests/test_fragment_rank_review_validate.py": "377e9923210b30ae5dc3935d79d0a526309a6db3e8672e9c0a315156c7ca136c",
+    "tests/test_pace_eval05_preflight.py": "ab1da107814f07e4fb50f5dd499d347f5d091ec9827301660add828b1770d277",
+    "tests/test_reme_pace_adapter.py": "b0cdd83b23ef2bcd4ea45959e95c68d7d40c8184e8fac4d4974b79e32cb68a29",
+    "tests/test_service_boundary.py": "1d7af9062fbcb32160e6cc48a5da115eee964b0ca79eaebb6cc633de09ec7f4b",
+    "tests/test_eval05_current_source_manifest.py": "e68892167a3f6a68d04464f46b9fadaf20087acb4d0e1d0bf8d69a691aa2b0ca"
+  },
+  "files_not_covered_by_legacy_manifest": [
+    "prenatal_rag/application/answer.py",
+    "prenatal_rag/service/contracts.py",
+    "prenatal_rag/service/http.py",
+    "prenatal_rag/service/verify.py",
+    "reme_pace_adapter/gate.py",
+    "benchmark/pace_research/fragment_rank_policy.py",
+    "benchmark/pace_research/fragment_rank_policy_replay_check.py",
+    "benchmark/pace_research/fragment_rank_review_packet.py",
+    "benchmark/pace_research/fragment_rank_review_validate.py",
+    "benchmark/pace_research/fragment_facet_routing_ablation.py",
+    "benchmark/pace_research/fragment_multilingual_probe.py",
+    "tests/test_service_boundary.py",
+    "tests/test_application_workflow.py",
+    "tests/test_reme_pace_adapter.py",
+    "tests/test_fragment_rank_policy.py",
+    "tests/test_fragment_rank_review_validate.py"
+  ],
+  "validation": {
+    "scope": "Explicit supplement pin required; file hashes must be checked at preflight."
+  },
+  "limitations": [
+    "Supplement is enforced only when explicitly supplied and pinned.",
+    "Does not establish production readiness or semantic evidence quality."
+  ],
+  "supersedes": {
+    "path": "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v11.json",
+    "sha256": "a00152e59602eb108cbf7d5dc85ec1d3d09d585e07bb01df07611e0133cdd591"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "artifact": "pace-eval05-r6-current-v20-validation",
+  "status": "passed_local_with_network_guard_limit",
+  "run_summary": {
+    "artifact": "pace_eval05_run_summary",
+    "built_at": "2026-12-02T07:42:43.156958+00:00",
+    "supplement": {
+      "ok": true,
+      "sha256": "a99b5788222182d74b7bf8c74cdf854c71fa2ae0959cde2fa03219c4dbc97c50",
+      "checked": 39
+    },
+    "network_blocked_attempts": [],
+    "sends_anything": false,
+    "creates_ledger": false,
+    "spec_ok": true,
+    "schedule_ok": true,
+    "offline_equal": true,
+    "simulation_ok": true,
+    "production_ready": false,
+    "n_units": 150,
+    "n_steps": 309,
+    "n_offline_rows": 150,
+    "local_status": "pass",
+    "budget_sum_usd": "19.999999",
+    "history_reconstructed": 70,
+    "history_mismatch": 0,
+    "history_usage_pairs": 69,
+    "db_original_non_ro": 0,
+    "gate_compatible": true
+  },
+  "inputs": {
+    "manifest_sha256": "1d55f935aac7879622848855aa8d871bccd039a8a105ae7d17b1ac42f25cb616",
+    "supplement_sha256": "a99b5788222182d74b7bf8c74cdf854c71fa2ae0959cde2fa03219c4dbc97c50",
+    "run_summary_sha256": "2d8e33e583e37384f5ebf64928cfe3599090b9bf3e1f2a46484746d08b6b8bee",
+    "integration_test_sha256": "3de05cf4a1e539a085a0d16e1f62598ecbe30db2dd213eb89505082a69ec2045"
+  },
+  "network_note": "An earlier run attempted to fetch the LiteLLM price map via inherited proxy; it failed and fell back to local. This rerun set LITELLM_LOCAL_MODEL_COST_MAP=True and unset proxy environment variables. The existing guard permits loopback and cannot prove a loopback proxy was not used; no external attempt was observed on this rerun.",
+  "production_ready": false
+}

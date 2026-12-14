@@ -1,0 +1,19 @@
+{
+  "artifact": "pace-package-layout-static-audit",
+  "status": "superseded_snapshot",
+  "external_requests": 0,
+  "build_backend_declared": false,
+  "package_discovery_declared": false,
+  "source_packages_present": [
+    "prenatal_rag/application",
+    "reme_pace_adapter"
+  ],
+  "source_sha256": {
+    "pyproject.toml": "f922c584bec7e9c9bd38bf5fd7c2bbc9cc3e5b84315a04eba44fbf22e4c2eb2b",
+    "prenatal_rag/application/__init__.py": "7a7cd1fe496d286521c9bdc30e5f0d086aaae49f566618ae8bc52b6ca57622d5",
+    "reme_pace_adapter/__init__.py": "746efd3879b27c7087e48390befb7cf9c2409110c1701e014cbe227b0cfc745d"
+  },
+  "limitation": "No build command or installation test was run.",
+  "superseded_by": "docs/2026-12-01/pace-package-layout-validation.json",
+  "note": "Historical observation before setuptools build configuration was added; current package coverage is established by the follow-up local wheel build/install validation."
+}

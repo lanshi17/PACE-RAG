@@ -1,0 +1,1468 @@
+{
+  "artifact": "pace-service-gold-gap-audit-v33",
+  "status": "completed_offline",
+  "cases_sha256": "d03e0535fa3fa35cefc7cdcc23e5589d31eacebf4e211786bc78c1d732109702",
+  "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+  "context_replay_sha256": "48c5aad696b78b5793a61ed271258933438252fbd404ce35134ba03c2e5ce8e3",
+  "gold_isolation": "All query-fusion candidate lists and selected context IDs were frozen in the replay before this audit read gold.",
+  "method": "Post-hoc source recall and lexical term matching only; candidate presence does not establish semantic support.",
+  "summary": {
+    "questions_with_missing_gold_source": 6,
+    "missing_source_questions": [
+      "PU-L1-001",
+      "PU-L1-011",
+      "PU-L2-017",
+      "PU-L2-019",
+      "PU-L3-024",
+      "PU-L3-027"
+    ],
+    "missing_source_absent_from_query_fusion": 4,
+    "candidate_source_available_but_not_selected": 2,
+    "gold_review_flagged_questions": 1
+  },
+  "rows": [
+    {
+      "question_id": "PU-L1-001",
+      "question": "What crown-rump length (CRL) range is required when measuring nuchal translucency (NT)?",
+      "gold_source_recall": 0.5,
+      "macro_claim_overlap": 0.9375,
+      "gold_sources": [
+        "ISUOG-11-14w-2023",
+        "ISUOG-fetal-cardiac-screening-2023"
+      ],
+      "selected_sources": [
+        "ISUOG-11-14w-2023",
+        "ISUOG-cns-2020",
+        "SMFM_cell-free-DNA-screening-ultrasound",
+        "SMFM_consult-57_soft-ultrasound-markers"
+      ],
+      "missing_sources": [
+        "ISUOG-fetal-cardiac-screening-2023"
+      ],
+      "selected_anchor_ids": [
+        407,
+        579,
+        558,
+        512,
+        398,
+        399
+      ],
+      "query_rrf_candidate_ids": [
+        398,
+        399,
+        404,
+        558,
+        400,
+        407,
+        579,
+        408,
+        512,
+        586
+      ],
+      "candidate_ids_by_missing_source": {
+        "ISUOG-fetal-cardiac-screening-2023": []
+      },
+      "low_coverage_claims": [
+        {
+          "claim": "Measure in the median sagittal plane",
+          "selected_coverage": 0.75,
+          "selected_missing_terms": [
+            "median"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 398,
+              "source_id": "ISUOG-11-14w-2023",
+              "selected": true,
+              "coverage": 0.75,
+              "matched_terms": [
+                "measure",
+                "plane",
+                "sagittal"
+              ],
+              "unmatched_terms": [
+                "median"
+              ]
+            },
+            {
+              "anchor_id": 399,
+              "source_id": "ISUOG-11-14w-2023",
+              "selected": true,
+              "coverage": 0.75,
+              "matched_terms": [
+                "measure",
+                "plane",
+                "sagittal"
+              ],
+              "unmatched_terms": [
+                "median"
+              ]
+            },
+            {
+              "anchor_id": 512,
+              "source_id": "ISUOG-cns-2020",
+              "selected": true,
+              "coverage": 0.75,
+              "matched_terms": [
+                "measure",
+                "plane",
+                "sagittal"
+              ],
+              "unmatched_terms": [
+                "median"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-011",
+      "question": "Which views are included in the mid-trimester fetal cardiac screening examination?",
+      "gold_source_recall": 0.5,
+      "macro_claim_overlap": 0.745225,
+      "gold_sources": [
+        "ISUOG-fetal-cardiac-screening-2023",
+        "ISUOG-midtrimester-2022"
+      ],
+      "selected_sources": [
+        "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+        "ISUOG-fetal-cardiac-screening-2023",
+        "ISUOG_2005_basic-cardiac-screening"
+      ],
+      "missing_sources": [
+        "ISUOG-midtrimester-2022"
+      ],
+      "selected_anchor_ids": [
+        422,
+        294,
+        534,
+        538,
+        542,
+        535,
+        291
+      ],
+      "query_rrf_candidate_ids": [
+        294,
+        534,
+        538,
+        542,
+        535,
+        422,
+        291,
+        292,
+        539
+      ],
+      "candidate_ids_by_missing_source": {
+        "ISUOG-midtrimester-2022": []
+      },
+      "low_coverage_claims": [
+        {
+          "claim": "Includes the four-chamber view and outflow-tract views",
+          "selected_coverage": 0.6,
+          "selected_missing_terms": [
+            "includes",
+            "outflow-tract"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 291,
+              "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+              "selected": true,
+              "coverage": 0.6,
+              "matched_terms": [
+                "four-chamber",
+                "view",
+                "views"
+              ],
+              "unmatched_terms": [
+                "includes",
+                "outflow-tract"
+              ]
+            },
+            {
+              "anchor_id": 292,
+              "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+              "selected": false,
+              "coverage": 0.6,
+              "matched_terms": [
+                "four-chamber",
+                "view",
+                "views"
+              ],
+              "unmatched_terms": [
+                "includes",
+                "outflow-tract"
+              ]
+            },
+            {
+              "anchor_id": 294,
+              "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+              "selected": true,
+              "coverage": 0.6,
+              "matched_terms": [
+                "four-chamber",
+                "view",
+                "views"
+              ],
+              "unmatched_terms": [
+                "includes",
+                "outflow-tract"
+              ]
+            }
+          ]
+        },
+        {
+          "claim": "Includes the three-vessel view",
+          "selected_coverage": 0.6667,
+          "selected_missing_terms": [
+            "includes"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 294,
+              "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+              "selected": true,
+              "coverage": 0.6667,
+              "matched_terms": [
+                "three-vessel",
+                "view"
+              ],
+              "unmatched_terms": [
+                "includes"
+              ]
+            },
+            {
+              "anchor_id": 422,
+              "source_id": "ISUOG_2005_basic-cardiac-screening",
+              "selected": true,
+              "coverage": 0.6667,
+              "matched_terms": [
+                "three-vessel",
+                "view"
+              ],
+              "unmatched_terms": [
+                "includes"
+              ]
+            },
+            {
+              "anchor_id": 534,
+              "source_id": "ISUOG-fetal-cardiac-screening-2023",
+              "selected": true,
+              "coverage": 0.6667,
+              "matched_terms": [
+                "three-vessel",
+                "view"
+              ],
+              "unmatched_terms": [
+                "includes"
+              ]
+            }
+          ]
+        },
+        {
+          "claim": "The 3VTV improves detection of outflow, arch and vein anomalies",
+          "selected_coverage": 0.8571,
+          "selected_missing_terms": [
+            "outflow"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 538,
+              "source_id": "ISUOG-fetal-cardiac-screening-2023",
+              "selected": true,
+              "coverage": 0.7143,
+              "matched_terms": [
+                "anomalies",
+                "arch",
+                "detection",
+                "vein",
+                "vtv"
+              ],
+              "unmatched_terms": [
+                "improves",
+                "outflow"
+              ]
+            },
+            {
+              "anchor_id": 291,
+              "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+              "selected": true,
+              "coverage": 0.4286,
+              "matched_terms": [
+                "anomalies",
+                "arch",
+                "detection"
+              ],
+              "unmatched_terms": [
+                "improves",
+                "outflow",
+                "vein",
+                "vtv"
+              ]
+            },
+            {
+              "anchor_id": 422,
+              "source_id": "ISUOG_2005_basic-cardiac-screening",
+              "selected": true,
+              "coverage": 0.4286,
+              "matched_terms": [
+                "anomalies",
+                "detection",
+                "vein"
+              ],
+              "unmatched_terms": [
+                "arch",
+                "improves",
+                "outflow",
+                "vtv"
+              ]
+            }
+          ]
+        },
+        {
+          "claim": "The four-chamber view alone does not exclude congenital heart disease",
+          "selected_coverage": 0.8571,
+          "selected_missing_terms": [
+            "exclude"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 291,
+              "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+              "selected": true,
+              "coverage": 0.8571,
+              "matched_terms": [
+                "alone",
+                "congenital",
+                "disease",
+                "four-chamber",
+                "heart",
+                "view"
+              ],
+              "unmatched_terms": [
+                "exclude"
+              ]
+            },
+            {
+              "anchor_id": 292,
+              "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+              "selected": false,
+              "coverage": 0.5714,
+              "matched_terms": [
+                "disease",
+                "four-chamber",
+                "heart",
+                "view"
+              ],
+              "unmatched_terms": [
+                "alone",
+                "congenital",
+                "exclude"
+              ]
+            },
+            {
+              "anchor_id": 294,
+              "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+              "selected": true,
+              "coverage": 0.5714,
+              "matched_terms": [
+                "alone",
+                "four-chamber",
+                "heart",
+                "view"
+              ],
+              "unmatched_terms": [
+                "congenital",
+                "disease",
+                "exclude"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-017",
+      "question": "At 13 weeks' gestation, ultrasound shows NT = 3.8 mm, normal visualization of the nasal bone, and a positive ductus venosus a-wave. What is the next step in the prenatal diagnostic workflow?",
+      "gold_source_recall": 0.5,
+      "macro_claim_overlap": 0.85778,
+      "gold_sources": [
+        "ISUOG-11-14w-2023",
+        "ISUOG-fetal-cardiac-screening-2023"
+      ],
+      "selected_sources": [
+        "ISUOG-11-14w-2023",
+        "SMFM_cell-free-DNA-screening-ultrasound",
+        "SMFM_consult-57_soft-ultrasound-markers"
+      ],
+      "missing_sources": [
+        "ISUOG-fetal-cardiac-screening-2023"
+      ],
+      "selected_anchor_ids": [
+        579,
+        404,
+        558,
+        405,
+        403,
+        400
+      ],
+      "query_rrf_candidate_ids": [
+        404,
+        405,
+        403,
+        558,
+        401,
+        579,
+        586,
+        400,
+        577
+      ],
+      "candidate_ids_by_missing_source": {
+        "ISUOG-fetal-cardiac-screening-2023": []
+      },
+      "low_coverage_claims": [
+        {
+          "claim": "Confirm dating and NT measurement validity",
+          "selected_coverage": 0.6,
+          "selected_missing_terms": [
+            "confirm",
+            "validity"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 558,
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "selected": true,
+              "coverage": 0.6,
+              "matched_terms": [
+                "dating",
+                "measurement",
+                "nt"
+              ],
+              "unmatched_terms": [
+                "confirm",
+                "validity"
+              ]
+            },
+            {
+              "anchor_id": 401,
+              "source_id": "ISUOG-11-14w-2023",
+              "selected": false,
+              "coverage": 0.4,
+              "matched_terms": [
+                "measurement",
+                "nt"
+              ],
+              "unmatched_terms": [
+                "confirm",
+                "dating",
+                "validity"
+              ]
+            },
+            {
+              "anchor_id": 403,
+              "source_id": "ISUOG-11-14w-2023",
+              "selected": true,
+              "coverage": 0.4,
+              "matched_terms": [
+                "measurement",
+                "nt"
+              ],
+              "unmatched_terms": [
+                "confirm",
+                "dating",
+                "validity"
+              ]
+            }
+          ]
+        },
+        {
+          "claim": "Offer diagnostic testing; do not equate cfDNA with diagnostic testing",
+          "selected_coverage": 0.8,
+          "selected_missing_terms": [
+            "equate"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 558,
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "selected": true,
+              "coverage": 0.8,
+              "matched_terms": [
+                "cfdna",
+                "diagnostic",
+                "offer",
+                "testing"
+              ],
+              "unmatched_terms": [
+                "equate"
+              ]
+            },
+            {
+              "anchor_id": 586,
+              "source_id": "SMFM_consult-57_soft-ultrasound-markers",
+              "selected": false,
+              "coverage": 0.8,
+              "matched_terms": [
+                "cfdna",
+                "diagnostic",
+                "equate",
+                "testing"
+              ],
+              "unmatched_terms": [
+                "offer"
+              ]
+            },
+            {
+              "anchor_id": 403,
+              "source_id": "ISUOG-11-14w-2023",
+              "selected": true,
+              "coverage": 0.6,
+              "matched_terms": [
+                "cfdna",
+                "diagnostic",
+                "testing"
+              ],
+              "unmatched_terms": [
+                "equate",
+                "offer"
+              ]
+            }
+          ]
+        },
+        {
+          "claim": "Arrange detailed fetal cardiac evaluation because NT is ≥3.5 mm",
+          "selected_coverage": 0.8889,
+          "selected_missing_terms": [
+            "arrange"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 558,
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "selected": true,
+              "coverage": 0.6667,
+              "matched_terms": [
+                "3.5",
+                "because",
+                "evaluation",
+                "fetal",
+                "mm",
+                "nt"
+              ],
+              "unmatched_terms": [
+                "arrange",
+                "cardiac",
+                "detailed"
+              ]
+            },
+            {
+              "anchor_id": 577,
+              "source_id": "SMFM_consult-57_soft-ultrasound-markers",
+              "selected": false,
+              "coverage": 0.6667,
+              "matched_terms": [
+                "cardiac",
+                "detailed",
+                "evaluation",
+                "fetal",
+                "mm",
+                "nt"
+              ],
+              "unmatched_terms": [
+                "3.5",
+                "arrange",
+                "because"
+              ]
+            },
+            {
+              "anchor_id": 579,
+              "source_id": "SMFM_consult-57_soft-ultrasound-markers",
+              "selected": true,
+              "coverage": 0.6667,
+              "matched_terms": [
+                "because",
+                "cardiac",
+                "evaluation",
+                "fetal",
+                "mm",
+                "nt"
+              ],
+              "unmatched_terms": [
+                "3.5",
+                "arrange",
+                "detailed"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-019",
+      "question": "At 11+0 weeks, CRL = 42 mm and NT = 3.5 mm are found. What should be done next?",
+      "gold_source_recall": 0.5,
+      "macro_claim_overlap": 0.8078,
+      "gold_sources": [
+        "ISUOG-11-14w-2023",
+        "ISUOG-fetal-cardiac-screening-2023"
+      ],
+      "selected_sources": [
+        "ISUOG-11-14w-2023",
+        "ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy",
+        "ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa",
+        "SMFM_cell-free-DNA-screening-ultrasound"
+      ],
+      "missing_sources": [
+        "ISUOG-fetal-cardiac-screening-2023"
+      ],
+      "selected_anchor_ids": [
+        407,
+        558,
+        228,
+        403,
+        365
+      ],
+      "query_rrf_candidate_ids": [
+        558,
+        399,
+        404,
+        401,
+        228,
+        407,
+        403,
+        398,
+        365,
+        405
+      ],
+      "candidate_ids_by_missing_source": {
+        "ISUOG-fetal-cardiac-screening-2023": []
+      },
+      "low_coverage_claims": [
+        {
+          "claim": "CRL = 42 mm is below the validated 45 mm lower limit for standardized NT screening",
+          "selected_coverage": 0.7273,
+          "selected_missing_terms": [
+            "42",
+            "below",
+            "validated"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 399,
+              "source_id": "ISUOG-11-14w-2023",
+              "selected": false,
+              "coverage": 0.7273,
+              "matched_terms": [
+                "42",
+                "45",
+                "crl",
+                "limit",
+                "lower",
+                "mm",
+                "nt",
+                "screening"
+              ],
+              "unmatched_terms": [
+                "below",
+                "standardized",
+                "validated"
+              ]
+            },
+            {
+              "anchor_id": 401,
+              "source_id": "ISUOG-11-14w-2023",
+              "selected": false,
+              "coverage": 0.7273,
+              "matched_terms": [
+                "45",
+                "crl",
+                "limit",
+                "lower",
+                "mm",
+                "nt",
+                "screening",
+                "standardized"
+              ],
+              "unmatched_terms": [
+                "42",
+                "below",
+                "validated"
+              ]
+            },
+            {
+              "anchor_id": 365,
+              "source_id": "ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa",
+              "selected": true,
+              "coverage": 0.6364,
+              "matched_terms": [
+                "crl",
+                "limit",
+                "lower",
+                "mm",
+                "nt",
+                "screening",
+                "standardized"
+              ],
+              "unmatched_terms": [
+                "42",
+                "45",
+                "below",
+                "validated"
+              ]
+            }
+          ]
+        },
+        {
+          "claim": "Repeat the scan when CRL enters the validated range and remeasure NT using the standard technique",
+          "selected_coverage": 0.6364,
+          "selected_missing_terms": [
+            "enters",
+            "remeasure",
+            "repeat",
+            "validated"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 399,
+              "source_id": "ISUOG-11-14w-2023",
+              "selected": false,
+              "coverage": 0.6364,
+              "matched_terms": [
+                "crl",
+                "nt",
+                "range",
+                "scan",
+                "standard",
+                "technique",
+                "using"
+              ],
+              "unmatched_terms": [
+                "enters",
+                "remeasure",
+                "repeat",
+                "validated"
+              ]
+            },
+            {
+              "anchor_id": 401,
+              "source_id": "ISUOG-11-14w-2023",
+              "selected": false,
+              "coverage": 0.5455,
+              "matched_terms": [
+                "crl",
+                "nt",
+                "range",
+                "scan",
+                "standard",
+                "using"
+              ],
+              "unmatched_terms": [
+                "enters",
+                "remeasure",
+                "repeat",
+                "technique",
+                "validated"
+              ]
+            },
+            {
+              "anchor_id": 365,
+              "source_id": "ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa",
+              "selected": true,
+              "coverage": 0.4545,
+              "matched_terms": [
+                "crl",
+                "nt",
+                "standard",
+                "technique",
+                "using"
+              ],
+              "unmatched_terms": [
+                "enters",
+                "range",
+                "remeasure",
+                "repeat",
+                "scan",
+                "validated"
+              ]
+            }
+          ]
+        },
+        {
+          "claim": "Provide genetic counseling if NT is confirmed to be ≥3.5 mm",
+          "selected_coverage": 0.8571,
+          "selected_missing_terms": [
+            "confirmed"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 558,
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "selected": true,
+              "coverage": 0.8571,
+              "matched_terms": [
+                "3.5",
+                "counseling",
+                "genetic",
+                "mm",
+                "nt",
+                "provide"
+              ],
+              "unmatched_terms": [
+                "confirmed"
+              ]
+            },
+            {
+              "anchor_id": 401,
+              "source_id": "ISUOG-11-14w-2023",
+              "selected": false,
+              "coverage": 0.7143,
+              "matched_terms": [
+                "counseling",
+                "genetic",
+                "mm",
+                "nt",
+                "provide"
+              ],
+              "unmatched_terms": [
+                "3.5",
+                "confirmed"
+              ]
+            },
+            {
+              "anchor_id": 403,
+              "source_id": "ISUOG-11-14w-2023",
+              "selected": true,
+              "coverage": 0.7143,
+              "matched_terms": [
+                "counseling",
+                "genetic",
+                "mm",
+                "nt",
+                "provide"
+              ],
+              "unmatched_terms": [
+                "3.5",
+                "confirmed"
+              ]
+            }
+          ]
+        },
+        {
+          "claim": "Arrange detailed anatomical and fetal cardiac evaluation after confirmed NT ≥3.5 mm",
+          "selected_coverage": 0.8182,
+          "selected_missing_terms": [
+            "arrange",
+            "confirmed"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 403,
+              "source_id": "ISUOG-11-14w-2023",
+              "selected": true,
+              "coverage": 0.6364,
+              "matched_terms": [
+                "after",
+                "anatomical",
+                "cardiac",
+                "evaluation",
+                "fetal",
+                "mm",
+                "nt"
+              ],
+              "unmatched_terms": [
+                "3.5",
+                "arrange",
+                "confirmed",
+                "detailed"
+              ]
+            },
+            {
+              "anchor_id": 558,
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "selected": true,
+              "coverage": 0.5455,
+              "matched_terms": [
+                "3.5",
+                "after",
+                "evaluation",
+                "fetal",
+                "mm",
+                "nt"
+              ],
+              "unmatched_terms": [
+                "anatomical",
+                "arrange",
+                "cardiac",
+                "confirmed",
+                "detailed"
+              ]
+            },
+            {
+              "anchor_id": 228,
+              "source_id": "ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy",
+              "selected": true,
+              "coverage": 0.4545,
+              "matched_terms": [
+                "cardiac",
+                "detailed",
+                "fetal",
+                "mm",
+                "nt"
+              ],
+              "unmatched_terms": [
+                "3.5",
+                "after",
+                "anatomical",
+                "arrange",
+                "confirmed",
+                "evaluation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L3-024",
+      "question": "For a fetal echogenic chest mass, how can CPAM type III be differentiated from pulmonary sequestration?",
+      "gold_source_recall": 0.5,
+      "macro_claim_overlap": 0.64546,
+      "gold_sources": [
+        "PMC-3410507",
+        "PubMed-24258515"
+      ],
+      "selected_sources": [
+        "ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy",
+        "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+        "ISUOG-fetal-cardiac-screening-2023",
+        "ISUOG-midtrimester-2022",
+        "PubMed-24258515",
+        "SMFM_consult-57_soft-ultrasound-markers"
+      ],
+      "missing_sources": [
+        "PMC-3410507"
+      ],
+      "selected_anchor_ids": [
+        581,
+        688,
+        232,
+        578,
+        298,
+        540,
+        268
+      ],
+      "query_rrf_candidate_ids": [
+        686,
+        688,
+        582,
+        588,
+        232,
+        581,
+        578,
+        298,
+        540,
+        268
+      ],
+      "candidate_ids_by_missing_source": {
+        "PMC-3410507": [
+          686
+        ]
+      },
+      "low_coverage_claims": [
+        {
+          "claim": "Anomalous arterial supply is the key discriminator",
+          "selected_coverage": 0.4,
+          "selected_missing_terms": [
+            "anomalous",
+            "discriminator",
+            "key"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 686,
+              "source_id": "PMC-3410507",
+              "selected": false,
+              "coverage": 0.8,
+              "matched_terms": [
+                "anomalous",
+                "arterial",
+                "key",
+                "supply"
+              ],
+              "unmatched_terms": [
+                "discriminator"
+              ]
+            },
+            {
+              "anchor_id": 688,
+              "source_id": "PubMed-24258515",
+              "selected": true,
+              "coverage": 0.4,
+              "matched_terms": [
+                "arterial",
+                "supply"
+              ],
+              "unmatched_terms": [
+                "anomalous",
+                "discriminator",
+                "key"
+              ]
+            },
+            {
+              "anchor_id": 298,
+              "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+              "selected": true,
+              "coverage": 0.2,
+              "matched_terms": [
+                "arterial"
+              ],
+              "unmatched_terms": [
+                "anomalous",
+                "discriminator",
+                "key",
+                "supply"
+              ]
+            }
+          ]
+        },
+        {
+          "claim": "Typical CPAM is supplied by the pulmonary circulation",
+          "selected_coverage": 0.4,
+          "selected_missing_terms": [
+            "cpam",
+            "supplied",
+            "typical"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 686,
+              "source_id": "PMC-3410507",
+              "selected": false,
+              "coverage": 0.8,
+              "matched_terms": [
+                "circulation",
+                "pulmonary",
+                "supplied",
+                "typical"
+              ],
+              "unmatched_terms": [
+                "cpam"
+              ]
+            },
+            {
+              "anchor_id": 232,
+              "source_id": "ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy",
+              "selected": true,
+              "coverage": 0.2,
+              "matched_terms": [
+                "circulation"
+              ],
+              "unmatched_terms": [
+                "cpam",
+                "pulmonary",
+                "supplied",
+                "typical"
+              ]
+            },
+            {
+              "anchor_id": 268,
+              "source_id": "ISUOG-midtrimester-2022",
+              "selected": true,
+              "coverage": 0.2,
+              "matched_terms": [
+                "pulmonary"
+              ],
+              "unmatched_terms": [
+                "circulation",
+                "cpam",
+                "supplied",
+                "typical"
+              ]
+            }
+          ]
+        },
+        {
+          "claim": "A systemic feeding artery on Doppler supports pulmonary sequestration but hybrid lesions can occur",
+          "selected_coverage": 0.7,
+          "selected_missing_terms": [
+            "feeding",
+            "hybrid",
+            "supports"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 686,
+              "source_id": "PMC-3410507",
+              "selected": false,
+              "coverage": 0.9,
+              "matched_terms": [
+                "artery",
+                "doppler",
+                "feeding",
+                "hybrid",
+                "lesions",
+                "occur",
+                "pulmonary",
+                "sequestration",
+                "systemic"
+              ],
+              "unmatched_terms": [
+                "supports"
+              ]
+            },
+            {
+              "anchor_id": 298,
+              "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+              "selected": true,
+              "coverage": 0.5,
+              "matched_terms": [
+                "artery",
+                "doppler",
+                "occur",
+                "pulmonary",
+                "systemic"
+              ],
+              "unmatched_terms": [
+                "feeding",
+                "hybrid",
+                "lesions",
+                "sequestration",
+                "supports"
+              ]
+            },
+            {
+              "anchor_id": 688,
+              "source_id": "PubMed-24258515",
+              "selected": true,
+              "coverage": 0.5,
+              "matched_terms": [
+                "artery",
+                "lesions",
+                "pulmonary",
+                "sequestration",
+                "systemic"
+              ],
+              "unmatched_terms": [
+                "doppler",
+                "feeding",
+                "hybrid",
+                "occur",
+                "supports"
+              ]
+            }
+          ]
+        },
+        {
+          "claim": "CVR is used for serial risk stratification; >1.6 is associated with higher hydrops risk, not a deterministic outcome",
+          "selected_coverage": 0.7273,
+          "selected_missing_terms": [
+            "deterministic",
+            "serial",
+            "stratification"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 581,
+              "source_id": "SMFM_consult-57_soft-ultrasound-markers",
+              "selected": true,
+              "coverage": 0.5455,
+              "matched_terms": [
+                "1.6",
+                "associated",
+                "higher",
+                "hydrops",
+                "risk",
+                "used"
+              ],
+              "unmatched_terms": [
+                "cvr",
+                "deterministic",
+                "outcome",
+                "serial",
+                "stratification"
+              ]
+            },
+            {
+              "anchor_id": 686,
+              "source_id": "PMC-3410507",
+              "selected": false,
+              "coverage": 0.5455,
+              "matched_terms": [
+                "associated",
+                "higher",
+                "hydrops",
+                "outcome",
+                "risk",
+                "serial"
+              ],
+              "unmatched_terms": [
+                "1.6",
+                "cvr",
+                "deterministic",
+                "stratification",
+                "used"
+              ]
+            },
+            {
+              "anchor_id": 688,
+              "source_id": "PubMed-24258515",
+              "selected": true,
+              "coverage": 0.5455,
+              "matched_terms": [
+                "1.6",
+                "associated",
+                "cvr",
+                "hydrops",
+                "outcome",
+                "used"
+              ],
+              "unmatched_terms": [
+                "deterministic",
+                "higher",
+                "risk",
+                "serial",
+                "stratification"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L3-027",
+      "question": "A fetal echogenic lung mass shows a systemic feeding artery from the descending aorta on Doppler. Does this confirm pulmonary sequestration?",
+      "gold_source_recall": 0.5,
+      "macro_claim_overlap": 0.5904666666666666,
+      "gold_sources": [
+        "PMC-3410507",
+        "PubMed-24258515"
+      ],
+      "selected_sources": [
+        "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+        "ISUOG-fetal-cardiac-screening-2023",
+        "ISUOG_2005_basic-cardiac-screening",
+        "PubMed-24258515"
+      ],
+      "missing_sources": [
+        "PMC-3410507"
+      ],
+      "selected_anchor_ids": [
+        540,
+        302,
+        423,
+        688,
+        539,
+        298,
+        538
+      ],
+      "query_rrf_candidate_ids": [
+        540,
+        539,
+        302,
+        686,
+        298,
+        423,
+        688,
+        538
+      ],
+      "candidate_ids_by_missing_source": {
+        "PMC-3410507": [
+          686
+        ]
+      },
+      "low_coverage_claims": [
+        {
+          "claim": "A systemic feeding artery strongly supports pulmonary sequestration",
+          "selected_coverage": 0.5714,
+          "selected_missing_terms": [
+            "feeding",
+            "strongly",
+            "supports"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 686,
+              "source_id": "PMC-3410507",
+              "selected": false,
+              "coverage": 0.7143,
+              "matched_terms": [
+                "artery",
+                "feeding",
+                "pulmonary",
+                "sequestration",
+                "systemic"
+              ],
+              "unmatched_terms": [
+                "strongly",
+                "supports"
+              ]
+            },
+            {
+              "anchor_id": 688,
+              "source_id": "PubMed-24258515",
+              "selected": true,
+              "coverage": 0.5714,
+              "matched_terms": [
+                "artery",
+                "pulmonary",
+                "sequestration",
+                "systemic"
+              ],
+              "unmatched_terms": [
+                "feeding",
+                "strongly",
+                "supports"
+              ]
+            },
+            {
+              "anchor_id": 298,
+              "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+              "selected": true,
+              "coverage": 0.4286,
+              "matched_terms": [
+                "artery",
+                "pulmonary",
+                "systemic"
+              ],
+              "unmatched_terms": [
+                "feeding",
+                "sequestration",
+                "strongly",
+                "supports"
+              ]
+            }
+          ]
+        },
+        {
+          "claim": "A systemic feeding artery alone does not confirm the diagnosis because hybrid lesions can occur",
+          "selected_coverage": 0.7,
+          "selected_missing_terms": [
+            "confirm",
+            "feeding",
+            "hybrid"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 686,
+              "source_id": "PMC-3410507",
+              "selected": false,
+              "coverage": 0.9,
+              "matched_terms": [
+                "alone",
+                "artery",
+                "because",
+                "diagnosis",
+                "feeding",
+                "hybrid",
+                "lesions",
+                "occur",
+                "systemic"
+              ],
+              "unmatched_terms": [
+                "confirm"
+              ]
+            },
+            {
+              "anchor_id": 688,
+              "source_id": "PubMed-24258515",
+              "selected": true,
+              "coverage": 0.5,
+              "matched_terms": [
+                "artery",
+                "because",
+                "diagnosis",
+                "lesions",
+                "systemic"
+              ],
+              "unmatched_terms": [
+                "alone",
+                "confirm",
+                "feeding",
+                "hybrid",
+                "occur"
+              ]
+            },
+            {
+              "anchor_id": 298,
+              "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+              "selected": true,
+              "coverage": 0.4,
+              "matched_terms": [
+                "artery",
+                "diagnosis",
+                "occur",
+                "systemic"
+              ],
+              "unmatched_terms": [
+                "alone",
+                "because",
+                "confirm",
+                "feeding",
+                "hybrid",
+                "lesions"
+              ]
+            }
+          ]
+        },
+        {
+          "claim": "Postnatal imaging/histology may be required",
+          "selected_coverage": 0.5,
+          "selected_missing_terms": [
+            "histology",
+            "required"
+          ],
+          "best_query_rrf_candidates": [
+            {
+              "anchor_id": 686,
+              "source_id": "PMC-3410507",
+              "selected": false,
+              "coverage": 1.0,
+              "matched_terms": [
+                "histology",
+                "imaging",
+                "postnatal",
+                "required"
+              ],
+              "unmatched_terms": []
+            },
+            {
+              "anchor_id": 302,
+              "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+              "selected": true,
+              "coverage": 0.25,
+              "matched_terms": [
+                "imaging"
+              ],
+              "unmatched_terms": [
+                "histology",
+                "postnatal",
+                "required"
+              ]
+            },
+            {
+              "anchor_id": 538,
+              "source_id": "ISUOG-fetal-cardiac-screening-2023",
+              "selected": true,
+              "coverage": 0.25,
+              "matched_terms": [
+                "imaging"
+              ],
+              "unmatched_terms": [
+                "histology",
+                "postnatal",
+                "required"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Development set; gold may contain primary-source disagreements.",
+    "Lexical coverage is not entailment.",
+    "Do not silently modify the gold dataset based on this audit."
+  ]
+}

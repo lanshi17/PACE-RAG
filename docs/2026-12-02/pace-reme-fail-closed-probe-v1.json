@@ -1,0 +1,22 @@
+{
+  "artifact": "pace-reme-fail-closed-probe",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "sync": {
+    "status": "raised_expected",
+    "error": "synthetic ReMe context failure"
+  },
+  "async": {
+    "status": "raised_expected",
+    "error": "ReMe compaction SDK or one of its dependencies is unavailable; install the project's reme extra with a compatible ReMe 0.4.2.3 distribution"
+  },
+  "sync_search_calls": 1,
+  "async_search_calls": 0,
+  "sync_verify_calls": 0,
+  "async_verify_calls": 0,
+  "errors": [],
+  "limitations": [
+    "Synthetic optimizer failure; verifies fail-closed control flow, not semantic answer quality.",
+    "No model, ReMe SDK or external service was invoked."
+  ]
+}

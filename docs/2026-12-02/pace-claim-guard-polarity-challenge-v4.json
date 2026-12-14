@@ -1,0 +1,187 @@
+{
+  "artifact": "pace-claim-guard-polarity-challenge",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "design": "Eight synthetic explicit polarity reversals, including English/Chinese time-boundary-only reversals, paired with ten matched, unrelated-negation, and inequality controls; same numeric spans, no medical gold or model calls.",
+  "summary": {
+    "n_cases": 18,
+    "n_polarity_challenges": 8,
+    "n_polarity_challenges_flagged": 8,
+    "n_control_cases": 10,
+    "n_control_false_positives": 0,
+    "all_expected_outcomes": true
+  },
+  "rows": [
+    {
+      "id": "measure_positive_to_negative",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "measure_negative_to_positive",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "recommendation_positive_to_negative",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "chinese_positive_to_negative",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "time_boundary_positive_to_negative",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "time_boundary_negative_to_positive",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "chinese_time_boundary_positive_to_negative",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "chinese_time_boundary_negative_to_positive",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "matched_positive_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "matched_negative_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "unrelated_negation_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "same_sentence_different_subject_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "not_only_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "matched_negative_time_boundary_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "unrelated_chinese_negation_clock_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "unrelated_chinese_negation_age_window_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "inequality_not_exceed_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "no_longer_than_duration_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    }
+  ],
+  "input_sha256": {
+    "prenatal_rag/postcheck/claim_guard.py": "39a2704639f876497bef9a7011323dc5e325e6b6722df65940f9e6f2b7fe60c1",
+    "benchmark/pace_research/claim_guard_polarity_challenge.py": "409efb9fed3d6f24e7033aba8e8f34616e8ff61025b3979c298678b9d3357245"
+  },
+  "limitations": [
+    "Synthetic challenge only; this does not establish semantic entailment, clinical correctness, or real-world false-positive rates.",
+    "The cue is deliberately narrow and does not detect arbitrary paraphrased contradictions.",
+    "A polarity flag means review required, not that a claim is medically false."
+  ]
+}

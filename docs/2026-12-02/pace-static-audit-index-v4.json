@@ -1,0 +1,35 @@
+{
+  "artifact": "pace-static-audit-index-v4",
+  "parent_index": {
+    "path": "docs/2026-12-02/pace-static-audit-index-v3.json",
+    "sha256": "07a99428e7bd20878b97fd7694afff7f2ec6decb244b1d279363802d5f15ba84"
+  },
+  "scope": "explicit input lineage gate",
+  "artifacts": [
+    {
+      "path": "benchmark/pace_research/eval05_preflight.py",
+      "sha256": "b1f1a9230e2ed2d7352aea6adbed982d59ec0c63d17d9046582c76c94c006534"
+    },
+    {
+      "path": "benchmark/pace_research/rebind_preflight_inputs.py",
+      "sha256": "06f07204cac14fb4788ec551c35c772cf6690426284d931c1f04fdd6ad510f78"
+    },
+    {
+      "path": "tests/test_pace_eval05_preflight.py",
+      "sha256": "2b62ddca5367d77170b74c76199e92eb3a0a0074031bb9fd01b0da037a5bf489"
+    },
+    {
+      "path": "tests/test_rebind_preflight_inputs.py",
+      "sha256": "e025c74450316be8e5ffc1a6dd8c9c340cb92c627d36d461a18b438ab522d442"
+    },
+    {
+      "path": "tests/test_offline_failure_reporting.py",
+      "sha256": "0e99d168c1b7fa176b8715bbc57d41d7c19caf3b9e07f2359abfe38593177bd7"
+    },
+    {
+      "path": "docs/2026-12-02/pace-eval05-input-lineage-gate-validation.json",
+      "sha256": "70d9ba1ec7218eaffefea08da46672623846363cfbadc4f4436878ca88d272b9"
+    }
+  ],
+  "external_requests": 0
+}

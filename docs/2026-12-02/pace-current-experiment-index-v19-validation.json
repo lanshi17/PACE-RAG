@@ -1,0 +1,22 @@
+{
+  "artifact": "pace-current-experiment-index-v19-validation",
+  "status": "passed_local_offline",
+  "external_requests": "not_certified_for_prior_run; v22 guarded run recorded zero attempts",
+  "index_sha256": "b20d77b662a503753a22bf1f7f6e6418cdbc8d7278868ed9a373a021313028c9",
+  "indexed_items": 26,
+  "hash_bound_items": 23,
+  "missing": [],
+  "drift": [],
+  "blind_review_drift": [],
+  "supplement_version": "v22",
+  "blind_unblind_fail_closed": true,
+  "review_slots": 648,
+  "completed_reviews": 0,
+  "semantic_promotion_gate": "blocked_until_external_or_authorized_manual_review",
+  "unbound_items": [
+    "current_state",
+    "goal_audit_validation",
+    "current_experiment_audit"
+  ],
+  "policy": "Current state, validation and current_experiment_audit are not content-hashed: state and validation reference the index, while the audit independently records and validates the index SHA-256."
+}

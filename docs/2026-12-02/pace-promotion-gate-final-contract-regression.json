@@ -1,0 +1,32 @@
+{
+  "artifact": "pace-promotion-gate-final-contract-regression",
+  "status": "completed_local_validation",
+  "external_requests": 0,
+  "validation": {
+    "tests_passed": 84,
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "evaluate_file_signature": [
+      "expected_question_ids",
+      "expected_l4_question_ids",
+      "expected_generation_model",
+      "expected_judge_model"
+    ],
+    "checks": [
+      "formal count fixed at 50",
+      "independent question IDs",
+      "independent L4 IDs",
+      "per-record experiment arm and question IDs",
+      "per-record finish states",
+      "non-empty answers",
+      "answer SHA-256",
+      "Judge input/context SHA-256 shape",
+      "per-record model IDs",
+      "recomputed metrics and L4 counts",
+      "strict interval and request pacing validation"
+    ]
+  },
+  "limitations": [
+    "The gate validates consistency of supplied records and independent references; it does not authenticate reference files or establish Judge correctness."
+  ]
+}

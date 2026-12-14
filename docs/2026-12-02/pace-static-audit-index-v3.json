@@ -1,0 +1,23 @@
+{
+  "artifact": "pace-static-audit-index-v3",
+  "parent_index": {
+    "path": "docs/2026-12-02/pace-static-audit-index-v2.json",
+    "sha256": "56dd4f95088bfd78cf5b3a9710026be1649e9700f23d1751f89b47bb4c06a0b1"
+  },
+  "scope": "current rebind lineage validation; parent retains historical checksums",
+  "artifacts": [
+    {
+      "path": "benchmark/pace_research/rebind_preflight_inputs.py",
+      "sha256": "06f07204cac14fb4788ec551c35c772cf6690426284d931c1f04fdd6ad510f78"
+    },
+    {
+      "path": "tests/test_rebind_preflight_inputs.py",
+      "sha256": "e025c74450316be8e5ffc1a6dd8c9c340cb92c627d36d461a18b438ab522d442"
+    },
+    {
+      "path": "docs/2026-12-02/pace-rebind-lineage-integrity-validation.json",
+      "sha256": "24bc66fe179a4c54b005f769babed74033c3e6a43afc96872361be4420af2f21"
+    }
+  ],
+  "external_requests": 0
+}

@@ -1,0 +1,31 @@
+{
+  "artifact": "pace_independent_review",
+  "task_id": "PACE-EVAL-05-PREFLIGHT",
+  "reviewed_at": "2026-11-02T11:15:34.649212+08:00",
+  "decision": "partial; not accepted",
+  "manifest_sha256": "b0aad8f14cd383e187e3edf15c28458215be5cda12d4c287f7f1ab896e116848",
+  "registered_files": 27,
+  "frozen_checked": 1828,
+  "immutable_runtime_checked": 54,
+  "frozen_mismatches": [],
+  "manifest_mismatches": [],
+  "positive_offline": {
+    "units": 150,
+    "canonical_hashes": 600,
+    "mismatches": []
+  },
+  "actual_invalid_acceptances": 11,
+  "counterexamples": [
+    "benchmark/results/pace_research/eval/pace-eval05-preflight-review-20261102-v1/initial-counterexamples.json",
+    "benchmark/results/pace_research/eval/pace-eval05-preflight-review-20261102-v1/schedule-counterexamples.json"
+  ],
+  "false_unreconstructable_counterexample": "benchmark/results/pace_research/eval/pace-eval05-preflight-review-20261102-v1/message-counterexample.json",
+  "test_boundary_audit": {
+    "executor_report": "791 passed",
+    "commands": "benchmark/results/pace_research/eval/pace-eval05-preflight-review-20261102-v1/executor-test-commands.json",
+    "issue": "Full regression was invoked in original workspace and includes legacy EvidenceStore(original-root) fixtures without declared isolation. Byte-hash equality is not proof of mode=ro-only access. R1 must preserve this report and use isolated DB copies for any such fixtures."
+  },
+  "review_archive": "benchmark/results/pace_research/eval/pace-eval05-preflight-review-20261102-v1",
+  "review_manifest_sha256": "15d1dab46fd2f9aee7cb897b37959d2acb53992cca897e37e8d4d59181d57a27",
+  "production_authorization": false
+}

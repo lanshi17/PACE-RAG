@@ -1,0 +1,65 @@
+{
+  "artifact": "pace-v19-release-candidate",
+  "status": "candidate_not_promoted",
+  "prompt_version": "pace-v19-dating-qualifier-priority",
+  "parent_candidates": [
+    "pace-v17-topic-neighbor-completeness",
+    "pace-v18-relevance-gated-neighbors"
+  ],
+  "diagnostics": [
+    {
+      "report": "docs/2026-11-23/v18-alternate-paired-report.json",
+      "n_pairs": 4,
+      "mean_four_axis_pace_minus_reme": 0.0444
+    },
+    {
+      "report": "docs/2026-11-23/v19-alternate-paired-report.json",
+      "n_pairs": 2,
+      "mean_four_axis_pace_minus_reme": 0.16
+    }
+  ],
+  "offline_gates": {
+    "targeted_tests_passed": true,
+    "git_diff_check_passed": true,
+    "request_interval_seconds": 600,
+    "layout_source_hash_pinned": true,
+    "source_pdf_hash_pinned": true
+  },
+  "formal_gate": {
+    "full_50_paired_generation": false,
+    "gpt5_judge_available": false,
+    "independent_holdout": false,
+    "expert_adjudication": false,
+    "promotion_eligible": false
+  },
+  "limitations": [
+    "Two-question v19 diagnostic cannot establish superiority or safety.",
+    "gpt-6.2-sol is not the registered GPT-5 protocol model.",
+    "Same-model generation and judging can share model bias.",
+    "Relay usage is unknown and not an official dollar invoice.",
+    "Gold annotations remain provisional for most paired questions."
+  ],
+  "next_required_evidence": [
+    "Run full 50-question v19/ReMe generation under registered GPT-5 protocol.",
+    "Complete independent GPT-5 Judge and L4 safety records.",
+    "Pass per-axis non-regression, confidence, and holdout/expert gates."
+  ],
+  "formal_preflight": {
+    "status": "preflight_passed_no_requests_sent",
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261123-v19-formal-preflight",
+    "question_count": 50,
+    "generation_prompt_version": "pace-v19-dating-qualifier-priority",
+    "reme_prompt_version": "pace-v2",
+    "request_interval_seconds": 600,
+    "max_requests": 206,
+    "reserved_cost_usd_upper_bound": 13.714432,
+    "cost_cap_usd": 100.0,
+    "layout_table_split_columns": true,
+    "gpt5_execution_blocked_until_route_recovery": true,
+    "gpt5_probe": {
+      "status": 503,
+      "artifact": "docs/2026-11-23/gpt5-route-probe-20261123.json",
+      "formal_evaluation_started": false
+    }
+  }
+}

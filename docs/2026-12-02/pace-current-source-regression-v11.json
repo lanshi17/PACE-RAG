@@ -1,0 +1,32 @@
+{
+  "artifact": "pace-current-source-regression-v11",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "pytest": "113 current-source and review-contract tests passed",
+  "compileall": "passed",
+  "ruff": "not available in the authorized local .venv; no package installation or network access performed",
+  "scope": [
+    "R6 current manifest and v12 supplement",
+    "eval05 preflight lifecycle and read-only guards",
+    "fragment ranking policy and blind review fail-closed validation",
+    "PACE service/application boundary",
+    "ReMe adapter",
+    "core02 chain"
+  ],
+  "input_sha256": {
+    "benchmark/pace_research/eval05_preflight.py": "15550be00ef67f869c23426ab0b1b4231472b4e7021e79814d2b57c346710ddf",
+    "tests/test_eval05_current_source_manifest.py": "e68892167a3f6a68d04464f46b9fadaf20087acb4d0e1d0bf8d69a691aa2b0ca",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v12.json": "fbfea65ee3ddd412cecf27e519d55bda435df5769792ca4b55123db1f7601876",
+    "benchmark/pace_research/fragment_rank_review_blind.py": "1e6a345add901e93823fe51bda819d1241cd506ab8c68093c6fe4d3fbcb1f490",
+    "benchmark/pace_research/fragment_rank_review_validate.py": "6234608332356468ab10560a479df90059868cedb871ce20b6d6a1b15d0be2ce"
+  },
+  "limitations": [
+    "Full repository collection remains subject to optional baseline dependency gaps and historical frozen snapshot drift.",
+    "Production readiness remains false.",
+    "No model, embedding or external HTTP request was made."
+  ],
+  "supersedes": {
+    "path": "docs/2026-12-02/pace-current-source-regression-v10.json",
+    "sha256": "bdec2547065ce88a5b96979cc36af48fec34d94f05c8c09180b037878353cc88"
+  }
+}

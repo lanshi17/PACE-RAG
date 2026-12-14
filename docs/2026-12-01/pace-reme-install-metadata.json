@@ -1,0 +1,26 @@
+{
+  "artifact": "pace-reme-install-metadata",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "change": "Declare reme-ai[decision]==0.4.2.3 as an optional installation extra and surface a clear error if the SDK or its dependencies cannot be imported.",
+  "validation": {
+    "offline_wheel_build": "passed with uv --offline --no-build-isolation",
+    "wheel_metadata": "extra reme contains reme-ai[decision]==0.4.2.3",
+    "wheel_contains_history_modules": true,
+    "focused_tests_passed": 8,
+    "real_reme_pace_offline_integration": "passed using local source checkout",
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "The local source reports version 0.4.2.3; availability or equivalence of a published distribution was not verified.",
+    "Fresh installation, dependency resolution and compatibility with the full project dependency set were not verified.",
+    "The build module name was shadowed by the local build directory; uv offline build succeeded instead."
+  ],
+  "wheel_sha256": "a2251e7cfe76ece35b41722dbda4f48c2914cf360939da6dcabc013c849ae6fe",
+  "source_sha256": {
+    "pyproject.toml": "3965a3314db89e3f98122b544592be2b7ea9e2e0cfbf9cbd64179e22a26ada49",
+    "reme_pace_adapter/history_compaction.py": "69bd7fae922465d6562c486a7230f0a2c0cc842b7c81e4da314ca6e5f619ce4a",
+    "tests/test_reme_history_compaction.py": "e69ff9c701f6cbfaf2aa681d4e3be7fb112be391f58d3ca66b50e27dc07a7f55"
+  }
+}

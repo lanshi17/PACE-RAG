@@ -1,0 +1,21 @@
+{
+  "artifact": "pace-local-fault-replay-isolation",
+  "status": "completed_local_validation",
+  "finding": "The local stub consumed the safety_script list supplied from the shared SCENARIOS configuration, so subsequent safety-invalid replays in the same process did not inject the fault.",
+  "fix": "Copy the safety script when configuring each stub, leaving the shared scenario reusable.",
+  "validation": {
+    "ordered_scenario_tests_passed": 3,
+    "new_regression_test_failed_before_fix": true,
+    "diff_check": "passed",
+    "test_file_ruff": "passed",
+    "pace_eval_ruff": "7 existing unused-import F401 findings; current change does not modify those imports"
+  },
+  "limits": [
+    "Local loopback stub only; no model or external service calls were required.",
+    "Other broad-suite failures and frozen snapshot mismatches remain unresolved."
+  ],
+  "source_sha256": {
+    "benchmark/pace_research/pace_eval.py": "f7d14393f3927f99f3b1ecee4cfe9c7e0bf3ce7e342ed7eb22569487870d2623",
+    "tests/test_pace_runtime_ro01.py": "170bcaab089995045d90a5fee83666c020105a3d89732346f5f3c37d5d3e449f"
+  }
+}

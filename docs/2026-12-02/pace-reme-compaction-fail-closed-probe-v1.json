@@ -1,0 +1,36 @@
+{
+  "artifact": "pace-reme-compaction-fail-closed-probe",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "outcomes": {
+    "run_qa": {
+      "status": "raised_expected",
+      "error": "synthetic compaction failure"
+    },
+    "run_qa_with_reme": {
+      "status": "raised_expected",
+      "error": "synthetic compaction failure"
+    }
+  },
+  "events": {
+    "run_qa": [
+      "compaction"
+    ],
+    "run_qa_with_reme": [
+      "compaction"
+    ]
+  },
+  "search_calls": {
+    "run_qa": 1,
+    "run_qa_with_reme": 1
+  },
+  "verify_calls": {
+    "run_qa": 0,
+    "run_qa_with_reme": 0
+  },
+  "errors": [],
+  "limitations": [
+    "Synthetic compaction failure; verifies async fail-closed flow, not semantic quality.",
+    "No model, ReMe SDK or external service was invoked."
+  ]
+}

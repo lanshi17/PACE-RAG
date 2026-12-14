@@ -1,0 +1,31 @@
+{
+  "artifact": "pace-iteration-status-v197",
+  "date": "2026-11-27",
+  "goal_status": "active",
+  "online_path": {
+    "facet_cache_sha256": "0bd3140d360a7214a340e4aae1b3cf94c13c27931a74f761bf768750cbda753a",
+    "facet_count": 109,
+    "replay_sha256": "50da4e60f98d2309d94acd504953568a263a386916f172066833986be74b0bae",
+    "preflight_status": "passed",
+    "potential_requests": 206,
+    "external_requests": 0
+  },
+  "active_gpt6_luna": {
+    "pid": 3248740,
+    "status": "alive_waiting_epoll",
+    "last_result_at": "2026-11-27T01:47:58+08:00",
+    "rows": 22,
+    "complete_pairs": 4,
+    "contract_errors": 9,
+    "request_errors": 0,
+    "diagnostic_only": true
+  },
+  "validation": {
+    "git_diff_check": "passed",
+    "online_preflight": "passed"
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "No complete formal online answer/Judge/L4 safety run."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "artifact": "pace-facet-endpoint-reserve-frontier-note-v1",
+  "status": "completed_local_offline_rejection",
+  "external_requests": 0,
+  "source": {
+    "path": "docs/2026-12-03/pace-facet-endpoint-reserve-factorial-current-v1.json",
+    "sha256": "1f88ed07ddf21f4551af655a477427743f038988e27d4cda7943667ed9341fcc"
+  },
+  "decision": {
+    "promote_head_only": false,
+    "promote_tail_only": false,
+    "promote_head_and_tail": false,
+    "retain_default": true
+  },
+  "summary": {
+    "baseline": {
+      "macro_claim_overlap_mean": 0.8834,
+      "macro_claim_overlap_delta": null,
+      "macro_claim_overlap_ci": null,
+      "gold_source_recall_mean": 0.95,
+      "gold_source_recall_delta": null,
+      "selected_tokens_mean": 7712.88
+    },
+    "head_only": {
+      "macro_claim_overlap_mean": 0.8785,
+      "macro_claim_overlap_delta": -0.0049,
+      "macro_claim_overlap_ci": [
+        -0.0157,
+        0.0029
+      ],
+      "gold_source_recall_mean": 0.96,
+      "gold_source_recall_delta": 0.01,
+      "selected_tokens_mean": 7722.18
+    },
+    "tail_only": {
+      "macro_claim_overlap_mean": 0.8823,
+      "macro_claim_overlap_delta": -0.0011,
+      "macro_claim_overlap_ci": [
+        -0.0066,
+        0.004
+      ],
+      "gold_source_recall_mean": 0.95,
+      "gold_source_recall_delta": 0.0,
+      "selected_tokens_mean": 7712.44
+    },
+    "head_and_tail": {
+      "macro_claim_overlap_mean": 0.8766,
+      "macro_claim_overlap_delta": -0.0068,
+      "macro_claim_overlap_ci": [
+        -0.0178,
+        0.0009
+      ],
+      "gold_source_recall_mean": 0.96,
+      "gold_source_recall_delta": 0.01,
+      "selected_tokens_mean": 7683.44
+    }
+  },
+  "limitations": [
+    "50-question public development replay; no independent holdout.",
+    "Lexical overlap and source recall are retrieval proxies, not answer quality, safety or clinical utility.",
+    "No generation, Judge or expert review; this note does not authorize production promotion."
+  ]
+}

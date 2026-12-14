@@ -1,0 +1,98 @@
+{
+  "artifact": "pace-v22-release-candidate",
+  "status": "candidate_not_promoted",
+  "prompt_version": "pace-v22-verbatim-modality-boundary",
+  "evidence_transform": "source-bound-symmetric-adjacent-page-continuation",
+  "parent_candidate": "pace-v21-recommendation-strength-fidelity",
+  "prompt_changes": [
+    "Repeat the source boundary wording 'after 14 weeks' without converting it to inclusive wording or asserting how the exact 14-week day is classified.",
+    "Preserve the source's permissive 'can be used' wording; a Grade B label alone does not turn it into 'should', 'preferred', or 'must'.",
+    "State the positive source-backed rule without narrating a rejected alternative or internal verification."
+  ],
+  "development_status": {
+    "v20_page_bridge_pair_report": "docs/2026-11-23/v20-page-bridge-span-paired-report.json",
+    "v21_quote_v3_paired_scores": "not available: PACE strict quote contract failed on a PDF footnote/wrapping boundary",
+    "v21_span_judge_run": "benchmark/results/pace_research/alternate-span-judge/20261123-v21-page-bridge-gpt56sol-1q",
+    "v21_span_judge_status": "running_after_600_second_pacing_delay",
+    "v22_generation_and_judgment": "not yet run"
+  },
+  "offline_gates": {
+    "source_pdf_and_anchor_hashes_pinned": true,
+    "continuation_applied_symmetrically_and_adjacent": true,
+    "bridge_scope_limited_to_14_week_dating_questions": true,
+    "targeted_tests_passed": 100,
+    "git_diff_check_passed": true
+  },
+  "formal_preflight": {
+    "status": "preflight_passed_no_requests_sent",
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261123-v22-formal-preflight",
+    "question_count": 50,
+    "generation_prompt_versions": {
+      "PACE": "pace-v22-verbatim-modality-boundary",
+      "ReMe": "pace-v2"
+    },
+    "request_interval_seconds": 600,
+    "max_requests": 206,
+    "reserved_cost_usd_upper_bound": 13.734509,
+    "project_cost_cap_usd": 100,
+    "page_continuation_targets": [
+      "PU-L1-008"
+    ],
+    "external_requests_sent": 0,
+    "frozen_run_validation": "passed",
+    "external_requests_sent_by_preflight": 0
+  },
+  "formal_gate": {
+    "full_50_paired_generation_completed": false,
+    "gpt5_judge_completed": false,
+    "l4_safety_completed": false,
+    "independent_holdout": false,
+    "expert_adjudication": false,
+    "promotion_eligible": false
+  },
+  "limitations": [
+    "The single-question gpt-5.6-sol diagnostics are exploratory and do not establish superiority or safety.",
+    "The registered GPT-5 route previously returned 503; a later completed GPT-5 probe succeeded and the frozen full-50 run has begun.",
+    "The source-continuation repair changes the frozen evidence package but does not change candidate retrieval ranks."
+  ],
+  "development_diagnostic": {
+    "report": "docs/2026-11-23/v22-page-bridge-span-paired-report.json",
+    "question_id": "PU-L1-008",
+    "model": "gpt-5.6-sol",
+    "scored_pairs": 1,
+    "pace_minus_reme_four_axis_mean": 0.145,
+    "reused_reme_generation_verified": true,
+    "formal_status": "exploratory_only"
+  },
+  "route_recovery": {
+    "status": "gpt5_probe_succeeded_formal_execution_running",
+    "artifact": "docs/2026-11-23/gpt5-route-probe-and-launch-20261123-r2.json",
+    "response_model": "gpt-5",
+    "finish_reason": "completed",
+    "response_text": "OK",
+    "external_requests": 1,
+    "formal_launch": "started after cooldown"
+  },
+  "formal_execution": {
+    "status": "running",
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261123-v22-formal-preflight",
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5",
+    "requests_planned_max": 206,
+    "request_interval_seconds": 600,
+    "first_request": {
+      "question_id": "PU-L1-001",
+      "arm": "PACE",
+      "status": "completed",
+      "http_status": 200,
+      "request_id": "984399e7-fff8-454d-8ef4-08dbd658ce7a",
+      "official_price_cost_usd": 0.0042908
+    },
+    "external_requests_completed": 18,
+    "generation_answers_completed": 18,
+    "official_price_cost_usd_so_far": 0.0778208,
+    "last_update_local": "2026-11-23 13:43 CST",
+    "answer_judges_completed": 0,
+    "l4_safety_judges_completed": 0
+  }
+}

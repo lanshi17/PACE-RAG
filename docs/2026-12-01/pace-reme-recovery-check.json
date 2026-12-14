@@ -1,0 +1,23 @@
+{
+  "artifact": "pace-reme-recovery-check",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "change": "Require a host recover_source callback. Before accepting every changed tool result, fetch the reference and require exact equality with the original; missing or different recovery blocks generation.",
+  "validation": {
+    "local_tests_passed": 19,
+    "actual_reme_pace_offline_integration": "passed, including mismatched recovery rejected before generator",
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "A successful read proves recoverability at check time only; the host owns durable retention and access control.",
+    "Budget counting and decision model remain host-provided; local integration uses deterministic test fixtures."
+  ],
+  "compatibility": "run_qa and compact_history now require the recover_source callback.",
+  "source_sha256": {
+    "reme_pace_adapter/history_compaction.py": "621d579a1a4e46d3532407a74db56272a27c91dd7aec9cd1b8d12aeee01eb412",
+    "reme_pace_adapter/qa.py": "57d04aa6186a13a79cf3449a50d27b7a5cd33d8ff10557e06686ee9fab23e8ea",
+    "tests/test_reme_history_compaction.py": "ab01f2daed888fb2d90dbffed13aa7f8842d56b1f66e5b036b4400ac1deb5848",
+    "tests/integration_reme_compaction_offline.py": "07c2111e6abbdf0a65e288aca4280914bf6d78de490b214443614e0a22cc5d2b"
+  }
+}

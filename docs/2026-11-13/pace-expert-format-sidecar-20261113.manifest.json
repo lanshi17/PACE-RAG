@@ -1,0 +1,26 @@
+{
+  "artifact": "pace_expert_format_sidecar",
+  "attestation_status": "expert_review_backfilled",
+  "basis_method": "每题臂取答案已引用证据中与 must-have 字符 3-gram 交叠最高者；span 取该证据整段，不含语义定位",
+  "internal_use_only": true,
+  "package_manifest_sha256": "3a047e886a8ad72e2b61efd9ec780aa2428b862afdadc22676da962187f343d4",
+  "packet_dir": "benchmark/results/pace_research/diagnostics/pace-review-packet01r4-20261104-v1",
+  "records": 120,
+  "records_path": "docs/2026-11-13/pace-expert-format-sidecar-20261113.jsonl",
+  "records_sha256": "bdd746765a7d6561491d7fb1a83881658f8e43b994e6f28986794023df79eced",
+  "reviewer_id": "王熹然",
+  "reviewer_roster": "docs/2026-11-13/pace-reviewer-roster-20261113.json",
+  "reviewer_roster_sha256": "99ccd0a860323b8db424dcef34bc9f1c27f05bf3b6a3a98ae33d515c2445004f",
+  "schema_version": "pace-expert-sidecar-1r1",
+  "signature": "ed25519",
+  "signoff_date": "2026-11-13T00:00:00Z",
+  "source_expert_signoff": false,
+  "source_judgment_count": 120,
+  "source_judgments": "tmp/my-manual-judgments.jsonl",
+  "unique_slots": 120,
+  "verdict_counts": {
+    "expressed_supported": 51,
+    "not_expressed": 69
+  },
+  "verdict_mapping": "judgment=true -> expressed_supported; judgment=false -> not_expressed"
+}

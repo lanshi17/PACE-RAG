@@ -1,0 +1,19 @@
+{
+  "artifact": "pace_sota_roadmap_release",
+  "task_id": "PACE-SOTA-ROADMAP-01",
+  "status": "stage_a_active",
+  "task_path": "docs/2026-11-09/pace-sota-roadmap-task.md",
+  "task_sha256": "9026f8455ab768ca837943995f38cd1447f3f38b6608b4dc562fef7fd599b72a",
+  "current_stage": "A",
+  "fixed_measurement_model": "gpt-6-luna:stable",
+  "external_requests": 0,
+  "production_authorized": false,
+  "acceptance_gates": [
+    "50题/隐藏集冻结",
+    "专家与原文元数据完成",
+    "预注册指标完成",
+    "3臂多次重复真实评估",
+    "隐藏集统计显著且安全/引用/成本门槛通过"
+  ],
+  "history_immutable": true
+}

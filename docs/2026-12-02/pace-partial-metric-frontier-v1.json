@@ -1,0 +1,48 @@
+{
+  "artifact": "pace-partial-metric-frontier-v1",
+  "status": "completed_local_offline_exploration",
+  "external_requests": 0,
+  "scope": "partial_proxy_metric_only",
+  "reference_label": "PACE whole-context development baseline",
+  "cross_framework_sota_claim": false,
+  "candidate": "exact_fragment_context",
+  "comparisons": {
+    "gold_source_recall": {
+      "baseline_mean": 0.95,
+      "candidate_mean": 0.99,
+      "mean_delta": 0.04,
+      "paired_bootstrap_95_ci": [
+        0.01,
+        0.08
+      ],
+      "exceeds_reference": true,
+      "superiority_supported_in_source": true
+    },
+    "macro_claim_lexical_coverage": {
+      "baseline_mean": 0.8671753666666666,
+      "candidate_mean": 0.8756936000000001,
+      "mean_delta": 0.0085,
+      "paired_bootstrap_95_ci": [
+        -0.0119,
+        0.0281
+      ],
+      "exceeds_reference": false,
+      "superiority_supported_in_source": false
+    }
+  },
+  "decision": {
+    "partial_metric_win": true,
+    "production_promotion": false,
+    "independent_holdout_required": true,
+    "semantic_and_safety_review_required": true
+  },
+  "source": {
+    "path": "docs/2026-12-02/pace-depth16-exact-fragment-paired-posthoc.json",
+    "sha256": "e8f71c79732269f32a379405ac316f8683646c472b5a4998f7529acc7de9c96b"
+  },
+  "limitations": [
+    "This is a post-hoc development comparison against a PACE baseline, not a cross-framework SOTA benchmark.",
+    "Gold-source recall and lexical overlap are retrieval/context proxies, not answer quality, safety, or clinical outcomes.",
+    "The candidate remains blocked by the independent holdout and semantic/safety review gates."
+  ]
+}

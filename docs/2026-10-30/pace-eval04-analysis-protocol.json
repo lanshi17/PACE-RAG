@@ -1,0 +1,74 @@
+{
+  "artifact": "pace_eval_analysis_protocol",
+  "version": "pace-eval-analysis-20261030-v4",
+  "comparisons": [
+    "P_minus_A11",
+    "P_minus_S_mmr"
+  ],
+  "primary_metric": "final_score (unified score_question)",
+  "secondary": [
+    "retrieval.context_precision_at_k",
+    "retrieval.context_recall_at_k",
+    "generation.weighted_mean",
+    "safety.safety_score",
+    "citation.status",
+    "version.status",
+    "tokens",
+    "official_price_cost_usd"
+  ],
+  "aggregation": "same-question paired full final scores, equal weight per completed paired question; repeats1; report total and L1-L4 descriptive strata without an additional test family",
+  "failure_handling": "failed units are never filled with 0; legal low scores and safety violations stay as quality results; infrastructure failures excluded from pairing and reported as failure rate",
+  "bootstrap": {
+    "n_resamples": 10000,
+    "seed": 42,
+    "rng": "Python random.Random(42), reset separately for each contrast",
+    "interval": "sorted bootstrap means at indices250 and9749 (zero based), report95% interval",
+    "unit": "complete per-question paired difference",
+    "minimum_n": 1,
+    "note": "question-level exploratory uncertainty; no simultaneous or clinical-family coverage claim"
+  },
+  "significance": {
+    "test": "two-sided Wilcoxon signed-rank when n_nonzero>=10; otherwise exact two-sided sign test",
+    "wilcoxon": {
+      "zero_method": "wilcox",
+      "correction": false,
+      "method": "auto",
+      "alternative": "two-sided"
+    },
+    "small_sample": "1..9 nonzero differences: min(1, 2*sum(binomial(n,k),k=0..min(n_positive,n_negative))/2**n)",
+    "all_ties": "n_complete>0 and n_nonzero=0: p=1",
+    "no_pairs": "n_complete=0: effect/median/CI/p=null and reason",
+    "multiple_comparison": "Holm across the two pre-registered main contrasts; no paired result means its p remains null, never silently drops family size",
+    "family_size": 2,
+    "tie_definition": "difference rounded to saved nine-decimal full-score precision equals0; exclude zero differences from Wilcoxon/sign counts, retain ties in descriptive effects/bootstrap"
+  },
+  "scope": "fixed50-question historical development/regression set, frozen eligible pools and v3 metadata, three arms and repeats1; not hidden, confirmatory or clinical validation",
+  "not_used_for": [
+    "selection weights",
+    "prompt tuning",
+    "B/c/S freezing"
+  ],
+  "preregistered": true,
+  "batch_id": "pace-eval04-20261030-v1",
+  "planned_questions": 50,
+  "planned_units": 150,
+  "planned_requests": 309,
+  "fixed_order": "question_ids order, repeat 0, arms P -> A11 -> S_mmr; generate -> answer Judge -> safety Judge only for explicit safety_question_ids",
+  "partial_batch": "hard stop seals batch; describe completed pairs with counts and failures; no completed-experiment or superiority claim; never impute infrastructure failures as zero",
+  "safety_quality": "valid negative safety verdict remains completed with final_score=0; malformed/missing verdict is infrastructure failure and stops execution",
+  "cost_interpretation": "official Standard price equivalent only; report cached tokens; fixed order can affect cache hits and cost by arm",
+  "inference_limits": [
+    "question-level exploratory uncertainty only; no claim of independent clinical families",
+    "single generation per arm cannot estimate within-question generation variance",
+    "no B/c/S freeze or result-based retuning"
+  ],
+  "all_zero_differences": "effect=0; bootstrap interval=[0,0]; paired p=1",
+  "n_small": "use exact two-sided sign test; report n_nonzero; all ties p=1",
+  "pre_registration_note": "published before any request in this new batch; EVAL03 four-case development results already seen, no result-based selection or tuning permitted",
+  "zero_pairs": "n=0: effect/CI/p=null with reason; do not invent a minimum-size exemption for nonempty pairs",
+  "version_case_limit": "Selection need not include both old and new chunks. Report actual available/selected/cited versions; no forced sources or synthetic relations in real evaluation.",
+  "case_selection": "exact ordered50 question_ids from pace-eval02 release, now published in the complete EVAL04 spec; previous EVAL02/03 outputs not reused in this new batch",
+  "median": "ordinary sample median, average of the two central values for even n; use full saved scores/differences before final display rounding",
+  "analysis_command": ".venv/bin/python -m benchmark.pace_research.pace_paired_analysis --units <units.json> --protocol <published protocol.json> --out <new output.json>",
+  "analysis_source_required": "benchmark/pace_research/pace_paired_analysis.py; deterministic no-network utility, fingerprinted with dependencies; no hardcoded result tables"
+}

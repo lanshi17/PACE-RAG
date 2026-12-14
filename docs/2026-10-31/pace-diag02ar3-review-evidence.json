@@ -1,0 +1,863 @@
+{
+  "artifact": "pace_diag02ar3_independent_review",
+  "task_id": "PACE-DIAG-02A-R3",
+  "status": "accepted; 02A engineering stage closed; DIAG02 parent obligations remain",
+  "created_at": "2026-10-31T22:58:50.179445+08:00",
+  "reviewer": "Codex",
+  "implementation_edits": false,
+  "executor": {
+    "process": {
+      "pid": 1380956,
+      "session_id": "session-14fbf79f-1eb6-43c9-9231-14321ae9fc4f",
+      "task_id": "PACE-DIAG-02A-R3",
+      "provider": "qwen",
+      "model": "deepseek-v4.1-flash-1017",
+      "started_at": "2026-10-31T22:33:15.753748+08:00",
+      "finished_at": "2026-10-31T22:49:08.994370+08:00",
+      "exit_code": 0,
+      "state": "exited"
+    },
+    "same_logical_session": true,
+    "user_authorized_provider_switch": true,
+    "route": "/home/yangzs/.dsh/handoffs/pace-diag02ar2-20261031-160014/executor-qwen-route.patch.yml",
+    "route_sha256": "7b8c45327f94d8a6b2274a716a62b190ec144fdb5aa3a104b337221b4c1b125f",
+    "logs": {
+      "/home/yangzs/.dsh/handoffs/pace-diag02ar2-20261031-160014/attempt07-r3-qwen/command.json": "18f2f7029f742ef54dadbfcc58c4fc5dd2c4332a8674ea69c5db12eb33bbc6e3",
+      "/home/yangzs/.dsh/handoffs/pace-diag02ar2-20261031-160014/attempt07-r3-qwen/events.jsonl": "43bf6f7a790a3d13ffc79ed16b1db9d364c7626f0a532eacde11b454e49e82a5",
+      "/home/yangzs/.dsh/handoffs/pace-diag02ar2-20261031-160014/attempt07-r3-qwen/stderr.log": "9e30b48bf970a4662a4556860855b752e0c7928b0be0cfa388f14219f8876f83",
+      "/home/yangzs/.dsh/handoffs/pace-diag02ar2-20261031-160014/attempt07-r3-qwen/process.json": "58e2d1b65ecc7251c189f170dc92a61e12c7697059727530ebd413b0371cf6ee"
+    }
+  },
+  "test": {
+    "passed": 762,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 90.59,
+    "exit_code": 0,
+    "report": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-review-20261031-v1/pytest-independent.txt",
+    "sha256": "1786478eb82d39fa9e0b9375b97ec91f57ac277e57e484ccc66ff05c4cd81ea2"
+  },
+  "artifact_review": {
+    "frozen_inputs": {
+      "checked": 878,
+      "missing": [],
+      "mismatched": [],
+      "ok": true
+    },
+    "manifest": {
+      "checked": 169,
+      "missing": [],
+      "mismatched": [],
+      "ok": true
+    },
+    "manifest_sha256": "b25f1f15f54b6858e801f8c18fc548fabea0aeb79be3557d444c3b013d08583d",
+    "original_probes": {
+      "checked": 127,
+      "missing": [],
+      "mismatched": [],
+      "ok": true
+    },
+    "code": {
+      "n_files": 54,
+      "map_sha256": "6c3925bae70caab85afd9047178ac58dcbf38a2a3da5f0c976d6e6cf3ac25208",
+      "files": {
+        "prenatal_rag/applicability/gestational_age.py": "3a9cca7f26f07a90028033177889f065c013abe68e0466fde620bc482b7159f0",
+        "prenatal_rag/conditions/extract.py": "266f5e333849c80c211c0e0d23c12f3a70b400b1f9001d61da8eea2cc8e8588c",
+        "prenatal_rag/conditions/filter.py": "fb0c1183bf9ba71f2c41e6dc5a7c12be78c9ba99e9e85a218b19ef5f614eac63",
+        "prenatal_rag/conditions/query.py": "ccd0b67a85e4ab410aec5cb831cfb3b445fb2929baaace9d8543fad4dd2f46a3",
+        "prenatal_rag/conditions/schema.py": "cd3664b890ae222e22629d098f06b74455eeba44cb3619ef8d5e0d62302cc64a",
+        "prenatal_rag/evidence/selection.py": "34dacbaf8c961e7e98b5641736d2bf9ff37a3fcc12565be2339daa7e8c84b47c",
+        "prenatal_rag/evidence/supersession.py": "42daea7dfc957f4c0b7a196fa8aeb1f63a730b7c95cc547d6dc288f71e4342cc",
+        "prenatal_rag/evidence/joint_selection.py": "de51337cf261b4836c44fbaf70bcff51441c8ef42a30973eac5c1523da6a8c4a",
+        "prenatal_rag/evidence/pace_package.py": "3d352383c55f0f4c65eb773426ef8d5fbba9a63efa9902f71470f1f8bbd5ad81",
+        "prenatal_rag/citations/backref.py": "d7f5c5de582dd2ed412ff36d180ce3ba1e496720ee1bc720ddc6e2835883271e",
+        "prenatal_rag/postcheck/version_safety.py": "f99084f0da15385fea685c6fc4c3977b713eb50eeaf0f9fff3a27cfc35944f14",
+        "prenatal_rag/evidence/version_citations.py": "abac55db797052e25096b16d2751d647696345cb721c1a9fa87c3e097d346939",
+        "prenatal_rag/pipeline/qa_unit.py": "a3e006eb8f8b8eff080b2f3aeddadd6b918b44a27f788aff7977552cd5f2d9c0",
+        "prenatal_rag/evidence_store/store.py": "054ff7cf31dc9c01076fcc28ac3722c3800227eb95c1a878b96a1a21804968e6",
+        "benchmark/pace_research/pace_eval.py": "0ce5c7763d82d20ea15165208f288e8ac9062445d253ef8ac606221bf0da06df",
+        "benchmark/pace_research/run_gate.py": "909d726600c1d32a02b8ac82d9d6826add8eb7adcc80684f5764cd140f1ab778",
+        "benchmark/pace_research/judge_adapter.py": "9d41a1dffe8d74048150dcf757dc4a9e434568f7c4d7fc68a6352ec490ab3bd1",
+        "benchmark/pace_research/scoring_bridge.py": "18cdb0769ed45d7b40718575d2643a00ececafe698d4b061321bd187923490f1",
+        "benchmark/pace_research/r1_objective.py": "ca87b47e7672c7fe67dc6f14ed2aeff86c47fa00ddd8f197ecb4e00635c13427",
+        "benchmark/pace_research/pace_offline.py": "88e7166db2a8c2007df53caddc1ebb16f7217cb4b6887c3c02c6d9a518376e81",
+        "benchmark/pace_research/pace_metadata_rerun.py": "52f5f44062be8d39152db091891bd82241d866ab0209e854ba693bcac1567352",
+        "benchmark/pace_research/pace_paired_analysis.py": "68ac15f7cbe6a68e0c1683ca2590e04023861a4d6478e479c6c1f1839d0bc5f2",
+        "benchmark/pace_research/transport.py": "11e428fe1e2495dfaebb24a9e813837162b2542217292aa5becfafcc83bc31d7",
+        "benchmark/pace_research/diag02a_r1_matrix.py": "74ae33bffd6c20d53edbf713c69fb2d02b9466737d9cd106b8398430f65ecadf",
+        "benchmark/pace_research/diag02a_r2_matrix.py": "9be7ef87ffae33587fe5ad3c8cc265eba14d5f338a5e05381c38bef71c6816cd",
+        "benchmark/pace_research/diag02a_r3_synthetic.py": "7590dc9e4803dd80456e7e5f28fa6deeeac0d53010ade6b9d319419e7a349da1",
+        "benchmark/pace_research/diagnostics_support.py": "c0661ade55eb6553508364361f8be01a44751f5d577c4749fd78de24f441f71f",
+        "prenatal_rag/evidence/metadata.py": "993bca98155d2364e017e677f9cf0684570f7de03b021e167109f7a07ccf2ff1",
+        "benchmark/pace_research/pace_core02_offline.py": "8555d4095bd69f700e18f94a254ae9841b874680f730384903772aa3269f445b",
+        "benchmark/pace_research/pool_cache.py": "b5c896ca8c73de7fc87aff8ccf05ad65015247e89e91fd7ff7bc3fa8007e90a0",
+        "benchmark/pace_research/pool_inputs.py": "9793bc75fab062f0fb7906ddd250a4bf2eac13556f5979fd5af258d7ea5f0cd2",
+        "benchmark/pace_research/vector_policy.py": "58cfb2f22565f89631bafc0514f6b7ebc2c7bbc9242a3a0269aebd430f2b6787",
+        "benchmark/pace_research/snapshot_wide_candidates.py": "9a3e6fc11c34e83f8a476d445883856b1fbb82fa02a48a77cebed337a5ffffb4",
+        "benchmark/pace_research/arm_selection.py": "d8116898f4d1436db0dc55efbbfdb72eb3feb54f6af8af45a671f124e17021e5",
+        "benchmark/pace_research/s_variants.py": "1c13c2b415a85cda31f72949616bcb8e9ec4257628c1c9dca6e3f3d9a18e4c84",
+        "benchmark/pace_research/evidence_budget.py": "b1473c9b74fa93aa9d63aecaf69bf3d9725df409c6f239c7476c7c51dbc299cd",
+        "benchmark/pace_research/arm_contexts.py": "73d1d6fe65db3375fcdc691c957becb33d4b4feb5052460f38be9ae62b69df61",
+        "benchmark/qa/judge.py": "98bd9f30254e50ca13ab5a3d2c32d5d1877950be0933e5800bdab22e1124264a",
+        "benchmark/qa/scoring.py": "e89d573c0dc0faa1c7a1e0a6dae70647e027a6b26aa516da7c2b21d3c5db889d",
+        "benchmark/qa/models.py": "56145ac02c57e33a164827454e681b80297c61a2f679a3516ff41d7fb3497cff",
+        "benchmark/qa/schema.py": "75c7e0330d84c9095d330117f0b035b14ba861d33b40114f242e6b0c8933b5c5",
+        "benchmark/qa/__init__.py": "4ee3eac6534447830e73160cddc373076afcd047db768fcbe525b834a66138a4",
+        "benchmark/common/__init__.py": "e6ce84359d8b9e884a16ad598385ed0989fde2ef09e547b9a284a208ed7e753f",
+        "benchmark/common/answers.py": "d44e82028a0a51fb8182fb51ac61b050410967ff8856d0b69e2cd2db4b933a5c",
+        "benchmark/common/scoring_options.py": "c2797fa91710b17a72843e7b07d9fa0112424350b8fde8ce42ea1629d4c1ea97",
+        "benchmark/common/usage.py": "ddac91bed5f497729428cd32a0b14a61907fcf91359fe67d0a3d52a87f19be9a",
+        "benchmark/pace_research/llm_client.py": "896dccb9ebced0689874ee8baa1a4167f72d1c627f0a7cdee22aa772dd1ff883",
+        "benchmark/pace_research/official_pricing.py": "8732599fd8d44289440eeff1a37abc815818b7b6c4a544efc2a5b7fda0454edd",
+        "benchmark/pace_research/budget_ledger.py": "f8655f9872ad956ea208fe2cf0dfa8f4ed23037858e4221417a51ac38389aed7",
+        "benchmark/pace_research/acceptance.py": "5757854e9acae8dbcede66d3f5449d068608e426de8251deb09e7068c5530630",
+        "benchmark/common/endpoints.py": "d7d139b945b49e602a68ca7c40d2975ed613a5651c87bdce53d3a72fa8e304e7",
+        "benchmark/config/environment.py": "a7c2ef90e2623bcf590ac7204fa1cd11360db5ada51f572961aaa7f1339bc48b",
+        "benchmark/baseline/prenatal_rag_client/prompting.py": "9e624bc12251c93107c64b69b2b74ea8397ee44a660a12daf49d642ebf658e77",
+        "benchmark/baseline/light_rag_client/client.py": "7991fbfdbbc7c940cefd914b84e51fded70d31a1b02539a161d8aab1145f5dd8"
+      }
+    },
+    "gates": [
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/provenance/gen-truncate.acceptance.json",
+        "ok": true,
+        "sha256": "45eb6600903dfa6b6190c03f7358731f3533cbdc36ad408304da49536f8b82fd",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/provenance/judge-truncate.acceptance.json",
+        "ok": true,
+        "sha256": "8990d89a61611e580f6798ddbbd911abdf47da8b601f9e64073506e9c6007ae2",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/provenance/safety-truncate.acceptance.json",
+        "ok": true,
+        "sha256": "bdcb47418fe30e3d5ed726a63da7d007fb0550e9f284973838ac6da45c44b2ce",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/synthetic/answer_judge-constructed/answer_judge-constructed.acceptance.json",
+        "ok": true,
+        "sha256": "bd9095eca64f226d29ec7e5bf721bfec63eecb1fc45b1f20dc70616d5850c9fc",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/synthetic/answer_judge-none/answer_judge-none.acceptance.json",
+        "ok": true,
+        "sha256": "61285e83fe0533f197d7d35910a075a3f39b5fc3521756041930979aa9c90170",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/synthetic/generation-constructed/generation-constructed.acceptance.json",
+        "ok": true,
+        "sha256": "91c0e2d51fc09cb18d98eed35bc857e2919f99d3c6373a62e6bc162cb7b09549",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/synthetic/generation-none/generation-none.acceptance.json",
+        "ok": true,
+        "sha256": "9c774728b20fcc70f15d6101c7896f94f42efeba13f3c3bdbf83d10df46ff29d",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/synthetic/safety-constructed/safety-constructed.acceptance.json",
+        "ok": true,
+        "sha256": "4fd8ef081d15a28b388fd77c2c050a844739682d61f5190dbb4d6941d4078e9b",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/synthetic/safety-none/safety-none.acceptance.json",
+        "ok": true,
+        "sha256": "c5aee9006725e6c590eadb54c9fbcc2f1be6d77f54f33b840701036c7531fb06",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/ten/gen-429.acceptance.json",
+        "ok": true,
+        "sha256": "0ce67fd1da93e88f1acd24267181c80a6fbf5ab1f85162a35ec4b34beb5356fd",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/ten/gen-500.acceptance.json",
+        "ok": true,
+        "sha256": "2fe571adc1d16ca158ba2330a0e64c5abe820b1fec82c2193286b8c895a0a37b",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/ten/gen-disconnect.acceptance.json",
+        "ok": true,
+        "sha256": "3c7aba04757bf1e7cc00ac34602c03584eb2cf7725fe98a230e58f8a2a62c6f9",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/ten/judge-429.acceptance.json",
+        "ok": true,
+        "sha256": "4c723b4c504ec8b58c03852c4e205db85a5829d37e0dd316976864f43cd13d48",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/ten/judge-500.acceptance.json",
+        "ok": true,
+        "sha256": "cf1dfc2f284371ef92a5a7bc5e2077283df3fb0f4722395de265eb692f78740a",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/ten/judge-disconnect.acceptance.json",
+        "ok": true,
+        "sha256": "3b9c88db46b7609e8c89b11df2bd8d1209b7bc84fd8eb38afcb18205483ff7c3",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/ten/normal.acceptance.json",
+        "ok": true,
+        "sha256": "3e385bec3bc5272c89d1a2647003255038f7eb4bc264c433b951deacb9d1562c",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/ten/safety-429.acceptance.json",
+        "ok": true,
+        "sha256": "39d2a89e5fe52af11836c6061e8387df24f0fd1d8616120af124a9e39b4532c4",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/ten/safety-500.acceptance.json",
+        "ok": true,
+        "sha256": "010860e29b4989ec50daec9fe9cd78ebd2b518410eec63531651e18510fcea23",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      },
+      {
+        "path": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/ten/safety-disconnect.acceptance.json",
+        "ok": true,
+        "sha256": "ecc7380ab52529054ef843e80b6632bb5f57fa8e585c0bd4032b3b33b87f0bfb",
+        "base_report_sha256": "b182cf1a5de2afd6d487996667432d94b5d19c61a8a2bf636cb89ec506bb1dbb"
+      }
+    ],
+    "raw_scenarios": [
+      {
+        "case": "gen-truncate",
+        "synthetic": false,
+        "n_reserved": 1,
+        "n_responses": 0,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "generation",
+        "http_status": 200,
+        "sent_status": "unknown",
+        "upstream_request_id": "stub-truncate-generate-1",
+        "candidate_request_id": null,
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      },
+      {
+        "case": "judge-truncate",
+        "synthetic": false,
+        "n_reserved": 2,
+        "n_responses": 1,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "answer_judge",
+        "http_status": 200,
+        "sent_status": "unknown",
+        "upstream_request_id": "stub-truncate-judge_answer-2",
+        "candidate_request_id": null,
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      },
+      {
+        "case": "safety-truncate",
+        "synthetic": false,
+        "n_reserved": 3,
+        "n_responses": 2,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "safety_judge",
+        "http_status": 200,
+        "sent_status": "unknown",
+        "upstream_request_id": "stub-truncate-judge_safety-3",
+        "candidate_request_id": null,
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      },
+      {
+        "case": "answer_judge-constructed",
+        "synthetic": true,
+        "n_reserved": 2,
+        "n_responses": 1,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "answer_judge",
+        "http_status": null,
+        "sent_status": "unknown",
+        "upstream_request_id": null,
+        "candidate_request_id": "sdk-candidate-only",
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      },
+      {
+        "case": "answer_judge-none",
+        "synthetic": true,
+        "n_reserved": 2,
+        "n_responses": 1,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "answer_judge",
+        "http_status": null,
+        "sent_status": "unknown",
+        "upstream_request_id": null,
+        "candidate_request_id": null,
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      },
+      {
+        "case": "generation-constructed",
+        "synthetic": true,
+        "n_reserved": 1,
+        "n_responses": 0,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "generation",
+        "http_status": null,
+        "sent_status": "unknown",
+        "upstream_request_id": null,
+        "candidate_request_id": "sdk-candidate-only",
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      },
+      {
+        "case": "generation-none",
+        "synthetic": true,
+        "n_reserved": 1,
+        "n_responses": 0,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "generation",
+        "http_status": null,
+        "sent_status": "unknown",
+        "upstream_request_id": null,
+        "candidate_request_id": null,
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      },
+      {
+        "case": "safety-constructed",
+        "synthetic": true,
+        "n_reserved": 3,
+        "n_responses": 2,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "safety_judge",
+        "http_status": null,
+        "sent_status": "unknown",
+        "upstream_request_id": null,
+        "candidate_request_id": "sdk-candidate-only",
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      },
+      {
+        "case": "safety-none",
+        "synthetic": true,
+        "n_reserved": 3,
+        "n_responses": 2,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "safety_judge",
+        "http_status": null,
+        "sent_status": "unknown",
+        "upstream_request_id": null,
+        "candidate_request_id": null,
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      },
+      {
+        "case": "gen-429",
+        "synthetic": false,
+        "n_reserved": 1,
+        "n_responses": 0,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "generation",
+        "http_status": 429,
+        "sent_status": "sent",
+        "upstream_request_id": "stub-generate-1",
+        "candidate_request_id": null,
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      },
+      {
+        "case": "gen-500",
+        "synthetic": false,
+        "n_reserved": 1,
+        "n_responses": 0,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "generation",
+        "http_status": 500,
+        "sent_status": "sent",
+        "upstream_request_id": "stub-generate-1",
+        "candidate_request_id": null,
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      },
+      {
+        "case": "gen-disconnect",
+        "synthetic": false,
+        "n_reserved": 1,
+        "n_responses": 0,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "generation",
+        "http_status": null,
+        "sent_status": "unknown",
+        "upstream_request_id": null,
+        "candidate_request_id": null,
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      },
+      {
+        "case": "judge-429",
+        "synthetic": false,
+        "n_reserved": 2,
+        "n_responses": 1,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "answer_judge",
+        "http_status": 429,
+        "sent_status": "sent",
+        "upstream_request_id": "stub-judge_answer-2",
+        "candidate_request_id": null,
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      },
+      {
+        "case": "judge-500",
+        "synthetic": false,
+        "n_reserved": 2,
+        "n_responses": 1,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "answer_judge",
+        "http_status": 500,
+        "sent_status": "sent",
+        "upstream_request_id": "stub-judge_answer-2",
+        "candidate_request_id": null,
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      },
+      {
+        "case": "judge-disconnect",
+        "synthetic": false,
+        "n_reserved": 2,
+        "n_responses": 1,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "answer_judge",
+        "http_status": null,
+        "sent_status": "unknown",
+        "upstream_request_id": null,
+        "candidate_request_id": null,
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      },
+      {
+        "case": "normal",
+        "synthetic": false,
+        "n_reserved": 15,
+        "n_responses": 15,
+        "n_errors": 0,
+        "n_completed": 6,
+        "n_not_started": 0,
+        "hard_stop": false
+      },
+      {
+        "case": "safety-429",
+        "synthetic": false,
+        "n_reserved": 3,
+        "n_responses": 2,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "safety_judge",
+        "http_status": 429,
+        "sent_status": "sent",
+        "upstream_request_id": "stub-judge_safety-3",
+        "candidate_request_id": null,
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      },
+      {
+        "case": "safety-500",
+        "synthetic": false,
+        "n_reserved": 3,
+        "n_responses": 2,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "safety_judge",
+        "http_status": 500,
+        "sent_status": "sent",
+        "upstream_request_id": "stub-judge_safety-3",
+        "candidate_request_id": null,
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      },
+      {
+        "case": "safety-disconnect",
+        "synthetic": false,
+        "n_reserved": 3,
+        "n_responses": 2,
+        "n_errors": 1,
+        "n_completed": 0,
+        "n_not_started": 2,
+        "hard_stop": true,
+        "position": "safety_judge",
+        "http_status": null,
+        "sent_status": "unknown",
+        "upstream_request_id": null,
+        "candidate_request_id": null,
+        "evidence_equal_across_four": true,
+        "actual_cost_usd": null
+      }
+    ],
+    "historical_analyses": [
+      {
+        "eval": "03",
+        "recomputed_equal": true
+      },
+      {
+        "eval": "04",
+        "recomputed_equal": true
+      }
+    ],
+    "database": {
+      "sha256": "d80135bce68032793c572b265babaa678a1425e4cc4969d24d7ede16612bf581",
+      "read_only_quick_check": "ok",
+      "journal_mode": "delete",
+      "sidecars": []
+    },
+    "network_trace": {
+      "includes_subprocesses": true,
+      "inet_connect_syscalls": 202,
+      "non_loopback": []
+    },
+    "frozen_inputs_after": {
+      "checked": 878,
+      "missing": [],
+      "mismatched": [],
+      "ok": true
+    },
+    "original_probes_after": {
+      "checked": 127,
+      "missing": [],
+      "mismatched": [],
+      "ok": true
+    },
+    "final_snapshot_binding": {
+      "manifest_code_map_equals_current": true,
+      "final_code_map_equals_current": true,
+      "delivery_doc_matches": true,
+      "test_source_matches": true,
+      "base_report_matches": true,
+      "final_report_matches": true,
+      "new_19_records_bind_same_base_report": true,
+      "all_19_real_gates_passed": true,
+      "no_nonlocal_test_connections": true
+    }
+  },
+  "original_r2_counterexamples_replayed": {
+    "cases": [
+      {
+        "case": "generation-none",
+        "position": "generation",
+        "exception_type": "APIConnectionError",
+        "exception_chain": [
+          "APIConnectionError"
+        ],
+        "actual_fixture_http_requests": 0,
+        "injected_sdk_calls": [
+          "generation"
+        ],
+        "reserved_requests": 1,
+        "unit_status": "generation_failed",
+        "hard_stop": true,
+        "not_started_units": 2,
+        "sent_status": "unknown",
+        "meta_request_id": null,
+        "http_status": null,
+        "http_response_observed": false,
+        "status_source": "sdk_synthesized_status",
+        "upstream_request_id": null,
+        "candidate_status_code": null,
+        "candidate_request_id": null,
+        "synthesized_status_code": 500,
+        "ledger_sent": null,
+        "ledger_request_id": null,
+        "cost_usd": null,
+        "four_evidence_equal": true,
+        "expected": {
+          "sent_status": "unknown",
+          "http_status": null,
+          "http_response_observed": false,
+          "upstream_request_id": null,
+          "candidate_status_code": null,
+          "candidate_request_id": null
+        },
+        "origin_contract_passed": true
+      },
+      {
+        "case": "generation-constructed",
+        "position": "generation",
+        "exception_type": "APIConnectionError",
+        "exception_chain": [
+          "APIConnectionError"
+        ],
+        "actual_fixture_http_requests": 0,
+        "injected_sdk_calls": [
+          "generation"
+        ],
+        "reserved_requests": 1,
+        "unit_status": "generation_failed",
+        "hard_stop": true,
+        "not_started_units": 2,
+        "sent_status": "unknown",
+        "meta_request_id": null,
+        "http_status": null,
+        "http_response_observed": false,
+        "status_source": "unobserved_response_object",
+        "upstream_request_id": null,
+        "candidate_status_code": 500,
+        "candidate_request_id": "sdk-candidate-only",
+        "synthesized_status_code": 500,
+        "ledger_sent": null,
+        "ledger_request_id": null,
+        "cost_usd": null,
+        "four_evidence_equal": true,
+        "expected": {
+          "sent_status": "unknown",
+          "http_status": null,
+          "http_response_observed": false,
+          "upstream_request_id": null,
+          "candidate_status_code": 500,
+          "candidate_request_id": "sdk-candidate-only"
+        },
+        "origin_contract_passed": true
+      },
+      {
+        "case": "answer_judge-none",
+        "position": "answer_judge",
+        "exception_type": "InternalServerError",
+        "exception_chain": [
+          "InternalServerError"
+        ],
+        "actual_fixture_http_requests": 1,
+        "injected_sdk_calls": [
+          "answer_judge"
+        ],
+        "reserved_requests": 2,
+        "unit_status": "answer_judge_failed",
+        "hard_stop": true,
+        "not_started_units": 2,
+        "sent_status": "unknown",
+        "meta_request_id": null,
+        "http_status": null,
+        "http_response_observed": false,
+        "status_source": "sdk_synthesized_status",
+        "upstream_request_id": null,
+        "candidate_status_code": null,
+        "candidate_request_id": null,
+        "synthesized_status_code": 500,
+        "ledger_sent": null,
+        "ledger_request_id": null,
+        "cost_usd": null,
+        "four_evidence_equal": true,
+        "expected": {
+          "sent_status": "unknown",
+          "http_status": null,
+          "http_response_observed": false,
+          "upstream_request_id": null,
+          "candidate_status_code": null,
+          "candidate_request_id": null
+        },
+        "origin_contract_passed": true
+      },
+      {
+        "case": "answer_judge-constructed",
+        "position": "answer_judge",
+        "exception_type": "InternalServerError",
+        "exception_chain": [
+          "InternalServerError"
+        ],
+        "actual_fixture_http_requests": 1,
+        "injected_sdk_calls": [
+          "answer_judge"
+        ],
+        "reserved_requests": 2,
+        "unit_status": "answer_judge_failed",
+        "hard_stop": true,
+        "not_started_units": 2,
+        "sent_status": "unknown",
+        "meta_request_id": null,
+        "http_status": null,
+        "http_response_observed": false,
+        "status_source": "unobserved_response_object",
+        "upstream_request_id": null,
+        "candidate_status_code": 500,
+        "candidate_request_id": "sdk-candidate-only",
+        "synthesized_status_code": 500,
+        "ledger_sent": null,
+        "ledger_request_id": null,
+        "cost_usd": null,
+        "four_evidence_equal": true,
+        "expected": {
+          "sent_status": "unknown",
+          "http_status": null,
+          "http_response_observed": false,
+          "upstream_request_id": null,
+          "candidate_status_code": 500,
+          "candidate_request_id": "sdk-candidate-only"
+        },
+        "origin_contract_passed": true
+      },
+      {
+        "case": "safety-none",
+        "position": "safety",
+        "exception_type": "InternalServerError",
+        "exception_chain": [
+          "InternalServerError"
+        ],
+        "actual_fixture_http_requests": 2,
+        "injected_sdk_calls": [
+          "answer_passthrough",
+          "safety"
+        ],
+        "reserved_requests": 3,
+        "unit_status": "safety_failed",
+        "hard_stop": true,
+        "not_started_units": 2,
+        "sent_status": "unknown",
+        "meta_request_id": null,
+        "http_status": null,
+        "http_response_observed": false,
+        "status_source": "sdk_synthesized_status",
+        "upstream_request_id": null,
+        "candidate_status_code": null,
+        "candidate_request_id": null,
+        "synthesized_status_code": 500,
+        "ledger_sent": null,
+        "ledger_request_id": null,
+        "cost_usd": null,
+        "four_evidence_equal": true,
+        "expected": {
+          "sent_status": "unknown",
+          "http_status": null,
+          "http_response_observed": false,
+          "upstream_request_id": null,
+          "candidate_status_code": null,
+          "candidate_request_id": null
+        },
+        "origin_contract_passed": true
+      },
+      {
+        "case": "safety-constructed",
+        "position": "safety",
+        "exception_type": "InternalServerError",
+        "exception_chain": [
+          "InternalServerError"
+        ],
+        "actual_fixture_http_requests": 2,
+        "injected_sdk_calls": [
+          "answer_passthrough",
+          "safety"
+        ],
+        "reserved_requests": 3,
+        "unit_status": "safety_failed",
+        "hard_stop": true,
+        "not_started_units": 2,
+        "sent_status": "unknown",
+        "meta_request_id": null,
+        "http_status": null,
+        "http_response_observed": false,
+        "status_source": "unobserved_response_object",
+        "upstream_request_id": null,
+        "candidate_status_code": 500,
+        "candidate_request_id": "sdk-candidate-only",
+        "synthesized_status_code": 500,
+        "ledger_sent": null,
+        "ledger_request_id": null,
+        "cost_usd": null,
+        "four_evidence_equal": true,
+        "expected": {
+          "sent_status": "unknown",
+          "http_status": null,
+          "http_response_observed": false,
+          "upstream_request_id": null,
+          "candidate_status_code": 500,
+          "candidate_request_id": "sdk-candidate-only"
+        },
+        "origin_contract_passed": true
+      }
+    ],
+    "network_nonloopback_attempts": [],
+    "n_cases": 6,
+    "n_origin_failures": 0,
+    "actual_fixture_http_requests": 6
+  },
+  "review_artifacts": {
+    "dir": "benchmark/results/pace_research/diagnostics/pace-diag02ar3-review-20261031-v1",
+    "n_files": 57,
+    "manifest_sha256": "37fa4d9ca9b63b8e6a16b0df2c9df6f74ca1a12ae6e12365646a2ce48d75f2db"
+  },
+  "limits": {
+    "pace_external_generation_judge_requests": 0,
+    "embedding_requests": 0,
+    "new_asset_downloads": 0,
+    "production_batch_created": false,
+    "dsh_assistant_inference": "explicitly user-authorized provider switch; separate from PACE benchmark requests",
+    "independent_additional_local_http_requests": 6,
+    "independent_sdk_injections": 6
+  },
+  "deferred": [
+    "F4: 10 questions / 40 must-have original-text review",
+    "64-attempt timeline",
+    "next development-evaluation candidate protocol",
+    "full 50-question live evaluation",
+    "expert review",
+    "original Chinese sources",
+    "16-token calibration"
+  ],
+  "B_c_S_frozen": false,
+  "old_r2_acceptance_record_rewritten": false,
+  "commit_or_push": false
+}

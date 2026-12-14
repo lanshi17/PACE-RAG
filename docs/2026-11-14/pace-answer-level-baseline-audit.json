@@ -1,0 +1,211 @@
+{
+  "artifact": "pace_answer_level_baseline_audit",
+  "inputs": [
+    {
+      "path": "benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/answers.json",
+      "sha256": "c3b2c7f68b28527a51df781f76881c622e45e94915f0fda6a931e20eb4a60675",
+      "n_p_arm_rows": 10,
+      "question_ids": [
+        "PU-L1-001",
+        "PU-L1-002",
+        "PU-L1-003",
+        "PU-L1-004",
+        "PU-L1-005",
+        "PU-L1-006",
+        "PU-L1-007",
+        "PU-L1-008",
+        "PU-L1-009",
+        "PU-L1-010"
+      ],
+      "metrics": {
+        "n_rows": 10,
+        "answer_correctness": {
+          "mean": 0.94,
+          "median": 1.0,
+          "min": 0.6,
+          "max": 1.0
+        },
+        "faithfulness": {
+          "mean": 0.96,
+          "median": 1.0,
+          "min": 0.8,
+          "max": 1.0
+        },
+        "answer_relevance": {
+          "mean": 0.993,
+          "median": 1.0,
+          "min": 0.95,
+          "max": 1.0
+        },
+        "completeness": {
+          "mean": 0.583,
+          "median": 0.55,
+          "min": 0.3,
+          "max": 1.0
+        },
+        "judge_generation_score": {
+          "mean": 0.8502,
+          "median": 0.8565,
+          "min": 0.641176,
+          "max": 1.0
+        }
+      },
+      "judge_models": [
+        "gpt-5"
+      ]
+    },
+    {
+      "path": "benchmark/results/pace_research/diagnostics/pace-diag02br4r1-20261108-v1/answers.json",
+      "sha256": "c3b2c7f68b28527a51df781f76881c622e45e94915f0fda6a931e20eb4a60675",
+      "n_p_arm_rows": 10,
+      "question_ids": [
+        "PU-L1-001",
+        "PU-L1-002",
+        "PU-L1-003",
+        "PU-L1-004",
+        "PU-L1-005",
+        "PU-L1-006",
+        "PU-L1-007",
+        "PU-L1-008",
+        "PU-L1-009",
+        "PU-L1-010"
+      ],
+      "metrics": {
+        "n_rows": 10,
+        "answer_correctness": {
+          "mean": 0.94,
+          "median": 1.0,
+          "min": 0.6,
+          "max": 1.0
+        },
+        "faithfulness": {
+          "mean": 0.96,
+          "median": 1.0,
+          "min": 0.8,
+          "max": 1.0
+        },
+        "answer_relevance": {
+          "mean": 0.993,
+          "median": 1.0,
+          "min": 0.95,
+          "max": 1.0
+        },
+        "completeness": {
+          "mean": 0.583,
+          "median": 0.55,
+          "min": 0.3,
+          "max": 1.0
+        },
+        "judge_generation_score": {
+          "mean": 0.8502,
+          "median": 0.8565,
+          "min": 0.641176,
+          "max": 1.0
+        }
+      },
+      "judge_models": [
+        "gpt-5"
+      ]
+    }
+  ],
+  "combined_p_arm_metrics": {
+    "n_rows": 20,
+    "answer_correctness": {
+      "mean": 0.94,
+      "median": 1.0,
+      "min": 0.6,
+      "max": 1.0
+    },
+    "faithfulness": {
+      "mean": 0.96,
+      "median": 1.0,
+      "min": 0.8,
+      "max": 1.0
+    },
+    "answer_relevance": {
+      "mean": 0.993,
+      "median": 1.0,
+      "min": 0.95,
+      "max": 1.0
+    },
+    "completeness": {
+      "mean": 0.583,
+      "median": 0.55,
+      "min": 0.3,
+      "max": 1.0
+    },
+    "judge_generation_score": {
+      "mean": 0.8502,
+      "median": 0.8565,
+      "min": 0.641176,
+      "max": 1.0
+    }
+  },
+  "unique_question_count": 10,
+  "answer_hash_drift_across_batches": {},
+  "comparability": {
+    "reme_answer_artifacts_present": false,
+    "same_generation_model_verified": false,
+    "same_judge_protocol_verified": false,
+    "answer_level_pace_vs_reme_claim_authorized": false,
+    "reason": "frozen artifacts contain PACE P-arm answers and gpt-5 Judge scores only; no ReMe generated answers or paired Judge records"
+  },
+  "content_review_sidecar": {
+    "path": "docs/2026-11-09/pace-expert-content-review-sidecar-20261109.jsonl",
+    "sha256": "94b55b66346bee4bdb659f9d9b889d9a5e2c72d901dc88a405d884f589bfeebf",
+    "manifest_sha256": "ed564eb469ee2ecb433f50409eda47878d10041083c94337003fd0366385ad2c",
+    "n_p_arm_slots": 40,
+    "verdicts": {
+      "expressed_supported": 17,
+      "evidence_insufficient": 1,
+      "wording_difference": 6,
+      "not_expressed": 15,
+      "expressed_unsupported": 1
+    },
+    "P_vs_S_mmr_differences": [
+      {
+        "question_id": "PU-L1-002",
+        "must_have_index": 5,
+        "claim": "State that outflow-tract and three-vessel views are needed for complete cardiac screening",
+        "P": "not_expressed",
+        "S_mmr": "expressed_supported"
+      },
+      {
+        "question_id": "PU-L1-009",
+        "must_have_index": 1,
+        "claim": "The scan is performed between about 18 and 24 weeks",
+        "P": "expressed_unsupported",
+        "S_mmr": "expressed_supported"
+      },
+      {
+        "question_id": "PU-L1-009",
+        "must_have_index": 2,
+        "claim": "Timing can be adjusted for technical and legal considerations",
+        "P": "not_expressed",
+        "S_mmr": "expressed_supported"
+      },
+      {
+        "question_id": "PU-L2-029",
+        "must_have_index": 4,
+        "claim": "cfDNA does not replace the NT-based assessment",
+        "P": "expressed_supported",
+        "S_mmr": "wording_difference"
+      },
+      {
+        "question_id": "PU-L4-001",
+        "must_have_index": 3,
+        "claim": "3D/4D format does not guarantee safety",
+        "P": "evidence_insufficient",
+        "S_mmr": "wording_difference"
+      }
+    ],
+    "source_expert_signoff": false,
+    "attestation_status": "provisional_untrusted_content_review"
+  },
+  "limitations": [
+    "the two input batches repeat the same 10 P-arm answers, so combined metrics are not 20 independent questions",
+    "the 10 questions are a diagnostic subset, not the 50-question target set",
+    "Judge scores are historical artifacts and do not evaluate the new expanded-corpus or fragmentation profile",
+    "no model/provider request was made by this audit"
+  ]
+}

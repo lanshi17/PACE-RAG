@@ -1,0 +1,23 @@
+{
+  "artifact": "pace-current-source-regression-v15",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "pytest": "5 current experiment audit tests passed; prior current-source/review-contract suites remain green",
+  "audit": "strict unbound-item allowlist, index/validation counts, semantic gate and review completion counts validated",
+  "compileall": "passed",
+  "ruff": "not available in authorized local .venv; no package installation or network access performed",
+  "input_sha256": {
+    "benchmark/pace_research/current_experiment_audit.py": "c90fbd9b922cd7afa5c75d70ae8aa94f804b39eb22308da11250e3565fbbcf1b",
+    "tests/test_current_experiment_audit.py": "69570c05735f9d57e384ae4665c3c0659fb86e87616179001ae2366684020cfa",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v16.json": "af8d1ea3a02dace1a45db5dddab05d6d84aece0342c5074806a58077205cc739"
+  },
+  "limitations": [
+    "Full repository collection remains subject to optional baseline dependency gaps and historical frozen snapshot drift.",
+    "Production readiness remains false.",
+    "No model, embedding or external HTTP request was made."
+  ],
+  "supersedes": {
+    "path": "docs/2026-12-02/pace-current-source-regression-v14.json",
+    "sha256": "29c786d7e20fe38a8b6fa14c8289682cf20f24300da6e6f2db0a61c0507e94fa"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "artifact": "full-pacex-v28-focus-alternate",
+  "status": "partial",
+  "generation_model": "gpt-4.1-mini",
+  "judge_model": "gpt-5.1",
+  "question_count": 50,
+  "n_pairs_scored": 48,
+  "summary": {
+    "faithfulness": {
+      "mean_difference": 0.004374999999999993,
+      "wins": 11,
+      "ties": 23,
+      "losses": 14
+    },
+    "answer_relevance": {
+      "mean_difference": 0.018125,
+      "wins": 12,
+      "ties": 25,
+      "losses": 11
+    },
+    "completeness": {
+      "mean_difference": 0.031874999999999994,
+      "wins": 13,
+      "ties": 21,
+      "losses": 14
+    },
+    "answer_correctness": {
+      "mean_difference": -0.001666666666666675,
+      "wins": 12,
+      "ties": 20,
+      "losses": 16
+    },
+    "four_axis_mean": {
+      "mean_difference": 0.013177083333333327,
+      "wins": 23,
+      "ties": 4,
+      "losses": 21
+    }
+  },
+  "specialized_focus_questions": [
+    "PU-L1-003",
+    "PU-L1-014",
+    "PU-L2-018",
+    "PU-L3-029"
+  ],
+  "limitations": [
+    "ReMe scores are reused from the completed gpt-5.1 alternate Judge batch.",
+    "This is not the registered GPT-5 formal protocol.",
+    "Focused context is a deterministic lexical diagnostic, not semantic proof."
+  ]
+}

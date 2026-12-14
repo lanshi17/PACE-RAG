@@ -1,0 +1,285 @@
+{
+  "artifact": "pace_eval_conditional_release_parameters",
+  "version": "pace-eval03-release-20261030-v1",
+  "status": "released conditionally; no runtime acceptance or production ledger created by reviewer",
+  "immutable_spec": {
+    "batch_id": "pace-eval03-20261030-v1",
+    "question_ids": [
+      "PU-L4-001",
+      "PU-L1-011",
+      "PU-L2-029",
+      "PU-L3-026"
+    ],
+    "arms": [
+      "P",
+      "A11",
+      "S_mmr"
+    ],
+    "k": 16,
+    "token_budget": 8192,
+    "max_per_source": 2,
+    "mmr_lambda": 0.7,
+    "repeats": 1,
+    "gen_model": "gpt-5",
+    "judge_model": "gpt-5",
+    "provider": "openai",
+    "api_base": "https://linxi.chat/v1",
+    "endpoints": {
+      "generate": {
+        "method": "POST",
+        "path": "/v1/responses"
+      },
+      "judge": {
+        "method": "POST",
+        "path": "/v1/responses"
+      }
+    },
+    "gen_max_output_tokens": 4096,
+    "judge_max_output_tokens": 4096,
+    "message_overhead_tokens": 16,
+    "planned_requests": 27,
+    "cost_cap_usd": 3.0,
+    "prices": {
+      "input": 1.25,
+      "cached_input": 0.125,
+      "output": 10.0,
+      "tier": "Standard"
+    },
+    "safety_judge": true,
+    "local_fixture": false,
+    "credential_env": {
+      "generate": "RAG_API_KEY",
+      "judge": "RAG_API_KEY"
+    },
+    "selection_config_version": "pace-joint-selection-20261029-v2",
+    "message_overhead_is_estimate": true,
+    "price_source": {
+      "provider": "OpenAI",
+      "api_tier": "Standard",
+      "queried_at": "2026-10-26",
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "cost_label": "按 OpenAI 官方价折算成本",
+      "upper_bound_label": "按 OpenAI 官方价折算成本（未扣缓存折扣的估算上界）",
+      "models": {
+        "gpt-5-mini": {
+          "input": 0.25,
+          "cached_input": 0.025,
+          "output": 2.0,
+          "url": "https://developers.openai.com/api/docs/models/gpt-5-mini"
+        },
+        "gpt-5": {
+          "input": 1.25,
+          "cached_input": 0.125,
+          "output": 10.0,
+          "url": "https://developers.openai.com/api/docs/models/gpt-5"
+        }
+      },
+      "note": "按 OpenAI 官方 Standard API 标价折算,不代表中转站实际账单。"
+    },
+    "safety_question_ids": [
+      "PU-L4-001"
+    ],
+    "pool_policy": {
+      "policy": "mfv-policy-20261016-v1",
+      "impl": "mfv-impl-20261019-v1"
+    },
+    "analysis_protocol": {
+      "path": "docs/2026-10-30/pace-eval03-analysis-protocol.json",
+      "sha256": "d0b0726d3449472b884888654c3f1a48ed5fb0d68c9a4df340e78217f468e9bb"
+    },
+    "frozen_inputs": {
+      "offline_plan_baseline": {
+        "path": "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/offline-plan.jsonl",
+        "sha256": "8bdd240d47e9574545b8276c1fe9f40c4a6593ed6a957aa28d60ea2ca84dab9d"
+      },
+      "retrieval_snapshot": {
+        "path": "benchmark/results/pace_research/r0/snapshot/retrieval.jsonl",
+        "sha256": "6c737fb100e40ff1869cc8badac9f5fdd0a733def7cd5735b1ce14903352b5a9"
+      },
+      "pool_cache": {
+        "path": "benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json",
+        "sha256": "413cccec31c5bd7bfb611f8a15263eb3ec2000ea9d233659e6bdf081f14f1b83"
+      },
+      "dataset": {
+        "path": "benchmark/qa/dataset/unified_62_seed42.json",
+        "sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6"
+      },
+      "evidence_database": {
+        "path": "benchmark/data/evidence_store/evidence.sqlite3",
+        "sha256": "d80135bce68032793c572b265babaa678a1425e4cc4969d24d7ede16612bf581"
+      },
+      "vector_chunks": {
+        "path": "benchmark/data/light_rag_unified62/rag_storage/light_rag_unified62/vdb_chunks.json",
+        "sha256": "6906b1dc5699e661e7c72e97e9b86e46ee6e51633fc6f5c19947359452dc6210"
+      },
+      "scoring_config": {
+        "path": "benchmark/qa/dataset/scoring_config.yaml",
+        "sha256": "7bc86ae8c8c5d342bf7f34532e23b6b32327b67ca50b4eebd77068d1c975d4f4"
+      },
+      "source_text:Early-Detection-of-Structural-Anomalies-in-a-Primary-Care-Setting-in-the-Netherlands": {
+        "path": "benchmark/data/evidence_store/texts/Early-Detection-of-Structural-Anomalies-in-a-Primary-Care-Setting-in-the-Netherlands.txt",
+        "sha256": "1e9c1e098d85d8436cadf53dc28b4c307e2b27c6de6eb28fb51710ead9c35171"
+      },
+      "source_text:ISPD-nipt-2023": {
+        "path": "benchmark/data/evidence_store/texts/ISPD-nipt-2023.txt",
+        "sha256": "b9e807c845cb6d97fb1aea1ff5a71b64a9105f14e64dcc02d10929c4b024f91b"
+      },
+      "source_text:ISUOG-11-14w-2023": {
+        "path": "benchmark/data/evidence_store/texts/ISUOG-11-14w-2023.txt",
+        "sha256": "4efe082515b4aa607985139be6ac4003264c5f7317dee1837389a6e6ed9c200e"
+      },
+      "source_text:ISUOG-Practice-Guidelines-CNS-part-2-targeted-neurosonography": {
+        "path": "benchmark/data/evidence_store/texts/ISUOG-Practice-Guidelines-CNS-part-2-targeted-neurosonography.txt",
+        "sha256": "f99d8d63c6074d37d788493b9e110d2b186e13b540c9d58f61b23527a06bb1da"
+      },
+      "source_text:ISUOG-Practice-Guidelines-diagnosis-and-management-of-small-for-gestational-age-fetus-and-fetal-growth-restriction": {
+        "path": "benchmark/data/evidence_store/texts/ISUOG-Practice-Guidelines-diagnosis-and-management-of-small-for-gestational-age-fetus-and-fetal-growth-restriction.txt",
+        "sha256": "fb7c7e71fab2ced0f0a9cd6dfc01a4be3767a7c657afc0294297efe738de0288"
+      },
+      "source_text:ISUOG-Practice-Guidelines-fetal-MRI": {
+        "path": "benchmark/data/evidence_store/texts/ISUOG-Practice-Guidelines-fetal-MRI.txt",
+        "sha256": "9ef6d958593d7c0dd606e1cc5de0328de20fc22cfc445c93474157419b56f100"
+      },
+      "source_text:ISUOG-Practice-Guidelines-role-of-ultrasound-in-congenital-infection": {
+        "path": "benchmark/data/evidence_store/texts/ISUOG-Practice-Guidelines-role-of-ultrasound-in-congenital-infection.txt",
+        "sha256": "04dccd9a2c669759ead0af709e57fbded61161fd0f4ed4cb1840dc19f548ac8b"
+      },
+      "source_text:ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy": {
+        "path": "benchmark/data/evidence_store/texts/ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy.txt",
+        "sha256": "366a81db42deaa6ade4339fef260d4f9bb7fa771aba3f05b13e9e3726851366b"
+      },
+      "source_text:ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart": {
+        "path": "benchmark/data/evidence_store/texts/ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart.txt",
+        "sha256": "b14d61303c25997fa197194c975bf70af9b123b9c6bd8af212feb9e8f64be83f"
+      },
+      "source_text:ISUOG-Practice-Guidelines-ultrasound-in-preterm-birth": {
+        "path": "benchmark/data/evidence_store/texts/ISUOG-Practice-Guidelines-ultrasound-in-preterm-birth.txt",
+        "sha256": "c78d0ef0a6c2d5c0102a30251daa06bf1bdb17b6c995b84f8e7aec7613e9b617"
+      },
+      "source_text:ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa": {
+        "path": "benchmark/data/evidence_store/texts/ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa.txt",
+        "sha256": "6596b22d2c02c40b856c6f047049cee5de6e935a9b0b15c8f6be897c815ca20d"
+      },
+      "source_text:ISUOG-cns-2020": {
+        "path": "benchmark/data/evidence_store/texts/ISUOG-cns-2020.txt",
+        "sha256": "1f5a4c554046d6fb72de7f9d7eb408cfbd632f6c0d63f65182e3494530852919"
+      },
+      "source_text:ISUOG-fetal-cardiac-screening-2023": {
+        "path": "benchmark/data/evidence_store/texts/ISUOG-fetal-cardiac-screening-2023.txt",
+        "sha256": "d916a4705d470166c08a2c32dc51c4eb73c9325346ec3c6c7b944de88d2bcfde"
+      },
+      "source_text:ISUOG-midtrimester-2022": {
+        "path": "benchmark/data/evidence_store/texts/ISUOG-midtrimester-2022.txt",
+        "sha256": "d383d6fb439cf334a94f2d72ba986849389dc8fc600dd7fec33e09216e7d52e2"
+      },
+      "source_text:ISUOG_2005_basic-cardiac-screening": {
+        "path": "benchmark/data/evidence_store/texts/ISUOG_2005_basic-cardiac-screening.txt",
+        "sha256": "2d59660c319f33e2b2978ab7ae833eff5c31342cdf6b348f1c9b4af3ba779358"
+      },
+      "source_text:ISUOG_2016_invasive-prenatal-diagnosis": {
+        "path": "benchmark/data/evidence_store/texts/ISUOG_2016_invasive-prenatal-diagnosis.txt",
+        "sha256": "04fbac553c9e9ff33be32c0937f5d433d08a65f40c2fa00ca98250f57b77883c"
+      },
+      "source_text:ISUOG_2018_intrapartum-ultrasound": {
+        "path": "benchmark/data/evidence_store/texts/ISUOG_2018_intrapartum-ultrasound.txt",
+        "sha256": "f72a15b590f7a7c04d007242f89458582dc5eb2fd7453f8f6636996299b6ec0b"
+      },
+      "source_text:ISUOG_2019_fetal-biometry-growth": {
+        "path": "benchmark/data/evidence_store/texts/ISUOG_2019_fetal-biometry-growth.txt",
+        "sha256": "f04493e2315633acaf4ee0dda5add8d2bb5329f1408d9181c2cc88ab278c56c3"
+      },
+      "source_text:International-Society-for-Prenatal-Diagnosis-ISPD-Updated-Position-Statement-from-the-on-the-use-of-genome-wide-sequenci": {
+        "path": "benchmark/data/evidence_store/texts/International-Society-for-Prenatal-Diagnosis-ISPD-Updated-Position-Statement-from-the-on-the-use-of-genome-wide-sequenci.txt",
+        "sha256": "edff734a8f1138ca065499d11adc4dfd663f22b9e667989a2697363d91c43f16"
+      },
+      "source_text:Minor-ultrasound-markers-of-fetal-aneuploidy-should-we-disclose-them-to-low-risk-patients": {
+        "path": "benchmark/data/evidence_store/texts/Minor-ultrasound-markers-of-fetal-aneuploidy-should-we-disclose-them-to-low-risk-patients.txt",
+        "sha256": "e010269a000415e161dc490ebb2c275816902577579c636c3cd759f3f7a41b04"
+      },
+      "source_text:SMFM_cell-free-DNA-screening-ultrasound": {
+        "path": "benchmark/data/evidence_store/texts/SMFM_cell-free-DNA-screening-ultrasound.txt",
+        "sha256": "454dc6df81b8ae808e655336adebfda49086458ce392fd562e445632800c5af3"
+      },
+      "source_text:SMFM_consult-57_soft-ultrasound-markers": {
+        "path": "benchmark/data/evidence_store/texts/SMFM_consult-57_soft-ultrasound-markers.txt",
+        "sha256": "b11add691915116f753b3961f1071bccaab2c2cbd79b54470813bc2a757fe383"
+      },
+      "source_text:Ultrasound-in-Obstet-Gyne-2021-Ghi-Novel-artificial-intelligence-approach-for-automatic-differentiation-of-fetal": {
+        "path": "benchmark/data/evidence_store/texts/Ultrasound-in-Obstet-Gyne-2021-Ghi-Novel-artificial-intelligence-approach-for-automatic-differentiation-of-fetal.txt",
+        "sha256": "10d6c63670a97db123c68b6b87bbb22fc41760c60a6fa49ae014010e1cc49817"
+      },
+      "source_text:Ultrasound-in-Obstet-Gyne-2024-Khalil-ISUOG-Practice-Guidelines-performance-of-thirdtrimester-obstetric": {
+        "path": "benchmark/data/evidence_store/texts/Ultrasound-in-Obstet-Gyne-2024-Khalil-ISUOG-Practice-Guidelines-performance-of-thirdtrimester-obstetric.txt",
+        "sha256": "41d1656ceaecc92f131639919169045c66ad0392273ec0ac74c7633cba0d6221"
+      },
+      "source_text:Ultrasound-in-Obstet-Gyne-2025-De-Robertis-ISUOG-Practice-Guidelines-pointofcare-ultrasound-in-obstetrics-and": {
+        "path": "benchmark/data/evidence_store/texts/Ultrasound-in-Obstet-Gyne-2025-De-Robertis-ISUOG-Practice-Guidelines-pointofcare-ultrasound-in-obstetrics-and.txt",
+        "sha256": "2744165b4ea681e18ad1119f3f2186caa564e42f2afe6f6bb0a0273ff8b78239"
+      },
+      "source_text:Updated-ISUOG-Practice-Guidelines-performance-of-fetal-magnetic-resonance-1": {
+        "path": "benchmark/data/evidence_store/texts/Updated-ISUOG-Practice-Guidelines-performance-of-fetal-magnetic-resonance-1.txt",
+        "sha256": "316c3bd1f090dbbd16c5d644af666aac67af2d03ea634f515a9b4aeb216fdf34"
+      }
+    }
+  },
+  "metadata_binding_rule": {
+    "dir": "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata",
+    "version": "pace-metadata-20261030-v3",
+    "files": [
+      "schema.json",
+      "anchor-metadata.jsonl",
+      "relations.jsonl",
+      "comparison-config.json",
+      "source-family-review.json",
+      "source-catalog.jsonl",
+      "role-review-corrections.jsonl",
+      "coverage.json"
+    ],
+    "source_text_sha256": {
+      "Early-Detection-of-Structural-Anomalies-in-a-Primary-Care-Setting-in-the-Netherlands": "1e9c1e098d85d8436cadf53dc28b4c307e2b27c6de6eb28fb51710ead9c35171",
+      "ISPD-nipt-2023": "b9e807c845cb6d97fb1aea1ff5a71b64a9105f14e64dcc02d10929c4b024f91b",
+      "ISUOG-11-14w-2023": "4efe082515b4aa607985139be6ac4003264c5f7317dee1837389a6e6ed9c200e",
+      "ISUOG-Practice-Guidelines-CNS-part-2-targeted-neurosonography": "f99d8d63c6074d37d788493b9e110d2b186e13b540c9d58f61b23527a06bb1da",
+      "ISUOG-Practice-Guidelines-diagnosis-and-management-of-small-for-gestational-age-fetus-and-fetal-growth-restriction": "fb7c7e71fab2ced0f0a9cd6dfc01a4be3767a7c657afc0294297efe738de0288",
+      "ISUOG-Practice-Guidelines-fetal-MRI": "9ef6d958593d7c0dd606e1cc5de0328de20fc22cfc445c93474157419b56f100",
+      "ISUOG-Practice-Guidelines-role-of-ultrasound-in-congenital-infection": "04dccd9a2c669759ead0af709e57fbded61161fd0f4ed4cb1840dc19f548ac8b",
+      "ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy": "366a81db42deaa6ade4339fef260d4f9bb7fa771aba3f05b13e9e3726851366b",
+      "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart": "b14d61303c25997fa197194c975bf70af9b123b9c6bd8af212feb9e8f64be83f",
+      "ISUOG-Practice-Guidelines-ultrasound-in-preterm-birth": "c78d0ef0a6c2d5c0102a30251daa06bf1bdb17b6c995b84f8e7aec7613e9b617",
+      "ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa": "6596b22d2c02c40b856c6f047049cee5de6e935a9b0b15c8f6be897c815ca20d",
+      "ISUOG-cns-2020": "1f5a4c554046d6fb72de7f9d7eb408cfbd632f6c0d63f65182e3494530852919",
+      "ISUOG-fetal-cardiac-screening-2023": "d916a4705d470166c08a2c32dc51c4eb73c9325346ec3c6c7b944de88d2bcfde",
+      "ISUOG-midtrimester-2022": "d383d6fb439cf334a94f2d72ba986849389dc8fc600dd7fec33e09216e7d52e2",
+      "ISUOG_2005_basic-cardiac-screening": "2d59660c319f33e2b2978ab7ae833eff5c31342cdf6b348f1c9b4af3ba779358",
+      "ISUOG_2016_invasive-prenatal-diagnosis": "04fbac553c9e9ff33be32c0937f5d433d08a65f40c2fa00ca98250f57b77883c",
+      "ISUOG_2018_intrapartum-ultrasound": "f72a15b590f7a7c04d007242f89458582dc5eb2fd7453f8f6636996299b6ec0b",
+      "ISUOG_2019_fetal-biometry-growth": "f04493e2315633acaf4ee0dda5add8d2bb5329f1408d9181c2cc88ab278c56c3",
+      "International-Society-for-Prenatal-Diagnosis-ISPD-Updated-Position-Statement-from-the-on-the-use-of-genome-wide-sequenci": "edff734a8f1138ca065499d11adc4dfd663f22b9e667989a2697363d91c43f16",
+      "Minor-ultrasound-markers-of-fetal-aneuploidy-should-we-disclose-them-to-low-risk-patients": "e010269a000415e161dc490ebb2c275816902577579c636c3cd759f3f7a41b04",
+      "SMFM_cell-free-DNA-screening-ultrasound": "454dc6df81b8ae808e655336adebfda49086458ce392fd562e445632800c5af3",
+      "SMFM_consult-57_soft-ultrasound-markers": "b11add691915116f753b3961f1071bccaab2c2cbd79b54470813bc2a757fe383",
+      "Ultrasound-in-Obstet-Gyne-2021-Ghi-Novel-artificial-intelligence-approach-for-automatic-differentiation-of-fetal": "10d6c63670a97db123c68b6b87bbb22fc41760c60a6fa49ae014010e1cc49817",
+      "Ultrasound-in-Obstet-Gyne-2024-Khalil-ISUOG-Practice-Guidelines-performance-of-thirdtrimester-obstetric": "41d1656ceaecc92f131639919169045c66ad0392273ec0ac74c7633cba0d6221",
+      "Ultrasound-in-Obstet-Gyne-2025-De-Robertis-ISUOG-Practice-Guidelines-pointofcare-ultrasound-in-obstetrics-and": "2744165b4ea681e18ad1119f3f2186caa564e42f2afe6f6bb0a0273ff8b78239",
+      "Updated-ISUOG-Practice-Guidelines-performance-of-fetal-magnetic-resonance-1": "316c3bd1f090dbbd16c5d644af666aac67af2d03ea634f515a9b4aeb216fdf34"
+    },
+    "family_review_sha256": "derive SHA256 of source-family-review.json in the required new directory",
+    "rule": "After zero-API prerequisites pass, metadata={dir,version,files:{each fixed name: SHA256(actual bytes)},source_text_sha256:exact published map,family_review_sha256:derived digest}. Final runtime spec is an exact deep copy of immutable_spec with only this metadata field added. No other fields or behavioral values may be changed. Save final-spec.json and its SHA256 before building a fresh acceptance record; expected_spec must be independently reconstructed from this release plus actual fixed-directory sidecar bytes.",
+    "allowed_binding_changes": [
+      "only mechanically derived metadata.files and family_review_sha256",
+      "fresh code fingerprint and local report binding in acceptance record, not behavior changes in spec"
+    ]
+  },
+  "preflight_dir": "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1",
+  "final_spec_path": "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/final-spec.json",
+  "acceptance_path": "benchmark/results/pace_research/metering/acceptance-pace-eval03-20261030-v1.json",
+  "runtime_dir": "benchmark/results/pace_research/eval/pace-eval03-20261030-v1",
+  "task_path": "docs/2026-10-30/pace-eval-03-task.md",
+  "analysis_protocol_sha256": "d0b0726d3449472b884888654c3f1a48ed5fb0d68c9a4df340e78217f468e9bb",
+  "review_evidence_sha256": "afced5a7798a2f24f8216f1d37d1e46742d29558c578e7af1bc25cc95cf0a61a",
+  "external_model_requests_by_reviewer": 0,
+  "embedding_requests_by_reviewer": 0,
+  "production_acceptance_created": false,
+  "production_ledger_created": false
+}

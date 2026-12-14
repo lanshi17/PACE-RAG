@@ -1,0 +1,105 @@
+{
+  "artifact": "pace-frontier-gate-holdout-current-v1",
+  "status": "completed_local_offline",
+  "external_requests": 0,
+  "question": "Does a CRAG-style agreement threshold produce a stable enough offline retrieval signal to change the current PACE production path?",
+  "fixed_policy": "RRF(k=60) and candidate_limit=8 remain unchanged; this is a post-hoc diagnostic only.",
+  "development_sweep": {
+    "artifact_path": "docs/2026-12-02/pace-frontier-gate-sweep-current-v1.json",
+    "sha256": "484adadf53359d0f0de2e17ba3ccae8bf3d8b30afd5d1d4d617b18794ca78cc9",
+    "question_count": 50,
+    "policies": [
+      {
+        "threshold": 0.1,
+        "triggered": 8,
+        "corrective": 8,
+        "mean_delta_corrective": 0.0278,
+        "paired": {
+          "mean_delta": 0.0278,
+          "wins_ties_losses": [
+            1,
+            7,
+            0
+          ],
+          "paired_bootstrap_95_ci": [
+            0.0,
+            0.0833
+          ],
+          "superiority_supported": false
+        }
+      },
+      {
+        "threshold": 0.15,
+        "triggered": 18,
+        "corrective": 17,
+        "mean_delta_corrective": 0.0257,
+        "paired": {
+          "mean_delta": 0.0257,
+          "wins_ties_losses": [
+            6,
+            10,
+            1
+          ],
+          "paired_bootstrap_95_ci": [
+            0.0026,
+            0.0567
+          ],
+          "superiority_supported": true
+        }
+      },
+      {
+        "threshold": 0.2,
+        "triggered": 18,
+        "corrective": 17,
+        "mean_delta_corrective": 0.0257,
+        "paired": {
+          "mean_delta": 0.0257,
+          "wins_ties_losses": [
+            6,
+            10,
+            1
+          ],
+          "paired_bootstrap_95_ci": [
+            0.0026,
+            0.0567
+          ],
+          "superiority_supported": true
+        }
+      }
+    ],
+    "threshold_015_interpretation": "Development lexical proxy favored threshold 0.15 on 17 corrective cases, but this was not treated as production evidence."
+  },
+  "pre_holdout": {
+    "artifact_path": "docs/2026-12-02/pace-frontier-holdout-current-v1.json",
+    "sha256": "3a685998f672d961b4505d045d63fc01b4c7262ae8ddc20ea46b86de27b8f560",
+    "fixed_threshold": 0.15,
+    "summary": {
+      "questions": 12,
+      "triggered": 9,
+      "mean_baseline_overlap": 0.6377,
+      "mean_selected_overlap": 0.6375,
+      "mean_delta": -0.0003,
+      "triggered_delta": -0.0004,
+      "mean_gold_source_recall": 0.7083
+    },
+    "interpretation": "The fixed 0.15 policy reduced lexical overlap slightly on the 12-question PRE holdout, including the triggered subset; no stable improvement was demonstrated."
+  },
+  "decision": {
+    "adopt_threshold_gate": false,
+    "retain_candidate_limit": 8,
+    "retain_rrf_k": 60,
+    "retain_production_path": "PACE retrieval/verification plus mandatory ReMe context processing",
+    "reason": "Development proxy gain did not replicate on fixed holdout; no answer-level or semantic evidence authorizes a production change."
+  },
+  "source_sha256": {
+    "benchmark/pace_research/frontier_gate_sweep.py": "13232fec8512b489d8fea40b319abea9ae985dc9c77cc56cd0d9b40976d23874",
+    "benchmark/pace_research/frontier_holdout.py": "4133e36eb9f9ee992515e0d01f1e89a06c277cb4f1f3fadb94112d2da7f5cee9",
+    "tests/test_frontier_gate_sweep.py": "47a393094ca2b763810d4427dcbccd52add270dcceb0386962b5254043c0ce2e",
+    "tests/test_frontier_holdout.py": "73ac0a2259766a9e559be6653fc45922c20cdcb9d16025523edc4dea47c14db5"
+  },
+  "limitations": [
+    "All metrics are lexical/source proxies, not semantic entailment, answer quality, safety or clinical outcomes.",
+    "PRE holdout is an adversarial development probe, not an independent clinical benchmark.",
+    "No production retrieval or RRF behavior was changed."
+  ]
+}

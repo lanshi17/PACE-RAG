@@ -1,0 +1,17 @@
+{
+  "artifact": "pace-history-qa-serialization-audit",
+  "status": "completed_local_static_audit",
+  "external_requests": 0,
+  "finding": "HistoryQaResult.as_dict serializes exact generated messages, search response, answer and PACE gate; compaction and recovery metadata remain represented in the serialized messages and search trace/budget.",
+  "validation": {
+    "static_index_before_update": {
+      "indexed": 66,
+      "mismatches": 0
+    },
+    "qa_module_compile": "passed",
+    "focused_tests": "passed previously"
+  },
+  "limitations": [
+    "The serialized result does not include raw ReMe decision-model usage; host-level ReMe response metadata is intentionally not exposed by the current result contract."
+  ]
+}

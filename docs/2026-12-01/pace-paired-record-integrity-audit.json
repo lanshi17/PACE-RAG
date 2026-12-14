@@ -1,0 +1,27 @@
+{
+  "artifact": "pace-paired-record-integrity-audit",
+  "status": "completed_local_offline_audit",
+  "external_requests": 0,
+  "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+  "counts": {
+    "files": 161,
+    "audited": 155,
+    "unavailable_or_incompatible": 6
+  },
+  "examples": {
+    "unavailable_or_incompatible": [
+      "benchmark/results/pace_research/paired_framework/20261114-gpt41mini-judge-retry-v1/paired-results.json",
+      "benchmark/results/pace_research/paired_framework/20261117-reme-plus-gpt41mini-gpt5-quote-v2-full50-cont7/paired-results.json",
+      "benchmark/results/pace_research/paired_framework/20261117-reme-plus-gpt41mini-gpt5-quote-v2-full50-cont8/paired-results.json",
+      "benchmark/results/pace_research/paired_framework/20261117-reme-plus-gpt41mini-gpt5-quote-v2-full50-cont9/paired-results.json",
+      "benchmark/results/pace_research/paired_framework/20261117-reme-plus-gpt5-quote-cont11/paired-results.json",
+      "benchmark/results/pace_research/paired_framework/20261124-v22-rewrite-stage-formal/paired-results.json"
+    ]
+  },
+  "limitations": [
+    "Saved protocol is used as the question-ID reference; it is not independently authenticated.",
+    "Checks compare saved records and summaries; they do not establish Judge correctness, clinical safety, or experimental superiority.",
+    "Incompatible or unavailable records are excluded from audited counts, not treated as passes."
+  ],
+  "audit_source_sha256": "68e7c9a7771827606d2a480d5333db1b0d77ee9b827767b8fbeaa2618e94ebcb"
+}

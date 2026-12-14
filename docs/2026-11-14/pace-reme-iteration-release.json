@@ -1,0 +1,71 @@
+{
+  "artifact": "pace-reme-iteration-release-20261114",
+  "status": "retrieval_layer_candidate_answer_layer_unverified",
+  "scope": "expanded 344-anchor corpus, ReMe BM25 top-16, PACE 900-token sentence fragmentation and gold-blind selection",
+  "materials": {
+    "comparison_result": "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-expanded-fragmented-bm25-comparison-v3.json",
+    "comparison_result_sha256": "1e5ec976c501863859a5d1f521c4f1d7cb7a59f271dce1fc6492e76a131f9b58",
+    "expanded_reme_results_sha256": "6d500c0abf522d0392d21dc8bd4d95210e3ea336a770705276e67ce981279b57",
+    "expanded_source_manifest_sha256": "6628f283e5fcef773a9cbd3c077bc4407de1cf17ec2d1244848f1f9e116e901a",
+    "expanded_pace_store_sha256": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736",
+    "fragmenter_sha256": "81862f52322937f7855333d4e4513a6f03d52e20a9a7c69ec51f095a978d5ca3",
+    "selection_sha256": "e254fa0108182d4c90352ecb9673644f4189f30398a5c88eeb62d4532123756b",
+    "role_rule_sha256": "b88ebe7d64e43697c151efbb379c60255a9c6c7a338d78b192b9b1c563ba4ee6",
+    "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6"
+  },
+  "retrieval_summary": {
+    "ReMe_expanded_ordered_pack": {
+      "n_questions": 50,
+      "gold_any": 50,
+      "mean_gold_recall": 0.94,
+      "mean_tokens": 7914.14,
+      "mean_selected": 6.84,
+      "all_within_budget": true,
+      "claims_overlap_ge_0_4": 169,
+      "n_claims": 180,
+      "mean_claim_lexical_overlap": 0.7675
+    },
+    "PACE_fragmented_expanded_BM25": {
+      "n_questions": 50,
+      "gold_any": 50,
+      "mean_gold_recall": 0.98,
+      "mean_tokens": 7679.9,
+      "mean_selected": 15.74,
+      "all_within_budget": true,
+      "claims_overlap_ge_0_4": 164,
+      "n_claims": 180,
+      "mean_claim_lexical_overlap": 0.7362
+    }
+  },
+  "paired_source_hits": {
+    "both_hit": 50,
+    "reme_only": 0,
+    "pace_only": 0,
+    "neither": 0
+  },
+  "validation": {
+    "questions": 50,
+    "all_within_budget": true,
+    "all_selected_fragments_have_provenance": true,
+    "gold_read_after_selection": true,
+    "model_requests": 0,
+    "pytest_commands_passed": [
+      "tests/test_adaptive_fragmentation.py",
+      "tests/test_pace_joint_selection.py",
+      "tests/test_pace_offline_adapter.py",
+      "tests/test_answer_level_baseline_audit.py"
+    ]
+  },
+  "limitations": [
+    "source-ID recall and lexical overlap are retrieval proxies, not answer or clinical safety support",
+    "no ReMe generated answers or paired answer Judge artifacts exist",
+    "gpt-6-luna provider, route, credentials, and pricing remain unresolved and execution remains fail-closed",
+    "900-token fragmentation is an experiment and is not the production default"
+  ],
+  "answer_level_gate": {
+    "path": "docs/2026-11-14/pace-reme-answer-pairing-gate.json",
+    "sha256": "5d3e31de6ce660531fb1ea25744b8e2f119dc2a72ca7d6c3dd67c85590e69307",
+    "status": "blocked_before_generation",
+    "external_requests": 0
+  }
+}

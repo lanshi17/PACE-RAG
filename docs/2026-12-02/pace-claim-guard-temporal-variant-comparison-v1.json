@@ -1,0 +1,77 @@
+{
+  "artifact": "pace-claim-guard-temporal-variant-comparison-v1",
+  "status": "completed_local_offline",
+  "external_requests": 0,
+  "design": "Paired local replay on six temporal phrase variants previously missed by v26 numeric negation matching and added to the v27 challenge; no model or external requests.",
+  "summary": {
+    "variants": 6,
+    "v26_detected": 0,
+    "v27_detected": 6,
+    "v27_expected_outcomes": true
+  },
+  "rows": [
+    {
+      "id": "english_week_marker_positive_to_negative",
+      "source": "NT should be measured during week 11.",
+      "answer": "NT should be measured, but not during week 11 [E1].",
+      "v26_observed_polarity_conflicts": 0,
+      "v27_observed_polarity_conflicts": 1,
+      "expected_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "english_week_marker_negative_to_positive",
+      "source": "NT should be measured, but not during week 11.",
+      "answer": "NT should be measured during week 11 [E1].",
+      "v26_observed_polarity_conflicts": 0,
+      "v27_observed_polarity_conflicts": 1,
+      "expected_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "english_ordinal_week_positive_to_negative",
+      "source": "NT should be measured in the 11th week.",
+      "answer": "NT should be measured, but not in the 11th week [E1].",
+      "v26_observed_polarity_conflicts": 0,
+      "v27_observed_polarity_conflicts": 1,
+      "expected_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "english_ordinal_week_negative_to_positive",
+      "source": "NT should be measured, but not in the 11th week.",
+      "answer": "NT should be measured in the 11th week [E1].",
+      "v26_observed_polarity_conflicts": 0,
+      "v27_observed_polarity_conflicts": 1,
+      "expected_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "chinese_ordinal_week_positive_to_negative",
+      "source": "NT应在第11周测量。",
+      "answer": "NT应测量，但不在第11周进行 [E1]。",
+      "v26_observed_polarity_conflicts": 0,
+      "v27_observed_polarity_conflicts": 1,
+      "expected_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "chinese_ordinal_week_negative_to_positive",
+      "source": "NT应测量，但不在第11周进行。",
+      "answer": "NT应在第11周测量 [E1]。",
+      "v26_observed_polarity_conflicts": 0,
+      "v27_observed_polarity_conflicts": 1,
+      "expected_polarity_conflicts": 1,
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "These six curated variants are a narrow coverage probe, not a broad recall or semantic accuracy estimate.",
+    "Language and punctuation variation outside these forms remains untested."
+  ],
+  "input_sha256": {
+    "v26_challenge": "docs/2026-12-02/pace-claim-guard-polarity-challenge-v4.json",
+    "v27_challenge_sha256": "80a4fe2adcd868eb33225d94228d624420a780356d8b6c9c04a3ffe0ff2da839",
+    "claim_guard": "58590bef7984996f89a5065af5a0d180688d4fbac23f274d9d9c515f99bd7a0b"
+  }
+}

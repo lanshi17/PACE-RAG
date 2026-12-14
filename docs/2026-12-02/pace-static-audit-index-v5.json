@@ -1,0 +1,31 @@
+{
+  "artifact": "pace-static-audit-index-v5",
+  "parent_index": {
+    "path": "docs/2026-12-02/pace-static-audit-index-v4.json",
+    "sha256": "d6b1d6b9b43ed94f9cdec8e1cc4d7e3fc755e348e5aa9be5b08f225146fe1e82"
+  },
+  "scope": "manifest snapshot validation",
+  "artifacts": [
+    {
+      "path": "benchmark/pace_research/eval05_preflight.py",
+      "sha256": "07b2fa287e325975144117afba5a6d6291366a27f1f812f9b461429c12741acc"
+    },
+    {
+      "path": "benchmark/pace_research/rebind_preflight_inputs.py",
+      "sha256": "80638c987a0c56b2b5ea6b3ab050fc10583fffe5afb7cc0506f33bad987e9a22"
+    },
+    {
+      "path": "tests/test_pace_eval05_preflight.py",
+      "sha256": "fcecae1fa438a27336e9f01cc81cea4cfd26195328c4d9c6ef63bbf839867937"
+    },
+    {
+      "path": "tests/test_rebind_preflight_inputs.py",
+      "sha256": "e025c74450316be8e5ffc1a6dd8c9c340cb92c627d36d461a18b438ab522d442"
+    },
+    {
+      "path": "docs/2026-12-02/pace-eval05-manifest-snapshot-validation.json",
+      "sha256": "61c80ca3ecf375e173a7a544f0143428b1884f5fa286b7f4ebc479dc765ea393"
+    }
+  ],
+  "external_requests": 0
+}

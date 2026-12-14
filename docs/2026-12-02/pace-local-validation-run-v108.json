@@ -1,0 +1,39 @@
+{
+  "artifact": "pace-local-validation-run",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "commands": [
+    {
+      "command": "uv run pytest -q tests/test_current_experiment_audit.py tests/test_current_goal_binding.py tests/test_goal_audit_evidence_hashes.py tests/test_current_state_references.py tests/test_rebuild_current_experiment.py tests/test_experiment_protocol_audit.py tests/test_experiment_protocol_mutation_audit.py tests/test_experiment_readiness_summary.py tests/test_experiment_frontier_registry.py tests/test_reme_sdk_runtime_probe.py tests/test_partial_metric_frontier.py tests/test_experiment_execution_gate.py tests/test_holdout_registration_preflight.py tests/test_eval05_current_source_manifest.py tests/test_eval05_supplement.py",
+      "returncode": 0,
+      "stdout_sha256": "075ca72bd3c733566e8b37c84bfcdb26ebaad93cb7e0a15d42d96d3ed9f0e0b4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "duration_seconds": 1.554812
+    },
+    {
+      "command": "uv run ruff check benchmark/pace_research/experiment_protocol_audit.py benchmark/pace_research/experiment_protocol_mutation_audit.py benchmark/pace_research/experiment_readiness_summary.py benchmark/pace_research/experiment_frontier_registry.py benchmark/pace_research/reme_sdk_runtime_probe.py benchmark/pace_research/partial_metric_frontier.py benchmark/pace_research/experiment_execution_gate.py benchmark/pace_research/holdout_registration_preflight.py benchmark/pace_research/current_experiment_audit.py benchmark/pace_research/rebuild_current_experiment.py tests/test_experiment_protocol_audit.py tests/test_experiment_protocol_mutation_audit.py tests/test_experiment_readiness_summary.py tests/test_experiment_frontier_registry.py tests/test_reme_sdk_runtime_probe.py tests/test_partial_metric_frontier.py tests/test_experiment_execution_gate.py tests/test_holdout_registration_preflight.py tests/test_current_experiment_audit.py tests/test_rebuild_current_experiment.py tests/test_goal_audit_evidence_hashes.py",
+      "returncode": 0,
+      "stdout_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "duration_seconds": 0.042858
+    },
+    {
+      "command": "uv run python -m compileall -q benchmark/pace_research/experiment_protocol_audit.py benchmark/pace_research/experiment_protocol_mutation_audit.py benchmark/pace_research/experiment_readiness_summary.py benchmark/pace_research/experiment_frontier_registry.py benchmark/pace_research/reme_sdk_runtime_probe.py benchmark/pace_research/partial_metric_frontier.py benchmark/pace_research/experiment_execution_gate.py benchmark/pace_research/holdout_registration_preflight.py benchmark/pace_research/current_experiment_audit.py benchmark/pace_research/rebuild_current_experiment.py reme_pace_adapter prenatal_rag",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "duration_seconds": 0.057822
+    },
+    {
+      "command": "uv run pytest -q tests/test_reme_runtime_label_probe.py tests/test_reme_qa_runtime_contract_probe.py tests/test_reme_fail_closed_probe.py tests/test_reme_compaction_fail_closed_probe.py tests/test_reme_dropped_citation_probe.py tests/test_reme_http_roundtrip_probe.py tests/test_reme_http_comparison_gate_probe.py tests/test_reme_context_binding_audit.py tests/test_reme_endpoint_reserve_current_preflight.py tests/test_reme_endpoint_reserve_posthoc_audit.py tests/test_bm25_vector_rrf_contract.py tests/test_service_boundary.py tests/test_application_workflow.py tests/test_claim_guard.py tests/test_publication_gate_matrix.py tests/test_version_mixed_comparison_probe.py",
+      "returncode": 0,
+      "stdout_sha256": "de0615cf37b5c81f3262e96c1af6d39e3e1ed022fb623f364a1d3c083a4e551f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "duration_seconds": 0.778673
+    }
+  ],
+  "command_count": 4,
+  "completed_count": 4,
+  "duration_seconds": 2.435255,
+  "policy": "Only approved local uv run commands are executed; no network/model client is invoked."
+}

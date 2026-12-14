@@ -1,0 +1,42 @@
+{
+  "answer": "根据证据片段，孕中期扫描中所见需第三孕期随访的胎盘异常包括：\n\n1. 低置前置胎盘（low anterior placenta or placenta previa）：  \n   - 有子宫手术史且胎盘位置低置或存在前置胎盘者，存在胎盘植入谱系（placenta accreta spectrum, PAS）疾病风险，应在孕中期扫描时重点检查是否有以下表现以提示PAS：  \n     - 胎盘下方缺少低回声的子宫肌层线；  \n     - 胎盘内大且不规则的血窦；  \n     - 子宫浆膜与膀胱之间高回声线中断；  \n     - 胎盘下方肌层厚度减少（小于1 mm）；  \n     - 胎盘突出形变。  \n   孕中期扫描中若怀疑胎盘植入，应进一步详细评估。孕中期发现低置胎盘或前置胎盘者，建议第三孕期随访确认胎盘位置。 [E1][E2][E3]\n\n2. 胎盘边缘距宫颈内口距离≤15 mm（transvaginal测量）：  \n   - 此情况推荐于第三孕期复查以观察胎盘“迁移”及确认胎盘位置。 [E2]\n\n3. 具有胎膜内胎儿血管（vasa previa）风险因素者（例如双胎、辅助生殖怀孕、低置胎盘、双叶胎盘、胎盘副叶、伞绒状脐带插入等），建议孕中期进行经阴道彩色多普勒靶向检查以排除vasa previa；如果发现vasa previa，也需要第三孕期随访管理。 [E1]\n\n4. 有前次剖宫产或子宫手术（如肌瘤切除、刮宫）且伴有前置胎盘者，因PAS风险升高，需孕中期评估胎盘位置，孕三期需进行复查。 [E3]\n\n总结：  \n- 孕中期扫描发现低置胎盘或前置胎盘（胎盘边缘距内口≤15 mm），建议第三孕期复查胎盘位置。  \n- 针对有PAS风险因素（低置胎盘合并子宫手术史）的孕妇，应注意胎盘植入征象并安排孕三期详细评估。  \n- 孕中期发现胎膜内胎儿血管异常或vasa previa高危因素者，应做靶向评估并孕三期随访。  \n\n以上内容均来自ISUOG 2022年孕中期超声指南及2024年第三孕期超声指南，含相应推荐层级及良好临床实践点 [E1][E2][E3]。其他胎盘异常如血肿、囊肿、胎盘肿瘤等未明确提及需第三孕期复查，当前证据不足。",
+  "context_count": 10,
+  "score": {
+    "scores": {
+      "faithfulness": 0.8,
+      "answer_relevance": 0.8,
+      "completeness": 1.0,
+      "answer_correctness": 0.85
+    },
+    "rationale": "答案准确包含了金标准要求的三点，并由检索到的ISUOG指南原文直接支持，但额外扩展到PAS和vasa previa第三孕期随访，有少量超出或与上下文不完全一致之处，故忠实度与正确性略低于满分。整体与问题高度相关且信息完整。",
+    "claim_assessments": [
+      {
+        "must_have_index": 1,
+        "verdict": "expressed_supported",
+        "reason": "答案明确写出“胎盘边缘距宫颈内口距离≤15 mm…推荐于第三孕期复查”，与E2中“≤15 mm…follow-up…in the third trimester is recommended”完全一致且有直接证据支持。"
+      },
+      {
+        "must_have_index": 2,
+        "verdict": "expressed_supported",
+        "reason": "答案总结中提到“孕中期扫描发现低置胎盘或前置胎盘…建议第三孕期复查胎盘位置”，低置/前置胎盘即胎盘边缘达到或覆盖内口；E2明确指出“lower placental edge reaches or overlaps the internal os…a follow-up…in the third trimester is recommended”，表达与证据一致。"
+      },
+      {
+        "must_have_index": 3,
+        "verdict": "expressed_supported",
+        "reason": "答案提到第三孕期复查是为了观察胎盘“迁移”并确认位置，且引用E1/E2；E2原文说明低位胎盘的“migration”常见，绝大多数病例第三孕期随访可证实胎盘位置正常，与“多数低置胎盘后期会迁移”的含义完全吻合并有直接支持。"
+      }
+    ],
+    "claim_assessment_summary": {
+      "n_must_have": 3,
+      "verdict_counts": {
+        "expressed_supported": 3,
+        "expressed_unsupported": 0,
+        "not_expressed": 0,
+        "wording_difference": 0,
+        "evidence_insufficient": 0,
+        "cannot_determine": 0
+      },
+      "expressed_supported_rate": 1.0
+    }
+  }
+}

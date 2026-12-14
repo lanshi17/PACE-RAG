@@ -1,0 +1,43 @@
+{
+  "artifact": "pace-claim-binding-entrypoint-audit",
+  "status": "completed_static_audit",
+  "external_requests": 0,
+  "entries": [
+    {
+      "entrypoint": "prenatal_rag.service.verify.verify",
+      "binding": "explicit_item_index",
+      "purpose": "production PACE package; ReMe reorder preserves citation index",
+      "source": "prenatal_rag.service.verify -> audit_indexed_answer_claim_binding"
+    },
+    {
+      "entrypoint": "benchmark.pace_research.paired_framework_run",
+      "binding": "rendered_sequence_position",
+      "purpose": "historical paired contexts; labels follow rendered order",
+      "source": "audit_answer_claim_binding"
+    },
+    {
+      "entrypoint": "benchmark.pace_research.frontier_answer_audit",
+      "binding": "rendered_sequence_position",
+      "purpose": "frozen frontier contexts; legacy renderer compatibility",
+      "source": "audit_answer_claim_binding"
+    },
+    {
+      "entrypoint": "benchmark.pace_research.claim_guard_audit",
+      "binding": "rendered_sequence_position",
+      "purpose": "historical paired-results audit",
+      "source": "audit_answer_claim_binding"
+    }
+  ],
+  "invariants": [
+    "Production PACE verify validates explicit indices are unique positive integers before indexed claim binding.",
+    "Historical offline audits are not evidence of production citation mapping unless their renderer contract is separately bound.",
+    "No model request, gold read, or result mutation was performed."
+  ],
+  "source_sha256": {
+    "prenatal_rag/postcheck/claim_guard.py": "e1988a2a6abf14f45eefa7efa5fc75aec1def7724aa62d9c36dc84ab70c9431b",
+    "prenatal_rag/service/verify.py": "2b9a4cbfdb3fe5dc1bd22594a609786e2720e3b42f588a26ffff041b21c4e1ad",
+    "benchmark/pace_research/paired_framework_run.py": "480c130212e69b66650ca3228fbbf92113972efe74270cd286537ad5480d41ce",
+    "benchmark/pace_research/frontier_answer_audit.py": "ebc51cfdd9a4d99082ba468fb1857b57c708c5d6cfb67384ec8d84df0fc1fee7",
+    "benchmark/pace_research/claim_guard_audit.py": "115517fd88ac7af583635a3822a30406cb954951a39bfadd25b6fe246e87e2c2"
+  }
+}

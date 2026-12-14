@@ -1,0 +1,45 @@
+{
+  "artifact": "pace-static-parse-audit",
+  "status": "completed_static_parse",
+  "external_requests": 0,
+  "rows": [
+    {
+      "path": "prenatal_rag/application/answer.py",
+      "sha256": "3d5303ca6fbcec57c206ac33888dfa923c116bdaffa8acfe57404a16193a67c2",
+      "status": "parsed"
+    },
+    {
+      "path": "prenatal_rag/application/__init__.py",
+      "sha256": "7a7cd1fe496d286521c9bdc30e5f0d086aaae49f566618ae8bc52b6ca57622d5",
+      "status": "parsed"
+    },
+    {
+      "path": "prenatal_rag/postcheck/claim_guard.py",
+      "sha256": "e1988a2a6abf14f45eefa7efa5fc75aec1def7724aa62d9c36dc84ab70c9431b",
+      "status": "parsed"
+    },
+    {
+      "path": "prenatal_rag/postcheck/__init__.py",
+      "sha256": "b6ccfd0fc94cfad239de60ff96207c0227b074b869ba37b780e89888009ef445",
+      "status": "parsed"
+    },
+    {
+      "path": "prenatal_rag/service/verify.py",
+      "sha256": "2b9a4cbfdb3fe5dc1bd22594a609786e2720e3b42f588a26ffff041b21c4e1ad",
+      "status": "parsed"
+    },
+    {
+      "path": "reme_pace_adapter/qa.py",
+      "sha256": "0d3091d8d65c6095965f7f743b8a732f9b4db768a814e5a607b616a9bbd3c11d",
+      "status": "parsed"
+    },
+    {
+      "path": "reme_pace_adapter/__init__.py",
+      "sha256": "746efd3879b27c7087e48390befb7cf9c2409110c1701e014cbe227b0cfc745d",
+      "status": "parsed"
+    }
+  ],
+  "limitations": [
+    "AST parsing does not execute imports, type checking, tests, or runtime behavior."
+  ]
+}

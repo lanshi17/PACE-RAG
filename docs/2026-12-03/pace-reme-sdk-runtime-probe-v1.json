@@ -1,0 +1,20 @@
+{
+  "artifact": "pace-reme-sdk-runtime-probe-v1",
+  "status": "blocked_local_offline",
+  "external_requests": 0,
+  "declared_requirement": "reme-ai[decision]==0.4.2.3",
+  "installed_distribution_version": null,
+  "module_importable": false,
+  "real_reme_integration_executable": false,
+  "reason": "reme_sdk_missing_from_local_environment",
+  "offline_cache": {
+    "anthropic_2_16_0_candidate_present": true,
+    "dependency_resolution_complete": false,
+    "blocker": "cached_dependency_not_installable_offline"
+  },
+  "policy": "Read-only metadata/import probe; no installation, provider, model, or network call.",
+  "limitations": [
+    "A passed import probe would establish availability only, not semantic quality or production readiness.",
+    "The current blocked result must not be replaced by a local stub result."
+  ]
+}

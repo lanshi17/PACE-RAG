@@ -1,0 +1,39 @@
+{
+  "artifact": "pace-nonbaseline-regression-venv",
+  "status": "completed_local_offline_regression_with_historical_freeze_drift",
+  "external_requests": 0,
+  "runtime_environment": "repository .venv; no package installation and no network access",
+  "scope": "Full non-baseline pytest collection and focused contract regression after Judge input binding hardening.",
+  "full_nonbaseline": {
+    "command": "./.venv/bin/pytest -q --ignore=tests/baseline",
+    "tests_collected": 1638,
+    "failures": 4,
+    "setup_errors": 13,
+    "non_failure_tests": 1621,
+    "error_groups": {
+      "tests/test_pace_diag_02b.py": "13 setup errors; diagnostic runner returned {\"status\":\"failed\",\"writes\":0,\"problems\":[]}"
+    },
+    "failure_groups": {
+      "tests/test_pace_eval05_preflight.py": "2 failures caused by frozen runtime/source hashes no longer matching the current working tree",
+      "tests/test_pace_eval05_preflight_r4.py": "2 failures; r4 frozen input hash mismatch against current source"
+    },
+    "historical_snapshot_policy": "Historical frozen artifacts were not rewritten or force-updated."
+  },
+  "focused_contract_regression": {
+    "command": ".venv/bin/pytest -q tests/test_paired_framework_run.py tests/test_reme_plus_promotion_gate.py tests/test_judge_binding.py tests/test_bm25_vector_rrf_contract.py tests/test_history_archive.py tests/test_reme_qa_contract.py",
+    "tests_collected": 103,
+    "tests_passed": 103,
+    "external_requests": 0
+  },
+  "integrity_checks": {
+    "py_compile": "passed",
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "historical_static_index": "69/69 hashes matched"
+  },
+  "interpretation": [
+    "The current Judge binding and RRF/runner contracts pass the focused offline suite.",
+    "The remaining full-suite failures are frozen-snapshot drift already present in the working tree, not a newly observed failure of the binding contract.",
+    "Formal promotion remains ineligible until a separately authorized rerun produces fresh, independently bound artifacts."
+  ]
+}

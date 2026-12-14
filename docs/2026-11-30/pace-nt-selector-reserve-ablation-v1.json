@@ -1,0 +1,177 @@
+{
+  "artifact": "pace-nt-selector-reserve-ablation",
+  "status": "completed_no_requests",
+  "external_requests": 0,
+  "selector_code_sha256": "b01113f62d90a50b86735b2fc5a24ea3aa618360f0a534b13392a087f0f4470d",
+  "source_ablation_sha256": "b794e6fea7b38c8380f1bb4cdfef46c689b0719034b82bf664c891d16c9fc953",
+  "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+  "evidence_store_sha256": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736",
+  "question_id": "PU-L2-019",
+  "target_anchor_id": 542,
+  "facet": "increased nuchal translucency 3.5 mm fetal echocardiography indication cardiac evaluation referral",
+  "retrieval_pool": [
+    558,
+    399,
+    404,
+    401,
+    228,
+    407,
+    403,
+    426,
+    398,
+    365,
+    542
+  ],
+  "original_reserve_ids": [
+    407,
+    403,
+    426
+  ],
+  "arms": {
+    "original": {
+      "anchor_ids": [
+        407,
+        426,
+        558,
+        228,
+        403
+      ],
+      "macro_claim_overlap": 0.7714,
+      "gold_source_recall": 0.5,
+      "selected_anchor_count": 5,
+      "selected_tokens": 8086,
+      "trace": [
+        {
+          "step": 1,
+          "anchor_id": "407",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 108.945454545,
+          "objective_after": 8.945454545,
+          "tokens": 1733,
+          "used_tokens": 1733,
+          "source_count": 1
+        },
+        {
+          "step": 2,
+          "anchor_id": "426",
+          "source_id": "ISUOG_2005_basic-cardiac-screening",
+          "bucket": "primary_support",
+          "marginal": 2.763636364,
+          "objective_after": 11.709090909,
+          "tokens": 1859,
+          "used_tokens": 3592,
+          "source_count": 1
+        },
+        {
+          "step": 3,
+          "anchor_id": "558",
+          "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+          "bucket": "primary_support",
+          "marginal": 2.4,
+          "objective_after": 14.109090909,
+          "tokens": 1570,
+          "used_tokens": 5162,
+          "source_count": 1
+        },
+        {
+          "step": 4,
+          "anchor_id": "228",
+          "source_id": "ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy",
+          "bucket": "primary_support",
+          "marginal": 2.036363636,
+          "objective_after": 16.145454545,
+          "tokens": 1535,
+          "used_tokens": 6697,
+          "source_count": 1
+        },
+        {
+          "step": 5,
+          "anchor_id": "403",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 1.954545455,
+          "objective_after": 18.1,
+          "tokens": 1389,
+          "used_tokens": 8086,
+          "source_count": 2
+        }
+      ]
+    },
+    "promoted": {
+      "anchor_ids": [
+        542,
+        407,
+        426,
+        558,
+        403
+      ],
+      "macro_claim_overlap": 0.7678,
+      "gold_source_recall": 1.0,
+      "selected_anchor_count": 5,
+      "selected_tokens": 8051,
+      "trace": [
+        {
+          "step": 1,
+          "anchor_id": "542",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023",
+          "bucket": "primary_support",
+          "marginal": 108.945454545,
+          "objective_after": 8.945454545,
+          "tokens": 1500,
+          "used_tokens": 1500,
+          "source_count": 1
+        },
+        {
+          "step": 2,
+          "anchor_id": "407",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 2.854545455,
+          "objective_after": 11.8,
+          "tokens": 1733,
+          "used_tokens": 3233,
+          "source_count": 1
+        },
+        {
+          "step": 3,
+          "anchor_id": "426",
+          "source_id": "ISUOG_2005_basic-cardiac-screening",
+          "bucket": "primary_support",
+          "marginal": 2.672727273,
+          "objective_after": 14.472727273,
+          "tokens": 1859,
+          "used_tokens": 5092,
+          "source_count": 1
+        },
+        {
+          "step": 4,
+          "anchor_id": "558",
+          "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+          "bucket": "primary_support",
+          "marginal": 2.4,
+          "objective_after": 16.872727273,
+          "tokens": 1570,
+          "used_tokens": 6662,
+          "source_count": 1
+        },
+        {
+          "step": 5,
+          "anchor_id": "403",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 1.863636364,
+          "objective_after": 18.736363637,
+          "tokens": 1389,
+          "used_tokens": 8051,
+          "source_count": 2
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "One targeted development question; not a population estimate.",
+    "Promoting the anchor changes rank and reserve bonus together; this estimates the combined selector policy, not their separate effects.",
+    "No generation, Judge, or promotion decision is included."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "batch_id": "pace-live02-20261029-v1",
+  "question_ids": [
+    "PU-L1-001"
+  ],
+  "arms": [
+    "P",
+    "A11",
+    "S_mmr"
+  ],
+  "k": 16,
+  "token_budget": 8192,
+  "max_per_source": 2,
+  "mmr_lambda": 0.7,
+  "repeats": 1,
+  "gen_model": "gpt-5",
+  "judge_model": "gpt-5",
+  "provider": "openai",
+  "api_base": "https://linxi.chat/v1",
+  "endpoints": {
+    "generate": {
+      "method": "POST",
+      "path": "/v1/responses"
+    },
+    "judge": {
+      "method": "POST",
+      "path": "/v1/responses"
+    }
+  },
+  "gen_max_output_tokens": 4096,
+  "judge_max_output_tokens": 4096,
+  "message_overhead_tokens": 16,
+  "planned_requests": 6,
+  "cost_cap_usd": 1.0,
+  "prices": {
+    "input": 1.25,
+    "cached_input": 0.125,
+    "output": 10.0,
+    "tier": "Standard"
+  },
+  "safety_judge": false,
+  "local_fixture": false,
+  "credential_env": {
+    "generate": "RAG_API_KEY",
+    "judge": "RAG_API_KEY"
+  },
+  "selection_config_version": "pace-joint-selection-20261029-v2",
+  "message_overhead_is_estimate": true,
+  "price_source": {
+    "provider": "OpenAI",
+    "api_tier": "Standard",
+    "queried_at": "2026-10-26",
+    "currency": "USD",
+    "unit": "per_million_tokens",
+    "cost_label": "按 OpenAI 官方价折算成本",
+    "upper_bound_label": "按 OpenAI 官方价折算成本（未扣缓存折扣的估算上界）",
+    "models": {
+      "gpt-5-mini": {
+        "input": 0.25,
+        "cached_input": 0.025,
+        "output": 2.0,
+        "url": "https://developers.openai.com/api/docs/models/gpt-5-mini"
+      },
+      "gpt-5": {
+        "input": 1.25,
+        "cached_input": 0.125,
+        "output": 10.0,
+        "url": "https://developers.openai.com/api/docs/models/gpt-5"
+      }
+    },
+    "note": "按 OpenAI 官方 Standard API 标价折算,不代表中转站实际账单。"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "artifact": "pace-reme-wheel-boundary-check",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "checks": [
+    "Built a wheel offline with uv.",
+    "Unpacked it into a temporary directory outside the repository.",
+    "Imported reme_pace_adapter from the unpacked wheel.",
+    "Confirmed run_qa is asynchronous and run_qa_local_experiment is available.",
+    "Confirmed missing ReMe SDK fails closed with ReMeCompactionError."
+  ],
+  "limitations": [
+    "Wheel was unpacked rather than pip-installed because the project venv has no pip module.",
+    "No dependency resolution or fresh environment installation was performed."
+  ],
+  "validation": {
+    "offline_wheel_build": "passed",
+    "outside_repo_import": "passed",
+    "missing_sdk_error": "passed",
+    "git_diff_check": "passed"
+  }
+}

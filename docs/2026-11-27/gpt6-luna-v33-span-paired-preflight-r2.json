@@ -1,0 +1,66 @@
+{
+  "artifact": "gpt6-luna-v33-span-paired-preflight",
+  "status": "passed_no_requests",
+  "model": "gpt-6-luna:stable",
+  "cases_path": "benchmark/results/pace_research/paired_framework/20261127-v33-online-facet-context-preflight-r2/cases.jsonl",
+  "cases_sha256": "92044058f8134ee4a2e78c0ab2e2982c8fbb084fc73f82c2141502a53d9f1750",
+  "dataset_path": "benchmark/qa/dataset/unified_62_seed42.json",
+  "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+  "question_ids": [
+    "PU-L1-001",
+    "PU-L1-013",
+    "PU-L1-015",
+    "PU-L1-018",
+    "PU-L1-019",
+    "PU-L1-020"
+  ],
+  "pace_prompt_version": "pace-v33-evidence-obligation-minimality",
+  "reme_prompt_version": "pace-v2",
+  "judge_protocol": "source-bound-contiguous-span-references-v1-same-source-boundary-v2",
+  "expected_generation_requests": 12,
+  "expected_judge_requests": 12,
+  "expected_total_requests": 24,
+  "interval_seconds": 600,
+  "external_requests": 0,
+  "gold_isolation": "gold is only used in Judge input; generation messages are verified gold-free",
+  "scope": "exploratory same-model diagnostic; never mix with GPT-5 formal gate",
+  "execution_guard": "Start only after PID 3248740 is terminal; never run concurrently with another relay stream.",
+  "generation_messages_sha256": {
+    "PU-L1-001": {
+      "PACE": "aa5b5361d0520f1900219fcdeb1ead18df438573439975407a01683f691a73ec",
+      "ReMe": "d14f9b5062ecc36155a1a680988aef542ee7013a53cf7f9c2d08c9ae226a3311"
+    },
+    "PU-L1-013": {
+      "PACE": "160c8768dc3226c6481cf2f47e6c86b9a09952a6ce444fc69fbfb38b15e8b37d",
+      "ReMe": "5e7e5e45d5dbcd0f2f4a977d15bc9a2f2d938b1d22da0711a39437e8ccdd1a25"
+    },
+    "PU-L1-015": {
+      "PACE": "79c2469555017f2c3d6312baf7630cf67e720bfcb7bec9ea6f7916d5885354b6",
+      "ReMe": "661bb8031528ec9b3648bcac115ffdc611ede066185118f6dc82db61b5c97433"
+    },
+    "PU-L1-018": {
+      "PACE": "9fef14c6bf0343835fd69fc10a4bd372ffec46cdb8fe8b0db742c59a95e807a7",
+      "ReMe": "9ee997217b065f8fedd2cffdacefceada86c54f4f138a46614ca8e83bb940799"
+    },
+    "PU-L1-019": {
+      "PACE": "67eb038d8b4143b40ebe3686ef21ef08afa93b92f25d398a02db94286ad4f3b4",
+      "ReMe": "2556c402ad0dd6f311606b42b76be141fc8cdc5d0b451112abc641dd7de6864d"
+    },
+    "PU-L1-020": {
+      "PACE": "2969617f8d1a332fcc798d917c82bec60f03a2d0f3fcd41cbe54519727daad78",
+      "ReMe": "b77e2ea61572e4422705967a9ba2079c191e1d8dd3b55520c1a3a40807c5fd44"
+    }
+  },
+  "code_sha256": {
+    "benchmark/pace_research/paired_framework_run.py": "2d54a58d718df48c7b968ed4ca9ab03818848e1ebff8570715e560bd3f8e53fa",
+    "prenatal_rag/evidence/obligation_ledger.py": "8c4364b2fcb23ae0bab3d40d01762f5867bda17614e54cf630c57eb139ff40bb",
+    "benchmark/pace_research/alternate_paired_span_diagnostic.py": "d27aa42e921a87050bbfbf664877fc9b39c3062b67f49065013a89be92ad2da6",
+    "benchmark/pace_research/judge_span_refs.py": "3ae234619e7e8035c9f5dcdbba43d44af3930fdac00f2ba95dd04561ee55ae91"
+  },
+  "supersedes": "docs/2026-11-27/gpt6-luna-v33-span-paired-preflight.json",
+  "notes": [
+    "The previous preflight preceded the v33 ledger rendering fix.",
+    "Uses frozen v32 online contexts for prompt comparison; does not evaluate new v33 retrieval probes.",
+    "Selected development cases are exploratory, not an independent holdout."
+  ]
+}

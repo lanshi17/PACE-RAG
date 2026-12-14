@@ -1,0 +1,25 @@
+{
+  "artifact": "pace-nonbaseline-full-regression-20261202",
+  "status": "completed_local_validation_with_known_snapshot_failures",
+  "external_requests": 0,
+  "command": "pytest -q --ignore=tests/baseline",
+  "result": "Most non-baseline tests passed; 13 diag02b setup errors and 4 eval05 frozen-preflight failures remained. No new failures appeared in the recently changed runtime, transventricular or head-reserve modules.",
+  "failure_classes": [
+    "diag02b fixture builder returned failed with zero writes and no problems; this is a historical fixture/input state failure.",
+    "eval05 R4 frozen input hashes differ from current working tree, including current source files; frozen artifacts were not rewritten."
+  ],
+  "focused_green": [
+    "tests/test_pace_runtime_ro01.py",
+    "tests/test_transventricular_evidence_context.py",
+    "tests/test_frontier_head_reserve_preflight.py"
+  ],
+  "limitations": [
+    "The full suite cannot be called green until historical diagnostic inputs and frozen hashes are reconciled by an explicit snapshot update.",
+    "Baseline tests were excluded because optional dependencies are absent."
+  ],
+  "validation": {
+    "recent_focused_tests_passed": 15,
+    "ruff_changed_modules": "passed",
+    "git_diff_check": "passed"
+  }
+}

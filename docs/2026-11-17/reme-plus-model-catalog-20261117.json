@@ -1,0 +1,47 @@
+{
+  "artifact": "reme-plus-model-catalog-20261117",
+  "date": "2026-11-17",
+  "status": "catalog_read_only_no_model_requests",
+  "endpoint": "/models",
+  "catalog_count": 61,
+  "registered_compatible_models": [
+    "gpt-4.1-mini",
+    "gpt-4o-mini",
+    "gpt-5",
+    "gpt-5-mini"
+  ],
+  "catalog_models_of_interest": [
+    "gpt-4.1-mini",
+    "gpt-4o-mini",
+    "gpt-5",
+    "gpt-6.1-sol",
+    "gpt-6-sol",
+    "qwen3.5-plus",
+    "qwen-flash",
+    "claude-sonnet-5"
+  ],
+  "current_bound_pair": {
+    "generation": "gpt-4.1-mini",
+    "judge": "gpt-5",
+    "shared_route": true
+  },
+  "selection_policy": {
+    "switch_allowed_only_when": [
+      "model is listed by the gateway",
+      "model has a registered endpoint binding",
+      "official pricing is known or the run is explicitly outside the $10 promotion budget",
+      "the same model/Judge pair can be used for a complete controlled comparison"
+    ],
+    "unpriced_catalog_models_deferred": true
+  },
+  "transport_observation": {
+    "python_tls_probe": "SSL UNEXPECTED_EOF_WHILE_READING",
+    "curl_http11_insecure_probe": "catalog returned successfully",
+    "no_generation_or_judge_request_sent": true
+  },
+  "promotion_status": {
+    "complete_50_question_paired_results": false,
+    "superiority_claim": false,
+    "reason": "remaining conservative project budget and prior sealed failed batches"
+  }
+}

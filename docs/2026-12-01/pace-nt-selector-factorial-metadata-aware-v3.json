@@ -1,0 +1,845 @@
+{
+  "artifact": "pace-nt-selector-factorial-ablation",
+  "status": "completed_no_requests",
+  "external_requests": 0,
+  "experiment_code_sha256": "9798a17c923c91cf2fa16f1453c75bfe13776b03c5f3a31c2a08dba93ef660dc",
+  "selector_ablation_code_sha256": "b0ed1f4e170aea9c5b3ee238f50aaadaaca3075862fb1b9d4b4936189c24c4b7",
+  "retrieval_scoring_code_sha256": "eace39e2288e531d581f77cf490f3ea7dba81ae4d255db0385bdb8e306a1a9d4",
+  "candidate_builder_sha256": "ae181aa2d1d23f5dced8c1beb9913b55aa14569e62d967222f22a6e5d298f9c9",
+  "selector_code_sha256": "e5583482fe81f140fb41d3329836a6daa0326cee54d547ab6f238fcf7e3b9aa8",
+  "rrf_code_sha256": "3fae43afcbaab219907dcbec159629047bb382584710f25f1e134bc106a1ed94",
+  "source_ablation_sha256": "8223c867b33a985ec7403ea006546dbeb2b0a22a40b16758ef21f715548867a3",
+  "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+  "evidence_store_sha256": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736",
+  "metadata_schema_json_sha256": "a64ec6cba084d27c342b13a02ad33a2418318b0748af08fcf08c2d6bb2dafe4d",
+  "metadata_anchor-metadata_jsonl_sha256": "d31aa469c91536c3fde2c032e619bdc913495657ef98a3122a44a68fed0c5b3d",
+  "metadata_relations_jsonl_sha256": "85df337ccf05fa1cee9a00928bf8b5664f2cae9155d815ac692dd23fa233c5d5",
+  "metadata_comparison-config_json_sha256": "861863fe3e4749a96131f823c63c953bdd9526faece6bcba28c9407c417c1969",
+  "question_ids": [
+    "PU-L2-017",
+    "PU-L2-019"
+  ],
+  "target_anchor_id": 542,
+  "source_ablation_path": "docs/2026-12-01/pace-nt-facet-ablation-v3.json",
+  "metadata_enabled": true,
+  "metadata_version": "pace-metadata-20261030-v3",
+  "design": {
+    "type": "2x2 factorial selector-only ablation",
+    "factors": {
+      "rank_cap_enabled": "promote the target to rank K//3+1 only when it is ranked lower",
+      "reserve_protected": "enable facet_reserve bonus for target anchor"
+    },
+    "policies": {
+      "baseline": {
+        "rank_cap_enabled": false,
+        "reserve_protected": false
+      },
+      "rank_cap_only": {
+        "rank_cap_enabled": true,
+        "reserve_protected": false
+      },
+      "reserve_only": {
+        "rank_cap_enabled": false,
+        "reserve_protected": true
+      },
+      "rank_cap_plus_reserve": {
+        "rank_cap_enabled": true,
+        "reserve_protected": true
+      }
+    },
+    "fixed_candidate_pool": true,
+    "gold_read_after_all_selector_arms_frozen": true
+  },
+  "retrieval": {
+    "channels": [
+      "bm25",
+      "vector"
+    ],
+    "fusion": "per-query BM25/vector RRF then query-level RRF",
+    "candidate_limit": 8
+  },
+  "summary": {
+    "baseline": {
+      "macro_claim_overlap": 0.8146,
+      "gold_source_recall": 0.75,
+      "selected_tokens": 7829.0
+    },
+    "rank_cap_only": {
+      "macro_claim_overlap": 0.8237,
+      "gold_source_recall": 1.0,
+      "selected_tokens": 7640.0,
+      "paired_delta_vs_baseline": {
+        "macro_claim_overlap": 0.0091,
+        "gold_source_recall": 0.25,
+        "selected_tokens": -189.0
+      }
+    },
+    "reserve_only": {
+      "macro_claim_overlap": 0.8237,
+      "gold_source_recall": 1.0,
+      "selected_tokens": 7640.0,
+      "paired_delta_vs_baseline": {
+        "macro_claim_overlap": 0.0091,
+        "gold_source_recall": 0.25,
+        "selected_tokens": -189.0
+      }
+    },
+    "rank_cap_plus_reserve": {
+      "macro_claim_overlap": 0.8237,
+      "gold_source_recall": 1.0,
+      "selected_tokens": 7640.0,
+      "paired_delta_vs_baseline": {
+        "macro_claim_overlap": 0.0091,
+        "gold_source_recall": 0.25,
+        "selected_tokens": -189.0
+      }
+    }
+  },
+  "rows": [
+    {
+      "question_id": "PU-L2-017",
+      "candidate_ids": [
+        558,
+        404,
+        405,
+        403,
+        542,
+        579,
+        426,
+        401,
+        424,
+        586
+      ],
+      "baseline_reserve_ids": [
+        579,
+        426
+      ],
+      "target_anchor_rank": {
+        "original": 5,
+        "after_rank_cap": 5
+      },
+      "arms": {
+        "baseline": {
+          "rank_cap_enabled": false,
+          "reserve_protected": false,
+          "anchor_ids": [
+            579,
+            558,
+            404,
+            542,
+            426
+          ],
+          "metrics": {
+            "macro_claim_overlap": 0.8578,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7529
+          },
+          "budget": {
+            "k": 16,
+            "token_budget": 8192,
+            "used_tokens": 7529,
+            "packing_cost_tokens": 7529,
+            "packing_covers_rendered": true,
+            "n_selected": 5,
+            "within_budget": true,
+            "within_k": true,
+            "n_dropped_token_budget": 5,
+            "n_dropped_over_k": 0,
+            "budget_binding": true
+          },
+          "trace": [
+            {
+              "step": 1,
+              "anchor_id": "579",
+              "source_id": "SMFM_consult-57_soft-ultrasound-markers",
+              "bucket": "primary_support",
+              "marginal": 108.9,
+              "objective_after": 8.9,
+              "tokens": 1121,
+              "used_tokens": 1121,
+              "source_count": 1
+            },
+            {
+              "step": 2,
+              "anchor_id": "558",
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "bucket": "primary_support",
+              "marginal": 2.4,
+              "objective_after": 11.3,
+              "tokens": 1570,
+              "used_tokens": 2691,
+              "source_count": 1
+            },
+            {
+              "step": 3,
+              "anchor_id": "404",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 2.3,
+              "objective_after": 13.6,
+              "tokens": 1460,
+              "used_tokens": 4151,
+              "source_count": 1
+            },
+            {
+              "step": 4,
+              "anchor_id": "542",
+              "source_id": "ISUOG-fetal-cardiac-screening-2023",
+              "bucket": "primary_support",
+              "marginal": 2.0,
+              "objective_after": 15.6,
+              "tokens": 1500,
+              "used_tokens": 5651,
+              "source_count": 1
+            },
+            {
+              "step": 5,
+              "anchor_id": "426",
+              "source_id": "ISUOG_2005_basic-cardiac-screening",
+              "bucket": "comparative",
+              "marginal": 1.8,
+              "objective_after": 17.4,
+              "tokens": 1878,
+              "used_tokens": 7529,
+              "source_count": 1
+            }
+          ]
+        },
+        "rank_cap_only": {
+          "rank_cap_enabled": true,
+          "reserve_protected": false,
+          "anchor_ids": [
+            579,
+            558,
+            404,
+            542,
+            426
+          ],
+          "metrics": {
+            "macro_claim_overlap": 0.8578,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7529
+          },
+          "budget": {
+            "k": 16,
+            "token_budget": 8192,
+            "used_tokens": 7529,
+            "packing_cost_tokens": 7529,
+            "packing_covers_rendered": true,
+            "n_selected": 5,
+            "within_budget": true,
+            "within_k": true,
+            "n_dropped_token_budget": 5,
+            "n_dropped_over_k": 0,
+            "budget_binding": true
+          },
+          "trace": [
+            {
+              "step": 1,
+              "anchor_id": "579",
+              "source_id": "SMFM_consult-57_soft-ultrasound-markers",
+              "bucket": "primary_support",
+              "marginal": 108.9,
+              "objective_after": 8.9,
+              "tokens": 1121,
+              "used_tokens": 1121,
+              "source_count": 1
+            },
+            {
+              "step": 2,
+              "anchor_id": "558",
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "bucket": "primary_support",
+              "marginal": 2.4,
+              "objective_after": 11.3,
+              "tokens": 1570,
+              "used_tokens": 2691,
+              "source_count": 1
+            },
+            {
+              "step": 3,
+              "anchor_id": "404",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 2.3,
+              "objective_after": 13.6,
+              "tokens": 1460,
+              "used_tokens": 4151,
+              "source_count": 1
+            },
+            {
+              "step": 4,
+              "anchor_id": "542",
+              "source_id": "ISUOG-fetal-cardiac-screening-2023",
+              "bucket": "primary_support",
+              "marginal": 2.0,
+              "objective_after": 15.6,
+              "tokens": 1500,
+              "used_tokens": 5651,
+              "source_count": 1
+            },
+            {
+              "step": 5,
+              "anchor_id": "426",
+              "source_id": "ISUOG_2005_basic-cardiac-screening",
+              "bucket": "comparative",
+              "marginal": 1.8,
+              "objective_after": 17.4,
+              "tokens": 1878,
+              "used_tokens": 7529,
+              "source_count": 1
+            }
+          ]
+        },
+        "reserve_only": {
+          "rank_cap_enabled": false,
+          "reserve_protected": true,
+          "anchor_ids": [
+            542,
+            579,
+            558,
+            404,
+            426
+          ],
+          "metrics": {
+            "macro_claim_overlap": 0.8578,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7529
+          },
+          "budget": {
+            "k": 16,
+            "token_budget": 8192,
+            "used_tokens": 7529,
+            "packing_cost_tokens": 7529,
+            "packing_covers_rendered": true,
+            "n_selected": 5,
+            "within_budget": true,
+            "within_k": true,
+            "n_dropped_token_budget": 5,
+            "n_dropped_over_k": 0,
+            "budget_binding": true
+          },
+          "trace": [
+            {
+              "step": 1,
+              "anchor_id": "542",
+              "source_id": "ISUOG-fetal-cardiac-screening-2023",
+              "bucket": "primary_support",
+              "marginal": 109.0,
+              "objective_after": 9.0,
+              "tokens": 1500,
+              "used_tokens": 1500,
+              "source_count": 1
+            },
+            {
+              "step": 2,
+              "anchor_id": "579",
+              "source_id": "SMFM_consult-57_soft-ultrasound-markers",
+              "bucket": "primary_support",
+              "marginal": 2.9,
+              "objective_after": 11.9,
+              "tokens": 1121,
+              "used_tokens": 2621,
+              "source_count": 1
+            },
+            {
+              "step": 3,
+              "anchor_id": "558",
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "bucket": "primary_support",
+              "marginal": 2.4,
+              "objective_after": 14.3,
+              "tokens": 1570,
+              "used_tokens": 4191,
+              "source_count": 1
+            },
+            {
+              "step": 4,
+              "anchor_id": "404",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 2.3,
+              "objective_after": 16.6,
+              "tokens": 1460,
+              "used_tokens": 5651,
+              "source_count": 1
+            },
+            {
+              "step": 5,
+              "anchor_id": "426",
+              "source_id": "ISUOG_2005_basic-cardiac-screening",
+              "bucket": "comparative",
+              "marginal": 1.8,
+              "objective_after": 18.4,
+              "tokens": 1878,
+              "used_tokens": 7529,
+              "source_count": 1
+            }
+          ]
+        },
+        "rank_cap_plus_reserve": {
+          "rank_cap_enabled": true,
+          "reserve_protected": true,
+          "anchor_ids": [
+            542,
+            579,
+            558,
+            404,
+            426
+          ],
+          "metrics": {
+            "macro_claim_overlap": 0.8578,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7529
+          },
+          "budget": {
+            "k": 16,
+            "token_budget": 8192,
+            "used_tokens": 7529,
+            "packing_cost_tokens": 7529,
+            "packing_covers_rendered": true,
+            "n_selected": 5,
+            "within_budget": true,
+            "within_k": true,
+            "n_dropped_token_budget": 5,
+            "n_dropped_over_k": 0,
+            "budget_binding": true
+          },
+          "trace": [
+            {
+              "step": 1,
+              "anchor_id": "542",
+              "source_id": "ISUOG-fetal-cardiac-screening-2023",
+              "bucket": "primary_support",
+              "marginal": 109.0,
+              "objective_after": 9.0,
+              "tokens": 1500,
+              "used_tokens": 1500,
+              "source_count": 1
+            },
+            {
+              "step": 2,
+              "anchor_id": "579",
+              "source_id": "SMFM_consult-57_soft-ultrasound-markers",
+              "bucket": "primary_support",
+              "marginal": 2.9,
+              "objective_after": 11.9,
+              "tokens": 1121,
+              "used_tokens": 2621,
+              "source_count": 1
+            },
+            {
+              "step": 3,
+              "anchor_id": "558",
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "bucket": "primary_support",
+              "marginal": 2.4,
+              "objective_after": 14.3,
+              "tokens": 1570,
+              "used_tokens": 4191,
+              "source_count": 1
+            },
+            {
+              "step": 4,
+              "anchor_id": "404",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 2.3,
+              "objective_after": 16.6,
+              "tokens": 1460,
+              "used_tokens": 5651,
+              "source_count": 1
+            },
+            {
+              "step": 5,
+              "anchor_id": "426",
+              "source_id": "ISUOG_2005_basic-cardiac-screening",
+              "bucket": "comparative",
+              "marginal": 1.8,
+              "objective_after": 18.4,
+              "tokens": 1878,
+              "used_tokens": 7529,
+              "source_count": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-019",
+      "candidate_ids": [
+        558,
+        399,
+        404,
+        401,
+        228,
+        407,
+        403,
+        426,
+        398,
+        365,
+        542
+      ],
+      "baseline_reserve_ids": [
+        407,
+        403,
+        426
+      ],
+      "target_anchor_rank": {
+        "original": 11,
+        "after_rank_cap": 6
+      },
+      "arms": {
+        "baseline": {
+          "rank_cap_enabled": false,
+          "reserve_protected": false,
+          "anchor_ids": [
+            407,
+            558,
+            228,
+            403,
+            426
+          ],
+          "metrics": {
+            "macro_claim_overlap": 0.7714,
+            "gold_source_recall": 0.5,
+            "selected_tokens": 8129
+          },
+          "budget": {
+            "k": 16,
+            "token_budget": 8192,
+            "used_tokens": 8129,
+            "packing_cost_tokens": 8129,
+            "packing_covers_rendered": true,
+            "n_selected": 5,
+            "within_budget": true,
+            "within_k": true,
+            "n_dropped_token_budget": 6,
+            "n_dropped_over_k": 0,
+            "budget_binding": true
+          },
+          "trace": [
+            {
+              "step": 1,
+              "anchor_id": "407",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 108.945454545,
+              "objective_after": 8.945454545,
+              "tokens": 1745,
+              "used_tokens": 1745,
+              "source_count": 1
+            },
+            {
+              "step": 2,
+              "anchor_id": "558",
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "bucket": "primary_support",
+              "marginal": 2.4,
+              "objective_after": 11.345454545,
+              "tokens": 1570,
+              "used_tokens": 3315,
+              "source_count": 1
+            },
+            {
+              "step": 3,
+              "anchor_id": "228",
+              "source_id": "ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy",
+              "bucket": "primary_support",
+              "marginal": 2.036363636,
+              "objective_after": 13.381818181,
+              "tokens": 1535,
+              "used_tokens": 4850,
+              "source_count": 1
+            },
+            {
+              "step": 4,
+              "anchor_id": "403",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 1.954545455,
+              "objective_after": 15.336363636,
+              "tokens": 1401,
+              "used_tokens": 6251,
+              "source_count": 2
+            },
+            {
+              "step": 5,
+              "anchor_id": "426",
+              "source_id": "ISUOG_2005_basic-cardiac-screening",
+              "bucket": "comparative",
+              "marginal": 1.763636364,
+              "objective_after": 17.1,
+              "tokens": 1878,
+              "used_tokens": 8129,
+              "source_count": 1
+            }
+          ]
+        },
+        "rank_cap_only": {
+          "rank_cap_enabled": true,
+          "reserve_protected": false,
+          "anchor_ids": [
+            407,
+            558,
+            228,
+            542,
+            403
+          ],
+          "metrics": {
+            "macro_claim_overlap": 0.7896,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7751
+          },
+          "budget": {
+            "k": 16,
+            "token_budget": 8192,
+            "used_tokens": 7751,
+            "packing_cost_tokens": 7751,
+            "packing_covers_rendered": true,
+            "n_selected": 5,
+            "within_budget": true,
+            "within_k": true,
+            "n_dropped_token_budget": 6,
+            "n_dropped_over_k": 0,
+            "budget_binding": true
+          },
+          "trace": [
+            {
+              "step": 1,
+              "anchor_id": "407",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 108.854545455,
+              "objective_after": 8.854545455,
+              "tokens": 1745,
+              "used_tokens": 1745,
+              "source_count": 1
+            },
+            {
+              "step": 2,
+              "anchor_id": "558",
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "bucket": "primary_support",
+              "marginal": 2.4,
+              "objective_after": 11.254545455,
+              "tokens": 1570,
+              "used_tokens": 3315,
+              "source_count": 1
+            },
+            {
+              "step": 3,
+              "anchor_id": "228",
+              "source_id": "ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy",
+              "bucket": "primary_support",
+              "marginal": 2.036363636,
+              "objective_after": 13.290909091,
+              "tokens": 1535,
+              "used_tokens": 4850,
+              "source_count": 1
+            },
+            {
+              "step": 4,
+              "anchor_id": "542",
+              "source_id": "ISUOG-fetal-cardiac-screening-2023",
+              "bucket": "primary_support",
+              "marginal": 1.945454545,
+              "objective_after": 15.236363636,
+              "tokens": 1500,
+              "used_tokens": 6350,
+              "source_count": 1
+            },
+            {
+              "step": 5,
+              "anchor_id": "403",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 1.863636364,
+              "objective_after": 17.1,
+              "tokens": 1401,
+              "used_tokens": 7751,
+              "source_count": 2
+            }
+          ]
+        },
+        "reserve_only": {
+          "rank_cap_enabled": false,
+          "reserve_protected": true,
+          "anchor_ids": [
+            407,
+            542,
+            558,
+            228,
+            403
+          ],
+          "metrics": {
+            "macro_claim_overlap": 0.7896,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7751
+          },
+          "budget": {
+            "k": 16,
+            "token_budget": 8192,
+            "used_tokens": 7751,
+            "packing_cost_tokens": 7751,
+            "packing_covers_rendered": true,
+            "n_selected": 5,
+            "within_budget": true,
+            "within_k": true,
+            "n_dropped_token_budget": 6,
+            "n_dropped_over_k": 0,
+            "budget_binding": true
+          },
+          "trace": [
+            {
+              "step": 1,
+              "anchor_id": "407",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 108.945454545,
+              "objective_after": 8.945454545,
+              "tokens": 1745,
+              "used_tokens": 1745,
+              "source_count": 1
+            },
+            {
+              "step": 2,
+              "anchor_id": "542",
+              "source_id": "ISUOG-fetal-cardiac-screening-2023",
+              "bucket": "primary_support",
+              "marginal": 2.490909091,
+              "objective_after": 11.436363636,
+              "tokens": 1500,
+              "used_tokens": 3245,
+              "source_count": 1
+            },
+            {
+              "step": 3,
+              "anchor_id": "558",
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "bucket": "primary_support",
+              "marginal": 2.4,
+              "objective_after": 13.836363636,
+              "tokens": 1570,
+              "used_tokens": 4815,
+              "source_count": 1
+            },
+            {
+              "step": 4,
+              "anchor_id": "228",
+              "source_id": "ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy",
+              "bucket": "primary_support",
+              "marginal": 2.036363636,
+              "objective_after": 15.872727272,
+              "tokens": 1535,
+              "used_tokens": 6350,
+              "source_count": 1
+            },
+            {
+              "step": 5,
+              "anchor_id": "403",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 1.954545455,
+              "objective_after": 17.827272727,
+              "tokens": 1401,
+              "used_tokens": 7751,
+              "source_count": 2
+            }
+          ]
+        },
+        "rank_cap_plus_reserve": {
+          "rank_cap_enabled": true,
+          "reserve_protected": true,
+          "anchor_ids": [
+            542,
+            407,
+            558,
+            228,
+            403
+          ],
+          "metrics": {
+            "macro_claim_overlap": 0.7896,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7751
+          },
+          "budget": {
+            "k": 16,
+            "token_budget": 8192,
+            "used_tokens": 7751,
+            "packing_cost_tokens": 7751,
+            "packing_covers_rendered": true,
+            "n_selected": 5,
+            "within_budget": true,
+            "within_k": true,
+            "n_dropped_token_budget": 6,
+            "n_dropped_over_k": 0,
+            "budget_binding": true
+          },
+          "trace": [
+            {
+              "step": 1,
+              "anchor_id": "542",
+              "source_id": "ISUOG-fetal-cardiac-screening-2023",
+              "bucket": "primary_support",
+              "marginal": 108.945454545,
+              "objective_after": 8.945454545,
+              "tokens": 1500,
+              "used_tokens": 1500,
+              "source_count": 1
+            },
+            {
+              "step": 2,
+              "anchor_id": "407",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 2.854545455,
+              "objective_after": 11.8,
+              "tokens": 1745,
+              "used_tokens": 3245,
+              "source_count": 1
+            },
+            {
+              "step": 3,
+              "anchor_id": "558",
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "bucket": "primary_support",
+              "marginal": 2.4,
+              "objective_after": 14.2,
+              "tokens": 1570,
+              "used_tokens": 4815,
+              "source_count": 1
+            },
+            {
+              "step": 4,
+              "anchor_id": "228",
+              "source_id": "ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy",
+              "bucket": "primary_support",
+              "marginal": 2.036363636,
+              "objective_after": 16.236363636,
+              "tokens": 1535,
+              "used_tokens": 6350,
+              "source_count": 1
+            },
+            {
+              "step": 5,
+              "anchor_id": "403",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 1.863636364,
+              "objective_after": 18.1,
+              "tokens": 1401,
+              "used_tokens": 7751,
+              "source_count": 2
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Two development questions; descriptive only, not a population estimate.",
+    "The target anchor and questions were selected from earlier development results, so this is exploratory rather than a holdout confirmation.",
+    "Scoring uses lexical claim overlap and gold-source recall; no generation, Judge, or clinical review is included."
+  ]
+}

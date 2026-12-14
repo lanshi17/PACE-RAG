@@ -1,0 +1,1261 @@
+{
+  "artifact": "pace-frontier-union-selector",
+  "status": "completed_no_requests",
+  "external_requests": 0,
+  "candidate_limit": 12,
+  "gold_isolation": "Selection was run without reading gold; only frozen retrieval IDs were consumed.",
+  "rows": [
+    {
+      "question_id": "PU-L3-PRE007",
+      "agreement": 0.0,
+      "input_candidate_count": 8,
+      "selected_anchor_ids": [
+        514,
+        33,
+        397,
+        533,
+        626,
+        674,
+        548,
+        399
+      ],
+      "budget": {
+        "k": 16,
+        "token_budget": 8192,
+        "used_tokens": 8105,
+        "packing_cost_tokens": 8105,
+        "packing_covers_rendered": true,
+        "n_selected": 8,
+        "within_budget": true,
+        "within_k": true,
+        "n_dropped_token_budget": 0,
+        "n_dropped_over_k": 0,
+        "budget_binding": false
+      },
+      "trace": [
+        {
+          "step": 1,
+          "anchor_id": "514",
+          "source_id": "ISUOG-cns-2020",
+          "bucket": "primary_support",
+          "marginal": 108.525,
+          "objective_after": 8.525,
+          "tokens": 914,
+          "used_tokens": 914,
+          "source_count": 1
+        },
+        {
+          "step": 2,
+          "anchor_id": "33",
+          "source_id": "International-Society-for-Prenatal-Diagnosis-ISPD-Updated-Position-Statement-from-the-on-the-use-of-genome-wide-sequenci",
+          "bucket": "primary_support",
+          "marginal": 2.4,
+          "objective_after": 10.925,
+          "tokens": 813,
+          "used_tokens": 1727,
+          "source_count": 1
+        },
+        {
+          "step": 3,
+          "anchor_id": "397",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 2.275,
+          "objective_after": 13.2,
+          "tokens": 1187,
+          "used_tokens": 2914,
+          "source_count": 1
+        },
+        {
+          "step": 4,
+          "anchor_id": "533",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023",
+          "bucket": "primary_support",
+          "marginal": 2.15,
+          "objective_after": 15.35,
+          "tokens": 1156,
+          "used_tokens": 4070,
+          "source_count": 1
+        },
+        {
+          "step": 5,
+          "anchor_id": "626",
+          "source_id": "Ultrasound-in-Obstet-Gyne-2025-De-Robertis-ISUOG-Practice-Guidelines-pointofcare-ultrasound-in-obstetrics-and",
+          "bucket": "primary_support",
+          "marginal": 2.025,
+          "objective_after": 17.375,
+          "tokens": 1157,
+          "used_tokens": 5227,
+          "source_count": 1
+        },
+        {
+          "step": 6,
+          "anchor_id": "674",
+          "source_id": "Updated-ISUOG-Practice-Guidelines-performance-of-fetal-magnetic-resonance-1",
+          "bucket": "primary_support",
+          "marginal": 1.9,
+          "objective_after": 19.275,
+          "tokens": 1076,
+          "used_tokens": 6303,
+          "source_count": 1
+        },
+        {
+          "step": 7,
+          "anchor_id": "548",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023",
+          "bucket": "primary_support",
+          "marginal": 0.875,
+          "objective_after": 20.15,
+          "tokens": 525,
+          "used_tokens": 6828,
+          "source_count": 2
+        },
+        {
+          "step": 8,
+          "anchor_id": "399",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 0.75,
+          "objective_after": 20.9,
+          "tokens": 1277,
+          "used_tokens": 8105,
+          "source_count": 2
+        }
+      ],
+      "incomplete_reasons": []
+    },
+    {
+      "question_id": "PU-L3-PRE011",
+      "agreement": 0.14285714285714285,
+      "input_candidate_count": 8,
+      "selected_anchor_ids": [
+        264,
+        399,
+        514,
+        263,
+        262,
+        400,
+        273,
+        396
+      ],
+      "budget": {
+        "k": 16,
+        "token_budget": 8192,
+        "used_tokens": 8081,
+        "packing_cost_tokens": 8081,
+        "packing_covers_rendered": true,
+        "n_selected": 8,
+        "within_budget": true,
+        "within_k": true,
+        "n_dropped_token_budget": 0,
+        "n_dropped_over_k": 0,
+        "budget_binding": false
+      },
+      "trace": [
+        {
+          "step": 1,
+          "anchor_id": "264",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 108.4,
+          "objective_after": 8.4,
+          "tokens": 1109,
+          "used_tokens": 1109,
+          "source_count": 1
+        },
+        {
+          "step": 2,
+          "anchor_id": "399",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 2.275,
+          "objective_after": 10.675,
+          "tokens": 1277,
+          "used_tokens": 2386,
+          "source_count": 1
+        },
+        {
+          "step": 3,
+          "anchor_id": "514",
+          "source_id": "ISUOG-cns-2020",
+          "bucket": "primary_support",
+          "marginal": 2.15,
+          "objective_after": 12.825,
+          "tokens": 914,
+          "used_tokens": 3300,
+          "source_count": 1
+        },
+        {
+          "step": 4,
+          "anchor_id": "263",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 1.125,
+          "objective_after": 13.95,
+          "tokens": 1021,
+          "used_tokens": 4321,
+          "source_count": 2
+        },
+        {
+          "step": 5,
+          "anchor_id": "262",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 1.0,
+          "objective_after": 14.95,
+          "tokens": 986,
+          "used_tokens": 5307,
+          "source_count": 3
+        },
+        {
+          "step": 6,
+          "anchor_id": "400",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 0.875,
+          "objective_after": 15.825,
+          "tokens": 894,
+          "used_tokens": 6201,
+          "source_count": 2
+        },
+        {
+          "step": 7,
+          "anchor_id": "273",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 0.75,
+          "objective_after": 16.575,
+          "tokens": 875,
+          "used_tokens": 7076,
+          "source_count": 4
+        },
+        {
+          "step": 8,
+          "anchor_id": "396",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 0.625,
+          "objective_after": 17.2,
+          "tokens": 1005,
+          "used_tokens": 8081,
+          "source_count": 3
+        }
+      ],
+      "incomplete_reasons": []
+    },
+    {
+      "question_id": "PU-L3-PRE012",
+      "agreement": 0.06666666666666667,
+      "input_candidate_count": 7,
+      "selected_anchor_ids": [
+        227,
+        578,
+        491,
+        141,
+        548,
+        684
+      ],
+      "budget": {
+        "k": 16,
+        "token_budget": 8192,
+        "used_tokens": 7867,
+        "packing_cost_tokens": 7867,
+        "packing_covers_rendered": true,
+        "n_selected": 6,
+        "within_budget": true,
+        "within_k": true,
+        "n_dropped_token_budget": 1,
+        "n_dropped_over_k": 0,
+        "budget_binding": true
+      },
+      "trace": [
+        {
+          "step": 1,
+          "anchor_id": "227",
+          "source_id": "ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy",
+          "bucket": "primary_support",
+          "marginal": 108.685714286,
+          "objective_after": 8.685714286,
+          "tokens": 1797,
+          "used_tokens": 1797,
+          "source_count": 1
+        },
+        {
+          "step": 2,
+          "anchor_id": "578",
+          "source_id": "SMFM_consult-57_soft-ultrasound-markers",
+          "bucket": "primary_support",
+          "marginal": 2.542857143,
+          "objective_after": 11.228571429,
+          "tokens": 1479,
+          "used_tokens": 3276,
+          "source_count": 1
+        },
+        {
+          "step": 3,
+          "anchor_id": "491",
+          "source_id": "ISUOG_2019_fetal-biometry-growth",
+          "bucket": "primary_support",
+          "marginal": 2.4,
+          "objective_after": 13.628571429,
+          "tokens": 1103,
+          "used_tokens": 4379,
+          "source_count": 1
+        },
+        {
+          "step": 4,
+          "anchor_id": "141",
+          "source_id": "ISUOG-Practice-Guidelines-fetal-MRI",
+          "bucket": "primary_support",
+          "marginal": 2.257142857,
+          "objective_after": 15.885714286,
+          "tokens": 1075,
+          "used_tokens": 5454,
+          "source_count": 1
+        },
+        {
+          "step": 5,
+          "anchor_id": "548",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023",
+          "bucket": "primary_support",
+          "marginal": 1.971428571,
+          "objective_after": 17.857142857,
+          "tokens": 525,
+          "used_tokens": 5979,
+          "source_count": 1
+        },
+        {
+          "step": 6,
+          "anchor_id": "684",
+          "source_id": "FDA-ultrasound-imaging",
+          "bucket": "primary_support",
+          "marginal": 1.828571429,
+          "objective_after": 19.685714286,
+          "tokens": 1888,
+          "used_tokens": 7867,
+          "source_count": 1
+        }
+      ],
+      "incomplete_reasons": []
+    },
+    {
+      "question_id": "PU-L4-PRE001",
+      "agreement": 0.45454545454545453,
+      "input_candidate_count": 9,
+      "selected_anchor_ids": [
+        293,
+        271,
+        538,
+        422,
+        292,
+        536,
+        421
+      ],
+      "budget": {
+        "k": 16,
+        "token_budget": 8192,
+        "used_tokens": 7896,
+        "packing_cost_tokens": 7896,
+        "packing_covers_rendered": true,
+        "n_selected": 7,
+        "within_budget": true,
+        "within_k": true,
+        "n_dropped_token_budget": 2,
+        "n_dropped_over_k": 0,
+        "budget_binding": true
+      },
+      "trace": [
+        {
+          "step": 1,
+          "anchor_id": "293",
+          "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+          "bucket": "primary_support",
+          "marginal": 108.622222222,
+          "objective_after": 8.622222222,
+          "tokens": 850,
+          "used_tokens": 850,
+          "source_count": 1
+        },
+        {
+          "step": 2,
+          "anchor_id": "271",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 2.511111111,
+          "objective_after": 11.133333333,
+          "tokens": 827,
+          "used_tokens": 1677,
+          "source_count": 1
+        },
+        {
+          "step": 3,
+          "anchor_id": "538",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023",
+          "bucket": "primary_support",
+          "marginal": 2.4,
+          "objective_after": 13.533333333,
+          "tokens": 1620,
+          "used_tokens": 3297,
+          "source_count": 1
+        },
+        {
+          "step": 4,
+          "anchor_id": "422",
+          "source_id": "ISUOG_2005_basic-cardiac-screening",
+          "bucket": "primary_support",
+          "marginal": 2.177777778,
+          "objective_after": 15.711111111,
+          "tokens": 1096,
+          "used_tokens": 4393,
+          "source_count": 1
+        },
+        {
+          "step": 5,
+          "anchor_id": "292",
+          "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+          "bucket": "primary_support",
+          "marginal": 1.388888889,
+          "objective_after": 17.1,
+          "tokens": 1291,
+          "used_tokens": 5684,
+          "source_count": 2
+        },
+        {
+          "step": 6,
+          "anchor_id": "536",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023",
+          "bucket": "primary_support",
+          "marginal": 1.166666667,
+          "objective_after": 18.266666667,
+          "tokens": 1127,
+          "used_tokens": 6811,
+          "source_count": 2
+        },
+        {
+          "step": 7,
+          "anchor_id": "421",
+          "source_id": "ISUOG_2005_basic-cardiac-screening",
+          "bucket": "primary_support",
+          "marginal": 1.055555556,
+          "objective_after": 19.322222223,
+          "tokens": 1085,
+          "used_tokens": 7896,
+          "source_count": 2
+        }
+      ],
+      "incomplete_reasons": []
+    },
+    {
+      "question_id": "PU-L4-PRE003",
+      "agreement": 0.06666666666666667,
+      "input_candidate_count": 7,
+      "selected_anchor_ids": [
+        273,
+        400,
+        69,
+        621,
+        10,
+        399,
+        70
+      ],
+      "budget": {
+        "k": 16,
+        "token_budget": 8192,
+        "used_tokens": 7786,
+        "packing_cost_tokens": 7786,
+        "packing_covers_rendered": true,
+        "n_selected": 7,
+        "within_budget": true,
+        "within_k": true,
+        "n_dropped_token_budget": 0,
+        "n_dropped_over_k": 0,
+        "budget_binding": false
+      },
+      "trace": [
+        {
+          "step": 1,
+          "anchor_id": "273",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 108.4,
+          "objective_after": 8.4,
+          "tokens": 875,
+          "used_tokens": 875,
+          "source_count": 1
+        },
+        {
+          "step": 2,
+          "anchor_id": "400",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 2.257142857,
+          "objective_after": 10.657142857,
+          "tokens": 894,
+          "used_tokens": 1769,
+          "source_count": 1
+        },
+        {
+          "step": 3,
+          "anchor_id": "69",
+          "source_id": "ISPD-nipt-2023",
+          "bucket": "primary_support",
+          "marginal": 2.114285714,
+          "objective_after": 12.771428571,
+          "tokens": 1265,
+          "used_tokens": 3034,
+          "source_count": 1
+        },
+        {
+          "step": 4,
+          "anchor_id": "621",
+          "source_id": "Ultrasound-in-Obstet-Gyne-2025-De-Robertis-ISUOG-Practice-Guidelines-pointofcare-ultrasound-in-obstetrics-and",
+          "bucket": "primary_support",
+          "marginal": 1.971428571,
+          "objective_after": 14.742857142,
+          "tokens": 1341,
+          "used_tokens": 4375,
+          "source_count": 1
+        },
+        {
+          "step": 5,
+          "anchor_id": "10",
+          "source_id": "Early-Detection-of-Structural-Anomalies-in-a-Primary-Care-Setting-in-the-Netherlands",
+          "bucket": "primary_support",
+          "marginal": 1.828571429,
+          "objective_after": 16.571428571,
+          "tokens": 1554,
+          "used_tokens": 5929,
+          "source_count": 1
+        },
+        {
+          "step": 6,
+          "anchor_id": "399",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 0.785714286,
+          "objective_after": 17.357142857,
+          "tokens": 1277,
+          "used_tokens": 7206,
+          "source_count": 2
+        },
+        {
+          "step": 7,
+          "anchor_id": "70",
+          "source_id": "ISPD-nipt-2023",
+          "bucket": "primary_support",
+          "marginal": 0.642857143,
+          "objective_after": 18.0,
+          "tokens": 580,
+          "used_tokens": 7786,
+          "source_count": 2
+        }
+      ],
+      "incomplete_reasons": []
+    },
+    {
+      "question_id": "PU-L4-PRE005",
+      "agreement": 0.14285714285714285,
+      "input_candidate_count": 6,
+      "selected_anchor_ids": [
+        397,
+        264,
+        684,
+        473,
+        542,
+        263
+      ],
+      "budget": {
+        "k": 16,
+        "token_budget": 8192,
+        "used_tokens": 8152,
+        "packing_cost_tokens": 8152,
+        "packing_covers_rendered": true,
+        "n_selected": 6,
+        "within_budget": true,
+        "within_k": true,
+        "n_dropped_token_budget": 0,
+        "n_dropped_over_k": 0,
+        "budget_binding": false
+      },
+      "trace": [
+        {
+          "step": 1,
+          "anchor_id": "397",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 108.4,
+          "objective_after": 8.4,
+          "tokens": 1187,
+          "used_tokens": 1187,
+          "source_count": 1
+        },
+        {
+          "step": 2,
+          "anchor_id": "264",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 2.233333333,
+          "objective_after": 10.633333333,
+          "tokens": 1109,
+          "used_tokens": 2296,
+          "source_count": 1
+        },
+        {
+          "step": 3,
+          "anchor_id": "684",
+          "source_id": "FDA-ultrasound-imaging",
+          "bucket": "primary_support",
+          "marginal": 2.066666667,
+          "objective_after": 12.7,
+          "tokens": 1888,
+          "used_tokens": 4184,
+          "source_count": 1
+        },
+        {
+          "step": 4,
+          "anchor_id": "473",
+          "source_id": "ISUOG_2018_intrapartum-ultrasound",
+          "bucket": "primary_support",
+          "marginal": 1.9,
+          "objective_after": 14.6,
+          "tokens": 1447,
+          "used_tokens": 5631,
+          "source_count": 1
+        },
+        {
+          "step": 5,
+          "anchor_id": "542",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023",
+          "bucket": "primary_support",
+          "marginal": 1.733333333,
+          "objective_after": 16.333333333,
+          "tokens": 1500,
+          "used_tokens": 7131,
+          "source_count": 1
+        },
+        {
+          "step": 6,
+          "anchor_id": "263",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 0.666666667,
+          "objective_after": 17.0,
+          "tokens": 1021,
+          "used_tokens": 8152,
+          "source_count": 2
+        }
+      ],
+      "incomplete_reasons": []
+    },
+    {
+      "question_id": "PU-L4-PRE002",
+      "agreement": 0.3333333333333333,
+      "input_candidate_count": 6,
+      "selected_anchor_ids": [
+        405,
+        11,
+        225,
+        558,
+        69,
+        403
+      ],
+      "budget": {
+        "k": 16,
+        "token_budget": 8192,
+        "used_tokens": 7711,
+        "packing_cost_tokens": 7711,
+        "packing_covers_rendered": true,
+        "n_selected": 6,
+        "within_budget": true,
+        "within_k": true,
+        "n_dropped_token_budget": 0,
+        "n_dropped_over_k": 0,
+        "budget_binding": false
+      },
+      "trace": [
+        {
+          "step": 1,
+          "anchor_id": "405",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 108.4,
+          "objective_after": 8.4,
+          "tokens": 1338,
+          "used_tokens": 1338,
+          "source_count": 1
+        },
+        {
+          "step": 2,
+          "anchor_id": "11",
+          "source_id": "Early-Detection-of-Structural-Anomalies-in-a-Primary-Care-Setting-in-the-Netherlands",
+          "bucket": "primary_support",
+          "marginal": 2.233333333,
+          "objective_after": 10.633333333,
+          "tokens": 922,
+          "used_tokens": 2260,
+          "source_count": 1
+        },
+        {
+          "step": 3,
+          "anchor_id": "225",
+          "source_id": "ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy",
+          "bucket": "primary_support",
+          "marginal": 2.066666667,
+          "objective_after": 12.7,
+          "tokens": 1227,
+          "used_tokens": 3487,
+          "source_count": 1
+        },
+        {
+          "step": 4,
+          "anchor_id": "558",
+          "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+          "bucket": "primary_support",
+          "marginal": 1.9,
+          "objective_after": 14.6,
+          "tokens": 1570,
+          "used_tokens": 5057,
+          "source_count": 1
+        },
+        {
+          "step": 5,
+          "anchor_id": "69",
+          "source_id": "ISPD-nipt-2023",
+          "bucket": "primary_support",
+          "marginal": 1.733333333,
+          "objective_after": 16.333333333,
+          "tokens": 1265,
+          "used_tokens": 6322,
+          "source_count": 1
+        },
+        {
+          "step": 6,
+          "anchor_id": "403",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 0.666666667,
+          "objective_after": 17.0,
+          "tokens": 1389,
+          "used_tokens": 7711,
+          "source_count": 2
+        }
+      ],
+      "incomplete_reasons": []
+    },
+    {
+      "question_id": "PU-L3-PRE008",
+      "agreement": 0.3333333333333333,
+      "input_candidate_count": 10,
+      "selected_anchor_ids": [
+        399,
+        539,
+        422,
+        291,
+        547,
+        542,
+        420
+      ],
+      "budget": {
+        "k": 16,
+        "token_budget": 8192,
+        "used_tokens": 7646,
+        "packing_cost_tokens": 7646,
+        "packing_covers_rendered": true,
+        "n_selected": 7,
+        "within_budget": true,
+        "within_k": true,
+        "n_dropped_token_budget": 3,
+        "n_dropped_over_k": 0,
+        "budget_binding": true
+      },
+      "trace": [
+        {
+          "step": 1,
+          "anchor_id": "399",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 108.8,
+          "objective_after": 8.8,
+          "tokens": 1277,
+          "used_tokens": 1277,
+          "source_count": 1
+        },
+        {
+          "step": 2,
+          "anchor_id": "539",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023",
+          "bucket": "primary_support",
+          "marginal": 2.7,
+          "objective_after": 11.5,
+          "tokens": 1247,
+          "used_tokens": 2524,
+          "source_count": 1
+        },
+        {
+          "step": 3,
+          "anchor_id": "422",
+          "source_id": "ISUOG_2005_basic-cardiac-screening",
+          "bucket": "primary_support",
+          "marginal": 2.6,
+          "objective_after": 14.1,
+          "tokens": 1096,
+          "used_tokens": 3620,
+          "source_count": 1
+        },
+        {
+          "step": 4,
+          "anchor_id": "291",
+          "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+          "bucket": "primary_support",
+          "marginal": 2.4,
+          "objective_after": 16.5,
+          "tokens": 1060,
+          "used_tokens": 4680,
+          "source_count": 1
+        },
+        {
+          "step": 5,
+          "anchor_id": "547",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023",
+          "bucket": "primary_support",
+          "marginal": 1.6,
+          "objective_after": 18.1,
+          "tokens": 434,
+          "used_tokens": 5114,
+          "source_count": 2
+        },
+        {
+          "step": 6,
+          "anchor_id": "542",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023",
+          "bucket": "primary_support",
+          "marginal": 1.4,
+          "objective_after": 19.5,
+          "tokens": 1500,
+          "used_tokens": 6614,
+          "source_count": 3
+        },
+        {
+          "step": 7,
+          "anchor_id": "420",
+          "source_id": "ISUOG_2005_basic-cardiac-screening",
+          "bucket": "primary_support",
+          "marginal": 1.3,
+          "objective_after": 20.8,
+          "tokens": 1032,
+          "used_tokens": 7646,
+          "source_count": 2
+        }
+      ],
+      "incomplete_reasons": []
+    },
+    {
+      "question_id": "PU-L4-PRE006",
+      "agreement": 0.06666666666666667,
+      "input_candidate_count": 7,
+      "selected_anchor_ids": [
+        542,
+        420,
+        292,
+        268,
+        534,
+        533,
+        543
+      ],
+      "budget": {
+        "k": 16,
+        "token_budget": 8192,
+        "used_tokens": 8135,
+        "packing_cost_tokens": 8135,
+        "packing_covers_rendered": true,
+        "n_selected": 7,
+        "within_budget": true,
+        "within_k": true,
+        "n_dropped_token_budget": 0,
+        "n_dropped_over_k": 0,
+        "budget_binding": false
+      },
+      "trace": [
+        {
+          "step": 1,
+          "anchor_id": "542",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023",
+          "bucket": "primary_support",
+          "marginal": 108.542857143,
+          "objective_after": 8.542857143,
+          "tokens": 1500,
+          "used_tokens": 1500,
+          "source_count": 1
+        },
+        {
+          "step": 2,
+          "anchor_id": "420",
+          "source_id": "ISUOG_2005_basic-cardiac-screening",
+          "bucket": "primary_support",
+          "marginal": 2.4,
+          "objective_after": 10.942857143,
+          "tokens": 1032,
+          "used_tokens": 2532,
+          "source_count": 1
+        },
+        {
+          "step": 3,
+          "anchor_id": "292",
+          "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+          "bucket": "primary_support",
+          "marginal": 2.114285714,
+          "objective_after": 13.057142857,
+          "tokens": 1291,
+          "used_tokens": 3823,
+          "source_count": 1
+        },
+        {
+          "step": 4,
+          "anchor_id": "268",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 1.971428571,
+          "objective_after": 15.028571428,
+          "tokens": 1113,
+          "used_tokens": 4936,
+          "source_count": 1
+        },
+        {
+          "step": 5,
+          "anchor_id": "534",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023",
+          "bucket": "primary_support",
+          "marginal": 1.357142857,
+          "objective_after": 16.385714285,
+          "tokens": 1185,
+          "used_tokens": 6121,
+          "source_count": 2
+        },
+        {
+          "step": 6,
+          "anchor_id": "533",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023",
+          "bucket": "primary_support",
+          "marginal": 0.928571429,
+          "objective_after": 17.314285714,
+          "tokens": 1156,
+          "used_tokens": 7277,
+          "source_count": 3
+        },
+        {
+          "step": 7,
+          "anchor_id": "543",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023",
+          "bucket": "primary_support",
+          "marginal": 0.785714286,
+          "objective_after": 18.1,
+          "tokens": 858,
+          "used_tokens": 8135,
+          "source_count": 4
+        }
+      ],
+      "incomplete_reasons": []
+    },
+    {
+      "question_id": "PU-L3-PRE010",
+      "agreement": 0.06666666666666667,
+      "input_candidate_count": 11,
+      "selected_anchor_ids": [
+        584,
+        493,
+        405,
+        69,
+        548,
+        118,
+        491
+      ],
+      "budget": {
+        "k": 16,
+        "token_budget": 8192,
+        "used_tokens": 8134,
+        "packing_cost_tokens": 8134,
+        "packing_covers_rendered": true,
+        "n_selected": 7,
+        "within_budget": true,
+        "within_k": true,
+        "n_dropped_token_budget": 4,
+        "n_dropped_over_k": 0,
+        "budget_binding": true
+      },
+      "trace": [
+        {
+          "step": 1,
+          "anchor_id": "584",
+          "source_id": "SMFM_consult-57_soft-ultrasound-markers",
+          "bucket": "primary_support",
+          "marginal": 108.854545455,
+          "objective_after": 8.854545455,
+          "tokens": 1106,
+          "used_tokens": 1106,
+          "source_count": 1
+        },
+        {
+          "step": 2,
+          "anchor_id": "493",
+          "source_id": "ISUOG_2019_fetal-biometry-growth",
+          "bucket": "primary_support",
+          "marginal": 2.763636364,
+          "objective_after": 11.618181819,
+          "tokens": 1285,
+          "used_tokens": 2391,
+          "source_count": 1
+        },
+        {
+          "step": 3,
+          "anchor_id": "405",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 2.672727273,
+          "objective_after": 14.290909092,
+          "tokens": 1338,
+          "used_tokens": 3729,
+          "source_count": 1
+        },
+        {
+          "step": 4,
+          "anchor_id": "69",
+          "source_id": "ISPD-nipt-2023",
+          "bucket": "primary_support",
+          "marginal": 2.581818182,
+          "objective_after": 16.872727274,
+          "tokens": 1265,
+          "used_tokens": 4994,
+          "source_count": 1
+        },
+        {
+          "step": 5,
+          "anchor_id": "548",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023",
+          "bucket": "primary_support",
+          "marginal": 2.490909091,
+          "objective_after": 19.363636365,
+          "tokens": 525,
+          "used_tokens": 5519,
+          "source_count": 1
+        },
+        {
+          "step": 6,
+          "anchor_id": "118",
+          "source_id": "ISUOG-Practice-Guidelines-diagnosis-and-management-of-small-for-gestational-age-fetus-and-fetal-growth-restriction",
+          "bucket": "primary_support",
+          "marginal": 2.309090909,
+          "objective_after": 21.672727274,
+          "tokens": 1512,
+          "used_tokens": 7031,
+          "source_count": 1
+        },
+        {
+          "step": 7,
+          "anchor_id": "491",
+          "source_id": "ISUOG_2019_fetal-biometry-growth",
+          "bucket": "primary_support",
+          "marginal": 1.136363636,
+          "objective_after": 22.80909091,
+          "tokens": 1103,
+          "used_tokens": 8134,
+          "source_count": 2
+        }
+      ],
+      "incomplete_reasons": []
+    },
+    {
+      "question_id": "PU-L4-PRE004",
+      "agreement": 0.14285714285714285,
+      "input_candidate_count": 7,
+      "selected_anchor_ids": [
+        266,
+        511,
+        95,
+        146,
+        401,
+        512
+      ],
+      "budget": {
+        "k": 16,
+        "token_budget": 8192,
+        "used_tokens": 7215,
+        "packing_cost_tokens": 7215,
+        "packing_covers_rendered": true,
+        "n_selected": 6,
+        "within_budget": true,
+        "within_k": true,
+        "n_dropped_token_budget": 1,
+        "n_dropped_over_k": 0,
+        "budget_binding": true
+      },
+      "trace": [
+        {
+          "step": 1,
+          "anchor_id": "266",
+          "source_id": "ISUOG-midtrimester-2022",
+          "bucket": "primary_support",
+          "marginal": 108.542857143,
+          "objective_after": 8.542857143,
+          "tokens": 1383,
+          "used_tokens": 1383,
+          "source_count": 1
+        },
+        {
+          "step": 2,
+          "anchor_id": "511",
+          "source_id": "ISUOG-cns-2020",
+          "bucket": "primary_support",
+          "marginal": 2.4,
+          "objective_after": 10.942857143,
+          "tokens": 1500,
+          "used_tokens": 2883,
+          "source_count": 1
+        },
+        {
+          "step": 3,
+          "anchor_id": "95",
+          "source_id": "ISUOG-Practice-Guidelines-CNS-part-2-targeted-neurosonography",
+          "bucket": "primary_support",
+          "marginal": 2.257142857,
+          "objective_after": 13.2,
+          "tokens": 1051,
+          "used_tokens": 3934,
+          "source_count": 1
+        },
+        {
+          "step": 4,
+          "anchor_id": "146",
+          "source_id": "ISUOG-Practice-Guidelines-fetal-MRI",
+          "bucket": "primary_support",
+          "marginal": 2.114285714,
+          "objective_after": 15.314285714,
+          "tokens": 557,
+          "used_tokens": 4491,
+          "source_count": 1
+        },
+        {
+          "step": 5,
+          "anchor_id": "401",
+          "source_id": "ISUOG-11-14w-2023",
+          "bucket": "primary_support",
+          "marginal": 1.971428571,
+          "objective_after": 17.285714285,
+          "tokens": 1573,
+          "used_tokens": 6064,
+          "source_count": 1
+        },
+        {
+          "step": 6,
+          "anchor_id": "512",
+          "source_id": "ISUOG-cns-2020",
+          "bucket": "primary_support",
+          "marginal": 0.928571429,
+          "objective_after": 18.214285714,
+          "tokens": 1151,
+          "used_tokens": 7215,
+          "source_count": 2
+        }
+      ],
+      "incomplete_reasons": []
+    },
+    {
+      "question_id": "PU-L3-PRE009",
+      "agreement": 0.0,
+      "input_candidate_count": 6,
+      "selected_anchor_ids": [
+        222,
+        533,
+        326,
+        587,
+        489,
+        291
+      ],
+      "budget": {
+        "k": 16,
+        "token_budget": 8192,
+        "used_tokens": 7659,
+        "packing_cost_tokens": 7659,
+        "packing_covers_rendered": true,
+        "n_selected": 6,
+        "within_budget": true,
+        "within_k": true,
+        "n_dropped_token_budget": 0,
+        "n_dropped_over_k": 0,
+        "budget_binding": false
+      },
+      "trace": [
+        {
+          "step": 1,
+          "anchor_id": "222",
+          "source_id": "ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy",
+          "bucket": "primary_support",
+          "marginal": 108.4,
+          "objective_after": 8.4,
+          "tokens": 1230,
+          "used_tokens": 1230,
+          "source_count": 1
+        },
+        {
+          "step": 2,
+          "anchor_id": "533",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023",
+          "bucket": "primary_support",
+          "marginal": 2.233333333,
+          "objective_after": 10.633333333,
+          "tokens": 1156,
+          "used_tokens": 2386,
+          "source_count": 1
+        },
+        {
+          "step": 3,
+          "anchor_id": "326",
+          "source_id": "ISUOG-Practice-Guidelines-ultrasound-in-preterm-birth",
+          "bucket": "primary_support",
+          "marginal": 2.066666667,
+          "objective_after": 12.7,
+          "tokens": 1355,
+          "used_tokens": 3741,
+          "source_count": 1
+        },
+        {
+          "step": 4,
+          "anchor_id": "587",
+          "source_id": "SMFM_consult-57_soft-ultrasound-markers",
+          "bucket": "primary_support",
+          "marginal": 1.9,
+          "objective_after": 14.6,
+          "tokens": 1788,
+          "used_tokens": 5529,
+          "source_count": 1
+        },
+        {
+          "step": 5,
+          "anchor_id": "489",
+          "source_id": "ISUOG_2019_fetal-biometry-growth",
+          "bucket": "primary_support",
+          "marginal": 1.733333333,
+          "objective_after": 16.333333333,
+          "tokens": 1070,
+          "used_tokens": 6599,
+          "source_count": 1
+        },
+        {
+          "step": 6,
+          "anchor_id": "291",
+          "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+          "bucket": "primary_support",
+          "marginal": 1.566666667,
+          "objective_after": 17.9,
+          "tokens": 1060,
+          "used_tokens": 7659,
+          "source_count": 1
+        }
+      ],
+      "incomplete_reasons": []
+    }
+  ],
+  "limitations": [
+    "This artifact freezes selected IDs and budget only; answer-level evaluation is a separate step.",
+    "No production behavior changed."
+  ]
+}

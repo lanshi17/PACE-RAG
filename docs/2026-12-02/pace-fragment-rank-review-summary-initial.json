@@ -1,0 +1,65 @@
+{
+  "artifact": "pace-fragment-rank-review-summary",
+  "external_requests": 0,
+  "original_sha256": "ab443075b5081514f53495273e5c720a49016a6747c8e9bef426a9e3ebd52485",
+  "reviewed_sha256": "ab443075b5081514f53495273e5c720a49016a6747c8e9bef426a9e3ebd52485",
+  "validation": {
+    "total": 648,
+    "pending": 648,
+    "completed": 0,
+    "by_verdict": {
+      "contradicted": 0,
+      "insufficient": 0,
+      "supported": 0,
+      "uncertain": 0
+    },
+    "interpretation": "Structural validation only; reviewer qualifications and semantic correctness are not verified."
+  },
+  "arm_counts": {
+    "baseline": {
+      "supported": 0,
+      "contradicted": 0,
+      "insufficient": 0,
+      "uncertain": 0,
+      "pending": 216
+    },
+    "candidate": {
+      "supported": 0,
+      "contradicted": 0,
+      "insufficient": 0,
+      "uncertain": 0,
+      "pending": 216
+    },
+    "rank_only": {
+      "supported": 0,
+      "contradicted": 0,
+      "insufficient": 0,
+      "uncertain": 0,
+      "pending": 216
+    }
+  },
+  "paired_vs_baseline": {
+    "candidate": {
+      "incomplete": 216,
+      "indeterminate": 0,
+      "supported_to_supported": 0,
+      "supported_to_contradicted": 0,
+      "contradicted_to_supported": 0,
+      "contradicted_to_contradicted": 0
+    },
+    "rank_only": {
+      "incomplete": 216,
+      "indeterminate": 0,
+      "supported_to_supported": 0,
+      "supported_to_contradicted": 0,
+      "contradicted_to_supported": 0,
+      "contradicted_to_contradicted": 0
+    }
+  },
+  "decision": "not_assessed",
+  "limitations": [
+    "Review validation checks provenance and quote placement, not reviewer expertise or semantic correctness.",
+    "These development questions and unblinded reviews cannot establish independent clinical performance.",
+    "Incomplete and indeterminate pairs are reported separately; no automatic promotion decision."
+  ]
+}

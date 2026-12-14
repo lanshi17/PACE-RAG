@@ -1,0 +1,154 @@
+{
+  "artifact": "pace-cross-framework-partial-proxy-v1",
+  "status": "completed_local_offline_audit",
+  "external_requests": 0,
+  "scope": "cross_framework_partial_retrieval_proxy",
+  "cross_framework_sota_claim": false,
+  "metric": {
+    "name": "exact_source_recall_at_depth16",
+    "formula": "|retrieved_source_ids ∩ gold_source_ids| / |gold_source_ids|",
+    "candidate_field": "fragment_gold_source_recall",
+    "reference_field": "retrieved_sources from frozen evaluation rows",
+    "not_context_recall": "This source-level proportion is distinct from unified62 binary Context Recall@16."
+  },
+  "controls": {
+    "corpus_fingerprint": "142cc714e6de503c560de8e481c7ffb9300c6f67c5bf81232abdd77d063c485b",
+    "corpus_text_fingerprint": "235db08fb02fd0656f78102ce7775888937abb31b8ed1cc8e6bf6c2665e05976",
+    "pace_candidate_text_fingerprint": "235db08fb02fd0656f78102ce7775888937abb31b8ed1cc8e6bf6c2665e05976",
+    "corpus_text_match": true,
+    "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "scoring_config_sha256": "7bc86ae8c8c5d342bf7f34532e23b6b32327b67ca50b4eebd77068d1c975d4f4",
+    "mature_question_count": 50,
+    "baseline_top_k": 16,
+    "candidate_depth": 16,
+    "pace_rrf_k": 60,
+    "pace_candidate_limit": 8,
+    "question_ids_match": true
+  },
+  "candidate": {
+    "name": "PACE exact_fragment_context",
+    "mean": 0.99,
+    "n": 50
+  },
+  "references": {
+    "graphrag": {
+      "candidate_mean": 0.99,
+      "reference_mean": 0.71,
+      "mean_delta": 0.28,
+      "paired_bootstrap_95_ci": [
+        0.16,
+        0.4
+      ],
+      "wins_ties_losses": [
+        16,
+        34,
+        0
+      ],
+      "proxy_superiority_supported": true
+    },
+    "lightrag": {
+      "candidate_mean": 0.99,
+      "reference_mean": 0.88,
+      "mean_delta": 0.11,
+      "paired_bootstrap_95_ci": [
+        0.04,
+        0.19
+      ],
+      "wins_ties_losses": [
+        8,
+        42,
+        0
+      ],
+      "proxy_superiority_supported": true
+    },
+    "kag": {
+      "candidate_mean": 0.99,
+      "reference_mean": 0.88,
+      "mean_delta": 0.11,
+      "paired_bootstrap_95_ci": [
+        0.04,
+        0.2
+      ],
+      "wins_ties_losses": [
+        7,
+        43,
+        0
+      ],
+      "proxy_superiority_supported": true
+    },
+    "hipporag": {
+      "candidate_mean": 0.99,
+      "reference_mean": 0.9,
+      "mean_delta": 0.09,
+      "paired_bootstrap_95_ci": [
+        0.03,
+        0.17
+      ],
+      "wins_ties_losses": [
+        6,
+        44,
+        0
+      ],
+      "proxy_superiority_supported": true
+    }
+  },
+  "decision": {
+    "partial_proxy_frontier": true,
+    "proxy_superiority_supported_against_all": true,
+    "qa_generation_evaluated": false,
+    "reme_required_for_qa": true,
+    "independent_holdout_confirmed": false,
+    "semantic_and_safety_review_complete": false,
+    "production_promotion": false
+  },
+  "provenance": {
+    "source": {
+      "path": "benchmark/pace_research/cross_framework_partial_proxy.py",
+      "sha256": "b8d452193e04c85bf99bb203ea25618675da91b1b583cecb7794b5aabf59f514"
+    },
+    "dataset": {
+      "path": "benchmark/qa/dataset/unified_62_seed42.json",
+      "sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6"
+    },
+    "scoring_config": {
+      "path": "benchmark/qa/dataset/scoring_config.yaml",
+      "sha256": "7bc86ae8c8c5d342bf7f34532e23b6b32327b67ca50b4eebd77068d1c975d4f4"
+    },
+    "unified_text_corpus": {
+      "path": "benchmark/data/light_rag_unified62/rag_storage/light_rag_unified62/kv_store_text_chunks.json",
+      "sha256": "6d22f2b372b1771c9ca998fbba716ca918204e481b2bbb9e886815232971b1da"
+    },
+    "pace_text_corpus": {
+      "path": "benchmark/data/light_rag_pace_b0_20260914/rag_storage/light_rag_pace_b0_20260914/kv_store_text_chunks.json",
+      "sha256": "39e476b28d93237337f7a3290360835b03affee5ef1dbd84959613bd4abe4092"
+    },
+    "candidate": {
+      "path": "docs/2026-12-02/pace-depth16-exact-fragment-paired-posthoc.json",
+      "sha256": "e8f71c79732269f32a379405ac316f8683646c472b5a4998f7529acc7de9c96b"
+    },
+    "references": {
+      "graphrag": {
+        "path": "benchmark/results/unified62/graphrag/evaluation.json",
+        "sha256": "54f10eac207fcbc11673acff508609e2ee7fb1a04c830f46b04e31ef62aa58c5"
+      },
+      "lightrag": {
+        "path": "benchmark/results/unified62/lightrag/evaluation.json",
+        "sha256": "96154240ae9a88ab14e05aee7b3ae4ccaf7cb17f2d1a9957c8333ff35668566a"
+      },
+      "kag": {
+        "path": "benchmark/results/unified62/kag/evaluation.json",
+        "sha256": "f747d0c9b529376cacb27aaf8f2b85896314878463c0160c4c4fcf15c941b59c"
+      },
+      "hipporag": {
+        "path": "benchmark/results/unified62/hipporag/evaluation.json",
+        "sha256": "19d7b2761503fa3fc604ba8a696af9caab524180381729df5676afdc78ebb01c"
+      }
+    }
+  },
+  "limitations": [
+    "The comparison is one retrieval/source proxy, not an answer-quality or safety benchmark.",
+    "The PACE replay is a post-hoc development artifact and is not an independent holdout.",
+    "The candidate has no generation result; its mandatory ReMe QA path is therefore not evaluated here.",
+    "Do not interpret this report as a cross-framework SOTA claim or production approval."
+  ]
+}

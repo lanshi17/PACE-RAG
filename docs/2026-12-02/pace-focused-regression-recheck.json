@@ -1,0 +1,20 @@
+{
+  "artifact": "pace-focused-regression-recheck",
+  "status": "completed_local_validation",
+  "external_requests": 0,
+  "validation": {
+    "tests_passed": 15,
+    "scope": [
+      "tests/test_pace_runtime_ro01.py",
+      "tests/test_transventricular_evidence_context.py",
+      "tests/test_frontier_head_reserve_preflight.py"
+    ],
+    "ruff": "passed previously on changed modules",
+    "git_diff_check": "passed"
+  },
+  "remaining_failures": {
+    "eval05_frozen_hash_tests": "historical R4 frozen input hashes differ from current worktree; frozen artifacts intentionally not rewritten",
+    "baseline_dependency_collection": "broader baseline suite lacks igraph/cachetools/ollama"
+  },
+  "conclusion": "Current fault replay, transventricular indicator and head-reserve attribution fixes remain green; no new production policy promoted."
+}

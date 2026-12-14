@@ -1,0 +1,339 @@
+{
+  "artifact": "pace_eval05_preflight_r2_independent_review",
+  "verdict": "partial_not_accepted",
+  "created_at": "2026-11-02T04:11:26.206195+00:00",
+  "code": {
+    "benchmark/pace_research/eval05_preflight.py": "9d9b32ff34aa2e655e790215aa84e37ea50e723f237d7cd8ecec33e0773a5a25",
+    "tests/test_pace_eval05_preflight.py": "9422958f132847b54010a98c32a45204a64bf2bad59fcaf154c1b87adf8056a8"
+  },
+  "code_unchanged_after_tests": true,
+  "executor_manifest_sha256": "b1101b0e51b1ec95cf81373d39dca77f3a05979ce7fe078310649f16fd1e2872",
+  "passes": {
+    "guarded_tests": 18,
+    "guarded_test_exit_code": 0,
+    "input_hashes": 1947,
+    "runtime_files_unchanged": 54,
+    "manifest_files": 29,
+    "manifest_mismatches": [],
+    "context_units": 150,
+    "canonical_hashes": 600,
+    "message_binding_mismatches": [],
+    "generation_estimate_mismatches": [],
+    "gate_schema": [
+      {
+        "scope": "total",
+        "passed": true
+      },
+      {
+        "scope": "B1",
+        "passed": true
+      },
+      {
+        "scope": "B2",
+        "passed": true
+      },
+      {
+        "scope": "B3",
+        "passed": true
+      },
+      {
+        "scope": "B4",
+        "passed": true
+      },
+      {
+        "scope": "B5",
+        "passed": true
+      }
+    ],
+    "original_sqlite_parent_events": [
+      {
+        "path": "file:benchmark/data/evidence_store/evidence.sqlite3?mode=ro",
+        "original": true,
+        "readonly_uri": true
+      },
+      {
+        "path": "file:/data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/data/evidence_store/evidence.sqlite3?mode=ro",
+        "original": true,
+        "readonly_uri": true
+      }
+    ],
+    "child_original_sqlite_open_flags": "tests.strace: O_RDONLY only; no connect syscalls",
+    "historical_reconstruction_retained": 70,
+    "usage_pairs": 69,
+    "usage_unknown": 1
+  },
+  "remaining": {
+    "spec_accepted_mutations": [
+      {
+        "scope": "total",
+        "field": "selection_config_version",
+        "new": "WRONG",
+        "rejected": false,
+        "errors": []
+      },
+      {
+        "scope": "total",
+        "field": "n_questions",
+        "new": 50.0,
+        "rejected": false,
+        "errors": []
+      },
+      {
+        "scope": "total",
+        "field": "n_safety",
+        "new": 3.0,
+        "rejected": false,
+        "errors": []
+      },
+      {
+        "scope": "total",
+        "field": "n_units",
+        "new": 150.0,
+        "rejected": false,
+        "errors": []
+      },
+      {
+        "scope": 0,
+        "field": "selection_config_version",
+        "new": "WRONG",
+        "rejected": false,
+        "errors": []
+      },
+      {
+        "scope": 0,
+        "field": "n_questions",
+        "new": 10.0,
+        "rejected": false,
+        "errors": []
+      },
+      {
+        "scope": 0,
+        "field": "n_safety",
+        "new": 0.0,
+        "rejected": false,
+        "errors": []
+      },
+      {
+        "scope": 0,
+        "field": "n_units",
+        "new": 30.0,
+        "rejected": false,
+        "errors": []
+      },
+      {
+        "scope": 4,
+        "field": "selection_config_version",
+        "new": "WRONG",
+        "rejected": false,
+        "errors": []
+      },
+      {
+        "scope": 4,
+        "field": "n_questions",
+        "new": 10.0,
+        "rejected": false,
+        "errors": []
+      },
+      {
+        "scope": 4,
+        "field": "n_safety",
+        "new": 3.0,
+        "rejected": false,
+        "errors": []
+      },
+      {
+        "scope": 4,
+        "field": "n_units",
+        "new": 30.0,
+        "rejected": false,
+        "errors": []
+      }
+    ],
+    "schedule_probes": [
+      {
+        "case": "binding_input_zero",
+        "accepted_invalid": false,
+        "errors": [
+          "生成 input_tokens 必须为正整数: B1|PU-L1-001|0|P|generate",
+          "生成 token 与重建消息不符: B1|PU-L1-001|0|P|generate"
+        ]
+      },
+      {
+        "case": "binding_hash_false",
+        "accepted_invalid": false,
+        "errors": [
+          "生成 reserve 摘要与重build不符: B1|PU-L1-001|0|P|generate"
+        ]
+      },
+      {
+        "case": "binding_cost_zero",
+        "accepted_invalid": false,
+        "errors": [
+          "生成估算金额必须为正: B1|PU-L1-001|0|P|generate",
+          "生成估算金额与官方价重算不符: B1|PU-L1-001|0|P|generate"
+        ]
+      },
+      {
+        "case": "binding_missing",
+        "accepted_invalid": false,
+        "errors": [
+          "生成步骤缺 known_estimate 绑定: B1|PU-L1-001|0|P|generate"
+        ]
+      },
+      {
+        "case": "judge_binding_missing",
+        "accepted_invalid": false,
+        "errors": [
+          "Judge 必须 runtime_required: B1|PU-L1-001|0|P|judge_answer"
+        ]
+      },
+      {
+        "case": "top_level_output_cap_wrong",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "unit_generate_step_wrong",
+        "accepted_invalid": true,
+        "errors": []
+      },
+      {
+        "case": "caller_protocol_coherent_fake_question",
+        "accepted_invalid": true,
+        "errors": []
+      }
+    ],
+    "state_failed": [
+      {
+        "case": "unknown_handle_halts",
+        "passed": false,
+        "halted": false,
+        "following_blocked": false,
+        "costs": {
+          "pending": "0.2",
+          "known": "0",
+          "unknown": "0",
+          "occupied": "0.2",
+          "total": "0.2",
+          "cap": "1"
+        },
+        "events": [
+          {
+            "event": "reserve",
+            "handle": "R1",
+            "block": "B1",
+            "unit": "a",
+            "amount": "0.1",
+            "pending": "0.1",
+            "occupied": "0.1"
+          },
+          {
+            "event": "rejected",
+            "reason": "unknown_handle",
+            "handle": "NONEXISTENT"
+          },
+          {
+            "event": "reserve",
+            "handle": "R2",
+            "block": "B1",
+            "unit": "b",
+            "amount": "0.1",
+            "pending": "0.2",
+            "occupied": "0.2"
+          }
+        ]
+      },
+      {
+        "case": "double_settlement_halts",
+        "passed": false,
+        "halted": false,
+        "following_blocked": false,
+        "costs": {
+          "pending": "0.1",
+          "known": "0.05",
+          "unknown": "0",
+          "occupied": "0.15",
+          "total": "0.15",
+          "cap": "1"
+        },
+        "events": [
+          {
+            "event": "reserve",
+            "handle": "R1",
+            "block": "B1",
+            "unit": "a",
+            "amount": "0.1",
+            "pending": "0.1",
+            "occupied": "0.1"
+          },
+          {
+            "event": "settle_known",
+            "handle": "R1",
+            "actual": "0.05",
+            "known": "0.05",
+            "occupied": "0.05"
+          },
+          {
+            "event": "rejected",
+            "reason": "double_settlement",
+            "handle": "R1"
+          },
+          {
+            "event": "reserve",
+            "handle": "R2",
+            "block": "B1",
+            "unit": "b",
+            "amount": "0.1",
+            "pending": "0.1",
+            "occupied": "0.15"
+          }
+        ]
+      }
+    ],
+    "late_failure": {
+      "injected": "known generation input estimate set to0 after actual bound_schedule",
+      "return_code": 0,
+      "out_exists": true,
+      "valid_output_files": [
+        "analysis-protocol.json",
+        "budget-stop-matrix.json",
+        "db-audit.json",
+        "fingerprints.json",
+        "freeze-check.json",
+        "gate-compatibility.json",
+        "history-reconstruction.json",
+        "local-validation.json",
+        "margin-history-audit.json",
+        "offline/comparison.json",
+        "offline/per_question.jsonl",
+        "offline/summary.json",
+        "offline/unit-message-hashes.json",
+        "plan-309-steps.jsonl",
+        "production-capability-audit.json",
+        "release-readiness.json",
+        "run-summary.json",
+        "schedule-150-units.jsonl",
+        "schedule-validation.json",
+        "spec-B1.json",
+        "spec-B2.json",
+        "spec-B3.json",
+        "spec-B4.json",
+        "spec-B5.json",
+        "spec-total.json",
+        "spec-totals.json",
+        "spec-validation.json"
+      ],
+      "passed": false
+    }
+  },
+  "not_authorized": {
+    "production_batch": true,
+    "paid_budget": true,
+    "production_source_edits": true
+  },
+  "production_blockers": [
+    "production readonly path",
+    "cross-block coordinator",
+    "fresh local15"
+  ]
+}

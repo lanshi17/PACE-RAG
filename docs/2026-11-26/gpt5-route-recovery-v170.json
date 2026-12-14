@@ -1,0 +1,19 @@
+{
+  "artifact": "formal-gpt5-route-recovery-and-launch",
+  "status": "probe_request_error",
+  "probe_model": "gpt-5",
+  "request_interval_seconds": 1800.0,
+  "previous_request_result": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery8/judge.jsonl",
+  "previous_result_mtime_utc": "2026-11-26T09:41:25.657207+00:00",
+  "route": "https://linxi.chat/v1",
+  "formal_run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery9",
+  "formal_run_scope": "full_50",
+  "formal_request_count_upper_bound": 92,
+  "started_at_utc": "2026-11-26T10:55:32.731426+00:00",
+  "error_type": "RateLimitError",
+  "error": "Error code: 429 - {'error': {'message': 'Current group upstream load is saturated, please try again later (request id: 20261126185544658737424YLgkC03i)', 'type': 'new_api_error'}}",
+  "http_status": 429,
+  "gateway_error_code": null,
+  "probe_completed_at_utc": "2026-11-26T10:55:44.771217+00:00",
+  "formal_execution_started": false
+}

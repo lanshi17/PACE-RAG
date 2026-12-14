@@ -1,0 +1,23 @@
+{
+  "artifact": "pace-reme-sqlite-history-archive",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "change": "Optional SQLite content-addressed archive stores exact UTF-8 tool outputs and checks SHA-256 when recovering; an existing inconsistent digest is rejected.",
+  "validation": {
+    "targeted_tests_passed": 7,
+    "real_reme_pace_integration": "passed with SQLite archive closed and reopened before use",
+    "corrupted_and_missing_entries": "rejected",
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "The host owns database location, access isolation, retention and backups; content is stored unencrypted.",
+    "Reopening a committed SQLite file is not a crash, backup, concurrency, or long-term durability test.",
+    "Integration uses synthetic local decision, embedding, generator and token counter."
+  ],
+  "source_sha256": {
+    "reme_pace_adapter/history_archive.py": "e5917a2f299323d587182afb0e5c72946475c107297d243f092b1654ad138b60",
+    "tests/test_history_archive.py": "5dd51aaa186d1b90966ae2b338b702d62992916cffa414c24d5259b91611cdb2",
+    "tests/integration_reme_compaction_offline.py": "528e8df82dd14467fce78f5e2a669c796270b28268a6df03ea3e8f434bb48c98"
+  }
+}

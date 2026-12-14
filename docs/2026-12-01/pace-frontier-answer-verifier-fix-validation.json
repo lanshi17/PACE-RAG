@@ -1,0 +1,30 @@
+{
+  "artifact": "pace-frontier-answer-verifier-fix-validation",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "changes": [
+    "Offline verifier accepts response_received and valid reused_identical_messages rows.",
+    "Reuse must point to a completed source with identical messages and answer text.",
+    "Evidence binding labels must match rendered sequence; anchor, source and text hashes are checked before PACE verify."
+  ],
+  "validation": {
+    "pytest": "57 passed",
+    "ruff": "passed"
+  },
+  "coverage": [
+    "Valid paired reuse provenance is accepted.",
+    "Misnumbered E labels are rejected before verify.",
+    "Head-reserve preflight mapping gate tests pass.",
+    "Adjacent answer runner/Judge and PACE service tests pass."
+  ],
+  "source_sha256": {
+    "benchmark/pace_research/frontier_answer_verify.py": "9039e2e6be216ebf541c42554568faf61885363db3989ada3b07a0a4a50c00d7",
+    "tests/test_frontier_answer_verify.py": "dd49c060c2598fefef71d2ed0944f1ffa066ab5975653721527e184dd81c40f2",
+    "benchmark/pace_research/frontier_head_reserve_preflight.py": "57345bc73e98df793d316819e5c46a932353ef28d2a46c109effe4eea3227343",
+    "tests/test_frontier_head_reserve_preflight.py": "60e0e7def7a3af78cdc092b3cf0066db4a8a3c1e18fb8e301ea66b391c0f7b15"
+  },
+  "limitations": [
+    "No model or external HTTP request was sent.",
+    "The stopped independent Judge ledger remains incomplete at 17/48."
+  ]
+}

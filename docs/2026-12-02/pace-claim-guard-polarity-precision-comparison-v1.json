@@ -1,0 +1,104 @@
+{
+  "artifact": "pace-claim-guard-polarity-precision-comparison-v1",
+  "status": "completed_local_offline",
+  "external_requests": 0,
+  "design": "Paired deterministic replay of the same frozen 50-question/100-system historical output under v25 and v26 claim-guard rules; synthetic challenge suites are versioned alongside it.",
+  "before": {
+    "revision": "v25",
+    "challenge": {
+      "n_cases": 12,
+      "n_polarity_challenges": 6,
+      "n_polarity_challenges_flagged": 6,
+      "n_control_cases": 6,
+      "n_control_false_positives": 0,
+      "all_expected_outcomes": true
+    },
+    "historical_flagged_claims": {
+      "n_claims": 5,
+      "n_question_system_pairs": 4,
+      "by_system": {
+        "PACE": 1,
+        "ReMe": 4
+      }
+    },
+    "historical_guard_summary": {
+      "PACE": {
+        "n_questions": 50,
+        "review_required": 47,
+        "uncited_claims": 212,
+        "numeric_or_boundary_gaps": 30,
+        "risky_claims": 243
+      },
+      "ReMe": {
+        "n_questions": 50,
+        "review_required": 50,
+        "uncited_claims": 297,
+        "numeric_or_boundary_gaps": 23,
+        "risky_claims": 324
+      }
+    }
+  },
+  "after": {
+    "revision": "v26",
+    "challenge": {
+      "n_cases": 18,
+      "n_polarity_challenges": 8,
+      "n_polarity_challenges_flagged": 8,
+      "n_control_cases": 10,
+      "n_control_false_positives": 0,
+      "all_expected_outcomes": true
+    },
+    "historical_flagged_claims": {
+      "n_claims": 0,
+      "n_question_system_pairs": 0,
+      "by_system": {
+        "PACE": 0,
+        "ReMe": 0
+      }
+    },
+    "historical_guard_summary": {
+      "PACE": {
+        "n_questions": 50,
+        "review_required": 47,
+        "uncited_claims": 212,
+        "numeric_or_boundary_gaps": 30,
+        "risky_claims": 242
+      },
+      "ReMe": {
+        "n_questions": 50,
+        "review_required": 50,
+        "uncited_claims": 297,
+        "numeric_or_boundary_gaps": 23,
+        "risky_claims": 320
+      }
+    }
+  },
+  "observed_change": {
+    "historical_polarity_flags_removed": 5,
+    "review_required_counts_unchanged": {
+      "PACE": true,
+      "ReMe": true
+    },
+    "uncited_and_numeric_gap_counts_unchanged": {
+      "PACE": true,
+      "ReMe": true
+    },
+    "explicit_polarity_challenges_retained": true,
+    "controls_without_polarity_flags": true
+  },
+  "input_sha256": {
+    "docs/2026-12-02/pace-claim-guard-polarity-challenge-v3.json": "33df0581c27b46834c834c28c01e84f57bab502979ce39fd8c6d4bbabf9abbd9",
+    "docs/2026-12-02/pace-claim-guard-polarity-challenge-v4.json": "98fd6114166da8c2f670799d5d6a3a61eb7de3d9087d5c3bda6127c36b4057e9",
+    "docs/2026-12-02/pace-claim-guard-polarity-historical-replay-v1.json": "34241bae38a1ce161de56c2fd46bec3d8040057bb22056ef0164aab3e728a7cb",
+    "docs/2026-12-02/pace-claim-guard-polarity-historical-replay-v2.json": "bb453bbd19ba16cde5a9750a2e2484fcddfd57d2d15981fb21814ea8d698f4fb",
+    "docs/2026-12-02/pace-claim-guard-polarity-historical-replay-v3.json": "4df780704bffa2954b3c682a08f958f8b7e951994ff452042835664d5bfc0b47",
+    "benchmark/results/pace_research/paired_framework/20261118-pacev11-compact-facet-full50-cont10/cases.jsonl": "158558bab46f9211ff8d31c32540003cf8342f29719a09a97c0683324bb141d9",
+    "benchmark/results/pace_research/paired_framework/20261118-pacev11-compact-facet-full50-cont10/paired-results.json": "bf8d81b99a5abce4d28017817fe700766f5fe3c5879f3a47a20a25b661666547",
+    "prenatal_rag/postcheck/claim_guard.py": "39a2704639f876497bef9a7011323dc5e325e6b6722df65940f9e6f2b7fe60c1"
+  },
+  "limitations": [
+    "Historical outputs have no independent semantic labels; reduced heuristic flags are not a correctness or safety improvement estimate.",
+    "Synthetic challenge results cover only explicit local English/Chinese negation and selected controls.",
+    "Semantic review remains pending; production_ready=false."
+  ]
+}

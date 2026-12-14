@@ -1,0 +1,30 @@
+{
+  "artifact": "pace_independent_review",
+  "task_id": "PACE-DIAG-02B-R2",
+  "reviewed_at": "2026-11-01T01:21:16.931142+08:00",
+  "decision": "partial; no acceptance",
+  "delivery_manifest": {
+    "path": "benchmark/results/pace_research/diagnostics/pace-diag02br2-20261101-v1/manifest.json",
+    "sha256": "2033b16d4c1bcfe3c3f76e1dd218bbc02b725d473a8dde0fbec0b0e69f4b6565",
+    "registered_files": 37,
+    "hash_mismatches": []
+  },
+  "frozen_inputs_checked": 1459,
+  "frozen_mismatches": [],
+  "immutable_runtime_checked": 54,
+  "runtime_mismatches": [],
+  "code_sha256": {
+    "benchmark/pace_research/diag02b_offline.py": "b7950f7065b38b313000a0299b52f53c7e084914ba7f4c4ce1eea1649aa15970",
+    "benchmark/pace_research/diag02b_r1_probes.py": "ebf3f4090adabc6703487d5a6a4eea5eb59d0755b0b338103d4b6d361d54daa9",
+    "tests/test_pace_diag_02b.py": "f07d64f4e2aef906e24ac017b18abeb03389801ea71cc0bc837d1b28c380db21"
+  },
+  "executor_exit_code": 0,
+  "executor_selftest": "775 passed; independent full regression deferred because actual counterexamples reject acceptance",
+  "counterexamples": {
+    "link_identity": "benchmark/results/pace_research/diagnostics/pace-diag02br2-review-20261101-v1/link-binding-probes.json",
+    "stomach_original": "benchmark/results/pace_research/diagnostics/pace-diag02br2-review-20261101-v1/stomach-counterexample.json",
+    "semantic": "benchmark/results/pace_research/diagnostics/pace-diag02br2-review-20261101-v1/semantic-counterexamples.json"
+  },
+  "no_implementation_edited_by_reviewer": true,
+  "production_authorization": false
+}

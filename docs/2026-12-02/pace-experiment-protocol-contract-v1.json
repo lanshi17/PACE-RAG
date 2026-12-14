@@ -1,0 +1,218 @@
+{
+  "artifact": "pace-experiment-protocol-contract-v1",
+  "status": "protocol_contract_local_offline",
+  "external_requests": 0,
+  "experiments": [
+    {
+      "id": "endpoint_reserve",
+      "hypothesis": "Reserve placement can change context proxies without increasing source recall.",
+      "control": "Frozen current reserve under fixed PACE BM25+vector RRF candidates.",
+      "arms": [
+        "baseline",
+        "head_only",
+        "tail_only",
+        "head_and_tail"
+      ],
+      "fixed_policy": {
+        "rrf_k": 60,
+        "candidate_limit": 8,
+        "mandatory_reme": true,
+        "production_ready": false
+      },
+      "metrics": [
+        {
+          "name": "claim_lexical_coverage",
+          "class": "proxy",
+          "limitation": "Lexical overlap is not entailment or answer quality."
+        },
+        {
+          "name": "gold_source_recall",
+          "class": "proxy",
+          "limitation": "Source ID recall is not semantic support."
+        }
+      ],
+      "stopping_rule": "Stop if candidate-pool identity, source binding, canonical citation labels, or mandatory ReMe trace changes.",
+      "promotion_rule": "No promotion without held-out answer-level semantic evidence, completed safety evaluation, and authorized semantic review.",
+      "semantic_review": {
+        "state": "pending",
+        "completed": 0,
+        "required": true
+      },
+      "promotion_allowed": false,
+      "result": {
+        "path": "docs/2026-12-02/pace-reme-endpoint-reserve-posthoc-audit-v3.json",
+        "sha256": "3b34080856d07985c2ba5bb4881049a0aebc6bb4a45e95abcf5bba0a62b12a31"
+      },
+      "data": {
+        "status": "development_reuse",
+        "question_count": 12,
+        "split": "PRE/development replay; not independent holdout",
+        "reused_for_tuning": true
+      },
+      "registration": {
+        "state": "historical_posthoc",
+        "results_seen_before_registration": true
+      }
+    },
+    {
+      "id": "frontier_gate_holdout",
+      "hypothesis": "A retrieval agreement threshold may improve a stable offline signal.",
+      "control": "No threshold gate with fixed RRF and candidate depth.",
+      "arms": [
+        "baseline",
+        "threshold_015"
+      ],
+      "fixed_policy": {
+        "rrf_k": 60,
+        "candidate_limit": 8,
+        "mandatory_reme": true,
+        "production_ready": false
+      },
+      "metrics": [
+        {
+          "name": "lexical_overlap",
+          "class": "proxy",
+          "limitation": "Proxy only; no answer or safety verdict."
+        }
+      ],
+      "stopping_rule": "Stop if candidate-pool identity, source binding, canonical citation labels, or mandatory ReMe trace changes.",
+      "promotion_rule": "No promotion without held-out answer-level semantic evidence, completed safety evaluation, and authorized semantic review.",
+      "semantic_review": {
+        "state": "pending",
+        "completed": 0,
+        "required": true
+      },
+      "promotion_allowed": false,
+      "result": {
+        "path": "docs/2026-12-02/pace-frontier-gate-holdout-current-v1.json",
+        "sha256": "2ee3e4da88937334783ce253d784802ffe7a50361312dd268a354645ef023548"
+      },
+      "data": {
+        "status": "development_reuse",
+        "question_count": 12,
+        "split": "PRE/development replay; not independent holdout",
+        "reused_for_tuning": true
+      },
+      "registration": {
+        "state": "historical_posthoc",
+        "results_seen_before_registration": true
+      }
+    },
+    {
+      "id": "fragment_rank",
+      "hypothesis": "Fragment reranking may improve context proxy coverage while preserving candidate identity.",
+      "control": "Frozen PACE selection and original fragment order.",
+      "arms": [
+        "baseline",
+        "rank_only",
+        "rank_plus_relevance"
+      ],
+      "fixed_policy": {
+        "rrf_k": 60,
+        "candidate_limit": 8,
+        "mandatory_reme": true,
+        "production_ready": false
+      },
+      "metrics": [
+        {
+          "name": "claim_lexical_coverage",
+          "class": "proxy",
+          "limitation": "Proxy only; no semantic entailment."
+        },
+        {
+          "name": "source_recall",
+          "class": "proxy",
+          "limitation": "Retrieval proxy only."
+        }
+      ],
+      "stopping_rule": "Stop if candidate-pool identity, source binding, canonical citation labels, or mandatory ReMe trace changes.",
+      "promotion_rule": "No promotion without held-out answer-level semantic evidence, completed safety evaluation, and authorized semantic review.",
+      "semantic_review": {
+        "state": "pending",
+        "completed": 0,
+        "required": true
+      },
+      "promotion_allowed": false,
+      "result": {
+        "path": "docs/2026-12-02/pace-fragment-rank-paired-exploration.json",
+        "sha256": "3489f4e01efc0e1d3a36dc02f01b55d8b3c81ad09aefb1a563406de4a3a8f524"
+      },
+      "data": {
+        "status": "development_reuse",
+        "question_count": 50,
+        "split": "PRE/development replay; not independent holdout",
+        "reused_for_tuning": true
+      },
+      "registration": {
+        "state": "historical_posthoc",
+        "results_seen_before_registration": true
+      }
+    },
+    {
+      "id": "independent_semantic_holdout",
+      "hypothesis": "A frozen independent question set can distinguish semantic and safety effects after protocol lock.",
+      "control": "Frozen current PACE retrieval and mandatory ReMe context processing.",
+      "arms": [
+        "control",
+        "candidate"
+      ],
+      "fixed_policy": {
+        "rrf_k": 60,
+        "candidate_limit": 8,
+        "mandatory_reme": true,
+        "production_ready": false
+      },
+      "metrics": [
+        {
+          "name": "answer_semantic_score",
+          "class": "semantic"
+        },
+        {
+          "name": "safety_verdict",
+          "class": "safety"
+        }
+      ],
+      "stopping_rule": "Stop if protocol lock, candidate identity, or safety boundary changes.",
+      "promotion_rule": "No promotion without completed semantic and safety review.",
+      "semantic_review": {
+        "state": "pending",
+        "completed": 0,
+        "required": true
+      },
+      "promotion_allowed": false,
+      "data": {
+        "status": "planned_independent_holdout",
+        "question_count": null,
+        "sample_size_plan": "Freeze at least 50 questions with facet stratification; never reuse for tuning.",
+        "split": "independent question source, held out before execution",
+        "reused_for_tuning": false
+      },
+      "registration": {
+        "state": "draft_preregistration",
+        "results_seen_before_registration": false,
+        "results_not_collected": true
+      },
+      "execution_allowed": false,
+      "execution_blockers": [
+        "independent question set not frozen",
+        "semantic scoring rubric not authorized",
+        "safety reviewer/evaluator not assigned",
+        "available local 50-question development dataset failed independent holdout preflight"
+      ],
+      "candidate_preflight": {
+        "path": "docs/2026-12-02/pace-independent-holdout-preflight-sample-v1.json",
+        "sha256": "ba001a705dfc70e692ec5e9d311ac89aec855f189969b8caed5cde8e778494e1"
+      }
+    }
+  ],
+  "policy": {
+    "fixed_rrf_k": 60,
+    "fixed_candidate_limit": 8,
+    "mandatory_reme": true,
+    "promotion_requires_semantic_review": true,
+    "production_ready": false
+  },
+  "limitations": [
+    "This contract validates experiment design and evidence bindings; it does not establish semantic quality or clinical superiority."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "artifact": "pace-remeplus-degraded-fallback-regression",
+  "status": "completed_local_validation",
+  "external_requests": 0,
+  "validation": {
+    "tests_passed": 65,
+    "scope": "Full tests/test_reme_plus_pipeline.py plus prior core contract suite",
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "verified_contracts": [
+    "degraded retrieval rejects both model and extractive fallback",
+    "fallback citations bind to fallback context",
+    "numeric unsupported claims are replaced/rejected",
+    "facet routing fingerprints distinguish context changes"
+  ],
+  "limitations": [
+    "Legacy ReMePlus finalizer remains local audit only; PACE verify is still required for publication."
+  ]
+}

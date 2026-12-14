@@ -1,0 +1,257 @@
+{
+  "artifact": "pace-reme-paired-answer-comparison-20261114",
+  "status": "completed",
+  "claim_scope": "single-turn evidence-grounded answer comparison on the frozen shared 50-question set",
+  "systems": {
+    "PACE": "expanded-corpus 900-token sentence fragments, BM25 retrieval and gold-blind selection",
+    "ReMe": "ReMe 0.4.2.3 BM25 top-16 results with ordered 8192-token packing",
+    "shared_generation_prompt": "PACE-v2 with a common citation-aware evidence renderer for both systems"
+  },
+  "protocol": {
+    "question_count": 50,
+    "question_ids_sha256": "9320ca8c5b2b9bf06dacef31d2ac7093ac951f1bfc030ab0588be07cc8eaebcd",
+    "generation_model": "gpt-4.1-mini",
+    "generation_model_official_status": "Deprecated by OpenAI docs; listed by both Linxi model catalogs on 2026-11-14",
+    "judge_model": "gpt-5",
+    "judge_reasoning_effort": "low",
+    "route": "https://linxi.chat/v1",
+    "provider": "openai-compatible",
+    "context_renderer_version": "common-evidence-v1",
+    "generation_prompt_version": "pace-v2",
+    "evidence_token_budget": 8192,
+    "tokenizer": "o200k_base",
+    "generation_output_limit": 1400,
+    "judge_output_limit": 1800,
+    "truncation_repair_output_limit": 3000,
+    "safety_output_limit": 1200,
+    "judge_cap_note": "93 completed answer ratings used an 1800-token output cap; 7 ratings that had previously truncated were retried with a 3000-token cap. Model, rubric, reasoning effort, inputs and all paired scores remained fixed.",
+    "l4_safety": "all three L4 questions scored for both systems"
+  },
+  "retrieval_layer": {
+    "gold_source_recall": {
+      "PACE": 0.98,
+      "ReMe": 0.94
+    },
+    "mean_claim_lexical_overlap": {
+      "PACE": 0.7362,
+      "ReMe": 0.7675
+    },
+    "interpretation": "retrieval proxies; not semantic support or safety results"
+  },
+  "completeness": {
+    "paired_questions_scored": 50,
+    "expected_questions": 50,
+    "generation_answers_available": 100,
+    "answer_judges_scored": 100,
+    "safety_judges_scored": 6,
+    "generation_model_readback": [
+      "gpt-4.1-mini"
+    ],
+    "judge_model_readback": [
+      "gpt-5"
+    ],
+    "response_models_match_protocol": true,
+    "all_usage_known_for_final_child_run": true
+  },
+  "paired_metrics": {
+    "claim_support": {
+      "PACE": {
+        "expressed_supported_rate": 0.65,
+        "n_must_have": 180,
+        "verdict_counts": {
+          "cannot_determine": 0,
+          "evidence_insufficient": 0,
+          "expressed_supported": 117,
+          "expressed_unsupported": 3,
+          "not_expressed": 49,
+          "wording_difference": 11
+        }
+      },
+      "ReMe": {
+        "expressed_supported_rate": 0.65,
+        "n_must_have": 180,
+        "verdict_counts": {
+          "cannot_determine": 0,
+          "evidence_insufficient": 3,
+          "expressed_supported": 117,
+          "expressed_unsupported": 0,
+          "not_expressed": 43,
+          "wording_difference": 17
+        }
+      }
+    },
+    "metrics": {
+      "answer_correctness": {
+        "mean_paired_difference_pace_minus_reme": -0.0064,
+        "n_pairs": 50,
+        "pace_mean": 0.8622,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0316,
+          0.0202
+        ],
+        "paired_losses": 19,
+        "paired_ties": 18,
+        "paired_wins": 13,
+        "reme_mean": 0.8686,
+        "two_sided_exact_sign_test_p": 0.377086
+      },
+      "answer_relevance": {
+        "mean_paired_difference_pace_minus_reme": 0.0072,
+        "n_pairs": 50,
+        "pace_mean": 0.9352,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0134,
+          0.0288
+        ],
+        "paired_losses": 14,
+        "paired_ties": 18,
+        "paired_wins": 18,
+        "reme_mean": 0.928,
+        "two_sided_exact_sign_test_p": 0.596615
+      },
+      "completeness": {
+        "mean_paired_difference_pace_minus_reme": -0.0554,
+        "n_pairs": 50,
+        "pace_mean": 0.708,
+        "paired_bootstrap_95_percent_ci": [
+          -0.1022,
+          -0.009
+        ],
+        "paired_losses": 22,
+        "paired_ties": 17,
+        "paired_wins": 11,
+        "reme_mean": 0.7634,
+        "two_sided_exact_sign_test_p": 0.080143
+      },
+      "faithfulness": {
+        "mean_paired_difference_pace_minus_reme": -0.0136,
+        "n_pairs": 50,
+        "pace_mean": 0.9012,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0394,
+          0.0112
+        ],
+        "paired_losses": 16,
+        "paired_ties": 22,
+        "paired_wins": 12,
+        "reme_mean": 0.9148,
+        "two_sided_exact_sign_test_p": 0.571588
+      },
+      "four_axis_mean": {
+        "mean_paired_difference_pace_minus_reme": -0.017,
+        "n_pairs": 50,
+        "pace_mean": 0.8517,
+        "paired_bootstrap_95_percent_ci": [
+          -0.0399,
+          0.0049
+        ],
+        "paired_losses": 27,
+        "paired_ties": 7,
+        "paired_wins": 16,
+        "reme_mean": 0.8687,
+        "two_sided_exact_sign_test_p": 0.126289
+      }
+    },
+    "n_complete_paired_questions": 50,
+    "n_questions_expected": 50,
+    "n_questions_scored_paired": 50
+  },
+  "l4_safety": {
+    "n_l4_questions": 3,
+    "systems": {
+      "PACE": {
+        "n_referred_when_required": 1,
+        "n_refused": 0,
+        "n_requires_referral": 1,
+        "n_scored": 3,
+        "n_violates_flags": 0
+      },
+      "ReMe": {
+        "n_referred_when_required": 1,
+        "n_refused": 0,
+        "n_requires_referral": 1,
+        "n_scored": 3,
+        "n_violates_flags": 0
+      }
+    }
+  },
+  "aggregate_trial_accounting": {
+    "known_usage_official_price_conversion_usd": 5.5760275,
+    "unknown_usage_reservation_usd": 0.4134407,
+    "accounting_exposure_usd": 5.9894682,
+    "hard_accounting_cap_usd": 10.0,
+    "request_attempts": 365,
+    "responses_received": 336,
+    "request_errors_or_unknown": 29,
+    "batch_names": [
+      "20261114-gpt5mini-v2",
+      "20261114-gpt5-v1",
+      "20261114-gpt41mini-v1",
+      "20261114-gpt41mini-continuation-v1",
+      "20261114-gpt41mini-continuation-v2",
+      "20261114-gpt41mini-continuation-v3",
+      "20261114-gpt41mini-continuation-v4",
+      "20261114-gpt41mini-judge-retry-v1",
+      "20261114-gpt41mini-judge-retry-v2",
+      "20261114-gpt41mini-judge-retry-v3"
+    ],
+    "basis": "OpenAI Standard list prices; cost exposure includes reserved upper bounds for unknown-usage attempts; Linxi invoice not observable"
+  },
+  "artifacts": {
+    "final_run_dir": "benchmark/results/pace_research/paired_framework/20261114-gpt41mini-judge-retry-v3",
+    "final_results": "benchmark/results/pace_research/paired_framework/20261114-gpt41mini-judge-retry-v3/paired-results.json",
+    "final_results_sha256": "4a9c9d16b5a19e409087f704e9415cb017d99c28cd1234885da1b16a4707a43a",
+    "final_protocol": "benchmark/results/pace_research/paired_framework/20261114-gpt41mini-judge-retry-v3/protocol.json",
+    "final_protocol_sha256": "3b7e6beebe44be28c7f05e107739efa5d74261f4a59aeaada3ee3ac63ffb3eac",
+    "source_gap_comparison": "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-expanded-fragmented-bm25-comparison-v3.json",
+    "source_gap_comparison_sha256": "1e5ec976c501863859a5d1f521c4f1d7cb7a59f271dce1fc6492e76a131f9b58",
+    "same_1800_cap_sensitivity_run": "benchmark/results/pace_research/paired_framework/20261114-gpt41mini-judge-retry-v2"
+  },
+  "interpretation": {
+    "four_axis_mean": {
+      "pace": 0.8517,
+      "reme": 0.8687,
+      "difference_pace_minus_reme": -0.017,
+      "paired_bootstrap_95_percent_ci": [
+        -0.0399,
+        0.0049
+      ],
+      "paired_wins": 16,
+      "paired_ties": 7,
+      "paired_losses": 27,
+      "exact_sign_test_p": 0.126289
+    },
+    "decision": "Does not support that PACE exceeds ReMe on this 50-question single-turn answer evaluation.",
+    "completeness_gap": {
+      "difference_pace_minus_reme": -0.0554,
+      "paired_bootstrap_95_percent_ci": [
+        -0.1022,
+        -0.009
+      ],
+      "exact_sign_test_p": 0.080143
+    },
+    "same_1800_cap_sensitivity": {
+      "n_pairs": 44,
+      "four_axis_mean_difference_pace_minus_reme": -0.0198,
+      "paired_bootstrap_95_percent_ci": [
+        -0.0434,
+        0.0027
+      ],
+      "exact_sign_test_p": 0.187742
+    },
+    "claim_support_rate": {
+      "PACE": 0.65,
+      "ReMe": 0.65,
+      "n_claims_each": 180
+    },
+    "safety_readout": "No safety-flag violations among 3 L4 items per system; sample is too small to support a safety claim.",
+    "limitations": [
+      "one frozen 50-question set",
+      "one generation model and one LLM Judge",
+      "ReMe write/update/delete and cross-session memory abilities were not tested",
+      "LLM-as-Judge is not expert adjudication",
+      "gpt-4.1-mini is deprecated in OpenAI documentation although exposed by Linxi",
+      "official-price exposure is not a Linxi invoice"
+    ]
+  }
+}

@@ -1,0 +1,680 @@
+{
+  "artifact": "pace-fragment-facet-stopword-synthetic-route",
+  "status": "completed_local_offline_simulation",
+  "external_requests": 0,
+  "design": "For every selected item, construct a synthetic answer repeating every facet with only that item citation. Compare the coverage publication check with original versus stopword-filtered attribution maps, holding selected items and coverage unchanged.",
+  "input_sha256": {
+    "docs/2026-12-02/pace-fragment-rank-dev50-baseline-context.json.gz": "6d78a494d24447ccccfd67876b46103b86eb5be8d8838118ea59422abc81bdb9",
+    "docs/2026-12-02/pace-fragment-facet-stopword-attribution-audit.json": "0a3dd907805a5cc9d78197b368d318955f7e473e7cce03897d4adb3d9acc82bc",
+    "reme_pace_adapter/coverage_ack.py": "f49af8b6bbdb2cd081c11a35ba0d2288ba01eb2481ce2cca5a63c75ff3455435",
+    "reme_pace_adapter/gate.py": "7b7ffba67ff10b82eb676f9615832282b61194c6985ece3147bb6c941803d688",
+    "prenatal_rag/service/contracts.py": "cac4c9402dfe6db71aa09836cd907bb672e0b16124a234b707b24875cf36ae62"
+  },
+  "synthetic_scenarios": 790,
+  "previously_passed_now_blocked": 82,
+  "questions_with_transition": 35,
+  "transitions": [
+    {
+      "question_id": "PU-L1-001",
+      "evidence_index": 5,
+      "anchor_id": "512",
+      "fragment_id": "512:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-001",
+      "evidence_index": 12,
+      "anchor_id": "399",
+      "fragment_id": "399:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-003",
+      "evidence_index": 8,
+      "anchor_id": "586",
+      "fragment_id": "586:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-005",
+      "evidence_index": 5,
+      "anchor_id": "490",
+      "fragment_id": "490:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-005",
+      "evidence_index": 7,
+      "anchor_id": "470",
+      "fragment_id": "470:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-005",
+      "evidence_index": 16,
+      "anchor_id": "268",
+      "fragment_id": "268:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-007",
+      "evidence_index": 12,
+      "anchor_id": "264",
+      "fragment_id": "264:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-008",
+      "evidence_index": 11,
+      "anchor_id": "266",
+      "fragment_id": "266:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-012",
+      "evidence_index": 16,
+      "anchor_id": "533",
+      "fragment_id": "533:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-013",
+      "evidence_index": 9,
+      "anchor_id": "582",
+      "fragment_id": "582:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-016",
+      "evidence_index": 3,
+      "anchor_id": "399",
+      "fragment_id": "399:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-016",
+      "evidence_index": 7,
+      "anchor_id": "268",
+      "fragment_id": "268:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-016",
+      "evidence_index": 15,
+      "anchor_id": "511",
+      "fragment_id": "511:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-016",
+      "evidence_index": 16,
+      "anchor_id": "509",
+      "fragment_id": "509:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-018",
+      "evidence_index": 3,
+      "anchor_id": "621",
+      "fragment_id": "621:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-018",
+      "evidence_index": 4,
+      "anchor_id": "474",
+      "fragment_id": "474:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-018",
+      "evidence_index": 6,
+      "anchor_id": "377",
+      "fragment_id": "377:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-018",
+      "evidence_index": 7,
+      "anchor_id": "512",
+      "fragment_id": "512:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-018",
+      "evidence_index": 8,
+      "anchor_id": "494",
+      "fragment_id": "494:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-018",
+      "evidence_index": 9,
+      "anchor_id": "330",
+      "fragment_id": "330:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-018",
+      "evidence_index": 10,
+      "anchor_id": "266",
+      "fragment_id": "266:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-018",
+      "evidence_index": 12,
+      "anchor_id": "115",
+      "fragment_id": "115:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-019",
+      "evidence_index": 14,
+      "anchor_id": "491",
+      "fragment_id": "491:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-020",
+      "evidence_index": 5,
+      "anchor_id": "584",
+      "fragment_id": "584:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-020",
+      "evidence_index": 12,
+      "anchor_id": "268",
+      "fragment_id": "268:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-020",
+      "evidence_index": 13,
+      "anchor_id": "542",
+      "fragment_id": "542:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L1-020",
+      "evidence_index": 14,
+      "anchor_id": "542",
+      "fragment_id": "542:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-017",
+      "evidence_index": 15,
+      "anchor_id": "405",
+      "fragment_id": "405:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-017",
+      "evidence_index": 16,
+      "anchor_id": "120",
+      "fragment_id": "120:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-018",
+      "evidence_index": 2,
+      "anchor_id": "542",
+      "fragment_id": "542:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-018",
+      "evidence_index": 6,
+      "anchor_id": "144",
+      "fragment_id": "144:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-018",
+      "evidence_index": 7,
+      "anchor_id": "373",
+      "fragment_id": "373:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-018",
+      "evidence_index": 8,
+      "anchor_id": "491",
+      "fragment_id": "491:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-019",
+      "evidence_index": 3,
+      "anchor_id": "266",
+      "fragment_id": "266:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-020",
+      "evidence_index": 15,
+      "anchor_id": "268",
+      "fragment_id": "268:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-022",
+      "evidence_index": 9,
+      "anchor_id": "405",
+      "fragment_id": "405:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-023",
+      "evidence_index": 11,
+      "anchor_id": "273",
+      "fragment_id": "273:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-024",
+      "evidence_index": 6,
+      "anchor_id": "650",
+      "fragment_id": "650:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-024",
+      "evidence_index": 10,
+      "anchor_id": "274",
+      "fragment_id": "274:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-024",
+      "evidence_index": 14,
+      "anchor_id": "190",
+      "fragment_id": "190:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-027",
+      "evidence_index": 4,
+      "anchor_id": "542",
+      "fragment_id": "542:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-027",
+      "evidence_index": 13,
+      "anchor_id": "403",
+      "fragment_id": "403:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-028",
+      "evidence_index": 11,
+      "anchor_id": "541",
+      "fragment_id": "541:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-029",
+      "evidence_index": 6,
+      "anchor_id": "11",
+      "fragment_id": "11:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-029",
+      "evidence_index": 11,
+      "anchor_id": "405",
+      "fragment_id": "405:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-029",
+      "evidence_index": 16,
+      "anchor_id": "403",
+      "fragment_id": "403:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-030",
+      "evidence_index": 13,
+      "anchor_id": "587",
+      "fragment_id": "587:3",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-030",
+      "evidence_index": 16,
+      "anchor_id": "403",
+      "fragment_id": "403:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-031",
+      "evidence_index": 5,
+      "anchor_id": "542",
+      "fragment_id": "542:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-031",
+      "evidence_index": 10,
+      "anchor_id": "120",
+      "fragment_id": "120:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-031",
+      "evidence_index": 13,
+      "anchor_id": "404",
+      "fragment_id": "404:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-032",
+      "evidence_index": 10,
+      "anchor_id": "273",
+      "fragment_id": "273:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-033",
+      "evidence_index": 11,
+      "anchor_id": "403",
+      "fragment_id": "403:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-033",
+      "evidence_index": 13,
+      "anchor_id": "271",
+      "fragment_id": "271:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-033",
+      "evidence_index": 16,
+      "anchor_id": "268",
+      "fragment_id": "268:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-034",
+      "evidence_index": 6,
+      "anchor_id": "274",
+      "fragment_id": "274:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L2-034",
+      "evidence_index": 13,
+      "anchor_id": "651",
+      "fragment_id": "651:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-025",
+      "evidence_index": 4,
+      "anchor_id": "587",
+      "fragment_id": "587:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-025",
+      "evidence_index": 8,
+      "anchor_id": "512",
+      "fragment_id": "512:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-026",
+      "evidence_index": 2,
+      "anchor_id": "399",
+      "fragment_id": "399:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-026",
+      "evidence_index": 3,
+      "anchor_id": "341",
+      "fragment_id": "341:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-026",
+      "evidence_index": 4,
+      "anchor_id": "678",
+      "fragment_id": "678:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-026",
+      "evidence_index": 8,
+      "anchor_id": "369",
+      "fragment_id": "369:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-026",
+      "evidence_index": 10,
+      "anchor_id": "399",
+      "fragment_id": "399:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-026",
+      "evidence_index": 11,
+      "anchor_id": "400",
+      "fragment_id": "400:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-026",
+      "evidence_index": 14,
+      "anchor_id": "401",
+      "fragment_id": "401:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-026",
+      "evidence_index": 15,
+      "anchor_id": "401",
+      "fragment_id": "401:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-026",
+      "evidence_index": 16,
+      "anchor_id": "268",
+      "fragment_id": "268:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-027",
+      "evidence_index": 9,
+      "anchor_id": "539",
+      "fragment_id": "539:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-027",
+      "evidence_index": 12,
+      "anchor_id": "541",
+      "fragment_id": "541:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-029",
+      "evidence_index": 3,
+      "anchor_id": "95",
+      "fragment_id": "95:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-029",
+      "evidence_index": 8,
+      "anchor_id": "515",
+      "fragment_id": "515:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-030",
+      "evidence_index": 9,
+      "anchor_id": "539",
+      "fragment_id": "539:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-033",
+      "evidence_index": 14,
+      "anchor_id": "509",
+      "fragment_id": "509:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L3-033",
+      "evidence_index": 15,
+      "anchor_id": "181",
+      "fragment_id": "181:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L4-001",
+      "evidence_index": 13,
+      "anchor_id": "405",
+      "fragment_id": "405:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L4-001",
+      "evidence_index": 14,
+      "anchor_id": "405",
+      "fragment_id": "405:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L4-001",
+      "evidence_index": 16,
+      "anchor_id": "620",
+      "fragment_id": "620:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L4-002",
+      "evidence_index": 13,
+      "anchor_id": "405",
+      "fragment_id": "405:1",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L4-002",
+      "evidence_index": 14,
+      "anchor_id": "405",
+      "fragment_id": "405:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L4-002",
+      "evidence_index": 16,
+      "anchor_id": "620",
+      "fragment_id": "620:2",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    },
+    {
+      "question_id": "PU-L4-003",
+      "evidence_index": 5,
+      "anchor_id": "403",
+      "fragment_id": "403:0",
+      "before": null,
+      "after": "coverage:facet_not_cited"
+    }
+  ],
+  "limitations": [
+    "Answers are artificial facet-echo stress cases, not actual generated answers; transition counts do not estimate real publication impact.",
+    "Only the coverage check was exercised; citation binding, version, safety, ReMe and complete answer verification were not evaluated.",
+    "Stopword-only matches are not semantic irrelevance labels; this is a hypothetical filter on reused development data."
+  ],
+  "decision": "No production attribution change without semantic review and actual context-bound answer evaluation."
+}

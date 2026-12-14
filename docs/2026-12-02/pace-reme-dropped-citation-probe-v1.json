@@ -1,0 +1,33 @@
+{
+  "artifact": "pace-reme-dropped-citation-probe",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "outcomes": {
+    "dropped_e1": {
+      "answer": "First evidence [E1].",
+      "optimized_indices": [
+        2
+      ],
+      "citation_status": "out_of_range",
+      "claim_binding_safe": false,
+      "published": false,
+      "reason": "citation:out_of_range"
+    },
+    "kept_e2": {
+      "answer": "Second evidence [E2].",
+      "optimized_indices": [
+        2
+      ],
+      "citation_status": "mapped",
+      "claim_binding_safe": true,
+      "published": true,
+      "reason": "pace_gates_passed"
+    }
+  },
+  "verify_calls": 2,
+  "errors": [],
+  "limitations": [
+    "Synthetic EvidenceStore and optimizer override; verifies citation boundary behavior, not semantic quality.",
+    "No model, ReMe SDK or external service was invoked."
+  ]
+}

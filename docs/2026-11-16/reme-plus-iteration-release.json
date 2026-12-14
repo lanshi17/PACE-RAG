@@ -1,0 +1,271 @@
+{
+  "artifact": "reme-plus-architecture-iteration-release",
+  "date": "2026-11-16",
+  "status": "implemented_offline_validated_not_superiority_proven",
+  "architecture": {
+    "memory_owner": "ReMe workspace and index",
+    "adapter": "prenatal_rag.evidence.reme_plus_pipeline.HttpReMeBackend",
+    "supplemental_adapter": "prenatal_rag.evidence.reme_plus_pipeline.EvidenceStoreBackend",
+    "orchestrator": "prenatal_rag.evidence.reme_plus_pipeline.ReMePlusPipeline",
+    "native_context_policy": "preserve_native=true by default",
+    "retrieval": [
+      "native whole-question ReMe search",
+      "facet search for independent clauses",
+      "weighted facet RRF (whole question 0.5; independent clauses 1.0)",
+      "bounded ReMe read repair for [Part x/y] hits (max 2, additive only)",
+      "bounded ReMe wikilink traversal/read repair for uncovered facets (default depth 1)",
+      "sentence-aware bounded graph-read fragmentation with anchor-header preservation",
+      "adaptive fragmentation for supplemental facet/read hits while native context stays atomic",
+      "source-identity guard for named comparisons",
+      "path/range/text fingerprint deduplication",
+      "budgeted additive evidence packing",
+      "atomic native-context preservation",
+      "opt-in query-only coverage repair with replacement audit"
+    ],
+    "answer_layer": [
+      "uncovered-facet contract",
+      "degraded-mode contract on backend failure",
+      "trace and deterministic fingerprint",
+      "canonical generation messages and SHA-256",
+      "empty-native retrieval degraded state",
+      "strict publish gate for citation/facet failures",
+      "citation and safety postchecks remain host responsibilities"
+    ]
+  },
+  "reme_contract": {
+    "http": "POST /search with query and limit",
+    "python_sdk": "async ReMe.run_job('search', query=..., limit=...) via run_async",
+    "workspace_write_policy": "ReMe+ does not write answers or metadata back to ReMe"
+  },
+  "real_reme_integration": {
+    "artifact": "docs/2026-11-16/reme-runtime-integration.md",
+    "reme_version": "0.4.2.2",
+    "agentscope_version": "2.0.11",
+    "http_health_search_read": true,
+    "python_sdk_run_job": true,
+    "http_read_response_shape": "success+answer+metadata",
+    "python_sdk_read_response_shape": "Response(success, answer, metadata)",
+    "read_repair_count_verified": 1,
+    "http_traverse_response_shape": "answer.seeds+nodes+edges",
+    "python_sdk_traverse_verified": true,
+    "graph_repair_count_verified": 1,
+    "graph_fragmenting_verified": true,
+    "native_preserved_after_read_repair": true,
+    "same_chunk_read_deduplicated": true,
+    "pipeline_run_async": true,
+    "model_requests": 0
+  },
+  "shared_relay_config": {
+    "generation_key_env": "RAG_API_KEY",
+    "generation_base_env": "RAG_API_BASE",
+    "judge_fallback_key_env": "RAG_API_KEY",
+    "judge_fallback_base_env": "RAG_API_BASE",
+    "explicit_judge_overrides": true,
+    "secrets_persisted": false
+  },
+  "validation": {
+    "external_requests": 0,
+    "command": ".venv/bin/pytest -q tests/test_reme_plus*.py tests/test_pace_prompt_versions.py tests/test_qa_judge_env.py tests/test_paired_framework_run.py tests/test_paired_context_variant_analysis.py tests/test_answer_contract_offline_audit.py",
+    "result": "all selected tests passed",
+    "extended_targeted_regression": "117 passed",
+    "compileall": "passed",
+    "git_diff_check": "passed for tracked files"
+  },
+  "runtime_offline_audit": {
+    "artifact": "tmp/reme-plus-pipeline-offline-audit-20261116-v8.json",
+    "question_count": 50,
+    "native_preservation_failure_count": 0,
+    "mean_lexical_coverage_delta": 0.0,
+    "mean_source_recall_delta": 0.0,
+    "interpretation": "source-premise boundary and runtime no-regression proof, not answer-quality superiority",
+    "facet_count": 58,
+    "uncovered_facet_count": 2,
+    "questions_with_uncovered_facets": 1
+  },
+  "coverage_repair_diagnostic": {
+    "artifact": "tmp/reme-plus-pipeline-offline-audit-20261116-repair.json",
+    "mean_lexical_coverage_delta": -0.01366,
+    "native_preservation_failure_count": 30,
+    "promotion": "rejected_as_default",
+    "reason": "query-only lexical relevance is not a safe replacement criterion"
+  },
+  "answer_contract_candidate": {
+    "prompt_version": "pace-reme-plus-facet-contract",
+    "postcheck": "audit_reme_plus_answer",
+    "status": "offline_registered_not_endpoint_validated",
+    "default_changed": false,
+    "source_premise_guard": true
+  },
+  "answer_contract_offline_audit": {
+    "artifact": "tmp/reme-plus-answer-contract-audit-20261116.json",
+    "question_count": 50,
+    "pace_citation_routing_complete": 45,
+    "reme_citation_routing_complete": 43,
+    "pace_no_citations": 3,
+    "reme_no_citations": 7,
+    "interpretation": "posthoc citation-routing signal, not semantic or correctness proof"
+  },
+  "failed_batch_accounting": {
+    "batch": "20261116-reme-plus-vs-reme-micro-v2",
+    "status": "closed_incomplete_pair",
+    "reason": "generation and answer Judge hit max_output_tokens; no complete paired score",
+    "known_actual_cost_usd": 0.02719205,
+    "requests_with_known_usage": 3,
+    "unknown_cost_usd": 0.0,
+    "retry": false,
+    "interpretation": "excluded from quality comparison"
+  },
+  "reme_plus_model_diagnostic": {
+    "artifact": "docs/2026-11-16/reme-plus-gpt4omini-diagnostic.json",
+    "status": "closed_incomplete_pair",
+    "generation_model": "gpt-4o-mini",
+    "question_count": 1,
+    "generation_requests": 2,
+    "answer_judge_requests": 0,
+    "known_actual_cost_usd": 0.00287655,
+    "unknown_cost_usd": 0.0,
+    "finish_reason": "max_output_tokens",
+    "retry": false,
+    "superiority_claim": false
+  },
+  "gpt4omini_512_preflight": {
+    "artifact": "docs/2026-11-16/reme-plus-gpt4omini-512-preflight.json",
+    "status": "rejected_budget_before_requests",
+    "required_reserved_cost_usd_upper_bound": 0.076637,
+    "remaining_conservative_budget_usd": 0.06745985,
+    "additional_budget_needed_usd": 0.00917715,
+    "external_requests": 0,
+    "retry": false
+  },
+  "budget_accounting": {
+    "conservative_bound_before_micro_usd": 9.90247155,
+    "micro_known_cost_usd": 0.02719205,
+    "reme_plus_diagnostic_known_cost_usd": 0.00287655,
+    "updated_conservative_bound_usd": 9.93254015,
+    "remaining_to_10_usd": 0.06745985,
+    "additional_model_batches_allowed": false
+  },
+  "superiority_claim": false,
+  "limitations": [
+    "50-question ReMe+ offline audit is a development diagnostic, not held-out confirmation",
+    "single complete minimal endpoint diagnostic is positive but underpowered",
+    "micro-v2 has no complete paired answer score",
+    "clinical safety and long-term memory operations require separate evaluation"
+  ],
+  "code_sha256": {
+    "prenatal_rag/evidence/reme_plus_pipeline.py": "768df4f14bf7c0b8345cba7ac75b9a40425e359ec4e928c49d4760e6b4bcc878",
+    "prenatal_rag/evidence/pace_package.py": "854eb5547d87000c040a500fd076f080e32b4ccf4350aa8db5d1d95d6726bc22",
+    "prenatal_rag/evidence/reme_plus.py": "07f6e06a499ce5f58982d7cf64658e6763d5464ec0361daf8b869ca6e396c3fa",
+    "benchmark/pace_research/paired_framework_run.py": "58d7afc627b57617d9aeb8d63fab0c6413c7918a14d8a158587c52faf84297e9",
+    "benchmark/qa/judge.py": "f917879a6d70c17a910fae01296b4ba09b6e40b72ba42cbeb36e41c10bcdcfb6",
+    "benchmark/pace_research/judge_adapter.py": "9c66a4a2e1448c72099279b5def1e660f1aa41cfbdae9ee7430dd8d098aa941c",
+    "benchmark/pace_research/reme_plus_pipeline_offline_audit.py": "bd2dc0f4223ce8a07586a4990f6e7862d08b6fcc43ae424680106d2645ddd9f4",
+    "benchmark/pace_research/answer_contract_offline_audit.py": "a372a492eb0acc6593ded8950c7e7b60fc07ab42a2b78c2a5e868f7fa06d6828",
+    "benchmark/pace_research/reme_graph_repair_offline_audit.py": "bf695712aa3624838eadc9bb80ec790f3d0565b955f17d60437967da333cebde"
+  },
+  "answer_layer": [
+    "uncovered-facet contract",
+    "source-premise and missing-guideline guard",
+    "degraded-mode contract on backend failure",
+    "bounded empty-index reindex and retry trace",
+    "trace and deterministic fingerprint",
+    "canonical generation messages and SHA-256",
+    "strict publish gate for citation/facet failures",
+    "citation and safety postchecks remain host responsibilities"
+  ],
+  "source_guard_preflight": {
+    "artifact": "docs/2026-11-16/reme-plus-source-guard-preflight.json",
+    "question_count": 1,
+    "external_requests": 0,
+    "reserved_cost_usd_upper_bound": 0.06485,
+    "all_generation_prompts_exclude_gold": true,
+    "executed": false
+  },
+  "selector_offline_audit": {
+    "artifact": "tmp/reme-plus-offline-audit-20261116-v8.json",
+    "mean_coverage_delta": 0.001843333333333308,
+    "baseline_mean_source_recall": 0.94,
+    "reme_plus_mean_source_recall": 0.94,
+    "interpretation": "lexical selector signal only; no entailment or answer-quality superiority"
+  },
+  "graph_repair_offline_audit": {
+    "artifact": "tmp/reme-plus-graph-repair-offline-audit-20261116.json",
+    "question_count": 50,
+    "hit_count": 800,
+    "eligible_seed_hit_count": 0,
+    "interpretation": "no linked-note seed in frozen medical pool; graph capability not credited as answer-quality gain"
+  },
+  "current_pipeline_replay": {
+    "artifact": "tmp/reme-plus-pipeline-offline-audit-20261116-current-v2.json",
+    "sha256": "27da1dd0c8d3343783e4f1013ffd0b57fb854ef06ea5a7cd987354011b2841dc",
+    "question_count": 50,
+    "native_preservation_failure_count": 0,
+    "mean_lexical_coverage_delta": 0.0,
+    "mean_source_recall_delta": 0.0,
+    "external_requests": 0
+  },
+  "paired_evaluation_preflight": {
+    "artifact": "docs/2026-11-16/reme-plus-paired-preflight.json",
+    "status": "passed_no_requests_sent",
+    "question_count": 1,
+    "external_requests": 0,
+    "reserved_cost_usd_upper_bound": 0.069994,
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5",
+    "prompt_versions": {
+      "PACE": "pace-reme-plus-facet-contract",
+      "ReMe": "pace-v2"
+    },
+    "generation_cases_exclude_gold": true,
+    "promotion_gate": "benchmark/pace_research/reme_plus_promotion_gate.py"
+  },
+  "promotion_gate_code": {
+    "path": "benchmark/pace_research/reme_plus_promotion_gate.py",
+    "sha256": "d3df65b488bc6e15fd6c4b37f50b2817fb15ba455a5a6a07337838cf6c7ffc0a"
+  },
+  "clause_rrf_gold_blind_replay": {
+    "artifact": "tmp/pace-question-clause-rrf-fragment-audit-20261116-current.json",
+    "artifact_sha256": "f8501cba1b76672ef8571aabd0381f2c7f7f20bef2fb79097e6372e1d9f45c44",
+    "implementation_sha256": "df12f9d2e8076be42a8805f82a9e42e02268f2c218a94dd6c27600085365216d",
+    "question_count": 50,
+    "must_have_count": 180,
+    "baseline_mean_facet_lexical_coverage": 0.8715838888888889,
+    "clause_rrf_mean_facet_lexical_coverage": 0.8839072222222222,
+    "mean_lexical_coverage_delta": 0.012323333333333335,
+    "positive_delta_facets": 20,
+    "negative_delta_facets": 10,
+    "external_requests": 0,
+    "promotion_decision": "retrieval_proxy_only_not_answer_quality_or_superiority"
+  },
+  "current_runtime_replay": {
+    "comparison_artifact": "tmp/pace-reme-plus-comparison-20261116-current.json",
+    "comparison_sha256": "f52f9675fe4a17572b381125715f0bcea796ab001d8b0d2b679ea87f53229b40",
+    "replay_artifact": "tmp/reme-plus-current-runtime-replay-20261116-current-v3.json",
+    "replay_sha256": "fbc448e0d2c583bf39ab2ed1d0d7ab722892004b6a395d1f0fcd0a8033fdfb44",
+    "implementation_sha256": "8959678e875d9bbc9e445cffb11551770eb4de547d1a9fbf569ffd249df44273",
+    "question_count": 50,
+    "native_preservation_failure_count": 0,
+    "order_mismatch_count": 0,
+    "fingerprint_mismatch_count": 0,
+    "external_requests": 0
+  },
+  "validation_boundary": {
+    "artifact": "docs/2026-11-16/reme-plus-validation-boundary-20261116.json",
+    "targeted_collected": 118,
+    "targeted_passed": 118,
+    "targeted_failed": 0,
+    "full_repository_status": "bounded_by_unrelated_dependencies_and_historical_fixtures",
+    "external_requests": 0
+  },
+  "future_model_selection": {
+    "artifact": "docs/2026-11-16/reme-plus-model-selection.json",
+    "selected_model": "gpt-4o-mini",
+    "previous_model": "gpt-4.1-mini",
+    "previous_model_status": "deprecated_but_listed",
+    "model_listing_count": 61,
+    "model_listing_requests": 1,
+    "generation_requests": 0,
+    "historical_runs_rebound": false,
+    "shared_relay_preserved": true
+  }
+}

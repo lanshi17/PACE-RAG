@@ -1,0 +1,88 @@
+{
+  "artifact": "reme-plus-supplemental-budget-iteration",
+  "date": "2026-11-17",
+  "status": "offline_candidate_selected_not_promoted_as_answer_quality",
+  "change": {
+    "parameter": "ReMePlusPipelineConfig.supplemental_sources_per_query",
+    "previous_default": 2,
+    "new_default": 1,
+    "other_parameters_held": {
+      "search_limit": 8,
+      "context_budget": 8192,
+      "native_fragment_tokens": 1600,
+      "native_budget_fraction": 0.7
+    },
+    "rationale": "Reserve one source-diverse representative per supplemental query so repeated near-duplicate passages do not crowd out other facets; callers may explicitly request broader diagnostic packing."
+  },
+  "fallback_change": {
+    "parameter": "ReMePlusPipelineResult.extractive_answer.sentences_per_facet",
+    "previous_default": 10,
+    "new_default": 16,
+    "max_items": 24,
+    "v49_gold_posthoc_mean_claim_lexical_coverage": 0.6701772222222222,
+    "v49_max_output_chars": 10440,
+    "strict_gate_accepted": 50,
+    "strict_gate_failed": 0,
+    "rationale": "Retain more complete, citation-bound sentences from already selected evidence when generation fails or truncates; no retrieval or missing-facet gate is relaxed."
+  },
+  "gold_blind_material": {
+    "comparison_input": "tmp/pace-reme-plus-pipeline-comparison-20261117-v47.json",
+    "audit_input": "tmp/reme-plus-pipeline-offline-audit-20261117-v47.json",
+    "fallback_audit": "tmp/reme-plus-v51-extractive-fallback-audit.json",
+    "fallback_paired_audit": "tmp/reme-plus-v50-fallback-paired-audit.json",
+    "runtime_audit_seed_0": "tmp/reme-plus-pipeline-offline-audit-20261117-v52.json",
+    "runtime_audit_seed_123": "tmp/reme-plus-pipeline-offline-audit-20261117-v52-seed123.json",
+    "question_count": 50,
+    "external_requests": 0
+  },
+  "retrieval_proxy_comparison": {
+    "previous_v46": {
+      "mean_lexical_coverage_delta": 0.004477777777777803,
+      "mean_source_recall_delta": 0.010000000000000009,
+      "native_preservation_failure_count": 0,
+      "positive_questions": 3,
+      "negative_questions": 0,
+      "mean_added_fragments": 1.94
+    },
+    "new_v47": {
+      "mean_lexical_coverage_delta": 0.007317222222222197,
+      "mean_source_recall_delta": 0.010000000000000009,
+      "native_preservation_failure_count": 0,
+      "positive_questions": 3,
+      "negative_questions": 0,
+      "mean_added_fragments": 1.94,
+      "uncovered_questions": 1
+    }
+  },
+  "validation": {
+    "tests": "ReMe+, pipeline, audit, comparison-builder, replay, promotion-gate, and answer-contract tests passed",
+    "compileall": true,
+    "git_diff_check": true,
+    "extractive_fallback_strict_gate": {
+      "question_count": 50,
+      "accepted": 50,
+      "failed": 0,
+      "external_requests": 0,
+      "questions_with_uncovered_facets": 1
+    },
+    "fallback_paired_parity": {
+      "plus_mean_claim_lexical_coverage": 0.6701772222222222,
+      "reme_mean_claim_lexical_coverage": 0.6701772222222222,
+      "aggregate_claim_delta_plus_minus_reme": 0.0,
+      "plus_strict_accepted": 50,
+      "reme_strict_accepted": 50,
+      "negative_questions": 0
+    },
+    "cross_hash_seed_reproducibility": {
+      "bm25_query_term_order_sorted": true,
+      "verified_hash_seeds": [0, 123],
+      "fallback_metric_equal": true
+    }
+  },
+  "limitations": [
+    "Lexical coverage and source recall are retrieval proxies, not semantic answer scores.",
+    "The Chinese-guideline gap remains explicitly uncovered and is not filled by an ISUOG passage.",
+    "No new model/Judge requests were made; promotion over ReMe remains unproven."
+  ],
+  "superiority_claim": false
+}

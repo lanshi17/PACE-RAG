@@ -1,0 +1,172 @@
+{
+  "artifact": "pace-current-source-regression-v32",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "scope": "Temporal phrase and ordinal-week polarity recall probe, conservative numeric-polarity controls, PACE publication integration and restricted offline R6 preflight.",
+  "pytest": "132 focused mixed-version gate, publication matrix, service boundary, core version, claim guard, frontier answer verify, supplement and network guard tests passed; exit code 0",
+  "ruff": "passed on changed Python source and focused tests",
+  "compileall": "passed on changed Python source and focused tests",
+  "polarity_challenge": {
+    "n_cases": 31,
+    "n_polarity_challenges": 16,
+    "n_polarity_challenges_flagged": 16,
+    "n_control_cases": 15,
+    "n_control_false_positives": 0,
+    "all_expected_outcomes": true
+  },
+  "historical_replay": {
+    "question_count": 50,
+    "system_records": 100,
+    "polarity_flagged_claims": 0,
+    "polarity_flagged_questions": 0,
+    "historical_guard_summary": {
+      "PACE": {
+        "n_questions": 50,
+        "review_required": 47,
+        "uncited_claims": 212,
+        "numeric_or_boundary_gaps": 30,
+        "risky_claims": 242
+      },
+      "ReMe": {
+        "n_questions": 50,
+        "review_required": 50,
+        "uncited_claims": 297,
+        "numeric_or_boundary_gaps": 23,
+        "risky_claims": 320
+      }
+    }
+  },
+  "temporal_variant_comparison": {
+    "variants": 6,
+    "v26_detected": 0,
+    "v27_detected": 6,
+    "v27_expected_outcomes": true
+  },
+  "preflight": "passed_local_offline: 150/150 rows equal frozen baseline; 309 steps; 70/70 history reconstruction; 0 blocked network attempts; 0 original DB non-readonly opens; production_ready=false",
+  "setup_disclosure": "An initial suite run correctly rejected stale v26 supplement selection and stale index hash bindings; state and supplement were advanced to v28 before final verification.",
+  "input_sha256": {
+    "prenatal_rag/postcheck/claim_guard.py": "58590bef7984996f89a5065af5a0d180688d4fbac23f274d9d9c515f99bd7a0b",
+    "benchmark/pace_research/claim_guard_polarity_challenge.py": "668ae0b2f93e06e4fc9c7ae476dfccbe3f3ec522f876c9cea010d369bef8c978",
+    "benchmark/pace_research/claim_guard_audit.py": "115517fd88ac7af583635a3822a30406cb954951a39bfadd25b6fe246e87e2c2",
+    "tests/test_claim_guard.py": "b65eaf0301634700325c3b95a13a0bbeb73ca5cb6bf61c53d904539c3e704af4",
+    "tests/test_polarity_publication_integration.py": "96c258eaf57d54e1e09c7b426e8a3bff1d20e3db9e50ac05b8e9e7c4c5b9fd50",
+    "tests/test_eval05_current_source_manifest.py": "cff50a8986c5cf22c02baaf0bb111b77301bf87b2b4a3e23355b480693a61e44",
+    "tests/test_eval05_supplement.py": "b5ae9657f6088b864da00fcc3e4027cf91df7913839005487550496ca169ae58",
+    "tests/test_eval05_offline_network_guard.py": "7fb889e1e85be17fa9a5de085291ae77061311b586665b4197df96db2157a3fe",
+    "tests/test_current_experiment_audit.py": "4bdd9a155265f07c76ee13efb68a70099ae5de9d70fa795ca7816423fac655c9",
+    "docs/2026-12-02/pace-claim-guard-polarity-challenge-v5.json": "80a4fe2adcd868eb33225d94228d624420a780356d8b6c9c04a3ffe0ff2da839",
+    "docs/2026-12-02/pace-claim-guard-polarity-historical-replay-v4.json": "04a6b8bf71c1c31003d0cd56794f5ebe6e421ecbfbc1c0d44bbdf2839e90ca32",
+    "docs/2026-12-02/pace-claim-guard-temporal-variant-comparison-v1.json": "03eb2e83cd2a3cbc5a370f93cee7367b5c76506ec2eb1ef75b3a2efc4a0c928a",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v28.json": "a35572c4cb053c3328874aad3b79287c524bc4416efd9597392f401f45d3d180",
+    "docs/2026-12-02/pace-eval05-r6-restricted-loopback-v28-validation.json": "7ca5acefd3d28d22fde2217e31b5742feb532ed6f62fcc56a720d02e3c8ee4fb",
+    "docs/2026-12-02/pace-claim-guard-polarity-challenge-v6.json": "94018829b29644a39f91c4a8698771f6940671cd5e40abbdc34cd6a81e9cf69a",
+    "docs/2026-12-02/pace-claim-guard-polarity-historical-replay-v5.json": "0e875f40ffab8198ce4f36fd633e4af1916d59936f7bb185ca0099c6b692164f",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v29.json": "373a733a1d2f1d35bf8ffd3fb0cdbfb4ecd58ee7033ffb87379cc1c9be4726f3",
+    "docs/2026-12-02/pace-eval05-r6-restricted-loopback-v29-validation.json": "cf191900a4ccb1aa895b1828439c85539aa61f654da4d09ee31b367578cec104",
+    "benchmark/pace_research/frontier_gate_sweep.py": "13232fec8512b489d8fea40b319abea9ae985dc9c77cc56cd0d9b40976d23874",
+    "benchmark/pace_research/frontier_holdout.py": "4133e36eb9f9ee992515e0d01f1e89a06c277cb4f1f3fadb94112d2da7f5cee9",
+    "tests/test_frontier_gate_sweep.py": "47a393094ca2b763810d4427dcbccd52add270dcceb0386962b5254043c0ce2e",
+    "tests/test_frontier_holdout.py": "73ac0a2259766a9e559be6653fc45922c20cdcb9d16025523edc4dea47c14db5",
+    "docs/2026-12-02/pace-frontier-gate-sweep-current-v1.json": "484adadf53359d0f0de2e17ba3ccae8bf3d8b30afd5d1d4d617b18794ca78cc9",
+    "docs/2026-12-02/pace-frontier-holdout-current-v1.json": "3a685998f672d961b4505d045d63fc01b4c7262ae8ddc20ea46b86de27b8f560",
+    "docs/2026-12-02/pace-frontier-gate-holdout-current-v1.json": "2ee3e4da88937334783ce253d784802ffe7a50361312dd268a354645ef023548",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v30.json": "9a286bbb0802be0532ed2a374b77d60f701f76de16cd2d176cb14cf1283b3688",
+    "docs/2026-12-02/pace-eval05-r6-restricted-loopback-v30-validation.json": "ef1b8897b93a6943be008f2cfeff21300414c92c1f9a6b7d887f81249b4d44d7",
+    "benchmark/pace_research/frontier_answer_verify.py": "896064f10e0c03877d0f614d1af9bedb62f48759dc00a7a1cb503cb6996c047f",
+    "tests/test_frontier_answer_verify.py": "2b948a3227bb5b6011aa0751ba375792e5bbbc6ec6e4ea316f72eb0e53b1768c",
+    "docs/2026-12-02/pace-frontier-answer-verify-gated-v1.json": "7c05e54765b4a23d99c820bc545356c84fb6f24c848fe0ad01d85eed6798a799",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v31.json": "4629b9426e22a60a6415ad2884f06fb30fa6100fa6150ff3b375d692c412dff9",
+    "docs/2026-12-02/pace-eval05-r6-restricted-loopback-v31-validation.json": "17b1cfabd4379cac9b8f07feb51b2e8bd5ec3dc0d087266408443831e6fba309",
+    "docs/2026-12-02/pace-frontier-answer-verify-gated-v3.json": "8acd083ea576c5f293da7651d4b6d4cc62931843c587c56e3fbb8e0ab633ef85",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v33.json": "921285572fc7b74e6a2b65ec5c59c19e573011f1b75a6424563dc70ff17fdbbc",
+    "docs/2026-12-02/pace-eval05-r6-restricted-loopback-v33-validation.json": "1b2e8816bd1a2e63acd72bf109130524df206dc33d7cfce345b6cb851b50e8bf",
+    "benchmark/pace_research/publication_gate_matrix.py": "92c43ce8b019e830fe2e91a66dc38ac774df2f5bbff230a11d6f1dd26e515723",
+    "tests/test_publication_gate_matrix.py": "5a4e5e2a96fba32e6b1da285f064c214b751ff224e19a5b9cbecc98720c24e10",
+    "docs/2026-12-02/pace-publication-gate-matrix-v1.json": "a9c3d678ed90a8293267096003bfcc2e81b429f776019ed35dcccf85d7cc6f4c",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v34.json": "b5661b201a1fbdc1e59fd301327f3513e67241ac9a43a204666ae19c570e8ee2",
+    "docs/2026-12-02/pace-eval05-r6-restricted-loopback-v34-validation.json": "727d6d7a6d4c36e521554d0d32fbdd2ae63d755c316f82f7fe2810a63f3c7b81",
+    "prenatal_rag/service/verify.py": "9f11c396498dce6dd8484d4b2a73439af7eaf373271517081325ddde2c582f97",
+    "prenatal_rag/postcheck/version_safety.py": "920078488a65ebfab9424766c6703071cd40caaac1b7fc788dd9fdf957ec1cc1",
+    "reme_pace_adapter/gate.py": "8ed7ae789792084bc5a80218b14cc6aad550c4cc45743fe6953a83f6a9b61eff",
+    "prenatal_rag/application/answer.py": "43d6ed026e14b9735bf10fd232de2b4035002d96932c23a3ec8665a3db7d76b4",
+    "tests/test_service_boundary.py": "199009a671560012ea1e90acf82f957419ef02a6b02191890a59d1bc49cc6a23",
+    "tests/test_pace_core02_chain.py": "d3db9eff2fd85dfbc7a5af09ad83d28e504b18b06fdd45551e0f2762de609edd",
+    "docs/2026-12-02/pace-publication-gate-matrix-v2.json": "c4dd93063f1f76072b9bf9d939d58db08bb2878fdd7a997d90bd4aa4b78f4f8c",
+    "docs/2026-12-02/pace-eval05-preflight-r9-publication-mixed-inputs.json": "eb1c9352fb16de14af5f98d700b3d561fefc2406a8ee2fe60eef16b041b9ab26",
+    "docs/2026-12-02/pace-eval05-r9-restricted-loopback-v37-validation.json": "c94bf57d6a02caf93a8f921d5e55078646569ebd2d8e433bf0b97a0136d970fd",
+    "tests/test_reme_pace_adapter.py": "e872c4fd0d784aeb7391362f7be4dee74437669383e6fd0163254c40403540b8",
+    "docs/2026-12-02/pace-eval05-r9-restricted-loopback-v38-validation.json": "0e9886120844f05f794437bfa67dab72b3e81580a89f948179fbeac7e5381069",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v38.json": "fea8313a4ced1dce753c5d197ff71d97be0d740982630894289334ac0b7f41ce"
+  },
+  "limitations": [
+    "The temporal variant challenge is curated and narrow; it does not estimate general multilingual recall.",
+    "Historical outputs have no independent semantic labels; zero polarity flags does not establish correctness or safety.",
+    "Semantic review remains 0/648; production_ready=false."
+  ],
+  "supersedes": {
+    "path": "docs/2026-12-02/pace-current-source-regression-v31.json",
+    "sha256": "641456e4a22a42402cc89bcbf3529f22cc9d28922e735f52c4a9e58ff0ff8806"
+  },
+  "gate_holdout_decision": {
+    "adopt_threshold_gate": false,
+    "retain_candidate_limit": 8,
+    "retain_rrf_k": 60,
+    "retain_production_path": "PACE retrieval/verification plus mandatory ReMe context processing",
+    "reason": "Development proxy gain did not replicate on fixed holdout; no answer-level or semantic evidence authorizes a production change."
+  },
+  "frontier_answer_verify": {
+    "questions": 12,
+    "citation_mapped": 11,
+    "citation_mapping_failed": 0,
+    "claim_binding_safe": 7,
+    "claim_binding_review_required": 5,
+    "version_status_counts": {
+      "unknown_relations": 11,
+      "no_citations": 1
+    },
+    "safety_evaluated": false,
+    "safety_pending": 12,
+    "publishable_count": 0,
+    "service_publishable_count": 0,
+    "blocked_by_reason": {
+      "claim_binding:numeric_or_boundary_support_gap": 4,
+      "safety:safety_pending": 7,
+      "citation:no_citations": 1
+    },
+    "blocked_gate_counts": {
+      "claim_binding:numeric_or_boundary_support_gap": 4,
+      "safety:safety_pending": 12,
+      "citation:no_citations": 1,
+      "claim_binding:missing_citation": 1
+    }
+  },
+  "publication_gate_matrix": {
+    "no_superseded_citations": {
+      "cases": 20,
+      "published": 1,
+      "mismatches": 0
+    },
+    "unknown_relations": {
+      "cases": 20,
+      "published": 1,
+      "mismatches": 0
+    },
+    "mixed_comparison": {
+      "cases": 20,
+      "published": 1,
+      "mismatches": 0
+    },
+    "stale_only": {
+      "cases": 20,
+      "published": 0,
+      "mismatches": 0
+    },
+    "current_unavailable": {
+      "cases": 20,
+      "published": 0,
+      "mismatches": 0
+    }
+  },
+  "mixed_version_probe": "mixed_comparison is now review-blocked; old-only stale_only and unavailable replacements remain blocked",
+  "diagnostic": "ReMe verify_and_decide now reports version:mixed_comparison for a valid mapped, claim-bound mixed-version verdict blocked by semantic review."
+}

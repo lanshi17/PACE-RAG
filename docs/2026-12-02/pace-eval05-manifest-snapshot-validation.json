@@ -1,0 +1,23 @@
+{
+  "artifact": "pace-eval05-manifest-snapshot-validation",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "change": "Validate and consume the same captured manifest bytes; source digest and source data derive from one byte snapshot.",
+  "validation": {
+    "tests_passed": 43,
+    "suite": "tests/test_pace_eval05_preflight.py tests/test_rebind_preflight_inputs.py tests/test_offline_failure_reporting.py",
+    "replacement_after_validation_test": "passed",
+    "r5_check_inputs": "passed",
+    "ruff_compile_diff_check": "passed"
+  },
+  "limitations": [
+    "File content hash checks are point-in-time and do not lock underlying data files against later changes.",
+    "Production readiness is not established."
+  ],
+  "source_sha256": {
+    "benchmark/pace_research/eval05_preflight.py": "07b2fa287e325975144117afba5a6d6291366a27f1f812f9b461429c12741acc",
+    "benchmark/pace_research/rebind_preflight_inputs.py": "80638c987a0c56b2b5ea6b3ab050fc10583fffe5afb7cc0506f33bad987e9a22",
+    "tests/test_pace_eval05_preflight.py": "fcecae1fa438a27336e9f01cc81cea4cfd26195328c4d9c6ef63bbf839867937",
+    "tests/test_rebind_preflight_inputs.py": "e025c74450316be8e5ffc1a6dd8c9c340cb92c627d36d461a18b438ab522d442"
+  }
+}

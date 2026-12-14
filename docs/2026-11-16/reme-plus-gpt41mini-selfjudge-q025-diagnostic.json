@@ -1,0 +1,101 @@
+{
+  "artifact": "reme-plus-gpt41mini-selfjudge-q025-diagnostic",
+  "status": "closed_incomplete_pair",
+  "question_id": "PU-L2-025",
+  "generation_model": "gpt-4.1-mini",
+  "judge_model": "gpt-4.1-mini",
+  "external_requests": 2,
+  "generation_status": "both_responses_received_but_truncated_at_max_output_tokens",
+  "answer_judge_requests": 0,
+  "known_actual_cost_usd": 0.0085016,
+  "paired_metrics": {
+    "claim_support": {
+      "PACE": {
+        "expressed_supported_rate": null,
+        "n_must_have": 0,
+        "verdict_counts": {
+          "cannot_determine": 0,
+          "evidence_insufficient": 0,
+          "expressed_supported": 0,
+          "expressed_unsupported": 0,
+          "not_expressed": 0,
+          "wording_difference": 0
+        }
+      },
+      "ReMe": {
+        "expressed_supported_rate": null,
+        "n_must_have": 0,
+        "verdict_counts": {
+          "cannot_determine": 0,
+          "evidence_insufficient": 0,
+          "expressed_supported": 0,
+          "expressed_unsupported": 0,
+          "not_expressed": 0,
+          "wording_difference": 0
+        }
+      }
+    },
+    "metrics": {
+      "answer_correctness": {
+        "mean_paired_difference_pace_minus_reme": null,
+        "n_pairs": 0,
+        "pace_mean": null,
+        "paired_bootstrap_95_percent_ci": null,
+        "paired_losses": 0,
+        "paired_ties": 0,
+        "paired_wins": 0,
+        "reme_mean": null,
+        "two_sided_exact_sign_test_p": 1.0
+      },
+      "answer_relevance": {
+        "mean_paired_difference_pace_minus_reme": null,
+        "n_pairs": 0,
+        "pace_mean": null,
+        "paired_bootstrap_95_percent_ci": null,
+        "paired_losses": 0,
+        "paired_ties": 0,
+        "paired_wins": 0,
+        "reme_mean": null,
+        "two_sided_exact_sign_test_p": 1.0
+      },
+      "completeness": {
+        "mean_paired_difference_pace_minus_reme": null,
+        "n_pairs": 0,
+        "pace_mean": null,
+        "paired_bootstrap_95_percent_ci": null,
+        "paired_losses": 0,
+        "paired_ties": 0,
+        "paired_wins": 0,
+        "reme_mean": null,
+        "two_sided_exact_sign_test_p": 1.0
+      },
+      "faithfulness": {
+        "mean_paired_difference_pace_minus_reme": null,
+        "n_pairs": 0,
+        "pace_mean": null,
+        "paired_bootstrap_95_percent_ci": null,
+        "paired_losses": 0,
+        "paired_ties": 0,
+        "paired_wins": 0,
+        "reme_mean": null,
+        "two_sided_exact_sign_test_p": 1.0
+      },
+      "four_axis_mean": {
+        "mean_paired_difference_pace_minus_reme": null,
+        "n_pairs": 0,
+        "pace_mean": null,
+        "paired_bootstrap_95_percent_ci": null,
+        "paired_losses": 0,
+        "paired_ties": 0,
+        "paired_wins": 0,
+        "reme_mean": null,
+        "two_sided_exact_sign_test_p": 1.0
+      }
+    },
+    "n_complete_paired_questions": 0,
+    "n_questions_expected": 1,
+    "n_questions_scored_paired": 0
+  },
+  "superiority_claim": false,
+  "reason": "Both 512-token generations reached max_output_tokens; fail-closed runner skipped Judge requests. This validates relay/model response availability only, not answer quality."
+}

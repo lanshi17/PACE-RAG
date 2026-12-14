@@ -1,0 +1,64 @@
+{
+  "artifact": "v14-v15-single-question-diff",
+  "question_id": "PU-L2-025",
+  "context_sha256": "3c86de0a908e5d7e9dacb825eca015b21580ca4fc2419a9c9902333076958f24",
+  "external_requests": 0,
+  "comparability": "same alternate model and question family, different prompt; exploratory only",
+  "rows": {
+    "v14": {
+      "record": "benchmark/results/pace_research/diagnostics/20261122-v14-gpt62sol-split-q025.json",
+      "prompt_version": "pace-v14-branch-preserving",
+      "response_usage": {
+        "prompt_tokens": 8378,
+        "completion_tokens": 582,
+        "total_tokens": 8960,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 93
+      },
+      "quota_before": 4288340,
+      "quota_after": 4287883,
+      "has_early_fgr": true,
+      "has_late_fgr": false,
+      "audit": {
+        "finding_count": 1,
+        "findings": [
+          {
+            "rule": "table_branch_omission",
+            "evidence": "晚发型 FGR",
+            "reason": "证据含 Early FGR 与 Late FGR 两栏，但回答只覆盖了一栏。"
+          }
+        ],
+        "status": "review_required",
+        "interpretation": "规则告警是词面质检信号，不是语义蕴含或专家医学裁决。"
+      },
+      "answer_sha256": "4fe8960dd9af80b6da4aab0fc0b7f29e8178e1364b4e56812ad108c0cb51412b"
+    },
+    "v15": {
+      "record": "benchmark/results/pace_research/diagnostics/20261122-v15-gpt62sol-split-q025.json",
+      "prompt_version": "pace-v15-branch-complete-contract",
+      "response_usage": {
+        "prompt_tokens": 8467,
+        "completion_tokens": 671,
+        "total_tokens": 9138,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "quota_before": 4287883,
+      "quota_after": 4287405,
+      "has_early_fgr": true,
+      "has_late_fgr": true,
+      "audit": {
+        "finding_count": 0,
+        "findings": [],
+        "status": "no_known_drift_pattern",
+        "interpretation": "规则告警是词面质检信号，不是语义蕴含或专家医学裁决。"
+      },
+      "answer_sha256": "8c064979a1adb29fa06dc321f87de2f38416e07acc29dbf364a1346e618e9e72"
+    }
+  },
+  "delta": {
+    "late_branch_recovered": true,
+    "v14_finding_count": 1,
+    "v15_finding_count": 0
+  }
+}

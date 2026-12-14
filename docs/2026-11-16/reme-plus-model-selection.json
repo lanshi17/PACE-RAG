@@ -1,0 +1,20 @@
+{
+  "artifact": "reme-plus-model-selection-20261116",
+  "status": "selected_for_future_runs",
+  "model_listing_request": {
+    "endpoint": "/v1/models",
+    "model_count": 61,
+    "external_requests": 1,
+    "generation_requests": 0,
+    "judge_requests": 0
+  },
+  "previous_model": "gpt-4.1-mini",
+  "previous_model_status": "deprecated_but_listed",
+  "selected_model": "gpt-4o-mini",
+  "selected_model_status": "production_registered",
+  "selection_reason": "same mini tier, listed by the shared relay, production-registered in the local pricing registry, and lower-cost than the deprecated model",
+  "shared_relay_preserved": true,
+  "historical_runs_rebound": false,
+  "future_pairing_rule": "both ReMe+ and ReMe arms must use gpt-4o-mini in one new paired protocol; historical gpt-4.1-mini results are not mixed",
+  "secrets_persisted": false
+}

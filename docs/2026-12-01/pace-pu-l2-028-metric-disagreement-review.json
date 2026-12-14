@@ -1,0 +1,267 @@
+{
+  "artifact": "pace-pu-l2-028-metric-disagreement-review",
+  "status": "completed_local_offline_source_review",
+  "external_requests": 0,
+  "question_id": "PU-L2-028",
+  "question": "What is the role of color Doppler in early fetal cardiac assessment at 11+0–14+0 weeks?",
+  "gold_claims": [
+    "Color Doppler confirms two separate ventricles with separate diastolic filling",
+    "It helps exclude significant atrioventricular valve insufficiency",
+    "LVOT and 3VTV in color Doppler assess great-vessel anatomy and continuity",
+    "Doppler is not indicated during routine first-trimester scanning"
+  ],
+  "arms": {
+    "baseline": {
+      "anchor_ids": [
+        536,
+        370,
+        397,
+        542,
+        541,
+        297,
+        298
+      ],
+      "metrics": {
+        "macro_claim_overlap": 0.7188,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7995
+      }
+    },
+    "successor_reserve_only": {
+      "anchor_ids": [
+        542,
+        370,
+        541,
+        397,
+        536,
+        538
+      ],
+      "metrics": {
+        "macro_claim_overlap": 0.7812,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8118
+      }
+    }
+  },
+  "claim_metric_rows": [
+    {
+      "question_id": "PU-L2-028",
+      "arm": "baseline",
+      "claim": "Color Doppler confirms two separate ventricles with separate diastolic filling",
+      "anchor_ids": [
+        536,
+        370,
+        397,
+        542,
+        541,
+        297,
+        298
+      ],
+      "legacy_substring_union": 0.5,
+      "exact_token_union": 0.5,
+      "best_single_anchor_exact": 0.5,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-028",
+      "arm": "baseline",
+      "claim": "It helps exclude significant atrioventricular valve insufficiency",
+      "anchor_ids": [
+        536,
+        370,
+        397,
+        542,
+        541,
+        297,
+        298
+      ],
+      "legacy_substring_union": 0.5,
+      "exact_token_union": 0.5,
+      "best_single_anchor_exact": 0.5,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-028",
+      "arm": "baseline",
+      "claim": "LVOT and 3VTV in color Doppler assess great-vessel anatomy and continuity",
+      "anchor_ids": [
+        536,
+        370,
+        397,
+        542,
+        541,
+        297,
+        298
+      ],
+      "legacy_substring_union": 0.875,
+      "exact_token_union": 0.75,
+      "best_single_anchor_exact": 0.625,
+      "substring_only_terms": [
+        "assess"
+      ],
+      "terms_distributed_across_anchors": [
+        "vtv"
+      ]
+    },
+    {
+      "question_id": "PU-L2-028",
+      "arm": "baseline",
+      "claim": "Doppler is not indicated during routine first-trimester scanning",
+      "anchor_ids": [
+        536,
+        370,
+        397,
+        542,
+        541,
+        297,
+        298
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.6667,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "first-trimester",
+        "scanning"
+      ]
+    },
+    {
+      "question_id": "PU-L2-028",
+      "arm": "successor_reserve_only",
+      "claim": "Color Doppler confirms two separate ventricles with separate diastolic filling",
+      "anchor_ids": [
+        542,
+        370,
+        541,
+        397,
+        536,
+        538
+      ],
+      "legacy_substring_union": 0.625,
+      "exact_token_union": 0.5,
+      "best_single_anchor_exact": 0.5,
+      "substring_only_terms": [
+        "separate"
+      ],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-028",
+      "arm": "successor_reserve_only",
+      "claim": "It helps exclude significant atrioventricular valve insufficiency",
+      "anchor_ids": [
+        542,
+        370,
+        541,
+        397,
+        536,
+        538
+      ],
+      "legacy_substring_union": 0.5,
+      "exact_token_union": 0.5,
+      "best_single_anchor_exact": 0.5,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-028",
+      "arm": "successor_reserve_only",
+      "claim": "LVOT and 3VTV in color Doppler assess great-vessel anatomy and continuity",
+      "anchor_ids": [
+        542,
+        370,
+        541,
+        397,
+        536,
+        538
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 0.875,
+      "best_single_anchor_exact": 0.5,
+      "substring_only_terms": [
+        "assess"
+      ],
+      "terms_distributed_across_anchors": [
+        "continuity",
+        "great-vessel",
+        "lvot"
+      ]
+    },
+    {
+      "question_id": "PU-L2-028",
+      "arm": "successor_reserve_only",
+      "claim": "Doppler is not indicated during routine first-trimester scanning",
+      "anchor_ids": [
+        542,
+        370,
+        541,
+        397,
+        536,
+        538
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.6667,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "first-trimester",
+        "scanning"
+      ]
+    }
+  ],
+  "source_spans": [
+    {
+      "anchor_id": 397,
+      "source_id": "ISUOG-11-14w-2023",
+      "anchor_text_sha256": "4ca8e879f5fed3714d0f09438cdb95fd21037b806756279c3b8f149c28d459fc",
+      "char_start": 1466,
+      "char_end": 2216,
+      "quote": "Doppler ultrasound is, however, associated with greater\nenergy output and, therefore, there are more potential\nbioeffects, especially when it is applied to a small region\nof interest and in the embryonic period before 11 weeks’\ngestation\n20,22,23.F r o m1 1+ 0t o1 4 + 0 weeks, spectral\nDoppler, color ﬂow imaging, power Doppler imaging\nand other Doppler ultrasound modalities may be used\nroutinely for certain clinical indications, such as screening\nfor aneuploidies and cardiac anomalies. When performing\nDoppler ultrasound, the displayed thermal index (TI)\nshould be ≤ 1.0 and the exposure time should be kept\nas short as possible (usually no longer than 5–10 min).\nScanning of the maternal uterine arteries (UtA) at any\npoint in the ﬁrst trimeste",
+      "quote_sha256": "8c68de4234838691f336165b27b3748a7e71955de4ef376fed318029a3d6f788"
+    },
+    {
+      "anchor_id": 297,
+      "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+      "anchor_text_sha256": "f872d08e8bb4eb8c09fb30f03f0db8c8d95167fab926676ab5ccddc37e06f14c",
+      "char_start": 109,
+      "char_end": 659,
+      "quote": "Figure 5 Left ventricular outﬂow tract (LVOT) view. This view shows a vessel connected to the left ventricle (LV). It is important to\ndemonstrate continuity between the interventricular septum and the anterior wall of this vessel, which in the normal heart corresponds to\nthe aorta. The aortic valve should not be thickened and should be shown to open freely. The aortic valve is closed in (a) and open in (b).\nD. Aorta, descending aorta; L, left; LA, left atrium; R, right; RA, right atrium; RV, right ventricle.\ndecrease from left to right, with th",
+      "quote_sha256": "249d5d92c8da3336a3b74251888dde7b8d142a8662163e91822a5664350f9f95"
+    },
+    {
+      "anchor_id": 538,
+      "source_id": "ISUOG-fetal-cardiac-screening-2023",
+      "anchor_text_sha256": "2c0d8c99cd0a609140daef2aaf646d289a6d62d1fe793cb1d57b0904061892de",
+      "char_start": 1876,
+      "char_end": 2576,
+      "quote": "Outﬂow-tract, three-vessel and three-vessel-and-trachea\nviews\nT h el e f t( L V O T )a n dr i g h t( R V O T )v e n t r i c u l a r\noutﬂow-tract views and the three-vessel (3VV) and\nthree-vessel-and-trachea (3VTV) views are now con-\nsidered an integral part of the fetal cardiac screening\nexamination. It is important to ascertain normality of the\ntwo great arteries, including connection to the correct ven-\ntricle, their size and their position relative to each other,\nand normal appearance and opening of the semilunar\nvalves. A large obstetric ultrasound survey of over 18 000\nfetuses\n88 examined the practice of incorporating the\nfour-chamber view and, when technically feasible, evalua-\ntion of",
+      "quote_sha256": "db415516f674fae6587b087d07694e0bd4136fc79d1f50835484196c00886846"
+    },
+    {
+      "anchor_id": 541,
+      "source_id": "ISUOG-fetal-cardiac-screening-2023",
+      "anchor_text_sha256": "4579c4df87eb80650eed6933376fe7755163e4b2900ff92e599d4dff4f45cd68",
+      "char_start": 2446,
+      "char_end": 3196,
+      "quote": "screening if the operator feels competent with\nits use. In a normal fetal heart, color ﬂow mapping will\ndemonstrate antegrade ﬂow across the atrioventricular\nand semilunar valves and great arteries. It may also\nfacilitate imaging of the various cardiac structures. For\nexample, ﬂow visualization in the aorta and ductal arches\nhelps in identifying the ‘V-sign’ as well as highlighting\nabnormal blood-ﬂow patterns, such as atrioventricular\nvalve regurgitation and ﬂow reversal in the ductus\narteriosus and aortic arch. It may also constitute a\nvaluable tool in the evaluation of cardiac anatomy in\nobese patients\n104,105 and may further improve detection\nrates of major CHD in low-risk pregnancies47,106.\nOptimal color Doppler settings include the use",
+      "quote_sha256": "51294c70edf80088a7f9688797102ac1bb06a14d83ee6373a13d77bcb2f8f785"
+    }
+  ],
+  "findings": [
+    "For the LVOT/3VTV claim, baseline anchor 297 supplies five exact content terms, while successor-only splits matching terms across 538 and 541; exact-token union increases while best single-anchor overlap decreases. This is a lexical observation, not proof of support or loss.",
+    "Gold states Doppler is not indicated during routine first-trimester scanning, whereas selected anchor 397 says Doppler modalities may be used routinely for certain clinical indications between 11+0 and 14+0 weeks. The scope and wording require qualified expert adjudication; do not automatically treat lexical matching as entailment or label the gold false.",
+    "Anchor 297 is a superseded version, and anchors 538/541 are from the 2023 cardiac screening guideline. Applicability to 11+0–14+0 weeks and claim-specific support must be checked separately."
+  ],
+  "limitations": [
+    "Post-hoc local review of one development case; no clinical expert adjudication or full semantic assessment.",
+    "No generated answers, external request, dataset edit, promotion, or production policy change."
+  ],
+  "input_sha256": {
+    "docs/2026-12-01/pace-version-successor-selector-ablation-v1.json": "94ec183a6a79defa515b4539a292d94d9b3aa6fdfd161e0e5b3ea9a995960685",
+    "docs/2026-12-01/pace-lexical-metric-audit.json": "f8a85b3bfc14094ef7d2090f528a17e8cea4529e1299be5a75a3b9516f49293b",
+    "benchmark/qa/dataset/unified_62_seed42.json": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store/evidence.sqlite3": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736"
+  }
+}

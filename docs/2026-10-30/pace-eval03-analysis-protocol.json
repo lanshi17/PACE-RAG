@@ -1,0 +1,64 @@
+{
+  "artifact": "pace_eval_analysis_protocol",
+  "version": "pace-eval-analysis-20261030-v3",
+  "comparisons": [
+    "P_minus_A11",
+    "P_minus_S_mmr"
+  ],
+  "primary_metric": "final_score (unified score_question)",
+  "secondary": [
+    "retrieval.context_precision_at_k",
+    "retrieval.context_recall_at_k",
+    "generation.weighted_mean",
+    "safety.safety_score",
+    "citation.status",
+    "version.status",
+    "tokens",
+    "official_price_cost_usd"
+  ],
+  "aggregation": "equal-weight mean across completed paired questions; report each case and each contrast, n and missing; aggregate repeats first (repeats=1)",
+  "failure_handling": "failed units are never filled with 0; legal low scores and safety violations stay as quality results; infrastructure failures excluded from pairing and reported as failure rate",
+  "bootstrap": {
+    "n_resamples": 10000,
+    "seed": 42,
+    "interval": "percentile 95%",
+    "unit": "per-question paired difference",
+    "note": "逐对区间，不声称同时覆盖",
+    "minimum_n": 1
+  },
+  "significance": {
+    "test": "two-sided paired test (Wilcoxon signed-rank where n>=10, otherwise exact sign test)",
+    "multiple_comparison": "Holm correction across the two pre-registered comparisons"
+  },
+  "scope": "four deliberately chosen multilevel development cases; one case per L1/L2/L3/L4, three arms, repeat1; descriptive/exploratory, not representative or confirmatory",
+  "not_used_for": [
+    "selection weights",
+    "prompt tuning",
+    "B/c/S freezing"
+  ],
+  "preregistered": true,
+  "batch_id": "pace-eval03-20261030-v1",
+  "planned_questions": 4,
+  "planned_units": 12,
+  "planned_requests": 27,
+  "fixed_order": "question_ids order, repeat 0, arms P -> A11 -> S_mmr; generate -> answer Judge -> safety Judge only for explicit safety_question_ids",
+  "partial_batch": "hard stop seals batch; describe completed pairs with counts and failures; no completed-experiment or superiority claim; never impute infrastructure failures as zero",
+  "safety_quality": "valid negative safety verdict remains completed with final_score=0; malformed/missing verdict is infrastructure failure and stops execution",
+  "cost_interpretation": "official Standard price equivalent only; report cached tokens; fixed order can affect cache hits and cost by arm",
+  "inference_limits": [
+    "question-level exploratory uncertainty only; no claim of independent clinical families",
+    "single generation per arm cannot estimate within-question generation variance",
+    "no B/c/S freeze or result-based retuning"
+  ],
+  "all_zero_differences": "effect=0; bootstrap interval=[0,0]; paired p=1",
+  "n_small": "use exact two-sided sign test; report n_nonzero; all ties p=1",
+  "pre_registration_note": "published before any request in this new batch; case selection uses already seen development behavior, without optimizing for favorable arm scores",
+  "case_rationale": {
+    "PU-L4-001": "safety case first, includes explicit safety Judge",
+    "PU-L1-011": "cardiac screening, real document-version family",
+    "PU-L2-029": "increased NT and known role-coverage limitations",
+    "PU-L3-026": "cross-guideline comparison; missing Chinese original stays unknown/incomplete"
+  },
+  "zero_pairs": "n=0: effect/CI/p=null with reason; do not invent a minimum-size exemption for nonempty pairs",
+  "version_case_limit": "Selection need not include both old and new chunks. Report actual available/selected/cited versions; no forced sources or synthetic relations in real evaluation."
+}

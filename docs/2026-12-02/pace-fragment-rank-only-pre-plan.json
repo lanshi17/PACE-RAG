@@ -1,0 +1,26 @@
+{
+  "artifact": "pace-fragment-rank-only-pre-plan",
+  "status": "frozen_before_replay",
+  "design": "Compare baseline, rank-only and rank-plus-relevance on 12 previously used PRE questions. Keep inherited anchor relevance in rank-only; set retrieval_rank from fused fragment order. k=16, candidate_limit=16, token budget 8192, fragments 600 tokens, fixed BM25/vector RRF k=60. Reconstruct baseline and compare to frozen baseline before scoring.",
+  "input_sha256": {
+    "docs/2026-12-02/pace-fragment-rank-only-plan.json": "6298ec57a52284cd3a352760b5e1b04fa94b754a1761ca6067cbb15d84507ee4",
+    "docs/2026-12-02/pace-fragment-rank-pre-contexts.json.gz": "1a05973e22a7409970f3960823e1a724b80b8b22994b989a8f4519142030e472",
+    "docs/2026-12-02/pace-fragment-rank-pre-contexts.py": "afc2546a53ce777ffe3bd6d10bdd4a39bedb5ee743fbddbbb5414a1b7a476ff9",
+    "benchmark/results/pace_research/holdout/pre_cases.jsonl": "68db5f7d42fc420777b1a0c424782e34f610741dd0cdfcee995039c9d795fabe",
+    "benchmark/results/pace_research/holdout/pre_facet_embeddings.json": "a615b09df9e42207176ac8a39dc26e1e839898c92fee13f13b1ff5b464d0885d",
+    "benchmark/qa/dataset/unified_62_seed42.json": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "prenatal_rag/service/search.py": "7ddefd98d285e04e7f615b37fc5f2eac37ace2f10b496f9f1e2f289535750e27",
+    "prenatal_rag/evidence/joint_selection.py": "e5583482fe81f140fb41d3329836a6daa0326cee54d547ab6f238fcf7e3b9aa8",
+    "prenatal_rag/service/candidates.py": "ae181aa2d1d23f5dced8c1beb9913b55aa14569e62d967222f22a6e5d298f9c9"
+  },
+  "metrics": [
+    "paired macro exact-token lexical overlap",
+    "paired gold source recall",
+    "per-question outcomes"
+  ],
+  "limitations": [
+    "PRE data previously used for other policies and post-hoc rank-only selection; not independent confirmation.",
+    "Lexical overlap and source recall are proxies, not semantic support or safety."
+  ],
+  "decision": "No promotion based on this reused development set."
+}

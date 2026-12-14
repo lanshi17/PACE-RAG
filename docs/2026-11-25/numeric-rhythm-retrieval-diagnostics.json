@@ -1,0 +1,153 @@
+{
+  "artifact": "pace-retrieval-probe-diagnostics-20261125",
+  "status": "completed_diagnostic_not_promoted",
+  "baseline_formal_prompt": "pace-v22-verbatim-modality-boundary",
+  "architecture_change": {
+    "gold_blind": true,
+    "changes": [
+      "Add a retrieval-only validated CRL/NT range probe for numeric NT workflow questions.",
+      "Add a retrieval-only fetal-rhythm threshold probe for further-assessment questions.",
+      "Focus oversized PDF evidence hits on exact source substrings containing the requested threshold, preserving source path and focused_excerpt metadata.",
+      "Prefer source passages whose lexical signal binds the validated range or rhythm thresholds before one-source packing.",
+      "No gold labels, must-have statements, or model outputs enter query planning or packing."
+    ]
+  },
+  "numeric_nt": {
+    "comparison_path": "tmp/pace-reme-plus-pipeline-comparison-20261125-numeric-boundary-v1.json",
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v1-numeric-retrieval-diagnostic",
+    "question_id": "PU-L2-019",
+    "pace_prompt": "pace-v22-verbatim-modality-boundary",
+    "judge_model": "gpt-4.1-mini",
+    "pace_minus_reme": {
+      "faithfulness": 0.1,
+      "answer_relevance": 0.0,
+      "completeness": 0.05,
+      "answer_correctness": 0.1,
+      "four_axis_mean": 0.0625
+    },
+    "claim_support": {
+      "PACE": 1.0,
+      "ReMe": 1.0
+    },
+    "observed_context": "PACE selected an exact focused excerpt containing the source text 45–84 mm; this was absent from the prior v22 PACE context."
+  },
+  "numeric_nt_with_narrow_prompt": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v2-numeric-retrieval-v28-diagnostic",
+    "pace_prompt": "pace-v28-narrow-question-routing",
+    "reme_prompt": "pace-v22-verbatim-modality-boundary",
+    "question_id": "PU-L2-019",
+    "pace_minus_reme": {
+      "faithfulness": 0.3,
+      "answer_relevance": 0.0,
+      "completeness": 0.2,
+      "answer_correctness": 0.4,
+      "four_axis_mean": 0.225
+    },
+    "claim_support": {
+      "PACE": 1.0,
+      "ReMe": 0.8
+    },
+    "observed_context": "PACE explicitly stated CRL=42 mm is below the 45 mm lower bound and preserved the downstream workflow."
+  },
+  "fetal_rhythm": {
+    "comparison_path": "tmp/pace-reme-plus-pipeline-comparison-20261125-numeric-rhythm-v2.json",
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v3-rhythm-retrieval-diagnostic",
+    "question_id": "PU-L3-032",
+    "pace_prompt": "pace-v22-verbatim-modality-boundary",
+    "judge_model": "gpt-4.1-mini",
+    "pace_minus_reme": {
+      "faithfulness": 0.1,
+      "answer_relevance": 0.0,
+      "completeness": 0.1,
+      "answer_correctness": 0.0,
+      "four_axis_mean": 0.05
+    },
+    "claim_support": {
+      "PACE": 1.0,
+      "ReMe": 1.0
+    },
+    "observed_context": "PACE selected a focused cardiac-guideline excerpt containing persistent bradycardia ≤110 bpm and persistent tachycardia ≥180 bpm."
+  },
+  "limitations": [
+    "These are one-question diagnostics, not a 50-question promotion gate.",
+    "The Judge used the authorized gpt-4.1-mini fallback because the GPT-5 route remained unavailable; results are not formal GPT-5 proof.",
+    "No full-50 generation was started after this change. v22 remains the formal production baseline until balanced holdouts and a same-protocol full gate pass.",
+    "The four-question diagnostic contains one stochastic PACE completeness/faithfulness loss on the differential question; its context was byte-identical to the prior v47 context, so this does not isolate a retrieval regression."
+  ],
+  "balanced_four_question_diagnostic": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v4-retrieval-balanced-diagnostic",
+    "question_ids": [
+      "PU-L2-019",
+      "PU-L3-032",
+      "PU-L2-034",
+      "PU-L3-028"
+    ],
+    "judge_model": "gpt-4.1-mini",
+    "pace_minus_reme_means": {
+      "faithfulness": 0.025,
+      "answer_relevance": 0.0,
+      "completeness": 0.0125,
+      "answer_correctness": 0.025,
+      "four_axis_mean": 0.0156
+    },
+    "paired_losses": {
+      "faithfulness": 1,
+      "completeness": 1,
+      "answer_correctness": 0,
+      "answer_relevance": 0
+    },
+    "paired_wins": {
+      "faithfulness": 2,
+      "completeness": 2,
+      "answer_correctness": 1,
+      "answer_relevance": 0
+    },
+    "paired_ties": {
+      "faithfulness": 1,
+      "completeness": 1,
+      "answer_correctness": 3,
+      "answer_relevance": 4
+    },
+    "claim_support": {
+      "PACE": 0.9333333333333333,
+      "ReMe": 0.8
+    },
+    "decision": "promising_diagnostic_only; do_not_promote_without_full_same_protocol_gate"
+  },
+  "recombined_full50_estimate": "docs/2026-11-25/pace-recombined-diagnostic-estimate.json",
+  "partial_continuation_audit": {
+    "status": "not_executed_due_sealed_hash_mismatch",
+    "parent": "benchmark/results/pace_research/paired_framework/20261124-v22-formal-judge-gpt41mini-noquote-cont5",
+    "reason": "parent generation message hashes do not match its sealed cases for historical reused rows; unsafe to reuse silently"
+  },
+  "model_route_probe_20261125": {
+    "gpt-5": {
+      "status": "429",
+      "message": "Current group upstream load is saturated"
+    },
+    "gpt-5-mini": {
+      "status": "404",
+      "message": "No available channel for this model on current token"
+    },
+    "formal_launch": "not_started"
+  },
+  "gpt51_balanced_rejudge": "docs/2026-11-25/gpt51-judge-v4-balanced-diagnostic.json",
+  "gpt51_rejudge_summary": {
+    "four_axis_mean_difference": 0.014375,
+    "faithfulness_difference": 0.0425,
+    "completeness_difference": -0.005,
+    "correctness_difference": 0.0,
+    "answer_relevance_difference": 0.02
+  },
+  "gpt51_12q_rejudge": "docs/2026-11-25/gpt51-judge-12q-diagnostic.json",
+  "gpt51_12q_summary": {
+    "four_axis_mean_difference": 0.0472916667,
+    "faithfulness_difference": 0.0491666667,
+    "answer_relevance_difference": 0.0291666667,
+    "completeness_difference": 0.0433333333,
+    "correctness_difference": 0.0675,
+    "wins": 7,
+    "ties": 1,
+    "losses": 4
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "artifact": "pace-reme-http-comparison-gate-probe",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "transport": "loopback-only",
+  "roundtripped_indices": [
+    1,
+    2
+  ],
+  "optimized_indices": [
+    1,
+    2
+  ],
+  "roundtripped_incomplete_reasons": [
+    "comparison_relations_unverified"
+  ],
+  "optimized_incomplete_reasons": [
+    "comparison_relations_unverified"
+  ],
+  "citation_status": "mapped",
+  "published": false,
+  "reason": "coverage:comparison_incomplete",
+  "errors": [],
+  "limitations": [
+    "Loopback HTTP with synthetic comparison metadata; no external network or model was used.",
+    "The probe verifies transport and publication gating, not semantic comparison correctness."
+  ]
+}

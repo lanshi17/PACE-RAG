@@ -1,0 +1,5521 @@
+{
+  "artifact": "pace-service-facet-channel-comparison",
+  "status": "completed_posthoc_no_requests",
+  "external_requests": 0,
+  "design": "Paired 50-question replay; candidate_limit=8 and RRF k=60; BM25-only, vector-only and BM25+vector RRF channel rankings are each passed through the same facet candidate fusion, boundary reserve, metadata-aware selector (k=16) and 8192-token budget. RRF arm must reproduce frozen current service candidate pool and selected anchors exactly. All arms are frozen before gold is loaded.",
+  "question_count": 50,
+  "input_sha256": {
+    "replay": "1927373f58068672aedaf317e7362998aa61ce1a1a2b2de12ad32c5e80de944f",
+    "dataset": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "evidence_store": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736",
+    "runner": "5db1ce8eeb853265e880b391a64306510e26df961b1dd925bfddddf8403b9a89"
+  },
+  "summary": {
+    "candidate": {
+      "source_recall": {
+        "bm25": 0.96,
+        "vector": 0.87,
+        "rrf": 0.98,
+        "rrf_vs_bm25": {
+          "mean_delta": 0.02,
+          "wins_ties_losses": [
+            2,
+            47,
+            1
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.02,
+            0.07
+          ],
+          "superiority_supported": false
+        },
+        "rrf_vs_vector": {
+          "mean_delta": 0.11,
+          "wins_ties_losses": [
+            7,
+            43,
+            0
+          ],
+          "paired_bootstrap_95_ci": [
+            0.04,
+            0.2
+          ],
+          "superiority_supported": true
+        },
+        "rrf_vs_per_question_best_single": {
+          "mean_delta": 0.0,
+          "wins_ties_losses": [
+            1,
+            48,
+            1
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.03,
+            0.03
+          ],
+          "superiority_supported": false
+        }
+      },
+      "source_precision": {
+        "bm25": 0.2416,
+        "vector": 0.2649,
+        "rrf": 0.2838,
+        "rrf_vs_bm25": {
+          "mean_delta": 0.0421,
+          "wins_ties_losses": [
+            29,
+            10,
+            11
+          ],
+          "paired_bootstrap_95_ci": [
+            0.0128,
+            0.072
+          ],
+          "superiority_supported": true
+        },
+        "rrf_vs_vector": {
+          "mean_delta": 0.0189,
+          "wins_ties_losses": [
+            17,
+            16,
+            17
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0138,
+            0.054
+          ],
+          "superiority_supported": false
+        },
+        "rrf_vs_per_question_best_single": {
+          "mean_delta": -0.022,
+          "wins_ties_losses": [
+            11,
+            17,
+            22
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0494,
+            0.0051
+          ],
+          "superiority_supported": false
+        }
+      },
+      "facet_term_recall": {
+        "bm25": 0.9285,
+        "vector": 0.8429,
+        "rrf": 0.9232,
+        "rrf_vs_bm25": {
+          "mean_delta": -0.0053,
+          "wins_ties_losses": [
+            7,
+            29,
+            14
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.017,
+            0.0064
+          ],
+          "superiority_supported": false
+        },
+        "rrf_vs_vector": {
+          "mean_delta": 0.0803,
+          "wins_ties_losses": [
+            32,
+            16,
+            2
+          ],
+          "paired_bootstrap_95_ci": [
+            0.0555,
+            0.1068
+          ],
+          "superiority_supported": true
+        },
+        "rrf_vs_per_question_best_single": {
+          "mean_delta": -0.0096,
+          "wins_ties_losses": [
+            4,
+            32,
+            14
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0198,
+            -0.0003
+          ],
+          "superiority_supported": false
+        }
+      }
+    },
+    "selected": {
+      "macro_claim_overlap": {
+        "bm25": 0.8863,
+        "vector": 0.8384,
+        "rrf": 0.8851,
+        "rrf_vs_bm25": {
+          "mean_delta": -0.0012,
+          "wins_ties_losses": [
+            17,
+            24,
+            9
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0178,
+            0.0128
+          ],
+          "superiority_supported": false
+        },
+        "rrf_vs_vector": {
+          "mean_delta": 0.0467,
+          "wins_ties_losses": [
+            18,
+            25,
+            7
+          ],
+          "paired_bootstrap_95_ci": [
+            0.0192,
+            0.0779
+          ],
+          "superiority_supported": true
+        },
+        "rrf_vs_per_question_best_single": {
+          "mean_delta": -0.0146,
+          "wins_ties_losses": [
+            8,
+            28,
+            14
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0306,
+            -0.001
+          ],
+          "superiority_supported": false
+        }
+      },
+      "gold_source_recall": {
+        "bm25": 0.91,
+        "vector": 0.87,
+        "rrf": 0.95,
+        "rrf_vs_bm25": {
+          "mean_delta": 0.04,
+          "wins_ties_losses": [
+            4,
+            45,
+            1
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.01,
+            0.1
+          ],
+          "superiority_supported": false
+        },
+        "rrf_vs_vector": {
+          "mean_delta": 0.08,
+          "wins_ties_losses": [
+            7,
+            42,
+            1
+          ],
+          "paired_bootstrap_95_ci": [
+            0.02,
+            0.15
+          ],
+          "superiority_supported": true
+        },
+        "rrf_vs_per_question_best_single": {
+          "mean_delta": -0.01,
+          "wins_ties_losses": [
+            1,
+            47,
+            2
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.05,
+            0.02
+          ],
+          "superiority_supported": false
+        }
+      },
+      "selected_tokens": {
+        "bm25": 7733.84,
+        "vector": 7715.9,
+        "rrf": 7749.2,
+        "rrf_vs_bm25": {
+          "mean_delta": 15.36,
+          "wins_ties_losses": [
+            28,
+            0,
+            22
+          ],
+          "paired_bootstrap_95_ci": [
+            -127.1,
+            148.44
+          ],
+          "superiority_supported": false
+        },
+        "rrf_vs_vector": {
+          "mean_delta": 33.3,
+          "wins_ties_losses": [
+            26,
+            1,
+            23
+          ],
+          "paired_bootstrap_95_ci": [
+            -116.6,
+            181.42
+          ],
+          "superiority_supported": false
+        },
+        "rrf_vs_per_question_best_single": {
+          "mean_delta": -126.24,
+          "wins_ties_losses": [
+            20,
+            1,
+            29
+          ],
+          "paired_bootstrap_95_ci": [
+            -261.0,
+            1.62
+          ],
+          "superiority_supported": false
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "question_id": "PU-L1-001",
+      "candidate_pools": {
+        "bm25": [
+          398,
+          399,
+          408,
+          10,
+          558,
+          96,
+          69,
+          407,
+          400,
+          404
+        ],
+        "vector": [
+          398,
+          404,
+          399,
+          558,
+          400,
+          512,
+          327,
+          403
+        ],
+        "rrf": [
+          398,
+          399,
+          404,
+          558,
+          400,
+          407,
+          579,
+          408,
+          512,
+          586
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          96,
+          69,
+          398,
+          10,
+          558,
+          399
+        ],
+        "vector": [
+          398,
+          558,
+          512,
+          327,
+          404,
+          399
+        ],
+        "rrf": [
+          407,
+          579,
+          558,
+          512,
+          398,
+          399
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 0.5,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.961038961038961
+          },
+          "selected": {
+            "macro_claim_overlap": 0.95,
+            "gold_source_recall": 0.5,
+            "selected_tokens": 7708
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 0.5,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.8763828763828764
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9375,
+            "gold_source_recall": 0.5,
+            "selected_tokens": 7634
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 0.5,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.961038961038961
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9375,
+            "gold_source_recall": 0.5,
+            "selected_tokens": 7888
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-002",
+      "candidate_pools": {
+        "bm25": [
+          294,
+          402,
+          534,
+          271,
+          543,
+          270,
+          273,
+          648,
+          292
+        ],
+        "vector": [
+          293,
+          535,
+          292,
+          538,
+          537,
+          294,
+          536,
+          534,
+          542
+        ],
+        "rrf": [
+          534,
+          292,
+          294,
+          535,
+          273,
+          536,
+          293,
+          542,
+          402
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          270,
+          294,
+          402,
+          534,
+          648,
+          271,
+          543
+        ],
+        "vector": [
+          294,
+          535,
+          293,
+          292,
+          538,
+          537,
+          536
+        ],
+        "rrf": [
+          536,
+          292,
+          273,
+          402,
+          534,
+          294,
+          535
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.4,
+            "facet_term_recall": 0.95
+          },
+          "selected": {
+            "macro_claim_overlap": 0.91,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7757
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 0.5,
+            "source_precision": 0.5,
+            "facet_term_recall": 0.75
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9,
+            "gold_source_recall": 0.5,
+            "selected_tokens": 7505
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.5,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.885,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7614
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-003",
+      "candidate_pools": {
+        "bm25": [
+          510,
+          269,
+          511,
+          402,
+          96,
+          584,
+          89,
+          95,
+          513
+        ],
+        "vector": [
+          511,
+          509,
+          90,
+          95,
+          538,
+          537,
+          513,
+          89,
+          401,
+          512
+        ],
+        "rrf": [
+          511,
+          509,
+          510,
+          95,
+          269,
+          402,
+          586,
+          96,
+          90,
+          512
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          584,
+          510,
+          269,
+          402,
+          96,
+          511,
+          89
+        ],
+        "vector": [
+          537,
+          513,
+          90,
+          401,
+          511,
+          509,
+          95
+        ],
+        "rrf": [
+          402,
+          586,
+          511,
+          95,
+          269,
+          509,
+          510,
+          90
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.9169859514687101
+          },
+          "selected": {
+            "macro_claim_overlap": 0.96,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7811
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.8173690932311622
+          },
+          "selected": {
+            "macro_claim_overlap": 0.96,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7351
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.9284802043422733
+          },
+          "selected": {
+            "macro_claim_overlap": 0.96,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8067
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-004",
+      "candidate_pools": {
+        "bm25": [
+          264,
+          489,
+          263,
+          266,
+          491,
+          493,
+          273,
+          494,
+          495
+        ],
+        "vector": [
+          266,
+          398,
+          265,
+          490,
+          264,
+          512,
+          659,
+          399,
+          491
+        ],
+        "rrf": [
+          264,
+          266,
+          398,
+          491,
+          490,
+          489,
+          263,
+          273
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          493,
+          264,
+          489,
+          263,
+          266,
+          491,
+          273
+        ],
+        "vector": [
+          512,
+          266,
+          398,
+          490,
+          659,
+          265,
+          264
+        ],
+        "rrf": [
+          264,
+          398,
+          491,
+          266,
+          490,
+          489,
+          263
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.5,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7846
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.8928571428571428
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7854
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8152
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-005",
+      "candidate_pools": {
+        "bm25": [
+          265,
+          398,
+          659,
+          513,
+          266,
+          399,
+          264,
+          491
+        ],
+        "vector": [
+          265,
+          512,
+          399,
+          398,
+          659,
+          511,
+          264,
+          408
+        ],
+        "rrf": [
+          265,
+          398,
+          399,
+          659,
+          264,
+          512,
+          511,
+          266
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          265,
+          398,
+          659,
+          513,
+          491,
+          266,
+          399
+        ],
+        "vector": [
+          265,
+          512,
+          399,
+          659,
+          398,
+          511,
+          264
+        ],
+        "rrf": [
+          265,
+          398,
+          659,
+          512,
+          399,
+          264,
+          511
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.9285714285714286
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7512
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.9642857142857143
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7818
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.9642857142857143
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7818
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-006",
+      "candidate_pools": {
+        "bm25": [
+          265,
+          660,
+          490,
+          398,
+          399,
+          603,
+          491,
+          264,
+          493,
+          659
+        ],
+        "vector": [
+          265,
+          266,
+          512,
+          511,
+          398,
+          660,
+          490,
+          535,
+          399
+        ],
+        "rrf": [
+          265,
+          398,
+          490,
+          660,
+          266,
+          511,
+          399,
+          512,
+          659
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          603,
+          491,
+          265,
+          660,
+          398,
+          490,
+          399
+        ],
+        "vector": [
+          660,
+          265,
+          512,
+          398,
+          490,
+          535,
+          266
+        ],
+        "rrf": [
+          511,
+          265,
+          398,
+          490,
+          660,
+          266,
+          512
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.8221153846153846
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9333,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7828
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.16666666666666666,
+            "facet_term_recall": 0.8605769230769231
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9333,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7040
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.8605769230769231
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9333,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8112
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-007",
+      "candidate_pools": {
+        "bm25": [
+          264,
+          266,
+          660,
+          273,
+          586,
+          659,
+          399,
+          265,
+          584
+        ],
+        "vector": [
+          265,
+          398,
+          266,
+          490,
+          659,
+          264,
+          491,
+          585,
+          327
+        ],
+        "rrf": [
+          266,
+          265,
+          264,
+          398,
+          490,
+          273,
+          659,
+          660
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          659,
+          264,
+          586,
+          399,
+          266,
+          660,
+          273
+        ],
+        "vector": [
+          264,
+          398,
+          490,
+          659,
+          585,
+          327,
+          265
+        ],
+        "rrf": [
+          266,
+          398,
+          490,
+          659,
+          265,
+          264,
+          273
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7639
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.16666666666666666,
+            "facet_term_recall": 0.9444444444444444
+          },
+          "selected": {
+            "macro_claim_overlap": 0.6417,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7393
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.9444444444444444
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7578
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-008",
+      "candidate_pools": {
+        "bm25": [
+          264,
+          489,
+          493,
+          15,
+          69,
+          10,
+          11,
+          373
+        ],
+        "vector": [
+          398,
+          399,
+          265,
+          266,
+          490,
+          659,
+          264,
+          408,
+          400,
+          407
+        ],
+        "rrf": [
+          398,
+          264,
+          489,
+          266,
+          399,
+          69,
+          265,
+          15,
+          493
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          264,
+          489,
+          15,
+          69,
+          373,
+          493,
+          11
+        ],
+        "vector": [
+          659,
+          264,
+          398,
+          490,
+          399,
+          265,
+          266
+        ],
+        "rrf": [
+          69,
+          398,
+          264,
+          489,
+          15,
+          266,
+          265
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.96875
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9048,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8166
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.8607954545454546
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8571,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7980
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.8920454545454546
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8095,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8132
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-009",
+      "candidate_pools": {
+        "bm25": [
+          263,
+          273,
+          264,
+          262,
+          267,
+          270,
+          577,
+          579,
+          274,
+          370
+        ],
+        "vector": [
+          262,
+          263,
+          647,
+          273,
+          403,
+          270,
+          405,
+          264
+        ],
+        "rrf": [
+          263,
+          262,
+          273,
+          264,
+          647,
+          405,
+          274,
+          270,
+          579
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          270,
+          577,
+          263,
+          370,
+          273,
+          264,
+          262
+        ],
+        "vector": [
+          262,
+          647,
+          403,
+          263,
+          273,
+          270,
+          405
+        ],
+        "rrf": [
+          405,
+          263,
+          647,
+          579,
+          262,
+          273,
+          264
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9444,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7759
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8889,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7885
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8889,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7762
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-010",
+      "candidate_pools": {
+        "bm25": [
+          263,
+          264,
+          262,
+          294,
+          489,
+          273,
+          494,
+          493
+        ],
+        "vector": [
+          270,
+          273,
+          399,
+          266,
+          268,
+          403,
+          264,
+          262,
+          398,
+          401
+        ],
+        "rrf": [
+          273,
+          262,
+          264,
+          263,
+          270,
+          646,
+          494,
+          399,
+          266,
+          268
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          263,
+          294,
+          489,
+          264,
+          262,
+          273,
+          494
+        ],
+        "vector": [
+          403,
+          264,
+          270,
+          273,
+          399,
+          266,
+          268
+        ],
+        "rrf": [
+          646,
+          494,
+          273,
+          399,
+          262,
+          264,
+          263
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.9545454545454546
+          },
+          "selected": {
+            "macro_claim_overlap": 0.963,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7589
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.5,
+            "facet_term_recall": 0.8257575757575758
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8201,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8110
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.9545454545454546
+          },
+          "selected": {
+            "macro_claim_overlap": 0.963,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7713
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-011",
+      "candidate_pools": {
+        "bm25": [
+          294,
+          270,
+          538,
+          291,
+          423,
+          546,
+          533,
+          539,
+          70
+        ],
+        "vector": [
+          534,
+          538,
+          294,
+          535,
+          292,
+          539,
+          542,
+          296,
+          293
+        ],
+        "rrf": [
+          294,
+          534,
+          538,
+          542,
+          535,
+          422,
+          291,
+          292,
+          539
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          294,
+          270,
+          538,
+          423,
+          70,
+          291,
+          533
+        ],
+        "vector": [
+          539,
+          294,
+          534,
+          538,
+          535,
+          292,
+          293
+        ],
+        "rrf": [
+          422,
+          294,
+          534,
+          538,
+          542,
+          535,
+          291
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.4,
+            "facet_term_recall": 0.9036796536796537
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7095,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7457
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 0.5,
+            "source_precision": 0.5,
+            "facet_term_recall": 0.9036796536796537
+          },
+          "selected": {
+            "macro_claim_overlap": 0.6738,
+            "gold_source_recall": 0.5,
+            "selected_tokens": 7818
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 0.5,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.8917748917748917
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7452,
+            "gold_source_recall": 0.5,
+            "selected_tokens": 8086
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-012",
+      "candidate_pools": {
+        "bm25": [
+          539,
+          538,
+          294,
+          296,
+          423,
+          402,
+          270,
+          547,
+          268,
+          541
+        ],
+        "vector": [
+          539,
+          296,
+          538,
+          535,
+          540,
+          293,
+          294,
+          422,
+          423
+        ],
+        "rrf": [
+          539,
+          538,
+          296,
+          294,
+          540,
+          541,
+          534,
+          423,
+          535,
+          268
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          402,
+          270,
+          539,
+          294,
+          423,
+          538,
+          547
+        ],
+        "vector": [
+          293,
+          539,
+          422,
+          296,
+          538,
+          535,
+          540,
+          423
+        ],
+        "rrf": [
+          541,
+          296,
+          534,
+          423,
+          539,
+          268,
+          294
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.9
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9375,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7853
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.8
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9375,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7993
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.9
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9375,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8135
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-013",
+      "candidate_pools": {
+        "bm25": [
+          272,
+          271,
+          273,
+          263,
+          583,
+          403,
+          586,
+          582,
+          262,
+          577
+        ],
+        "vector": [
+          271,
+          582,
+          649,
+          273,
+          266,
+          264,
+          274,
+          267,
+          512
+        ],
+        "rrf": [
+          271,
+          273,
+          582,
+          272,
+          263,
+          583,
+          649,
+          266,
+          512
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          403,
+          586,
+          272,
+          271,
+          273,
+          263,
+          583
+        ],
+        "vector": [
+          264,
+          582,
+          649,
+          512,
+          271,
+          273,
+          266
+        ],
+        "rrf": [
+          583,
+          271,
+          649,
+          512,
+          273,
+          582,
+          272,
+          263
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7416
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9444,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7817
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8134
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-014",
+      "candidate_pools": {
+        "bm25": [
+          273,
+          70,
+          274,
+          650,
+          583,
+          646,
+          327,
+          263,
+          370,
+          579,
+          584
+        ],
+        "vector": [
+          273,
+          649,
+          650,
+          274,
+          267,
+          653,
+          409,
+          648,
+          647,
+          405
+        ],
+        "rrf": [
+          273,
+          649,
+          650,
+          274,
+          70,
+          619,
+          267,
+          583,
+          405
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          646,
+          327,
+          263,
+          70,
+          583,
+          370,
+          273,
+          650
+        ],
+        "vector": [
+          653,
+          409,
+          273,
+          649,
+          650
+        ],
+        "rrf": [
+          619,
+          273,
+          649,
+          70,
+          583,
+          405,
+          650,
+          267
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.16666666666666666,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7937,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8049
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.8095238095238096
+          },
+          "selected": {
+            "macro_claim_overlap": 0.709,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7562
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.16666666666666666,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.709,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8134
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-015",
+      "candidate_pools": {
+        "bm25": [
+          266,
+          272,
+          583,
+          268,
+          263,
+          262,
+          660,
+          271,
+          403,
+          491
+        ],
+        "vector": [
+          271,
+          273,
+          266,
+          270,
+          267,
+          648,
+          401,
+          399,
+          268
+        ],
+        "rrf": [
+          266,
+          271,
+          268,
+          273,
+          270,
+          267,
+          264,
+          272,
+          583,
+          403
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          262,
+          660,
+          583,
+          403,
+          266,
+          491,
+          272,
+          271
+        ],
+        "vector": [
+          648,
+          271,
+          401,
+          273,
+          266,
+          270,
+          267
+        ],
+        "rrf": [
+          267,
+          264,
+          583,
+          266,
+          403,
+          271,
+          273
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.9545454545454546
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9444,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8149
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.9545454545454546
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9444,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8082
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.9545454545454546
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9444,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8063
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-016",
+      "candidate_pools": {
+        "bm25": [
+          268,
+          272,
+          512,
+          514,
+          262,
+          422,
+          269,
+          674,
+          88
+        ],
+        "vector": [
+          93,
+          273,
+          512,
+          401,
+          270,
+          399,
+          89,
+          509,
+          268
+        ],
+        "rrf": [
+          268,
+          512,
+          272,
+          93,
+          273,
+          269,
+          262,
+          514,
+          401,
+          270
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          422,
+          268,
+          512,
+          674,
+          88,
+          272,
+          514,
+          262
+        ],
+        "vector": [
+          399,
+          93,
+          273,
+          512,
+          401,
+          270,
+          89
+        ],
+        "rrf": [
+          269,
+          512,
+          93,
+          262,
+          401,
+          268,
+          272,
+          273
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.9
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7927
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.9
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9444,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8127
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.9
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7655
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-017",
+      "candidate_pools": {
+        "bm25": [
+          273,
+          267,
+          268,
+          262,
+          263,
+          274,
+          590,
+          646
+        ],
+        "vector": [
+          273,
+          262,
+          270,
+          263,
+          267,
+          403,
+          274,
+          647
+        ],
+        "rrf": [
+          273,
+          262,
+          267,
+          263,
+          274,
+          268,
+          270,
+          403
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          273,
+          590,
+          646,
+          267,
+          268,
+          262,
+          263
+        ],
+        "vector": [
+          273,
+          403,
+          647,
+          262,
+          270,
+          263,
+          267
+        ],
+        "rrf": [
+          273,
+          403,
+          262,
+          267,
+          263,
+          274,
+          268
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7522
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7792
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.5,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8001
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-018",
+      "candidate_pools": {
+        "bm25": [
+          266,
+          661,
+          660,
+          655,
+          658,
+          646,
+          621,
+          267,
+          494,
+          225,
+          276,
+          656
+        ],
+        "vector": [
+          266,
+          655,
+          660,
+          658,
+          621,
+          276,
+          294,
+          377,
+          267,
+          512
+        ],
+        "rrf": [
+          266,
+          660,
+          655,
+          658,
+          661,
+          494,
+          234,
+          656,
+          276,
+          621,
+          225
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          646,
+          621,
+          267,
+          494,
+          225,
+          266
+        ],
+        "vector": [
+          294,
+          266,
+          655,
+          621,
+          512,
+          660
+        ],
+        "rrf": [
+          494,
+          234,
+          656,
+          266,
+          621,
+          660,
+          661
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.9168181818181818
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8778,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7641
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.16666666666666666,
+            "facet_term_recall": 0.9168181818181818
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7556,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7417
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.9168181818181818
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8778,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7985
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-019",
+      "candidate_pools": {
+        "bm25": [
+          266,
+          660,
+          494,
+          490,
+          231,
+          491,
+          493,
+          622,
+          117
+        ],
+        "vector": [
+          490,
+          266,
+          265,
+          491,
+          489,
+          653,
+          493,
+          660,
+          496,
+          398
+        ],
+        "rrf": [
+          266,
+          490,
+          660,
+          491,
+          494,
+          622,
+          265,
+          493,
+          489
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          491,
+          266,
+          660,
+          231,
+          622,
+          117
+        ],
+        "vector": [
+          653,
+          493,
+          266,
+          490,
+          398,
+          265
+        ],
+        "rrf": [
+          622,
+          266,
+          490,
+          660,
+          491,
+          494
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.16666666666666666,
+            "facet_term_recall": 0.9090909090909092
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7379
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.9090909090909092
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7525
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.9090909090909092
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7260
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L1-020",
+      "candidate_pools": {
+        "bm25": [
+          538,
+          294,
+          268,
+          423,
+          584,
+          296,
+          547,
+          577,
+          270
+        ],
+        "vector": [
+          538,
+          423,
+          534,
+          296,
+          542,
+          422,
+          292,
+          294,
+          539
+        ],
+        "rrf": [
+          538,
+          423,
+          294,
+          542,
+          296,
+          270,
+          541,
+          584,
+          268,
+          422
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          296,
+          538,
+          268,
+          423,
+          584,
+          294,
+          547
+        ],
+        "vector": [
+          422,
+          538,
+          296,
+          423,
+          534,
+          542
+        ],
+        "rrf": [
+          270,
+          541,
+          423,
+          294,
+          584,
+          538,
+          268
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.7738095238095238
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7582
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.6904761904761905
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7513
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.7738095238095238
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8161
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-017",
+      "candidate_pools": {
+        "bm25": [
+          404,
+          401,
+          586,
+          405,
+          542,
+          228,
+          425,
+          69,
+          424,
+          298,
+          400
+        ],
+        "vector": [
+          558,
+          404,
+          405,
+          403,
+          399,
+          400,
+          583,
+          578,
+          542,
+          424
+        ],
+        "rrf": [
+          558,
+          404,
+          405,
+          403,
+          542,
+          426,
+          579,
+          401,
+          424,
+          586
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          228,
+          425,
+          69,
+          404,
+          586
+        ],
+        "vector": [
+          400,
+          583,
+          558,
+          542,
+          424,
+          404
+        ],
+        "rrf": [
+          426,
+          579,
+          558,
+          404,
+          542,
+          424
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2857142857142857,
+            "facet_term_recall": 0.9139194139194139
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9378,
+            "gold_source_recall": 0.5,
+            "selected_tokens": 7765
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.4,
+            "facet_term_recall": 0.8724053724053724
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8578,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7320
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.4,
+            "facet_term_recall": 0.9139194139194139
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8578,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8171
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-018",
+      "candidate_pools": {
+        "bm25": [
+          399,
+          491,
+          542,
+          69,
+          403,
+          678,
+          511,
+          89,
+          400,
+          272,
+          264,
+          401,
+          263
+        ],
+        "vector": [
+          399,
+          401,
+          403,
+          400,
+          542,
+          14,
+          225,
+          268,
+          511,
+          404,
+          10
+        ],
+        "rrf": [
+          399,
+          403,
+          401,
+          542,
+          400,
+          70,
+          11,
+          264,
+          491,
+          69,
+          511
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          678,
+          511,
+          89,
+          400,
+          272,
+          491,
+          542
+        ],
+        "vector": [
+          14,
+          225,
+          268,
+          399,
+          542,
+          511
+        ],
+        "rrf": [
+          70,
+          11,
+          264,
+          399,
+          542,
+          491,
+          511
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.125,
+            "facet_term_recall": 0.9268939393939395
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8873,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8143
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.16666666666666666,
+            "facet_term_recall": 0.9053030303030303
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8921,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7833
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.14285714285714285,
+            "facet_term_recall": 0.990909090909091
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8921,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7991
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-019",
+      "candidate_pools": {
+        "bm25": [
+          365,
+          228,
+          69,
+          558,
+          399,
+          96,
+          425,
+          577,
+          401,
+          398,
+          542
+        ],
+        "vector": [
+          558,
+          404,
+          399,
+          398,
+          400,
+          401,
+          542,
+          403,
+          405,
+          578
+        ],
+        "rrf": [
+          558,
+          399,
+          404,
+          401,
+          228,
+          407,
+          426,
+          403,
+          398,
+          365,
+          542
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          96,
+          425,
+          577,
+          365,
+          228
+        ],
+        "vector": [
+          401,
+          542,
+          558,
+          578,
+          404
+        ],
+        "rrf": [
+          407,
+          426,
+          558,
+          228,
+          403
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2222222222222222,
+            "facet_term_recall": 0.9053030303030303
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7029,
+            "gold_source_recall": 0.0,
+            "selected_tokens": 7293
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.5,
+            "facet_term_recall": 0.8772727272727273
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8623,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7570
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.8886363636363637
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7714,
+            "gold_source_recall": 0.5,
+            "selected_tokens": 8086
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-020",
+      "candidate_pools": {
+        "bm25": [
+          264,
+          397,
+          263,
+          396,
+          262,
+          274,
+          579,
+          273,
+          586,
+          39
+        ],
+        "vector": [
+          263,
+          273,
+          262,
+          264,
+          647,
+          648,
+          274,
+          405
+        ],
+        "rrf": [
+          264,
+          263,
+          273,
+          397,
+          262,
+          270,
+          274,
+          405,
+          396
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          274,
+          579,
+          397,
+          264,
+          39,
+          263,
+          396
+        ],
+        "vector": [
+          263,
+          647,
+          405,
+          273,
+          262,
+          264,
+          648
+        ],
+        "rrf": [
+          270,
+          397,
+          264,
+          263,
+          273,
+          262,
+          274
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7425
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.8869047619047619
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7856
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.5,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7514
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-022",
+      "candidate_pools": {
+        "bm25": [
+          271,
+          268,
+          536,
+          538,
+          273,
+          292,
+          494,
+          293,
+          583,
+          294
+        ],
+        "vector": [
+          271,
+          270,
+          648,
+          273,
+          421,
+          293,
+          542,
+          578,
+          405,
+          545
+        ],
+        "rrf": [
+          271,
+          268,
+          273,
+          270,
+          648,
+          583,
+          536,
+          538,
+          293
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          292,
+          494,
+          271,
+          536,
+          583,
+          268,
+          273
+        ],
+        "vector": [
+          293,
+          542,
+          271,
+          648,
+          421,
+          578,
+          270
+        ],
+        "rrf": [
+          583,
+          271,
+          648,
+          536,
+          293,
+          268,
+          273
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.9087301587301587
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9333,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7799
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.14285714285714285,
+            "facet_term_recall": 0.9087301587301587
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9333,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7920
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.9087301587301587
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9333,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7242
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-023",
+      "candidate_pools": {
+        "bm25": [
+          271,
+          403,
+          400,
+          402,
+          294,
+          468,
+          646,
+          123,
+          534,
+          89,
+          494
+        ],
+        "vector": [
+          648,
+          271,
+          273,
+          270,
+          535,
+          267,
+          538,
+          401,
+          421,
+          650
+        ],
+        "rrf": [
+          271,
+          403,
+          648,
+          402,
+          273,
+          294,
+          267,
+          270,
+          400,
+          535
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          468,
+          646,
+          123,
+          271,
+          403,
+          294,
+          534
+        ],
+        "vector": [
+          267,
+          538,
+          648,
+          401,
+          421,
+          271,
+          535
+        ],
+        "rrf": [
+          294,
+          267,
+          403,
+          648,
+          271,
+          535,
+          402
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.1111111111111111,
+            "facet_term_recall": 0.905952380952381
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9167,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7904
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.905952380952381
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9167,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7993
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.8892857142857142
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9167,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7812
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-024",
+      "candidate_pools": {
+        "bm25": [
+          650,
+          652,
+          274,
+          273,
+          268,
+          651,
+          405,
+          409,
+          658
+        ],
+        "vector": [
+          650,
+          651,
+          273,
+          649,
+          406,
+          274,
+          657,
+          653
+        ],
+        "rrf": [
+          650,
+          273,
+          274,
+          651,
+          652,
+          649,
+          406,
+          268
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          651,
+          274,
+          405,
+          650,
+          652,
+          273,
+          268
+        ],
+        "vector": [
+          650,
+          273,
+          406,
+          651,
+          649,
+          274,
+          653
+        ],
+        "rrf": [
+          650,
+          273,
+          406,
+          274,
+          651,
+          652,
+          649,
+          268
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.9333333333333333
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9333,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7022
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.7666666666666666
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8917,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7182
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.9333333333333333
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9333,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7721
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-025",
+      "candidate_pools": {
+        "bm25": [
+          493,
+          266,
+          117,
+          494,
+          267,
+          657,
+          115,
+          262,
+          118,
+          495
+        ],
+        "vector": [
+          115,
+          117,
+          266,
+          493,
+          126,
+          496,
+          118,
+          490,
+          124,
+          273
+        ],
+        "rrf": [
+          266,
+          115,
+          493,
+          117,
+          118,
+          267,
+          490,
+          494
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          657,
+          115,
+          493,
+          266
+        ],
+        "vector": [
+          118,
+          266,
+          493,
+          115,
+          117,
+          273
+        ],
+        "rrf": [
+          266,
+          115,
+          493,
+          117,
+          118,
+          267
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.963,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7660
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.9655172413793103
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7682
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8052
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-026",
+      "candidate_pools": {
+        "bm25": [
+          263,
+          264,
+          69,
+          10,
+          542,
+          649,
+          579,
+          273,
+          298,
+          424
+        ],
+        "vector": [
+          10,
+          405,
+          12,
+          14,
+          228,
+          648,
+          11,
+          403,
+          9
+        ],
+        "rrf": [
+          10,
+          263,
+          264,
+          12,
+          228,
+          11,
+          14,
+          405
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          649,
+          579,
+          263,
+          69,
+          10,
+          542,
+          298
+        ],
+        "vector": [
+          648,
+          10,
+          405,
+          228,
+          12,
+          11
+        ],
+        "rrf": [
+          10,
+          263,
+          228,
+          405,
+          264,
+          12
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.125,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9259,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7995
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 0.0,
+            "source_precision": 0.0,
+            "facet_term_recall": 0.8452380952380952
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7482,
+            "gold_source_recall": 0.0,
+            "selected_tokens": 8063
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.9583333333333333
+          },
+          "selected": {
+            "macro_claim_overlap": 0.963,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8056
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-027",
+      "candidate_pools": {
+        "bm25": [
+          267,
+          582,
+          403,
+          542,
+          584,
+          578,
+          589,
+          494
+        ],
+        "vector": [
+          267,
+          589,
+          582,
+          403,
+          365,
+          14,
+          273,
+          11
+        ],
+        "rrf": [
+          267,
+          582,
+          403,
+          589,
+          542,
+          365,
+          584,
+          14
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          267,
+          582,
+          403,
+          542,
+          494,
+          584
+        ],
+        "vector": [
+          267,
+          582,
+          403,
+          365,
+          14,
+          273
+        ],
+        "rrf": [
+          267,
+          582,
+          403,
+          542,
+          365,
+          584
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.7142857142857143
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7778,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8163
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.8571428571428571
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8889,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7655
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.16666666666666666,
+            "facet_term_recall": 0.8571428571428571
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7778,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8170
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-028",
+      "candidate_pools": {
+        "bm25": [
+          397,
+          402,
+          538,
+          543,
+          582,
+          15,
+          541,
+          586,
+          239,
+          539,
+          546
+        ],
+        "vector": [
+          542,
+          297,
+          298,
+          541,
+          536,
+          400,
+          292,
+          301,
+          538
+        ],
+        "rrf": [
+          297,
+          542,
+          397,
+          541,
+          298,
+          546,
+          536,
+          370,
+          400,
+          538,
+          301
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          15,
+          541,
+          586,
+          397,
+          239,
+          543
+        ],
+        "vector": [
+          400,
+          542,
+          297,
+          298,
+          541,
+          536,
+          292
+        ],
+        "rrf": [
+          536,
+          370,
+          297,
+          397,
+          542,
+          541,
+          298
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.9770114942528735
+          },
+          "selected": {
+            "macro_claim_overlap": 0.6667,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7751
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.8865900383141763
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7083,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7556
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.9540229885057471
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7188,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7949
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-029",
+      "candidate_pools": {
+        "bm25": [
+          298,
+          557,
+          405,
+          558,
+          302,
+          399,
+          542,
+          75
+        ],
+        "vector": [
+          558,
+          404,
+          557,
+          586,
+          559,
+          403,
+          587,
+          405
+        ],
+        "rrf": [
+          558,
+          557,
+          405,
+          298,
+          404,
+          586,
+          302,
+          559
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          298,
+          557,
+          405,
+          542,
+          558,
+          302,
+          399
+        ],
+        "vector": [
+          558,
+          404,
+          586,
+          557,
+          559,
+          403
+        ],
+        "rrf": [
+          558,
+          405,
+          298,
+          586,
+          557,
+          404
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8438,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8148
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8125,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8170
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8125,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7495
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-030",
+      "candidate_pools": {
+        "bm25": [
+          587,
+          584,
+          586,
+          404,
+          577,
+          409,
+          579,
+          590
+        ],
+        "vector": [
+          404,
+          586,
+          587,
+          558,
+          403,
+          14,
+          557,
+          399,
+          405
+        ],
+        "rrf": [
+          404,
+          586,
+          587,
+          558,
+          14,
+          403,
+          584,
+          409,
+          577
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          587,
+          404,
+          584,
+          586,
+          577
+        ],
+        "vector": [
+          14,
+          404,
+          586,
+          558,
+          587
+        ],
+        "rrf": [
+          403,
+          586,
+          558,
+          14,
+          404
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.5,
+            "facet_term_recall": 0.95
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9524,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7271
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.95
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7538
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.95
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7139
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-031",
+      "candidate_pools": {
+        "bm25": [
+          404,
+          120,
+          15,
+          494,
+          409,
+          116,
+          579,
+          398,
+          577,
+          118
+        ],
+        "vector": [
+          403,
+          267,
+          661,
+          660,
+          405,
+          266,
+          649,
+          120,
+          538,
+          365
+        ],
+        "rrf": [
+          120,
+          404,
+          403,
+          267,
+          15,
+          660,
+          577,
+          409,
+          405,
+          494
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          116,
+          579,
+          404,
+          15,
+          494,
+          120
+        ],
+        "vector": [
+          266,
+          649,
+          403,
+          120,
+          538,
+          365
+        ],
+        "rrf": [
+          660,
+          577,
+          120,
+          404,
+          267,
+          15
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8889,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7983
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.16666666666666666,
+            "facet_term_recall": 0.8605769230769231
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8333,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7925
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.14285714285714285,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9444,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7424
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-032",
+      "candidate_pools": {
+        "bm25": [
+          272,
+          271,
+          263,
+          403,
+          397,
+          586,
+          583,
+          400,
+          69
+        ],
+        "vector": [
+          271,
+          401,
+          273,
+          400,
+          399,
+          270,
+          403,
+          266,
+          582,
+          398
+        ],
+        "rrf": [
+          271,
+          272,
+          400,
+          401,
+          273,
+          399,
+          263,
+          403
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          586,
+          272,
+          403,
+          69,
+          271,
+          263,
+          397
+        ],
+        "vector": [
+          270,
+          403,
+          582,
+          271,
+          401,
+          273,
+          400
+        ],
+        "rrf": [
+          271,
+          400,
+          272,
+          401,
+          273,
+          399,
+          263
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8889,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7758
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9444,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8114
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.5,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8968,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7020
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-033",
+      "candidate_pools": {
+        "bm25": [
+          272,
+          267,
+          271,
+          268,
+          224,
+          444,
+          70,
+          494
+        ],
+        "vector": [
+          267,
+          398,
+          273,
+          403,
+          399,
+          10,
+          649,
+          271,
+          266
+        ],
+        "rrf": [
+          267,
+          271,
+          272,
+          398,
+          273,
+          70,
+          399,
+          403,
+          268
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          272,
+          224,
+          444,
+          70,
+          494,
+          267,
+          271
+        ],
+        "vector": [
+          10,
+          267,
+          398,
+          649,
+          273,
+          403,
+          271
+        ],
+        "rrf": [
+          70,
+          267,
+          398,
+          271,
+          272,
+          273,
+          399,
+          403
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 0.0,
+            "source_precision": 0.0,
+            "facet_term_recall": 0.8990384615384616
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8968,
+            "gold_source_recall": 0.0,
+            "selected_tokens": 7164
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.8605769230769231
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9048,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7806
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.8990384615384616
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9048,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7782
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-034",
+      "candidate_pools": {
+        "bm25": [
+          274,
+          619,
+          650,
+          651,
+          653,
+          263,
+          273,
+          649,
+          262
+        ],
+        "vector": [
+          649,
+          650,
+          274,
+          273,
+          651,
+          405,
+          653,
+          406
+        ],
+        "rrf": [
+          274,
+          650,
+          651,
+          273,
+          649,
+          262,
+          653,
+          619,
+          405
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          263,
+          619,
+          650,
+          274,
+          651,
+          653,
+          273
+        ],
+        "vector": [
+          649,
+          274,
+          405,
+          650,
+          273,
+          651,
+          653
+        ],
+        "rrf": [
+          262,
+          650,
+          619,
+          405,
+          274,
+          651,
+          273
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7466
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.9583333333333333
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7363
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7317
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L3-024",
+      "candidate_pools": {
+        "bm25": [
+          686,
+          688,
+          232,
+          292,
+          536,
+          295,
+          402,
+          586,
+          268,
+          421,
+          184
+        ],
+        "vector": [
+          588,
+          298,
+          582,
+          540,
+          302,
+          541,
+          545,
+          648,
+          581,
+          546
+        ],
+        "rrf": [
+          686,
+          688,
+          582,
+          588,
+          232,
+          581,
+          578,
+          298,
+          540,
+          268
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          295,
+          402,
+          586,
+          688,
+          232,
+          536,
+          268
+        ],
+        "vector": [
+          541,
+          298,
+          582,
+          545,
+          540
+        ],
+        "rrf": [
+          581,
+          688,
+          232,
+          578,
+          298,
+          540,
+          268
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.8633986928104576
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7036,
+            "gold_source_recall": 0.5,
+            "selected_tokens": 7579
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 0.0,
+            "source_precision": 0.0,
+            "facet_term_recall": 0.5138888888888888
+          },
+          "selected": {
+            "macro_claim_overlap": 0.5609,
+            "gold_source_recall": 0.0,
+            "selected_tokens": 8066
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2857142857142857,
+            "facet_term_recall": 0.8495098039215686
+          },
+          "selected": {
+            "macro_claim_overlap": 0.6455,
+            "gold_source_recall": 0.5,
+            "selected_tokens": 7247
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L3-025",
+      "candidate_pools": {
+        "bm25": [
+          511,
+          512,
+          276,
+          272,
+          268,
+          12,
+          515,
+          95,
+          37,
+          402
+        ],
+        "vector": [
+          512,
+          98,
+          515,
+          95,
+          587,
+          513,
+          509,
+          511
+        ],
+        "rrf": [
+          512,
+          511,
+          98,
+          95,
+          515,
+          513,
+          276,
+          272,
+          402
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          12,
+          515,
+          272,
+          95,
+          37,
+          511
+        ],
+        "vector": [
+          512,
+          95,
+          587,
+          515,
+          513
+        ],
+        "rrf": [
+          513,
+          95,
+          272,
+          402,
+          512,
+          511
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.16666666666666666,
+            "facet_term_recall": 0.7708333333333334
+          },
+          "selected": {
+            "macro_claim_overlap": 0.5233,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8028
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.5694444444444445
+          },
+          "selected": {
+            "macro_claim_overlap": 0.438,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7874
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.6550925925925926
+          },
+          "selected": {
+            "macro_claim_overlap": 0.5277,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 6734
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L3-026",
+      "candidate_pools": {
+        "bm25": [
+          399,
+          268,
+          400,
+          141,
+          472,
+          684,
+          587,
+          397,
+          404,
+          584,
+          466,
+          401,
+          402
+        ],
+        "vector": [
+          399,
+          400,
+          401,
+          397,
+          548,
+          262,
+          273,
+          625,
+          341,
+          270,
+          396,
+          264,
+          542
+        ],
+        "rrf": [
+          399,
+          400,
+          401,
+          397,
+          268,
+          338,
+          403,
+          264,
+          141,
+          472,
+          396
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          684,
+          587,
+          397,
+          268,
+          141,
+          472
+        ],
+        "vector": [
+          262,
+          625,
+          341,
+          399,
+          548,
+          273,
+          270
+        ],
+        "rrf": [
+          338,
+          403,
+          264,
+          141,
+          472,
+          399,
+          400
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.16666666666666666,
+            "facet_term_recall": 0.9093464052287581
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7476,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7713
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.8213725490196078
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7968,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7403
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.8396078431372549
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7968,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8121
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L3-027",
+      "candidate_pools": {
+        "bm25": [
+          686,
+          298,
+          688,
+          540,
+          539,
+          541,
+          297,
+          295
+        ],
+        "vector": [
+          302,
+          423,
+          540,
+          538,
+          539,
+          588,
+          581,
+          424
+        ],
+        "rrf": [
+          540,
+          539,
+          302,
+          686,
+          298,
+          423,
+          688,
+          538
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          686
+        ],
+        "vector": [
+          302,
+          423,
+          540,
+          581,
+          538,
+          539,
+          424
+        ],
+        "rrf": [
+          540,
+          302,
+          423,
+          688,
+          539,
+          298,
+          538
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.5,
+            "facet_term_recall": 0.9285714285714286
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8714,
+            "gold_source_recall": 0.5,
+            "selected_tokens": 8012
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 0.0,
+            "source_precision": 0.0,
+            "facet_term_recall": 0.7142857142857143
+          },
+          "selected": {
+            "macro_claim_overlap": 0.4738,
+            "gold_source_recall": 0.0,
+            "selected_tokens": 7491
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.4,
+            "facet_term_recall": 0.9285714285714286
+          },
+          "selected": {
+            "macro_claim_overlap": 0.5905,
+            "gold_source_recall": 0.5,
+            "selected_tokens": 6529
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L3-028",
+      "candidate_pools": {
+        "bm25": [
+          686,
+          272,
+          511,
+          98,
+          13,
+          123,
+          688,
+          185,
+          512,
+          95,
+          93
+        ],
+        "vector": [
+          98,
+          512,
+          515,
+          95,
+          94,
+          271,
+          13,
+          93,
+          509,
+          513
+        ],
+        "rrf": [
+          98,
+          512,
+          515,
+          272,
+          511,
+          13,
+          95,
+          93,
+          686
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          123,
+          688,
+          185,
+          272,
+          511,
+          13,
+          95
+        ],
+        "vector": [
+          271,
+          13,
+          512,
+          95,
+          515,
+          94
+        ],
+        "rrf": [
+          13,
+          512,
+          272,
+          95,
+          515,
+          93
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.9070175438596491
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7196,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7528
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.5,
+            "facet_term_recall": 0.6002923976608188
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7672,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7771
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.4,
+            "facet_term_recall": 0.893859649122807
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8413,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7749
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L3-029",
+      "candidate_pools": {
+        "bm25": [
+          272,
+          511,
+          510,
+          269,
+          402,
+          268,
+          264,
+          515,
+          273,
+          96
+        ],
+        "vector": [
+          512,
+          509,
+          513,
+          515,
+          95,
+          96,
+          511,
+          648,
+          97
+        ],
+        "rrf": [
+          511,
+          272,
+          512,
+          509,
+          510,
+          402,
+          513,
+          269,
+          515
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          268,
+          511,
+          402,
+          264,
+          272,
+          96,
+          510,
+          269
+        ],
+        "vector": [
+          96,
+          512,
+          648,
+          509,
+          513,
+          515
+        ],
+        "rrf": [
+          402,
+          511,
+          272,
+          512,
+          509,
+          510,
+          513,
+          269
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.9163398692810457
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7593,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8014
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.7852941176470588
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7963,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7903
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.8493464052287582
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7778,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7552
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L3-030",
+      "candidate_pools": {
+        "bm25": [
+          538,
+          541,
+          539,
+          301,
+          543,
+          534,
+          545,
+          426,
+          271
+        ],
+        "vector": [
+          538,
+          539,
+          296,
+          545,
+          298,
+          423,
+          541,
+          540
+        ],
+        "rrf": [
+          538,
+          539,
+          541,
+          545,
+          296,
+          301,
+          543,
+          298
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          534,
+          426,
+          271,
+          538,
+          541,
+          539
+        ],
+        "vector": [
+          538,
+          296,
+          423,
+          539,
+          298,
+          541,
+          540
+        ],
+        "rrf": [
+          538,
+          296,
+          539,
+          541,
+          543,
+          298
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.9230769230769231
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8917,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8019
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.9230769230769231
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8917,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7554
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.5,
+            "facet_term_recall": 0.9230769230769231
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8917,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 6892
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L3-031",
+      "candidate_pools": {
+        "bm25": [
+          45,
+          36,
+          536,
+          40,
+          292,
+          421,
+          301,
+          426
+        ],
+        "vector": [
+          421,
+          545,
+          422,
+          536,
+          301,
+          408,
+          293,
+          424
+        ],
+        "rrf": [
+          421,
+          536,
+          301,
+          45,
+          36,
+          545,
+          422,
+          40
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          45,
+          536,
+          292,
+          421,
+          36,
+          40,
+          426
+        ],
+        "vector": [
+          421,
+          545,
+          293,
+          422,
+          536
+        ],
+        "rrf": [
+          421,
+          536,
+          45,
+          36,
+          422,
+          40,
+          301
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9153,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7647
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.8333333333333334
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9153,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8057
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9153,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8158
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L3-032",
+      "candidate_pools": {
+        "bm25": [
+          542,
+          263,
+          292,
+          425,
+          264,
+          534,
+          301,
+          537,
+          584,
+          577
+        ],
+        "vector": [
+          536,
+          292,
+          542,
+          405,
+          273,
+          408,
+          541,
+          228,
+          545,
+          424,
+          421
+        ],
+        "rrf": [
+          542,
+          292,
+          536,
+          273,
+          263,
+          577,
+          405,
+          425,
+          421
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          534,
+          263,
+          292,
+          425,
+          584,
+          542
+        ],
+        "vector": [
+          541,
+          228,
+          292,
+          405,
+          273,
+          424,
+          536
+        ],
+        "rrf": [
+          577,
+          542,
+          292,
+          273,
+          405,
+          421
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8104
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.16666666666666666,
+            "facet_term_recall": 0.9391534391534391
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7143,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8120
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.16666666666666666,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 1.0,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7502
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L3-033",
+      "candidate_pools": {
+        "bm25": [
+          513,
+          180,
+          515,
+          584,
+          577,
+          293,
+          178,
+          579,
+          191,
+          674,
+          421
+        ],
+        "vector": [
+          512,
+          515,
+          509,
+          674,
+          578,
+          582,
+          177,
+          95
+        ],
+        "rrf": [
+          515,
+          513,
+          512,
+          582,
+          578,
+          175,
+          580,
+          180,
+          509,
+          674
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          293,
+          178,
+          579,
+          513,
+          674,
+          421,
+          180,
+          584
+        ],
+        "vector": [
+          512,
+          674,
+          578,
+          177,
+          95,
+          509
+        ],
+        "rrf": [
+          175,
+          580,
+          515,
+          674,
+          513
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.16666666666666666,
+            "facet_term_recall": 1.0
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8889,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8002
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.8802361853832442
+          },
+          "selected": {
+            "macro_claim_overlap": 0.963,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 6900
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.9705882352941176
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8968,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7915
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L4-001",
+      "candidate_pools": {
+        "bm25": [
+          684,
+          189,
+          141,
+          584,
+          188,
+          579,
+          577,
+          582
+        ],
+        "vector": [
+          405,
+          263,
+          148,
+          262,
+          653,
+          620,
+          264,
+          408
+        ],
+        "rrf": [
+          405,
+          263,
+          580,
+          684,
+          188,
+          590,
+          582,
+          584,
+          189,
+          579
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          684,
+          189,
+          141,
+          584,
+          188,
+          579
+        ],
+        "vector": [
+          405,
+          263,
+          148,
+          653,
+          620
+        ],
+        "rrf": [
+          590,
+          405,
+          263,
+          684,
+          188,
+          584
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 0.5,
+            "source_precision": 0.25,
+            "facet_term_recall": 0.8465909090909092
+          },
+          "selected": {
+            "macro_claim_overlap": 0.881,
+            "gold_source_recall": 0.5,
+            "selected_tokens": 8070
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 0.5,
+            "source_precision": 0.2,
+            "facet_term_recall": 0.6164772727272727
+          },
+          "selected": {
+            "macro_claim_overlap": 0.4553,
+            "gold_source_recall": 0.5,
+            "selected_tokens": 7686
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.4,
+            "facet_term_recall": 0.9232954545454546
+          },
+          "selected": {
+            "macro_claim_overlap": 0.881,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8013
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L4-002",
+      "candidate_pools": {
+        "bm25": [
+          684,
+          397,
+          263,
+          188,
+          577,
+          121,
+          621,
+          582,
+          123
+        ],
+        "vector": [
+          405,
+          620,
+          408,
+          372,
+          623,
+          397,
+          365,
+          542,
+          627
+        ],
+        "rrf": [
+          405,
+          397,
+          684,
+          620,
+          188,
+          621,
+          627,
+          542,
+          408,
+          577
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          121,
+          684,
+          397,
+          263,
+          188
+        ],
+        "vector": [
+          397,
+          620,
+          372,
+          542,
+          405,
+          623
+        ],
+        "rrf": [
+          621,
+          405,
+          684,
+          188,
+          542
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.14285714285714285,
+            "facet_term_recall": 0.8675213675213675
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7042
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 0.0,
+            "source_precision": 0.0,
+            "facet_term_recall": 0.5085470085470085
+          },
+          "selected": {
+            "macro_claim_overlap": 0.6429,
+            "gold_source_recall": 0.0,
+            "selected_tokens": 8032
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.16666666666666666,
+            "facet_term_recall": 0.7350427350427351
+          },
+          "selected": {
+            "macro_claim_overlap": 0.9667,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7559
+          }
+        }
+      }
+    },
+    {
+      "question_id": "PU-L4-003",
+      "candidate_pools": {
+        "bm25": [
+          684,
+          403,
+          580,
+          579,
+          299,
+          512,
+          263,
+          492,
+          584,
+          577
+        ],
+        "vector": [
+          587,
+          548,
+          264,
+          148,
+          647,
+          263,
+          405,
+          408,
+          578
+        ],
+        "rrf": [
+          684,
+          587,
+          403,
+          548,
+          264,
+          492,
+          580,
+          405,
+          579
+        ]
+      },
+      "selected_anchor_ids": {
+        "bm25": [
+          512,
+          263,
+          684,
+          403,
+          580,
+          299
+        ],
+        "vector": [
+          263,
+          587,
+          548,
+          148,
+          647
+        ],
+        "rrf": [
+          492,
+          684,
+          587,
+          403,
+          548,
+          264
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.2857142857142857,
+            "facet_term_recall": 0.6971153846153846
+          },
+          "selected": {
+            "macro_claim_overlap": 0.7708,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7634
+          }
+        },
+        "vector": {
+          "candidate": {
+            "source_recall": 0.5,
+            "source_precision": 0.16666666666666666,
+            "facet_term_recall": 0.4567307692307692
+          },
+          "selected": {
+            "macro_claim_overlap": 0.5625,
+            "gold_source_recall": 0.5,
+            "selected_tokens": 7176
+          }
+        },
+        "rrf": {
+          "candidate": {
+            "source_recall": 1.0,
+            "source_precision": 0.3333333333333333,
+            "facet_term_recall": 0.6971153846153846
+          },
+          "selected": {
+            "macro_claim_overlap": 0.8125,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 8098
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Public development replay, not an independent holdout.",
+    "Lexical/facet/source measures are retrieval proxies, not semantic answer quality or safety.",
+    "This ablation substitutes retrieval rankings only; it does not establish framework-level SOTA."
+  ]
+}

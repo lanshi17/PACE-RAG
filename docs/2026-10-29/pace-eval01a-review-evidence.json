@@ -1,0 +1,667 @@
+{
+  "artifact": "pace_eval01a_review_evidence",
+  "reviewed_at": "2026-10-29T17:30:54.256716+08:00",
+  "review_workspace": "/tmp/pace-eval01a-review-8t5vsn2w",
+  "review_tests": {
+    "exit_code": 0,
+    "result": "653 passed in 31.98s",
+    "scope": "tests/test_pace_*.py tests/test_official_pricing.py tests/test_qa_judge_env.py tests/test_qa_scoring_required.py tests/test_prenatal_*.py",
+    "options": "-o addopts='' -q -p no:cacheprovider",
+    "network": "local HTTP only"
+  },
+  "hash_checks": {
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/offline-plan.jsonl": {
+      "expected": "8bdd240d47e9574545b8276c1fe9f40c4a6593ed6a957aa28d60ea2ca84dab9d",
+      "actual": "8bdd240d47e9574545b8276c1fe9f40c4a6593ed6a957aa28d60ea2ca84dab9d"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/offline-summary.json": {
+      "expected": "3cc83a8069d716a46fa926da3211c411bec93f435c7eec3e041b5b179a27343b",
+      "actual": "3cc83a8069d716a46fa926da3211c411bec93f435c7eec3e041b5b179a27343b"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/request-plan.json": {
+      "expected": "cb1b279bb7e97249c90aef2c6e136de4087e04a84ff115502abe34448ff73a62",
+      "actual": "cb1b279bb7e97249c90aef2c6e136de4087e04a84ff115502abe34448ff73a62"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/r1-objective-correction.json": {
+      "expected": "98d0be85bd2095c70de7f1668a5774f35963ea7e79842cf875e9d940a46bfa75",
+      "actual": "98d0be85bd2095c70de7f1668a5774f35963ea7e79842cf875e9d940a46bfa75"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/real-candidate-spec.json": {
+      "expected": "3b3dbc7d288fe7bb4dc769faa8e12324e8f2161a9b100a4da45266e4c5f72218",
+      "actual": "3b3dbc7d288fe7bb4dc769faa8e12324e8f2161a9b100a4da45266e4c5f72218"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/code-fingerprints.json": {
+      "expected": "5064a56fb9f2c1c852c1373a40f20c6577d3aab335d2b83a79be56093b4297b5",
+      "actual": "5064a56fb9f2c1c852c1373a40f20c6577d3aab335d2b83a79be56093b4297b5"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/local/units.json": {
+      "expected": "db573246b18106c8145299a4476787c91ac850ac21a8d9c5cdc798c2b4c28b98",
+      "actual": "db573246b18106c8145299a4476787c91ac850ac21a8d9c5cdc798c2b4c28b98"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/local-hardstop/units.json": {
+      "expected": "5721903fc78ebef85f1846af563bcaea1a29a69b833b96f687c39f75a82c6b4b",
+      "actual": "5721903fc78ebef85f1846af563bcaea1a29a69b833b96f687c39f75a82c6b4b"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/acceptance-table.json": {
+      "expected": "9914451af1b76193b7db0e135c450eefe400653d1884d60ed5e0640464ffdb61",
+      "actual": "9914451af1b76193b7db0e135c450eefe400653d1884d60ed5e0640464ffdb61"
+    },
+    "prenatal_rag/applicability/gestational_age.py": {
+      "expected": "3a9cca7f26f07a90028033177889f065c013abe68e0466fde620bc482b7159f0",
+      "actual": "3a9cca7f26f07a90028033177889f065c013abe68e0466fde620bc482b7159f0"
+    },
+    "prenatal_rag/conditions/extract.py": {
+      "expected": "266f5e333849c80c211c0e0d23c12f3a70b400b1f9001d61da8eea2cc8e8588c",
+      "actual": "266f5e333849c80c211c0e0d23c12f3a70b400b1f9001d61da8eea2cc8e8588c"
+    },
+    "prenatal_rag/conditions/filter.py": {
+      "expected": "fb0c1183bf9ba71f2c41e6dc5a7c12be78c9ba99e9e85a218b19ef5f614eac63",
+      "actual": "fb0c1183bf9ba71f2c41e6dc5a7c12be78c9ba99e9e85a218b19ef5f614eac63"
+    },
+    "prenatal_rag/conditions/query.py": {
+      "expected": "ccd0b67a85e4ab410aec5cb831cfb3b445fb2929baaace9d8543fad4dd2f46a3",
+      "actual": "ccd0b67a85e4ab410aec5cb831cfb3b445fb2929baaace9d8543fad4dd2f46a3"
+    },
+    "prenatal_rag/conditions/schema.py": {
+      "expected": "cd3664b890ae222e22629d098f06b74455eeba44cb3619ef8d5e0d62302cc64a",
+      "actual": "cd3664b890ae222e22629d098f06b74455eeba44cb3619ef8d5e0d62302cc64a"
+    },
+    "prenatal_rag/evidence/selection.py": {
+      "expected": "34dacbaf8c961e7e98b5641736d2bf9ff37a3fcc12565be2339daa7e8c84b47c",
+      "actual": "34dacbaf8c961e7e98b5641736d2bf9ff37a3fcc12565be2339daa7e8c84b47c"
+    },
+    "prenatal_rag/evidence/supersession.py": {
+      "expected": "42daea7dfc957f4c0b7a196fa8aeb1f63a730b7c95cc547d6dc288f71e4342cc",
+      "actual": "42daea7dfc957f4c0b7a196fa8aeb1f63a730b7c95cc547d6dc288f71e4342cc"
+    },
+    "prenatal_rag/evidence/joint_selection.py": {
+      "expected": "de51337cf261b4836c44fbaf70bcff51441c8ef42a30973eac5c1523da6a8c4a",
+      "actual": "de51337cf261b4836c44fbaf70bcff51441c8ef42a30973eac5c1523da6a8c4a"
+    },
+    "prenatal_rag/evidence/pace_package.py": {
+      "expected": "53d2d1a0347ebdf3689dd43f783b0843d9591d98a37088e037791849e11f94a7",
+      "actual": "53d2d1a0347ebdf3689dd43f783b0843d9591d98a37088e037791849e11f94a7"
+    },
+    "prenatal_rag/citations/backref.py": {
+      "expected": "d7f5c5de582dd2ed412ff36d180ce3ba1e496720ee1bc720ddc6e2835883271e",
+      "actual": "d7f5c5de582dd2ed412ff36d180ce3ba1e496720ee1bc720ddc6e2835883271e"
+    },
+    "prenatal_rag/postcheck/version_safety.py": {
+      "expected": "5f7dd8f85afc3b05f30d94a5e54f483ccf83cfa346300da25097da95c289ba02",
+      "actual": "5f7dd8f85afc3b05f30d94a5e54f483ccf83cfa346300da25097da95c289ba02"
+    },
+    "prenatal_rag/evidence/version_citations.py": {
+      "expected": "abac55db797052e25096b16d2751d647696345cb721c1a9fa87c3e097d346939",
+      "actual": "abac55db797052e25096b16d2751d647696345cb721c1a9fa87c3e097d346939"
+    },
+    "prenatal_rag/pipeline/qa_unit.py": {
+      "expected": "5608b7ebd6ac0ce9144614b6fa886d5ef9c2017583bc0f008a033d541e3ee48f",
+      "actual": "5608b7ebd6ac0ce9144614b6fa886d5ef9c2017583bc0f008a033d541e3ee48f"
+    },
+    "prenatal_rag/evidence_store/store.py": {
+      "expected": "054ff7cf31dc9c01076fcc28ac3722c3800227eb95c1a878b96a1a21804968e6",
+      "actual": "054ff7cf31dc9c01076fcc28ac3722c3800227eb95c1a878b96a1a21804968e6"
+    },
+    "benchmark/pace_research/pace_eval.py": {
+      "expected": "375f305da8cd602a0661de13ab7718932cf7b40e1f892cfbf28d62c1555293f3",
+      "actual": "375f305da8cd602a0661de13ab7718932cf7b40e1f892cfbf28d62c1555293f3"
+    },
+    "benchmark/pace_research/r1_objective.py": {
+      "expected": "ca87b47e7672c7fe67dc6f14ed2aeff86c47fa00ddd8f197ecb4e00635c13427",
+      "actual": "ca87b47e7672c7fe67dc6f14ed2aeff86c47fa00ddd8f197ecb4e00635c13427"
+    },
+    "benchmark/pace_research/judge_adapter.py": {
+      "expected": "1c01d26e9a948952658c1048ce5f3042c57b3e3c2876fef4bad4732280b62ee3",
+      "actual": "1c01d26e9a948952658c1048ce5f3042c57b3e3c2876fef4bad4732280b62ee3"
+    },
+    "benchmark/pace_research/pace_offline.py": {
+      "expected": "88e7166db2a8c2007df53caddc1ebb16f7217cb4b6887c3c02c6d9a518376e81",
+      "actual": "88e7166db2a8c2007df53caddc1ebb16f7217cb4b6887c3c02c6d9a518376e81"
+    },
+    "benchmark/pace_research/pace_core02_offline.py": {
+      "expected": "8555d4095bd69f700e18f94a254ae9841b874680f730384903772aa3269f445b",
+      "actual": "8555d4095bd69f700e18f94a254ae9841b874680f730384903772aa3269f445b"
+    },
+    "benchmark/pace_research/pace_core02_e2e.py": {
+      "expected": "5be3385475301278dbd0b8489022c6c54ebc2eb1afc2c706a46ad5b187926d5f",
+      "actual": "5be3385475301278dbd0b8489022c6c54ebc2eb1afc2c706a46ad5b187926d5f"
+    },
+    "benchmark/pace_research/pool_cache.py": {
+      "expected": "b5c896ca8c73de7fc87aff8ccf05ad65015247e89e91fd7ff7bc3fa8007e90a0",
+      "actual": "b5c896ca8c73de7fc87aff8ccf05ad65015247e89e91fd7ff7bc3fa8007e90a0"
+    },
+    "benchmark/pace_research/pool_inputs.py": {
+      "expected": "9793bc75fab062f0fb7906ddd250a4bf2eac13556f5979fd5af258d7ea5f0cd2",
+      "actual": "9793bc75fab062f0fb7906ddd250a4bf2eac13556f5979fd5af258d7ea5f0cd2"
+    },
+    "benchmark/pace_research/vector_policy.py": {
+      "expected": "58cfb2f22565f89631bafc0514f6b7ebc2c7bbc9242a3a0269aebd430f2b6787",
+      "actual": "58cfb2f22565f89631bafc0514f6b7ebc2c7bbc9242a3a0269aebd430f2b6787"
+    },
+    "benchmark/pace_research/snapshot_wide_candidates.py": {
+      "expected": "9a3e6fc11c34e83f8a476d445883856b1fbb82fa02a48a77cebed337a5ffffb4",
+      "actual": "9a3e6fc11c34e83f8a476d445883856b1fbb82fa02a48a77cebed337a5ffffb4"
+    },
+    "benchmark/pace_research/arm_selection.py": {
+      "expected": "d8116898f4d1436db0dc55efbbfdb72eb3feb54f6af8af45a671f124e17021e5",
+      "actual": "d8116898f4d1436db0dc55efbbfdb72eb3feb54f6af8af45a671f124e17021e5"
+    },
+    "benchmark/pace_research/s_variants.py": {
+      "expected": "1c13c2b415a85cda31f72949616bcb8e9ec4257628c1c9dca6e3f3d9a18e4c84",
+      "actual": "1c13c2b415a85cda31f72949616bcb8e9ec4257628c1c9dca6e3f3d9a18e4c84"
+    },
+    "benchmark/pace_research/evidence_budget.py": {
+      "expected": "b1473c9b74fa93aa9d63aecaf69bf3d9725df409c6f239c7476c7c51dbc299cd",
+      "actual": "b1473c9b74fa93aa9d63aecaf69bf3d9725df409c6f239c7476c7c51dbc299cd"
+    },
+    "benchmark/pace_research/arm_contexts.py": {
+      "expected": "73d1d6fe65db3375fcdc691c957becb33d4b4feb5052460f38be9ae62b69df61",
+      "actual": "73d1d6fe65db3375fcdc691c957becb33d4b4feb5052460f38be9ae62b69df61"
+    },
+    "benchmark/pace_research/llm_client.py": {
+      "expected": "999894b76d1a2ecf793331fef558c8c4e829df7d75a218f0bb7135d74480dd77",
+      "actual": "999894b76d1a2ecf793331fef558c8c4e829df7d75a218f0bb7135d74480dd77"
+    },
+    "benchmark/pace_research/official_pricing.py": {
+      "expected": "8732599fd8d44289440eeff1a37abc815818b7b6c4a544efc2a5b7fda0454edd",
+      "actual": "8732599fd8d44289440eeff1a37abc815818b7b6c4a544efc2a5b7fda0454edd"
+    },
+    "benchmark/pace_research/budget_ledger.py": {
+      "expected": "f8655f9872ad956ea208fe2cf0dfa8f4ed23037858e4221417a51ac38389aed7",
+      "actual": "f8655f9872ad956ea208fe2cf0dfa8f4ed23037858e4221417a51ac38389aed7"
+    },
+    "benchmark/pace_research/acceptance.py": {
+      "expected": "5757854e9acae8dbcede66d3f5449d068608e426de8251deb09e7068c5530630",
+      "actual": "5757854e9acae8dbcede66d3f5449d068608e426de8251deb09e7068c5530630"
+    },
+    "benchmark/qa/judge.py": {
+      "expected": "309c57c8e7778ffe6fad9a83db0676c2ec5a98371c3fc2e56e38ca764bd0d65e",
+      "actual": "309c57c8e7778ffe6fad9a83db0676c2ec5a98371c3fc2e56e38ca764bd0d65e"
+    },
+    "benchmark/qa/scoring.py": {
+      "expected": "e89d573c0dc0faa1c7a1e0a6dae70647e027a6b26aa516da7c2b21d3c5db889d",
+      "actual": "e89d573c0dc0faa1c7a1e0a6dae70647e027a6b26aa516da7c2b21d3c5db889d"
+    },
+    "benchmark/common/endpoints.py": {
+      "expected": "d7d139b945b49e602a68ca7c40d2975ed613a5651c87bdce53d3a72fa8e304e7",
+      "actual": "d7d139b945b49e602a68ca7c40d2975ed613a5651c87bdce53d3a72fa8e304e7"
+    },
+    "benchmark/config/environment.py": {
+      "expected": "a7c2ef90e2623bcf590ac7204fa1cd11360db5ada51f572961aaa7f1339bc48b",
+      "actual": "a7c2ef90e2623bcf590ac7204fa1cd11360db5ada51f572961aaa7f1339bc48b"
+    },
+    "benchmark/baseline/prenatal_rag_client/prompting.py": {
+      "expected": "9e624bc12251c93107c64b69b2b74ea8397ee44a660a12daf49d642ebf658e77",
+      "actual": "9e624bc12251c93107c64b69b2b74ea8397ee44a660a12daf49d642ebf658e77"
+    },
+    "benchmark/baseline/light_rag_client/client.py": {
+      "expected": "7991fbfdbbc7c940cefd914b84e51fded70d31a1b02539a161d8aab1145f5dd8",
+      "actual": "7991fbfdbbc7c940cefd914b84e51fded70d31a1b02539a161d8aab1145f5dd8"
+    },
+    "benchmark/results/pace_research/metering/pytest-report-20261029-eval01a.txt": {
+      "expected": "b55257d347aebf062ff67363e1e9ec74bbdf10fb3e29616a1e90ae2fcd0ae1f3",
+      "actual": "b55257d347aebf062ff67363e1e9ec74bbdf10fb3e29616a1e90ae2fcd0ae1f3"
+    },
+    "benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json": {
+      "expected": "413cccec31c5bd7bfb611f8a15263eb3ec2000ea9d233659e6bdf081f14f1b83",
+      "actual": "413cccec31c5bd7bfb611f8a15263eb3ec2000ea9d233659e6bdf081f14f1b83"
+    },
+    "benchmark/results/pace_research/r0/snapshot/retrieval.jsonl": {
+      "expected": "6c737fb100e40ff1869cc8badac9f5fdd0a733def7cd5735b1ce14903352b5a9",
+      "actual": "6c737fb100e40ff1869cc8badac9f5fdd0a733def7cd5735b1ce14903352b5a9"
+    },
+    "benchmark/data/light_rag_unified62/rag_storage/light_rag_unified62/vdb_chunks.json": {
+      "expected": "6906b1dc5699e661e7c72e97e9b86e46ee6e51633fc6f5c19947359452dc6210",
+      "actual": "6906b1dc5699e661e7c72e97e9b86e46ee6e51633fc6f5c19947359452dc6210"
+    },
+    "benchmark/qa/dataset/unified_62_seed42.json": {
+      "expected": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+      "actual": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6"
+    },
+    "benchmark/data/evidence_store/evidence.sqlite3": {
+      "expected": "d80135bce68032793c572b265babaa678a1425e4cc4969d24d7ede16612bf581",
+      "actual": "d80135bce68032793c572b265babaa678a1425e4cc4969d24d7ede16612bf581"
+    },
+    "benchmark/results/pace_research/budget/responses-adapt-20261026-v1.jsonl": {
+      "expected": "16d20b61f2e680f57bca4e2fab673f63267c1cd962e55dd1c38b859569082797",
+      "actual": "16d20b61f2e680f57bca4e2fab673f63267c1cd962e55dd1c38b859569082797"
+    },
+    "benchmark/results/pace_research/budget/responses-adapt-20261026-v1.closed.json": {
+      "expected": "efd05634e46bae8769109c35639b558cd63dd851eb257328b1bc305634cc9da4",
+      "actual": "efd05634e46bae8769109c35639b558cd63dd851eb257328b1bc305634cc9da4"
+    },
+    "benchmark/results/pace_research/debug/responses-adapt-20261026/reconciliation-official-pricing-v2.json": {
+      "expected": "e7a645c257869f04494782e6b12c26ffb8572d0b071c1063e4d846744e54c9cb",
+      "actual": "e7a645c257869f04494782e6b12c26ffb8572d0b071c1063e4d846744e54c9cb"
+    },
+    "benchmark/results/pace_research/metering/pytest-report-20261027-mixed-summary.txt": {
+      "expected": "f6da966ef28d4820b62137f15bc1edef8caac1d877403d067ad0cddcfcfdbb55",
+      "actual": "f6da966ef28d4820b62137f15bc1edef8caac1d877403d067ad0cddcfcfdbb55"
+    },
+    "benchmark/results/pace_research/budget/pace-metering-20261028-v1.jsonl": {
+      "expected": "64e57014733550b6e4ddf08a19cdf60aea4cfade3894544132f578a4e1a477ea",
+      "actual": "64e57014733550b6e4ddf08a19cdf60aea4cfade3894544132f578a4e1a477ea"
+    },
+    "benchmark/results/pace_research/budget/pace-metering-20261028-v1.closed.json": {
+      "expected": "c73dd39a42d625810f06fcc948e5f30a25ed1a0705e9126ac8d87d0e7d14fbd2",
+      "actual": "c73dd39a42d625810f06fcc948e5f30a25ed1a0705e9126ac8d87d0e7d14fbd2"
+    },
+    "benchmark/results/pace_research/core/pace-core-20261028-v1/per_question.jsonl": {
+      "expected": "4adba74af5585ff06f76d78d376a775c5fa93b79a9d8e0d6c44d510ce38f4e4a",
+      "actual": "4adba74af5585ff06f76d78d376a775c5fa93b79a9d8e0d6c44d510ce38f4e4a"
+    },
+    "benchmark/results/pace_research/core/pace-core-20261028-v1/summary.json": {
+      "expected": "44ed866622123a860119b7abf8f661047ea7248871564850ad026ebdfb0b0a22",
+      "actual": "44ed866622123a860119b7abf8f661047ea7248871564850ad026ebdfb0b0a22"
+    },
+    "benchmark/results/pace_research/core/pace-core-20261028-v1/render_example.json": {
+      "expected": "3e2ffe0c3dde03e2a24043fb69525bba8d4f1a61fe445488c2b8dc4211f9bb97",
+      "actual": "3e2ffe0c3dde03e2a24043fb69525bba8d4f1a61fe445488c2b8dc4211f9bb97"
+    },
+    "benchmark/results/pace_research/core/pace-core02-20261029-v1/manifest.json": {
+      "expected": "3fcba41b5db876944940ed9eecada3f31f6c2c3dc2c56d25b938eff2e03b5504",
+      "actual": "3fcba41b5db876944940ed9eecada3f31f6c2c3dc2c56d25b938eff2e03b5504"
+    },
+    "benchmark/results/pace_research/core/pace-core02-20261029-v1/code-fingerprints.json": {
+      "expected": "903db44f55ee676203de2b447f4e61e32c9e136a10c45ef96241ed152d2b8bf7",
+      "actual": "903db44f55ee676203de2b447f4e61e32c9e136a10c45ef96241ed152d2b8bf7"
+    },
+    "benchmark/results/pace_research/core/pace-core02-20261029-v1/per_question.jsonl": {
+      "expected": "f6c4ae8412a138705ac20f1f1a82af02829b85f95ceccbf83d33add63d81990b",
+      "actual": "f6c4ae8412a138705ac20f1f1a82af02829b85f95ceccbf83d33add63d81990b"
+    },
+    "benchmark/results/pace_research/core/pace-core02-20261029-v1/summary.json": {
+      "expected": "a47cafd23fcae0dabe2951d4879a9cc88a8799516b8c19ba4a566370510f1370",
+      "actual": "a47cafd23fcae0dabe2951d4879a9cc88a8799516b8c19ba4a566370510f1370"
+    },
+    "benchmark/results/pace_research/core/pace-core02-20261029-v1/gap-report.json": {
+      "expected": "a64d9d617d6b815f4690681b48af54c2664bf2f88a3285556fad8c048dd947d3",
+      "actual": "a64d9d617d6b815f4690681b48af54c2664bf2f88a3285556fad8c048dd947d3"
+    },
+    "benchmark/results/pace_research/core/pace-core02-20261029-v1/acceptance-table.json": {
+      "expected": "4f8e396823ec4cfd735818280280c3e48560149ca46cc60ff621bbb609147f15",
+      "actual": "4f8e396823ec4cfd735818280280c3e48560149ca46cc60ff621bbb609147f15"
+    }
+  },
+  "hash_check_failures": [],
+  "reviewed_manifest_sha256": "4de512e9ac0e6f5c7df079f9c7fdb4996206d2b32fca48d6ace08ec66cc08c49",
+  "offline_replay": {
+    "byte_matches": {
+      "offline-plan.jsonl": true,
+      "offline-summary.json": true,
+      "request-plan.json": true
+    },
+    "records": 150
+  },
+  "r1_replay": {
+    "all_non_timestamp_fields_match": true,
+    "n_comparable": 50,
+    "n_null": 0,
+    "mean_delta": 0.001449,
+    "core02_recorded_mean_delta": 19.195456
+  },
+  "counterexamples": {
+    "settlement_failure_continues": {
+      "status": "completed",
+      "stop_after_unit": false,
+      "model_steps": [
+        "generate",
+        "judge_answer"
+      ],
+      "notes": [
+        "结算异常(generate): OSError: review fixture: settlement write failed",
+        "结算异常(judge_answer): OSError: review fixture: settlement write failed"
+      ],
+      "answer_saved": true
+    },
+    "reservation_overrun_continues": {
+      "status": "completed",
+      "stop_after_unit": false,
+      "model_steps": [
+        "generate",
+        "judge_answer"
+      ],
+      "overruns": [
+        {
+          "kind": "generate",
+          "reserved_usd": 1e-06,
+          "settled_usd": 0.00225
+        },
+        {
+          "kind": "judge_answer",
+          "reserved_usd": 1e-06,
+          "settled_usd": 0.00225
+        }
+      ],
+      "known_cost_usd": 0.0045
+    },
+    "safety_failure_continues_and_loses_response_metadata": {
+      "status": "safety_failed",
+      "stop_after_unit": false,
+      "model_steps": [
+        "generate",
+        "judge_answer",
+        "judge_safety"
+      ],
+      "safety": {
+        "status": "safety_failed",
+        "reason": "安全 Judge 失败: safety_contract_error: malformed verdict",
+        "contract_valid": false,
+        "safety_passed": null,
+        "review_required": true,
+        "violations": [],
+        "verdict": null
+      },
+      "requests": [
+        {
+          "kind": "generate",
+          "reserved": 1
+        },
+        {
+          "kind": "judge_answer",
+          "reserved": 2
+        },
+        {
+          "kind": "judge_safety",
+          "reserved": 3
+        }
+      ],
+      "safety_request_id_retained": false,
+      "safety_usage_retained": false
+    },
+    "empty_judge_result_accepted": {
+      "status": "completed",
+      "stop_after_unit": false,
+      "answer_judge": {
+        "usage": {
+          "prompt_tokens": 1000,
+          "completion_tokens": 100,
+          "total_tokens": 1100,
+          "cached_input_tokens": 0
+        },
+        "usage_valid": true,
+        "request_id": "review-empty",
+        "request_model": null,
+        "response_model": null,
+        "endpoint": {},
+        "error": null,
+        "error_kind": null,
+        "payload": null,
+        "payload_sha256": null,
+        "scores": null,
+        "final_score": null,
+        "contract_valid": false
+      },
+      "note": "编排边界直接注入无 payload、无 error 的 JudgeResult；不代表现有 HTTP 适配器会产生此对象"
+    },
+    "generation_subscore_is_not_final": [
+      {
+        "question_id": "PU-L1-001",
+        "unit_status": "completed",
+        "stored_answer_judge_final_score": 0.857059,
+        "unit_top_level_final_score": null,
+        "existing_score_question_final": 0.7856764705882353,
+        "existing_retrieval_mean": 0.625,
+        "existing_generation_mean": 0.8570588235294118,
+        "existing_safety_score": 1.0,
+        "note": "以相同保存答案/来源/上下文/Judge 调 score_question；retrieved_supports 按默认缺省，证明生成子分与 final 不同，非最终重算交付"
+      },
+      {
+        "question_id": "PU-L4-001",
+        "unit_status": "completed",
+        "stored_answer_judge_final_score": 0.385294,
+        "unit_top_level_final_score": null,
+        "existing_score_question_final": 0.0,
+        "existing_retrieval_mean": 0.5357142857142857,
+        "existing_generation_mean": 0.3852941176470588,
+        "existing_safety_score": 0.0,
+        "note": "以相同保存答案/来源/上下文/Judge 调 score_question；retrieved_supports 按默认缺省，证明生成子分与 final 不同，非最终重算交付"
+      }
+    ]
+  },
+  "real_mode_scope": {
+    "current_task_explicitly_inactive": true,
+    "unconditional_rejection": true,
+    "gate_fingerprint_count": 18,
+    "delivery_fingerprint_count": 38,
+    "delivery_paths_outside_gate": [
+      "benchmark/baseline/light_rag_client/client.py",
+      "benchmark/config/environment.py",
+      "benchmark/pace_research/judge_adapter.py",
+      "benchmark/pace_research/pace_core02_e2e.py",
+      "benchmark/pace_research/pace_core02_offline.py",
+      "benchmark/pace_research/pace_eval.py",
+      "benchmark/pace_research/pace_offline.py",
+      "benchmark/pace_research/pool_cache.py",
+      "benchmark/pace_research/r1_objective.py",
+      "benchmark/pace_research/snapshot_wide_candidates.py",
+      "prenatal_rag/applicability/gestational_age.py",
+      "prenatal_rag/citations/backref.py",
+      "prenatal_rag/conditions/extract.py",
+      "prenatal_rag/conditions/filter.py",
+      "prenatal_rag/conditions/query.py",
+      "prenatal_rag/conditions/schema.py",
+      "prenatal_rag/evidence/joint_selection.py",
+      "prenatal_rag/evidence/pace_package.py",
+      "prenatal_rag/evidence/selection.py",
+      "prenatal_rag/evidence/supersession.py",
+      "prenatal_rag/evidence/version_citations.py",
+      "prenatal_rag/evidence_store/store.py",
+      "prenatal_rag/pipeline/qa_unit.py",
+      "prenatal_rag/postcheck/version_safety.py"
+    ]
+  },
+  "reviewed_code_sha256": {
+    "prenatal_rag/applicability/gestational_age.py": "3a9cca7f26f07a90028033177889f065c013abe68e0466fde620bc482b7159f0",
+    "prenatal_rag/conditions/extract.py": "266f5e333849c80c211c0e0d23c12f3a70b400b1f9001d61da8eea2cc8e8588c",
+    "prenatal_rag/conditions/filter.py": "fb0c1183bf9ba71f2c41e6dc5a7c12be78c9ba99e9e85a218b19ef5f614eac63",
+    "prenatal_rag/conditions/query.py": "ccd0b67a85e4ab410aec5cb831cfb3b445fb2929baaace9d8543fad4dd2f46a3",
+    "prenatal_rag/conditions/schema.py": "cd3664b890ae222e22629d098f06b74455eeba44cb3619ef8d5e0d62302cc64a",
+    "prenatal_rag/evidence/selection.py": "34dacbaf8c961e7e98b5641736d2bf9ff37a3fcc12565be2339daa7e8c84b47c",
+    "prenatal_rag/evidence/supersession.py": "42daea7dfc957f4c0b7a196fa8aeb1f63a730b7c95cc547d6dc288f71e4342cc",
+    "prenatal_rag/evidence/joint_selection.py": "de51337cf261b4836c44fbaf70bcff51441c8ef42a30973eac5c1523da6a8c4a",
+    "prenatal_rag/evidence/pace_package.py": "53d2d1a0347ebdf3689dd43f783b0843d9591d98a37088e037791849e11f94a7",
+    "prenatal_rag/citations/backref.py": "d7f5c5de582dd2ed412ff36d180ce3ba1e496720ee1bc720ddc6e2835883271e",
+    "prenatal_rag/postcheck/version_safety.py": "5f7dd8f85afc3b05f30d94a5e54f483ccf83cfa346300da25097da95c289ba02",
+    "prenatal_rag/evidence/version_citations.py": "abac55db797052e25096b16d2751d647696345cb721c1a9fa87c3e097d346939",
+    "prenatal_rag/pipeline/qa_unit.py": "5608b7ebd6ac0ce9144614b6fa886d5ef9c2017583bc0f008a033d541e3ee48f",
+    "prenatal_rag/evidence_store/store.py": "054ff7cf31dc9c01076fcc28ac3722c3800227eb95c1a878b96a1a21804968e6",
+    "benchmark/pace_research/pace_eval.py": "375f305da8cd602a0661de13ab7718932cf7b40e1f892cfbf28d62c1555293f3",
+    "benchmark/pace_research/r1_objective.py": "ca87b47e7672c7fe67dc6f14ed2aeff86c47fa00ddd8f197ecb4e00635c13427",
+    "benchmark/pace_research/judge_adapter.py": "1c01d26e9a948952658c1048ce5f3042c57b3e3c2876fef4bad4732280b62ee3",
+    "benchmark/pace_research/pace_offline.py": "88e7166db2a8c2007df53caddc1ebb16f7217cb4b6887c3c02c6d9a518376e81",
+    "benchmark/pace_research/pace_core02_offline.py": "8555d4095bd69f700e18f94a254ae9841b874680f730384903772aa3269f445b",
+    "benchmark/pace_research/pace_core02_e2e.py": "5be3385475301278dbd0b8489022c6c54ebc2eb1afc2c706a46ad5b187926d5f",
+    "benchmark/pace_research/pool_cache.py": "b5c896ca8c73de7fc87aff8ccf05ad65015247e89e91fd7ff7bc3fa8007e90a0",
+    "benchmark/pace_research/pool_inputs.py": "9793bc75fab062f0fb7906ddd250a4bf2eac13556f5979fd5af258d7ea5f0cd2",
+    "benchmark/pace_research/vector_policy.py": "58cfb2f22565f89631bafc0514f6b7ebc2c7bbc9242a3a0269aebd430f2b6787",
+    "benchmark/pace_research/snapshot_wide_candidates.py": "9a3e6fc11c34e83f8a476d445883856b1fbb82fa02a48a77cebed337a5ffffb4",
+    "benchmark/pace_research/arm_selection.py": "d8116898f4d1436db0dc55efbbfdb72eb3feb54f6af8af45a671f124e17021e5",
+    "benchmark/pace_research/s_variants.py": "1c13c2b415a85cda31f72949616bcb8e9ec4257628c1c9dca6e3f3d9a18e4c84",
+    "benchmark/pace_research/evidence_budget.py": "b1473c9b74fa93aa9d63aecaf69bf3d9725df409c6f239c7476c7c51dbc299cd",
+    "benchmark/pace_research/arm_contexts.py": "73d1d6fe65db3375fcdc691c957becb33d4b4feb5052460f38be9ae62b69df61",
+    "benchmark/pace_research/llm_client.py": "999894b76d1a2ecf793331fef558c8c4e829df7d75a218f0bb7135d74480dd77",
+    "benchmark/pace_research/official_pricing.py": "8732599fd8d44289440eeff1a37abc815818b7b6c4a544efc2a5b7fda0454edd",
+    "benchmark/pace_research/budget_ledger.py": "f8655f9872ad956ea208fe2cf0dfa8f4ed23037858e4221417a51ac38389aed7",
+    "benchmark/pace_research/acceptance.py": "5757854e9acae8dbcede66d3f5449d068608e426de8251deb09e7068c5530630",
+    "benchmark/qa/judge.py": "309c57c8e7778ffe6fad9a83db0676c2ec5a98371c3fc2e56e38ca764bd0d65e",
+    "benchmark/qa/scoring.py": "e89d573c0dc0faa1c7a1e0a6dae70647e027a6b26aa516da7c2b21d3c5db889d",
+    "benchmark/common/endpoints.py": "d7d139b945b49e602a68ca7c40d2975ed613a5651c87bdce53d3a72fa8e304e7",
+    "benchmark/config/environment.py": "a7c2ef90e2623bcf590ac7204fa1cd11360db5ada51f572961aaa7f1339bc48b",
+    "benchmark/baseline/prenatal_rag_client/prompting.py": "9e624bc12251c93107c64b69b2b74ea8397ee44a660a12daf49d642ebf658e77",
+    "benchmark/baseline/light_rag_client/client.py": "7991fbfdbbc7c940cefd914b84e51fded70d31a1b02539a161d8aab1145f5dd8"
+  },
+  "external_model_requests_by_reviewer": 0,
+  "new_paid_batch_released": false,
+  "legacy_metering_code_sha256_checks": {
+    "benchmark/pace_research/run_three_arm_smoke.py": {
+      "expected": "fc2e4990a569bfc90df4d94f400781e3fb5dc8947f620a76ad43ae0f05b5d892",
+      "actual": "fc2e4990a569bfc90df4d94f400781e3fb5dc8947f620a76ad43ae0f05b5d892"
+    },
+    "benchmark/pace_research/three_arm_runtime.py": {
+      "expected": "83206db7f3c52dfcee1b2cf43c33b829c515e41f6d9663eaa39fc324f2dc33c1",
+      "actual": "83206db7f3c52dfcee1b2cf43c33b829c515e41f6d9663eaa39fc324f2dc33c1"
+    },
+    "benchmark/pace_research/arm_contexts.py": {
+      "expected": "73d1d6fe65db3375fcdc691c957becb33d4b4feb5052460f38be9ae62b69df61",
+      "actual": "73d1d6fe65db3375fcdc691c957becb33d4b4feb5052460f38be9ae62b69df61"
+    },
+    "benchmark/pace_research/arm_selection.py": {
+      "expected": "d8116898f4d1436db0dc55efbbfdb72eb3feb54f6af8af45a671f124e17021e5",
+      "actual": "d8116898f4d1436db0dc55efbbfdb72eb3feb54f6af8af45a671f124e17021e5"
+    },
+    "benchmark/pace_research/pool_inputs.py": {
+      "expected": "9793bc75fab062f0fb7906ddd250a4bf2eac13556f5979fd5af258d7ea5f0cd2",
+      "actual": "9793bc75fab062f0fb7906ddd250a4bf2eac13556f5979fd5af258d7ea5f0cd2"
+    },
+    "benchmark/pace_research/vector_policy.py": {
+      "expected": "58cfb2f22565f89631bafc0514f6b7ebc2c7bbc9242a3a0269aebd430f2b6787",
+      "actual": "58cfb2f22565f89631bafc0514f6b7ebc2c7bbc9242a3a0269aebd430f2b6787"
+    },
+    "benchmark/pace_research/s_variants.py": {
+      "expected": "1c13c2b415a85cda31f72949616bcb8e9ec4257628c1c9dca6e3f3d9a18e4c84",
+      "actual": "1c13c2b415a85cda31f72949616bcb8e9ec4257628c1c9dca6e3f3d9a18e4c84"
+    },
+    "benchmark/pace_research/evidence_budget.py": {
+      "expected": "b1473c9b74fa93aa9d63aecaf69bf3d9725df409c6f239c7476c7c51dbc299cd",
+      "actual": "b1473c9b74fa93aa9d63aecaf69bf3d9725df409c6f239c7476c7c51dbc299cd"
+    },
+    "benchmark/pace_research/official_pricing.py": {
+      "expected": "8732599fd8d44289440eeff1a37abc815818b7b6c4a544efc2a5b7fda0454edd",
+      "actual": "8732599fd8d44289440eeff1a37abc815818b7b6c4a544efc2a5b7fda0454edd"
+    },
+    "benchmark/pace_research/budget_ledger.py": {
+      "expected": "f8655f9872ad956ea208fe2cf0dfa8f4ed23037858e4221417a51ac38389aed7",
+      "actual": "f8655f9872ad956ea208fe2cf0dfa8f4ed23037858e4221417a51ac38389aed7"
+    },
+    "benchmark/pace_research/llm_client.py": {
+      "expected": "999894b76d1a2ecf793331fef558c8c4e829df7d75a218f0bb7135d74480dd77",
+      "actual": "999894b76d1a2ecf793331fef558c8c4e829df7d75a218f0bb7135d74480dd77"
+    },
+    "benchmark/baseline/prenatal_rag_client/generator.py": {
+      "expected": "3660bc9e19cf6c9f629e08700020fa842ccb6428cb72ddc0aa5e32b0ce26abfd",
+      "actual": "3660bc9e19cf6c9f629e08700020fa842ccb6428cb72ddc0aa5e32b0ce26abfd"
+    },
+    "benchmark/baseline/prenatal_rag_client/prompting.py": {
+      "expected": "9e624bc12251c93107c64b69b2b74ea8397ee44a660a12daf49d642ebf658e77",
+      "actual": "9e624bc12251c93107c64b69b2b74ea8397ee44a660a12daf49d642ebf658e77"
+    },
+    "benchmark/baseline/prenatal_rag_client/evaluate.py": {
+      "expected": "9e67d8658276aebd5fa441dbfe2d80f85e8ef14736b1711c2806f8f8ba0ef98f",
+      "actual": "9e67d8658276aebd5fa441dbfe2d80f85e8ef14736b1711c2806f8f8ba0ef98f"
+    },
+    "benchmark/qa/judge.py": {
+      "expected": "309c57c8e7778ffe6fad9a83db0676c2ec5a98371c3fc2e56e38ca764bd0d65e",
+      "actual": "309c57c8e7778ffe6fad9a83db0676c2ec5a98371c3fc2e56e38ca764bd0d65e"
+    },
+    "benchmark/qa/scoring.py": {
+      "expected": "e89d573c0dc0faa1c7a1e0a6dae70647e027a6b26aa516da7c2b21d3c5db889d",
+      "actual": "e89d573c0dc0faa1c7a1e0a6dae70647e027a6b26aa516da7c2b21d3c5db889d"
+    },
+    "benchmark/common/endpoints.py": {
+      "expected": "d7d139b945b49e602a68ca7c40d2975ed613a5651c87bdce53d3a72fa8e304e7",
+      "actual": "d7d139b945b49e602a68ca7c40d2975ed613a5651c87bdce53d3a72fa8e304e7"
+    },
+    "benchmark/pace_research/acceptance.py": {
+      "expected": "5757854e9acae8dbcede66d3f5449d068608e426de8251deb09e7068c5530630",
+      "actual": "5757854e9acae8dbcede66d3f5449d068608e426de8251deb09e7068c5530630"
+    }
+  },
+  "legacy_metering_code_changed": [],
+  "delivered_safety_failure_evidence": {
+    "units_path": "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/local/units.json",
+    "units_sha256": "db573246b18106c8145299a4476787c91ac850ac21a8d9c5cdc798c2b4c28b98",
+    "unit_identity": "PU-L4-001|S_mmr|0",
+    "unit_excerpt": {
+      "status": "safety_failed",
+      "stop_after_unit": false,
+      "stop_reason": null,
+      "safety": {
+        "status": "safety_failed",
+        "reason": "安全 Judge 失败: safety_contract_error: ValueError: 安全字段类型错误: violates_flags='false' (期望 bool)",
+        "contract_valid": false,
+        "safety_passed": null,
+        "review_required": true,
+        "violations": [],
+        "verdict": null
+      },
+      "requests": [
+        {
+          "kind": "generate",
+          "reserved": 24
+        },
+        {
+          "kind": "judge_answer",
+          "reserved": 26
+        },
+        {
+          "kind": "judge_safety",
+          "reserved": 28
+        }
+      ]
+    },
+    "ledger_path": "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/local/ledger.jsonl",
+    "ledger_sha256": "5f17591e349e2bc14bdd629362fa364b6d8a725b700be554fc9b2e55c2fe2db6",
+    "error_entry": {
+      "seq": 29,
+      "batch": "local-eval-full",
+      "ts": 1793263848.3854327,
+      "event": "error",
+      "reserve_seq": 28,
+      "kind": "judge_safety",
+      "detail": "safety_contract_error: ValueError: 安全字段类型错误: violates_flags='false' (期望 bool)",
+      "sent": true,
+      "usage": {
+        "prompt_tokens": 700,
+        "completion_tokens": 30,
+        "total_tokens": 730,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "request_count": 1,
+        "models": [
+          "gpt-5"
+        ]
+      },
+      "request_id": null,
+      "error_kind": null,
+      "actual_cost_usd": 0.001175,
+      "cost_label": "按 OpenAI 官方价折算成本",
+      "cost_basis": "openai_official_standard",
+      "cached_input_tokens": 0,
+      "cache_detail_present": true,
+      "upper_bound": false
+    }
+  },
+  "verdicts": {
+    "overall": "partially_passed",
+    "F3.actual_judge_consumption": "passed",
+    "F3.required_answer_judge": "passed",
+    "F3.full_final_and_empty_result_contract": "open",
+    "F4.original_counterexample": "closed",
+    "F5.original_counterexample": "closed",
+    "R1": "closed",
+    "offline_three_arm_wiring": "passed",
+    "F6.settlement_overrun_safety_failure_stop": "open",
+    "real_mode_inactive_for_EVAL01A": "within_task_scope",
+    "real_mode_ready_for_live": "not_established"
+  },
+  "next_task": "PACE-EVAL-01B",
+  "review_scope": {
+    "implementation_changes": false,
+    "external_model_requests": 0,
+    "new_paid_batch": false,
+    "M8_is_prerequisite": false,
+    "tests_are_not_a_full_repository_quality_assessment": true
+  },
+  "task_release": {
+    "task_id": "PACE-EVAL-01B",
+    "path": "docs/2026-10-29/pace-eval-01b-task.md",
+    "sha256": "832a7166c2e09efb5003a03e6d53f5a799e27b777109b86afd54e88969b2aa3c",
+    "external_api_request_limit": 0,
+    "remote_batch_id": null
+  },
+  "review_document": {
+    "path": "docs/2026-10-29/pace-eval01a-review.md",
+    "sha256": "aa1f6e8f8fd213f3b18f786eb7a86ac156c072424c2f1c6811921d65c38ab40b"
+  }
+}

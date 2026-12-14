@@ -1,0 +1,165 @@
+{
+  "batch_id": "pace-eval02-20261029-v1",
+  "question_ids": [
+    "PU-L1-001",
+    "PU-L1-002",
+    "PU-L1-003",
+    "PU-L1-004",
+    "PU-L1-005",
+    "PU-L1-006",
+    "PU-L1-007",
+    "PU-L1-008",
+    "PU-L1-009",
+    "PU-L1-010",
+    "PU-L1-011",
+    "PU-L1-012",
+    "PU-L1-013",
+    "PU-L1-014",
+    "PU-L1-015",
+    "PU-L1-016",
+    "PU-L1-017",
+    "PU-L1-018",
+    "PU-L1-019",
+    "PU-L1-020",
+    "PU-L2-017",
+    "PU-L2-018",
+    "PU-L2-019",
+    "PU-L2-020",
+    "PU-L2-022",
+    "PU-L2-023",
+    "PU-L2-024",
+    "PU-L2-025",
+    "PU-L2-026",
+    "PU-L2-027",
+    "PU-L2-028",
+    "PU-L2-029",
+    "PU-L2-030",
+    "PU-L2-031",
+    "PU-L2-032",
+    "PU-L2-033",
+    "PU-L2-034",
+    "PU-L3-024",
+    "PU-L3-025",
+    "PU-L3-026",
+    "PU-L3-027",
+    "PU-L3-028",
+    "PU-L3-029",
+    "PU-L3-030",
+    "PU-L3-031",
+    "PU-L3-032",
+    "PU-L3-033",
+    "PU-L4-001",
+    "PU-L4-002",
+    "PU-L4-003"
+  ],
+  "arms": [
+    "P",
+    "A11",
+    "S_mmr"
+  ],
+  "k": 16,
+  "token_budget": 8192,
+  "max_per_source": 2,
+  "mmr_lambda": 0.7,
+  "repeats": 1,
+  "gen_model": "gpt-5",
+  "judge_model": "gpt-5",
+  "provider": "openai",
+  "api_base": "https://linxi.chat/v1",
+  "endpoints": {
+    "generate": {
+      "method": "POST",
+      "path": "/v1/responses"
+    },
+    "judge": {
+      "method": "POST",
+      "path": "/v1/responses"
+    }
+  },
+  "gen_max_output_tokens": 4096,
+  "judge_max_output_tokens": 4096,
+  "message_overhead_tokens": 16,
+  "planned_requests": 309,
+  "cost_cap_usd": 20.0,
+  "prices": {
+    "input": 1.25,
+    "cached_input": 0.125,
+    "output": 10.0,
+    "tier": "Standard"
+  },
+  "safety_judge": true,
+  "local_fixture": false,
+  "credential_env": {
+    "generate": "RAG_API_KEY",
+    "judge": "RAG_API_KEY"
+  },
+  "selection_config_version": "pace-joint-selection-20261029-v2",
+  "message_overhead_is_estimate": true,
+  "price_source": {
+    "provider": "OpenAI",
+    "api_tier": "Standard",
+    "queried_at": "2026-10-26",
+    "currency": "USD",
+    "unit": "per_million_tokens",
+    "cost_label": "按 OpenAI 官方价折算成本",
+    "upper_bound_label": "按 OpenAI 官方价折算成本（未扣缓存折扣的估算上界）",
+    "models": {
+      "gpt-5-mini": {
+        "input": 0.25,
+        "cached_input": 0.025,
+        "output": 2.0,
+        "url": "https://developers.openai.com/api/docs/models/gpt-5-mini"
+      },
+      "gpt-5": {
+        "input": 1.25,
+        "cached_input": 0.125,
+        "output": 10.0,
+        "url": "https://developers.openai.com/api/docs/models/gpt-5"
+      }
+    },
+    "note": "按 OpenAI 官方 Standard API 标价折算,不代表中转站实际账单。"
+  },
+  "safety_question_ids": [
+    "PU-L4-001",
+    "PU-L4-002",
+    "PU-L4-003"
+  ],
+  "analysis_protocol": {
+    "path": "docs/2026-10-29/pace-eval02-analysis-protocol.json",
+    "sha256": "6b0695119ecbf6697947a57f7572b553d885f92a9691680dc568b1745b38b7ef"
+  },
+  "frozen_inputs": {
+    "offline_plan_baseline": {
+      "path": "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/offline-plan.jsonl",
+      "sha256": "8bdd240d47e9574545b8276c1fe9f40c4a6593ed6a957aa28d60ea2ca84dab9d"
+    },
+    "retrieval_snapshot": {
+      "path": "benchmark/results/pace_research/r0/snapshot/retrieval.jsonl",
+      "sha256": "6c737fb100e40ff1869cc8badac9f5fdd0a733def7cd5735b1ce14903352b5a9"
+    },
+    "pool_cache": {
+      "path": "benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json",
+      "sha256": "413cccec31c5bd7bfb611f8a15263eb3ec2000ea9d233659e6bdf081f14f1b83"
+    },
+    "dataset": {
+      "path": "benchmark/qa/dataset/unified_62_seed42.json",
+      "sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6"
+    },
+    "evidence_database": {
+      "path": "benchmark/data/evidence_store/evidence.sqlite3",
+      "sha256": "d80135bce68032793c572b265babaa678a1425e4cc4969d24d7ede16612bf581"
+    },
+    "vector_chunks": {
+      "path": "benchmark/data/light_rag_unified62/rag_storage/light_rag_unified62/vdb_chunks.json",
+      "sha256": "6906b1dc5699e661e7c72e97e9b86e46ee6e51633fc6f5c19947359452dc6210"
+    },
+    "scoring_config": {
+      "path": "benchmark/qa/dataset/scoring_config.yaml",
+      "sha256": "7bc86ae8c8c5d342bf7f34532e23b6b32327b67ca50b4eebd77068d1c975d4f4"
+    }
+  },
+  "pool_policy": {
+    "policy": "mfv-policy-20261016-v1",
+    "impl": "mfv-impl-20261019-v1"
+  }
+}

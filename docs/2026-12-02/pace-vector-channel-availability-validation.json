@@ -1,0 +1,24 @@
+{
+  "artifact": "pace-vector-channel-availability-validation",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "behavior": [
+    "empty vector index rejected",
+    "zero query embedding rejected at service boundary",
+    "missing or stale projection mappings rejected",
+    "stale mapped anchors filtered before candidate limit so valid lower-ranked anchors remain eligible"
+  ],
+  "validation": {
+    "tests_passed": 120,
+    "suite": "tests/test_bm25_vector_rrf_contract.py tests/test_service_boundary.py tests/test_prenatal_pipeline.py tests/test_prenatal_vectors.py tests/test_reme_pace_adapter.py",
+    "ruff_compile_diff_check": "passed"
+  },
+  "limitations": [
+    "No evidence of improved retrieval accuracy or model superiority.",
+    "Nonempty but all-zero indexed vectors are not screened by this change."
+  ],
+  "source_sha256": {
+    "prenatal_rag/service/search.py": "16952dde8be6d4a6af6d18fc71553d43eeebde51446a20c8ce0385b351341d7c",
+    "tests/test_bm25_vector_rrf_contract.py": "16b191314f5c02e7ccad58ec84c117271daec07e7c39b25bc8742d6eac8b1578"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "artifact": "pace-iteration-status-v233",
+  "date": "2026-11-27",
+  "goal_status": "active",
+  "model_preference": "gpt-6-luna:stable",
+  "retrieval": {
+    "fusion": "mandatory BM25 + vector RRF k=60",
+    "candidate_limit": 8,
+    "active_quality_policy": {
+      "name": "pure bibliography anchors are background evidence",
+      "version": "pace-anchor-quality-20261127-v2",
+      "classifier": "prenatal_rag/evidence/anchor_quality.py",
+      "integration": "prenatal_rag/service/candidates.py",
+      "audit_marker": "reference_only and reference_only_policy are attached to candidates; candidates are retained for traceability.",
+      "classification_rule": "At least 20 numbered citations, citations at least 22% of nonempty lines, and a numbered citation appears within the first three nonempty body lines.",
+      "evidence_store_audit": {
+        "anchors": 344,
+        "classified": 28,
+        "sampled_as_bibliography": true,
+        "selected_reference_anchor_after_policy": [
+          {
+            "question_id": "PU-L3-031",
+            "anchor_id": 301
+          }
+        ]
+      }
+    },
+    "offline_replay": {
+      "baseline_path": "docs/2026-11-27/pace-service-facet-replay-v33-r5.json",
+      "candidate_path": "docs/2026-11-27/pace-service-reference-quality-replay-v3.json",
+      "questions": 50,
+      "baseline_macro_overlap": 0.8819,
+      "candidate_macro_overlap": 0.8859,
+      "paired_mean_delta": 0.004,
+      "up_down_tie": [
+        3,
+        0,
+        47
+      ],
+      "baseline_source_recall": 0.94,
+      "candidate_source_recall": 0.94,
+      "exclude_gold_review_flags": {
+        "question_ids": [
+          "PU-L1-001",
+          "PU-L2-028"
+        ],
+        "n": 48,
+        "baseline_macro_overlap": 0.8856,
+        "candidate_macro_overlap": 0.8883,
+        "paired_mean_delta": 0.0027,
+        "up_down_tie": [
+          2,
+          0,
+          46
+        ],
+        "source_recall_delta": 0.0
+      },
+      "limitations": [
+        "Development-set lexical proxy only.",
+        "No answer quality, citation support, safety, or holdout gain yet.",
+        "Only two unflagged questions changed in the gold-excluded comparison."
+      ]
+    }
+  },
+  "validation": {
+    "retrieval_suite": "passed (BM25/vector RRF, joint selector, facet RRF, service boundary, anchor quality)",
+    "ruff_check": "passed",
+    "pyright": "0 errors, 0 warnings, 0 informations",
+    "format_check": "not clean for several legacy test/service files because they have existing formatting drift; new core classifier itself is formatted."
+  },
+  "full50_gpt6_luna_diagnostic": {
+    "status": "running",
+    "path": "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-full50-span",
+    "model": "gpt-6-luna:stable",
+    "questions": 50,
+    "interval_seconds": 600,
+    "planned_requests_remaining": 188,
+    "request_rows_received": 8,
+    "scored_rows": 0,
+    "reused_generations": 12,
+    "frozen_context_cases_sha256": "33b409253f46890ee5d60e8c75da01b150284a11cd8e8e033142e48f54427445",
+    "last_request": {
+      "kind": "generate",
+      "question_id": "PU-L1-005",
+      "system": "ReMe",
+      "status": "response_received",
+      "response_model": "gpt-6-luna"
+    },
+    "scope": "Exploratory only; separate from GPT-5 formal ledger."
+  },
+  "gold_adjudication_flags": {
+    "PU-L1-001": "45-84 mm relation supported by source; 13+6 endpoint remains unverified.",
+    "PU-L2-028": "Routine Doppler safety claim requires expert/source adjudication."
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "Small proxy improvement does not establish answer-level superiority. The same-model full50 diagnostic is still running; reference-quality candidate requires isolated GPT-6-Luna evaluation."
+  },
+  "next": "Continue the active low-rate full50 run. Once terminal, calculate exact contract/model-readback/paired-score results and run a same-model isolated test of the reference-quality candidate.",
+  "code_sha256": {
+    "prenatal_rag/evidence/anchor_quality.py": "951924bfea9adabc73ec1067e8401d949b4d009901ce2b393737fa8f08ab0200",
+    "prenatal_rag/service/candidates.py": "6b4ad298b5caa13c3807f3d10d175c56d1f8846edf39ee6727771f64fb1c053a",
+    "benchmark/pace_research/anchor_quality.py": "652d5431f15ea46ef6ae44e98b305f1fa2e14e7415c4b0a30529185ccbb9e9c3",
+    "tests/test_service_boundary.py": "5ab49c8999889c704a43647542d014778ef2f9a40c22a8a85e06fe0444ea24ae",
+    "tests/test_pace_anchor_quality.py": "936c725bfd7a65de0089cc3d1dc6fec9ba847834ff598bdc43f1edc88241ae95"
+  }
+}

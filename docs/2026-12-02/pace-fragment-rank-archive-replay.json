@@ -1,0 +1,1296 @@
+{
+  "artifact": "pace-fragment-rank-lexical-sensitivity",
+  "external_requests": 0,
+  "source_hashes": {
+    "pre_context": "46dda1d4743ca023fd0b1ac6f9deceb009808cf7bf4fd5d2b0f6f21a04a93670",
+    "dev_baseline": "c5e7afafb98c01f71c4da98ae59c504bdf6aeebe02f01a23b81f59769d000003",
+    "dev_candidate": "f88e32f8d41cdd32228a4341351015d9faa7b6c1a7b500e9d0063f8c244ca60c",
+    "dataset": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "store": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736",
+    "metric_code": "8c261b6900d65bb997373bced53ed4b70709a6f4efd128422d9ab9bed10a9c8b",
+    "script": "db987d003f9b769ad4cb491ba858ee4295fe011e24bdec9cbb67a2a007eab5d6"
+  },
+  "datasets": {
+    "dev50": {
+      "n": 50,
+      "metrics": {
+        "legacy_substring_union": {
+          "baseline_mean": 0.8756936000000001,
+          "candidate_mean": 0.8942301333333333,
+          "mean_delta": 0.018536533333333337,
+          "wins_ties_losses": [
+            19,
+            24,
+            7
+          ],
+          "paired_bootstrap_95_ci": [
+            0.0019489999999999963,
+            0.03593496666666668
+          ]
+        },
+        "exact_token_union": {
+          "baseline_mean": 0.8488193333333334,
+          "candidate_mean": 0.8668058333333333,
+          "mean_delta": 0.017986500000000002,
+          "wins_ties_losses": [
+            18,
+            22,
+            10
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0009586666666666643,
+            0.037566800000000004
+          ]
+        },
+        "best_single_anchor_exact": {
+          "baseline_mean": 0.7222134,
+          "candidate_mean": 0.7432620666666666,
+          "mean_delta": 0.021048666666666667,
+          "wins_ties_losses": [
+            14,
+            31,
+            5
+          ],
+          "paired_bootstrap_95_ci": [
+            2.9266666666662444e-05,
+            0.04262506666666667
+          ]
+        }
+      },
+      "rows": [
+        {
+          "question_id": "PU-L1-001",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.8875,
+              "exact_token_union": 0.8875,
+              "best_single_anchor_exact": 0.825
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9375,
+              "exact_token_union": 0.9375,
+              "best_single_anchor_exact": 0.825
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L1-002",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.925,
+              "exact_token_union": 0.8916600000000001,
+              "best_single_anchor_exact": 0.75334
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9099999999999999,
+              "exact_token_union": 0.8516600000000001,
+              "best_single_anchor_exact": 0.75334
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 2
+          }
+        },
+        {
+          "question_id": "PU-L1-003",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.78666,
+              "exact_token_union": 0.76166,
+              "best_single_anchor_exact": 0.71166
+            },
+            "candidate": {
+              "legacy_substring_union": 0.89334,
+              "exact_token_union": 0.8683400000000001,
+              "best_single_anchor_exact": 0.71166
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 1
+          }
+        },
+        {
+          "question_id": "PU-L1-004",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 1.0,
+              "best_single_anchor_exact": 0.9166666666666666
+            },
+            "candidate": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 1.0,
+              "best_single_anchor_exact": 0.9166666666666666
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L1-005",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 1.0,
+              "best_single_anchor_exact": 0.96
+            },
+            "candidate": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 1.0,
+              "best_single_anchor_exact": 0.96
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L1-006",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.93334,
+              "exact_token_union": 0.93334,
+              "best_single_anchor_exact": 0.93334
+            },
+            "candidate": {
+              "legacy_substring_union": 0.93334,
+              "exact_token_union": 0.93334,
+              "best_single_anchor_exact": 0.93334
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L1-007",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.9,
+              "exact_token_union": 0.9,
+              "best_single_anchor_exact": 0.8
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9,
+              "exact_token_union": 0.9,
+              "best_single_anchor_exact": 0.8
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L1-008",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.8571333333333334,
+              "exact_token_union": 0.8095,
+              "best_single_anchor_exact": 0.7142666666666667
+            },
+            "candidate": {
+              "legacy_substring_union": 0.8571333333333334,
+              "exact_token_union": 0.8571333333333334,
+              "best_single_anchor_exact": 0.7142666666666667
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L1-009",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.8222333333333333,
+              "exact_token_union": 0.8222333333333333,
+              "best_single_anchor_exact": 0.7000000000000001
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9444333333333333,
+              "exact_token_union": 0.8889,
+              "best_single_anchor_exact": 0.7000000000000001
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 1
+          }
+        },
+        {
+          "question_id": "PU-L1-010",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.9629666666666666,
+              "exact_token_union": 0.9629666666666666,
+              "best_single_anchor_exact": 0.8201
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9629666666666666,
+              "exact_token_union": 0.9629666666666666,
+              "best_single_anchor_exact": 0.8201
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L1-011",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.709525,
+              "exact_token_union": 0.709525,
+              "best_single_anchor_exact": 0.6381
+            },
+            "candidate": {
+              "legacy_substring_union": 0.709525,
+              "exact_token_union": 0.709525,
+              "best_single_anchor_exact": 0.6381
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L1-012",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.9375,
+              "exact_token_union": 0.9375,
+              "best_single_anchor_exact": 0.875
+            },
+            "candidate": {
+              "legacy_substring_union": 0.7625,
+              "exact_token_union": 0.7625,
+              "best_single_anchor_exact": 0.7
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L1-013",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.9444333333333333,
+              "exact_token_union": 0.9444333333333333,
+              "best_single_anchor_exact": 0.7301333333333333
+            },
+            "candidate": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 1.0,
+              "best_single_anchor_exact": 0.9444333333333333
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L1-014",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.8492000000000001,
+              "exact_token_union": 0.8492000000000001,
+              "best_single_anchor_exact": 0.709
+            },
+            "candidate": {
+              "legacy_substring_union": 0.8492000000000001,
+              "exact_token_union": 0.8492000000000001,
+              "best_single_anchor_exact": 0.709
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L1-015",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.8222333333333333,
+              "exact_token_union": 0.8222333333333333,
+              "best_single_anchor_exact": 0.7666666666666666
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9444333333333333,
+              "exact_token_union": 0.9444333333333333,
+              "best_single_anchor_exact": 0.8889
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L1-016",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.9444333333333333,
+              "exact_token_union": 0.8889,
+              "best_single_anchor_exact": 0.7381000000000001
+            },
+            "candidate": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 1.0,
+              "best_single_anchor_exact": 1.0
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L1-017",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 1.0,
+              "best_single_anchor_exact": 0.9629666666666666
+            },
+            "candidate": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 1.0,
+              "best_single_anchor_exact": 0.9629666666666666
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L1-018",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.8111,
+              "exact_token_union": 0.8111,
+              "best_single_anchor_exact": 0.6889
+            },
+            "candidate": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 1.0,
+              "best_single_anchor_exact": 0.6889
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L1-019",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 0.9444333333333333,
+              "best_single_anchor_exact": 0.9444333333333333
+            },
+            "candidate": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 0.9444333333333333,
+              "best_single_anchor_exact": 0.9444333333333333
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 1
+          }
+        },
+        {
+          "question_id": "PU-L1-020",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 1.0,
+              "best_single_anchor_exact": 0.9523666666666667
+            },
+            "candidate": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 1.0,
+              "best_single_anchor_exact": 0.9523666666666667
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L2-017",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.85778,
+              "exact_token_union": 0.78444,
+              "best_single_anchor_exact": 0.6955600000000001
+            },
+            "candidate": {
+              "legacy_substring_union": 0.89778,
+              "exact_token_union": 0.78444,
+              "best_single_anchor_exact": 0.6289
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 2,
+            "candidate": 2
+          }
+        },
+        {
+          "question_id": "PU-L2-018",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.8920600000000001,
+              "exact_token_union": 0.8920600000000001,
+              "best_single_anchor_exact": 0.57304
+            },
+            "candidate": {
+              "legacy_substring_union": 0.83176,
+              "exact_token_union": 0.7762,
+              "best_single_anchor_exact": 0.45554000000000006
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 2
+          }
+        },
+        {
+          "question_id": "PU-L2-019",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.8041599999999999,
+              "exact_token_union": 0.74598,
+              "best_single_anchor_exact": 0.5355800000000001
+            },
+            "candidate": {
+              "legacy_substring_union": 0.82598,
+              "exact_token_union": 0.74598,
+              "best_single_anchor_exact": 0.58232
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 2,
+            "candidate": 1
+          }
+        },
+        {
+          "question_id": "PU-L2-020",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 1.0,
+              "best_single_anchor_exact": 0.8222333333333333
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9444333333333333,
+              "exact_token_union": 0.9444333333333333,
+              "best_single_anchor_exact": 0.8222333333333333
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L2-022",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.9333333333333332,
+              "exact_token_union": 0.9333333333333332,
+              "best_single_anchor_exact": 0.9333333333333332
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9333333333333332,
+              "exact_token_union": 0.9333333333333332,
+              "best_single_anchor_exact": 0.9333333333333332
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L2-023",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.9166666666666666,
+              "exact_token_union": 0.8611,
+              "best_single_anchor_exact": 0.8055666666666667
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9166666666666666,
+              "exact_token_union": 0.8611,
+              "best_single_anchor_exact": 0.8055666666666667
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 1
+          }
+        },
+        {
+          "question_id": "PU-L2-024",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.8916666666666666,
+              "exact_token_union": 0.8916666666666666,
+              "best_single_anchor_exact": 0.8083333333333332
+            },
+            "candidate": {
+              "legacy_substring_union": 0.8916666666666666,
+              "exact_token_union": 0.8916666666666666,
+              "best_single_anchor_exact": 0.8083333333333332
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L2-025",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 0.9629666666666666,
+              "best_single_anchor_exact": 0.9259333333333334
+            },
+            "candidate": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 0.9629666666666666,
+              "best_single_anchor_exact": 0.9259333333333334
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 1
+          }
+        },
+        {
+          "question_id": "PU-L2-026",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.8889,
+              "exact_token_union": 0.6741,
+              "best_single_anchor_exact": 0.6
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9629666666666666,
+              "exact_token_union": 0.8518666666666667,
+              "best_single_anchor_exact": 0.7481666666666666
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 3,
+            "candidate": 1
+          }
+        },
+        {
+          "question_id": "PU-L2-027",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.8333333333333334,
+              "exact_token_union": 0.8333333333333334,
+              "best_single_anchor_exact": 0.7222
+            },
+            "candidate": {
+              "legacy_substring_union": 0.7777666666666666,
+              "exact_token_union": 0.7777666666666666,
+              "best_single_anchor_exact": 0.7222
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L2-028",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.708325,
+              "exact_token_union": 0.677075,
+              "best_single_anchor_exact": 0.510425
+            },
+            "candidate": {
+              "legacy_substring_union": 0.677075,
+              "exact_token_union": 0.645825,
+              "best_single_anchor_exact": 0.572925
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 1
+          }
+        },
+        {
+          "question_id": "PU-L2-029",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.84375,
+              "exact_token_union": 0.8125,
+              "best_single_anchor_exact": 0.61875
+            },
+            "candidate": {
+              "legacy_substring_union": 0.875,
+              "exact_token_union": 0.875,
+              "best_single_anchor_exact": 0.61875
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L2-030",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.9523666666666667,
+              "exact_token_union": 0.8690333333333333,
+              "best_single_anchor_exact": 0.6547666666666667
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9523666666666667,
+              "exact_token_union": 0.8214333333333333,
+              "best_single_anchor_exact": 0.6071333333333334
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 2
+          }
+        },
+        {
+          "question_id": "PU-L2-031",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.9444333333333333,
+              "exact_token_union": 0.9444333333333333,
+              "best_single_anchor_exact": 0.7222333333333334
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9444333333333333,
+              "exact_token_union": 0.9444333333333333,
+              "best_single_anchor_exact": 0.7222333333333334
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L2-032",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.9444333333333333,
+              "exact_token_union": 0.9444333333333333,
+              "best_single_anchor_exact": 0.8889
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9444333333333333,
+              "exact_token_union": 0.9444333333333333,
+              "best_single_anchor_exact": 0.8889
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L2-033",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.9523666666666667,
+              "exact_token_union": 0.9523666666666667,
+              "best_single_anchor_exact": 0.7936666666666667
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9047666666666667,
+              "exact_token_union": 0.9047666666666667,
+              "best_single_anchor_exact": 0.8492000000000001
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L2-034",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.9,
+              "exact_token_union": 0.8500000000000001,
+              "best_single_anchor_exact": 0.8187500000000001
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9,
+              "exact_token_union": 0.86875,
+              "best_single_anchor_exact": 0.8187500000000001
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 1
+          }
+        },
+        {
+          "question_id": "PU-L3-024",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.7854599999999999,
+              "exact_token_union": 0.74546,
+              "best_single_anchor_exact": 0.47590000000000005
+            },
+            "candidate": {
+              "legacy_substring_union": 0.8054600000000001,
+              "exact_token_union": 0.76546,
+              "best_single_anchor_exact": 0.6059
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 1
+          }
+        },
+        {
+          "question_id": "PU-L3-025",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.48965,
+              "exact_token_union": 0.4317666666666667,
+              "best_single_anchor_exact": 0.24821666666666667
+            },
+            "candidate": {
+              "legacy_substring_union": 0.5585166666666667,
+              "exact_token_union": 0.4821333333333333,
+              "best_single_anchor_exact": 0.2875666666666667
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 3,
+            "candidate": 3
+          }
+        },
+        {
+          "question_id": "PU-L3-026",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.74602,
+              "exact_token_union": 0.6988,
+              "best_single_anchor_exact": 0.6376999999999999
+            },
+            "candidate": {
+              "legacy_substring_union": 0.74958,
+              "exact_token_union": 0.6634800000000001,
+              "best_single_anchor_exact": 0.5099199999999999
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 2,
+            "candidate": 3
+          }
+        },
+        {
+          "question_id": "PU-L3-027",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.6238,
+              "exact_token_union": 0.6238,
+              "best_single_anchor_exact": 0.44046666666666673
+            },
+            "candidate": {
+              "legacy_substring_union": 0.7071333333333333,
+              "exact_token_union": 0.7071333333333333,
+              "best_single_anchor_exact": 0.44046666666666673
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L3-028",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.7936666666666667,
+              "exact_token_union": 0.7936666666666667,
+              "best_single_anchor_exact": 0.5238
+            },
+            "candidate": {
+              "legacy_substring_union": 0.8042333333333334,
+              "exact_token_union": 0.7301666666666667,
+              "best_single_anchor_exact": 0.5238
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 2
+          }
+        },
+        {
+          "question_id": "PU-L3-029",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.9259333333333334,
+              "exact_token_union": 0.8333333333333334,
+              "best_single_anchor_exact": 0.37033333333333335
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9259333333333334,
+              "exact_token_union": 0.9259333333333334,
+              "best_single_anchor_exact": 0.5185333333333333
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 2,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L3-030",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.8916666666666666,
+              "exact_token_union": 0.85,
+              "best_single_anchor_exact": 0.7416666666666667
+            },
+            "candidate": {
+              "legacy_substring_union": 0.8916666666666666,
+              "exact_token_union": 0.8916666666666666,
+              "best_single_anchor_exact": 0.7416666666666667
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L3-031",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.9153333333333333,
+              "exact_token_union": 0.9153333333333333,
+              "best_single_anchor_exact": 0.7890333333333334
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9153333333333333,
+              "exact_token_union": 0.9153333333333333,
+              "best_single_anchor_exact": 0.8307000000000001
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L3-032",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 1.0,
+              "best_single_anchor_exact": 0.7619000000000001
+            },
+            "candidate": {
+              "legacy_substring_union": 1.0,
+              "exact_token_union": 1.0,
+              "best_single_anchor_exact": 0.7619000000000001
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L3-033",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.8967999999999999,
+              "exact_token_union": 0.8967999999999999,
+              "best_single_anchor_exact": 0.6243666666666666
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9444333333333333,
+              "exact_token_union": 0.9444333333333333,
+              "best_single_anchor_exact": 0.7116333333333333
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 0,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L4-001",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.622025,
+              "exact_token_union": 0.538675,
+              "best_single_anchor_exact": 0.502975
+            },
+            "candidate": {
+              "legacy_substring_union": 0.8452500000000001,
+              "exact_token_union": 0.7619,
+              "best_single_anchor_exact": 0.690475
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 1
+          }
+        },
+        {
+          "question_id": "PU-L4-002",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.9666666666666667,
+              "exact_token_union": 0.9,
+              "best_single_anchor_exact": 0.7999999999999999
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9666666666666667,
+              "exact_token_union": 0.9,
+              "best_single_anchor_exact": 0.7999999999999999
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 1
+          }
+        },
+        {
+          "question_id": "PU-L4-003",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.770825,
+              "exact_token_union": 0.708325,
+              "best_single_anchor_exact": 0.625
+            },
+            "candidate": {
+              "legacy_substring_union": 0.8125,
+              "exact_token_union": 0.708325,
+              "best_single_anchor_exact": 0.66665
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 2
+          }
+        }
+      ]
+    },
+    "pre12": {
+      "n": 12,
+      "metrics": {
+        "legacy_substring_union": {
+          "baseline_mean": 0.6261277777777777,
+          "candidate_mean": 0.6574333333333333,
+          "mean_delta": 0.031305555555555566,
+          "wins_ties_losses": [
+            7,
+            2,
+            3
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.001886111111111093,
+            0.06587499999999998
+          ]
+        },
+        "exact_token_union": {
+          "baseline_mean": 0.5434444444444445,
+          "candidate_mean": 0.5827805555555555,
+          "mean_delta": 0.03933611111111111,
+          "wins_ties_losses": [
+            8,
+            1,
+            3
+          ],
+          "paired_bootstrap_95_ci": [
+            0.00523888888888889,
+            0.07304444444444447
+          ]
+        },
+        "best_single_anchor_exact": {
+          "baseline_mean": 0.3394388888888889,
+          "candidate_mean": 0.3555166666666667,
+          "mean_delta": 0.016077777777777778,
+          "wins_ties_losses": [
+            6,
+            3,
+            3
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.010583333333333328,
+            0.0448138888888889
+          ]
+        }
+      },
+      "rows": [
+        {
+          "question_id": "PU-L3-PRE007",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.3888666666666667,
+              "exact_token_union": 0.2685,
+              "best_single_anchor_exact": 0.14813333333333334
+            },
+            "candidate": {
+              "legacy_substring_union": 0.4305333333333334,
+              "exact_token_union": 0.31016666666666665,
+              "best_single_anchor_exact": 0.10646666666666667
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 2,
+            "candidate": 2
+          }
+        },
+        {
+          "question_id": "PU-L3-PRE011",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.5305666666666666,
+              "exact_token_union": 0.39999999999999997,
+              "best_single_anchor_exact": 0.27499999999999997
+            },
+            "candidate": {
+              "legacy_substring_union": 0.5305666666666666,
+              "exact_token_union": 0.47500000000000003,
+              "best_single_anchor_exact": 0.27499999999999997
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 3,
+            "candidate": 1
+          }
+        },
+        {
+          "question_id": "PU-L3-PRE012",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.5537333333333333,
+              "exact_token_union": 0.4123333333333334,
+              "best_single_anchor_exact": 0.23123333333333332
+            },
+            "candidate": {
+              "legacy_substring_union": 0.6619666666666667,
+              "exact_token_union": 0.5458,
+              "best_single_anchor_exact": 0.2590333333333333
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 2,
+            "candidate": 2
+          }
+        },
+        {
+          "question_id": "PU-L4-PRE001",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.6583333333333333,
+              "exact_token_union": 0.5750000000000001,
+              "best_single_anchor_exact": 0.43333333333333335
+            },
+            "candidate": {
+              "legacy_substring_union": 0.6916666666666668,
+              "exact_token_union": 0.5750000000000001,
+              "best_single_anchor_exact": 0.39166666666666666
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 2
+          }
+        },
+        {
+          "question_id": "PU-L4-PRE003",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.8148333333333334,
+              "exact_token_union": 0.6203666666666666,
+              "best_single_anchor_exact": 0.38423333333333337
+            },
+            "candidate": {
+              "legacy_substring_union": 0.8518666666666667,
+              "exact_token_union": 0.7315,
+              "best_single_anchor_exact": 0.4213
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 3,
+            "candidate": 2
+          }
+        },
+        {
+          "question_id": "PU-L4-PRE005",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.7857,
+              "exact_token_union": 0.7523666666666666,
+              "best_single_anchor_exact": 0.49523333333333336
+            },
+            "candidate": {
+              "legacy_substring_union": 0.7857,
+              "exact_token_union": 0.7857,
+              "best_single_anchor_exact": 0.49523333333333336
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 0
+          }
+        },
+        {
+          "question_id": "PU-L4-PRE002",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.8047333333333334,
+              "exact_token_union": 0.7374,
+              "best_single_anchor_exact": 0.5286333333333333
+            },
+            "candidate": {
+              "legacy_substring_union": 0.9023666666666667,
+              "exact_token_union": 0.8047333333333334,
+              "best_single_anchor_exact": 0.6633333333333333
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 2,
+            "candidate": 2
+          }
+        },
+        {
+          "question_id": "PU-L3-PRE008",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.7942333333333332,
+              "exact_token_union": 0.7686000000000001,
+              "best_single_anchor_exact": 0.3367
+            },
+            "candidate": {
+              "legacy_substring_union": 0.7488,
+              "exact_token_union": 0.7231666666666667,
+              "best_single_anchor_exact": 0.38433333333333336
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 1
+          }
+        },
+        {
+          "question_id": "PU-L4-PRE006",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.4583333333333333,
+              "exact_token_union": 0.4213,
+              "best_single_anchor_exact": 0.26853333333333335
+            },
+            "candidate": {
+              "legacy_substring_union": 0.4166666666666667,
+              "exact_token_union": 0.3796333333333333,
+              "best_single_anchor_exact": 0.30556666666666665
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 1
+          }
+        },
+        {
+          "question_id": "PU-L3-PRE010",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.4960333333333333,
+              "exact_token_union": 0.46823333333333333,
+              "best_single_anchor_exact": 0.3095333333333333
+            },
+            "candidate": {
+              "legacy_substring_union": 0.4484333333333333,
+              "exact_token_union": 0.42063333333333336,
+              "best_single_anchor_exact": 0.2539666666666667
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 1
+          }
+        },
+        {
+          "question_id": "PU-L4-PRE004",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.6964333333333333,
+              "exact_token_union": 0.6488,
+              "best_single_anchor_exact": 0.42063333333333336
+            },
+            "candidate": {
+              "legacy_substring_union": 0.7381000000000001,
+              "exact_token_union": 0.6904666666666667,
+              "best_single_anchor_exact": 0.42063333333333336
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 1,
+            "candidate": 1
+          }
+        },
+        {
+          "question_id": "PU-L3-PRE009",
+          "arms": {
+            "baseline": {
+              "legacy_substring_union": 0.5317333333333334,
+              "exact_token_union": 0.4484333333333333,
+              "best_single_anchor_exact": 0.24206666666666665
+            },
+            "candidate": {
+              "legacy_substring_union": 0.6825333333333333,
+              "exact_token_union": 0.5515666666666666,
+              "best_single_anchor_exact": 0.2896666666666667
+            }
+          },
+          "claims_with_substring_only": {
+            "baseline": 2,
+            "candidate": 3
+          }
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Post-hoc sensitivity analysis on reused development questions; intervals are descriptive, not independent confirmation.",
+    "Every score is lexical, not entailment or clinical accuracy; best single fragment may understate legitimately distributed evidence.",
+    "No answer generation, ReMe SDK, or semantic expert review."
+  ]
+}

@@ -1,0 +1,3304 @@
+{
+  "artifact": "pace-service-single-query-offline-replay",
+  "status": "completed_no_requests",
+  "external_requests": 0,
+  "scope": "whole-question cached embedding only; facet expansion disabled; service uses development guideline roles; no gold fields",
+  "cache_sha256": "e6b037f790ec92737dac3571100da2ce48ed6a358f0b9bf0c2b130e20887cf54",
+  "summary": {
+    "questions": 50,
+    "identical_anchor_sets": 19,
+    "mean_shared_anchors": 6.18,
+    "mean_service_anchors": 6.52,
+    "mean_offline_unique_anchors": 6.98
+  },
+  "rows": [
+    {
+      "question_id": "PU-L1-001",
+      "service_anchor_ids": [
+        398,
+        558,
+        489,
+        512,
+        399,
+        404
+      ],
+      "offline_anchor_ids": [
+        398,
+        558,
+        489,
+        512,
+        399,
+        408
+      ],
+      "shared_anchor_ids": [
+        398,
+        399,
+        489,
+        512,
+        558
+      ],
+      "service_count": 6,
+      "offline_unique_count": 6,
+      "service_coverage_status": {
+        "facets": [
+          "What crown-rump length (CRL) range is required when measuring nuchal translucency (NT)?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What crown-rump length (CRL) range is required when measuring nuchal translucency (NT)?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-002",
+      "service_anchor_ids": [
+        294,
+        534,
+        402,
+        292,
+        293,
+        537,
+        535
+      ],
+      "offline_anchor_ids": [
+        294,
+        534,
+        402,
+        292,
+        293,
+        537,
+        535
+      ],
+      "shared_anchor_ids": [
+        292,
+        293,
+        294,
+        402,
+        534,
+        535,
+        537
+      ],
+      "service_count": 7,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "Which structures should be assessed in the mid-trimester four-chamber view?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "Which structures should be assessed in the mid-trimester four-chamber view?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-017",
+      "service_anchor_ids": [
+        404,
+        558,
+        401,
+        400,
+        405,
+        399
+      ],
+      "offline_anchor_ids": [
+        403,
+        409,
+        558,
+        404,
+        401,
+        400
+      ],
+      "shared_anchor_ids": [
+        400,
+        401,
+        404,
+        558
+      ],
+      "service_count": 6,
+      "offline_unique_count": 6,
+      "service_coverage_status": {
+        "facets": [
+          "At 13 weeks' gestation, ultrasound shows NT = 3.8 mm, normal visualization of the nasal bone, and a positive ductus venosus a-wave. What is the next step in the prenatal diagnostic workflow?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "At 13 weeks' gestation, ultrasound shows NT = 3.8 mm, normal visualization of the nasal bone, and a positive ductus venosus a-wave. What is the next step in the prenatal diagnostic workflow?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L3-024",
+      "service_anchor_ids": [
+        540,
+        582,
+        688,
+        298,
+        232,
+        534
+      ],
+      "offline_anchor_ids": [
+        540,
+        686,
+        582,
+        688,
+        298,
+        232
+      ],
+      "shared_anchor_ids": [
+        232,
+        298,
+        540,
+        582,
+        688
+      ],
+      "service_count": 6,
+      "offline_unique_count": 6,
+      "service_coverage_status": {
+        "facets": [
+          "For a fetal echogenic chest mass, how can CPAM type III be differentiated from pulmonary sequestration?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "For a fetal echogenic chest mass, how can CPAM type III be differentiated from pulmonary sequestration?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L3-025",
+      "service_anchor_ids": [
+        98,
+        512,
+        37,
+        587,
+        95
+      ],
+      "offline_anchor_ids": [
+        98,
+        512,
+        37,
+        587,
+        276,
+        95,
+        511
+      ],
+      "shared_anchor_ids": [
+        37,
+        95,
+        98,
+        512,
+        587
+      ],
+      "service_count": 5,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "What are the sonographic findings and mechanisms of the lemon sign and banana sign in open spina bifida? What are the associated conditions and prognosis?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What are the sonographic findings and mechanisms of the lemon sign and banana sign in open spina bifida? What are the associated conditions and prognosis?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L3-026",
+      "service_anchor_ids": [
+        399,
+        268,
+        472,
+        141,
+        400,
+        397,
+        401
+      ],
+      "offline_anchor_ids": [
+        399,
+        268,
+        472,
+        141,
+        400,
+        397,
+        401
+      ],
+      "shared_anchor_ids": [
+        141,
+        268,
+        397,
+        399,
+        400,
+        401,
+        472
+      ],
+      "service_count": 7,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "How do ISUOG and Chinese guidelines differ in their \"minimum requirements\" for first-trimester structural examination, and how should they be applied in clinical practice?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "How do ISUOG and Chinese guidelines differ in their \"minimum requirements\" for first-trimester structural examination, and how should they be applied in clinical practice?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L4-001",
+      "service_anchor_ids": [
+        405,
+        684,
+        188,
+        263,
+        590,
+        262
+      ],
+      "offline_anchor_ids": [
+        405,
+        684,
+        188,
+        263,
+        148,
+        590,
+        189
+      ],
+      "shared_anchor_ids": [
+        188,
+        263,
+        405,
+        590,
+        684
+      ],
+      "service_count": 6,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "A pregnant woman asks whether commercial 4D fetal keepsake imaging is safe. How should she be counseled?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "A pregnant woman asks whether commercial 4D fetal keepsake imaging is safe. How should she be counseled?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-003",
+      "service_anchor_ids": [
+        511,
+        95,
+        269,
+        402,
+        509,
+        510,
+        90,
+        96
+      ],
+      "offline_anchor_ids": [
+        511,
+        95,
+        269,
+        402,
+        509,
+        510,
+        90,
+        96
+      ],
+      "shared_anchor_ids": [
+        90,
+        95,
+        96,
+        269,
+        402,
+        509,
+        510,
+        511
+      ],
+      "service_count": 8,
+      "offline_unique_count": 8,
+      "service_coverage_status": {
+        "facets": [
+          "Which structures should be assessed in the transventricular plane?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "Which structures should be assessed in the transventricular plane?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-018",
+      "service_anchor_ids": [
+        399,
+        542,
+        491,
+        69,
+        511,
+        403
+      ],
+      "offline_anchor_ids": [
+        399,
+        542,
+        491,
+        69,
+        511,
+        403,
+        401
+      ],
+      "shared_anchor_ids": [
+        69,
+        399,
+        403,
+        491,
+        511,
+        542
+      ],
+      "service_count": 6,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "What is the minimum set of stored planes for first-trimester screening, and which severe anomalies does each plane screen for?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What is the minimum set of stored planes for first-trimester screening, and which severe anomalies does each plane screen for?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-019",
+      "service_anchor_ids": [
+        558,
+        399,
+        228,
+        365,
+        401
+      ],
+      "offline_anchor_ids": [
+        558,
+        399,
+        228,
+        365,
+        401,
+        404,
+        227
+      ],
+      "shared_anchor_ids": [
+        228,
+        365,
+        399,
+        401,
+        558
+      ],
+      "service_count": 5,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "At 11+0 weeks, CRL = 42 mm and NT = 3.5 mm are found. What should be done next?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "At 11+0 weeks, CRL = 42 mm and NT = 3.5 mm are found. What should be done next?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-004",
+      "service_anchor_ids": [
+        266,
+        490,
+        398,
+        264,
+        489,
+        265,
+        491
+      ],
+      "offline_anchor_ids": [
+        266,
+        490,
+        398,
+        264,
+        489,
+        265,
+        491
+      ],
+      "shared_anchor_ids": [
+        264,
+        265,
+        266,
+        398,
+        489,
+        490,
+        491
+      ],
+      "service_count": 7,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "Which fetal biometric parameters can be routinely measured at the mid-trimester scan for assessment of fetal size?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "Which fetal biometric parameters can be routinely measured at the mid-trimester scan for assessment of fetal size?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-005",
+      "service_anchor_ids": [
+        265,
+        398,
+        659,
+        512,
+        399,
+        264,
+        513
+      ],
+      "offline_anchor_ids": [
+        659,
+        265,
+        398,
+        512,
+        399,
+        264,
+        513,
+        511
+      ],
+      "shared_anchor_ids": [
+        264,
+        265,
+        398,
+        399,
+        512,
+        513,
+        659
+      ],
+      "service_count": 7,
+      "offline_unique_count": 8,
+      "service_coverage_status": {
+        "facets": [
+          "What anatomical landmarks and caliper placement are recommended for biparietal diameter (BPD) measurement?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What anatomical landmarks and caliper placement are recommended for biparietal diameter (BPD) measurement?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-006",
+      "service_anchor_ids": [
+        265,
+        660,
+        490,
+        398,
+        512,
+        659,
+        266
+      ],
+      "offline_anchor_ids": [
+        660,
+        265,
+        490,
+        398,
+        512,
+        659,
+        266
+      ],
+      "shared_anchor_ids": [
+        265,
+        266,
+        398,
+        490,
+        512,
+        659,
+        660
+      ],
+      "service_count": 7,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "What landmarks define the correct plane for abdominal circumference (AC) measurement?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What landmarks define the correct plane for abdominal circumference (AC) measurement?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-007",
+      "service_anchor_ids": [
+        265,
+        398,
+        659,
+        490,
+        266,
+        660,
+        264
+      ],
+      "offline_anchor_ids": [
+        659,
+        265,
+        398,
+        490,
+        266,
+        660,
+        264,
+        399
+      ],
+      "shared_anchor_ids": [
+        264,
+        265,
+        266,
+        398,
+        490,
+        659,
+        660
+      ],
+      "service_count": 7,
+      "offline_unique_count": 8,
+      "service_coverage_status": {
+        "facets": [
+          "How should femur length (FL) be measured?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "How should femur length (FL) be measured?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-008",
+      "service_anchor_ids": [
+        398,
+        489,
+        15,
+        265,
+        264,
+        399,
+        11
+      ],
+      "offline_anchor_ids": [
+        264,
+        15,
+        11,
+        398,
+        489,
+        265,
+        399
+      ],
+      "shared_anchor_ids": [
+        11,
+        15,
+        264,
+        265,
+        398,
+        399,
+        489
+      ],
+      "service_count": 7,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "If gestational age was not established in the first trimester, which parameters are preferred for dating at or after 14 weeks?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "If gestational age was not established in the first trimester, which parameters are preferred for dating at or after 14 weeks?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-009",
+      "service_anchor_ids": [
+        262,
+        647,
+        263,
+        273,
+        274,
+        270,
+        267
+      ],
+      "offline_anchor_ids": [
+        262,
+        647,
+        263,
+        273,
+        274,
+        270,
+        267
+      ],
+      "shared_anchor_ids": [
+        262,
+        263,
+        267,
+        270,
+        273,
+        274,
+        647
+      ],
+      "service_count": 7,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "When should the routine mid-trimester fetal ultrasound scan be performed?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "When should the routine mid-trimester fetal ultrasound scan be performed?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-010",
+      "service_anchor_ids": [
+        273,
+        399,
+        646,
+        262,
+        263,
+        270,
+        264
+      ],
+      "offline_anchor_ids": [
+        273,
+        399,
+        646,
+        262,
+        263,
+        270,
+        264,
+        268
+      ],
+      "shared_anchor_ids": [
+        262,
+        263,
+        264,
+        270,
+        273,
+        399,
+        646
+      ],
+      "service_count": 7,
+      "offline_unique_count": 8,
+      "service_coverage_status": {
+        "facets": [
+          "What components are included in a routine mid-trimester ultrasound examination?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What components are included in a routine mid-trimester ultrasound examination?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-011",
+      "service_anchor_ids": [
+        294,
+        534,
+        270,
+        538,
+        291,
+        535,
+        542
+      ],
+      "offline_anchor_ids": [
+        294,
+        534,
+        270,
+        538,
+        291,
+        535,
+        542
+      ],
+      "shared_anchor_ids": [
+        270,
+        291,
+        294,
+        534,
+        535,
+        538,
+        542
+      ],
+      "service_count": 7,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "Which views are included in the mid-trimester fetal cardiac screening examination?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "Which views are included in the mid-trimester fetal cardiac screening examination?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-012",
+      "service_anchor_ids": [
+        539,
+        296,
+        423,
+        538,
+        294,
+        547,
+        540
+      ],
+      "offline_anchor_ids": [
+        539,
+        296,
+        423,
+        538,
+        294,
+        547,
+        540
+      ],
+      "shared_anchor_ids": [
+        294,
+        296,
+        423,
+        538,
+        539,
+        540,
+        547
+      ],
+      "service_count": 7,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "What does the normal three-vessel view (3VV) show?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What does the normal three-vessel view (3VV) show?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-013",
+      "service_anchor_ids": [
+        271,
+        582,
+        512,
+        649,
+        273,
+        272,
+        263
+      ],
+      "offline_anchor_ids": [
+        649,
+        271,
+        582,
+        512,
+        273,
+        272,
+        263,
+        266
+      ],
+      "shared_anchor_ids": [
+        263,
+        271,
+        272,
+        273,
+        512,
+        582,
+        649
+      ],
+      "service_count": 7,
+      "offline_unique_count": 8,
+      "service_coverage_status": {
+        "facets": [
+          "At the mid-trimester scan, what renal pelvis measurement should prompt reassessment?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "At the mid-trimester scan, what renal pelvis measurement should prompt reassessment?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-014",
+      "service_anchor_ids": [
+        273,
+        650,
+        70,
+        583,
+        274,
+        649,
+        648,
+        267
+      ],
+      "offline_anchor_ids": [
+        650,
+        273,
+        70,
+        583,
+        274,
+        649,
+        648
+      ],
+      "shared_anchor_ids": [
+        70,
+        273,
+        274,
+        583,
+        648,
+        649,
+        650
+      ],
+      "service_count": 8,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "Which placental findings at the mid-trimester scan indicate the need for third-trimester follow-up?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "Which placental findings at the mid-trimester scan indicate the need for third-trimester follow-up?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-015",
+      "service_anchor_ids": [
+        271,
+        583,
+        403,
+        266,
+        268,
+        273,
+        270
+      ],
+      "offline_anchor_ids": [
+        271,
+        583,
+        403,
+        266,
+        268,
+        273,
+        270
+      ],
+      "shared_anchor_ids": [
+        266,
+        268,
+        270,
+        271,
+        273,
+        403,
+        583
+      ],
+      "service_count": 7,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "What is expected of the fetal bladder and kidneys at the mid-trimester scan?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What is expected of the fetal bladder and kidneys at the mid-trimester scan?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-016",
+      "service_anchor_ids": [
+        268,
+        512,
+        93,
+        272,
+        273,
+        514,
+        270,
+        269
+      ],
+      "offline_anchor_ids": [
+        268,
+        512,
+        93,
+        272,
+        273,
+        514,
+        270,
+        269
+      ],
+      "shared_anchor_ids": [
+        93,
+        268,
+        269,
+        270,
+        272,
+        273,
+        512,
+        514
+      ],
+      "service_count": 8,
+      "offline_unique_count": 8,
+      "service_coverage_status": {
+        "facets": [
+          "Which views are part of the basic mid-trimester spinal examination?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "Which views are part of the basic mid-trimester spinal examination?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-017",
+      "service_anchor_ids": [
+        273,
+        403,
+        262,
+        267,
+        263,
+        274,
+        268
+      ],
+      "offline_anchor_ids": [
+        273,
+        403,
+        262,
+        267,
+        263,
+        274,
+        268,
+        270
+      ],
+      "shared_anchor_ids": [
+        262,
+        263,
+        267,
+        268,
+        273,
+        274,
+        403
+      ],
+      "service_count": 7,
+      "offline_unique_count": 8,
+      "service_coverage_status": {
+        "facets": [
+          "Is fetal gender determination part of the routine mid-trimester scan?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "Is fetal gender determination part of the routine mid-trimester scan?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-018",
+      "service_anchor_ids": [
+        266,
+        655,
+        621,
+        225,
+        660,
+        661
+      ],
+      "offline_anchor_ids": [
+        655,
+        266,
+        621,
+        225,
+        660,
+        658
+      ],
+      "shared_anchor_ids": [
+        225,
+        266,
+        621,
+        655,
+        660
+      ],
+      "service_count": 6,
+      "offline_unique_count": 6,
+      "service_coverage_status": {
+        "facets": [
+          "What indices are used to assess amniotic fluid volume, and what are the deepest vertical pocket (DVP) cutoffs?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What indices are used to assess amniotic fluid volume, and what are the deepest vertical pocket (DVP) cutoffs?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-019",
+      "service_anchor_ids": [
+        266,
+        490,
+        660,
+        622,
+        265,
+        494,
+        489
+      ],
+      "offline_anchor_ids": [
+        660,
+        266,
+        490,
+        622,
+        265,
+        494,
+        489
+      ],
+      "shared_anchor_ids": [
+        265,
+        266,
+        489,
+        490,
+        494,
+        622,
+        660
+      ],
+      "service_count": 7,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "Which formula is recommended for estimated fetal weight (EFW)?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "Which formula is recommended for estimated fetal weight (EFW)?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-020",
+      "service_anchor_ids": [
+        538,
+        294,
+        423,
+        270,
+        296,
+        422,
+        547
+      ],
+      "offline_anchor_ids": [
+        538,
+        294,
+        423,
+        270,
+        296,
+        422,
+        539
+      ],
+      "shared_anchor_ids": [
+        270,
+        294,
+        296,
+        422,
+        423,
+        538
+      ],
+      "service_count": 7,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "What is the minimum assessment required of the outflow tracts and great vessels?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What is the minimum assessment required of the outflow tracts and great vessels?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-020",
+      "service_anchor_ids": [
+        264,
+        397,
+        263,
+        262,
+        274,
+        396,
+        273
+      ],
+      "offline_anchor_ids": [
+        264,
+        397,
+        263,
+        262,
+        274,
+        396,
+        273
+      ],
+      "shared_anchor_ids": [
+        262,
+        263,
+        264,
+        273,
+        274,
+        396,
+        397
+      ],
+      "service_count": 7,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "What should be done if the mid-trimester examination cannot be completed according to the guidelines?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What should be done if the mid-trimester examination cannot be completed according to the guidelines?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-022",
+      "service_anchor_ids": [
+        271,
+        538,
+        293,
+        648,
+        268,
+        270,
+        536
+      ],
+      "offline_anchor_ids": [
+        271,
+        538,
+        293,
+        648,
+        268,
+        270,
+        536
+      ],
+      "shared_anchor_ids": [
+        268,
+        270,
+        271,
+        293,
+        536,
+        538,
+        648
+      ],
+      "service_count": 7,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "What should be done if the fetal stomach is not in the normal left-sided position or has an abnormal size or appearance?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What should be done if the fetal stomach is not in the normal left-sided position or has an abnormal size or appearance?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-023",
+      "service_anchor_ids": [
+        271,
+        403,
+        648,
+        294,
+        273,
+        400,
+        270
+      ],
+      "offline_anchor_ids": [
+        271,
+        403,
+        648,
+        294,
+        273,
+        400,
+        270,
+        402
+      ],
+      "shared_anchor_ids": [
+        270,
+        271,
+        273,
+        294,
+        400,
+        403,
+        648
+      ],
+      "service_count": 7,
+      "offline_unique_count": 8,
+      "service_coverage_status": {
+        "facets": [
+          "Which three hypoechoic structures are identified in the upper fetal abdomen, and what does abnormal location suggest?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "Which three hypoechoic structures are identified in the upper fetal abdomen, and what does abnormal location suggest?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-024",
+      "service_anchor_ids": [
+        650,
+        273,
+        405,
+        274,
+        651,
+        652,
+        649,
+        406
+      ],
+      "offline_anchor_ids": [
+        650,
+        273,
+        405,
+        274,
+        651,
+        652,
+        649,
+        406
+      ],
+      "shared_anchor_ids": [
+        273,
+        274,
+        405,
+        406,
+        649,
+        650,
+        651,
+        652
+      ],
+      "service_count": 8,
+      "offline_unique_count": 8,
+      "service_coverage_status": {
+        "facets": [
+          "Which sonographic features raise suspicion of placenta accreta spectrum (PAS) at the mid-trimester scan?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "Which sonographic features raise suspicion of placenta accreta spectrum (PAS) at the mid-trimester scan?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-025",
+      "service_anchor_ids": [
+        266,
+        493,
+        115,
+        267,
+        490,
+        262
+      ],
+      "offline_anchor_ids": [
+        266,
+        493,
+        115,
+        267,
+        490,
+        262,
+        273
+      ],
+      "shared_anchor_ids": [
+        115,
+        262,
+        266,
+        267,
+        490,
+        493
+      ],
+      "service_count": 6,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "How is fetal growth restriction evaluated and reported at the mid-trimester scan?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "How is fetal growth restriction evaluated and reported at the mid-trimester scan?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-026",
+      "service_anchor_ids": [
+        10,
+        263,
+        542,
+        228,
+        14,
+        264
+      ],
+      "offline_anchor_ids": [
+        263,
+        542,
+        228,
+        264,
+        10,
+        14,
+        12
+      ],
+      "shared_anchor_ids": [
+        10,
+        14,
+        228,
+        263,
+        264,
+        542
+      ],
+      "service_count": 6,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "If anomalies are seen or suspected at the first-trimester scan, when should the patient be referred?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "If anomalies are seen or suspected at the first-trimester scan, when should the patient be referred?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-027",
+      "service_anchor_ids": [
+        267,
+        582,
+        403,
+        542,
+        365,
+        584
+      ],
+      "offline_anchor_ids": [
+        267,
+        582,
+        403,
+        542,
+        365,
+        589
+      ],
+      "shared_anchor_ids": [
+        267,
+        365,
+        403,
+        542,
+        582
+      ],
+      "service_count": 6,
+      "offline_unique_count": 6,
+      "service_coverage_status": {
+        "facets": [
+          "What is the significance of a single umbilical artery (SUA) at the first-trimester scan?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What is the significance of a single umbilical artery (SUA) at the first-trimester scan?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-028",
+      "service_anchor_ids": [
+        400,
+        301,
+        542,
+        397,
+        297,
+        543
+      ],
+      "offline_anchor_ids": [
+        542,
+        298,
+        546,
+        397,
+        400,
+        301
+      ],
+      "shared_anchor_ids": [
+        301,
+        397,
+        400,
+        542
+      ],
+      "service_count": 6,
+      "offline_unique_count": 6,
+      "service_coverage_status": {
+        "facets": [
+          "What is the role of color Doppler in early fetal cardiac assessment at 11+0–14+0 weeks?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What is the role of color Doppler in early fetal cardiac assessment at 11+0–14+0 weeks?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-029",
+      "service_anchor_ids": [
+        558,
+        405,
+        298,
+        586,
+        557,
+        404
+      ],
+      "offline_anchor_ids": [
+        298,
+        302,
+        558,
+        405,
+        586,
+        557,
+        404
+      ],
+      "shared_anchor_ids": [
+        298,
+        404,
+        405,
+        557,
+        558,
+        586
+      ],
+      "service_count": 6,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "How should an increased nuchal translucency measurement be interpreted?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "How should an increased nuchal translucency measurement be interpreted?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-030",
+      "service_anchor_ids": [
+        404,
+        587,
+        14,
+        558,
+        586
+      ],
+      "offline_anchor_ids": [
+        404,
+        587,
+        558,
+        586,
+        409,
+        14
+      ],
+      "shared_anchor_ids": [
+        14,
+        404,
+        558,
+        586,
+        587
+      ],
+      "service_count": 5,
+      "offline_unique_count": 6,
+      "service_coverage_status": {
+        "facets": [
+          "What is the role of the nasal bone in first-trimester screening?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What is the role of the nasal bone in first-trimester screening?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-031",
+      "service_anchor_ids": [
+        409,
+        120,
+        661,
+        15,
+        660
+      ],
+      "offline_anchor_ids": [
+        409,
+        120,
+        661,
+        267,
+        403,
+        404
+      ],
+      "shared_anchor_ids": [
+        120,
+        409,
+        661
+      ],
+      "service_count": 5,
+      "offline_unique_count": 6,
+      "service_coverage_status": {
+        "facets": [
+          "What is the role of ductus venosus (DV) flow assessment in the first trimester?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What is the role of ductus venosus (DV) flow assessment in the first trimester?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-032",
+      "service_anchor_ids": [
+        271,
+        400,
+        272,
+        401,
+        403,
+        397,
+        399
+      ],
+      "offline_anchor_ids": [
+        272,
+        397,
+        271,
+        400,
+        401,
+        403,
+        399
+      ],
+      "shared_anchor_ids": [
+        271,
+        272,
+        397,
+        399,
+        400,
+        401,
+        403
+      ],
+      "service_count": 7,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "What should be documented about the fetal bladder at 11+0–14+0 weeks?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What should be documented about the fetal bladder at 11+0–14+0 weeks?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-033",
+      "service_anchor_ids": [
+        267,
+        403,
+        224,
+        271,
+        272,
+        273,
+        398
+      ],
+      "offline_anchor_ids": [
+        267,
+        403,
+        224,
+        271,
+        272,
+        273,
+        398,
+        399
+      ],
+      "shared_anchor_ids": [
+        224,
+        267,
+        271,
+        272,
+        273,
+        398,
+        403
+      ],
+      "service_count": 7,
+      "offline_unique_count": 8,
+      "service_coverage_status": {
+        "facets": [
+          "What information does the umbilical cord insertion site provide at the first-trimester scan?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What information does the umbilical cord insertion site provide at the first-trimester scan?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L2-034",
+      "service_anchor_ids": [
+        274,
+        649,
+        619,
+        650,
+        651,
+        653,
+        273
+      ],
+      "offline_anchor_ids": [
+        274,
+        649,
+        619,
+        650,
+        651,
+        653,
+        273
+      ],
+      "shared_anchor_ids": [
+        273,
+        274,
+        619,
+        649,
+        650,
+        651,
+        653
+      ],
+      "service_count": 7,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "What should be done when a mid-trimester scan suggests placenta previa or a low-lying placenta?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What should be done when a mid-trimester scan suggests placenta previa or a low-lying placenta?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L3-027",
+      "service_anchor_ids": [
+        540,
+        302,
+        423,
+        688,
+        539,
+        298,
+        538
+      ],
+      "offline_anchor_ids": [
+        540,
+        686,
+        302,
+        423,
+        688,
+        539
+      ],
+      "shared_anchor_ids": [
+        302,
+        423,
+        539,
+        540,
+        688
+      ],
+      "service_count": 7,
+      "offline_unique_count": 6,
+      "service_coverage_status": {
+        "facets": [
+          "A fetal echogenic lung mass shows a systemic feeding artery from the descending aorta on Doppler. Does this confirm pulmonary sequestration?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "A fetal echogenic lung mass shows a systemic feeding artery from the descending aorta on Doppler. Does this confirm pulmonary sequestration?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L3-028",
+      "service_anchor_ids": [
+        512,
+        98,
+        272,
+        13,
+        93,
+        95
+      ],
+      "offline_anchor_ids": [
+        512,
+        13,
+        98,
+        272,
+        93,
+        95,
+        511
+      ],
+      "shared_anchor_ids": [
+        13,
+        93,
+        95,
+        98,
+        272,
+        512
+      ],
+      "service_count": 6,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "Which sonographic findings help distinguish open spina bifida from a skin-covered spinal defect?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "Which sonographic findings help distinguish open spina bifida from a skin-covered spinal defect?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L3-029",
+      "service_anchor_ids": [
+        511,
+        272,
+        95,
+        402,
+        512,
+        509,
+        510,
+        269
+      ],
+      "offline_anchor_ids": [
+        511,
+        272,
+        95,
+        402,
+        512,
+        509,
+        510,
+        269
+      ],
+      "shared_anchor_ids": [
+        95,
+        269,
+        272,
+        402,
+        509,
+        510,
+        511,
+        512
+      ],
+      "service_count": 8,
+      "offline_unique_count": 8,
+      "service_coverage_status": {
+        "facets": [
+          "At the mid-trimester scan the cerebellum appears abnormal and the cisterna magna is obliterated, but the spine looks normal. What should be done?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "At the mid-trimester scan the cerebellum appears abnormal and the cisterna magna is obliterated, but the spine looks normal. What should be done?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L3-030",
+      "service_anchor_ids": [
+        538,
+        296,
+        539,
+        545
+      ],
+      "offline_anchor_ids": [
+        538,
+        296,
+        539,
+        545
+      ],
+      "shared_anchor_ids": [
+        296,
+        538,
+        539,
+        545
+      ],
+      "service_count": 4,
+      "offline_unique_count": 4,
+      "service_coverage_status": {
+        "facets": [
+          "What is the role of the three-vessel-and-trachea view (3VTV) in detecting fetal cardiac anomalies?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What is the role of the three-vessel-and-trachea view (3VTV) in detecting fetal cardiac anomalies?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L3-031",
+      "service_anchor_ids": [
+        421,
+        536,
+        301,
+        45,
+        36,
+        422,
+        40
+      ],
+      "offline_anchor_ids": [
+        421,
+        536,
+        301,
+        45,
+        36
+      ],
+      "shared_anchor_ids": [
+        36,
+        45,
+        301,
+        421,
+        536
+      ],
+      "service_count": 7,
+      "offline_unique_count": 5,
+      "service_coverage_status": {
+        "facets": [
+          "What is the clinical significance of an abnormal fetal cardiac axis?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "What is the clinical significance of an abnormal fetal cardiac axis?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L3-032",
+      "service_anchor_ids": [
+        292,
+        542,
+        264,
+        405,
+        425,
+        273
+      ],
+      "offline_anchor_ids": [
+        292,
+        542,
+        264,
+        405,
+        425,
+        536,
+        263,
+        273
+      ],
+      "shared_anchor_ids": [
+        264,
+        273,
+        292,
+        405,
+        425,
+        542
+      ],
+      "service_count": 6,
+      "offline_unique_count": 8,
+      "service_coverage_status": {
+        "facets": [
+          "Which fetal heart rhythm disturbances at the mid-trimester scan require further assessment?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "Which fetal heart rhythm disturbances at the mid-trimester scan require further assessment?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L3-033",
+      "service_anchor_ids": [
+        515,
+        674,
+        582,
+        421,
+        180
+      ],
+      "offline_anchor_ids": [
+        674,
+        515,
+        582,
+        421,
+        180,
+        512,
+        513
+      ],
+      "shared_anchor_ids": [
+        180,
+        421,
+        515,
+        582,
+        674
+      ],
+      "service_count": 5,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "How should isolated mild fetal ventriculomegaly (atrial width 10–12 mm) be managed and counseled?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "How should isolated mild fetal ventriculomegaly (atrial width 10–12 mm) be managed and counseled?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L4-002",
+      "service_anchor_ids": [
+        397,
+        684,
+        620,
+        188,
+        372
+      ],
+      "offline_anchor_ids": [
+        397,
+        684,
+        620,
+        188,
+        372,
+        405,
+        408,
+        621
+      ],
+      "shared_anchor_ids": [
+        188,
+        372,
+        397,
+        620,
+        684
+      ],
+      "service_count": 5,
+      "offline_unique_count": 8,
+      "service_coverage_status": {
+        "facets": [
+          "A pregnant woman is considering purchasing an over-the-counter fetal heartbeat Doppler (doptone) for home use. How should she be counseled?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "A pregnant woman is considering purchasing an over-the-counter fetal heartbeat Doppler (doptone) for home use. How should she be counseled?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L4-003",
+      "service_anchor_ids": [
+        587,
+        684,
+        403,
+        548,
+        264,
+        299
+      ],
+      "offline_anchor_ids": [
+        587,
+        684,
+        403,
+        548,
+        264,
+        299,
+        492
+      ],
+      "shared_anchor_ids": [
+        264,
+        299,
+        403,
+        548,
+        587,
+        684
+      ],
+      "service_count": 6,
+      "offline_unique_count": 7,
+      "service_coverage_status": {
+        "facets": [
+          "A patient says '3D/4D ultrasound is harmless because it uses no radiation'. How should this be corrected?"
+        ],
+        "uncovered_facets": [],
+        "missing_roles": [],
+        "incomplete_reasons": [],
+        "comparison_missing": []
+      },
+      "trace": [
+        {
+          "stage": "query_recall",
+          "query": "A patient says '3D/4D ultrasound is harmless because it uses no radiation'. How should this be corrected?",
+          "channels": {
+            "bm25": 8,
+            "vector": 8
+          },
+          "channel_presence": {
+            "bm25": true,
+            "vector": true,
+            "graph": false
+          },
+          "candidate_count": 8,
+          "base_fusion_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        },
+        {
+          "stage": "query_rrf",
+          "query_count": 1,
+          "candidate_count": 8,
+          "fusion_policy": "bm25_vector_rrf",
+          "rrf_k": 60
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "This is not the full multi-facet online path and does not evaluate answer quality or semantic support.",
+    "Offline comparator uses different fragmentation and role selection."
+  ]
+}

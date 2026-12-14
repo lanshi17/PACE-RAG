@@ -1,0 +1,76 @@
+{
+  "artifact": "pace-current-experiment-audit",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "index": "/data/yangzs/Projects/01_Platform/06_PACE_RAG/docs/2026-12-02/pace-current-experiment-index-v140.json",
+  "index_sha256": "018c156ba7f2fe31e2b59ed8c3f0ec98544826c161fd0b3858106c53fddd25f5",
+  "missing": [],
+  "drift": [],
+  "validation": {
+    "present": true,
+    "path": "docs/2026-12-02/pace-current-experiment-index-v140-validation.json",
+    "status": "passed_local_offline",
+    "index_sha256": "018c156ba7f2fe31e2b59ed8c3f0ec98544826c161fd0b3858106c53fddd25f5",
+    "index_sha256_matches": true,
+    "missing": [],
+    "drift": [],
+    "blind_review_drift": [],
+    "indexed_items": 87,
+    "hash_bound_items": 84,
+    "review_slots": 648,
+    "completed_reviews": 0,
+    "unbound_items": [
+      "current_experiment_audit",
+      "current_state",
+      "goal_audit_validation"
+    ],
+    "semantic_promotion_gate": "blocked_until_external_or_authorized_manual_review",
+    "blind_unblind_fail_closed": true,
+    "supplement_version": "v95"
+  },
+  "binding_errors": [],
+  "goal_audit_evidence": {
+    "ok": true,
+    "missing": [],
+    "drift": [],
+    "errors": []
+  },
+  "provenance": {
+    "ok": true,
+    "missing": [],
+    "drift": [],
+    "errors": []
+  },
+  "review_gate": {
+    "packet_pending": true,
+    "slots": 648,
+    "completed": 0,
+    "blind_unblind_fail_closed": true,
+    "promotion_gate": "blocked_until_external_or_authorized_manual_review",
+    "blocked": true
+  },
+  "state": {
+    "present": true,
+    "path": "docs/2026-12-02/pace-current-experiment-state.md",
+    "references_index": true,
+    "references_goal_audit": true
+  },
+  "checks": {
+    "indexed_items_matches": true,
+    "hash_bound_items_matches": true,
+    "declared_items": 87,
+    "declared_hashes": 84,
+    "hashes_match": true,
+    "validation_ok": true,
+    "binding_consistency_ok": true,
+    "goal_audit_evidence_ok": true,
+    "provenance_ok": true,
+    "review_gate_ok": true,
+    "state_references_ok": true,
+    "production_ready_false": true
+  },
+  "limitations": [
+    "Read-only repository consistency audit; it does not establish semantic evidence quality.",
+    "A passing audit does not authorize candidate promotion or production release."
+  ]
+}

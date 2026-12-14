@@ -1,0 +1,131 @@
+{
+  "artifact": "pace_live01_core01_review_evidence",
+  "reviewed_at": "2026-10-29T10:49:34.275644+08:00",
+  "verdicts": {
+    "PACE-LIVE-01.success_metering": "not_passed",
+    "PACE-LIVE-01.failure_handling": "passed",
+    "PACE-CORE-01.offline_integration": "passed",
+    "PACE-CORE-01.selection_contract": "partially_passed"
+  },
+  "code_sha256": {
+    "benchmark/pace_research/run_three_arm_smoke.py": "fc2e4990a569bfc90df4d94f400781e3fb5dc8947f620a76ad43ae0f05b5d892",
+    "benchmark/pace_research/three_arm_runtime.py": "83206db7f3c52dfcee1b2cf43c33b829c515e41f6d9663eaa39fc324f2dc33c1",
+    "benchmark/pace_research/arm_contexts.py": "73d1d6fe65db3375fcdc691c957becb33d4b4feb5052460f38be9ae62b69df61",
+    "benchmark/pace_research/arm_selection.py": "d8116898f4d1436db0dc55efbbfdb72eb3feb54f6af8af45a671f124e17021e5",
+    "benchmark/pace_research/pool_inputs.py": "9793bc75fab062f0fb7906ddd250a4bf2eac13556f5979fd5af258d7ea5f0cd2",
+    "benchmark/pace_research/vector_policy.py": "58cfb2f22565f89631bafc0514f6b7ebc2c7bbc9242a3a0269aebd430f2b6787",
+    "benchmark/pace_research/s_variants.py": "1c13c2b415a85cda31f72949616bcb8e9ec4257628c1c9dca6e3f3d9a18e4c84",
+    "benchmark/pace_research/evidence_budget.py": "b1473c9b74fa93aa9d63aecaf69bf3d9725df409c6f239c7476c7c51dbc299cd",
+    "benchmark/pace_research/official_pricing.py": "8732599fd8d44289440eeff1a37abc815818b7b6c4a544efc2a5b7fda0454edd",
+    "benchmark/pace_research/budget_ledger.py": "f8655f9872ad956ea208fe2cf0dfa8f4ed23037858e4221417a51ac38389aed7",
+    "benchmark/pace_research/llm_client.py": "999894b76d1a2ecf793331fef558c8c4e829df7d75a218f0bb7135d74480dd77",
+    "benchmark/baseline/prenatal_rag_client/generator.py": "3660bc9e19cf6c9f629e08700020fa842ccb6428cb72ddc0aa5e32b0ce26abfd",
+    "benchmark/baseline/prenatal_rag_client/prompting.py": "9e624bc12251c93107c64b69b2b74ea8397ee44a660a12daf49d642ebf658e77",
+    "benchmark/baseline/prenatal_rag_client/evaluate.py": "9e67d8658276aebd5fa441dbfe2d80f85e8ef14736b1711c2806f8f8ba0ef98f",
+    "benchmark/qa/judge.py": "309c57c8e7778ffe6fad9a83db0676c2ec5a98371c3fc2e56e38ca764bd0d65e",
+    "benchmark/qa/scoring.py": "e89d573c0dc0faa1c7a1e0a6dae70647e027a6b26aa516da7c2b21d3c5db889d",
+    "benchmark/common/endpoints.py": "d7d139b945b49e602a68ca7c40d2975ed613a5651c87bdce53d3a72fa8e304e7",
+    "benchmark/pace_research/acceptance.py": "5757854e9acae8dbcede66d3f5449d068608e426de8251deb09e7068c5530630",
+    "prenatal_rag/evidence/joint_selection.py": "0fc2263cfec42b19178e06babe05bbb1288d8583570a8989747108626272bb37",
+    "benchmark/pace_research/pace_offline.py": "88e7166db2a8c2007df53caddc1ebb16f7217cb4b6887c3c02c6d9a518376e81",
+    "tests/test_pace_joint_selection.py": "3a28258baccdf1fda8b983dad2549f859107b4a18bf843b89fe90a3b79fb0b99",
+    "tests/test_pace_offline_adapter.py": "9d8bd29597ddb71ef3788a6d8f143c93944da08b14dae76887f1d1dcf638b9e9"
+  },
+  "counterexamples": [
+    {
+      "case": "group_collision",
+      "selected_ids": [
+        "g1-a",
+        "g1-b"
+      ],
+      "expected_group_sides": [
+        [
+          "g1",
+          "A"
+        ],
+        [
+          "g1",
+          "B"
+        ],
+        [
+          "g2",
+          "A"
+        ],
+        [
+          "g2",
+          "B"
+        ]
+      ],
+      "selected_group_sides": [
+        [
+          "g1",
+          "A"
+        ],
+        [
+          "g1",
+          "B"
+        ]
+      ],
+      "reported_comparison": {
+        "requested": true,
+        "required_sides": [
+          "A",
+          "B"
+        ],
+        "preserved_sides": [
+          "A",
+          "B"
+        ],
+        "missing_sides": [],
+        "complete": true
+      }
+    },
+    {
+      "case": "missing_comparison_metadata",
+      "reported_comparison": {
+        "requested": true,
+        "required_sides": [],
+        "preserved_sides": [],
+        "missing_sides": [],
+        "complete": true
+      },
+      "incomplete_reasons": []
+    },
+    {
+      "case": "objective_mismatch",
+      "selected_ids": [
+        "a",
+        "b"
+      ],
+      "source_diversity_weight": 10,
+      "marginals_after_a": {
+        "b": {
+          "reported_marginal": 1.4,
+          "objective_delta": 1.4
+        },
+        "c": {
+          "reported_marginal": 1.1,
+          "objective_delta": 11.1
+        }
+      },
+      "selected_objective": 19.4,
+      "alternative_a_c_objective": 29.1
+    }
+  ],
+  "reviewer_tests": {
+    "command": "NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest tests/test_pace_joint_selection.py tests/test_pace_offline_adapter.py tests/test_prenatal_evidence.py tests/test_prenatal_supersession.py -o addopts='' -q -p no:cacheprovider",
+    "exit_code": 0,
+    "result": "62 passed in 2.10s"
+  },
+  "external_model_requests_by_reviewer": 0,
+  "new_paid_batch_released": false,
+  "next_task": "PACE-CORE-02",
+  "optional_full_offline_replay": {
+    "status": "stopped_before_completion",
+    "exit_code": 130,
+    "stopped_by": "reviewer",
+    "phase": "load_pool_inputs -> build_anchor_vectors -> verify_mapping -> SequenceMatcher",
+    "result_used_for_acceptance": false,
+    "temporary_directory_cleaned": true
+  }
+}

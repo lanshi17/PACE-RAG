@@ -1,0 +1,105 @@
+{
+  "artifact": "pace-claim-guard-polarity-challenge",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "design": "Four synthetic explicit polarity reversals paired with three matched/unrelated-negation controls; same numeric span and action, no medical gold or model calls.",
+  "summary": {
+    "n_cases": 9,
+    "n_polarity_challenges": 4,
+    "n_polarity_challenges_flagged": 4,
+    "n_control_cases": 5,
+    "n_control_false_positives": 0,
+    "all_expected_outcomes": true
+  },
+  "rows": [
+    {
+      "id": "measure_positive_to_negative",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "measure_negative_to_positive",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "recommendation_positive_to_negative",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "chinese_positive_to_negative",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "matched_positive_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "matched_negative_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "unrelated_negation_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "same_sentence_different_subject_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "not_only_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    }
+  ],
+  "input_sha256": {
+    "prenatal_rag/postcheck/claim_guard.py": "45562fef79f318635935ae1bdcb88daacdd7e1e4557d22599a4a350a3e35f5da"
+  },
+  "limitations": [
+    "Synthetic challenge only; this does not establish semantic entailment, clinical correctness, or real-world false-positive rates.",
+    "The cue is deliberately narrow and does not detect arbitrary paraphrased contradictions.",
+    "A polarity flag means review required, not that a claim is medically false."
+  ]
+}

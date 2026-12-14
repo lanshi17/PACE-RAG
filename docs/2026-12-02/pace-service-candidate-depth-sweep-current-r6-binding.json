@@ -1,0 +1,80 @@
+{
+  "artifact": "pace-service-candidate-depth-sweep-current-r6-binding",
+  "status": "recorded_local_offline_exploration",
+  "external_requests": 0,
+  "source_result": "docs/2026-12-02/pace-service-candidate-depth-sweep-current-r6.json",
+  "source_result_sha256": "d35193e45b7664610b41f2d19a4cfb289d40cd19f2acc29488a77158e6d2982d",
+  "r6_manifest": "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json",
+  "r6_manifest_sha256": "1d55f935aac7879622848855aa8d871bccd039a8a105ae7d17b1ac42f25cb616",
+  "r6_supplement": "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v14.json",
+  "r6_supplement_sha256": "17bdd23bfb6ac98e192e601875d85d16dcf1fbcc6d9352f497c7b37f414a606f",
+  "code_sha256": {
+    "benchmark/pace_research/service_candidate_depth_sweep.py": "84e0e875f12a6f9bb52cea7c2dd830e089792ab2288ce051e327ec0211a1df54",
+    "prenatal_rag/service/search.py": "7ddefd98d285e04e7f615b37fc5f2eac37ace2f10b496f9f1e2f289535750e27",
+    "prenatal_rag/service/candidates.py": "ae181aa2d1d23f5dced8c1beb9913b55aa14569e62d967222f22a6e5d298f9c9",
+    "prenatal_rag/retrieval/pipeline.py": "beb76794d8497abdbce8a8a48079f37d03352add2a42635a5307e76252bdbcaa",
+    "prenatal_rag/retrieval/rrf.py": "3fae43afcbaab219907dcbec159629047bb382584710f25f1e134bc106a1ed94",
+    "prenatal_rag/retrieval/vectors.py": "d60c911761a71f1fff02ef4774dff9e364d7c17680ca231fad39f0284be393d2"
+  },
+  "depths": [
+    8,
+    16,
+    32
+  ],
+  "rrf_k": 60,
+  "summary": {
+    "8": {
+      "mean_macro_claim_overlap": 0.8764,
+      "mean_gold_source_recall": 0.94,
+      "mean_anchor_count": 6.52,
+      "vs_top8_claim_overlap": null
+    },
+    "16": {
+      "mean_macro_claim_overlap": 0.8799,
+      "mean_gold_source_recall": 0.95,
+      "mean_anchor_count": 6.74,
+      "vs_top8_claim_overlap": {
+        "mean_delta": 0.0035,
+        "wins_ties_losses": [
+          14,
+          24,
+          12
+        ],
+        "paired_bootstrap_95_ci": [
+          -0.0073,
+          0.0149
+        ],
+        "superiority_supported": false
+      }
+    },
+    "32": {
+      "mean_macro_claim_overlap": 0.8652,
+      "mean_gold_source_recall": 0.94,
+      "mean_anchor_count": 6.82,
+      "vs_top8_claim_overlap": {
+        "mean_delta": -0.0111,
+        "wins_ties_losses": [
+          16,
+          19,
+          15
+        ],
+        "paired_bootstrap_95_ci": [
+          -0.0325,
+          0.0082
+        ],
+        "superiority_supported": false
+      }
+    }
+  },
+  "decision": {
+    "default_candidate_limit": 8,
+    "promote_candidate_limit": false,
+    "reason": "Depth 16 proxy CI crosses zero; depth 32 proxy mean decreases. No production default changed."
+  },
+  "limitations": [
+    "Development-set gold-aware diagnostic; no holdout generalization.",
+    "Lexical coverage and source recall are proxies, not answer quality or safety.",
+    "Facet expansion is disabled; each depth uses the whole-question cached vector.",
+    "This binding records a development-set gold-aware retrieval proxy only; it does not establish semantic answer quality, safety, holdout generalization or clinical superiority."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "artifact": "formal-gpt5-route-recovery-and-launch",
+  "status": "formal_execution_running",
+  "probe_model": "gpt-5",
+  "request_interval_seconds": 600.0,
+  "previous_request_result": "docs/2026-11-23/gpt5-route-probe-and-launch-20261123.json",
+  "previous_result_mtime_utc": "2026-11-23T02:24:44.962042+00:00",
+  "route": "https://linxi.chat/v1",
+  "formal_run_dir": "benchmark/results/pace_research/paired_framework/20261123-v22-formal-preflight",
+  "formal_run_scope": "full_50",
+  "formal_request_count_upper_bound": 206,
+  "started_at_utc": "2026-11-23T02:37:19.857686+00:00",
+  "request_id": "e4350b90-18d9-4b84-b885-bff7ad3c10d7",
+  "response_model": "gpt-5",
+  "finish_reason": "completed",
+  "usage": {
+    "prompt_tokens": 18,
+    "completion_tokens": 19,
+    "total_tokens": 37,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 0
+  },
+  "probe_text": "OK",
+  "probe_completed_at_utc": "2026-11-23T02:37:28.521416+00:00",
+  "formal_execution_started_at_utc": "2026-11-23T02:47:28.621784+00:00",
+  "formal_execution_error": "RuntimeError: asyncio.run() cannot be called from a running event loop",
+  "formal_execution_finished_at_utc": "2026-11-23T02:47:28.653258+00:00",
+  "launcher_attempt_error": "The first automation wrapper failed locally with asyncio.run() inside an active event loop before sending any formal request.",
+  "formal_execution_recovery": {
+    "status": "running",
+    "launch_method": "direct frozen paired-run CLI",
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261123-v22-formal-preflight",
+    "started_at_local": "2026-11-23 10:53 CST",
+    "first_formal_generation": {
+      "question_id": "PU-L1-001",
+      "system": "PACE",
+      "status": "completed",
+      "http_status": 200,
+      "request_id": "984399e7-fff8-454d-8ef4-08dbd658ce7a",
+      "request_model": "gpt-4.1-mini",
+      "response_model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 9875,
+        "completion_tokens": 213,
+        "total_tokens": 10088
+      },
+      "official_price_cost_usd": 0.0042908
+    },
+    "requests_completed": 3,
+    "requests_planned_max": 206,
+    "request_interval_seconds": 600,
+    "generation_answers_completed": 18,
+    "answer_judges_completed": 0,
+    "l4_safety_judges_completed": 0,
+    "official_price_cost_usd_so_far": 0.0778208,
+    "last_update_local": "2026-11-23 13:43 CST",
+    "external_requests_completed": 18
+  }
+}

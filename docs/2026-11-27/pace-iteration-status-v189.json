@@ -1,0 +1,48 @@
+{
+  "artifact": "pace-iteration-status-v189",
+  "date": "2026-11-27",
+  "goal_status": "active",
+  "supersedes": "docs/2026-11-26/pace-iteration-status-v188.json",
+  "changes": [
+    "v32 ledger labels follow the actual grouped evidence ordering, including interleaved fragments",
+    "v32 no longer inherits historical question-specific routing that injected CRL=42 mm into other scenarios",
+    "v32 preflight fingerprints the obligation ledger source and verifies it before execution",
+    "offline alternate Judge audit separates truncated/malformed JSON and quote-substring errors; failed rows remain unscored"
+  ],
+  "current_preflight": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261127-v32-obligation-rrf8-preflight-r2",
+    "status": "passed",
+    "retrieval_input": "benchmark/results/pace_research/context_candidates/20261125-bm25-vector-rrf-top8-context-v1.json",
+    "retrieval": "BM25 + vector RRF, k=60, top-8 per channel",
+    "questions": 50,
+    "generation_requests": 100,
+    "answer_judge_requests": 100,
+    "safety_judge_requests": 6,
+    "external_requests": 0,
+    "all_contexts_within_8192_tokens": true,
+    "all_generation_prompts_exclude_gold": true,
+    "reserved_official_price_cost_upper_bound_usd": 10.254506,
+    "request_interval_seconds": 1800
+  },
+  "superseded_preflights": [
+    "benchmark/results/pace_research/paired_framework/20261126-v32-obligation-ledger-preflight",
+    "benchmark/results/pace_research/paired_framework/20261127-v32-obligation-rrf8-preflight"
+  ],
+  "validation": {
+    "targeted_tests": "152 passed",
+    "ruff": "passed for current candidate and audit files",
+    "pyright": "0 errors, 0 warnings for current candidate and audit files"
+  },
+  "alternate_gpt6_luna_diagnostic": {
+    "process_pid": 3248740,
+    "status": "running at time of inspection",
+    "requests_observed": 12,
+    "scored": 8,
+    "contract_errors": 4,
+    "request_errors": 0,
+    "error_breakdown": {"truncated_or_malformed_json": 2, "quote_substring_contract": 2},
+    "audit": "docs/2026-11-27/gpt6-luna-contract-audit.json",
+    "scope": "diagnostic only; GPT-5 formal results remain separate"
+  },
+  "promotion": {"status": "not_claimed", "reason": "v32 has not been regenerated and evaluated in a complete paired answer and safety run"}
+}

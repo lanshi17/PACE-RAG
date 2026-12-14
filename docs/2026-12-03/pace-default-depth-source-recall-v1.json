@@ -1,0 +1,22 @@
+{
+  "artifact": "pace-default-depth-source-recall-v1",
+  "status": "completed_local_offline_descriptive",
+  "external_requests": 0,
+  "candidate_limit": 8,
+  "rrf_k": 60,
+  "question_count": 50,
+  "mean_exact_source_recall": 0.94,
+  "qa_generation_evaluated": false,
+  "reme_context_evaluated": false,
+  "cross_framework_superiority_supported": false,
+  "production_promotion": false,
+  "source": {
+    "path": "docs/2026-12-02/pace-service-candidate-depth-sweep-current-r6.json",
+    "sha256": "d35193e45b7664610b41f2d19a4cfb289d40cd19f2acc29488a77158e6d2982d"
+  },
+  "limitations": [
+    "Post-hoc development-set diagnostic using whole-question retrieval; no independent holdout.",
+    "Source ID overlap does not establish semantic support, answer quality, or safety.",
+    "No matched cross-framework or ReMe QA comparison was executed."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "artifact": "pace-explicit-default-qa-wrapper",
+  "status": "completed_local_validation",
+  "external_requests": 0,
+  "change": "Replace the run_qa alias with an explicit async wrapper that dispatches to run_qa_with_reme, preserving a clear public function name while keeping real ReMe mandatory.",
+  "validation": {
+    "tests_passed": 22,
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "Wrapper does not remove the existing breaking change from the old synchronous run_qa signature."
+  ]
+}

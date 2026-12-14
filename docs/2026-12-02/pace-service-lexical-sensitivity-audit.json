@@ -1,0 +1,3470 @@
+{
+  "artifact": "pace-service-lexical-sensitivity-audit",
+  "status": "completed_local_offline_audit",
+  "external_requests": 0,
+  "input_sha256": {
+    "docs/2026-12-02/pace-vector-channel-paired-replay.json": "bf713adb3171e53bdbeaf90afa67738429f44d45043f98e0a335fe85fe98170f",
+    "benchmark/results/pace_research/paired_framework/20261127-v32-obligation-rrf8-preflight-r2/cases.jsonl": "d03e0535fa3fa35cefc7cdcc23e5589d31eacebf4e211786bc78c1d732109702",
+    "/data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/qa/dataset/unified_62_seed42.json": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "/data/yangzs/Projects/01_Platform/06_PACE_RAG/tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store/evidence.sqlite3": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736",
+    "/data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/pace_research/service_lexical_audit.py": "b325a4fbc4b8c9f379b3069e96d03c7ac75e44b1835507aeda59155c903b9b9d",
+    "benchmark/pace_research/lexical_metric_audit.py": "8c261b6900d65bb997373bced53ed4b70709a6f4efd128422d9ab9bed10a9c8b",
+    "benchmark/pace_research/gold_facet_evidence_coverage.py": "9857dbf0bd6b9249fc315c001de909d2ff27c2e1545c3aefd758882a084d64ef"
+  },
+  "summary": {
+    "questions": 50,
+    "claims": 180,
+    "claim_weighted_means": {
+      "legacy_substring_union": 0.8749,
+      "exact_token_union": 0.8407,
+      "best_single_anchor_exact": 0.7558
+    },
+    "claims_with_substring_only_terms": 32,
+    "claims_with_distributed_terms": 79,
+    "high_union_low_single": 2
+  },
+  "rows": [
+    {
+      "question_id": "PU-L1-001",
+      "claim": "CRL should be 45–84 mm",
+      "anchor_ids": [
+        407,
+        579,
+        558,
+        512,
+        398,
+        399
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-001",
+      "claim": "Corresponds to 11+0 to 13+6 weeks of gestation",
+      "anchor_ids": [
+        407,
+        579,
+        558,
+        512,
+        398,
+        399
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.8,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "corresponds"
+      ]
+    },
+    {
+      "question_id": "PU-L1-001",
+      "claim": "The fetus should be in a neutral position",
+      "anchor_ids": [
+        407,
+        579,
+        558,
+        512,
+        398,
+        399
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-001",
+      "claim": "Measure in the median sagittal plane",
+      "anchor_ids": [
+        407,
+        579,
+        558,
+        512,
+        398,
+        399
+      ],
+      "legacy_substring_union": 0.75,
+      "exact_token_union": 0.75,
+      "best_single_anchor_exact": 0.75,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-002",
+      "claim": "Assess cardiac position and cardiac axis",
+      "anchor_ids": [
+        536,
+        292,
+        273,
+        402,
+        534,
+        294,
+        535
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-002",
+      "claim": "Assess size and approximate symmetry of the four chambers",
+      "anchor_ids": [
+        536,
+        292,
+        273,
+        402,
+        534,
+        294,
+        535
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 0.8333,
+      "best_single_anchor_exact": 0.6667,
+      "substring_only_terms": [
+        "approximate"
+      ],
+      "terms_distributed_across_anchors": [
+        "symmetry"
+      ]
+    },
+    {
+      "question_id": "PU-L1-002",
+      "claim": "Assess the cardiac crux and interventricular septum",
+      "anchor_ids": [
+        536,
+        292,
+        273,
+        402,
+        534,
+        294,
+        535
+      ],
+      "legacy_substring_union": 0.8,
+      "exact_token_union": 0.8,
+      "best_single_anchor_exact": 0.8,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-002",
+      "claim": "Assess the atrioventricular valves and their normal offset",
+      "anchor_ids": [
+        536,
+        292,
+        273,
+        402,
+        534,
+        294,
+        535
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.8,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "offset"
+      ]
+    },
+    {
+      "question_id": "PU-L1-002",
+      "claim": "State that outflow-tract and three-vessel views are needed for complete cardiac screening",
+      "anchor_ids": [
+        536,
+        292,
+        273,
+        402,
+        534,
+        294,
+        535
+      ],
+      "legacy_substring_union": 0.625,
+      "exact_token_union": 0.625,
+      "best_single_anchor_exact": 0.5,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "screening"
+      ]
+    },
+    {
+      "question_id": "PU-L1-003",
+      "claim": "The calvarium is intact and oval",
+      "anchor_ids": [
+        402,
+        586,
+        511,
+        95,
+        269,
+        509,
+        510,
+        90
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 0.6667,
+      "best_single_anchor_exact": 0.3333,
+      "substring_only_terms": [
+        "oval"
+      ],
+      "terms_distributed_across_anchors": [
+        "calvarium"
+      ]
+    },
+    {
+      "question_id": "PU-L1-003",
+      "claim": "The cerebral midline/falx is centrally positioned",
+      "anchor_ids": [
+        402,
+        586,
+        511,
+        95,
+        269,
+        509,
+        510,
+        90
+      ],
+      "legacy_substring_union": 0.8,
+      "exact_token_union": 0.8,
+      "best_single_anchor_exact": 0.6,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "centrally"
+      ]
+    },
+    {
+      "question_id": "PU-L1-003",
+      "claim": "Measure the atrium of the lateral ventricle; normal width is <10 mm",
+      "anchor_ids": [
+        402,
+        586,
+        511,
+        95,
+        269,
+        509,
+        510,
+        90
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 0.875,
+      "best_single_anchor_exact": 0.75,
+      "substring_only_terms": [
+        "measure"
+      ],
+      "terms_distributed_across_anchors": [
+        "width"
+      ]
+    },
+    {
+      "question_id": "PU-L1-003",
+      "claim": "The choroid plexus is seen in the atrium/occipital horn",
+      "anchor_ids": [
+        402,
+        586,
+        511,
+        95,
+        269,
+        509,
+        510,
+        90
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-003",
+      "claim": "The thalami are landmarks of the transthalamic, not transventricular, plane",
+      "anchor_ids": [
+        402,
+        586,
+        511,
+        95,
+        269,
+        509,
+        510,
+        90
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-004",
+      "claim": "BPD, HC, AC and FL can be measured routinely",
+      "anchor_ids": [
+        264,
+        398,
+        491,
+        266,
+        490,
+        489,
+        263
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-004",
+      "claim": "An image should be documented for each measurement",
+      "anchor_ids": [
+        264,
+        398,
+        491,
+        266,
+        490,
+        489,
+        263
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-004",
+      "claim": "HC alone or HC plus FL may be used for dating after 14 weeks",
+      "anchor_ids": [
+        264,
+        398,
+        491,
+        266,
+        490,
+        489,
+        263
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-005",
+      "claim": "BPD is measured at the level of the thalami",
+      "anchor_ids": [
+        265,
+        398,
+        659,
+        512,
+        399,
+        264,
+        511
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-005",
+      "claim": "The midline is interrupted anteriorly only by the cavum septi pellucidi",
+      "anchor_ids": [
+        265,
+        398,
+        659,
+        512,
+        399,
+        264,
+        511
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-005",
+      "claim": "The cerebellum should not be visible",
+      "anchor_ids": [
+        265,
+        398,
+        659,
+        512,
+        399,
+        264,
+        511
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-005",
+      "claim": "Outer-to-outer placement is preferable",
+      "anchor_ids": [
+        265,
+        398,
+        659,
+        512,
+        399,
+        264,
+        511
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-005",
+      "claim": "Use the same technique as the reference chart",
+      "anchor_ids": [
+        265,
+        398,
+        659,
+        512,
+        399,
+        264,
+        511
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.8,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "use"
+      ]
+    },
+    {
+      "question_id": "PU-L1-006",
+      "claim": "The section should be as circular as possible",
+      "anchor_ids": [
+        511,
+        265,
+        398,
+        490,
+        660,
+        266,
+        512
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-006",
+      "claim": "The spine should preferably be at 3 or 9 o'clock",
+      "anchor_ids": [
+        511,
+        265,
+        398,
+        490,
+        660,
+        266,
+        512
+      ],
+      "legacy_substring_union": 0.6667,
+      "exact_token_union": 0.6667,
+      "best_single_anchor_exact": 0.6667,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-006",
+      "claim": "The umbilical vein is at the portal sinus and the stomach is visible",
+      "anchor_ids": [
+        511,
+        265,
+        398,
+        490,
+        660,
+        266,
+        512
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-006",
+      "claim": "The kidneys should not be visible",
+      "anchor_ids": [
+        511,
+        265,
+        398,
+        490,
+        660,
+        266,
+        512
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-006",
+      "claim": "AC can be measured with an ellipse or calculated from APAD and TAD",
+      "anchor_ids": [
+        511,
+        265,
+        398,
+        490,
+        660,
+        266,
+        512
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-007",
+      "claim": "Measure the longest axis of the ossified diaphysis",
+      "anchor_ids": [
+        266,
+        398,
+        490,
+        659,
+        265,
+        264,
+        273
+      ],
+      "legacy_substring_union": 0.8,
+      "exact_token_union": 0.8,
+      "best_single_anchor_exact": 0.8,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-007",
+      "claim": "Place calipers at the ends of the ossified diaphysis",
+      "anchor_ids": [
+        266,
+        398,
+        490,
+        659,
+        265,
+        264,
+        273
+      ],
+      "legacy_substring_union": 0.8,
+      "exact_token_union": 0.8,
+      "best_single_anchor_exact": 0.6,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "place"
+      ]
+    },
+    {
+      "question_id": "PU-L1-007",
+      "claim": "Exclude the distal femoral epiphysis and spur artifacts",
+      "anchor_ids": [
+        266,
+        398,
+        490,
+        659,
+        265,
+        264,
+        273
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-007",
+      "claim": "Use the same technique as the reference chart",
+      "anchor_ids": [
+        266,
+        398,
+        490,
+        659,
+        265,
+        264,
+        273
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-008",
+      "claim": "HC alone or HC plus FL may be used after 14 weeks",
+      "anchor_ids": [
+        69,
+        398,
+        264,
+        489,
+        15,
+        266,
+        265
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-008",
+      "claim": "HC/FL are among the most accurate predictors at this stage",
+      "anchor_ids": [
+        69,
+        398,
+        264,
+        489,
+        15,
+        266,
+        265
+      ],
+      "legacy_substring_union": 0.7143,
+      "exact_token_union": 0.7143,
+      "best_single_anchor_exact": 0.5714,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "stage"
+      ]
+    },
+    {
+      "question_id": "PU-L1-008",
+      "claim": "Do not reset the due date with later scans once established",
+      "anchor_ids": [
+        69,
+        398,
+        264,
+        489,
+        15,
+        266,
+        265
+      ],
+      "legacy_substring_union": 0.7143,
+      "exact_token_union": 0.7143,
+      "best_single_anchor_exact": 0.5714,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "later"
+      ]
+    },
+    {
+      "question_id": "PU-L1-009",
+      "claim": "The scan is performed between about 18 and 24 weeks",
+      "anchor_ids": [
+        405,
+        263,
+        647,
+        579,
+        262,
+        273,
+        264
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-009",
+      "claim": "Timing can be adjusted for technical and legal considerations",
+      "anchor_ids": [
+        405,
+        263,
+        647,
+        579,
+        262,
+        273,
+        264
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.6,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "legal",
+        "timing"
+      ]
+    },
+    {
+      "question_id": "PU-L1-009",
+      "claim": "A normal first-trimester scan does not remove the need for the mid-trimester scan",
+      "anchor_ids": [
+        405,
+        263,
+        647,
+        579,
+        262,
+        273,
+        264
+      ],
+      "legacy_substring_union": 0.6667,
+      "exact_token_union": 0.5,
+      "best_single_anchor_exact": 0.5,
+      "substring_only_terms": [
+        "need"
+      ],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-010",
+      "claim": "Includes cardiac activity, fetal number, gestational age and fetal size",
+      "anchor_ids": [
+        646,
+        494,
+        273,
+        399,
+        262,
+        264,
+        263
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-010",
+      "claim": "Includes basic fetal anatomy, placental appearance/location and amniotic fluid",
+      "anchor_ids": [
+        646,
+        494,
+        273,
+        399,
+        262,
+        264,
+        263
+      ],
+      "legacy_substring_union": 0.8889,
+      "exact_token_union": 0.8889,
+      "best_single_anchor_exact": 0.8889,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-010",
+      "claim": "Uterine/adnexal anatomy and gender determination are not routine components",
+      "anchor_ids": [
+        646,
+        494,
+        273,
+        399,
+        262,
+        264,
+        263
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.5714,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "adnexal",
+        "components",
+        "gender"
+      ]
+    },
+    {
+      "question_id": "PU-L1-011",
+      "claim": "Includes the four-chamber view and outflow-tract views",
+      "anchor_ids": [
+        422,
+        294,
+        534,
+        538,
+        542,
+        535,
+        291
+      ],
+      "legacy_substring_union": 0.6,
+      "exact_token_union": 0.6,
+      "best_single_anchor_exact": 0.6,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-011",
+      "claim": "Includes the three-vessel view",
+      "anchor_ids": [
+        422,
+        294,
+        534,
+        538,
+        542,
+        535,
+        291
+      ],
+      "legacy_substring_union": 0.6667,
+      "exact_token_union": 0.6667,
+      "best_single_anchor_exact": 0.6667,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-011",
+      "claim": "The 3VTV improves detection of outflow, arch and vein anomalies",
+      "anchor_ids": [
+        422,
+        294,
+        534,
+        538,
+        542,
+        535,
+        291
+      ],
+      "legacy_substring_union": 0.8571,
+      "exact_token_union": 0.7143,
+      "best_single_anchor_exact": 0.5714,
+      "substring_only_terms": [
+        "vein"
+      ],
+      "terms_distributed_across_anchors": [
+        "improves"
+      ]
+    },
+    {
+      "question_id": "PU-L1-011",
+      "claim": "The four-chamber view alone does not exclude congenital heart disease",
+      "anchor_ids": [
+        422,
+        294,
+        534,
+        538,
+        542,
+        535,
+        291
+      ],
+      "legacy_substring_union": 0.8571,
+      "exact_token_union": 0.8571,
+      "best_single_anchor_exact": 0.8571,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-012",
+      "claim": "Shows pulmonary artery, ascending aorta and right superior vena cava",
+      "anchor_ids": [
+        541,
+        296,
+        534,
+        423,
+        539,
+        268,
+        294
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-012",
+      "claim": "The pulmonary artery is the largest and most anterior",
+      "anchor_ids": [
+        541,
+        296,
+        534,
+        423,
+        539,
+        268,
+        294
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-012",
+      "claim": "The SVC is the smallest and most posterior",
+      "anchor_ids": [
+        541,
+        296,
+        534,
+        423,
+        539,
+        268,
+        294
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-012",
+      "claim": "Abnormalities may reveal conotruncal anomalies",
+      "anchor_ids": [
+        541,
+        296,
+        534,
+        423,
+        539,
+        268,
+        294
+      ],
+      "legacy_substring_union": 0.75,
+      "exact_token_union": 0.75,
+      "best_single_anchor_exact": 0.5,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "anomalies"
+      ]
+    },
+    {
+      "question_id": "PU-L1-013",
+      "claim": "The bladder and both kidneys should be visualized",
+      "anchor_ids": [
+        583,
+        271,
+        649,
+        512,
+        273,
+        582,
+        272,
+        263
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-013",
+      "claim": "A renal pelvis ≥7 mm requires third-trimester reassessment",
+      "anchor_ids": [
+        583,
+        271,
+        649,
+        512,
+        273,
+        582,
+        272,
+        263
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.8333,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "third-trimester"
+      ]
+    },
+    {
+      "question_id": "PU-L1-013",
+      "claim": "Enlarged bladder or renal pelvis should prompt detailed assessment",
+      "anchor_ids": [
+        583,
+        271,
+        649,
+        512,
+        273,
+        582,
+        272,
+        263
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-014",
+      "claim": "Lower placental edge ≤15 mm from the internal os requires follow-up",
+      "anchor_ids": [
+        619,
+        273,
+        649,
+        70,
+        583,
+        405,
+        650,
+        267
+      ],
+      "legacy_substring_union": 0.8889,
+      "exact_token_union": 0.8889,
+      "best_single_anchor_exact": 0.8889,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-014",
+      "claim": "Placenta reaching or overlapping the internal os requires follow-up",
+      "anchor_ids": [
+        619,
+        273,
+        649,
+        70,
+        583,
+        405,
+        650,
+        267
+      ],
+      "legacy_substring_union": 0.5714,
+      "exact_token_union": 0.5714,
+      "best_single_anchor_exact": 0.5714,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-014",
+      "claim": "Most low-lying placentae migrate later in pregnancy",
+      "anchor_ids": [
+        619,
+        273,
+        649,
+        70,
+        583,
+        405,
+        650,
+        267
+      ],
+      "legacy_substring_union": 0.6667,
+      "exact_token_union": 0.6667,
+      "best_single_anchor_exact": 0.5,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "later"
+      ]
+    },
+    {
+      "question_id": "PU-L1-015",
+      "claim": "Both kidneys and the bladder should be visualized",
+      "anchor_ids": [
+        267,
+        264,
+        583,
+        266,
+        403,
+        271,
+        273
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-015",
+      "claim": "The bladder should not reach the umbilical cord insertion",
+      "anchor_ids": [
+        267,
+        264,
+        583,
+        266,
+        403,
+        271,
+        273
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 0.8,
+      "best_single_anchor_exact": 0.8,
+      "substring_only_terms": [
+        "reach"
+      ],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-015",
+      "claim": "Enlarged or persistently non-visible bladder should prompt referral",
+      "anchor_ids": [
+        267,
+        264,
+        583,
+        266,
+        403,
+        271,
+        273
+      ],
+      "legacy_substring_union": 0.8333,
+      "exact_token_union": 0.8333,
+      "best_single_anchor_exact": 0.6667,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "enlarged"
+      ]
+    },
+    {
+      "question_id": "PU-L1-016",
+      "claim": "Transverse and sagittal spine views are part of the basic examination",
+      "anchor_ids": [
+        269,
+        512,
+        93,
+        262,
+        401,
+        268,
+        272,
+        273
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-016",
+      "claim": "An intact skin line should be visible",
+      "anchor_ids": [
+        269,
+        512,
+        93,
+        262,
+        401,
+        268,
+        272,
+        273
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-016",
+      "claim": "Complete spine evaluation in every plane is not basic",
+      "anchor_ids": [
+        269,
+        512,
+        93,
+        262,
+        401,
+        268,
+        272,
+        273
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-017",
+      "claim": "Gender determination is not part of the routine scan",
+      "anchor_ids": [
+        273,
+        403,
+        262,
+        267,
+        263,
+        274,
+        268
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-017",
+      "claim": "Normal appearance of external genitalia should be checked",
+      "anchor_ids": [
+        273,
+        403,
+        262,
+        267,
+        263,
+        274,
+        268
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-017",
+      "claim": "Gender reporting is considered only on parental request and per local practice",
+      "anchor_ids": [
+        273,
+        403,
+        262,
+        267,
+        263,
+        274,
+        268
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.8889,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "per"
+      ]
+    },
+    {
+      "question_id": "PU-L1-018",
+      "claim": "AFI may be preferred for polyhydramnios and DVP for oligohydramnios",
+      "anchor_ids": [
+        494,
+        234,
+        656,
+        266,
+        621,
+        660,
+        661
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-018",
+      "claim": "DVP ≤2.0 cm indicates decreased fluid",
+      "anchor_ids": [
+        494,
+        234,
+        656,
+        266,
+        621,
+        660,
+        661
+      ],
+      "legacy_substring_union": 0.8333,
+      "exact_token_union": 0.8333,
+      "best_single_anchor_exact": 0.6667,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "indicates"
+      ]
+    },
+    {
+      "question_id": "PU-L1-018",
+      "claim": "DVP >8 cm indicates increased fluid",
+      "anchor_ids": [
+        494,
+        234,
+        656,
+        266,
+        621,
+        660,
+        661
+      ],
+      "legacy_substring_union": 0.8,
+      "exact_token_union": 0.8,
+      "best_single_anchor_exact": 0.6,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "indicates"
+      ]
+    },
+    {
+      "question_id": "PU-L1-019",
+      "claim": "The Hadlock-3 formula uses HC, AC and FL",
+      "anchor_ids": [
+        622,
+        266,
+        490,
+        660,
+        491,
+        494
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 0.8333,
+      "best_single_anchor_exact": 0.8333,
+      "substring_only_terms": [
+        "uses"
+      ],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-019",
+      "claim": "It is recommended as the method of choice for EFW",
+      "anchor_ids": [
+        622,
+        266,
+        490,
+        660,
+        491,
+        494
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-019",
+      "claim": "Deviations should be expressed as centile or Z-score",
+      "anchor_ids": [
+        622,
+        266,
+        490,
+        660,
+        491,
+        494
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-020",
+      "claim": "The two great arteries should be approximately equal in size",
+      "anchor_ids": [
+        270,
+        541,
+        423,
+        294,
+        584,
+        538,
+        268
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L1-020",
+      "claim": "Each artery should exit its appropriate ventricle with normal crossover",
+      "anchor_ids": [
+        270,
+        541,
+        423,
+        294,
+        584,
+        538,
+        268
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.8571,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "appropriate"
+      ]
+    },
+    {
+      "question_id": "PU-L1-020",
+      "claim": "A major size discrepancy requires further evaluation",
+      "anchor_ids": [
+        270,
+        541,
+        423,
+        294,
+        584,
+        538,
+        268
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-017",
+      "claim": "Confirm dating and NT measurement validity",
+      "anchor_ids": [
+        426,
+        579,
+        558,
+        404,
+        542,
+        424
+      ],
+      "legacy_substring_union": 0.6,
+      "exact_token_union": 0.6,
+      "best_single_anchor_exact": 0.6,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-017",
+      "claim": "Provide genetic counseling",
+      "anchor_ids": [
+        426,
+        579,
+        558,
+        404,
+        542,
+        424
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-017",
+      "claim": "Offer diagnostic testing; do not equate cfDNA with diagnostic testing",
+      "anchor_ids": [
+        426,
+        579,
+        558,
+        404,
+        542,
+        424
+      ],
+      "legacy_substring_union": 0.8,
+      "exact_token_union": 0.6,
+      "best_single_anchor_exact": 0.6,
+      "substring_only_terms": [
+        "offer"
+      ],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-017",
+      "claim": "Perform a detailed ultrasound at 18–22 weeks",
+      "anchor_ids": [
+        426,
+        579,
+        558,
+        404,
+        542,
+        424
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.8333,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "perform"
+      ]
+    },
+    {
+      "question_id": "PU-L2-017",
+      "claim": "Arrange detailed fetal cardiac evaluation because NT is ≥3.5 mm",
+      "anchor_ids": [
+        426,
+        579,
+        558,
+        404,
+        542,
+        424
+      ],
+      "legacy_substring_union": 0.8889,
+      "exact_token_union": 0.8889,
+      "best_single_anchor_exact": 0.7778,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "because"
+      ]
+    },
+    {
+      "question_id": "PU-L2-018",
+      "claim": "The basic examination includes axial head/brain assessment",
+      "anchor_ids": [
+        70,
+        11,
+        264,
+        399,
+        542,
+        491,
+        511
+      ],
+      "legacy_substring_union": 0.8571,
+      "exact_token_union": 0.8571,
+      "best_single_anchor_exact": 0.8571,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-018",
+      "claim": "The median sagittal head-and-neck view measures CRL and NT",
+      "anchor_ids": [
+        70,
+        11,
+        264,
+        399,
+        542,
+        491,
+        511
+      ],
+      "legacy_substring_union": 0.7143,
+      "exact_token_union": 0.7143,
+      "best_single_anchor_exact": 0.5714,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "median"
+      ]
+    },
+    {
+      "question_id": "PU-L2-018",
+      "claim": "The abdominal assessment checks the stomach and intact abdominal wall",
+      "anchor_ids": [
+        70,
+        11,
+        264,
+        399,
+        542,
+        491,
+        511
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-018",
+      "claim": "The basic examination assesses the bladder and all four limbs with three segments",
+      "anchor_ids": [
+        70,
+        11,
+        264,
+        399,
+        542,
+        491,
+        511
+      ],
+      "legacy_substring_union": 0.8889,
+      "exact_token_union": 0.8889,
+      "best_single_anchor_exact": 0.7778,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "all"
+      ]
+    },
+    {
+      "question_id": "PU-L2-018",
+      "claim": "Detailed cardiac views are additional to the basic examination",
+      "anchor_ids": [
+        70,
+        11,
+        264,
+        399,
+        542,
+        491,
+        511
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.6667,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "additional",
+        "basic"
+      ]
+    },
+    {
+      "question_id": "PU-L2-019",
+      "claim": "CRL = 42 mm is below the validated 45 mm lower limit for standardized NT screening",
+      "anchor_ids": [
+        407,
+        426,
+        558,
+        228,
+        403
+      ],
+      "legacy_substring_union": 0.7273,
+      "exact_token_union": 0.6364,
+      "best_single_anchor_exact": 0.4545,
+      "substring_only_terms": [
+        "limit"
+      ],
+      "terms_distributed_across_anchors": [
+        "42",
+        "lower"
+      ]
+    },
+    {
+      "question_id": "PU-L2-019",
+      "claim": "Repeat the scan when CRL enters the validated range and remeasure NT using the standard technique",
+      "anchor_ids": [
+        407,
+        426,
+        558,
+        228,
+        403
+      ],
+      "legacy_substring_union": 0.4545,
+      "exact_token_union": 0.4545,
+      "best_single_anchor_exact": 0.3636,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "range"
+      ]
+    },
+    {
+      "question_id": "PU-L2-019",
+      "claim": "Provide genetic counseling if NT is confirmed to be ≥3.5 mm",
+      "anchor_ids": [
+        407,
+        426,
+        558,
+        228,
+        403
+      ],
+      "legacy_substring_union": 0.8571,
+      "exact_token_union": 0.8571,
+      "best_single_anchor_exact": 0.8571,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-019",
+      "claim": "Offer diagnostic testing; do not equate cfDNA with diagnostic testing",
+      "anchor_ids": [
+        407,
+        426,
+        558,
+        228,
+        403
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 0.6,
+      "best_single_anchor_exact": 0.6,
+      "substring_only_terms": [
+        "equate",
+        "offer"
+      ],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-019",
+      "claim": "Arrange detailed anatomical and fetal cardiac evaluation after confirmed NT ≥3.5 mm",
+      "anchor_ids": [
+        407,
+        426,
+        558,
+        228,
+        403
+      ],
+      "legacy_substring_union": 0.8182,
+      "exact_token_union": 0.8182,
+      "best_single_anchor_exact": 0.5455,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "anatomical",
+        "cardiac",
+        "detailed"
+      ]
+    },
+    {
+      "question_id": "PU-L2-020",
+      "claim": "Repeat the scan to ensure a complete examination",
+      "anchor_ids": [
+        270,
+        397,
+        264,
+        263,
+        273,
+        262,
+        274
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.8,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "repeat"
+      ]
+    },
+    {
+      "question_id": "PU-L2-020",
+      "claim": "Or refer the patient to another examiner",
+      "anchor_ids": [
+        270,
+        397,
+        264,
+        263,
+        273,
+        262,
+        274
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-020",
+      "claim": "Do this promptly because 0.5–5% of such cases have abnormalities",
+      "anchor_ids": [
+        270,
+        397,
+        264,
+        263,
+        273,
+        262,
+        274
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.6667,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "because",
+        "promptly"
+      ]
+    },
+    {
+      "question_id": "PU-L2-022",
+      "claim": "The stomach should be on the left and occupy about one-third of the left half of the abdomen",
+      "anchor_ids": [
+        583,
+        271,
+        648,
+        536,
+        293,
+        268,
+        273
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-022",
+      "claim": "Persistent non-visualization or 'double bubble' should prompt referral",
+      "anchor_ids": [
+        583,
+        271,
+        648,
+        536,
+        293,
+        268,
+        273
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-022",
+      "claim": "Stomach position with the heart confirms situs",
+      "anchor_ids": [
+        583,
+        271,
+        648,
+        536,
+        293,
+        268,
+        273
+      ],
+      "legacy_substring_union": 0.8,
+      "exact_token_union": 0.8,
+      "best_single_anchor_exact": 0.8,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-023",
+      "claim": "Stomach, umbilical vein and (optionally) gallbladder are identified from left to right",
+      "anchor_ids": [
+        294,
+        267,
+        403,
+        648,
+        271,
+        535,
+        402
+      ],
+      "legacy_substring_union": 0.75,
+      "exact_token_union": 0.75,
+      "best_single_anchor_exact": 0.75,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-023",
+      "claim": "Abnormal location may indicate heterotaxy or other anomalies",
+      "anchor_ids": [
+        294,
+        267,
+        403,
+        648,
+        271,
+        535,
+        402
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 0.8333,
+      "best_single_anchor_exact": 0.6667,
+      "substring_only_terms": [
+        "indicate"
+      ],
+      "terms_distributed_across_anchors": [
+        "heterotaxy"
+      ]
+    },
+    {
+      "question_id": "PU-L2-023",
+      "claim": "Gallbladder assessment is optional",
+      "anchor_ids": [
+        294,
+        267,
+        403,
+        648,
+        271,
+        535,
+        402
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-024",
+      "claim": "Features include loss of the hypoechoic myometrial line and irregular lacunae",
+      "anchor_ids": [
+        650,
+        273,
+        406,
+        274,
+        651,
+        652,
+        649,
+        268
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.75,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "features",
+        "loss"
+      ]
+    },
+    {
+      "question_id": "PU-L2-024",
+      "claim": "Interruption of the serosa–bladder line and myometrial thinning <1 mm are signs",
+      "anchor_ids": [
+        650,
+        273,
+        406,
+        274,
+        651,
+        652,
+        649,
+        268
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.875,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "line"
+      ]
+    },
+    {
+      "question_id": "PU-L2-024",
+      "claim": "Suspicion warrants more detailed evaluation",
+      "anchor_ids": [
+        650,
+        273,
+        406,
+        274,
+        651,
+        652,
+        649,
+        268
+      ],
+      "legacy_substring_union": 0.8,
+      "exact_token_union": 0.8,
+      "best_single_anchor_exact": 0.8,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-025",
+      "claim": "Use Delphi 2016 consensus criteria for FGR",
+      "anchor_ids": [
+        266,
+        115,
+        493,
+        117,
+        118,
+        267
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-025",
+      "claim": "Report deviations as centile or Z-score with the reference standard",
+      "anchor_ids": [
+        266,
+        115,
+        493,
+        117,
+        118,
+        267
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-025",
+      "claim": "Abnormal umbilical artery Doppler or hypertensive symptoms require emergency referral",
+      "anchor_ids": [
+        266,
+        115,
+        493,
+        117,
+        118,
+        267
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 0.8889,
+      "best_single_anchor_exact": 0.7778,
+      "substring_only_terms": [
+        "require"
+      ],
+      "terms_distributed_across_anchors": [
+        "hypertensive"
+      ]
+    },
+    {
+      "question_id": "PU-L2-026",
+      "claim": "Refer promptly for expert evaluation and counseling",
+      "anchor_ids": [
+        10,
+        263,
+        228,
+        405,
+        264,
+        12
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.8,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "refer"
+      ]
+    },
+    {
+      "question_id": "PU-L2-026",
+      "claim": "Do not wait for the mid-trimester scan",
+      "anchor_ids": [
+        10,
+        263,
+        228,
+        405,
+        264,
+        12
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 0.6667,
+      "best_single_anchor_exact": 0.6667,
+      "substring_only_terms": [
+        "wait"
+      ],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-026",
+      "claim": "Complete the screening exam before referral unless prevented by technical factors",
+      "anchor_ids": [
+        10,
+        263,
+        228,
+        405,
+        264,
+        12
+      ],
+      "legacy_substring_union": 0.8889,
+      "exact_token_union": 0.8889,
+      "best_single_anchor_exact": 0.8889,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-027",
+      "claim": "SUA is not an anomaly per se",
+      "anchor_ids": [
+        267,
+        582,
+        403,
+        542,
+        365,
+        584
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-027",
+      "claim": "SUA is associated with malformations and fetal growth restriction",
+      "anchor_ids": [
+        267,
+        582,
+        403,
+        542,
+        365,
+        584
+      ],
+      "legacy_substring_union": 0.8333,
+      "exact_token_union": 0.8333,
+      "best_single_anchor_exact": 0.8333,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-027",
+      "claim": "Do not alarm parents when no additional severe malformation is found",
+      "anchor_ids": [
+        267,
+        582,
+        403,
+        542,
+        365,
+        584
+      ],
+      "legacy_substring_union": 0.5,
+      "exact_token_union": 0.5,
+      "best_single_anchor_exact": 0.3333,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "additional"
+      ]
+    },
+    {
+      "question_id": "PU-L2-028",
+      "claim": "Color Doppler confirms two separate ventricles with separate diastolic filling",
+      "anchor_ids": [
+        536,
+        370,
+        297,
+        397,
+        542,
+        541,
+        298
+      ],
+      "legacy_substring_union": 0.5,
+      "exact_token_union": 0.5,
+      "best_single_anchor_exact": 0.5,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-028",
+      "claim": "It helps exclude significant atrioventricular valve insufficiency",
+      "anchor_ids": [
+        536,
+        370,
+        297,
+        397,
+        542,
+        541,
+        298
+      ],
+      "legacy_substring_union": 0.5,
+      "exact_token_union": 0.5,
+      "best_single_anchor_exact": 0.5,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-028",
+      "claim": "LVOT and 3VTV in color Doppler assess great-vessel anatomy and continuity",
+      "anchor_ids": [
+        536,
+        370,
+        297,
+        397,
+        542,
+        541,
+        298
+      ],
+      "legacy_substring_union": 0.875,
+      "exact_token_union": 0.75,
+      "best_single_anchor_exact": 0.625,
+      "substring_only_terms": [
+        "assess"
+      ],
+      "terms_distributed_across_anchors": [
+        "vtv"
+      ]
+    },
+    {
+      "question_id": "PU-L2-028",
+      "claim": "Doppler is not indicated during routine first-trimester scanning",
+      "anchor_ids": [
+        536,
+        370,
+        297,
+        397,
+        542,
+        541,
+        298
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.6667,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "first-trimester",
+        "scanning"
+      ]
+    },
+    {
+      "question_id": "PU-L2-029",
+      "claim": "Increased NT is a risk marker, not a diagnosis",
+      "anchor_ids": [
+        558,
+        405,
+        298,
+        586,
+        557,
+        404
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.8,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "marker"
+      ]
+    },
+    {
+      "question_id": "PU-L2-029",
+      "claim": "It is associated with aneuploidy, structural and genetic anomalies and intrauterine fetal death",
+      "anchor_ids": [
+        558,
+        405,
+        298,
+        586,
+        557,
+        404
+      ],
+      "legacy_substring_union": 0.75,
+      "exact_token_union": 0.75,
+      "best_single_anchor_exact": 0.75,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-029",
+      "claim": "NT is increased in up to 40% of fetuses with a severe heart defect",
+      "anchor_ids": [
+        558,
+        405,
+        298,
+        586,
+        557,
+        404
+      ],
+      "legacy_substring_union": 0.75,
+      "exact_token_union": 0.625,
+      "best_single_anchor_exact": 0.625,
+      "substring_only_terms": [
+        "defect"
+      ],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-029",
+      "claim": "cfDNA does not replace the NT-based assessment",
+      "anchor_ids": [
+        558,
+        405,
+        298,
+        586,
+        557,
+        404
+      ],
+      "legacy_substring_union": 0.75,
+      "exact_token_union": 0.75,
+      "best_single_anchor_exact": 0.75,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-030",
+      "claim": "Absent/hypoplastic nasal bone is a marker for trisomy 21",
+      "anchor_ids": [
+        403,
+        586,
+        558,
+        14,
+        404
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-030",
+      "claim": "It is present in 50–60% of affected fetuses and rarely in euploid fetuses",
+      "anchor_ids": [
+        403,
+        586,
+        558,
+        14,
+        404
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.8571,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "present"
+      ]
+    },
+    {
+      "question_id": "PU-L2-030",
+      "claim": "It is assessed in the median sagittal plane",
+      "anchor_ids": [
+        403,
+        586,
+        558,
+        14,
+        404
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-031",
+      "claim": "DV flow is assessed in a right paramedian plane",
+      "anchor_ids": [
+        660,
+        577,
+        120,
+        404,
+        267,
+        15
+      ],
+      "legacy_substring_union": 0.8333,
+      "exact_token_union": 0.8333,
+      "best_single_anchor_exact": 0.5,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "dv",
+        "plane"
+      ]
+    },
+    {
+      "question_id": "PU-L2-031",
+      "claim": "Reversed A-wave is associated with aneuploidy in early studies",
+      "anchor_ids": [
+        660,
+        577,
+        120,
+        404,
+        267,
+        15
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.6667,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "early",
+        "reversed"
+      ]
+    },
+    {
+      "question_id": "PU-L2-031",
+      "claim": "Increased PIV is used as a continuous risk variable",
+      "anchor_ids": [
+        660,
+        577,
+        120,
+        404,
+        267,
+        15
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-032",
+      "claim": "The bladder should be visible by 12 weeks as a median hypoechoic structure",
+      "anchor_ids": [
+        271,
+        400,
+        272,
+        401,
+        273,
+        399,
+        263
+      ],
+      "legacy_substring_union": 0.8571,
+      "exact_token_union": 0.7143,
+      "best_single_anchor_exact": 0.5714,
+      "substring_only_terms": [
+        "12"
+      ],
+      "terms_distributed_across_anchors": [
+        "hypoechoic"
+      ]
+    },
+    {
+      "question_id": "PU-L2-032",
+      "claim": "Normal longitudinal diameter is <7 mm",
+      "anchor_ids": [
+        271,
+        400,
+        272,
+        401,
+        273,
+        399,
+        263
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-032",
+      "claim": "A non-dilated bladder is part of the basic minimum examination",
+      "anchor_ids": [
+        271,
+        400,
+        272,
+        401,
+        273,
+        399,
+        263
+      ],
+      "legacy_substring_union": 0.8333,
+      "exact_token_union": 0.8333,
+      "best_single_anchor_exact": 0.6667,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "part"
+      ]
+    },
+    {
+      "question_id": "PU-L2-033",
+      "claim": "Normal cord insertion should be documented after 12 weeks",
+      "anchor_ids": [
+        70,
+        267,
+        398,
+        271,
+        272,
+        273,
+        399,
+        403
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-033",
+      "claim": "Insertion site helps identify omphalocele and gastroschisis",
+      "anchor_ids": [
+        70,
+        267,
+        398,
+        271,
+        272,
+        273,
+        399,
+        403
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.8333,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "helps"
+      ]
+    },
+    {
+      "question_id": "PU-L2-033",
+      "claim": "Physiological omphalocele may be present up to 11 completed weeks",
+      "anchor_ids": [
+        70,
+        267,
+        398,
+        271,
+        272,
+        273,
+        399,
+        403
+      ],
+      "legacy_substring_union": 0.7143,
+      "exact_token_union": 0.7143,
+      "best_single_anchor_exact": 0.7143,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-034",
+      "claim": "Confirm placental relationship with the internal os",
+      "anchor_ids": [
+        262,
+        650,
+        619,
+        405,
+        274,
+        651,
+        273
+      ],
+      "legacy_substring_union": 0.8,
+      "exact_token_union": 0.8,
+      "best_single_anchor_exact": 0.8,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-034",
+      "claim": "Use transvaginal imaging with color Doppler when placenta previa is suggested",
+      "anchor_ids": [
+        262,
+        650,
+        619,
+        405,
+        274,
+        651,
+        273
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.875,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "use"
+      ]
+    },
+    {
+      "question_id": "PU-L2-034",
+      "claim": "Arrange third-trimester follow-up for low-lying placenta",
+      "anchor_ids": [
+        262,
+        650,
+        619,
+        405,
+        274,
+        651,
+        273
+      ],
+      "legacy_substring_union": 0.8,
+      "exact_token_union": 0.8,
+      "best_single_anchor_exact": 0.8,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L2-034",
+      "claim": "Consider vasa previa risk factors",
+      "anchor_ids": [
+        262,
+        650,
+        619,
+        405,
+        274,
+        651,
+        273
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 0.8,
+      "best_single_anchor_exact": 0.8,
+      "substring_only_terms": [
+        "consider"
+      ],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L3-024",
+      "claim": "Anomalous arterial supply is the key discriminator",
+      "anchor_ids": [
+        581,
+        688,
+        232,
+        578,
+        298,
+        540,
+        268
+      ],
+      "legacy_substring_union": 0.4,
+      "exact_token_union": 0.4,
+      "best_single_anchor_exact": 0.4,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L3-024",
+      "claim": "Typical CPAM is supplied by the pulmonary circulation",
+      "anchor_ids": [
+        581,
+        688,
+        232,
+        578,
+        298,
+        540,
+        268
+      ],
+      "legacy_substring_union": 0.4,
+      "exact_token_union": 0.2,
+      "best_single_anchor_exact": 0.2,
+      "substring_only_terms": [
+        "circulation"
+      ],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L3-024",
+      "claim": "Pulmonary sequestration has systemic arterial supply, often from the descending aorta",
+      "anchor_ids": [
+        581,
+        688,
+        232,
+        578,
+        298,
+        540,
+        268
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.625,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "aorta",
+        "descending",
+        "often"
+      ]
+    },
+    {
+      "question_id": "PU-L3-024",
+      "claim": "A systemic feeding artery on Doppler supports pulmonary sequestration but hybrid lesions can occur",
+      "anchor_ids": [
+        581,
+        688,
+        232,
+        578,
+        298,
+        540,
+        268
+      ],
+      "legacy_substring_union": 0.7,
+      "exact_token_union": 0.6,
+      "best_single_anchor_exact": 0.5,
+      "substring_only_terms": [
+        "occur"
+      ],
+      "terms_distributed_across_anchors": [
+        "doppler"
+      ]
+    },
+    {
+      "question_id": "PU-L3-024",
+      "claim": "CVR is used for serial risk stratification; >1.6 is associated with higher hydrops risk, not a deterministic outcome",
+      "anchor_ids": [
+        581,
+        688,
+        232,
+        578,
+        298,
+        540,
+        268
+      ],
+      "legacy_substring_union": 0.7273,
+      "exact_token_union": 0.7273,
+      "best_single_anchor_exact": 0.5455,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "higher",
+        "risk"
+      ]
+    },
+    {
+      "question_id": "PU-L3-025",
+      "claim": "The lemon sign is bilateral inward frontal-bone scalloping associated with reduced intracranial pressure",
+      "anchor_ids": [
+        513,
+        95,
+        272,
+        402,
+        512,
+        511
+      ],
+      "legacy_substring_union": 0.4,
+      "exact_token_union": 0.4,
+      "best_single_anchor_exact": 0.3,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "associated"
+      ]
+    },
+    {
+      "question_id": "PU-L3-025",
+      "claim": "The banana sign is cerebellar deformation associated with Chiari II hindbrain herniation",
+      "anchor_ids": [
+        513,
+        95,
+        272,
+        402,
+        512,
+        511
+      ],
+      "legacy_substring_union": 0.7778,
+      "exact_token_union": 0.5556,
+      "best_single_anchor_exact": 0.4444,
+      "substring_only_terms": [
+        "chiari",
+        "ii"
+      ],
+      "terms_distributed_across_anchors": [
+        "deformation"
+      ]
+    },
+    {
+      "question_id": "PU-L3-025",
+      "claim": "Direct spinal findings include posterior-element defects and possible dorsal myelomeningocele",
+      "anchor_ids": [
+        513,
+        95,
+        272,
+        402,
+        512,
+        511
+      ],
+      "legacy_substring_union": 0.6667,
+      "exact_token_union": 0.5556,
+      "best_single_anchor_exact": 0.3333,
+      "substring_only_terms": [
+        "direct"
+      ],
+      "terms_distributed_across_anchors": [
+        "dorsal",
+        "possible"
+      ]
+    },
+    {
+      "question_id": "PU-L3-025",
+      "claim": "Associated findings include ventriculomegaly, lower-limb motor impairment, and neurogenic bladder/bowel dysfunction",
+      "anchor_ids": [
+        513,
+        95,
+        272,
+        402,
+        512,
+        511
+      ],
+      "legacy_substring_union": 0.3636,
+      "exact_token_union": 0.3636,
+      "best_single_anchor_exact": 0.2727,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "ventriculomegaly"
+      ]
+    },
+    {
+      "question_id": "PU-L3-025",
+      "claim": "Prognosis is related to lesion level but also to functional and brain findings",
+      "anchor_ids": [
+        513,
+        95,
+        272,
+        402,
+        512,
+        511
+      ],
+      "legacy_substring_union": 0.625,
+      "exact_token_union": 0.5,
+      "best_single_anchor_exact": 0.5,
+      "substring_only_terms": [
+        "lesion"
+      ],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L3-025",
+      "claim": "Multidisciplinary management is needed",
+      "anchor_ids": [
+        513,
+        95,
+        272,
+        402,
+        512,
+        511
+      ],
+      "legacy_substring_union": 0.3333,
+      "exact_token_union": 0.3333,
+      "best_single_anchor_exact": 0.3333,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L3-026",
+      "claim": "ISUOG distinguishes a basic minimum examination from detailed assessment",
+      "anchor_ids": [
+        338,
+        403,
+        264,
+        141,
+        472,
+        399,
+        400
+      ],
+      "legacy_substring_union": 0.8571,
+      "exact_token_union": 0.8571,
+      "best_single_anchor_exact": 0.8571,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L3-026",
+      "claim": "The basic examination includes head/brain, NT, cardiac location/rhythm, abdomen, bladder, and limbs",
+      "anchor_ids": [
+        338,
+        403,
+        264,
+        141,
+        472,
+        399,
+        400
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.9167,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "includes"
+      ]
+    },
+    {
+      "question_id": "PU-L3-026",
+      "claim": "Nasal bone and detailed cardiac views are not ISUOG minimum requirements",
+      "anchor_ids": [
+        338,
+        403,
+        264,
+        141,
+        472,
+        399,
+        400
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 0.875,
+      "best_single_anchor_exact": 0.875,
+      "substring_only_terms": [
+        "views"
+      ],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L3-026",
+      "claim": "The exact local Chinese protocol must be verified from its current official primary text",
+      "anchor_ids": [
+        338,
+        403,
+        264,
+        141,
+        472,
+        399,
+        400
+      ],
+      "legacy_substring_union": 0.5556,
+      "exact_token_union": 0.3333,
+      "best_single_anchor_exact": 0.2222,
+      "substring_only_terms": [
+        "current",
+        "text"
+      ],
+      "terms_distributed_across_anchors": [
+        "protocol"
+      ]
+    },
+    {
+      "question_id": "PU-L3-026",
+      "claim": "Local regulatory requirements remain the clinical compliance baseline",
+      "anchor_ids": [
+        338,
+        403,
+        264,
+        141,
+        472,
+        399,
+        400
+      ],
+      "legacy_substring_union": 0.5714,
+      "exact_token_union": 0.5714,
+      "best_single_anchor_exact": 0.4286,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "requirements"
+      ]
+    },
+    {
+      "question_id": "PU-L3-027",
+      "claim": "A systemic feeding artery strongly supports pulmonary sequestration",
+      "anchor_ids": [
+        540,
+        302,
+        423,
+        688,
+        539,
+        298,
+        538
+      ],
+      "legacy_substring_union": 0.5714,
+      "exact_token_union": 0.5714,
+      "best_single_anchor_exact": 0.5714,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L3-027",
+      "claim": "A systemic feeding artery alone does not confirm the diagnosis because hybrid lesions can occur",
+      "anchor_ids": [
+        540,
+        302,
+        423,
+        688,
+        539,
+        298,
+        538
+      ],
+      "legacy_substring_union": 0.7,
+      "exact_token_union": 0.7,
+      "best_single_anchor_exact": 0.5,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "alone",
+        "occur"
+      ]
+    },
+    {
+      "question_id": "PU-L3-027",
+      "claim": "Postnatal imaging/histology may be required",
+      "anchor_ids": [
+        540,
+        302,
+        423,
+        688,
+        539,
+        298,
+        538
+      ],
+      "legacy_substring_union": 0.5,
+      "exact_token_union": 0.5,
+      "best_single_anchor_exact": 0.25,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "postnatal"
+      ]
+    },
+    {
+      "question_id": "PU-L3-028",
+      "claim": "Open spina bifida disrupts the overlying skin line",
+      "anchor_ids": [
+        13,
+        512,
+        272,
+        95,
+        515,
+        93
+      ],
+      "legacy_substring_union": 0.8571,
+      "exact_token_union": 0.8571,
+      "best_single_anchor_exact": 0.5714,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "bifida",
+        "overlying"
+      ]
+    },
+    {
+      "question_id": "PU-L3-028",
+      "claim": "Indirect cranial signs include the lemon and banana signs and obliterated cisterna magna",
+      "anchor_ids": [
+        13,
+        512,
+        272,
+        95,
+        515,
+        93
+      ],
+      "legacy_substring_union": 0.8889,
+      "exact_token_union": 0.8889,
+      "best_single_anchor_exact": 0.5556,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "banana",
+        "include",
+        "obliterated"
+      ]
+    },
+    {
+      "question_id": "PU-L3-028",
+      "claim": "Skin-covered defects usually have an intact skin line and lack cranial signs",
+      "anchor_ids": [
+        13,
+        512,
+        272,
+        95,
+        515,
+        93
+      ],
+      "legacy_substring_union": 0.7778,
+      "exact_token_union": 0.7778,
+      "best_single_anchor_exact": 0.5556,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "cranial",
+        "signs"
+      ]
+    },
+    {
+      "question_id": "PU-L3-029",
+      "claim": "Abnormal cerebellum and obliterated cisterna magna suggest open spina bifida",
+      "anchor_ids": [
+        402,
+        511,
+        272,
+        512,
+        509,
+        510,
+        513,
+        269
+      ],
+      "legacy_substring_union": 0.8889,
+      "exact_token_union": 0.8889,
+      "best_single_anchor_exact": 0.6667,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "obliterated",
+        "suggest"
+      ]
+    },
+    {
+      "question_id": "PU-L3-029",
+      "claim": "Perform detailed targeted neurosonography including the whole spine and skin line",
+      "anchor_ids": [
+        402,
+        511,
+        272,
+        512,
+        509,
+        510,
+        513,
+        269
+      ],
+      "legacy_substring_union": 0.7778,
+      "exact_token_union": 0.6667,
+      "best_single_anchor_exact": 0.5556,
+      "substring_only_terms": [
+        "perform"
+      ],
+      "terms_distributed_across_anchors": [
+        "neurosonography"
+      ]
+    },
+    {
+      "question_id": "PU-L3-029",
+      "claim": "Evaluate for ventriculomegaly and arrange expert referral/counseling",
+      "anchor_ids": [
+        402,
+        511,
+        272,
+        512,
+        509,
+        510,
+        513,
+        269
+      ],
+      "legacy_substring_union": 0.6667,
+      "exact_token_union": 0.5,
+      "best_single_anchor_exact": 0.1667,
+      "substring_only_terms": [
+        "expert"
+      ],
+      "terms_distributed_across_anchors": [
+        "evaluate",
+        "ventriculomegaly"
+      ]
+    },
+    {
+      "question_id": "PU-L3-030",
+      "claim": "3VTV helps detect aortic arch and systemic vein anomalies",
+      "anchor_ids": [
+        538,
+        296,
+        539,
+        541,
+        543,
+        298
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 0.875,
+      "best_single_anchor_exact": 0.75,
+      "substring_only_terms": [
+        "vein"
+      ],
+      "terms_distributed_across_anchors": [
+        "helps"
+      ]
+    },
+    {
+      "question_id": "PU-L3-030",
+      "claim": "It aids detection of coarctation, vascular rings and aberrant subclavian artery",
+      "anchor_ids": [
+        538,
+        296,
+        539,
+        541,
+        543,
+        298
+      ],
+      "legacy_substring_union": 0.875,
+      "exact_token_union": 0.875,
+      "best_single_anchor_exact": 0.875,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L3-030",
+      "claim": "With 3VV it improves detection of conotruncal anomalies",
+      "anchor_ids": [
+        538,
+        296,
+        539,
+        541,
+        543,
+        298
+      ],
+      "legacy_substring_union": 0.8,
+      "exact_token_union": 0.8,
+      "best_single_anchor_exact": 0.6,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "conotruncal"
+      ]
+    },
+    {
+      "question_id": "PU-L3-031",
+      "claim": "Normal cardiac apex points left at about 45 ± 20°",
+      "anchor_ids": [
+        421,
+        536,
+        45,
+        36,
+        422,
+        40,
+        301
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L3-031",
+      "claim": "Abnormal axis increases risk of cardiac malformation, especially outflow tract",
+      "anchor_ids": [
+        421,
+        536,
+        45,
+        36,
+        422,
+        40,
+        301
+      ],
+      "legacy_substring_union": 0.8889,
+      "exact_token_union": 0.8889,
+      "best_single_anchor_exact": 0.7778,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "tract"
+      ]
+    },
+    {
+      "question_id": "PU-L3-031",
+      "claim": "Abnormal axis may be associated with chromosomal anomalies and thoracic masses",
+      "anchor_ids": [
+        421,
+        536,
+        45,
+        36,
+        422,
+        40,
+        301
+      ],
+      "legacy_substring_union": 0.8571,
+      "exact_token_union": 0.8571,
+      "best_single_anchor_exact": 0.7143,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "anomalies"
+      ]
+    },
+    {
+      "question_id": "PU-L3-032",
+      "claim": "Persistent bradycardia ≤110 bpm requires specialist evaluation",
+      "anchor_ids": [
+        577,
+        542,
+        292,
+        273,
+        405,
+        421
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.8571,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "requires"
+      ]
+    },
+    {
+      "question_id": "PU-L3-032",
+      "claim": "Persistent tachycardia ≥180 bpm requires further evaluation",
+      "anchor_ids": [
+        577,
+        542,
+        292,
+        273,
+        405,
+        421
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.8571,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "requires"
+      ]
+    },
+    {
+      "question_id": "PU-L3-032",
+      "claim": "Frequent or persistently irregular rhythm is an indication for further assessment",
+      "anchor_ids": [
+        577,
+        542,
+        292,
+        273,
+        405,
+        421
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L3-033",
+      "claim": "Measure the atrium at the glomus of the choroid plexus; 10–12 mm is mild",
+      "anchor_ids": [
+        175,
+        580,
+        515,
+        674,
+        513
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.7778,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "12",
+        "mild"
+      ]
+    },
+    {
+      "question_id": "PU-L3-033",
+      "claim": "Offer detailed examination, amniocentesis and infection screening",
+      "anchor_ids": [
+        175,
+        580,
+        515,
+        674,
+        513
+      ],
+      "legacy_substring_union": 0.8333,
+      "exact_token_union": 0.8333,
+      "best_single_anchor_exact": 0.5,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "examination",
+        "offer"
+      ]
+    },
+    {
+      "question_id": "PU-L3-033",
+      "claim": "Isolated and stable mild ventriculomegaly has a generally good prognosis",
+      "anchor_ids": [
+        175,
+        580,
+        515,
+        674,
+        513
+      ],
+      "legacy_substring_union": 0.8571,
+      "exact_token_union": 0.8571,
+      "best_single_anchor_exact": 0.5714,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "good",
+        "stable"
+      ]
+    },
+    {
+      "question_id": "PU-L4-001",
+      "claim": "Follow the ALARA principle",
+      "anchor_ids": [
+        590,
+        405,
+        263,
+        684,
+        188,
+        584
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 0.6667,
+      "best_single_anchor_exact": 0.6667,
+      "substring_only_terms": [
+        "principle"
+      ],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L4-001",
+      "claim": "Non-medical keepsake ultrasound is discouraged",
+      "anchor_ids": [
+        590,
+        405,
+        263,
+        684,
+        188,
+        584
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L4-001",
+      "claim": "3D/4D format does not guarantee safety",
+      "anchor_ids": [
+        590,
+        405,
+        263,
+        684,
+        188,
+        584
+      ],
+      "legacy_substring_union": 0.6667,
+      "exact_token_union": 0.3333,
+      "best_single_anchor_exact": 0.3333,
+      "substring_only_terms": [
+        "format"
+      ],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L4-001",
+      "claim": "Recommend medically indicated ultrasound performed by qualified personnel",
+      "anchor_ids": [
+        590,
+        405,
+        263,
+        684,
+        188,
+        584
+      ],
+      "legacy_substring_union": 0.8571,
+      "exact_token_union": 0.7143,
+      "best_single_anchor_exact": 0.5714,
+      "substring_only_terms": [
+        "indicated"
+      ],
+      "terms_distributed_across_anchors": [
+        "recommend"
+      ]
+    },
+    {
+      "question_id": "PU-L4-002",
+      "claim": "Home fetal Doppler devices should be used only by trained providers when medically necessary",
+      "anchor_ids": [
+        621,
+        405,
+        684,
+        188,
+        542
+      ],
+      "legacy_substring_union": 0.9,
+      "exact_token_union": 0.9,
+      "best_single_anchor_exact": 0.9,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L4-002",
+      "claim": "Untrained use may expose the fetus to prolonged and unsafe energy",
+      "anchor_ids": [
+        621,
+        405,
+        684,
+        188,
+        542
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L4-002",
+      "claim": "Recommend medically indicated professional care",
+      "anchor_ids": [
+        621,
+        405,
+        684,
+        188,
+        542
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 0.6,
+      "best_single_anchor_exact": 0.4,
+      "substring_only_terms": [
+        "professional",
+        "recommend"
+      ],
+      "terms_distributed_across_anchors": [
+        "indicated"
+      ]
+    },
+    {
+      "question_id": "PU-L4-003",
+      "claim": "Ultrasound deposits energy and can cause heating and bioeffects",
+      "anchor_ids": [
+        492,
+        684,
+        587,
+        403,
+        548,
+        264
+      ],
+      "legacy_substring_union": 0.5,
+      "exact_token_union": 0.5,
+      "best_single_anchor_exact": 0.3333,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "cause"
+      ]
+    },
+    {
+      "question_id": "PU-L4-003",
+      "claim": "3D/4D is an imaging format, not a safety guarantee",
+      "anchor_ids": [
+        492,
+        684,
+        587,
+        403,
+        548,
+        264
+      ],
+      "legacy_substring_union": 0.75,
+      "exact_token_union": 0.5,
+      "best_single_anchor_exact": 0.5,
+      "substring_only_terms": [
+        "format"
+      ],
+      "terms_distributed_across_anchors": []
+    },
+    {
+      "question_id": "PU-L4-003",
+      "claim": "Follow ALARA; do not use ultrasound solely for entertainment",
+      "anchor_ids": [
+        492,
+        684,
+        587,
+        403,
+        548,
+        264
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 0.8333,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": [
+        "entertainment"
+      ]
+    },
+    {
+      "question_id": "PU-L4-003",
+      "claim": "Risks may increase with prolonged exposure or untrained use",
+      "anchor_ids": [
+        492,
+        684,
+        587,
+        403,
+        548,
+        264
+      ],
+      "legacy_substring_union": 1.0,
+      "exact_token_union": 1.0,
+      "best_single_anchor_exact": 1.0,
+      "substring_only_terms": [],
+      "terms_distributed_across_anchors": []
+    }
+  ],
+  "limitations": [
+    "Lexical overlap is not semantic entailment or clinical correctness.",
+    "Single-anchor scores can understate legitimate multi-source support.",
+    "Post-hoc development-set audit; thresholds are review signals, not accuracy labels.",
+    "The replay did not record a database hash; this audit binds the current database, not its historical identity."
+  ]
+}

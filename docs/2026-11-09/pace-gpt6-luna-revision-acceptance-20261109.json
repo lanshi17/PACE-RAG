@@ -1,0 +1,36 @@
+{
+  "artifact": "PACE-GPT6-LUNA-OFFLINE-ACCEPTANCE-20261109-v1",
+  "status": "blocked_before_send",
+  "model": "gpt-6-luna:stable",
+  "provider": null,
+  "route": null,
+  "credential_env": null,
+  "endpoint": {
+    "method": "POST",
+    "path": "/v1/responses"
+  },
+  "output_limits": {
+    "generate": 4096,
+    "judge": 4096
+  },
+  "budget": {
+    "token_budget": 8192,
+    "planned_requests": null,
+    "cost_cap_usd": null,
+    "pricing_status": "unresolved"
+  },
+  "checks": {
+    "identity_recorded": true,
+    "responses_message_contract_recorded": true,
+    "stub_spec_recorded": true,
+    "production_gate_rejects_unresolved": true,
+    "external_requests": 0,
+    "historical_gpt5_artifacts_modified": false
+  },
+  "blockers": [
+    "provider",
+    "route/api_base",
+    "credential_env",
+    "official pricing source"
+  ]
+}

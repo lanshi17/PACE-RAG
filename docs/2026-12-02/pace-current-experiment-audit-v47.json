@@ -1,0 +1,62 @@
+{
+  "artifact": "pace-current-experiment-audit",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "index": "/data/yangzs/Projects/01_Platform/06_PACE_RAG/docs/2026-12-02/pace-current-experiment-index-v57.json",
+  "index_sha256": "6968d44e80687ab4b31dcdcc0b2409d3a71e95fd3ee25bb9b519da0636f35ac7",
+  "missing": [],
+  "drift": [],
+  "validation": {
+    "present": true,
+    "path": "docs/2026-12-02/pace-current-experiment-index-v57-validation.json",
+    "status": "passed_local_offline",
+    "index_sha256": "6968d44e80687ab4b31dcdcc0b2409d3a71e95fd3ee25bb9b519da0636f35ac7",
+    "index_sha256_matches": true,
+    "missing": [],
+    "drift": [],
+    "blind_review_drift": [],
+    "indexed_items": 77,
+    "hash_bound_items": 74,
+    "review_slots": 648,
+    "completed_reviews": 0,
+    "unbound_items": [
+      "current_experiment_audit",
+      "current_state",
+      "goal_audit_validation"
+    ],
+    "semantic_promotion_gate": "blocked_until_external_or_authorized_manual_review",
+    "blind_unblind_fail_closed": true,
+    "supplement_version": "v46"
+  },
+  "binding_errors": [],
+  "review_gate": {
+    "packet_pending": true,
+    "slots": 648,
+    "completed": 0,
+    "blind_unblind_fail_closed": true,
+    "promotion_gate": "blocked_until_external_or_authorized_manual_review",
+    "blocked": true
+  },
+  "state": {
+    "present": true,
+    "path": "docs/2026-12-02/pace-current-experiment-state.md",
+    "references_index": true,
+    "references_goal_audit": true
+  },
+  "checks": {
+    "indexed_items_matches": true,
+    "hash_bound_items_matches": true,
+    "declared_items": 77,
+    "declared_hashes": 74,
+    "hashes_match": true,
+    "validation_ok": true,
+    "binding_consistency_ok": true,
+    "review_gate_ok": true,
+    "state_references_ok": true,
+    "production_ready_false": true
+  },
+  "limitations": [
+    "Read-only repository consistency audit; it does not establish semantic evidence quality.",
+    "A passing audit does not authorize candidate promotion or production release."
+  ]
+}

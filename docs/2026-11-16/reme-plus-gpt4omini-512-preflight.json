@@ -1,0 +1,22 @@
+{
+  "artifact": "reme-plus-gpt4omini-512-preflight-20261116",
+  "status": "rejected_budget_before_requests",
+  "question_count": 1,
+  "generation_model": "gpt-4o-mini",
+  "judge_model": "gpt-5",
+  "prompt_versions": {
+    "PACE": "pace-reme-plus-facet-contract",
+    "ReMe": "pace-v2"
+  },
+  "generation_max_output_tokens": 512,
+  "judge_max_output_tokens": 512,
+  "safety_max_output_tokens": 256,
+  "current_conservative_exposure_usd": 9.93254015,
+  "remaining_conservative_budget_usd": 0.06745985,
+  "required_reserved_cost_usd_upper_bound": 0.076637,
+  "additional_budget_needed_usd": 0.00917715,
+  "external_requests": 0,
+  "error": "preflight worst-case reserve exceeds hard cap",
+  "retry": false,
+  "interpretation": "No model request was sent. A new budget or lower-cost evaluation protocol is required before a complete answer-level pair can run."
+}

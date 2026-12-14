@@ -1,0 +1,25 @@
+{
+  "artifact": "pace-default-reme-entrypoint",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "change": "Default run_qa now aliases the async real ReMe SDK flow; the former synchronous behavior is explicitly run_qa_local_experiment. The former create_answer_workflow fails with a migration message; local experiments can explicitly call create_local_experiment_workflow.",
+  "validation": {
+    "local_tests_passed": 25,
+    "real_reme_and_pace_offline_integration": "passed",
+    "missing_sdk_stops_before_generation": "passed",
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "compatibility": "Breaking change: run_qa is async and requires history, recovery references, decision model and a complete input counter; create_answer_workflow now raises.",
+  "limits": [
+    "The generic PACE AnswerWorkflow is a lower-level injection seam and can use other optimizers.",
+    "Local ReMe decision and generation fixtures do not establish model or clinical quality.",
+    "Durable archive recovery and actual model-token counting remain caller responsibilities."
+  ],
+  "source_sha256": {
+    "reme_pace_adapter/qa.py": "8226498f2c26248fad0ab74f4163954810ee7b97b138d385dbff35238a4f387f",
+    "reme_pace_adapter/__init__.py": "37f846f72ee9025dd9f864c291efa75e14497232423400330abcf4149811dda6",
+    "tests/test_reme_qa_contract.py": "4f7ffbeec7eb81d12d6c1f7d7a378e134786b1c76064ae52dd0358e7c04b4cfa",
+    "tests/integration_reme_compaction_offline.py": "9479a18fe42d5a8a2320dc1716388d5557a61d8f85d556adc1175b4cf4676a1f"
+  }
+}

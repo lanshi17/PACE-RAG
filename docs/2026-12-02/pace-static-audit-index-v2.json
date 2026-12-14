@@ -1,0 +1,137 @@
+{
+  "artifact": "pace-2026-12-02-static-audit-index-v2",
+  "status": "completed_static_audit",
+  "external_requests": 0,
+  "parent_index": {
+    "path": "docs/2026-12-01/static-audit-index.json",
+    "sha256": "a2efef897db91d6b0db40371ef8ef39289cbb79be536954858d4d1a6376e8afe",
+    "artifact_count": 69
+  },
+  "scope": "Incremental integrity manifest for the Judge input binding contract and promotion-gate offline dependency decoupling.",
+  "artifacts": [
+    {
+      "path": "benchmark/pace_research/judge_binding.py",
+      "sha256": "952e4b32af8817db98ce46236df36981f8a8cc7a125fbaa70f9a8d73bd19dac5"
+    },
+    {
+      "path": "benchmark/pace_research/reme_plus_promotion_gate.py",
+      "sha256": "96762ee05362bbd09fc5bb4c9e5e75a52f34a752bec348c65acb1a902ead4626"
+    },
+    {
+      "path": "benchmark/pace_research/paired_framework_run.py",
+      "sha256": "6edcae4e4ca91770fee61bde6cb22fdb43266650859ed6b46ebf4a09800e70cf"
+    },
+    {
+      "path": "tests/test_judge_binding.py",
+      "sha256": "c45ffafb69c2179af2096acbf4d4640e08b390a4cbf1dbf70693d0a2611e6f3f"
+    },
+    {
+      "path": "tests/test_reme_plus_promotion_gate.py",
+      "sha256": "4ae14be7b09cedfdef0e6c13a7ec6310994bfe45f2e39d19aa2e9d860e8f1082"
+    },
+    {
+      "path": "docs/2026-12-02/pace-judge-input-binding-contract-validation.json",
+      "sha256": "980f78aadbb9f253bcdb4dfdd4b741392424d79b3a14aebb7cef6f72fa31085e"
+    },
+    {
+      "path": "docs/2026-12-02/pace-nonbaseline-regression-venv.json",
+      "sha256": "d1e18c6d37642d3418adefa04954d4c639c3e3dbe166c2f3392346add03c2ecb"
+    },
+    {
+      "path": "README.md",
+      "sha256": "346141088e1fd0234e18dd1fcec7318085b5cf7105abed0b32a3ccb1144322f5"
+    },
+    {
+      "path": "docs/2026-12-02/pace-offline-failure-reporting-validation.json",
+      "sha256": "182b365059eb837e877d84e609ad399142d0459be65cc1760514727adeca3ad2"
+    },
+    {
+      "path": "benchmark/pace_research/diag02b_offline.py",
+      "sha256": "6693970e1fa5a5005e8f3a0b653bf3be7dad198e475585ab3311860a12e6f5fa"
+    },
+    {
+      "path": "benchmark/pace_research/eval05_preflight.py",
+      "sha256": "c0ddebc0b09c3a6e1b49f47f4237b58aed83391ad112d621112aa716bd0ddca4"
+    },
+    {
+      "path": "tests/test_offline_failure_reporting.py",
+      "sha256": "0e99d168c1b7fa176b8715bbc57d41d7c19caf3b9e07f2359abfe38593177bd7"
+    },
+    {
+      "path": "docs/2026-12-02/pace-reme-boundary-regression.json",
+      "sha256": "41d43ddd650e1a022da4eae63041f781e004ec3a9ac282c95fb49b908b2e3884"
+    },
+    {
+      "path": "docs/2026-12-02/pace-benchmark-dependency-metadata-validation.json",
+      "sha256": "c1b85215097a888e8c6051523e954e17681eed7499121def1f6ea5626ebb8766"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "229615589f2eed3e37e9cdb34babd89cd8d0a851c09a19ea8ce10e1274cb7ee6"
+    },
+    {
+      "path": "uv.lock",
+      "sha256": "6eab618ee2add4922b56a3852bffe6804157a1d42a10dbef755e2a93ccc5672a"
+    },
+    {
+      "path": "tests/test_benchmark_dependency_metadata.py",
+      "sha256": "0e89bcc34634cd9be32f00efd1be71623299aea9b25e69e40a383f7b65a20c47"
+    },
+    {
+      "path": "docs/2026-12-02/pace-experiment-framework-joint-regression.json",
+      "sha256": "1c5fc9813a941c9453012bbe337ebf3332b2d4d3c390a1eecf2331fc62bcbbe8"
+    },
+    {
+      "path": "docs/2026-12-02/pace-preflight-rebind-tool-validation.json",
+      "sha256": "adb9d1e522d264360d9c2d9869b48d936e95e769a436859e24ceb8f2de6f382a"
+    },
+    {
+      "path": "docs/2026-12-02/pace-current-experiment-state.md",
+      "sha256": "18546c08814cc56867d58abda7d725607068cecda77e0dcec215ed47af36a14f"
+    },
+    {
+      "path": "benchmark/pace_research/rebind_preflight_inputs.py",
+      "sha256": "b19ce17a199e6e36ed792d2deb98da8319a8a1ab6fabe80aef94fb63849e1015"
+    },
+    {
+      "path": "tests/test_rebind_preflight_inputs.py",
+      "sha256": "c36aabe255786f75cf4d54c825f01185fb74de37ed24b08fb65995fcf662e120"
+    },
+    {
+      "path": "docs/2026-12-02/pace-eval05-preflight-r5-current-inputs.json",
+      "sha256": "e5a1bb5b6919491d5539124f1b8cafda9cc3b23d914551d19f02cdfaa7a04191"
+    },
+    {
+      "path": "tests/test_pace_eval05_preflight.py",
+      "sha256": "3695e6b251c193d1895b39fec2cecf5ac418f3b3bcbcc2d6a9a499a26c40a239"
+    },
+    {
+      "path": "benchmark/pace_research/coord_coordinator.py",
+      "sha256": "8b24b233d3bf96e93d9f457de571cdd69b9fdb4401f8ecff0c5fc55b3d89b710"
+    },
+    {
+      "path": "benchmark/pace_research/coord_ledger.py",
+      "sha256": "840f76ddd41803442ef82c6ec8b864811d54d01159d59c860cf0e2789fc8cd1e"
+    },
+    {
+      "path": "docs/2026-12-02/pace-eval05-r5-current-source-local-validation.json",
+      "sha256": "70b79adc3aff15e6bea02034f24bbb9779260c19ab1d2bf04489a5c35eff1edf"
+    },
+    {
+      "path": "benchmark/pace_research/coord01_local.py",
+      "sha256": "deaa22a7ee78115c40c948059a61e71994d3e1146ced3a77924d2c8e4d9491e2"
+    },
+    {
+      "path": "docs/2026-12-02/pace-coord01-r5-current-source-local-validation.json",
+      "sha256": "39b36974040b1916c593314ac3d4135bd5e4ede84256d1f26b1a21dc31465355"
+    }
+  ],
+  "verification": {
+    "all_current_artifact_hashes_match_at_write_time": true,
+    "historical_index_revalidated_before_changes": {
+      "artifact_count": 69,
+      "hashes_matched": 69
+    },
+    "offline_only": true
+  }
+}

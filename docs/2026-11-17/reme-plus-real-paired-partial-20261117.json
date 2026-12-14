@@ -1,0 +1,120 @@
+{
+  "artifact": "reme-plus-real-paired-partial-20261117",
+  "date": "2026-11-17",
+  "status": "aborted_on_gateway_rate_and_service_errors",
+  "external_requests_total_across_attempts": 193,
+  "model_pair": {
+    "generation": "gpt-4o-mini",
+    "judge": "gpt-4o-mini"
+  },
+  "request_interval_seconds": 120,
+  "tls_mode": "RAG_TLS_VERIFY=false; direct relay mode; environment proxy bypassed",
+  "question_count_expected": 50,
+  "question_count_scored_paired": 14,
+  "all_generations_completed": true,
+  "all_answer_judges_scored": false,
+  "paired_metrics": {
+    "answer_correctness": {
+      "mean_paired_difference_pace_minus_reme": -0.0071,
+      "n_pairs": 14,
+      "pace_mean": 0.9643,
+      "paired_bootstrap_95_percent_ci": [
+        -0.0429,
+        0.0214
+      ],
+      "paired_losses": 1,
+      "paired_ties": 12,
+      "paired_wins": 1,
+      "reme_mean": 0.9714,
+      "two_sided_exact_sign_test_p": 1.0
+    },
+    "answer_relevance": {
+      "mean_paired_difference_pace_minus_reme": 0.0,
+      "n_pairs": 14,
+      "pace_mean": 1.0,
+      "paired_bootstrap_95_percent_ci": [
+        0.0,
+        0.0
+      ],
+      "paired_losses": 0,
+      "paired_ties": 14,
+      "paired_wins": 0,
+      "reme_mean": 1.0,
+      "two_sided_exact_sign_test_p": 1.0
+    },
+    "completeness": {
+      "mean_paired_difference_pace_minus_reme": -0.0107,
+      "n_pairs": 14,
+      "pace_mean": 0.9393,
+      "paired_bootstrap_95_percent_ci": [
+        -0.0571,
+        0.0393
+      ],
+      "paired_losses": 2,
+      "paired_ties": 11,
+      "paired_wins": 1,
+      "reme_mean": 0.95,
+      "two_sided_exact_sign_test_p": 1.0
+    },
+    "faithfulness": {
+      "mean_paired_difference_pace_minus_reme": -0.0286,
+      "n_pairs": 14,
+      "pace_mean": 0.9714,
+      "paired_bootstrap_95_percent_ci": [
+        -0.0714,
+        0.0
+      ],
+      "paired_losses": 2,
+      "paired_ties": 12,
+      "paired_wins": 0,
+      "reme_mean": 1.0,
+      "two_sided_exact_sign_test_p": 0.5
+    },
+    "four_axis_mean": {
+      "mean_paired_difference_pace_minus_reme": -0.0116,
+      "n_pairs": 14,
+      "pace_mean": 0.9688,
+      "paired_bootstrap_95_percent_ci": [
+        -0.0375,
+        0.0089
+      ],
+      "paired_losses": 2,
+      "paired_ties": 11,
+      "paired_wins": 1,
+      "reme_mean": 0.9804,
+      "two_sided_exact_sign_test_p": 1.0
+    }
+  },
+  "claim_support": {
+    "PACE": {
+      "expressed_supported_rate": 0.9444444444444444,
+      "n_must_have": 54,
+      "verdict_counts": {
+        "cannot_determine": 0,
+        "evidence_insufficient": 0,
+        "expressed_supported": 51,
+        "expressed_unsupported": 1,
+        "not_expressed": 2,
+        "wording_difference": 0
+      }
+    },
+    "ReMe": {
+      "expressed_supported_rate": 0.9444444444444444,
+      "n_must_have": 54,
+      "verdict_counts": {
+        "cannot_determine": 0,
+        "evidence_insufficient": 0,
+        "expressed_supported": 51,
+        "expressed_unsupported": 1,
+        "not_expressed": 2,
+        "wording_difference": 0
+      }
+    }
+  },
+  "response_models_match_protocol": true,
+  "status_detail": "aborted_on_request_error",
+  "known_actual_cost_usd_or_reserved_exposure_usd": 0.57995005,
+  "unknown_cost_entries_across_attempts": 11,
+  "limitation": "14 complete paired questions; promotion gate must reject incomplete scope",
+  "superiority_claim": false
+}

@@ -1,0 +1,46 @@
+{
+  "artifact": "v19-gpt56sol-span-judge-report",
+  "status": "completed_exploratory_not_formal",
+  "source_manifest": "benchmark/results/pace_research/alternate-span-judge/20261123-v19-gpt56sol-2q/manifest.json",
+  "generation_model": "gpt-5.6-sol",
+  "judge_model": "gpt-5.6-sol",
+  "protocol": "source-bound-contiguous-span-references-v1",
+  "summary": {
+    "n_requests": 4,
+    "n_scored": 4,
+    "n_contract_errors": 0,
+    "n_request_errors": 0,
+    "n_complete_pairs": 2,
+    "mean_pace_minus_reme": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.035,
+      "completeness": 0.25,
+      "answer_correctness": 0.135,
+      "four_axis_mean": 0.105
+    },
+    "paired_differences": {
+      "PU-L1-004": {
+        "faithfulness": 0.0,
+        "answer_relevance": 0.0,
+        "completeness": 0.33,
+        "answer_correctness": 0.2,
+        "four_axis_mean": 0.1325
+      },
+      "PU-L1-008": {
+        "faithfulness": 0.0,
+        "answer_relevance": 0.07,
+        "completeness": 0.17,
+        "answer_correctness": 0.07,
+        "four_axis_mean": 0.0775
+      }
+    }
+  },
+  "limitations": [
+    "Two previously used development questions; no independent holdout.",
+    "Same model generates and judges; source-span validation checks provenance rather than entailment.",
+    "PU-L1-008 PACE states at or after 14 weeks while its cited recommendation says after 14 weeks; the Judge did not flag the changed boundary.",
+    "PU-L1-008 context truncates the sentence supporting the most-accurate predictor claim at a page boundary."
+  ],
+  "promotion_decision": "candidate_not_promoted",
+  "next_action": "Recover the verified next-page continuation with its source provenance and add a boundary-drift alert; assess on a held-out set."
+}

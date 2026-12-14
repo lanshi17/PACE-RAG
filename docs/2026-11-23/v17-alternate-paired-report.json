@@ -1,0 +1,80 @@
+{
+  "artifact": "v17-alternate-paired-report",
+  "status": "completed_exploratory_not_formal",
+  "source_manifest": "benchmark/results/pace_research/alternate-paired/20261122-v17-gpt62sol-4q/manifest.json",
+  "model": "gpt-6.2-sol",
+  "pace_prompt_version": "pace-v17-topic-neighbor-completeness",
+  "reme_prompt_version": "pace-v2",
+  "questions": 4,
+  "requests": 16,
+  "scored_pairs": 4,
+  "mean_pace_minus_reme": {
+    "faithfulness": 0.0075,
+    "answer_relevance": -0.03,
+    "completeness": 0.2325,
+    "answer_correctness": -0.0175,
+    "four_axis_mean": 0.0481
+  },
+  "descriptive_bootstrap_95pct_ci_seed42": {
+    "faithfulness": [
+      -0.0075,
+      0.03
+    ],
+    "answer_relevance": [
+      -0.0425,
+      -0.02
+    ],
+    "completeness": [
+      0.0775,
+      0.325
+    ],
+    "answer_correctness": [
+      -0.0725,
+      0.03
+    ],
+    "four_axis_mean": [
+      0.0187,
+      0.0756
+    ]
+  },
+  "exact_sign_p_values_descriptive": {
+    "faithfulness": 1.0,
+    "answer_relevance": 0.125,
+    "completeness": 0.25,
+    "answer_correctness": 0.75,
+    "four_axis_mean": 0.125
+  },
+  "paired_differences": {
+    "PU-L1-004": {
+      "faithfulness": 0.0,
+      "answer_relevance": -0.05,
+      "completeness": 0.34,
+      "answer_correctness": -0.1,
+      "four_axis_mean": 0.0475
+    },
+    "PU-L1-008": {
+      "faithfulness": -0.01,
+      "answer_relevance": -0.03,
+      "completeness": 0.28,
+      "answer_correctness": -0.03,
+      "four_axis_mean": 0.0525
+    },
+    "PU-L1-009": {
+      "faithfulness": 0.0,
+      "answer_relevance": -0.02,
+      "completeness": 0.31,
+      "answer_correctness": 0.05,
+      "four_axis_mean": 0.085
+    },
+    "PU-L2-025": {
+      "faithfulness": 0.04,
+      "answer_relevance": -0.02,
+      "completeness": 0.0,
+      "answer_correctness": 0.01,
+      "four_axis_mean": 0.0075
+    }
+  },
+  "interpretation": "PACE v17 improved completeness on three of four development questions and had positive four-axis mean difference in all four pairs. Relevance decreased on all four pairs and the sample is four questions judged by the same alternate model used for generation; this is exploratory evidence only, not a formal superiority or clinical-safety result.",
+  "promotion_decision": "reject_formal_promotion_pending_registered_gpt5_protocol_full50_and_independent_holdout",
+  "mixing_policy": "never merge with GPT-5 formal scores or official price ledger"
+}

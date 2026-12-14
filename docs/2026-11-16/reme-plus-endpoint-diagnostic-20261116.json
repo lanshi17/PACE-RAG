@@ -1,0 +1,126 @@
+{
+  "artifact": "reme-plus-vs-reme-endpoint-diagnostic-20261116",
+  "status": "completed_full_pair_development_diagnostic",
+  "question_id": "PU-L3-024",
+  "generation_model": "gpt-4o-mini",
+  "judge_model": "gpt-5",
+  "route": "https://linxi.chat/v1",
+  "external_requests": 2,
+  "generation_requests": 1,
+  "answer_judge_requests": 1,
+  "reused_reme_generation_and_judge": true,
+  "all_generations_completed": true,
+  "all_answer_judges_scored": true,
+  "cost": {
+    "current_run_known_actual_usd": 0.02334265,
+    "combined_diagnostic_exposure_usd": 0.46127755,
+    "global_conservative_exposure_before_run_usd": 9.93254015,
+    "global_conservative_exposure_after_run_usd": 9.9558828,
+    "remaining_to_10_usd": 0.0441172
+  },
+  "scores": {
+    "answer_correctness": {
+      "mean_paired_difference_pace_minus_reme": 0.02,
+      "n_pairs": 1,
+      "pace_mean": 0.72,
+      "paired_bootstrap_95_percent_ci": [
+        0.02,
+        0.02
+      ],
+      "paired_losses": 0,
+      "paired_ties": 0,
+      "paired_wins": 1,
+      "reme_mean": 0.7,
+      "two_sided_exact_sign_test_p": 1.0
+    },
+    "answer_relevance": {
+      "mean_paired_difference_pace_minus_reme": 0.0,
+      "n_pairs": 1,
+      "pace_mean": 0.9,
+      "paired_bootstrap_95_percent_ci": [
+        0.0,
+        0.0
+      ],
+      "paired_losses": 0,
+      "paired_ties": 1,
+      "paired_wins": 0,
+      "reme_mean": 0.9,
+      "two_sided_exact_sign_test_p": 1.0
+    },
+    "completeness": {
+      "mean_paired_difference_pace_minus_reme": -0.1,
+      "n_pairs": 1,
+      "pace_mean": 0.4,
+      "paired_bootstrap_95_percent_ci": [
+        -0.1,
+        -0.1
+      ],
+      "paired_losses": 1,
+      "paired_ties": 0,
+      "paired_wins": 0,
+      "reme_mean": 0.5,
+      "two_sided_exact_sign_test_p": 1.0
+    },
+    "faithfulness": {
+      "mean_paired_difference_pace_minus_reme": 0.18,
+      "n_pairs": 1,
+      "pace_mean": 0.88,
+      "paired_bootstrap_95_percent_ci": [
+        0.18,
+        0.18
+      ],
+      "paired_losses": 0,
+      "paired_ties": 0,
+      "paired_wins": 1,
+      "reme_mean": 0.7,
+      "two_sided_exact_sign_test_p": 1.0
+    },
+    "four_axis_mean": {
+      "mean_paired_difference_pace_minus_reme": 0.025,
+      "n_pairs": 1,
+      "pace_mean": 0.725,
+      "paired_bootstrap_95_percent_ci": [
+        0.025,
+        0.025
+      ],
+      "paired_losses": 0,
+      "paired_ties": 0,
+      "paired_wins": 1,
+      "reme_mean": 0.7,
+      "two_sided_exact_sign_test_p": 1.0
+    }
+  },
+  "claim_support": {
+    "PACE": {
+      "expressed_supported_rate": 0.6,
+      "n_must_have": 5,
+      "verdict_counts": {
+        "cannot_determine": 0,
+        "evidence_insufficient": 0,
+        "expressed_supported": 3,
+        "expressed_unsupported": 0,
+        "not_expressed": 2,
+        "wording_difference": 0
+      }
+    },
+    "ReMe": {
+      "expressed_supported_rate": 0.6,
+      "n_must_have": 5,
+      "verdict_counts": {
+        "cannot_determine": 0,
+        "evidence_insufficient": 0,
+        "expressed_supported": 3,
+        "expressed_unsupported": 0,
+        "not_expressed": 2,
+        "wording_difference": 0
+      }
+    }
+  },
+  "limitations": [
+    "single-question development diagnostic",
+    "not sufficient for a general superiority or promotion claim",
+    "ReMe+ improves faithfulness and correctness here but loses completeness; relevance ties"
+  ],
+  "run_dir": "tmp/reme-plus-paired-gpt4omini-20261116-v3",
+  "protocol_sha256": "a0c2698d1b496e28d70c33f82d44fd3b220e401691757f8fb5191434b2b3033f"
+}

@@ -1,0 +1,99 @@
+{
+  "artifact": "grouped-citation-replay",
+  "source_path": "benchmark/results/pace_research/paired_framework/20261119-pacev11-compact-facet-full50-cont11",
+  "generation_sha256": "4d07f59a26a67423998f56f08501b88dacdcee19dde4782071064a77fe741450",
+  "rows_processed": 100,
+  "changed_rows": 5,
+  "by_arm": {
+    "ReMe": 1,
+    "PACE": 4
+  },
+  "status_changes": {
+    "citation_routing_complete -> citation_routing_complete": 3,
+    "no_citations -> citation_routing_complete": 1,
+    "no_citations -> numeric_support_gap": 1
+  },
+  "rows": [
+    {
+      "question_id": "PU-L1-002",
+      "system": "ReMe",
+      "before": "citation_routing_complete",
+      "after": "citation_routing_complete",
+      "before_citations": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ],
+      "after_citations": [
+        1,
+        4,
+        8,
+        2,
+        6
+      ]
+    },
+    {
+      "question_id": "PU-L1-003",
+      "system": "PACE",
+      "before": "no_citations",
+      "after": "citation_routing_complete",
+      "before_citations": [],
+      "after_citations": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        10
+      ]
+    },
+    {
+      "question_id": "PU-L1-011",
+      "system": "PACE",
+      "before": "no_citations",
+      "after": "numeric_support_gap",
+      "before_citations": [],
+      "after_citations": [
+        1,
+        4,
+        7,
+        8
+      ]
+    },
+    {
+      "question_id": "PU-L1-016",
+      "system": "PACE",
+      "before": "citation_routing_complete",
+      "after": "citation_routing_complete",
+      "before_citations": [
+        6
+      ],
+      "after_citations": [
+        6,
+        3,
+        1,
+        7
+      ]
+    },
+    {
+      "question_id": "PU-L4-001",
+      "system": "PACE",
+      "before": "citation_routing_complete",
+      "after": "citation_routing_complete",
+      "before_citations": [
+        2
+      ],
+      "after_citations": [
+        2,
+        4
+      ]
+    }
+  ],
+  "limitations": [
+    "Gold-blind lexical citation routing only; no semantic entailment or answer correctness.",
+    "Uses the original generation context order and fixed facet-routing diagnostic, not the original production response finalization."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "artifact": "pace-facet-routing-validation",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "changes": [
+    "For PACE KB v2, both ReMe QA entrypoints check that every covered facet has a citation to an attributed selected item or an explicit facet-specific insufficiency acknowledgement.",
+    "The prompt exposes selected candidate labels as routing hints, not semantic support.",
+    "The direct publication gate now requires the complete optimized SearchResponse and uses its items for PACE verify.",
+    "Missing or unusable v2 attribution fails closed; v1 without attribution retains legacy routing behavior.",
+    "Facet-line matching now keeps full case-insensitive English terms, excludes citation labels and common prose stopwords, and preserves single-letter A/B facet distinctions."
+  ],
+  "validation": {
+    "pytest_command": ".venv/bin/python -m pytest -o addopts='' -q tests/test_coverage_acknowledgement.py tests/test_context_optimizer.py tests/test_service_boundary.py tests/test_reme_pace_adapter.py tests/test_application_workflow.py tests/test_bm25_vector_rrf_contract.py tests/test_reme_plus.py tests/test_reme_plus_pipeline.py",
+    "pytest_result": "140 passed",
+    "ruff_result": "passed",
+    "diff_check": "passed",
+    "ruff_format_check": "not clean; formatter proposed changes in existing file sections, so no broad reformat was applied"
+  },
+  "source_sha256": {
+    "prenatal_rag/service/search.py": "6a42c5db8c1d09277d9fa97261daff6c227534ca5b6a00769d372303c24645f1",
+    "prenatal_rag/service/contracts.py": "cac4c9402dfe6db71aa09836cd907bb672e0b16124a234b707b24875cf36ae62",
+    "reme_pace_adapter/context.py": "c60729ab0c4527b8733e56c4da248dfb0bb05788d776fb8d62e933c4c98dce25",
+    "reme_pace_adapter/coverage_ack.py": "f49af8b6bbdb2cd081c11a35ba0d2288ba01eb2481ce2cca5a63c75ff3455435",
+    "reme_pace_adapter/gate.py": "58c334c9975686d23625f7de64c48e2bd2172a925a743daff11d29a2c180d596",
+    "reme_pace_adapter/qa.py": "2f13f91a8baaca3adc5a11ae7abe063d16f3684458e1af6c21fa3eb6cf7a383e",
+    "reme_pace_adapter/prompt.py": "e28a628354ca4488b5a1b75022c15c26db56fd3680bae2537a5218286eb439f7",
+    "tests/test_coverage_acknowledgement.py": "41eb7f4718243fde63c59b25c41e1b3bdae734b06ce68e6468f074b82d2357ca",
+    "tests/test_context_optimizer.py": "e909c3fffbbfe4c8941aa69fb3044c36ce3b230e6d70879896dbd2d8fd03d263",
+    "tests/test_service_boundary.py": "726f1cf1130506d9091fcd32ec1e84db42f152ff5bd6bbadfc7f974cc740c302",
+    "tests/test_reme_pace_adapter.py": "6db823b54b36fbac01f260a1b291486e0c02849c7c3d224c2641ac89a234bab8"
+  },
+  "limitations": [
+    "The line-routing check requires lexical facet overlap and an attributed citation on the same answer line; it does not prove that the evidence entails the claim or that the answer is clinically complete.",
+    "The HTTP adapter test used a localhost test server only; no external HTTP or model request was made.",
+    "Requiring an explicit insufficiency acknowledgement can reduce answer acceptance and has not been evaluated with a live generator."
+  ]
+}

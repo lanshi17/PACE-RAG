@@ -1,0 +1,44 @@
+{
+  "artifact": "pace-facet-single-query-diagnostic-v1",
+  "status": "completed_local_offline_posthoc",
+  "external_requests": 0,
+  "questions": 50,
+  "source_recall_mean_delta": 0.01,
+  "source_recall_paired_bootstrap_95_ci": [
+    -0.02,
+    0.04
+  ],
+  "source_recall_wins_ties_losses": [
+    2,
+    47,
+    1
+  ],
+  "changed_source_recall": [
+    {
+      "question_id": "PU-L1-002",
+      "source_recall_delta": 0.5,
+      "lexical_overlap_delta": -0.040000000000000036
+    },
+    {
+      "question_id": "PU-L1-011",
+      "source_recall_delta": -0.5,
+      "lexical_overlap_delta": 0.0
+    },
+    {
+      "question_id": "PU-L2-017",
+      "source_recall_delta": 0.5,
+      "lexical_overlap_delta": -0.040000000000000036
+    }
+  ],
+  "lexical_overlap_mean_delta": 0.008776833333333324,
+  "inputs": {
+    "docs/2026-12-02/pace-service-candidate-depth-sweep-current-r6.json": "d35193e45b7664610b41f2d19a4cfb289d40cd19f2acc29488a77158e6d2982d",
+    "docs/2026-12-02/pace-service-facet-bound-replay.json": "37f4540fb2e2c0af40e45eb1b22279daa44bbdd02e678a45d45f5ed9795d137b"
+  },
+  "promotion_allowed": false,
+  "limitations": [
+    "Post-hoc development replays; other controls and store identity require verification before causal comparison.",
+    "Source recall and lexical overlap are proxies, not semantic or answer quality.",
+    "Neither replay is an independent holdout or an end-to-end ReMe QA comparison."
+  ]
+}

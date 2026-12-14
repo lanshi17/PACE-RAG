@@ -1,0 +1,24 @@
+{
+  "artifact": "pace-current-experiment-index-v8-validation",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "index_sha256": "95f8d0af754ad971eb1a633eb5d3c92e3312ae5967f71d646ec557f8b5c41d5e",
+  "indexed_items": 18,
+  "hash_bound_items": 17,
+  "missing": [],
+  "drift": [],
+  "blind_review_sha256": {
+    "blind_review_csv": "868ca70b92948f1b75150a3b4209a59cd75a9145b7b083ea1d549c3fc0e83e90",
+    "blind_review_html": "86efe1e9528e9845611e91f2bf05586afcf7a8ef2d3628306ccc5173b794f595",
+    "blind_review_key": "9d95effa3ddd2e61f8a1206595e722e0e8c49a870aaddae0a067a878886729e2"
+  },
+  "blind_review_drift": [],
+  "blind_review_seed": 20261202,
+  "review_slots": 648,
+  "completed_reviews": 0,
+  "semantic_promotion_gate": "blocked_until_external_or_authorized_manual_review",
+  "unbound_items": [
+    "current_state"
+  ],
+  "policy": "State document is intentionally excluded from content hash because it references this index; experiment artifacts remain hash-bound."
+}

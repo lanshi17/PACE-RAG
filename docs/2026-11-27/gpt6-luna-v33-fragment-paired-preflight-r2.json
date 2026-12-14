@@ -1,0 +1,47 @@
+{
+  "artifact": "gpt6-luna-v33-fragment-paired-preflight",
+  "status": "passed_no_requests",
+  "model": "gpt-6-luna:stable",
+  "cases_path": "benchmark/results/pace_research/paired_framework/20261127-v33-fragment-paired-context-preflight-r2/cases.jsonl",
+  "cases_sha256": "dbd332f1458f42f12e22d4ea39acb7fd64528021098ec75a5f4252e642379099",
+  "dataset_path": "benchmark/qa/dataset/unified_62_seed42.json",
+  "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+  "question_ids": [
+    "PU-L3-024",
+    "PU-L3-027"
+  ],
+  "pace_prompt_version": "pace-v33-evidence-obligation-minimality",
+  "reme_prompt_version": "pace-v2",
+  "fragment_context_replay": "docs/2026-11-27/pace-service-fragment-integrated-replay-v2.json",
+  "fragment_context_replay_sha256": "28f4aea7a7128245ca5d30f866760cd8a3edc611d910c2a2f392a90189c8ce45",
+  "fragment_policy": {
+    "threshold_tokens": 3000,
+    "max_fragment_tokens": 600
+  },
+  "base_context_cases_sha256": "33b409253f46890ee5d60e8c75da01b150284a11cd8e8e033142e48f54427445",
+  "context_renderer_version": "common-evidence-v1",
+  "context_span_lineage": "validated against truth-store text and original anchor intervals",
+  "code_sha256": {
+    "benchmark/pace_research/paired_framework_run.py": "2d54a58d718df48c7b968ed4ca9ab03818848e1ebff8570715e560bd3f8e53fa",
+    "prenatal_rag/evidence/obligation_ledger.py": "8c4364b2fcb23ae0bab3d40d01762f5867bda17614e54cf630c57eb139ff40bb",
+    "benchmark/pace_research/alternate_paired_span_diagnostic.py": "c8db65bf000703c62ce98299b660ab87fddc1fc5a3608a338b166cbc661b85fa",
+    "benchmark/pace_research/judge_span_refs.py": "3ae234619e7e8035c9f5dcdbba43d44af3930fdac00f2ba95dd04561ee55ae91"
+  },
+  "generation_messages_sha256": {
+    "PU-L3-024": {
+      "PACE": "92eacfc611deba0bbacf2cd8885068320c7c786558bcdb0f9a71064a043204e8",
+      "ReMe": "538fd1f4911e15df91fa076c82dffb868193e64f915acc63add7e9756a971b7c"
+    },
+    "PU-L3-027": {
+      "PACE": "dfbcb298f19a319beabd7b2de70085dbb8cdfe4ddf42e8f6ff36eb3e451fa59d",
+      "ReMe": "da7b5029ec5542c1e5d2ca14b0b93c0dbced9360decc1305f9debf9748ddc042"
+    }
+  },
+  "planned_external_requests": 6,
+  "expected_reused_generation_count": 2,
+  "seed_generation_path": "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-full50-span/results.jsonl",
+  "seed_requirement": "Reuse only the two ReMe generations if the completed full50 result contains exact message hashes, completed finish reason, and gpt-6-luna readback; otherwise regenerate and update request count before execution.",
+  "external_requests": 0,
+  "result_scope": "exploratory only; never merge into formal GPT-5 scores",
+  "gold_excluded_from_generation_cases": true
+}

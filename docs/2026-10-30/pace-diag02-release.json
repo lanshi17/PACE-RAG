@@ -1,0 +1,35 @@
+{
+  "artifact": "pace_task_release",
+  "task_id": "PACE-DIAG-02",
+  "released_at": "2026-10-30T17:58:46.337742+08:00",
+  "status": "released; executable zero-external-request task",
+  "role": "reviewer publishes and accepts; executor implements and diagnoses",
+  "files": {
+    "docs/2026-10-30/pace-diag01-review.md": "6b597b396af46c0da54edd38a0e5387349fa42ff3526f6991394f43b229fe14c",
+    "docs/2026-10-30/pace-diag01-review-evidence.json": "554dd9fb2e9d18726651319eed5504b505c7862f9dac5f89f037ef96ae1bae9a",
+    "docs/2026-10-30/pace-diag-02-task.md": "cc0c4477f6865b693e22c16dfc0e7755168bb1d185d55b826b59a1209f90f1b9",
+    "docs/2026-10-30/pace-diag02-inputs.json": "243d7c446cf468ff1e063837f03dd22f21fcced7903d7cbe49b83c65f0f54761"
+  },
+  "review": {
+    "overall": "partial; remain open",
+    "B1": "Holm and duplicate rejection accepted; full input validation not accepted",
+    "B2": "accepted for task-defined verified side hash cases",
+    "B3": "disconnect and first-stop fixtures accepted; generic tri-state/provenance not accepted",
+    "binding": "not accepted; transport helper omitted and old report bound",
+    "reconstruction_and_decomposition": "accepted",
+    "text_diagnosis": "partial; ten support assessments unknown",
+    "next_task": "PACE-DIAG-02; zero external model/embedding requests; zero paid budget"
+  },
+  "verified_fixed_inputs": 317,
+  "limits": {
+    "external_model_requests": 0,
+    "embedding_requests": 0,
+    "paid_budget_usd": 0,
+    "production_batch_id": null,
+    "production_acceptance_or_ledger": false,
+    "local_http_fixture": "loopback with dummy key and independent new IDs only",
+    "old_batches": "sealed; no append/reopen/retry"
+  },
+  "production_authorization": false,
+  "next_task": "docs/2026-10-30/pace-diag-02-task.md"
+}

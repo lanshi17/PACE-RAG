@@ -1,0 +1,102 @@
+{
+  "artifact": "pace-v7-v4-shared-context-prompt-ablation-plan",
+  "status": "partial_diagnostics_completed_not_promoted",
+  "external_requests": 0,
+  "question_ids": [
+    "PU-L1-004",
+    "PU-L2-020",
+    "PU-L3-027",
+    "PU-L4-002"
+  ],
+  "question_count": 4,
+  "selection": "lexicographically first ID within each difficulty; no outcome or gold selection",
+  "excluded_question_ids": [
+    "PU-L1-001",
+    "PU-L1-002",
+    "PU-L1-003",
+    "PU-L2-017",
+    "PU-L2-018",
+    "PU-L2-019",
+    "PU-L3-024",
+    "PU-L3-025",
+    "PU-L3-026",
+    "PU-L4-001",
+    "PU-L4-003"
+  ],
+  "generation_model_both_arms": "gpt-4o-mini",
+  "judge_model_both_arms": "gpt-5",
+  "same_pace_selected_evidence_for_both_arms": true,
+  "prompts": {
+    "PACE": "pace-v7-evidence-detail-fidelity",
+    "ReMe": "pace-v4-evidence-linked-completeness"
+  },
+  "interpretation": "ReMe arm label is reused by the runner; semantically this is PACE-v7 versus PACE-v4 on identical PACE-selected evidence.",
+  "generation_reuse": false,
+  "judge_reuse": false,
+  "estimate": {
+    "max_requests": 18,
+    "n_generation_requests": 8,
+    "n_answer_judge_requests": 8,
+    "n_safety_judge_requests": 2,
+    "reservation_safety_factor": 2.0,
+    "message_framing_allowance_tokens": 128,
+    "reserved_cost_usd_upper_bound": 0.812819
+  },
+  "scope_limits": [
+    "Four questions are development diagnostics, not an independent test or superiority estimate.",
+    "Only prompt version changes; both arms use identical PACE-selected evidence and the same model/renderer/Judge.",
+    "Budget preflight must include the reconciled prior project exposure and unknown-cost reserves before execution."
+  ],
+  "runs": [
+    {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-v7-v4-prompt-diagnostic-v3",
+      "status": "completed",
+      "question_ids": [
+        "PU-L1-003",
+        "PU-L2-019",
+        "PU-L3-026",
+        "PU-L4-003"
+      ],
+      "four_axis_mean_difference_v7_minus_v4": -0.015,
+      "paired_bootstrap_95_percent_ci": [
+        -0.2294,
+        0.1931
+      ],
+      "faithfulness_difference_v7_minus_v4": -0.11,
+      "known_official_price_equivalent_usd": 0.22329945
+    },
+    {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-v7-v4-prompt-diagnostic-v4",
+      "status": "aborted_on_request_error",
+      "question_ids": [
+        "PU-L1-004",
+        "PU-L2-020",
+        "PU-L3-027",
+        "PU-L4-002"
+      ],
+      "generation_responses": 5,
+      "answer_judges_scored": 0,
+      "known_official_price_equivalent_usd": 0.00695835,
+      "unknown_cost_reserved_upper_bound_usd": 0.0042999,
+      "failed_question_id": "PU-L3-027"
+    }
+  ],
+  "earlier_failed_attempts": [
+    {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-v7-v4-prompt-diagnostic-v1",
+      "failed_question_id": "PU-L1-001",
+      "send_status": "unknown",
+      "unknown_cost_reserved_upper_bound_usd": 0.0043287,
+      "retried": false
+    },
+    {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-v7-v4-prompt-diagnostic-v2",
+      "failed_question_id": "PU-L1-002",
+      "send_status": "unknown",
+      "unknown_cost_reserved_upper_bound_usd": 0.0043473,
+      "retried": false
+    }
+  ],
+  "completed_paired_question_count": 4,
+  "conclusion": "The matched-context prompt ablation shows no measurable improvement in four development questions. v7 is not promoted; further prompting is deprioritized in favor of evidence-selection diagnosis."
+}

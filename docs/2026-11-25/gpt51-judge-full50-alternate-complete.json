@@ -1,0 +1,65 @@
+{
+  "artifact": "gpt51-judge-full50-alternate-complete",
+  "status": "completed_diagnostic_not_formal_gate",
+  "judge_model": "gpt-5.1",
+  "question_count": 50,
+  "n_pairs_scored": 50,
+  "summary": {
+    "faithfulness": {
+      "mean_difference": -0.021400000000000006,
+      "wins": 11,
+      "ties": 20,
+      "losses": 19
+    },
+    "answer_relevance": {
+      "mean_difference": 0.003599999999999992,
+      "wins": 13,
+      "ties": 26,
+      "losses": 11
+    },
+    "completeness": {
+      "mean_difference": 0.01639999999999999,
+      "wins": 17,
+      "ties": 15,
+      "losses": 18
+    },
+    "answer_correctness": {
+      "mean_difference": -0.011800000000000007,
+      "wins": 14,
+      "ties": 17,
+      "losses": 19
+    },
+    "four_axis_mean": {
+      "mean_difference": -0.003300000000000006,
+      "wins": 19,
+      "ties": 5,
+      "losses": 26
+    }
+  },
+  "claim_assessment_verdict_counts": {
+    "PACE:evidence_insufficient": 2,
+    "PACE:expressed_supported": 128,
+    "PACE:expressed_unsupported": 2,
+    "PACE:not_expressed": 30,
+    "PACE:wording_difference": 18,
+    "ReMe:expressed_supported": 130,
+    "ReMe:expressed_unsupported": 1,
+    "ReMe:not_expressed": 37,
+    "ReMe:wording_difference": 12
+  },
+  "source_rows": [
+    "docs/2026-11-25/gpt51-judge-full50-rows.jsonl",
+    "docs/2026-11-25/gpt51-judge-full50-retry-rows.jsonl"
+  ],
+  "source_runs": [
+    "benchmark/results/pace_research/paired_framework/20261124-v22-formal-judge-gpt41mini-noquote-cont5",
+    "benchmark/results/pace_research/paired_framework/20261125-v2-numeric-retrieval-v28-diagnostic",
+    "benchmark/results/pace_research/paired_framework/20261125-v3-rhythm-retrieval-diagnostic"
+  ],
+  "limitations": [
+    "Generation answers are reused from gpt-4.1-mini batches.",
+    "This alternate Judge is gpt-5.1, not the registered GPT-5 formal protocol.",
+    "The two connection-error rows were retried individually at the same low rate.",
+    "No promotion decision is made from this alternate score alone."
+  ]
+}

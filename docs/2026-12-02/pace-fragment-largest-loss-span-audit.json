@@ -1,0 +1,433 @@
+{
+  "artifact": "pace-fragment-largest-loss-span-audit",
+  "design": "Post-hoc analysis of three largest lexical decreases in the existing 50-question paired replay. Original replay hashes and truth-store/database hashes are verified, and selected text and offsets are independently checked against truth-store chunks.",
+  "external_requests": 0,
+  "input_sha256": {
+    "docs/2026-12-02/pace-depth16-exact-fragment-paired-posthoc.json": "e8f71c79732269f32a379405ac316f8683646c472b5a4998f7529acc7de9c96b",
+    "/tmp/pace-depth16-span-whole-20261202.json": "7083bfef53ac8da0e8897e164becafe72adceeba3c2b5ce647edf0c5836fe0fd",
+    "/tmp/pace-depth16-span-fragment-20261202.json": "c5e7afafb98c01f71c4da98ae59c504bdf6aeebe02f01a23b81f59769d000003",
+    "benchmark/qa/dataset/unified_62_seed42.json": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "/data/yangzs/Projects/01_Platform/06_PACE_RAG/tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store/evidence.sqlite3": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736"
+  },
+  "rows": [
+    {
+      "question_id": "PU-L4-001",
+      "question": "A pregnant woman asks whether commercial 4D fetal keepsake imaging is safe. How should she be counseled?",
+      "whole_macro": 0.88095,
+      "fragment_macro": 0.622025,
+      "whole_anchor_ids": [
+        675,
+        264,
+        405,
+        684,
+        148
+      ],
+      "fragment_anchor_ids": [
+        675,
+        264,
+        405,
+        684,
+        148,
+        189,
+        620,
+        580,
+        675,
+        264,
+        263,
+        263,
+        405,
+        405,
+        684,
+        620
+      ],
+      "claims": [
+        {
+          "claim": "Follow the ALARA principle",
+          "whole_ratio": 1.0,
+          "fragment_ratio": 1.0,
+          "lost_terms": [],
+          "gained_terms": [],
+          "lost_term_origins": []
+        },
+        {
+          "claim": "Non-medical keepsake ultrasound is discouraged",
+          "whole_ratio": 1.0,
+          "fragment_ratio": 0.25,
+          "lost_terms": [
+            "discouraged",
+            "keepsake",
+            "non-medical"
+          ],
+          "gained_terms": [],
+          "lost_term_origins": [
+            {
+              "term": "discouraged",
+              "anchor_id": "684",
+              "source_id": "FDA-ultrasound-imaging",
+              "excerpt": "asound solely for non-medical purposes such as obtaining fetal ‘keepsake’ videos has been discouraged. Keepsake images or videos are reasonable if they are produced during a medically-indicat",
+              "selected_fragments_same_anchor": [
+                {
+                  "fragment_id": "684:0",
+                  "start": 77,
+                  "end": 2777
+                },
+                {
+                  "fragment_id": "684:3",
+                  "start": 9103,
+                  "end": 9949
+                }
+              ]
+            },
+            {
+              "term": "keepsake",
+              "anchor_id": "684",
+              "source_id": "FDA-ultrasound-imaging",
+              "excerpt": "rthermore, the use of ultrasound solely for non-medical purposes such as obtaining fetal ‘keepsake’ videos has been discouraged. Keepsake images or videos are reasonable if they are produc",
+              "selected_fragments_same_anchor": [
+                {
+                  "fragment_id": "684:0",
+                  "start": 77,
+                  "end": 2777
+                },
+                {
+                  "fragment_id": "684:3",
+                  "start": 9103,
+                  "end": 9949
+                }
+              ]
+            },
+            {
+              "term": "non-medical",
+              "anchor_id": "684",
+              "source_id": "FDA-ultrasound-imaging",
+              "excerpt": "ent use of ultrasound imaging in pregnancy. Furthermore, the use of ultrasound solely for non-medical purposes such as obtaining fetal ‘keepsake’ videos has been discouraged. Keepsake images ",
+              "selected_fragments_same_anchor": [
+                {
+                  "fragment_id": "684:0",
+                  "start": 77,
+                  "end": 2777
+                },
+                {
+                  "fragment_id": "684:3",
+                  "start": 9103,
+                  "end": 9949
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "claim": "3D/4D format does not guarantee safety",
+          "whole_ratio": 0.6667,
+          "fragment_ratio": 0.6667,
+          "lost_terms": [],
+          "gained_terms": [],
+          "lost_term_origins": []
+        },
+        {
+          "claim": "Recommend medically indicated ultrasound performed by qualified personnel",
+          "whole_ratio": 0.8571,
+          "fragment_ratio": 0.5714,
+          "lost_terms": [
+            "medically",
+            "personnel"
+          ],
+          "gained_terms": [],
+          "lost_term_origins": [
+            {
+              "term": "medically",
+              "anchor_id": "684",
+              "source_id": "FDA-ultrasound-imaging",
+              "excerpt": " been discouraged. Keepsake images or videos are reasonable if they are produced during a medically-indicated exam, and if no additional exposure is required.\n## Information for Patients in",
+              "selected_fragments_same_anchor": [
+                {
+                  "fragment_id": "684:0",
+                  "start": 77,
+                  "end": 2777
+                },
+                {
+                  "fragment_id": "684:3",
+                  "start": 9103,
+                  "end": 9949
+                }
+              ]
+            },
+            {
+              "term": "personnel",
+              "anchor_id": "684",
+              "source_id": "FDA-ultrasound-imaging",
+              "excerpt": "es regulate the use of diagnostic ultrasound through recommendations and requirements for personnel qualifications, quality assurance and quality control programs and facility accreditation",
+              "selected_fragments_same_anchor": [
+                {
+                  "fragment_id": "684:0",
+                  "start": 77,
+                  "end": 2777
+                },
+                {
+                  "fragment_id": "684:3",
+                  "start": 9103,
+                  "end": 9949
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-015",
+      "question": "What is expected of the fetal bladder and kidneys at the mid-trimester scan?",
+      "whole_macro": 0.9444333333333333,
+      "fragment_macro": 0.8222333333333333,
+      "whole_anchor_ids": [
+        660,
+        266,
+        583,
+        399,
+        491,
+        271,
+        268,
+        272
+      ],
+      "fragment_anchor_ids": [
+        266,
+        660,
+        583,
+        399,
+        491,
+        266,
+        266,
+        271,
+        271,
+        268,
+        268,
+        268,
+        262,
+        262,
+        264,
+        264
+      ],
+      "claims": [
+        {
+          "claim": "Both kidneys and the bladder should be visualized",
+          "whole_ratio": 1.0,
+          "fragment_ratio": 1.0,
+          "lost_terms": [],
+          "gained_terms": [],
+          "lost_term_origins": []
+        },
+        {
+          "claim": "The bladder should not reach the umbilical cord insertion",
+          "whole_ratio": 1.0,
+          "fragment_ratio": 0.8,
+          "lost_terms": [
+            "reach"
+          ],
+          "gained_terms": [],
+          "lost_term_origins": [
+            {
+              "term": "reach",
+              "anchor_id": "272",
+              "source_id": "ISUOG-midtrimester-2022",
+              "excerpt": "dicates a need for reassessment in the\nthird trimester80,81. The fetal bladder should not reach the\nlevel of the umbilical cord insertion. At 18 and 22 weeks,\nthe 95\nth centile for the ",
+              "selected_fragments_same_anchor": []
+            }
+          ]
+        },
+        {
+          "claim": "Enlarged or persistently non-visible bladder should prompt referral",
+          "whole_ratio": 0.8333,
+          "fragment_ratio": 0.6667,
+          "lost_terms": [
+            "persistently"
+          ],
+          "gained_terms": [],
+          "lost_term_origins": [
+            {
+              "term": "persistently",
+              "anchor_id": "491",
+              "source_id": "ISUOG_2019_fetal-biometry-growth",
+              "excerpt": "FW.\n• Operators should undergo retraining if images are of\npoor quality, measurements are persistently outside\nthe 95% limits of agreement or Z-score distributions\ndiffer from expected values ",
+              "selected_fragments_same_anchor": [
+                {
+                  "fragment_id": "491:0",
+                  "start": 10517,
+                  "end": 12523
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L3-025",
+      "question": "What are the sonographic findings and mechanisms of the lemon sign and banana sign in open spina bifida? What are the associated conditions and prognosis?",
+      "whole_macro": 0.5732,
+      "fragment_macro": 0.48965,
+      "whole_anchor_ids": [
+        403,
+        94,
+        512,
+        587,
+        268,
+        37,
+        325
+      ],
+      "fragment_anchor_ids": [
+        94,
+        512,
+        403,
+        587,
+        268,
+        37,
+        325,
+        512,
+        511,
+        511,
+        511,
+        515,
+        515,
+        515,
+        403
+      ],
+      "claims": [
+        {
+          "claim": "The lemon sign is bilateral inward frontal-bone scalloping associated with reduced intracranial pressure",
+          "whole_ratio": 0.4,
+          "fragment_ratio": 0.4,
+          "lost_terms": [
+            "lemon"
+          ],
+          "gained_terms": [
+            "bilateral"
+          ],
+          "lost_term_origins": [
+            {
+              "term": "lemon",
+              "anchor_id": "268",
+              "source_id": "ISUOG-midtrimester-2022",
+              "excerpt": "OT, left ventricular\noutﬂow tract.\nnarrow, echolucent sutures. Alterations of shape (e.g.\nlemon, strawberry, cloverleaf) should be documented\nand investigated57,58.\n- Integrity: no bony",
+              "selected_fragments_same_anchor": [
+                {
+                  "fragment_id": "268:0",
+                  "start": 28551,
+                  "end": 30480
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "claim": "The banana sign is cerebellar deformation associated with Chiari II hindbrain herniation",
+          "whole_ratio": 0.7778,
+          "fragment_ratio": 0.7778,
+          "lost_terms": [],
+          "gained_terms": [],
+          "lost_term_origins": []
+        },
+        {
+          "claim": "Direct spinal findings include posterior-element defects and possible dorsal myelomeningocele",
+          "whole_ratio": 0.6667,
+          "fragment_ratio": 0.5556,
+          "lost_terms": [
+            "defects"
+          ],
+          "gained_terms": [],
+          "lost_term_origins": [
+            {
+              "term": "defects",
+              "anchor_id": "268",
+              "source_id": "ISUOG-midtrimester-2022",
+              "excerpt": "metry section.\n- Shape: the skull normally has an oval shape without\nfocal protrusions or defects and is interrupted only by\nTable 1 Suggested minimum (and *optional) requirements for\nbas",
+              "selected_fragments_same_anchor": [
+                {
+                  "fragment_id": "268:0",
+                  "start": 28551,
+                  "end": 30480
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "claim": "Associated findings include ventriculomegaly, lower-limb motor impairment, and neurogenic bladder/bowel dysfunction",
+          "whole_ratio": 0.6364,
+          "fragment_ratio": 0.4545,
+          "lost_terms": [
+            "bowel",
+            "impairment"
+          ],
+          "gained_terms": [],
+          "lost_term_origins": [
+            {
+              "term": "bowel",
+              "anchor_id": "268",
+              "source_id": "ISUOG-midtrimester-2022",
+              "excerpt": "ormal\nNo evidence of diaphragmatic hernia\nAbdomen Stomach in normal position on left side\nBowel normal (not dilated or hyperechogenic)\nGallbladder on right side*\nBoth kidneys present, n",
+              "selected_fragments_same_anchor": [
+                {
+                  "fragment_id": "268:0",
+                  "start": 28551,
+                  "end": 30480
+                }
+              ]
+            },
+            {
+              "term": "impairment",
+              "anchor_id": "325",
+              "source_id": "ISUOG-Practice-Guidelines-ultrasound-in-preterm-birth",
+              "excerpt": " prematurity\nand sepsis, while the long-term sequelae include cere-\nbral palsy, cognitive impairment and behavioral/social\ndeﬁcits\n6. Apart from the health consequences for the\nindividual an",
+              "selected_fragments_same_anchor": [
+                {
+                  "fragment_id": "325:0",
+                  "start": 227,
+                  "end": 2464
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "claim": "Prognosis is related to lesion level but also to functional and brain findings",
+          "whole_ratio": 0.625,
+          "fragment_ratio": 0.75,
+          "lost_terms": [],
+          "gained_terms": [
+            "lesion"
+          ],
+          "lost_term_origins": []
+        },
+        {
+          "claim": "Multidisciplinary management is needed",
+          "whole_ratio": 0.3333,
+          "fragment_ratio": 0.0,
+          "lost_terms": [
+            "management"
+          ],
+          "gained_terms": [],
+          "lost_term_origins": [
+            {
+              "term": "management",
+              "anchor_id": "587",
+              "source_id": "SMFM_consult-57_soft-ultrasound-markers",
+              "excerpt": ", Kuller JA, Craigo S, Norton ME. Mild fetal\nventriculomegaly: diagnosis, evaluation, and management. Am J Obstet\nGynecol 2018;219:B2–9.\n6. Malone FD, Canick JA, Ball RH, et al. First-trimes",
+              "selected_fragments_same_anchor": [
+                {
+                  "fragment_id": "587:0",
+                  "start": 55107,
+                  "end": 57208
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Term attribution follows the original substring-based lexical proxy; matches can occur inside unrelated words and do not establish semantic support.",
+    "Existing development-set cases were selected after observing outcomes; no independent confirmation or clinical judgment.",
+    "Replay and database hashes bind the historical selected texts; no retrieval rerun or policy evaluation was performed."
+  ]
+}

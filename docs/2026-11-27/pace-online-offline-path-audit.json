@@ -1,0 +1,11 @@
+{
+  "artifact": "pace-online-offline-path-audit",
+  "status": "completed_no_requests",
+  "offline_v32_context": "benchmark/results/pace_research/context_candidates/20261125-bm25-vector-rrf-top8-context-v1.json",
+  "offline_path": "one whole-question BM25 ranking and one cached whole-question vector ranking fused using RRF, then offline fragment selection",
+  "online_path": "whole question plus gold-blind planned query facets; each query uses BM25 + vector RRF and query-level RRF; service joint selection",
+  "implication": "The offline v32 paired preflight does not validate the online multi-query retrieval or end-to-end ReMe+ path. A frozen online-path paired run is required for an online superiority claim.",
+  "adapter_fix": "PaceKbSearchBackend now honors explicitly supplied positive candidate_limit without changing required channels",
+  "validation": "91 targeted tests passed; ruff and pyright passed",
+  "external_requests": 0
+}

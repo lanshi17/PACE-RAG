@@ -1,0 +1,782 @@
+{
+  "artifact": "pace-version-aware-selection-audit",
+  "status": "completed_local_offline_experiments",
+  "external_requests": 0,
+  "research_question": "How do verified PACE supersession metadata and selector protection affect the retrieval of the current cardiac indication anchor?",
+  "conclusion": {
+    "verified_chain": "2006 -> 2013 -> 2023; anchor 426 is whole-source superseded and classified comparative, while 542 is not superseded by the sidecar and remains primary_support. This identifies the terminal node in the reviewed corpus chain, not a claim about global latestness.",
+    "replay": "All 50 cases retained identical query plans, per-channel rankings, per-query RRF pools, and query-level RRF candidate pools between v3 and v5. Metadata changes only selection/bucketing.",
+    "promotion": "Version-aware endpoint reserve results still fail the strict global superiority gate. Keep production settings unchanged."
+  },
+  "version_evidence": {
+    "metadata_version": "pace-metadata-20261030-v3",
+    "metadata_files_sha256": {
+      "schema.json": "a64ec6cba084d27c342b13a02ad33a2418318b0748af08fcf08c2d6bb2dafe4d",
+      "anchor-metadata.jsonl": "d31aa469c91536c3fde2c032e619bdc913495657ef98a3122a44a68fed0c5b3d",
+      "relations.jsonl": "85df337ccf05fa1cee9a00928bf8b5664f2cae9155d815ac692dd23fa233c5d5",
+      "comparison-config.json": "861863fe3e4749a96131f823c63c953bdd9526faece6bcba28c9407c417c1969"
+    },
+    "source_identity": {
+      "ISUOG_2005_basic-cardiac-screening": {
+        "doi": "10.1002/uog.2677",
+        "publication_year": 2006,
+        "year_basis": "title_page_exact_span",
+        "pdf_sha256": "6909fb05c742de9504b9ad00d1a959d78dff2f66cc9955ea3f090ccd95f8c174",
+        "text_sha256": "2d59660c319f33e2b2978ab7ae833eff5c31342cdf6b348f1c9b4af3ba779358",
+        "version_basis": {
+          "basis": "title_page_and_doi",
+          "hash": {
+            "pdf_sha256": "6909fb05c742de9504b9ad00d1a959d78dff2f66cc9955ea3f090ccd95f8c174",
+            "source_text_sha256": "2d59660c319f33e2b2978ab7ae833eff5c31342cdf6b348f1c9b4af3ba779358"
+          },
+          "source": {
+            "path": "benchmark/data/evidence_store/texts/ISUOG_2005_basic-cardiac-screening.txt",
+            "sha256": "2d59660c319f33e2b2978ab7ae833eff5c31342cdf6b348f1c9b4af3ba779358"
+          },
+          "span": {
+            "char_end": 393,
+            "char_start": 189,
+            "coordinate_system": "evidence_store_text_unicode_codepoints_half_open",
+            "quote": "Ultrasound Obstet Gynecol 2006; 27: 107–113\nPublished online in Wiley InterScience (www.interscience.wiley.com). DOI: 10.1002/uog.2677\nGUIDELINES\nCardiac screening examination of the fetus: guidelines for",
+            "quote_sha256": "5c746db49aefc01ffcd5be3b25e36758e2bc32419de8397ba399fae89080b2a7"
+          },
+          "status": "verified"
+        }
+      },
+      "ISUOG-fetal-cardiac-screening-2023": {
+        "doi": "10.1002/uog.26224",
+        "publication_year": 2023,
+        "year_basis": "title_page_exact_span",
+        "pdf_sha256": "3b9efcc7cfe173abec4bbf01e4e57049b7134aca37e2891896e85deedc9ffbdf",
+        "text_sha256": "d916a4705d470166c08a2c32dc51c4eb73c9325346ec3c6c7b944de88d2bcfde",
+        "version_basis": {
+          "basis": "title_page_and_doi",
+          "hash": {
+            "pdf_sha256": "3b9efcc7cfe173abec4bbf01e4e57049b7134aca37e2891896e85deedc9ffbdf",
+            "source_text_sha256": "d916a4705d470166c08a2c32dc51c4eb73c9325346ec3c6c7b944de88d2bcfde"
+          },
+          "source": {
+            "path": "benchmark/data/evidence_store/texts/ISUOG-fetal-cardiac-screening-2023.txt",
+            "sha256": "d916a4705d470166c08a2c32dc51c4eb73c9325346ec3c6c7b944de88d2bcfde"
+          },
+          "span": {
+            "char_end": 525,
+            "char_start": 189,
+            "coordinate_system": "evidence_store_text_unicode_codepoints_half_open",
+            "quote": "Ultrasound Obstet Gynecol 2023; 61: 788–803\nPublished online in Wiley Online Library (wileyonlinelibrary.com). DOI: 10.1002/uog.26224.\nThis is an open access article under the terms of the Creative Commons Attribution License, which permits use, distribution and\nreproduction in any medium, provided the original work is properly cited.",
+            "quote_sha256": "c554d91764d70d4b7cde1410d0cc42ef595bcbec7e1e0337e5c6fbf78f476d31"
+          },
+          "status": "verified"
+        }
+      }
+    },
+    "verified_supersession_chain": [
+      {
+        "relation_id": "isuog-cardiac-2006-superseded-by-2013",
+        "verified": true,
+        "status": "verified_in_corpus",
+        "scope": "whole_source",
+        "old_side": {
+          "source_id": "ISUOG_2005_basic-cardiac-screening",
+          "anchor_id": 420,
+          "in_corpus": true,
+          "text_sha256": "2d59660c319f33e2b2978ab7ae833eff5c31342cdf6b348f1c9b4af3ba779358"
+        },
+        "new_side": {
+          "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+          "anchor_id": 291,
+          "in_corpus": true,
+          "text_sha256": "b14d61303c25997fa197194c975bf70af9b123b9c6bd8af212feb9e8f64be83f"
+        },
+        "basis_quote": "uted freely with the\npermission of ISUOG (info@isuog.org).\nINTRODUCTION\nThis document constitutes a revised and updated version\nof the previously published ISUOG guidelines for cardiac\nscreening in midgestation\n1 and reﬂects current know-\nledge about prenatal detection of",
+        "reference_quote": "ening examina-\ntion of the fetal heart. Ultrasound Obstet Gynecol 2013;\n41: 348–359.’\nREFERENCES\n1. Cardiac screening examination of the fetus: guidelines for\nperforming the ‘basic’ and ‘extended basic’ cardiac scan.Ultra-\nsound Obstet Gynecol 2006; 27: 107–113.\n2. Ant"
+      },
+      {
+        "relation_id": "isuog-cardiac-2013-superseded-by-2023",
+        "verified": true,
+        "status": "verified_in_corpus",
+        "scope": "whole_source",
+        "old_side": {
+          "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+          "anchor_id": 291,
+          "in_corpus": true,
+          "text_sha256": "b14d61303c25997fa197194c975bf70af9b123b9c6bd8af212feb9e8f64be83f"
+        },
+        "new_side": {
+          "source_id": "ISUOG-fetal-cardiac-screening-2023",
+          "anchor_id": 533,
+          "in_corpus": true,
+          "text_sha256": "d916a4705d470166c08a2c32dc51c4eb73c9325346ec3c6c7b944de88d2bcfde"
+        },
+        "basis_quote": "ides recommendations for low-risk fetal car-\ndiac ultrasound screening during the second trimester,\nupdated from previously published Guidelines\n1.T h e\npractical implementation of late ﬁrst-trimester and early\nsecond-trimester cardiac screenin",
+        "reference_quote": "Allan LD, Chaoui R, Copel JA, DeVore GR, Hecher K, Lee W,\nMunoz H, Paladini D, Tutschek B, Yagel S. ISUOG Practice Guidelines (updated):\nsonographic screening examination of the fetal heart. Ultrasound Obstet Gynecol\n2013; 41: 348–359.\n2. De Groote K, Vanhie E, Roets E, Ramaekers P, De Wi"
+      }
+    ],
+    "runtime_bucket_probe": {
+      "426": {
+        "source": "ISUOG_2005_basic-cardiac-screening",
+        "version_status": "whole_source_superseded",
+        "bucket": "comparative",
+        "direct_support": false,
+        "superseded_by": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart"
+      },
+      "542": {
+        "source": "ISUOG-fetal-cardiac-screening-2023",
+        "version_status": "unknown",
+        "bucket": "primary_support",
+        "direct_support": true,
+        "meaning": "No supersession relation targets this source in the reviewed sidecar."
+      }
+    }
+  },
+  "preflight": {
+    "status": "ready_for_local_replay",
+    "case_count": 50,
+    "unique_query_count": 120,
+    "cached_query_count": 120,
+    "missing_query_count": 0,
+    "external_requests": 0,
+    "gold_content_read": false,
+    "metadata_enabled": true,
+    "metadata_version": "pace-metadata-20261030-v3"
+  },
+  "version_aware_replay": {
+    "path": "docs/2026-12-01/pace-incomplete-view-retrieval-replay-v5-metadata.json",
+    "sha256": "477ce32c74634ce9a082c5f1bffb0dffbf0db9de797a8b444d53e3cf91b0a349",
+    "status": "completed_no_requests",
+    "external_requests": 0,
+    "input_sha256": {
+      "cases_sha256": "d03e0535fa3fa35cefc7cdcc23e5589d31eacebf4e211786bc78c1d732109702",
+      "facet_cache_sha256": "0fd8bcc53cc921f8f275c2ce07b072dff7060bb161c54e0da92da2dbab1dc09a",
+      "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+      "planner_code_sha256": "e9ee9aa447520233a7824ff1ed816d94dee75d93ea82f517060b4e78282ef47e",
+      "experiment_code_sha256": "eace39e2288e531d581f77cf490f3ea7dba81ae4d255db0385bdb8e306a1a9d4",
+      "evidence_store_sha256": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736",
+      "vector_projection_sha256": "25f43c669deb238a04945b86695138b24d5747758e03fc63946280343dc63ed9",
+      "metadata_schema_json_sha256": "a64ec6cba084d27c342b13a02ad33a2418318b0748af08fcf08c2d6bb2dafe4d",
+      "metadata_anchor-metadata_jsonl_sha256": "d31aa469c91536c3fde2c032e619bdc913495657ef98a3122a44a68fed0c5b3d",
+      "metadata_relations_jsonl_sha256": "85df337ccf05fa1cee9a00928bf8b5664f2cae9155d815ac692dd23fa233c5d5",
+      "metadata_comparison-config_json_sha256": "861863fe3e4749a96131f823c63c953bdd9526faece6bcba28c9407c417c1969"
+    },
+    "retrieval_signatures_identical_to_nonmetadata_v3": true,
+    "without_metadata_replay_path": "docs/2026-12-01/pace-incomplete-view-retrieval-replay-v3.json",
+    "without_metadata_replay_sha256": "fc7f914f41f7222d9368c026baa627ffdf8223cce6cd2f339175deaa0610540e",
+    "paired_metadata_effects": {
+      "question_only": {
+        "macro_claim_overlap": {
+          "without_metadata_mean": 0.8764,
+          "with_metadata_mean": 0.8732,
+          "paired_delta_without_minus_with": {
+            "mean_delta": 0.0031,
+            "wins_ties_losses": [
+              1,
+              49,
+              0
+            ],
+            "paired_bootstrap_95_ci": [
+              0.0,
+              0.0094
+            ],
+            "superiority_supported": false
+          }
+        },
+        "gold_source_recall": {
+          "without_metadata_mean": 0.94,
+          "with_metadata_mean": 0.94,
+          "paired_delta_without_minus_with": {
+            "mean_delta": 0.0,
+            "wins_ties_losses": [
+              0,
+              50,
+              0
+            ],
+            "paired_bootstrap_95_ci": [
+              0.0,
+              0.0
+            ],
+            "superiority_supported": false
+          }
+        },
+        "selected_tokens": {
+          "without_metadata_mean": 7506.16,
+          "with_metadata_mean": 7529.2,
+          "paired_delta_without_minus_with": {
+            "mean_delta": -23.04,
+            "wins_ties_losses": [
+              4,
+              10,
+              36
+            ],
+            "paired_bootstrap_95_ci": [
+              -101.6,
+              55.82
+            ],
+            "superiority_supported": false
+          }
+        }
+      },
+      "planned_facets": {
+        "macro_claim_overlap": {
+          "without_metadata_mean": 0.8851,
+          "with_metadata_mean": 0.8834,
+          "paired_delta_without_minus_with": {
+            "mean_delta": 0.0018,
+            "wins_ties_losses": [
+              1,
+              48,
+              1
+            ],
+            "paired_bootstrap_95_ci": [
+              -0.0015,
+              0.0068
+            ],
+            "superiority_supported": false
+          }
+        },
+        "gold_source_recall": {
+          "without_metadata_mean": 0.95,
+          "with_metadata_mean": 0.95,
+          "paired_delta_without_minus_with": {
+            "mean_delta": 0.0,
+            "wins_ties_losses": [
+              0,
+              50,
+              0
+            ],
+            "paired_bootstrap_95_ci": [
+              0.0,
+              0.0
+            ],
+            "superiority_supported": false
+          }
+        },
+        "selected_tokens": {
+          "without_metadata_mean": 7749.2,
+          "with_metadata_mean": 7712.88,
+          "paired_delta_without_minus_with": {
+            "mean_delta": 36.32,
+            "wins_ties_losses": [
+              7,
+              6,
+              37
+            ],
+            "paired_bootstrap_95_ci": [
+              -64.28,
+              140.6
+            ],
+            "superiority_supported": false
+          }
+        }
+      }
+    },
+    "v5_summary": {
+      "questions": 50,
+      "macro_claim_overlap": {
+        "question_only_mean": 0.8732,
+        "planned_facets_mean": 0.8834,
+        "mean_paired_delta": 0.0102,
+        "improved": 12,
+        "unchanged": 32,
+        "regressed": 6,
+        "paired_bootstrap": {
+          "mean_delta": 0.0102,
+          "wins_ties_losses": [
+            12,
+            32,
+            6
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0049,
+            0.0264
+          ],
+          "superiority_supported": false
+        }
+      },
+      "gold_source_recall": {
+        "question_only_mean": 0.94,
+        "planned_facets_mean": 0.95,
+        "mean_paired_delta": 0.01,
+        "improved": 2,
+        "unchanged": 47,
+        "regressed": 1,
+        "paired_bootstrap": {
+          "mean_delta": 0.01,
+          "wins_ties_losses": [
+            2,
+            47,
+            1
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.02,
+            0.04
+          ],
+          "superiority_supported": false
+        }
+      },
+      "mean_selected_anchor_count": {
+        "question_only": 6.46,
+        "planned_facets": 6.56
+      },
+      "mean_selected_tokens": {
+        "question_only": 7529.2,
+        "planned_facets": 7712.88
+      }
+    },
+    "target_cases": {
+      "PU-L2-017": {
+        "question_only": {
+          "anchor_ids": [
+            404,
+            558,
+            401,
+            400,
+            405,
+            399
+          ],
+          "macro_claim_overlap": 0.8978,
+          "gold_source_recall": 0.5,
+          "selected_tokens": 8160
+        },
+        "planned_facets": {
+          "anchor_ids": [
+            579,
+            558,
+            404,
+            542,
+            426
+          ],
+          "macro_claim_overlap": 0.8578,
+          "gold_source_recall": 1.0,
+          "selected_tokens": 7529
+        }
+      },
+      "PU-L2-019": {
+        "question_only": {
+          "anchor_ids": [
+            558,
+            399,
+            228,
+            365,
+            401
+          ],
+          "macro_claim_overlap": 0.826,
+          "gold_source_recall": 0.5,
+          "selected_tokens": 7317
+        },
+        "planned_facets": {
+          "anchor_ids": [
+            407,
+            558,
+            228,
+            403,
+            426
+          ],
+          "macro_claim_overlap": 0.7714,
+          "gold_source_recall": 0.5,
+          "selected_tokens": 8129
+        }
+      }
+    }
+  },
+  "version_aware_target_factorial": {
+    "path": "docs/2026-12-01/pace-nt-selector-factorial-metadata-aware-v3.json",
+    "sha256": "ad8556704c22a286ddfe2af7a2dad83a03ae071e3a09c61f0aaa56a22ddc7d2d",
+    "source_replay_sha256": "8223c867b33a985ec7403ea006546dbeb2b0a22a40b16758ef21f715548867a3",
+    "metadata_version": "pace-metadata-20261030-v3",
+    "summary": {
+      "baseline": {
+        "macro_claim_overlap": 0.8146,
+        "gold_source_recall": 0.75,
+        "selected_tokens": 7829.0
+      },
+      "rank_cap_only": {
+        "macro_claim_overlap": 0.8237,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7640.0,
+        "paired_delta_vs_baseline": {
+          "macro_claim_overlap": 0.0091,
+          "gold_source_recall": 0.25,
+          "selected_tokens": -189.0
+        }
+      },
+      "reserve_only": {
+        "macro_claim_overlap": 0.8237,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7640.0,
+        "paired_delta_vs_baseline": {
+          "macro_claim_overlap": 0.0091,
+          "gold_source_recall": 0.25,
+          "selected_tokens": -189.0
+        }
+      },
+      "rank_cap_plus_reserve": {
+        "macro_claim_overlap": 0.8237,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7640.0,
+        "paired_delta_vs_baseline": {
+          "macro_claim_overlap": 0.0091,
+          "gold_source_recall": 0.25,
+          "selected_tokens": -189.0
+        }
+      }
+    },
+    "rows": {
+      "PU-L2-017": {
+        "baseline": {
+          "anchor_ids": [
+            579,
+            558,
+            404,
+            542,
+            426
+          ],
+          "metrics": {
+            "macro_claim_overlap": 0.8578,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7529
+          }
+        },
+        "rank_cap_only": {
+          "anchor_ids": [
+            579,
+            558,
+            404,
+            542,
+            426
+          ],
+          "metrics": {
+            "macro_claim_overlap": 0.8578,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7529
+          }
+        },
+        "reserve_only": {
+          "anchor_ids": [
+            542,
+            579,
+            558,
+            404,
+            426
+          ],
+          "metrics": {
+            "macro_claim_overlap": 0.8578,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7529
+          }
+        },
+        "rank_cap_plus_reserve": {
+          "anchor_ids": [
+            542,
+            579,
+            558,
+            404,
+            426
+          ],
+          "metrics": {
+            "macro_claim_overlap": 0.8578,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7529
+          }
+        }
+      },
+      "PU-L2-019": {
+        "baseline": {
+          "anchor_ids": [
+            407,
+            558,
+            228,
+            403,
+            426
+          ],
+          "metrics": {
+            "macro_claim_overlap": 0.7714,
+            "gold_source_recall": 0.5,
+            "selected_tokens": 8129
+          }
+        },
+        "rank_cap_only": {
+          "anchor_ids": [
+            407,
+            558,
+            228,
+            542,
+            403
+          ],
+          "metrics": {
+            "macro_claim_overlap": 0.7896,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7751
+          }
+        },
+        "reserve_only": {
+          "anchor_ids": [
+            407,
+            542,
+            558,
+            228,
+            403
+          ],
+          "metrics": {
+            "macro_claim_overlap": 0.7896,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7751
+          }
+        },
+        "rank_cap_plus_reserve": {
+          "anchor_ids": [
+            542,
+            407,
+            558,
+            228,
+            403
+          ],
+          "metrics": {
+            "macro_claim_overlap": 0.7896,
+            "gold_source_recall": 1.0,
+            "selected_tokens": 7751
+          }
+        }
+      }
+    }
+  },
+  "version_aware_50_question_endpoint_factorial": {
+    "path": "docs/2026-12-01/pace-facet-endpoint-reserve-factorial-metadata-aware-v2.json",
+    "sha256": "969587864a5bfcb412366caebc0b877bb91d83aeea81ad8c3b6b8ff9edca480c",
+    "source_replay_sha256": "477ce32c74634ce9a082c5f1bffb0dffbf0db9de797a8b444d53e3cf91b0a349",
+    "metadata_version": "pace-metadata-20261030-v3",
+    "summary": {
+      "baseline": {
+        "macro_claim_overlap": {
+          "mean": 0.8834
+        },
+        "gold_source_recall": {
+          "mean": 0.95
+        },
+        "selected_tokens": {
+          "mean": 7712.88
+        }
+      },
+      "head_only": {
+        "macro_claim_overlap": {
+          "mean": 0.8785,
+          "mean_delta": -0.0049,
+          "wins_ties_losses": [
+            3,
+            43,
+            4
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0157,
+            0.0029
+          ],
+          "superiority_supported": false
+        },
+        "gold_source_recall": {
+          "mean": 0.96,
+          "mean_delta": 0.01,
+          "wins_ties_losses": [
+            1,
+            49,
+            0
+          ],
+          "paired_bootstrap_95_ci": [
+            0.0,
+            0.03
+          ],
+          "superiority_supported": false
+        },
+        "selected_tokens": {
+          "mean": 7722.18,
+          "mean_delta": 9.3,
+          "wins_ties_losses": [
+            6,
+            36,
+            8
+          ],
+          "paired_bootstrap_95_ci": [
+            -65.08,
+            92.52
+          ],
+          "superiority_supported": false
+        }
+      },
+      "tail_only": {
+        "macro_claim_overlap": {
+          "mean": 0.8823,
+          "mean_delta": -0.0011,
+          "wins_ties_losses": [
+            2,
+            46,
+            2
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0066,
+            0.004
+          ],
+          "superiority_supported": false
+        },
+        "gold_source_recall": {
+          "mean": 0.95,
+          "mean_delta": 0.0,
+          "wins_ties_losses": [
+            0,
+            50,
+            0
+          ],
+          "paired_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ],
+          "superiority_supported": false
+        },
+        "selected_tokens": {
+          "mean": 7712.44,
+          "mean_delta": -0.44,
+          "wins_ties_losses": [
+            6,
+            37,
+            7
+          ],
+          "paired_bootstrap_95_ci": [
+            -125.72,
+            118.32
+          ],
+          "superiority_supported": false
+        }
+      },
+      "head_and_tail": {
+        "macro_claim_overlap": {
+          "mean": 0.8766,
+          "mean_delta": -0.0068,
+          "wins_ties_losses": [
+            2,
+            43,
+            5
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0178,
+            0.0009
+          ],
+          "superiority_supported": false
+        },
+        "gold_source_recall": {
+          "mean": 0.96,
+          "mean_delta": 0.01,
+          "wins_ties_losses": [
+            1,
+            49,
+            0
+          ],
+          "paired_bootstrap_95_ci": [
+            0.0,
+            0.03
+          ],
+          "superiority_supported": false
+        },
+        "selected_tokens": {
+          "mean": 7683.44,
+          "mean_delta": -29.44,
+          "wins_ties_losses": [
+            8,
+            31,
+            11
+          ],
+          "paired_bootstrap_95_ci": [
+            -138.28,
+            71.76
+          ],
+          "superiority_supported": false
+        }
+      }
+    },
+    "selection_changes": {
+      "head_only": 14,
+      "tail_only": 13,
+      "head_and_tail": 19
+    },
+    "PU-L2-019": {
+      "baseline": {
+        "anchor_ids": [
+          407,
+          558,
+          228,
+          403,
+          426
+        ],
+        "metrics": {
+          "macro_claim_overlap": 0.7714,
+          "gold_source_recall": 0.5,
+          "selected_tokens": 8129
+        }
+      },
+      "head_only": {
+        "anchor_ids": [
+          558,
+          407,
+          542,
+          228,
+          403
+        ],
+        "metrics": {
+          "macro_claim_overlap": 0.7896,
+          "gold_source_recall": 1.0,
+          "selected_tokens": 7751
+        }
+      },
+      "tail_only": {
+        "anchor_ids": [
+          407,
+          558,
+          228,
+          403,
+          426
+        ],
+        "metrics": {
+          "macro_claim_overlap": 0.7714,
+          "gold_source_recall": 0.5,
+          "selected_tokens": 8129
+        }
+      },
+      "head_and_tail": {
+        "anchor_ids": [
+          558,
+          407,
+          542,
+          228,
+          403
+        ],
+        "metrics": {
+          "macro_claim_overlap": 0.7896,
+          "gold_source_recall": 1.0,
+          "selected_tokens": 7751
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Macro claim overlap and gold-source recall are retrieval proxies, not generated-answer correctness, safety, citation entailment, or clinical review.",
+    "The two-target selector factorial is diagnostic and selected after observing the affected target; it is not a confirmatory estimate.",
+    "The 50-question endpoint factorial did not show a policy meeting the strict superiority gate; head-only source-recall CI lower bound is 0 and lexical overlap declines.",
+    "Metadata reports the latest node only within the reviewed 2006/2013/2023 chain; it does not claim that 2023 is globally latest.",
+    "No model, external HTTP, embedding API request, production default change, or release was run."
+  ],
+  "validation": {
+    "pytest_command": ".venv/bin/python -m pytest -o addopts='' -q tests/test_incomplete_view_retrieval_experiment.py tests/test_nt_facet_ablation.py tests/test_selector_reserve_factorial_ablation.py tests/test_selector_reserve_ablation.py tests/test_facet_endpoint_reserve_factorial.py tests/test_facet_boundary_reserve_ablation.py tests/test_coverage_acknowledgement.py tests/test_context_optimizer.py tests/test_service_boundary.py tests/test_reme_pace_adapter.py tests/test_application_workflow.py tests/test_bm25_vector_rrf_contract.py tests/test_reme_plus.py tests/test_reme_plus_pipeline.py",
+    "pytest_result": "173 passed",
+    "ruff_result": "passed",
+    "diff_check": "passed"
+  },
+  "source_sha256": {
+    "benchmark/pace_research/incomplete_view_retrieval_experiment.py": "eace39e2288e531d581f77cf490f3ea7dba81ae4d255db0385bdb8e306a1a9d4",
+    "benchmark/pace_research/selector_reserve_factorial_ablation.py": "9798a17c923c91cf2fa16f1453c75bfe13776b03c5f3a31c2a08dba93ef660dc",
+    "benchmark/pace_research/selector_reserve_ablation.py": "b0ed1f4e170aea9c5b3ee238f50aaadaaca3075862fb1b9d4b4936189c24c4b7",
+    "benchmark/pace_research/facet_endpoint_reserve_factorial.py": "e61fa2264b98b91e6d026b17d5a4e50342e584e7e6d4481f40ca42f8d0c09aa4",
+    "prenatal_rag/service/candidates.py": "ae181aa2d1d23f5dced8c1beb9913b55aa14569e62d967222f22a6e5d298f9c9",
+    "prenatal_rag/evidence/joint_selection.py": "e5583482fe81f140fb41d3329836a6daa0326cee54d547ab6f238fcf7e3b9aa8",
+    "prenatal_rag/service/search.py": "6a42c5db8c1d09277d9fa97261daff6c227534ca5b6a00769d372303c24645f1",
+    "prenatal_rag/evidence/metadata.py": "5c83865de42501ee0892b108877eba6347be36436cf7ab2ae25d7060abbe6434",
+    "tests/test_incomplete_view_retrieval_experiment.py": "6a1d9a9e17227e413b4ef96a494c44168e9c648efc0b87c181c766878a4f7df0",
+    "tests/test_selector_reserve_factorial_ablation.py": "a4de44796f0eb20e7bed56661a6dc3425588220bd009b9ff2baeae547658149e",
+    "tests/test_facet_endpoint_reserve_factorial.py": "6f049371f83f42f18418a4d2adabe5d47874b1bf8e5dfd412b3b4850e3c2c41c"
+  }
+}

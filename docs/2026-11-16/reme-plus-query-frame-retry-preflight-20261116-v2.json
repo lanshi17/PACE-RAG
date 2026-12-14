@@ -1,0 +1,22 @@
+{
+  "artifact": "reme-plus-query-frame-retry-preflight-20261116-v2",
+  "status": "rejected_budget_before_requests",
+  "run_dir": "tmp/reme-plus-query-frame-paired-gpt4omini-gpt5-20261116-v2",
+  "question_id": "PU-L3-024",
+  "generation_model": "gpt-4o-mini",
+  "judge_model": "gpt-5",
+  "route": "https://linxi.chat/v1",
+  "prompt_versions": {
+    "PACE": "pace-reme-plus-facet-contract",
+    "ReMe": "pace-v2"
+  },
+  "reused_reme_generation": true,
+  "previous_unknown_cost_reserve_usd": 0.0045864,
+  "conservative_exposure_before_preflight_usd": 9.9604692,
+  "remaining_budget_usd": 0.0395308,
+  "required_reserved_cost_usd_upper_bound": 0.045731,
+  "additional_budget_needed_usd": 0.0062002,
+  "external_requests": 0,
+  "retry": false,
+  "reason": "preflight worst-case reserve exceeds hard cap"
+}

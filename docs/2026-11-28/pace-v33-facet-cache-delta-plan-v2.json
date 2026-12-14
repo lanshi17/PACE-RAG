@@ -1,0 +1,37 @@
+{
+  "artifact": "pace-v33-facet-cache-delta-plan-v2",
+  "status": "ready_no_requests",
+  "cases_path": "benchmark/results/pace_research/paired_framework/20261127-v32-obligation-rrf8-preflight-r2/cases.jsonl",
+  "cases_sha256": "d03e0535fa3fa35cefc7cdcc23e5589d31eacebf4e211786bc78c1d732109702",
+  "base_cache_path": "benchmark/results/pace_research/facet_embeddings/20261127-v33-planned-facets.json",
+  "base_cache_sha256": "0ca9df93d1e005abb87c1339781a2980d37920239661bc3b305bb4566224bcdd",
+  "base_model": "text-embedding-3-large",
+  "dimensions": 3072,
+  "base_facet_count": 119,
+  "planned_facet_count": 120,
+  "new_facet_count": 1,
+  "new_facets": [
+    {
+      "facet_id": "10c8ea5ad21bfa02cae79269d72dfb997d2cd454602de76e088a0411866ea4ea",
+      "question_id": "PU-L2-017",
+      "text": "increased nuchal translucency 3.5 mm fetal echocardiography indication cardiac evaluation referral",
+      "question_ids": [
+        "PU-L2-017",
+        "PU-L2-019"
+      ]
+    }
+  ],
+  "expected_embedding_requests": 1,
+  "interval_seconds": 180,
+  "gold_read": false,
+  "external_requests": 0,
+  "target_cache_path": "benchmark/results/pace_research/facet_embeddings/20261128-v33-planned-facets-r2.json",
+  "target_state_path": "benchmark/results/pace_research/facet_embeddings/20261128-v33-planned-facets-r2.state.json",
+  "command": ".venv/bin/python -m benchmark.pace_research.facet_embedding_cache --cases benchmark/results/pace_research/paired_framework/20261127-v32-obligation-rrf8-preflight-r2/cases.jsonl --out benchmark/results/pace_research/facet_embeddings/20261128-v33-planned-facets-r2.json --state benchmark/results/pace_research/facet_embeddings/20261128-v33-planned-facets-r2.state.json --base-cache benchmark/results/pace_research/facet_embeddings/20261127-v33-planned-facets.json --interval-seconds 180",
+  "execution_guard": "Execute only after the active gpt6-luna-v33-full50-span process is terminal; one sequential relay stream only.",
+  "purpose": "Refresh the gold-blind planned-facet vector cache for the newly added NT >= 3.5 mm follow-up probe. The same facet text is shared by both flagged workflow questions.",
+  "limitations": [
+    "A BM25 rank-1 result is not evidence that BM25+vector RRF improves final context.",
+    "After embedding, rerun the frozen 50-question service replay and check token budgets before preparing model requests."
+  ]
+}

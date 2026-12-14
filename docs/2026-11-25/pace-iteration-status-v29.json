@@ -1,0 +1,73 @@
+{
+  "artifact": "pace-iteration-status-v29",
+  "date": "2026-11-25",
+  "objective": "gold-and-experiment-driven PACE iteration against ReMe",
+  "formal_promotion": {
+    "status": "not_eligible",
+    "reason": "GPT-5 route unavailable; alternate Judge is diagnostic only"
+  },
+  "full_alternate": {
+    "artifact": "docs/2026-11-25/gpt51-judge-full50-alternate-complete.json",
+    "judge_model": "gpt-5.1",
+    "generation_model": "gpt-4.1-mini",
+    "n_pairs": 50,
+    "four_axis_mean_difference_pace_minus_reme": -0.0033,
+    "axes": {
+      "faithfulness": -0.0214,
+      "answer_relevance": 0.0036,
+      "completeness": 0.0164,
+      "answer_correctness": -0.0118
+    },
+    "status": "completed_diagnostic_not_formal_gate"
+  },
+  "targeted_focus_v27": {
+    "artifact": "docs/2026-11-25/targeted-focus-v27-diagnostic/summary.json",
+    "question_count": 4,
+    "candidate_minus_old_pace_four_axis_mean": {
+      "PU-L1-003": 0.175,
+      "PU-L1-014": -0.0175,
+      "PU-L2-018": 0.2625,
+      "PU-L3-029": 0.025
+    },
+    "mean": 0.11125,
+    "interpretation": "focused contexts and adaptive contract improve major plane/minimum-set regressions; posterior-fossa result remains incomplete"
+  },
+  "focused_ablation": {
+    "placenta_10_items": {
+      "artifact": "docs/2026-11-25/q014-focus10-diagnostic/state.json",
+      "scores": {
+        "faithfulness": 0.8,
+        "answer_relevance": 0.8,
+        "completeness": 1.0,
+        "answer_correctness": 0.85
+      },
+      "interpretation": "restores completeness while reducing unsupported expansion"
+    },
+    "posterior_fossa_10_items": {
+      "artifact": "docs/2026-11-25/q029-focus10-diagnostic/state.json",
+      "status": "unstable_failed_to_promote",
+      "last_scores": {
+        "faithfulness": 0.6,
+        "answer_relevance": 0.9,
+        "completeness": 0.5,
+        "answer_correctness": 0.4
+      },
+      "failure": "model may incorrectly infer that normal spine excludes open spina bifida"
+    }
+  },
+  "implemented_changes": [
+    "retrieval-only specialized probes for transventricular, first-trimester stored planes, placental follow-up, and posterior-fossa questions",
+    "v28 narrow-question routing notes for plane ownership, minimum-vs-optional sets, follow-up triggers, and posterior-fossa safety",
+    "posterior-fossa prompt guard explicitly forbids treating normal spine as exclusion of open spina bifida"
+  ],
+  "validation": {
+    "pytest": "passed targeted paired-framework/ReMe+/prompt/claim/layout/continuation tests",
+    "py_compile": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "full alternate reuses prior gpt-4.1-mini generations and uses gpt-5.1 Judge, not registered GPT-5 formal protocol",
+    "targeted gains are diagnostic and cannot replace a sealed full-50 rerun",
+    "no promotion claim is made"
+  ]
+}

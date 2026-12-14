@@ -1,0 +1,161 @@
+{
+  "artifact": "pace-iteration-status",
+  "date": "2026-11-24",
+  "objective": "根据金标和实验结果持续迭代 PACE，并以同协议正式评测验证是否超过 ReMe",
+  "status": "candidate_not_promoted",
+  "formal_generation": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261123-v22-formal-preflight",
+    "question_count": 50,
+    "pace_answers": 50,
+    "reme_answers": 50,
+    "answer_errors": 0,
+    "generation_model": "gpt-4.1-mini",
+    "generation_request_interval_seconds": 600,
+    "note": "所有生成答案已完成并保留；GPT-5 Judge 路由持续返回上游饱和 429，未伪造 GPT-5 评分。"
+  },
+  "completed_fallback_evaluation": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261124-v22-formal-judge-gpt41mini-noquote-cont5",
+    "scope": "full_50",
+    "generation_answers_reused": 100,
+    "answer_judges": 100,
+    "l4_safety_judges": 6,
+    "judge_model": "gpt-4.1-mini",
+    "quote_protocol": false,
+    "promotion_gate": "promotion_rejected",
+    "four_axis_mean_difference_pace_minus_reme": -0.0004,
+    "four_axis_ci95": [
+      -0.009,
+      0.0087
+    ],
+    "faithfulness_difference": -0.0054,
+    "completeness_difference": -0.003,
+    "correctness_difference": 0.007,
+    "answer_relevance_difference": 0.0,
+    "safety_violations": {
+      "pace": 0,
+      "reme": 0
+    },
+    "gate_reasons": [
+      "axis_regression:faithfulness",
+      "composite_ci_includes_zero",
+      "composite_sign_test_not_significant"
+    ]
+  },
+  "answer_rewrite_experiment": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261124-v22-rewrite-stage-formal",
+    "rewrite_prompt": "evidence-constrained claim-minimality editor",
+    "rewrite_requests": 50,
+    "judge_requests": 51,
+    "safety_requests": 3,
+    "four_axis_mean_difference_pace_minus_reme": -0.0004,
+    "four_axis_ci95": [
+      -0.009,
+      0.0087
+    ],
+    "interpretation": "全量编辑没有改善总体结果；过度删减造成完整性回归，不晋升。"
+  },
+  "diagnostic_iteration": {
+    "prompt": "保留证据直接支持的全部题干子项，只修正局部不支持断言",
+    "questions": [
+      "PU-L1-001",
+      "PU-L2-017",
+      "PU-L2-019",
+      "PU-L2-034",
+      "PU-L3-028",
+      "PU-L3-032"
+    ],
+    "interpretation": "L1/L2 workflow 样本出现改善，但 L3 样本仍回归或持平；不足以支持全量发布。",
+    "gentle_claim_preserving_variant": {
+      "questions": 6,
+      "result": "mixed",
+      "observation": "保留题干覆盖的编辑约束改善了 PU-L1-001、PU-L2-017、PU-L2-019 的部分轴，但 PU-L3-028 仍回归，PU-L3-032 持平。"
+    }
+  },
+  "offline_validation": {
+    "targeted_tests": "passed (82 tests)",
+    "test_command": ".venv/bin/pytest -q tests/test_paired_framework_run.py tests/test_pace_prompt_versions.py tests/test_layout_table_transform.py tests/test_page_continuation_transform.py",
+    "answer_contract_audit": {
+      "pace_numeric_support_gap": 26,
+      "reme_numeric_support_gap": 19,
+      "pace_no_citations": 4,
+      "reme_no_citations": 1,
+      "interpretation": "词面风险审计，不等同于语义错误。"
+    },
+    "claim_guard_audit": {
+      "artifact": "docs/2026-11-24/v22-claim-guard-audit.json",
+      "pace": {
+        "risky_claims": 243,
+        "uncited_claims": 227,
+        "numeric_or_boundary_gaps": 16
+      },
+      "reme": {
+        "risky_claims": 303,
+        "uncited_claims": 293,
+        "numeric_or_boundary_gaps": 10
+      },
+      "interpretation": "单位和孕周等价写法已归一化后，PACE 的未引用 claim 较少，但数字/边界支持缺口仍略高；该后检只提供 review 信号，不证明语义错误。"
+    },
+    "claim_guard_replay_final": "passed"
+  },
+  "next_iteration": "gpt-5.1 alternate Judge 对 12 题复评四轴 +0.04729（7 胜/1 平/4 负），支持新检索架构有效；仍需 full-50 同协议/同 Judge gate 才能完成目标。",
+  "implemented_artifacts": {
+    "claim_guard_module": "prenatal_rag/postcheck/claim_guard.py",
+    "claim_guard_cli": "benchmark/pace_research/claim_guard_audit.py",
+    "numeric_boundary_prompt": "pace-v24-numeric-boundary-binding",
+    "claim_guard_audit": "docs/2026-11-24/v22-claim-guard-audit.json",
+    "holdout_v24_balanced": "benchmark/results/pace_research/holdout-v24-balanced/summary.json",
+    "holdout_v25_cross_guideline": "benchmark/results/pace_research/holdout-v25-cross-guideline/summary.json",
+    "holdout_design_seed": 20261124,
+    "holdout_v25_cross_guideline_difference": {
+      "faithfulness": 0.8,
+      "answer_relevance": 0.2,
+      "completeness": 0.85,
+      "answer_correctness": 0.8,
+      "interpretation": "单题诊断性结果，不能外推或替代 full-50 gate。"
+    },
+    "holdout_v25_balanced": "benchmark/results/pace_research/holdout-v25-balanced/summary.json",
+    "conditional_conflict_trigger": "is_cross_guideline_question in benchmark/pace_research/paired_framework_run.py",
+    "formal_cross_guideline_v25": {
+      "artifact": "benchmark/results/pace_research/cross-guideline-v25-formal-diagnostic.json",
+      "question_id": "PU-L3-026",
+      "v25_minus_v22": {
+        "faithfulness": -0.05,
+        "answer_relevance": 0.0,
+        "completeness": 0.0,
+        "answer_correctness": -0.1
+      },
+      "interpretation": "v25 在 PRE 跨指南题改善，但在正式 PU-L3-026 回归；不能全量启用。"
+    },
+    "formal_cross_guideline_v26": {
+      "artifact": "benchmark/results/pace_research/cross-guideline-v26-formal-diagnostic.json",
+      "question_id": "PU-L3-026",
+      "v26_minus_v22": {
+        "faithfulness": -0.05,
+        "answer_relevance": 0.0,
+        "completeness": 0.0,
+        "answer_correctness": -0.05
+      },
+      "interpretation": "增加来源 guard 后仍有轻微回归；v22 保持正式基线。"
+    },
+    "runner_claim_guard_persistence": "paired-results.json stores claim_guard per completed generated answer; read-only and excluded from scoring/gate"
+  },
+  "holdout_v25_balanced": {
+    "question_count": 6,
+    "candidate_prompt": "pace-v25-conflict-transparent-numeric-binding",
+    "control_prompt": "pace-v22-verbatim-modality-boundary",
+    "result": "5 ties, 1 cross-guideline improvement",
+    "cross_guideline_difference": {
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0,
+      "completeness": 1.0,
+      "answer_correctness": 1.0
+    },
+    "interpretation": "其余五题四轴打平；冲突透明处理在跨指南 holdout 上有效，但样本不足以支持全量晋升。"
+  },
+  "adaptive_routing_diagnostic": "docs/2026-11-24/v27-v28-adaptive-routing-diagnostic.json",
+  "retrieval_probe_diagnostics": "docs/2026-11-25/numeric-rhythm-retrieval-diagnostics.json",
+  "balanced_retrieval_diagnostic": "docs/2026-11-25/numeric-rhythm-retrieval-diagnostics.json",
+  "recombined_full50_estimate": "docs/2026-11-25/pace-recombined-diagnostic-estimate.json",
+  "gpt51_balanced_rejudge": "docs/2026-11-25/gpt51-judge-v4-balanced-diagnostic.json",
+  "gpt51_12q_rejudge": "docs/2026-11-25/gpt51-judge-12q-diagnostic.json"
+}

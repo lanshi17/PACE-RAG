@@ -1,0 +1,61 @@
+{
+  "artifact": "pace-reme-coverage-acknowledgement-gate-validation",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "changes": [
+    "ReMe prompts now require one explicit end-of-answer line for every uncovered facet, missing evidence role, and missing comparison side.",
+    "The PACE publication adapter rejects an otherwise safe-to-publish answer when any visible coverage gap lacks its matching acknowledgement line.",
+    "Both run_qa and create_answer_workflow apply the same coverage acknowledgement rule.",
+    "The transport-neutral AnswerWorkflow now requires an explicit publication check; its ReMe factory injects the coverage gate.",
+    "A missing Coverage object fails closed at the ReMe publication gate.",
+    "The legacy ReMePlusPipeline facet audit now uses the same exact acknowledgement parser instead of accepting 25% lexical overlap.",
+    "The modern and legacy ReMe prompts and the extractive fallback now emit the same canonical facet acknowledgement line.",
+    "Legacy ReMePlusPipeline finalization is labeled local-audit-only and reports publication_ready=false because it does not call PACE verify."
+  ],
+  "validation": {
+    "pytest": {
+      "command": ".venv/bin/python -m pytest -o addopts='' -q tests/test_coverage_acknowledgement.py tests/test_context_optimizer.py tests/test_service_boundary.py tests/test_reme_pace_adapter.py tests/test_application_workflow.py tests/test_bm25_vector_rrf_contract.py tests/test_reme_plus.py tests/test_reme_plus_pipeline.py",
+      "result": "135 passed"
+    },
+    "ruff": {
+      "command": "ruff check prenatal_rag/application/answer.py prenatal_rag/application/__init__.py prenatal_rag/service/search.py prenatal_rag/service/contracts.py reme_pace_adapter/context.py reme_pace_adapter/coverage_ack.py reme_pace_adapter/facets.py reme_pace_adapter/gate.py reme_pace_adapter/pipeline.py reme_pace_adapter/prompt.py reme_pace_adapter/qa.py tests/test_coverage_acknowledgement.py tests/test_context_optimizer.py tests/test_service_boundary.py tests/test_reme_pace_adapter.py tests/test_application_workflow.py tests/test_reme_plus.py tests/test_reme_plus_pipeline.py",
+      "result": "passed"
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  },
+  "source_sha256": {
+    "prenatal_rag/application/answer.py": "0540c1ffd73e501711174deb5e9b279ffb0c0a1c5a5767d37c0d733e8d64f910",
+    "prenatal_rag/application/__init__.py": "6a6791b53e83b396791b4aa16a7bc6b7f89c050f08d304236ea8321ab3c568d9",
+    "reme_pace_adapter/coverage_ack.py": "9b95ce617290d81478a19f0e196ddefb826efc22c3b57ec9e911d67de37f62d0",
+    "reme_pace_adapter/facets.py": "e9ee9aa447520233a7824ff1ed816d94dee75d93ea82f517060b4e78282ef47e",
+    "reme_pace_adapter/gate.py": "2912da9fe0dc99e334d726241010ba5dc988a3ae7d76e840ebc2dd34c2047350",
+    "reme_pace_adapter/pipeline.py": "5f10641ffa30b69238daf0ea048db1a94883fdf5940b8f768ce26d3e1ee0114d",
+    "reme_pace_adapter/prompt.py": "a0b71dc549d83280c6d04104c012d38e135c1055106d53edadbecda78204128f",
+    "reme_pace_adapter/qa.py": "db3c22faebfe6f04515f54fe6147105d067a030ac9b17774d11e73f00dd40868",
+    "tests/test_coverage_acknowledgement.py": "fa2bdc86eda6a1a5aeff0001704f7fea2191b44da441ded1a85db8cf1889b522",
+    "tests/test_application_workflow.py": "45f6d91ab566623465af5011c0aa95eb3eb9e3900bdaddf3984628e9aaace3e7",
+    "tests/test_reme_pace_adapter.py": "a0c12e6a4bd6d1f4aa6d6e547a02d2632a49a5ef16656f38c204d8adde83b43c",
+    "tests/test_reme_plus.py": "6862a073b490187ee393a373bf18dedeed281d792a4fc179ba555ce9ec58fcd8",
+    "tests/test_reme_plus_pipeline.py": "76139c7f6a15450073cd67734680781cafa38c2c8d2d03796261a36151e0ed42"
+  },
+  "coverage": [
+    "Chinese and English exact acknowledgement lines are accepted for facets, roles, and comparison sides.",
+    "Missing one of several gap acknowledgements blocks publication and reports the specific gaps.",
+    "Mentioning a facet without an explicit insufficiency marker does not count as acknowledgement.",
+    "A safe PACE claim-binding verdict is insufficient to publish when coverage gaps remain unacknowledged.",
+    "Both run_qa and the create_answer_workflow factory apply the same gate.",
+    "The ReMePlus local gate rejects partial lexical overlap as an acknowledgement and accepts the shared exact marker.",
+    "Both ReMePlus answer contracts and its extractive fallback provide the same facet-specific acknowledgement line consumed by the finalizer.",
+    "Legacy ReMePlus finalization cannot report publication readiness without PACE verify.",
+    "Prompt marker text and gate parser are tested together.",
+    "Localhost PACE HTTP, service search, context optimization, and BM25+vector RRF tests pass."
+  ],
+  "limitations": [
+    "The gate validates explicit disclosure text; it does not establish that the answer semantically addresses or correctly explains a facet.",
+    "Legacy ReMePlus still performs only a local citation/facet audit; publication requires the PACE-backed run_qa or create_answer_workflow path.",
+    "The HTTP integration used only 127.0.0.1; no model, external HTTP, benchmark, or release request was made."
+  ]
+}

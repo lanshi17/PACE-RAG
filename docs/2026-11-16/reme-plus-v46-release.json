@@ -1,0 +1,75 @@
+{
+  "artifact": "reme-plus-v46-release",
+  "date": "2026-11-16",
+  "status": "offline_retrieval_improved_answer_level_unverified",
+  "model_for_future_runs": "gpt-4.1-mini",
+  "offline_audit": {
+    "artifact": "tmp/reme-plus-pipeline-offline-audit-20261116-v46.json",
+    "question_count": 50,
+    "mean_lexical_coverage_delta": 0.004477777777777803,
+    "source_recall_delta": 0.010000000000000009,
+    "native_preservation_failure_count": 0,
+    "mean_added_fragments": 1.94,
+    "positive_questions": [
+      "PU-L2-017",
+      "PU-L3-024",
+      "PU-L3-025"
+    ],
+    "negative_questions": [],
+    "q024": {
+      "native_mean_lexical_coverage": 0.8091,
+      "reme_plus_mean_lexical_coverage": 0.8636400000000001,
+      "native_source_recall": 0.5,
+      "reme_plus_source_recall": 1.0,
+      "added_count": 4,
+      "native_preserved": true
+    }
+  },
+  "selector_changes": [
+    "local topic context and decimal-safe fragmentation",
+    "RRF/question-overlap native representative",
+    "restricted generic action and detail retrieval probes; answer facets unchanged",
+    "deterministic extractive citation-complete fallback for model failures/truncation",
+    "finalize_with_fallback auto-publishes only after extractive citation gate passes",
+    "module-level finalize_with_fallback export for hosts"
+  ],
+  "validation": {
+    "targeted_tests": "128 passed",
+    "compileall": true,
+    "git_diff_check": true,
+    "external_requests_for_audit": 0
+  },
+  "endpoint": {
+    "status": "two prior gpt-4o-mini HTTP 503 attempts; one gpt-4.1-mini q025 diagnostic responded but both generations truncated; no Judge score",
+    "model_switch": "gpt-4.1-mini selected for future runs",
+    "superiority_claim": false,
+    "diagnostic_artifact": "docs/2026-11-16/reme-plus-gpt41mini-selfjudge-q025-diagnostic.json",
+    "slow_rate_diagnostic": "docs/2026-11-16/reme-plus-slow-rate-q025-diagnostic.json",
+    "slow_rate_completed_pair": true,
+    "slow_rate_seconds": 5.0,
+    "slow_rate_two_question_diagnostic": "docs/2026-11-16/reme-plus-slow-rate-two-question-summary.json",
+    "slow_rate_pair_completed": true,
+    "remaining_budget_status": "No third full pair permitted: cheapest reserve is 0.013386 USD, above remaining conservative headroom",
+    "request_interval_default_seconds": 3.0
+  },
+  "code_sha256": {
+    "prenatal_rag/evidence/reme_plus.py": "a932c99b66c81eacafc125e6350fce140f14ef38d80223e288198b1222ff2cf2",
+    "prenatal_rag/evidence/reme_plus_pipeline.py": "e761dc2e40130b7a6f7cb8243e3ae6205a70419685fb68ba6fd3654d53fbd94f",
+    "benchmark/pace_research/paired_framework_run.py": "a32b8e8cb91a7c153036689efe5e9074ac74a7dc0b63c651f9c35a0281deebf2"
+  },
+  "extractive_fallback": {
+    "artifact": "tmp/reme-plus-v46-extractive-fallback-audit.json",
+    "accepted_count": 50,
+    "question_count": 50,
+    "citation_routing_complete": 49,
+    "citation_routing_complete_with_uncovered": 1,
+    "unacknowledged_missing_facets": 0,
+    "semantic_support": "unverified",
+    "mean_chars": 4368.96,
+    "mean_claim_lexical_coverage": 0.5993714,
+    "gold_posthoc_artifact": "tmp/reme-plus-v46-extractive-gold-posthoc-audit.json",
+    "max_sentences_per_facet": 10,
+    "max_items": 24,
+    "mean_citations": 5.5
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "artifact": "pace-eval05-r6-http-line-current-v8-full-validation",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "run_summary": {
+    "artifact": "pace_eval05_run_summary",
+    "built_at": "2026-12-02T01:39:09.440800+00:00",
+    "supplement": {
+      "ok": true,
+      "sha256": "b4d3d8a33acdd55ab17ed39dbc1d8f448e9558b59e720781585b82fcb0e7230d",
+      "checked": 26
+    },
+    "network_blocked_attempts": [],
+    "sends_anything": false,
+    "creates_ledger": false,
+    "spec_ok": true,
+    "schedule_ok": true,
+    "offline_equal": true,
+    "simulation_ok": true,
+    "production_ready": false,
+    "n_units": 150,
+    "n_steps": 309,
+    "n_offline_rows": 150,
+    "local_status": "pass",
+    "budget_sum_usd": "19.999999",
+    "history_reconstructed": 70,
+    "history_mismatch": 0,
+    "history_usage_pairs": 69,
+    "db_original_non_ro": 0,
+    "gate_compatible": true
+  },
+  "input_sha256": {
+    "/tmp/pace-eval05-r6-http-line-current-v8-full-20261202/run-summary.json": "08bc08cd1f79f8b3e6797e04b60a2aaa1e52e873aaf59e6e2d304cc03fe50b2b",
+    "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json": "1d55f935aac7879622848855aa8d871bccd039a8a105ae7d17b1ac42f25cb616",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v8.json": "b4d3d8a33acdd55ab17ed39dbc1d8f448e9558b59e720781585b82fcb0e7230d",
+    "benchmark/pace_research/eval05_preflight.py": "15550be00ef67f869c23426ab0b1b4231472b4e7021e79814d2b57c346710ddf"
+  },
+  "limitations": [
+    "Historical R4/R5/diag02b frozen tests remain outside current-source claim and fail on documented drift.",
+    "Production readiness remains false."
+  ]
+}

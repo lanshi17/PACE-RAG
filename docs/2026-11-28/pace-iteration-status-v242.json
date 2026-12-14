@@ -1,0 +1,85 @@
+{
+  "artifact": "pace-iteration-status-v242",
+  "date": "2026-11-28",
+  "goal_status": "active",
+  "model_preference": "gpt-6-luna:stable",
+  "full50_gpt6_luna_baseline": {
+    "status": "running",
+    "run_dir": "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-full50-span",
+    "model": "gpt-6-luna:stable",
+    "question_count": 50,
+    "interval_seconds": 600,
+    "planned_external_requests": 188,
+    "request_rows": 22,
+    "judge_rows": 0,
+    "reused_generations": 12,
+    "all_new_rows_completed": true,
+    "all_new_model_readbacks": [
+      "gpt-6-luna"
+    ],
+    "last_request": {
+      "kind": "generate",
+      "question_id": "PU-L1-012",
+      "system": "ReMe",
+      "status": "response_received",
+      "response_model": "gpt-6-luna"
+    },
+    "frozen_cases_sha256": "33b409253f46890ee5d60e8c75da01b150284a11cd8e8e033142e48f54427445",
+    "scope": "Exploratory only; no mixing with formal GPT-5 score ledger."
+  },
+  "interim_contract_audit": {
+    "path": "docs/2026-11-28/gpt6-luna-v33-interim-citation-audit-v3.json",
+    "generation_rows": 34,
+    "question_ids": 17,
+    "complete_pairs": 17,
+    "PACE": {
+      "n_generations": 17,
+      "response_models": [
+        "gpt-6-luna"
+      ],
+      "all_completed": true,
+      "citation_free_n": 0,
+      "any_invalid_citation_n": 0,
+      "mean_unique_citations": 1.53,
+      "mean_answer_chars": 256.9
+    },
+    "ReMe": {
+      "n_generations": 17,
+      "response_models": [
+        "gpt-6-luna"
+      ],
+      "all_completed": true,
+      "citation_free_n": 0,
+      "any_invalid_citation_n": 0,
+      "mean_unique_citations": 2.12,
+      "mean_answer_chars": 410.4
+    },
+    "scope": "Message-hash-bound citation syntax/readback audit only; not semantic support."
+  },
+  "fragment_candidate": {
+    "status": "preflight_ready_same_model_pair",
+    "preflight": "docs/2026-11-27/gpt6-luna-v33-fragment-paired-preflight.json",
+    "question_ids": [
+      "PU-L3-024",
+      "PU-L3-027"
+    ],
+    "planned_requests_if_ReMe_seed_hashes_match": 6,
+    "trigger": "Execute after the frozen 50-question baseline run is terminal."
+  },
+  "numeric_nt_retrieval_probe": {
+    "status": "query_added_vector_pending",
+    "facet": "increased nuchal translucency 3.5 mm fetal echocardiography indication cardiac evaluation referral",
+    "BM25_target_rank": 1,
+    "no_embedding_sent_while_full50_running": true
+  },
+  "validation": {
+    "retrieval_fragmentation_citation_HTTP_tests": "passed",
+    "Ruff": "passed",
+    "Pyright": "0 errors, 0 warnings, 0 informations"
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "The full50 Judge phase has not started. Interim output-contract diagnostics do not establish superiority over ReMe."
+  },
+  "next": "Continue the active low-rate baseline; when it completes, inspect paired span scores and contract failures, then run the preflighted two-question fragment A/B with exact-hash ReMe reuse."
+}

@@ -1,0 +1,93 @@
+{
+  "artifact": "pace-iteration-status-v231",
+  "date": "2026-11-27",
+  "goal_status": "active",
+  "model_preference": "gpt-6-luna:stable",
+  "retrieval": {
+    "fusion": "BM25 + vector RRF k=60; mandatory channels preserved",
+    "candidate_limit": 8,
+    "active_quality_policy": {
+      "name": "pure bibliography anchor => background bucket",
+      "version": "pace-anchor-quality-20261113-v1",
+      "implementation": "prenatal_rag/service/candidates.py",
+      "classifier": "prenatal_rag/evidence/anchor_quality.py",
+      "behavior": "Retain candidates and tag reference_only plus policy version; joint selector treats them as background, not primary support.",
+      "criteria": "Numbered citations appear near the start, at least 20 numbered entries, and entries comprise at least 22% of nonempty lines.",
+      "manual_audit": "36/344 evidence anchors matched the high-specificity bibliography shape; inspected excerpts began in references/bibliography sections. One flagged reference-only anchor remained selected when no better selected candidate displaced it."
+    },
+    "offline_replay": {
+      "baseline": "docs/2026-11-27/pace-service-facet-replay-v33-r5.json",
+      "candidate": "docs/2026-11-27/pace-service-reference-quality-replay-v2.json",
+      "questions": 50,
+      "baseline_mean_macro_claim_overlap": 0.8819,
+      "candidate_mean_macro_claim_overlap": 0.8859,
+      "all_qid_paired_mean_delta": 0.004,
+      "all_qid_up_down_tie": [
+        3,
+        0,
+        47
+      ],
+      "baseline_source_recall": 0.94,
+      "candidate_source_recall": 0.94,
+      "excluding_gold_review_flags": {
+        "excluded": [
+          "PU-L1-001",
+          "PU-L2-028"
+        ],
+        "n": 48,
+        "baseline_mean_macro_claim_overlap": 0.8856,
+        "candidate_mean_macro_claim_overlap": 0.8883,
+        "paired_mean_delta": 0.0027,
+        "up_down_tie": [
+          2,
+          0,
+          46
+        ],
+        "source_recall_delta": 0.0
+      },
+      "selected_reference_only_anchors": 1,
+      "interpretation": "Small development-set lexical proxy improvement affecting only 2 unflagged questions; no answer-quality, citation-support, safety, or holdout gain has yet been shown."
+    }
+  },
+  "verification": {
+    "tests": "retrieval/RRF/service tests plus test_pace_anchor_quality passed (79 tests)",
+    "ruff": "passed on changed Python files",
+    "pyright": "0 errors, 0 warnings, 0 informations for core classifier and service candidate builder",
+    "replay": "candidate replay reproduced prior monkeypatched diagnostic with zero external requests"
+  },
+  "full50_gpt6_luna_diagnostic": {
+    "status": "running",
+    "run_dir": "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-full50-span",
+    "model": "gpt-6-luna:stable",
+    "question_count": 50,
+    "interval_seconds": 600,
+    "planned_external_requests": 188,
+    "requests_received": 7,
+    "scored_rows": 0,
+    "reused_generation_count": 12,
+    "last_row": {
+      "kind": "generate",
+      "question_id": "PU-L1-005",
+      "system": "PACE",
+      "status": "response_received",
+      "response_model": "gpt-6-luna"
+    },
+    "frozen_context_cases_sha256": "33b409253f46890ee5d60e8c75da01b150284a11cd8e8e033142e48f54427445",
+    "scope": "exploratory only; not merged into formal GPT-5 score ledger"
+  },
+  "gold_review_flags": {
+    "PU-L1-001": "The 2023 ISUOG source supports NT scan timing at CRL 45–84 mm; the gold 13+6 gestational endpoint requires separate primary-source support.",
+    "PU-L2-028": "First-trimester Doppler safety wording requires source/clinical adjudication."
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "Proxy replay is insufficient to establish answer quality or superiority over ReMe; full gpt-6-luna diagnostic remains in progress."
+  },
+  "next": "Continue the active low-rate frozen full50 run to completion. Afterwards, compare same-model paired baseline answers; then run an isolated low-rate gpt-6-luna diagnostic for the reference-quality policy before any promotion.",
+  "code_sha256": {
+    "prenatal_rag/evidence/anchor_quality.py": "7bcc18286de77051883b0451d30a03d911d946f4d9deba4f6969a262e3cbb66e",
+    "prenatal_rag/service/candidates.py": "fdebccb2239f903fd0610982f35ab78e7ac47a80e37a0fb2631b8c3a3e31cbff",
+    "benchmark/pace_research/anchor_quality.py": "291ff72535a1e5fb7892bf60f481bfea771bb58f8b59fee382cb1b2f31895cc1",
+    "tests/test_service_boundary.py": "5ab49c8999889c704a43647542d014778ef2f9a40c22a8a85e06fe0444ea24ae"
+  }
+}

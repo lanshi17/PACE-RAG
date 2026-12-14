@@ -1,0 +1,101 @@
+{
+  "artifact": "task_release_with_conditional_execution_not_runtime_acceptance",
+  "published_at": "2026-10-29T19:19:49.915202+08:00",
+  "task_id": "PACE-LIVE-02",
+  "batch_id": "pace-live02-20261029-v1",
+  "published_spec": {
+    "path": "docs/2026-10-29/pace-live02-20261029-v1-spec.json",
+    "sha256": "fb57b1fce96b986823d362189574ac4e2c74dff3e98135eff5f193bdfb3448c6",
+    "batch_id": "pace-live02-20261029-v1",
+    "max_attempts": 6,
+    "cost_cap_official_usd": 1.0
+  },
+  "task": {
+    "path": "docs/2026-10-29/pace-live-02-task.md",
+    "sha256": "ebbb2cafa7a0f9d2a9b2db56fe57560bcff2c37155a3282928c5f46b55373b93"
+  },
+  "review": {
+    "path": "docs/2026-10-29/pace-eval01c-review-evidence.json",
+    "sha256": "9d24d89b0b8e167ca164eda7328309a6a7e08d768a36df85b3c8c8e6b497d7dd"
+  },
+  "status": "released_pending_zero_api_fix_and_fresh_acceptance",
+  "ready_for_remote_execution": false,
+  "remote_execution_authorized_after_preconditions": true,
+  "max_model_attempts": 6,
+  "cost_cap_official_usd": 1.0,
+  "required_preconditions": [
+    "first generated/judged persistence write failure stops all later model calls and preserves response evidence",
+    "local counterexamples and related regression pass with report hash bound to final tested code",
+    "fresh batch-specific run_gate acceptance exactly binds published spec and actual code/material/config/cache/policy",
+    "fixed out directory, ledger and closure do not preexist; credentials resolved without placeholders"
+  ],
+  "runtime_out_directory": "benchmark/results/pace_research/live/pace-live02-20261029-v1",
+  "runtime_acceptance_path": "benchmark/results/pace_research/metering/acceptance-pace-live02-20261029-v1.json",
+  "reviewed_code_before_required_fix": {
+    "prenatal_rag/applicability/gestational_age.py": "3a9cca7f26f07a90028033177889f065c013abe68e0466fde620bc482b7159f0",
+    "prenatal_rag/conditions/extract.py": "266f5e333849c80c211c0e0d23c12f3a70b400b1f9001d61da8eea2cc8e8588c",
+    "prenatal_rag/conditions/filter.py": "fb0c1183bf9ba71f2c41e6dc5a7c12be78c9ba99e9e85a218b19ef5f614eac63",
+    "prenatal_rag/conditions/query.py": "ccd0b67a85e4ab410aec5cb831cfb3b445fb2929baaace9d8543fad4dd2f46a3",
+    "prenatal_rag/conditions/schema.py": "cd3664b890ae222e22629d098f06b74455eeba44cb3619ef8d5e0d62302cc64a",
+    "prenatal_rag/evidence/selection.py": "34dacbaf8c961e7e98b5641736d2bf9ff37a3fcc12565be2339daa7e8c84b47c",
+    "prenatal_rag/evidence/supersession.py": "42daea7dfc957f4c0b7a196fa8aeb1f63a730b7c95cc547d6dc288f71e4342cc",
+    "prenatal_rag/evidence/joint_selection.py": "de51337cf261b4836c44fbaf70bcff51441c8ef42a30973eac5c1523da6a8c4a",
+    "prenatal_rag/evidence/pace_package.py": "53d2d1a0347ebdf3689dd43f783b0843d9591d98a37088e037791849e11f94a7",
+    "prenatal_rag/citations/backref.py": "d7f5c5de582dd2ed412ff36d180ce3ba1e496720ee1bc720ddc6e2835883271e",
+    "prenatal_rag/postcheck/version_safety.py": "5f7dd8f85afc3b05f30d94a5e54f483ccf83cfa346300da25097da95c289ba02",
+    "prenatal_rag/evidence/version_citations.py": "abac55db797052e25096b16d2751d647696345cb721c1a9fa87c3e097d346939",
+    "prenatal_rag/pipeline/qa_unit.py": "9673b14565735702eb49530241c5599617a835626e9cb519860919a7163edefd",
+    "prenatal_rag/evidence_store/store.py": "054ff7cf31dc9c01076fcc28ac3722c3800227eb95c1a878b96a1a21804968e6",
+    "benchmark/pace_research/pace_eval.py": "9f77dded2a1c5a5cc5e6c2d122d630ecb71f779aa136616256ced08076d0dcbf",
+    "benchmark/pace_research/run_gate.py": "2dc0bb5f1937a33444ce58915c968aaefc0fdd54bf9ef0f40a3d8869699bf1ab",
+    "benchmark/pace_research/judge_adapter.py": "78a3fc7efc26ab8197e6d8c8051f867ee4f245b9af6697a8be92b16e77a338c3",
+    "benchmark/pace_research/scoring_bridge.py": "18cdb0769ed45d7b40718575d2643a00ececafe698d4b061321bd187923490f1",
+    "benchmark/pace_research/r1_objective.py": "ca87b47e7672c7fe67dc6f14ed2aeff86c47fa00ddd8f197ecb4e00635c13427",
+    "benchmark/pace_research/pace_offline.py": "88e7166db2a8c2007df53caddc1ebb16f7217cb4b6887c3c02c6d9a518376e81",
+    "benchmark/pace_research/pace_core02_offline.py": "8555d4095bd69f700e18f94a254ae9841b874680f730384903772aa3269f445b",
+    "benchmark/pace_research/pool_cache.py": "b5c896ca8c73de7fc87aff8ccf05ad65015247e89e91fd7ff7bc3fa8007e90a0",
+    "benchmark/pace_research/pool_inputs.py": "9793bc75fab062f0fb7906ddd250a4bf2eac13556f5979fd5af258d7ea5f0cd2",
+    "benchmark/pace_research/vector_policy.py": "58cfb2f22565f89631bafc0514f6b7ebc2c7bbc9242a3a0269aebd430f2b6787",
+    "benchmark/pace_research/snapshot_wide_candidates.py": "9a3e6fc11c34e83f8a476d445883856b1fbb82fa02a48a77cebed337a5ffffb4",
+    "benchmark/pace_research/arm_selection.py": "d8116898f4d1436db0dc55efbbfdb72eb3feb54f6af8af45a671f124e17021e5",
+    "benchmark/pace_research/s_variants.py": "1c13c2b415a85cda31f72949616bcb8e9ec4257628c1c9dca6e3f3d9a18e4c84",
+    "benchmark/pace_research/evidence_budget.py": "b1473c9b74fa93aa9d63aecaf69bf3d9725df409c6f239c7476c7c51dbc299cd",
+    "benchmark/pace_research/arm_contexts.py": "73d1d6fe65db3375fcdc691c957becb33d4b4feb5052460f38be9ae62b69df61",
+    "benchmark/qa/judge.py": "ccd8e863725b8e636005b5675dcc0602b6eaebaa86ed608079de692d5110b91b",
+    "benchmark/qa/scoring.py": "e89d573c0dc0faa1c7a1e0a6dae70647e027a6b26aa516da7c2b21d3c5db889d",
+    "benchmark/qa/models.py": "56145ac02c57e33a164827454e681b80297c61a2f679a3516ff41d7fb3497cff",
+    "benchmark/qa/schema.py": "75c7e0330d84c9095d330117f0b035b14ba861d33b40114f242e6b0c8933b5c5",
+    "benchmark/qa/__init__.py": "4ee3eac6534447830e73160cddc373076afcd047db768fcbe525b834a66138a4",
+    "benchmark/common/__init__.py": "e6ce84359d8b9e884a16ad598385ed0989fde2ef09e547b9a284a208ed7e753f",
+    "benchmark/common/answers.py": "d44e82028a0a51fb8182fb51ac61b050410967ff8856d0b69e2cd2db4b933a5c",
+    "benchmark/common/scoring_options.py": "c2797fa91710b17a72843e7b07d9fa0112424350b8fde8ce42ea1629d4c1ea97",
+    "benchmark/common/usage.py": "ddac91bed5f497729428cd32a0b14a61907fcf91359fe67d0a3d52a87f19be9a",
+    "benchmark/pace_research/llm_client.py": "999894b76d1a2ecf793331fef558c8c4e829df7d75a218f0bb7135d74480dd77",
+    "benchmark/pace_research/official_pricing.py": "8732599fd8d44289440eeff1a37abc815818b7b6c4a544efc2a5b7fda0454edd",
+    "benchmark/pace_research/budget_ledger.py": "f8655f9872ad956ea208fe2cf0dfa8f4ed23037858e4221417a51ac38389aed7",
+    "benchmark/pace_research/acceptance.py": "5757854e9acae8dbcede66d3f5449d068608e426de8251deb09e7068c5530630",
+    "benchmark/common/endpoints.py": "d7d139b945b49e602a68ca7c40d2975ed613a5651c87bdce53d3a72fa8e304e7",
+    "benchmark/config/environment.py": "a7c2ef90e2623bcf590ac7204fa1cd11360db5ada51f572961aaa7f1339bc48b",
+    "benchmark/baseline/prenatal_rag_client/prompting.py": "9e624bc12251c93107c64b69b2b74ea8397ee44a660a12daf49d642ebf658e77",
+    "benchmark/baseline/light_rag_client/client.py": "7991fbfdbbc7c940cefd914b84e51fded70d31a1b02539a161d8aab1145f5dd8"
+  },
+  "reviewed_code_note": "Baseline for review only. The authorized persistence fix changes these fingerprints; the executor must bind and verify the final tested fingerprints in a new runtime acceptance.",
+  "reviewed_material_sha256": {
+    "retrieval.jsonl": "6c737fb100e40ff1869cc8badac9f5fdd0a733def7cd5735b1ce14903352b5a9",
+    "vdb_chunks.json": "6906b1dc5699e661e7c72e97e9b86e46ee6e51633fc6f5c19947359452dc6210",
+    "dataset": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "evidence.sqlite3": "d80135bce68032793c572b265babaa678a1425e4cc4969d24d7ede16612bf581",
+    "scoring_config": "7bc86ae8c8c5d342bf7f34532e23b6b32327b67ca50b4eebd77068d1c975d4f4"
+  },
+  "reviewed_pool_cache": {
+    "path": "benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json",
+    "sha256": "413cccec31c5bd7bfb611f8a15263eb3ec2000ea9d233659e6bdf081f14f1b83",
+    "policy": {
+      "policy": "mfv-policy-20261016-v1",
+      "impl": "mfv-impl-20261019-v1"
+    }
+  },
+  "executions_by_reviewer": 0,
+  "ledger_created_by_reviewer": false,
+  "M8_is_prerequisite": false
+}

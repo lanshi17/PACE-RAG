@@ -1,0 +1,27 @@
+{
+  "artifact": "pace-current-source-regression-v18",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "pytest": "158 current-source/review-contract tests passed including claim guard polarity challenge",
+  "polarity_challenge": "4/4 synthetic polarity reversals flagged; 0/5 control false positives",
+  "historical_replay": "50 questions x 2 systems; no new polarity flags, without independent semantic labels",
+  "compileall": "passed",
+  "input_sha256": {
+    "prenatal_rag/postcheck/claim_guard.py": "45562fef79f318635935ae1bdcb88daacdd7e1e4557d22599a4a350a3e35f5da",
+    "tests/test_claim_guard.py": "df6326530b69919b3ee829d60c2bbb3f566da4e24f118099ab5db9188eb3886c",
+    "benchmark/pace_research/claim_guard_polarity_challenge.py": "372a2c2185e7ad9a8d5ce9892f0fc065acd9483f4ca4969ea3f678e0b688a6fe",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v19.json": "dd1d671ed1bb153c6a63f6ae2060378517bcb1139f7aff8b24e7ce1c667b09ae",
+    "docs/2026-12-02/pace-claim-guard-polarity-challenge-v2.json": "28d346ff098d7aa59a8b3a80ea1545d845856bee24504f08a6c597a62f969319",
+    "docs/2026-12-02/pace-claim-guard-polarity-historical-replay-v1.json": "34241bae38a1ce161de56c2fd46bec3d8040057bb22056ef0164aab3e728a7cb"
+  },
+  "limitations": [
+    "Synthetic polarity cases do not establish real-world sensitivity or specificity, semantic entailment, or clinical safety.",
+    "Historical replay has no independent labels.",
+    "Full repository collection remains subject to optional baseline dependency gaps and historical frozen snapshot drift.",
+    "Production readiness remains false."
+  ],
+  "supersedes": {
+    "path": "docs/2026-12-02/pace-current-source-regression-v17.json",
+    "sha256": "4105e91d8ccaa01d328ab50d71436832ead8dbc21bc5e39caf2a0af20ae4d95b"
+  }
+}

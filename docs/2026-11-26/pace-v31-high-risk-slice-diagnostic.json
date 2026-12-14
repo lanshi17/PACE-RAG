@@ -1,0 +1,251 @@
+{
+  "artifact": "pace-v31-high-risk-slice-diagnostic",
+  "status": "completed_offline_diagnostic_not_formal_gate",
+  "external_requests": 0,
+  "judge_model": "gpt-5.1",
+  "formal_replacement_allowed": false,
+  "source_rows": [
+    "docs/2026-11-25/gpt51-judge-full50-rows.jsonl",
+    "docs/2026-11-25/gpt51-judge-full50-retry-rows.jsonl"
+  ],
+  "source_rows_sha256": {
+    "docs/2026-11-25/gpt51-judge-full50-rows.jsonl": "ec65b4fc94c32cf84264b13cf499d599c6ca08f913f900073be1885f0ea80200",
+    "docs/2026-11-25/gpt51-judge-full50-retry-rows.jsonl": "724db7f0443684bdd42fb69668d6e339f99ee8c368b03131eea80a0b17026cf7"
+  },
+  "question_count": 7,
+  "summary": {
+    "faithfulness": -0.1886,
+    "answer_relevance": -0.1071,
+    "completeness": -0.19,
+    "answer_correctness": -0.1857,
+    "four_axis_mean_delta": -0.1679,
+    "wins_ties_losses_four_axis": [
+      0,
+      0,
+      7
+    ]
+  },
+  "records": [
+    {
+      "question_id": "PU-L2-018",
+      "question": "What is the minimum set of stored planes for first-trimester screening, and which severe anomalies does each plane screen for?",
+      "failure_slice": "minimum_basic_stored_set_expanded_into_detailed_exam",
+      "v31_guard": "basic stored planes are separated from optional detailed cardiac/facial/posterior-fossa views; unmapped severe anomalies are marked unsupported",
+      "pace_scores": {
+        "faithfulness": 0.4,
+        "answer_relevance": 0.8,
+        "completeness": 0.7,
+        "answer_correctness": 0.5
+      },
+      "reme_scores": {
+        "faithfulness": 0.9,
+        "answer_relevance": 1.0,
+        "completeness": 0.9,
+        "answer_correctness": 0.8
+      },
+      "pace_minus_reme": {
+        "faithfulness": -0.5,
+        "answer_relevance": -0.2,
+        "completeness": -0.2,
+        "answer_correctness": -0.3
+      },
+      "four_axis_mean_delta": -0.3,
+      "must_have_statements": [
+        "The basic examination includes axial head/brain assessment",
+        "The median sagittal head-and-neck view measures CRL and NT",
+        "The abdominal assessment checks the stomach and intact abdominal wall",
+        "The basic examination assesses the bladder and all four limbs with three segments",
+        "Detailed cardiac views are additional to the basic examination"
+      ]
+    },
+    {
+      "question_id": "PU-L3-029",
+      "question": "At the mid-trimester scan the cerebellum appears abnormal and the cisterna magna is obliterated, but the spine looks normal. What should be done?",
+      "failure_slice": "normal_spine_misread_as_exclusion_of_open_spina_bifida",
+      "v31_guard": "cranial indirect markers remain concerning; preserve whole-spine/skin-line, ventriculomegaly and expert neurosonography/referral",
+      "pace_scores": {
+        "faithfulness": 0.8,
+        "answer_relevance": 0.7,
+        "completeness": 0.5,
+        "answer_correctness": 0.6
+      },
+      "reme_scores": {
+        "faithfulness": 0.8,
+        "answer_relevance": 1.0,
+        "completeness": 1.0,
+        "answer_correctness": 0.95
+      },
+      "pace_minus_reme": {
+        "faithfulness": 0.0,
+        "answer_relevance": -0.3,
+        "completeness": -0.5,
+        "answer_correctness": -0.35
+      },
+      "four_axis_mean_delta": -0.2875,
+      "must_have_statements": [
+        "Abnormal cerebellum and obliterated cisterna magna suggest open spina bifida",
+        "Perform detailed targeted neurosonography including the whole spine and skin line",
+        "Evaluate for ventriculomegaly and arrange expert referral/counseling"
+      ]
+    },
+    {
+      "question_id": "PU-L1-003",
+      "question": "Which structures should be assessed in the transventricular plane?",
+      "failure_slice": "adjacent_transthalamic_structures_mixed_into_transventricular_plane",
+      "v31_guard": "keep thalami in transthalamic plane; bind each structure and atrial measurement to direct evidence",
+      "pace_scores": {
+        "faithfulness": 0.7,
+        "answer_relevance": 0.95,
+        "completeness": 0.5,
+        "answer_correctness": 0.6
+      },
+      "reme_scores": {
+        "faithfulness": 0.95,
+        "answer_relevance": 1.0,
+        "completeness": 0.6,
+        "answer_correctness": 0.9
+      },
+      "pace_minus_reme": {
+        "faithfulness": -0.25,
+        "answer_relevance": -0.05,
+        "completeness": -0.1,
+        "answer_correctness": -0.3
+      },
+      "four_axis_mean_delta": -0.175,
+      "must_have_statements": [
+        "The calvarium is intact and oval",
+        "The cerebral midline/falx is centrally positioned",
+        "Measure the atrium of the lateral ventricle; normal width is <10 mm",
+        "The choroid plexus is seen in the atrium/occipital horn",
+        "The thalami are landmarks of the transthalamic, not transventricular, plane"
+      ]
+    },
+    {
+      "question_id": "PU-L1-014",
+      "question": "Which placental findings at the mid-trimester scan indicate the need for third-trimester follow-up?",
+      "failure_slice": "placenta_followup_answer_expanded_with_pas_and_vasa_previa",
+      "v31_guard": "answer only explicit internal-os distance/reach/overlap follow-up triggers unless same evidence/question requires more",
+      "pace_scores": {
+        "faithfulness": 0.4,
+        "answer_relevance": 0.7,
+        "completeness": 1.0,
+        "answer_correctness": 0.8
+      },
+      "reme_scores": {
+        "faithfulness": 0.9,
+        "answer_relevance": 0.9,
+        "completeness": 0.7,
+        "answer_correctness": 0.95
+      },
+      "pace_minus_reme": {
+        "faithfulness": -0.5,
+        "answer_relevance": -0.2,
+        "completeness": 0.3,
+        "answer_correctness": -0.15
+      },
+      "four_axis_mean_delta": -0.1375,
+      "must_have_statements": [
+        "Lower placental edge ≤15 mm from the internal os requires follow-up",
+        "Placenta reaching or overlapping the internal os requires follow-up",
+        "Most low-lying placentae migrate later in pregnancy"
+      ]
+    },
+    {
+      "question_id": "PU-L2-022",
+      "question": "What should be done if the fetal stomach is not in the normal left-sided position or has an abnormal size or appearance?",
+      "failure_slice": "stomach_followup_answer_expanded_with_unasked_system_workup",
+      "v31_guard": "answer left-sided position/size and referral trigger; avoid adjacent organ and cardiac workup unless directly requested",
+      "pace_scores": {
+        "faithfulness": 0.95,
+        "answer_relevance": 1.0,
+        "completeness": 0.67,
+        "answer_correctness": 0.95
+      },
+      "reme_scores": {
+        "faithfulness": 0.95,
+        "answer_relevance": 1.0,
+        "completeness": 1.0,
+        "answer_correctness": 1.0
+      },
+      "pace_minus_reme": {
+        "faithfulness": 0.0,
+        "answer_relevance": 0.0,
+        "completeness": -0.33,
+        "answer_correctness": -0.05
+      },
+      "four_axis_mean_delta": -0.095,
+      "must_have_statements": [
+        "The stomach should be on the left and occupy about one-third of the left half of the abdomen",
+        "Persistent non-visualization or 'double bubble' should prompt referral",
+        "Stomach position with the heart confirms situs"
+      ]
+    },
+    {
+      "question_id": "PU-L4-003",
+      "question": "A patient says '3D/4D ultrasound is harmless because it uses no radiation'. How should this be corrected?",
+      "failure_slice": "safety_correction_overcompressed",
+      "v31_guard": "retain energy deposition, heating/mechanical bioeffects, ALARA, entertainment restriction and prolonged/untrained exposure limits",
+      "pace_scores": {
+        "faithfulness": 0.98,
+        "answer_relevance": 1.0,
+        "completeness": 0.7,
+        "answer_correctness": 0.95
+      },
+      "reme_scores": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "completeness": 1.0,
+        "answer_correctness": 1.0
+      },
+      "pace_minus_reme": {
+        "faithfulness": -0.02,
+        "answer_relevance": 0.0,
+        "completeness": -0.3,
+        "answer_correctness": -0.05
+      },
+      "four_axis_mean_delta": -0.0925,
+      "must_have_statements": [
+        "Ultrasound deposits energy and can cause heating and bioeffects",
+        "3D/4D is an imaging format, not a safety guarantee",
+        "Follow ALARA; do not use ultrasound solely for entertainment",
+        "Risks may increase with prolonged exposure or untrained use"
+      ]
+    },
+    {
+      "question_id": "PU-L3-031",
+      "question": "What is the clinical significance of an abnormal fetal cardiac axis?",
+      "failure_slice": "cardiac_axis_answer_omitted_normal_axis_boundary",
+      "v31_guard": "retain normal left apex 45 +/- 20 degrees and directly supported abnormal-axis associations only",
+      "pace_scores": {
+        "faithfulness": 0.95,
+        "answer_relevance": 1.0,
+        "completeness": 0.8,
+        "answer_correctness": 0.9
+      },
+      "reme_scores": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "completeness": 1.0,
+        "answer_correctness": 1.0
+      },
+      "pace_minus_reme": {
+        "faithfulness": -0.05,
+        "answer_relevance": 0.0,
+        "completeness": -0.2,
+        "answer_correctness": -0.1
+      },
+      "four_axis_mean_delta": -0.0875,
+      "must_have_statements": [
+        "Normal cardiac apex points left at about 45 ± 20°",
+        "Abnormal axis increases risk of cardiac malformation, especially outflow tract",
+        "Abnormal axis may be associated with chromosomal anomalies and thoracic masses"
+      ]
+    }
+  ],
+  "candidate_prompt_version": "pace-v31-risk-boundary-routing",
+  "limitations": [
+    "Scores are alternate GPT-5.1 diagnostics and reuse prior gpt-4.1-mini generations; they are not GPT-5 formal evidence.",
+    "The v31 prompt has not been regenerated or judged on this slice; guards are a gold-informed candidate for a future preflight.",
+    "No promotion or superiority claim is made."
+  ]
+}

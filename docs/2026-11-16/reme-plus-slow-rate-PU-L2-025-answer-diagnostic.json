@@ -1,0 +1,120 @@
+{
+  "artifact": "reme-plus-slow-rate-PU-L2-025-answer-diagnostic",
+  "status": "completed_full_pair_development_diagnostic",
+  "question_id": "PU-L2-025",
+  "generation_model": "gpt-4o-mini",
+  "judge_model": "gpt-4o-mini",
+  "request_interval_seconds": 5.0,
+  "external_requests": 4,
+  "known_actual_cost_usd": 0.00601755,
+  "all_generations_completed": true,
+  "all_answer_judges_scored": true,
+  "paired_metrics": {
+    "claim_support": {
+      "PACE": {
+        "expressed_supported_rate": 1.0,
+        "n_must_have": 3,
+        "verdict_counts": {
+          "cannot_determine": 0,
+          "evidence_insufficient": 0,
+          "expressed_supported": 3,
+          "expressed_unsupported": 0,
+          "not_expressed": 0,
+          "wording_difference": 0
+        }
+      },
+      "ReMe": {
+        "expressed_supported_rate": 1.0,
+        "n_must_have": 3,
+        "verdict_counts": {
+          "cannot_determine": 0,
+          "evidence_insufficient": 0,
+          "expressed_supported": 3,
+          "expressed_unsupported": 0,
+          "not_expressed": 0,
+          "wording_difference": 0
+        }
+      }
+    },
+    "metrics": {
+      "answer_correctness": {
+        "mean_paired_difference_pace_minus_reme": 0.0,
+        "n_pairs": 1,
+        "pace_mean": 1.0,
+        "paired_bootstrap_95_percent_ci": [
+          0.0,
+          0.0
+        ],
+        "paired_losses": 0,
+        "paired_ties": 1,
+        "paired_wins": 0,
+        "reme_mean": 1.0,
+        "two_sided_exact_sign_test_p": 1.0
+      },
+      "answer_relevance": {
+        "mean_paired_difference_pace_minus_reme": 0.0,
+        "n_pairs": 1,
+        "pace_mean": 1.0,
+        "paired_bootstrap_95_percent_ci": [
+          0.0,
+          0.0
+        ],
+        "paired_losses": 0,
+        "paired_ties": 1,
+        "paired_wins": 0,
+        "reme_mean": 1.0,
+        "two_sided_exact_sign_test_p": 1.0
+      },
+      "completeness": {
+        "mean_paired_difference_pace_minus_reme": 0.0,
+        "n_pairs": 1,
+        "pace_mean": 1.0,
+        "paired_bootstrap_95_percent_ci": [
+          0.0,
+          0.0
+        ],
+        "paired_losses": 0,
+        "paired_ties": 1,
+        "paired_wins": 0,
+        "reme_mean": 1.0,
+        "two_sided_exact_sign_test_p": 1.0
+      },
+      "faithfulness": {
+        "mean_paired_difference_pace_minus_reme": 0.0,
+        "n_pairs": 1,
+        "pace_mean": 1.0,
+        "paired_bootstrap_95_percent_ci": [
+          0.0,
+          0.0
+        ],
+        "paired_losses": 0,
+        "paired_ties": 1,
+        "paired_wins": 0,
+        "reme_mean": 1.0,
+        "two_sided_exact_sign_test_p": 1.0
+      },
+      "four_axis_mean": {
+        "mean_paired_difference_pace_minus_reme": 0.0,
+        "n_pairs": 1,
+        "pace_mean": 1.0,
+        "paired_bootstrap_95_percent_ci": [
+          0.0,
+          0.0
+        ],
+        "paired_losses": 0,
+        "paired_ties": 1,
+        "paired_wins": 0,
+        "reme_mean": 1.0,
+        "two_sided_exact_sign_test_p": 1.0
+      }
+    },
+    "n_complete_paired_questions": 1,
+    "n_questions_expected": 1,
+    "n_questions_scored_paired": 1
+  },
+  "limitations": [
+    "One development question only; no generalization or superiority claim.",
+    "Both arms and Judge used gpt-4o-mini, so historical gpt-5 Judge scores are not mixed."
+  ],
+  "superiority_claim": false
+}

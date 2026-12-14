@@ -1,0 +1,18 @@
+{
+  "artifact": "reme-plus-model-selection-fallback-20261116",
+  "status": "selected_for_future_runs",
+  "model_listing": {
+    "route": "https://linxi.chat/v1/models",
+    "models_visible": 61,
+    "external_requests": 1,
+    "secrets_persisted": false
+  },
+  "previous_default": "gpt-4o-mini",
+  "previous_default_status": "listed_but_two_consecutive_http_503_generation_failures",
+  "selected_model": "gpt-4.1-mini",
+  "selected_model_status": "listed_and_official_pricing_registered",
+  "selection_reason": "same mini tier, same relay, available in the current model listing, and avoids the repeated 503 model-specific failure",
+  "historical_runs_rebound": false,
+  "future_pairing_rule": "new ReMe+ and ReMe arms must use gpt-4.1-mini together; do not mix with historical gpt-4o-mini answers",
+  "shared_relay_preserved": true
+}

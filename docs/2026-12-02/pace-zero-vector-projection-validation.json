@@ -1,0 +1,21 @@
+{
+  "artifact": "pace-zero-vector-projection-validation",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "behavior": "EmbeddingChannel excludes zero-direction indexed vectors before anchor mapping and deduplication; service fails closed when no usable anchor remains. VectorIndex cosine and rank retain their existing zero-vector semantics.",
+  "validation": {
+    "tests_passed": 122,
+    "suite": "tests/test_bm25_vector_rrf_contract.py tests/test_service_boundary.py tests/test_prenatal_pipeline.py tests/test_prenatal_vectors.py tests/test_reme_pace_adapter.py",
+    "ruff_compile_diff_check": "passed"
+  },
+  "limitations": [
+    "No retrieval accuracy or model superiority claim."
+  ],
+  "source_sha256": {
+    "prenatal_rag/retrieval/vectors.py": "d60c911761a71f1fff02ef4774dff9e364d7c17680ca231fad39f0284be393d2",
+    "prenatal_rag/retrieval/pipeline.py": "beb76794d8497abdbce8a8a48079f37d03352add2a42635a5307e76252bdbcaa",
+    "prenatal_rag/service/search.py": "7ddefd98d285e04e7f615b37fc5f2eac37ace2f10b496f9f1e2f289535750e27",
+    "tests/test_prenatal_pipeline.py": "11631b57f25f60d88516b1a15aa560c218ac3e10bdf772e2b118eaeba00d472d",
+    "tests/test_bm25_vector_rrf_contract.py": "d87a6f3ae45c2d9a9c165c237d5ca95a5a94c01109e94cbcdbf21f5c8d63d370"
+  }
+}

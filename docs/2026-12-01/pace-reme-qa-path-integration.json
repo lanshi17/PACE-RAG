@@ -1,0 +1,22 @@
+{
+  "artifact": "pace-reme-qa-path-integration",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "result": "Added run_qa_with_reme, which builds the PACE search context, invokes the real ReMe CompactContextStep adapter, sends the exact protected evidence message to the generator, then verifies the answer against the unchanged PACE items.",
+  "validation": {
+    "local_tests_passed": 23,
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "real_reme_step_smoke": "passed in tmp/pace-reme-venv with local simulated decision model"
+  },
+  "scope": [
+    "run_qa_with_reme is asynchronous and requires a real ReMe decision model plus host recovery references.",
+    "Existing synchronous run_qa and generic create_answer_workflow retain the deterministic local optimizer and are documented as such.",
+    "No external model, ReMe service, or network request was used."
+  ],
+  "source_sha256": {
+    "reme_pace_adapter/qa.py": "5cb59e0f3f10efeaaea4227f7484d01245d4199884a7ec171419a6b625468c7f",
+    "reme_pace_adapter/history_compaction.py": "45a1040b9942096cc9475fe88551489f8b007f7de893036b90a725dd75434976",
+    "reme_pace_adapter/__init__.py": "736199ab55e293cbcf6ec05b42044cf13aa62cc1de876c5f30bf52114baece1b"
+  }
+}

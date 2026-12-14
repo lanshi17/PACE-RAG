@@ -1,0 +1,168 @@
+{
+  "artifact": "pace-pu-l3-032-lexical-regression-review",
+  "status": "completed_local_offline_source_review",
+  "external_requests": 0,
+  "question_id": "PU-L3-032",
+  "question": "Which fetal heart rhythm disturbances at the mid-trimester scan require further assessment?",
+  "source_experiment": "docs/2026-12-01/pace-version-successor-selector-ablation-v1.json",
+  "source_experiment_sha256": "94ec183a6a79defa515b4539a292d94d9b3aa6fdfd161e0e5b3ea9a995960685",
+  "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+  "evidence_store_sha256": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736",
+  "baseline_anchor_ids": [
+    577,
+    542,
+    273,
+    405,
+    536,
+    292
+  ],
+  "omission_anchor_ids": [
+    577,
+    542,
+    273,
+    405,
+    536,
+    263
+  ],
+  "claim_scores": [
+    {
+      "claim": "Persistent bradycardia ≤110 bpm requires specialist evaluation",
+      "baseline": {
+        "claim_content_term_count": 7,
+        "matched_term_count": 7,
+        "matched_term_ratio": 1.0,
+        "matched_terms": [
+          "110",
+          "bpm",
+          "bradycardia",
+          "evaluation",
+          "persistent",
+          "requires",
+          "specialist"
+        ],
+        "unmatched_terms": [],
+        "selected_fragment_count": 6,
+        "selected_content_token_count": 4618
+      },
+      "superseded_omission_only": {
+        "claim_content_term_count": 7,
+        "matched_term_count": 6,
+        "matched_term_ratio": 0.8571,
+        "matched_terms": [
+          "110",
+          "bpm",
+          "bradycardia",
+          "evaluation",
+          "persistent",
+          "specialist"
+        ],
+        "unmatched_terms": [
+          "requires"
+        ],
+        "selected_fragment_count": 6,
+        "selected_content_token_count": 4475
+      }
+    },
+    {
+      "claim": "Persistent tachycardia ≥180 bpm requires further evaluation",
+      "baseline": {
+        "claim_content_term_count": 7,
+        "matched_term_count": 7,
+        "matched_term_ratio": 1.0,
+        "matched_terms": [
+          "180",
+          "bpm",
+          "evaluation",
+          "further",
+          "persistent",
+          "requires",
+          "tachycardia"
+        ],
+        "unmatched_terms": [],
+        "selected_fragment_count": 6,
+        "selected_content_token_count": 4618
+      },
+      "superseded_omission_only": {
+        "claim_content_term_count": 7,
+        "matched_term_count": 6,
+        "matched_term_ratio": 0.8571,
+        "matched_terms": [
+          "180",
+          "bpm",
+          "evaluation",
+          "further",
+          "persistent",
+          "tachycardia"
+        ],
+        "unmatched_terms": [
+          "requires"
+        ],
+        "selected_fragment_count": 6,
+        "selected_content_token_count": 4475
+      }
+    },
+    {
+      "claim": "Frequent or persistently irregular rhythm is an indication for further assessment",
+      "baseline": {
+        "claim_content_term_count": 7,
+        "matched_term_count": 7,
+        "matched_term_ratio": 1.0,
+        "matched_terms": [
+          "assessment",
+          "frequent",
+          "further",
+          "indication",
+          "irregular",
+          "persistently",
+          "rhythm"
+        ],
+        "unmatched_terms": [],
+        "selected_fragment_count": 6,
+        "selected_content_token_count": 4618
+      },
+      "superseded_omission_only": {
+        "claim_content_term_count": 7,
+        "matched_term_count": 7,
+        "matched_term_ratio": 1.0,
+        "matched_terms": [
+          "assessment",
+          "frequent",
+          "further",
+          "indication",
+          "irregular",
+          "persistently",
+          "rhythm"
+        ],
+        "unmatched_terms": [],
+        "selected_fragment_count": 6,
+        "selected_content_token_count": 4475
+      }
+    }
+  ],
+  "evidence_spans": [
+    {
+      "anchor_id": 542,
+      "source_id": "ISUOG-fetal-cardiac-screening-2023",
+      "anchor_text_sha256": "0ad32edc7e9dcbbfd9dd7be3e6949ede1734ae11c755a98f2a14a4a7c69a0e66",
+      "start": 578,
+      "end": 1078,
+      "quote": "Table 2 Common indications for fetal echocardiography\nFetal factors\nSuspected cardiac structural anomaly\nFetal extracardiac anomaly known to be associated with CHD*\nSuspected abnormality of cardiac function or cardiomegaly\nHydrops fetalis\nPersistent fetal tachycardia (heart rate ≥ 180 bpm)\nSuspected heart block or persistent fetal bradycardia\n(heart rate ≤ 110 bpm)\nFrequent episodes or persistently irregular cardiac rhythm\nNuchal translucency ≥ 3.5 mm\nConﬁrmed or suspected genetic abnormality\nMo",
+      "quote_sha256": "1e4c0a53809ab91c891fce273d149b292907474604ad942e97ae9deeec46435a"
+    },
+    {
+      "anchor_id": 292,
+      "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+      "anchor_text_sha256": "2ff0ee9ab71a0eeb57c87352f8de454b8b4e8af0c2e9dfd2c54dbafac2f9526f",
+      "start": 4732,
+      "end": 4942,
+      "quote": "Fixed bradycardia, espe-\ncially heart rates that remain below 110 bpm\n51, requires\ntimely evaluation by a fetal cardiac specialist for possible\nheart block. Repeated heart rate decelerations during the\nthird tr",
+      "quote_sha256": "30c3fe91fcd789418b4f664b3f4f91c49e2c5d235294416f0089ebf49abf9e33"
+    }
+  ],
+  "finding": "Both reduced claim scores lose the same token requires, supplied by removed superseded anchor 292. Retained anchor 542 lists persistent tachycardia >=180 bpm, persistent bradycardia <=110 bpm, and frequent or persistently irregular rhythm under common indications for fetal echocardiography. This explains the lexical difference; it does not establish the overall safety or completeness of the omission policy.",
+  "limitations": [
+    "This is a focused source-text review, not expert adjudication, a semantic evaluation across the dataset, or evidence to promote omission.",
+    "The lexical metric checks substring occurrences in concatenated evidence and does not verify that a claim is entailed by a single eligible source.",
+    "No generated answer, model call, external HTTP, or production change occurred."
+  ]
+}

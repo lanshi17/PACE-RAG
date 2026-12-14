@@ -1,0 +1,62 @@
+{
+  "artifact": "pace-current-experiment-audit",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "index": "docs/2026-12-02/pace-current-experiment-index-v52.json",
+  "index_sha256": "593162252582572a1645073e8b6480fbe63ba2f5283ea2bcbdd0dfbb1f4cf7c3",
+  "missing": [],
+  "drift": [],
+  "validation": {
+    "present": true,
+    "path": "docs/2026-12-02/pace-current-experiment-index-v52-validation.json",
+    "status": "passed_local_offline",
+    "index_sha256": "593162252582572a1645073e8b6480fbe63ba2f5283ea2bcbdd0dfbb1f4cf7c3",
+    "index_sha256_matches": true,
+    "missing": [],
+    "drift": [],
+    "blind_review_drift": [],
+    "indexed_items": 73,
+    "hash_bound_items": 70,
+    "review_slots": 648,
+    "completed_reviews": 0,
+    "unbound_items": [
+      "current_state",
+      "goal_audit_validation",
+      "current_experiment_audit"
+    ],
+    "semantic_promotion_gate": "blocked_until_external_or_authorized_manual_review",
+    "blind_unblind_fail_closed": true,
+    "supplement_version": "v44"
+  },
+  "binding_errors": [],
+  "review_gate": {
+    "packet_pending": true,
+    "slots": 648,
+    "completed": 0,
+    "blind_unblind_fail_closed": true,
+    "promotion_gate": "blocked_until_external_or_authorized_manual_review",
+    "blocked": true
+  },
+  "state": {
+    "present": true,
+    "path": "docs/2026-12-02/pace-current-experiment-state.md",
+    "references_index": true,
+    "references_goal_audit": true
+  },
+  "checks": {
+    "indexed_items_matches": true,
+    "hash_bound_items_matches": true,
+    "declared_items": 73,
+    "declared_hashes": 70,
+    "hashes_match": true,
+    "validation_ok": true,
+    "binding_consistency_ok": true,
+    "review_gate_ok": true,
+    "state_references_ok": true,
+    "production_ready_false": true
+  },
+  "limitations": [
+    "Read-only repository consistency audit; it does not establish semantic evidence quality.",
+    "A passing audit does not authorize candidate promotion or production release."
+  ]
+}

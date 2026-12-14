@@ -1,0 +1,12 @@
+{
+  "artifact": "pace-entrypoint-history-doc-cleanup",
+  "status": "completed_local_validation",
+  "external_requests": 0,
+  "change": "Marked historical entrypoint audit paragraphs as snapshots and corrected remaining wording so current default run_qa is described as real ReMe async while old local behavior is run_qa_local_experiment.",
+  "validation": {
+    "focused_tests_passed": 16,
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "static_index_before_update_mismatches": 0
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "artifact": "gpt5-route-watch-persisted",
+  "status": "watch_exhausted",
+  "model": "gpt-5",
+  "route": "https://linxi.chat/v1",
+  "interval_seconds": 600.0,
+  "max_attempts": 12,
+  "formal_run_dir": "benchmark/results/pace_research/paired_framework/20261125-v28-formal-preflight-arm-specific",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-25T00:55:21.093576+00:00",
+      "status": "error",
+      "error_type": "RateLimitError",
+      "error": "Error code: 429 - {'error': {'message': 'Current group upstream load is saturated, please try again later (request id: 20261125085521713995609DRODD7Hx)', 'type': 'new_api_error'}}",
+      "http_status": 429,
+      "finished_at_utc": "2026-11-25T00:55:23.000996+00:00"
+    },
+    {
+      "attempt": 2,
+      "started_at_utc": "2026-11-25T01:05:23.111145+00:00",
+      "status": "error",
+      "error_type": "RateLimitError",
+      "error": "Error code: 429 - {'error': {'message': 'Current group upstream load is saturated, please try again later (request id: 20261125090523675872958hhIU8W8C)', 'type': 'new_api_error'}}",
+      "http_status": 429,
+      "finished_at_utc": "2026-11-25T01:05:24.993538+00:00"
+    },
+    {
+      "attempt": 3,
+      "started_at_utc": "2026-11-25T01:15:25.104678+00:00",
+      "status": "error",
+      "error_type": "RateLimitError",
+      "error": "Error code: 429 - {'error': {'message': 'Current group upstream load is saturated, please try again later (request id: 202611250915256020253070VL251CL)', 'type': 'new_api_error'}}",
+      "http_status": 429,
+      "finished_at_utc": "2026-11-25T01:15:26.875839+00:00"
+    },
+    {
+      "attempt": 4,
+      "started_at_utc": "2026-11-25T01:25:26.986115+00:00",
+      "status": "error",
+      "error_type": "RateLimitError",
+      "error": "Error code: 429 - {'error': {'message': 'Current group upstream load is saturated, please try again later (request id: 202611250925275812014063Vf8ISaj)', 'type': 'new_api_error'}}",
+      "http_status": 429,
+      "finished_at_utc": "2026-11-25T01:25:28.859632+00:00"
+    },
+    {
+      "attempt": 5,
+      "started_at_utc": "2026-11-25T02:09:50.175570+00:00",
+      "status": "error",
+      "error_type": "RateLimitError",
+      "error": "Error code: 429 - {'error': {'message': 'Current group upstream load is saturated, please try again later (request id: 20261125101000900003093HsVWfWrg)', 'type': 'new_api_error'}}",
+      "http_status": 429,
+      "finished_at_utc": "2026-11-25T02:10:01.833420+00:00"
+    },
+    {
+      "attempt": 6,
+      "started_at_utc": "2026-11-25T02:20:01.933902+00:00",
+      "status": "error",
+      "error_type": "RateLimitError",
+      "error": "Error code: 429 - {'error': {'message': 'Current group upstream load is saturated, please try again later (request id: 20261125102002592280309yBDqucC0)', 'type': 'new_api_error'}}",
+      "http_status": 429,
+      "finished_at_utc": "2026-11-25T02:20:03.454524+00:00"
+    },
+    {
+      "attempt": 7,
+      "started_at_utc": "2026-11-25T02:30:03.554834+00:00",
+      "status": "error",
+      "error_type": "RateLimitError",
+      "error": "Error code: 429 - {'error': {'message': 'Current group upstream load is saturated, please try again later (request id: 20261125103004272590380x8nt3lvK)', 'type': 'new_api_error'}}",
+      "http_status": 429,
+      "finished_at_utc": "2026-11-25T02:30:05.687704+00:00"
+    },
+    {
+      "attempt": 8,
+      "started_at_utc": "2026-11-25T02:40:05.787853+00:00",
+      "status": "error",
+      "error_type": "RateLimitError",
+      "error": "Error code: 429 - {'error': {'message': 'Current group upstream load is saturated, please try again later (request id: 20261125104010646743657c4PmDkFz)', 'type': 'new_api_error'}}",
+      "http_status": 429,
+      "finished_at_utc": "2026-11-25T02:40:11.704644+00:00"
+    },
+    {
+      "attempt": 9,
+      "started_at_utc": "2026-11-25T02:50:11.804917+00:00",
+      "status": "error",
+      "error_type": "RateLimitError",
+      "error": "Error code: 429 - {'error': {'message': 'Current group upstream load is saturated, please try again later (request id: 20261125105012858908315SFYNuTxe)', 'type': 'new_api_error'}}",
+      "http_status": 429,
+      "finished_at_utc": "2026-11-25T02:50:13.869802+00:00"
+    },
+    {
+      "attempt": 10,
+      "started_at_utc": "2026-11-25T03:00:13.968534+00:00",
+      "status": "error",
+      "error_type": "RateLimitError",
+      "error": "Error code: 429 - {'error': {'message': 'Current group upstream load is saturated, please try again later (request id: 2026112511001542321789DB2PVVwK)', 'type': 'new_api_error'}}",
+      "http_status": 429,
+      "finished_at_utc": "2026-11-25T03:00:16.300552+00:00"
+    },
+    {
+      "attempt": 11,
+      "started_at_utc": "2026-11-25T03:10:16.399936+00:00",
+      "status": "error",
+      "error_type": "RateLimitError",
+      "error": "Error code: 429 - {'error': {'message': 'Current group upstream load is saturated, please try again later (request id: 202611251110174581617743FeJm6zJ)', 'type': 'new_api_error'}}",
+      "http_status": 429,
+      "finished_at_utc": "2026-11-25T03:10:18.814203+00:00"
+    },
+    {
+      "attempt": 12,
+      "started_at_utc": "2026-11-25T03:20:18.913852+00:00",
+      "status": "error",
+      "error_type": "RateLimitError",
+      "error": "Error code: 429 - {'error': {'message': 'Current group upstream load is saturated, please try again later (request id: 20261125112021442317950s5eNh6VF)', 'type': 'new_api_error'}}",
+      "http_status": 429,
+      "finished_at_utc": "2026-11-25T03:20:22.741439+00:00"
+    }
+  ],
+  "started_at_utc": "2026-11-25T00:45:20.997821+00:00",
+  "restart_reason": "previous watcher process disappeared after attempt 4; resume from persisted attempts",
+  "finished_at_utc": "2026-11-25T03:20:22.741646+00:00"
+}

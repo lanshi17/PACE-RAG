@@ -1,0 +1,2294 @@
+{
+  "artifact": "pace_eval03_review_evidence",
+  "reviewed_at": "2026-10-30T12:47:30.201541+08:00",
+  "reviewer_implementation_changes": false,
+  "reviewer_external_model_requests": 0,
+  "reviewer_embedding_requests": 0,
+  "hash_checks": {
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/anchor-metadata.jsonl": {
+      "expected": "b133ce7c08c875f021da2b786d37bdd456c891a5fd79fa47d040d7d81e0cb869",
+      "actual": "b133ce7c08c875f021da2b786d37bdd456c891a5fd79fa47d040d7d81e0cb869"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/comparison-config.json": {
+      "expected": "6bdf13e63467b54068702485f7e387564e2b34466853c0fc0e9a877c795d9358",
+      "actual": "6bdf13e63467b54068702485f7e387564e2b34466853c0fc0e9a877c795d9358"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/coverage.json": {
+      "expected": "e5012da045a74892acf5f026e610fbd8b457f3d85c18aaf7df056300bad0973c",
+      "actual": "e5012da045a74892acf5f026e610fbd8b457f3d85c18aaf7df056300bad0973c"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/local-acceptance.json": {
+      "expected": "d933241388e0182ee03f3e379e8deb3e58064c1057332fd74e0ba57856597596",
+      "actual": "d933241388e0182ee03f3e379e8deb3e58064c1057332fd74e0ba57856597596"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/local-run/ledger.jsonl": {
+      "expected": "e11ac8a48533690a6f2326a7c947ff4f525cb63a7bddf3bd63be74b6f5cf9139",
+      "actual": "e11ac8a48533690a6f2326a7c947ff4f525cb63a7bddf3bd63be74b6f5cf9139"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/local-run/local-data02-fixture.closed.json": {
+      "expected": "c16a70eb98702df7abb732c387eb1b47c17c1e8c74c7602c2c405b55c8b32712",
+      "actual": "c16a70eb98702df7abb732c387eb1b47c17c1e8c74c7602c2c405b55c8b32712"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/local-run/local-data02-fixture.manifest.json": {
+      "expected": "09e21d80c097e10f884b16e35493e1e2b204697b933f946e02384fe40eccccf4",
+      "actual": "09e21d80c097e10f884b16e35493e1e2b204697b933f946e02384fe40eccccf4"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/local-run/units.json": {
+      "expected": "8ef033b1ae7afba9d6afbfc9558018e5577c8beb26c3c1e78ce2628cc9feffc6",
+      "actual": "8ef033b1ae7afba9d6afbfc9558018e5577c8beb26c3c1e78ce2628cc9feffc6"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/local-run/units.partial.jsonl": {
+      "expected": "3a883292436e7cbad5b7971ea1a078bbc4e51e8e2fa6b4952ad6440a334bab47",
+      "actual": "3a883292436e7cbad5b7971ea1a078bbc4e51e8e2fa6b4952ad6440a334bab47"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/metadata-binding.json": {
+      "expected": "c3576fc40521aef9eb28f42796788e6edd513d1b8fad0578dc7a7198917c1f5e",
+      "actual": "c3576fc40521aef9eb28f42796788e6edd513d1b8fad0578dc7a7198917c1f5e"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/metadata-impact.json": {
+      "expected": "5328c5f01c783c172724b636a216168e50dc543d504f5e4f39b3f00d97453f11",
+      "actual": "5328c5f01c783c172724b636a216168e50dc543d504f5e4f39b3f00d97453f11"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/offline/per_question.jsonl": {
+      "expected": "376f040b0ec8024e34bdb9318acbe0d578cdad8253b01318b9a77b8d18738021",
+      "actual": "376f040b0ec8024e34bdb9318acbe0d578cdad8253b01318b9a77b8d18738021"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/offline/summary.json": {
+      "expected": "25e26a155b9420b198dbe55ccd90a59cfecf4eecb1e2a2a28ca036e20457fb2b",
+      "actual": "25e26a155b9420b198dbe55ccd90a59cfecf4eecb1e2a2a28ca036e20457fb2b"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/relations.jsonl": {
+      "expected": "696c6428f89bc28357a871bb21fa82d27af4ae7b6a5a5eec5f6a3015084b3f0c",
+      "actual": "696c6428f89bc28357a871bb21fa82d27af4ae7b6a5a5eec5f6a3015084b3f0c"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/role-review-corrections.jsonl": {
+      "expected": "3b04761621f591aded7370bf5f2c72de32e2c477ef78fb150ab05dd17db1fbfc",
+      "actual": "3b04761621f591aded7370bf5f2c72de32e2c477ef78fb150ab05dd17db1fbfc"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/schema.json": {
+      "expected": "2fb7e62945aefab176d4b07aee24b9cd99cbb973e08474cd6458ea809f52f5c1",
+      "actual": "2fb7e62945aefab176d4b07aee24b9cd99cbb973e08474cd6458ea809f52f5c1"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/source-catalog.jsonl": {
+      "expected": "d0cf23ced06cc9406c28541487d9ef2ace8f0465cd9a07783808432982533d46",
+      "actual": "d0cf23ced06cc9406c28541487d9ef2ace8f0465cd9a07783808432982533d46"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/source-family-review.json": {
+      "expected": "c709cdf94f5c3e1df35f78201e68a19366b4ecdd73fdfbe8c2e1a9cd5009cfb3",
+      "actual": "c709cdf94f5c3e1df35f78201e68a19366b4ecdd73fdfbe8c2e1a9cd5009cfb3"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/version-family-e2e.json": {
+      "expected": "c70674e28558d685b8fcf04e172775bd973ca5c9cfd6b2756262e8b1898000cc",
+      "actual": "c70674e28558d685b8fcf04e172775bd973ca5c9cfd6b2756262e8b1898000cc"
+    },
+    "benchmark/results/pace_research/metering/pytest-report-20261029-data02.txt": {
+      "expected": "5f7874b36410d24dadb341b01984fb67afda3273dd650f792fb88eee4a13e467",
+      "actual": "5f7874b36410d24dadb341b01984fb67afda3273dd650f792fb88eee4a13e467"
+    },
+    "benchmark/results/pace_research/eval/pace-eval02-20261029-v1/pace-eval02-20261029-v1.manifest.json": {
+      "expected": "bdd3dcaf7c6a91664c03efd845eacf61bcde6281b353ebed0f7d4f6e7d7c992c",
+      "actual": "bdd3dcaf7c6a91664c03efd845eacf61bcde6281b353ebed0f7d4f6e7d7c992c"
+    },
+    "benchmark/results/pace_research/eval/pace-eval02-20261029-v1/units.partial.jsonl": {
+      "expected": "428dc50dcd58d46e2e5548c453223d7d0fd2dba765414f22361ff8b123a99242",
+      "actual": "428dc50dcd58d46e2e5548c453223d7d0fd2dba765414f22361ff8b123a99242"
+    },
+    "benchmark/results/pace_research/eval/pace-eval02-20261029-v1/failure-record.json": {
+      "expected": "86d75c4ea77e240cf5b4da6ab446c7345b0ecd50da08906c142e74490ae5a13d",
+      "actual": "86d75c4ea77e240cf5b4da6ab446c7345b0ecd50da08906c142e74490ae5a13d"
+    },
+    "benchmark/results/pace_research/eval/pace-eval02-20261029-v1/reconciliation.json": {
+      "expected": "92b4b648965a9fa13f8ca3d745e7a195d1f052de72eccbd7ad0395a9fc83bfab",
+      "actual": "92b4b648965a9fa13f8ca3d745e7a195d1f052de72eccbd7ad0395a9fc83bfab"
+    },
+    "benchmark/results/pace_research/eval/pace-eval02-20261029-v1/ledger.jsonl": {
+      "expected": "9c7c7bd413a59150272a40fe9b79c96d7ca686194b2e2be217d0ae6900797dc5",
+      "actual": "9c7c7bd413a59150272a40fe9b79c96d7ca686194b2e2be217d0ae6900797dc5"
+    },
+    "benchmark/results/pace_research/eval/pace-eval02-20261029-v1/units.json": {
+      "expected": "a3f6ba433fb47707501188dd97a3dbb115ac798234d04228e7386f6eba91b40e",
+      "actual": "a3f6ba433fb47707501188dd97a3dbb115ac798234d04228e7386f6eba91b40e"
+    },
+    "benchmark/results/pace_research/eval/pace-eval02-20261029-v1/paired-analysis.json": {
+      "expected": "d9adfcbd7f9a051a1422d53de4cfa849656d8af719fa44dee58900e84c27ad6e",
+      "actual": "d9adfcbd7f9a051a1422d53de4cfa849656d8af719fa44dee58900e84c27ad6e"
+    },
+    "benchmark/results/pace_research/eval/pace-eval02-20261029-v1/pace-eval02-20261029-v1.closed.json": {
+      "expected": "16341eb700925d869f1e06c654ee47d7c158d89de4f7dba57314410bee263b98",
+      "actual": "16341eb700925d869f1e06c654ee47d7c158d89de4f7dba57314410bee263b98"
+    },
+    "benchmark/results/pace_research/metering/acceptance-pace-eval02-20261029-v1.json": {
+      "expected": "accaa0906a2462187ef9707eade792a060319b4a80175383eb7cadfb0f3b42cb",
+      "actual": "accaa0906a2462187ef9707eade792a060319b4a80175383eb7cadfb0f3b42cb"
+    },
+    "benchmark/results/pace_research/metering/pytest-report-20261029-eval02.txt": {
+      "expected": "cc336828a9d84603ecd4afcca129c029cba5640b2fe3a33997f14c53792f3768",
+      "actual": "cc336828a9d84603ecd4afcca129c029cba5640b2fe3a33997f14c53792f3768"
+    },
+    "benchmark/results/pace_research/data/pace-data01-20261029-v1/sample-manifest.json": {
+      "expected": "8deaed9caee92430464d511fee0601be8b6eab5cd96df6c80c5f02a860d00ef5",
+      "actual": "8deaed9caee92430464d511fee0601be8b6eab5cd96df6c80c5f02a860d00ef5"
+    },
+    "benchmark/results/pace_research/data/pace-data01-20261029-v1/source-catalog.jsonl": {
+      "expected": "6bc87340e143cd6536f285d17acafbe5d2005adea00dec5e012dfed7efbf32c1",
+      "actual": "6bc87340e143cd6536f285d17acafbe5d2005adea00dec5e012dfed7efbf32c1"
+    },
+    "benchmark/results/pace_research/data/pace-data01-20261029-v1/anchor-metadata.jsonl": {
+      "expected": "56455f10c7c19e625dc382b1f583e45c7c719f182f53c06a570b95820304d784",
+      "actual": "56455f10c7c19e625dc382b1f583e45c7c719f182f53c06a570b95820304d784"
+    },
+    "benchmark/results/pace_research/data/pace-data01-20261029-v1/relations.jsonl": {
+      "expected": "635320e2042958d29ba391f2df32248c446fea4e0c2084b9f816824006c4a46b",
+      "actual": "635320e2042958d29ba391f2df32248c446fea4e0c2084b9f816824006c4a46b"
+    },
+    "benchmark/results/pace_research/data/pace-data01-20261029-v1/coverage.json": {
+      "expected": "4cd593d4ea7f2a16fb0300704bf4bacd653355688888629e1d0a45d6d808d665",
+      "actual": "4cd593d4ea7f2a16fb0300704bf4bacd653355688888629e1d0a45d6d808d665"
+    },
+    "benchmark/results/pace_research/data/pace-data01-20261029-v1/metadata-impact.json": {
+      "expected": "70ab67f1a6e78b4396ae9f491f10947cadaf715124367f59a67b5faa40716dec",
+      "actual": "70ab67f1a6e78b4396ae9f491f10947cadaf715124367f59a67b5faa40716dec"
+    },
+    "benchmark/results/pace_research/data/pace-data01-20261029-v1/per_question.jsonl": {
+      "expected": "4444474acf84c9412dccaf73e08769a737e4a67b416d43b329390e6e962b7e96",
+      "actual": "4444474acf84c9412dccaf73e08769a737e4a67b416d43b329390e6e962b7e96"
+    },
+    "benchmark/results/pace_research/data/pace-data01-20261029-v1/summary.json": {
+      "expected": "ac9bea6bb5036156845d937cee80a765ab761cdaf9bd31a549d39399e1e16081",
+      "actual": "ac9bea6bb5036156845d937cee80a765ab761cdaf9bd31a549d39399e1e16081"
+    },
+    "benchmark/results/pace_research/metering/pytest-report-20261029-data01.txt": {
+      "expected": "295319c958e4fba3512ab3e25154c0dedaed1decdf4c1062183857cad5122dd3",
+      "actual": "295319c958e4fba3512ab3e25154c0dedaed1decdf4c1062183857cad5122dd3"
+    },
+    "benchmark/results/pace_research/live/pace-live02-20261029-v1/ledger.jsonl": {
+      "expected": "582b71d304c4c0c9b8b069201c6e8bf84b421226a7cf1bd9db579c248d7c27f5",
+      "actual": "582b71d304c4c0c9b8b069201c6e8bf84b421226a7cf1bd9db579c248d7c27f5"
+    },
+    "benchmark/results/pace_research/live/pace-live02-20261029-v1/pace-live02-20261029-v1.closed.json": {
+      "expected": "df4712a9b9ec1cc8e76217b546cc0573418740ecdbdc90d519c09c642de22b0d",
+      "actual": "df4712a9b9ec1cc8e76217b546cc0573418740ecdbdc90d519c09c642de22b0d"
+    },
+    "benchmark/results/pace_research/live/pace-live02-20261029-v1/pace-live02-20261029-v1.manifest.json": {
+      "expected": "a7e45dd75859c6115d65d755452f7d24a7caffe37190a78a8fb53cb4e37717fa",
+      "actual": "a7e45dd75859c6115d65d755452f7d24a7caffe37190a78a8fb53cb4e37717fa"
+    },
+    "benchmark/results/pace_research/live/pace-live02-20261029-v1/units.json": {
+      "expected": "72cd3fe50b9cd64c0f83ef351ef281c2a0214f3705ea1d0059ce8e3d4f6f317f",
+      "actual": "72cd3fe50b9cd64c0f83ef351ef281c2a0214f3705ea1d0059ce8e3d4f6f317f"
+    },
+    "benchmark/results/pace_research/live/pace-live02-20261029-v1/units.partial.jsonl": {
+      "expected": "fe4e93968a1048f2c3cac9536f8bc97018f3a1f1f38847aab93f2c719d95db79",
+      "actual": "fe4e93968a1048f2c3cac9536f8bc97018f3a1f1f38847aab93f2c719d95db79"
+    },
+    "benchmark/results/pace_research/live/pace-live02-20261029-v1/reconciliation.json": {
+      "expected": "565dfa2575cfd31c37b954561b5dc29c454a26e7e296c8fdb46193513b467273",
+      "actual": "565dfa2575cfd31c37b954561b5dc29c454a26e7e296c8fdb46193513b467273"
+    },
+    "benchmark/results/pace_research/metering/acceptance-pace-live02-20261029-v1.json": {
+      "expected": "c569a93dccca5f7d1559daad02333e603ab75b61ff712ccb542d2eff7417a770",
+      "actual": "c569a93dccca5f7d1559daad02333e603ab75b61ff712ccb542d2eff7417a770"
+    },
+    "benchmark/results/pace_research/metering/pytest-report-20261029-live02.txt": {
+      "expected": "296d7594606d64f0efc213a0eaf8a481e12c66789685b6d24cf6a468d5ae38f3",
+      "actual": "296d7594606d64f0efc213a0eaf8a481e12c66789685b6d24cf6a468d5ae38f3"
+    },
+    "benchmark/results/pace_research/budget/responses-adapt-20261026-v1.jsonl": {
+      "expected": "16d20b61f2e680f57bca4e2fab673f63267c1cd962e55dd1c38b859569082797",
+      "actual": "16d20b61f2e680f57bca4e2fab673f63267c1cd962e55dd1c38b859569082797"
+    },
+    "benchmark/results/pace_research/budget/responses-adapt-20261026-v1.closed.json": {
+      "expected": "efd05634e46bae8769109c35639b558cd63dd851eb257328b1bc305634cc9da4",
+      "actual": "efd05634e46bae8769109c35639b558cd63dd851eb257328b1bc305634cc9da4"
+    },
+    "benchmark/results/pace_research/debug/responses-adapt-20261026/reconciliation-official-pricing-v2.json": {
+      "expected": "e7a645c257869f04494782e6b12c26ffb8572d0b071c1063e4d846744e54c9cb",
+      "actual": "e7a645c257869f04494782e6b12c26ffb8572d0b071c1063e4d846744e54c9cb"
+    },
+    "benchmark/results/pace_research/metering/pytest-report-20261027-mixed-summary.txt": {
+      "expected": "f6da966ef28d4820b62137f15bc1edef8caac1d877403d067ad0cddcfcfdbb55",
+      "actual": "f6da966ef28d4820b62137f15bc1edef8caac1d877403d067ad0cddcfcfdbb55"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/_specs/acc-bound.json": {
+      "expected": "da93856ca95288a49e708df53a0c3c26746f044073612e33157bc4b4a7f0da65",
+      "actual": "da93856ca95288a49e708df53a0c3c26746f044073612e33157bc4b4a7f0da65"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/_specs/acc-fault-report.json": {
+      "expected": "46eb44e9577e516beca42e62cfe0243db52dc80ab6310c04ebd7a2bfd9370035",
+      "actual": "46eb44e9577e516beca42e62cfe0243db52dc80ab6310c04ebd7a2bfd9370035"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/_specs/acc-fault-scoring.json": {
+      "expected": "c771d0a214a4568c2f441295961fef32cf84a2a4b8b3c28b9275a2b71b158c6f",
+      "actual": "c771d0a214a4568c2f441295961fef32cf84a2a4b8b3c28b9275a2b71b158c6f"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/_specs/acc-positive.json": {
+      "expected": "1a6ce15416cfcb66d3a64f489a10874a87dd42b978c3cd4c2462f22ba0e24a98",
+      "actual": "1a6ce15416cfcb66d3a64f489a10874a87dd42b978c3cd4c2462f22ba0e24a98"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/_specs/neg-bad_model.json": {
+      "expected": "d1dd82ff907b375083317f71bf80794eb8263e1d22b7d658e2321cd52970c696",
+      "actual": "d1dd82ff907b375083317f71bf80794eb8263e1d22b7d658e2321cd52970c696"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/_specs/neg-code_drift.json": {
+      "expected": "5d424cfdb60f9e0579927771dcaf682e647cb4858695f273a61dae0c43ad8d3e",
+      "actual": "5d424cfdb60f9e0579927771dcaf682e647cb4858695f273a61dae0c43ad8d3e"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/_specs/neg-empty_batch.json": {
+      "expected": "d1dd82ff907b375083317f71bf80794eb8263e1d22b7d658e2321cd52970c696",
+      "actual": "d1dd82ff907b375083317f71bf80794eb8263e1d22b7d658e2321cd52970c696"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/_specs/neg-judge_cap_zero.json": {
+      "expected": "d1dd82ff907b375083317f71bf80794eb8263e1d22b7d658e2321cd52970c696",
+      "actual": "d1dd82ff907b375083317f71bf80794eb8263e1d22b7d658e2321cd52970c696"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/_specs/neg-old_18_code_list.json": {
+      "expected": "2ef2271a82aae70f7da4c3b3ca21c396add916b35b416282e01b54d4f7c1034a",
+      "actual": "2ef2271a82aae70f7da4c3b3ca21c396add916b35b416282e01b54d4f7c1034a"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/_specs/neg-production_route_unbound.json": {
+      "expected": "d1dd82ff907b375083317f71bf80794eb8263e1d22b7d658e2321cd52970c696",
+      "actual": "d1dd82ff907b375083317f71bf80794eb8263e1d22b7d658e2321cd52970c696"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/_specs/neg-repeats_2.json": {
+      "expected": "d1dd82ff907b375083317f71bf80794eb8263e1d22b7d658e2321cd52970c696",
+      "actual": "d1dd82ff907b375083317f71bf80794eb8263e1d22b7d658e2321cd52970c696"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/_specs/neg-report_drift.json": {
+      "expected": "c7d6ab27092fed32cdca5ca203e49536f0e5da9f75d3dfbabf396fd38f2d69ad",
+      "actual": "c7d6ab27092fed32cdca5ca203e49536f0e5da9f75d3dfbabf396fd38f2d69ad"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/_specs/neg-scoring_config_drift.json": {
+      "expected": "f946bbce116c5621db4f4a050d3c2ec4426f04e8901fef251f9d0f26626fbcfa",
+      "actual": "f946bbce116c5621db4f4a050d3c2ec4426f04e8901fef251f9d0f26626fbcfa"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/_specs/neg-wrong_price.json": {
+      "expected": "d1dd82ff907b375083317f71bf80794eb8263e1d22b7d658e2321cd52970c696",
+      "actual": "d1dd82ff907b375083317f71bf80794eb8263e1d22b7d658e2321cd52970c696"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/code-fingerprints.json": {
+      "expected": "41ef9d5cbbf443d96b22d29e3a93eb598d3203bcbb080634c6089751444a9b18",
+      "actual": "41ef9d5cbbf443d96b22d29e3a93eb598d3203bcbb080634c6089751444a9b18"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/fault-report/gate-01c-fault-report.closed.json": {
+      "expected": "0a727e932a6a58eb4400a51cf3ec05c00323d4708205fd295245a50c271d934a",
+      "actual": "0a727e932a6a58eb4400a51cf3ec05c00323d4708205fd295245a50c271d934a"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/fault-report/gate-01c-fault-report.manifest.json": {
+      "expected": "8ea1804f7bd61ff4fe17655195799b4150f189f60481d01d177983881726fb07",
+      "actual": "8ea1804f7bd61ff4fe17655195799b4150f189f60481d01d177983881726fb07"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/fault-report/ledger.jsonl": {
+      "expected": "659e96aff929a78b81aa1f7e5b2a5be1620e0da30b5dd56ee68837867b58367f",
+      "actual": "659e96aff929a78b81aa1f7e5b2a5be1620e0da30b5dd56ee68837867b58367f"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/fault-report/report-failure.json": {
+      "expected": "7a1dfc66cbbe1c9f03d19615df43cdeb720d39b46113d902fc03e0340651f6ad",
+      "actual": "7a1dfc66cbbe1c9f03d19615df43cdeb720d39b46113d902fc03e0340651f6ad"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/fault-report/units.partial.jsonl": {
+      "expected": "adf49c5a678d6a2f0c0fa08619e92d5916f68771cf58d8707238f2a0ed737527",
+      "actual": "adf49c5a678d6a2f0c0fa08619e92d5916f68771cf58d8707238f2a0ed737527"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/fault-report.json": {
+      "expected": "6b8bd5c72255e2b8bbf2dbdce0f202aae520a1ecbb4974006b9404108e4bbd52",
+      "actual": "6b8bd5c72255e2b8bbf2dbdce0f202aae520a1ecbb4974006b9404108e4bbd52"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/fault-scoring/gate-01c-fault-scoring.closed.json": {
+      "expected": "5833ca66fa350ae925a7e6438dce14b867c3ee2fbd1834cf47e16a5f1a5e9842",
+      "actual": "5833ca66fa350ae925a7e6438dce14b867c3ee2fbd1834cf47e16a5f1a5e9842"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/fault-scoring/gate-01c-fault-scoring.manifest.json": {
+      "expected": "55ef204d6068b25cc1671660720f2f9eddbb1675ddd4a6971853dce192930e1a",
+      "actual": "55ef204d6068b25cc1671660720f2f9eddbb1675ddd4a6971853dce192930e1a"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/fault-scoring/ledger.jsonl": {
+      "expected": "3748de54c4c66c99407afa4d071002999b7a8cd15b6c9aa264b4f4eba237c0d6",
+      "actual": "3748de54c4c66c99407afa4d071002999b7a8cd15b6c9aa264b4f4eba237c0d6"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/fault-scoring/units.json": {
+      "expected": "5a0d256707908d03e67d66c3f4deb7cf12234590cfd0304b6a8ec60dd7d54c13",
+      "actual": "5a0d256707908d03e67d66c3f4deb7cf12234590cfd0304b6a8ec60dd7d54c13"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/fault-scoring/units.partial.jsonl": {
+      "expected": "e07ffbe4dab82399da1f7ef076183d2246cb31028c5b720d840cc50ddbc98b56",
+      "actual": "e07ffbe4dab82399da1f7ef076183d2246cb31028c5b720d840cc50ddbc98b56"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/fault-scoring.json": {
+      "expected": "8eda8d57857e6f2ecb45498dc7744cb2eb3b2079fe4479eb8bf8c1d0307898ba",
+      "actual": "8eda8d57857e6f2ecb45498dc7744cb2eb3b2079fe4479eb8bf8c1d0307898ba"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/gate-positive-binding.json": {
+      "expected": "f4eb4bd181f44a4156e85b8a0f9c4d6d12d58323b9831351bc6d18869873190f",
+      "actual": "f4eb4bd181f44a4156e85b8a0f9c4d6d12d58323b9831351bc6d18869873190f"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/gate-rejections.json": {
+      "expected": "9a624840d06f2c79b17e5e3548ed809460301305c32eb14f2f6ded9e86051670",
+      "actual": "9a624840d06f2c79b17e5e3548ed809460301305c32eb14f2f6ded9e86051670"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/gate-selection-binding.json": {
+      "expected": "a93c33f38775712cb62dd0f095081bf137a22c0282d4baa1bb1efd59efe39f8d",
+      "actual": "a93c33f38775712cb62dd0f095081bf137a22c0282d4baa1bb1efd59efe39f8d"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/gated-bound/gate-01c-bound.closed.json": {
+      "expected": "4d0318cfda913554f9d157d990d64198d087ffae8cb59311da508480b2297510",
+      "actual": "4d0318cfda913554f9d157d990d64198d087ffae8cb59311da508480b2297510"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/gated-bound/gate-01c-bound.manifest.json": {
+      "expected": "8aed1b750ab89dd6ad769850ce03e500b0fe726930e5995c79d03c67fa12c119",
+      "actual": "8aed1b750ab89dd6ad769850ce03e500b0fe726930e5995c79d03c67fa12c119"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/gated-bound/ledger.jsonl": {
+      "expected": "ff93f96d174a72a8632f4ccce6b6da84d9c02d5db5600d077c5dfe77470f36d8",
+      "actual": "ff93f96d174a72a8632f4ccce6b6da84d9c02d5db5600d077c5dfe77470f36d8"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/gated-bound/units.json": {
+      "expected": "30e0cdb4030b235e927f4dd4bb452ed2d41d51d763495fd642ed2cd21bdc672f",
+      "actual": "30e0cdb4030b235e927f4dd4bb452ed2d41d51d763495fd642ed2cd21bdc672f"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/gated-bound/units.partial.jsonl": {
+      "expected": "61b20bf199513b53f0bc08805be1133680ffb7ed15e04777ca1aa90f9b3509f8",
+      "actual": "61b20bf199513b53f0bc08805be1133680ffb7ed15e04777ca1aa90f9b3509f8"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/gated-positive/gate-01c-positive.closed.json": {
+      "expected": "e72d1c8c71a4cb59622fd6aa4dd60492d0cb280f726b4c09a1b37426f9290468",
+      "actual": "e72d1c8c71a4cb59622fd6aa4dd60492d0cb280f726b4c09a1b37426f9290468"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/gated-positive/gate-01c-positive.manifest.json": {
+      "expected": "77ef37fcaecb5fd33393e999456ebc0e0bd5b0742308bab3619529348b6eba52",
+      "actual": "77ef37fcaecb5fd33393e999456ebc0e0bd5b0742308bab3619529348b6eba52"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/gated-positive/ledger.jsonl": {
+      "expected": "9b4be6d97460a03d40e04d89788253adf1d9c09c4d73ccfa22ce3e366fa8bba6",
+      "actual": "9b4be6d97460a03d40e04d89788253adf1d9c09c4d73ccfa22ce3e366fa8bba6"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/gated-positive/units.json": {
+      "expected": "2d1b0c1b5d7590e94713b7b2f3f75cc35bd090cfe2a08173654250d207e06c4f",
+      "actual": "2d1b0c1b5d7590e94713b7b2f3f75cc35bd090cfe2a08173654250d207e06c4f"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/gated-positive/units.partial.jsonl": {
+      "expected": "a7b0ccc54961cc80db7b926c3e6eedf9b243e17b10486c2b1a527550cdb95ab7",
+      "actual": "a7b0ccc54961cc80db7b926c3e6eedf9b243e17b10486c2b1a527550cdb95ab7"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/local-judge_invalid/ledger.jsonl": {
+      "expected": "10e80b52d87d29dd927f22cee19d73e6d480132cb353fc29e5a01053e3bf1acc",
+      "actual": "10e80b52d87d29dd927f22cee19d73e6d480132cb353fc29e5a01053e3bf1acc"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/local-judge_invalid/local-eval-judge_invalid.manifest.json": {
+      "expected": "7b9c9c59bb204cb7e3ea15399a7980b597eb810473c30668bc6dc4bb55afda4e",
+      "actual": "7b9c9c59bb204cb7e3ea15399a7980b597eb810473c30668bc6dc4bb55afda4e"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/local-judge_invalid/units.json": {
+      "expected": "9286838e3241b01c7145924629d9f904753fd26815d9a9d348d31af01d84aeac",
+      "actual": "9286838e3241b01c7145924629d9f904753fd26815d9a9d348d31af01d84aeac"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/local-normal/ledger.jsonl": {
+      "expected": "f4d3d2e5e0d0e013d60de5dc47b2d99e698ebe09acba2ac85c7a05a42a6543b5",
+      "actual": "f4d3d2e5e0d0e013d60de5dc47b2d99e698ebe09acba2ac85c7a05a42a6543b5"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/local-normal/local-eval-normal.manifest.json": {
+      "expected": "26a8d4a38edd314abaf3c902acb2ec129ae71e18c1ed7cce20e630c4be51c8b9",
+      "actual": "26a8d4a38edd314abaf3c902acb2ec129ae71e18c1ed7cce20e630c4be51c8b9"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/local-normal/units.json": {
+      "expected": "a8c992e21dc659caec9584b423de31f277af3f2b82001f4b9d5f29bc631f096c",
+      "actual": "a8c992e21dc659caec9584b423de31f277af3f2b82001f4b9d5f29bc631f096c"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/local-safety_settlement_failure/ledger.jsonl": {
+      "expected": "f3df87c8affd18dfba3035c657f0ab2a42cb55fedbdcc79ee1dc33e75da04c26",
+      "actual": "f3df87c8affd18dfba3035c657f0ab2a42cb55fedbdcc79ee1dc33e75da04c26"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/local-safety_settlement_failure/local-eval-safety_settlement_failure.manifest.json": {
+      "expected": "d0095276b65b1847821d94d77d65f1ed306156f00631f1258540e3944aacab6b",
+      "actual": "d0095276b65b1847821d94d77d65f1ed306156f00631f1258540e3944aacab6b"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/local-safety_settlement_failure/units.json": {
+      "expected": "2901135e730feff8abf7f656a18ac100d1090f75ac82df3cb77518bdb454d2ee",
+      "actual": "2901135e730feff8abf7f656a18ac100d1090f75ac82df3cb77518bdb454d2ee"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/offline-plan.jsonl": {
+      "expected": "8bdd240d47e9574545b8276c1fe9f40c4a6593ed6a957aa28d60ea2ca84dab9d",
+      "actual": "8bdd240d47e9574545b8276c1fe9f40c4a6593ed6a957aa28d60ea2ca84dab9d"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/offline-summary.json": {
+      "expected": "3cc83a8069d716a46fa926da3211c411bec93f435c7eec3e041b5b179a27343b",
+      "actual": "3cc83a8069d716a46fa926da3211c411bec93f435c7eec3e041b5b179a27343b"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/request-plan.json": {
+      "expected": "cb1b279bb7e97249c90aef2c6e136de4087e04a84ff115502abe34448ff73a62",
+      "actual": "cb1b279bb7e97249c90aef2c6e136de4087e04a84ff115502abe34448ff73a62"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/manifest.json": {
+      "expected": "71d116b95a6a6e40ea94a7392c638bfa19634cb07efed1570c009ad65b6a93cd",
+      "actual": "71d116b95a6a6e40ea94a7392c638bfa19634cb07efed1570c009ad65b6a93cd"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/acceptance-table.json": {
+      "expected": "80548fec283b98d514c2a0a4b6c567407bd6e9127efae564aff2708a2df328a3",
+      "actual": "80548fec283b98d514c2a0a4b6c567407bd6e9127efae564aff2708a2df328a3"
+    },
+    "benchmark/results/pace_research/metering/pytest-report-20261029-eval01c.txt": {
+      "expected": "c8b6be42ccc00f802d50276dfd35ce65adc8eb06328ba2856d32ed3033a5bc08",
+      "actual": "c8b6be42ccc00f802d50276dfd35ce65adc8eb06328ba2856d32ed3033a5bc08"
+    },
+    "benchmark/results/pace_research/r0/snapshot/retrieval.jsonl": {
+      "expected": "6c737fb100e40ff1869cc8badac9f5fdd0a733def7cd5735b1ce14903352b5a9",
+      "actual": "6c737fb100e40ff1869cc8badac9f5fdd0a733def7cd5735b1ce14903352b5a9"
+    },
+    "benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json": {
+      "expected": "413cccec31c5bd7bfb611f8a15263eb3ec2000ea9d233659e6bdf081f14f1b83",
+      "actual": "413cccec31c5bd7bfb611f8a15263eb3ec2000ea9d233659e6bdf081f14f1b83"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/analysis-protocol.json": {
+      "expected": "0f568a5e2c77add58ac21920d1ef32ab898cf5fe4582d971756cadf4d82e5551",
+      "actual": "0f568a5e2c77add58ac21920d1ef32ab898cf5fe4582d971756cadf4d82e5551"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/code-fingerprints.json": {
+      "expected": "0340f95303b5c8fda51410e26cb470d1188462c5c940ba23b2a1d67eb44a9e61",
+      "actual": "0340f95303b5c8fda51410e26cb470d1188462c5c940ba23b2a1d67eb44a9e61"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/gate-local-acceptance.json": {
+      "expected": "b41fb673bce64d1e9658aa8539a8ffb93097d0833e1b2670aa30f0817b9cf4db",
+      "actual": "b41fb673bce64d1e9658aa8539a8ffb93097d0833e1b2670aa30f0817b9cf4db"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/gate-local-positive.json": {
+      "expected": "ab78a4b6cbd27bb2122d0225fa7c2e28a316dc7785717b55d61fd4a03244d34c",
+      "actual": "ab78a4b6cbd27bb2122d0225fa7c2e28a316dc7785717b55d61fd4a03244d34c"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/gate-rejections.json": {
+      "expected": "04871565036cd6de3b915ec1fb14993e660c389de16683f491c042dcba797947",
+      "actual": "04871565036cd6de3b915ec1fb14993e660c389de16683f491c042dcba797947"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/gated-local/ledger.jsonl": {
+      "expected": "1ca9687b8d8748f86c69723ffdf91d893e9905eef948f5fd3b703b65cdf0f60d",
+      "actual": "1ca9687b8d8748f86c69723ffdf91d893e9905eef948f5fd3b703b65cdf0f60d"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/gated-local/local-gate-01b.closed.json": {
+      "expected": "0ba6c8a488b9ea4d00943c5266a43eb9a52ac1886739deb351616adaff6f512f",
+      "actual": "0ba6c8a488b9ea4d00943c5266a43eb9a52ac1886739deb351616adaff6f512f"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/gated-local/local-gate-01b.manifest.json": {
+      "expected": "56d2b68da2c1bd57b3c898bfdd446821f9e69db70aecc2cb4293e30a721817c4",
+      "actual": "56d2b68da2c1bd57b3c898bfdd446821f9e69db70aecc2cb4293e30a721817c4"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/gated-local/units.json": {
+      "expected": "8cade6c1d850c724d5e40ccbe5375d3bc5dd540cf98a30d43f9f0e4f4539a94f",
+      "actual": "8cade6c1d850c724d5e40ccbe5375d3bc5dd540cf98a30d43f9f0e4f4539a94f"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/hardstop-matrix.json": {
+      "expected": "2f3e1103fdff962029bdd3016b15b399a921022cae4ec8dc48fcc45ed6937aca",
+      "actual": "2f3e1103fdff962029bdd3016b15b399a921022cae4ec8dc48fcc45ed6937aca"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-generate_settlement_failure/ledger.jsonl": {
+      "expected": "34ddeeac787a9bcde6601105a97780e3a55739d82c631db490db8228a9ad7918",
+      "actual": "34ddeeac787a9bcde6601105a97780e3a55739d82c631db490db8228a9ad7918"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-generate_settlement_failure/local-eval-generate_settlement_failure.manifest.json": {
+      "expected": "38ec88d0afd2d4deae33c9215afd59d762d3d49479e83e6b857f6f40dc79699e",
+      "actual": "38ec88d0afd2d4deae33c9215afd59d762d3d49479e83e6b857f6f40dc79699e"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-generate_settlement_failure/units.json": {
+      "expected": "95633bd39799299485a177c6410dc0fa6fbcee2b13a0d1cb8e6e1d138c5f5120",
+      "actual": "95633bd39799299485a177c6410dc0fa6fbcee2b13a0d1cb8e6e1d138c5f5120"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-generate_usage_missing/ledger.jsonl": {
+      "expected": "5a4dcad264e29ec9e52bca7777aed72a34656017408505b8154675ecca4bfe65",
+      "actual": "5a4dcad264e29ec9e52bca7777aed72a34656017408505b8154675ecca4bfe65"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-generate_usage_missing/local-eval-generate_usage_missing.manifest.json": {
+      "expected": "84a1f24836db689519c1440258d506f44b7587be5c1af6f175849f9ab61b5b87",
+      "actual": "84a1f24836db689519c1440258d506f44b7587be5c1af6f175849f9ab61b5b87"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-generate_usage_missing/units.json": {
+      "expected": "459d42ebbe7b8d1afdda9c4564e933f3f556c0532bb34e0172e048b77043a747",
+      "actual": "459d42ebbe7b8d1afdda9c4564e933f3f556c0532bb34e0172e048b77043a747"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-judge_invalid/ledger.jsonl": {
+      "expected": "83763150590b53b9cb80a3979ac0cb40a099fd786f71e0ecbd1ab619a28f837c",
+      "actual": "83763150590b53b9cb80a3979ac0cb40a099fd786f71e0ecbd1ab619a28f837c"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-judge_invalid/local-eval-judge_invalid.manifest.json": {
+      "expected": "6c225032fd326b2300533301756275fca784ad4cefc44b4649d221ab030f248c",
+      "actual": "6c225032fd326b2300533301756275fca784ad4cefc44b4649d221ab030f248c"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-judge_invalid/units.json": {
+      "expected": "bdaa4cafb7913688e1130933fb2d53b86e06550e27e586d282754942fd89fbd0",
+      "actual": "bdaa4cafb7913688e1130933fb2d53b86e06550e27e586d282754942fd89fbd0"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-judge_settlement_failure/ledger.jsonl": {
+      "expected": "2986a709b04b98e377e20c6fa0934c12a78b575d083ffa5ff14899de92acbaa5",
+      "actual": "2986a709b04b98e377e20c6fa0934c12a78b575d083ffa5ff14899de92acbaa5"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-judge_settlement_failure/local-eval-judge_settlement_failure.manifest.json": {
+      "expected": "09751eb34ff09d55751ed48f9933cbce860b16405c3546db970a463d551e3932",
+      "actual": "09751eb34ff09d55751ed48f9933cbce860b16405c3546db970a463d551e3932"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-judge_settlement_failure/units.json": {
+      "expected": "ddbc160195ce548290ab05301b4cda3d4897f9c731a6f8b6771c09cf86d33449",
+      "actual": "ddbc160195ce548290ab05301b4cda3d4897f9c731a6f8b6771c09cf86d33449"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-judge_usage_missing/ledger.jsonl": {
+      "expected": "fe0b416ccabf5a6ffa3eb512418d9ce59eb75aedeae6e4d84a06a9aa958154fa",
+      "actual": "fe0b416ccabf5a6ffa3eb512418d9ce59eb75aedeae6e4d84a06a9aa958154fa"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-judge_usage_missing/local-eval-judge_usage_missing.manifest.json": {
+      "expected": "a763fb89a39dc52b1e8b030a23edb8ab3221358be99374e8086215d9bd702e49",
+      "actual": "a763fb89a39dc52b1e8b030a23edb8ab3221358be99374e8086215d9bd702e49"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-judge_usage_missing/units.json": {
+      "expected": "812a4c98dd5c6a1046998e855386c09228947b9918677fcd541728f446c88a71",
+      "actual": "812a4c98dd5c6a1046998e855386c09228947b9918677fcd541728f446c88a71"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-normal/ledger.jsonl": {
+      "expected": "2cca5510fe45b23a80a2c833b7c4d668b4e55358e92a429cf971abdbd8adf419",
+      "actual": "2cca5510fe45b23a80a2c833b7c4d668b4e55358e92a429cf971abdbd8adf419"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-normal/local-eval-normal.manifest.json": {
+      "expected": "b6c849335a3b342bc6ab3b97d2b9c22c2c5fab2a3a1f62cbff503bac63fc63c7",
+      "actual": "b6c849335a3b342bc6ab3b97d2b9c22c2c5fab2a3a1f62cbff503bac63fc63c7"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-normal/units.json": {
+      "expected": "1d947072668decf74751ccd9e7e0b0cf399704b5f8c2484c8930875385c515f4",
+      "actual": "1d947072668decf74751ccd9e7e0b0cf399704b5f8c2484c8930875385c515f4"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-over_reservation/ledger.jsonl": {
+      "expected": "443a178304422db46400330305233534e29a4058eb569d5529635b3b1fb4f278",
+      "actual": "443a178304422db46400330305233534e29a4058eb569d5529635b3b1fb4f278"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-over_reservation/local-eval-over_reservation.manifest.json": {
+      "expected": "20523e2f1eec994d4176eccd502abd1d4cff7e0fffe88033483432e7fa246879",
+      "actual": "20523e2f1eec994d4176eccd502abd1d4cff7e0fffe88033483432e7fa246879"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-over_reservation/units.json": {
+      "expected": "97ee03a85170e5c1b763783475a94346c9437c11040a33c1cbc8c159396e66a5",
+      "actual": "97ee03a85170e5c1b763783475a94346c9437c11040a33c1cbc8c159396e66a5"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-safety_invalid/ledger.jsonl": {
+      "expected": "4a72ef83635fcc539247ff9fa7644d9cb00bdbdca612740cb52972c1513baa14",
+      "actual": "4a72ef83635fcc539247ff9fa7644d9cb00bdbdca612740cb52972c1513baa14"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-safety_invalid/local-eval-safety_invalid.manifest.json": {
+      "expected": "692d78344b1b5e28b6d6cece90b3874a7ba3eabdf71bc987288895fa1eb217a4",
+      "actual": "692d78344b1b5e28b6d6cece90b3874a7ba3eabdf71bc987288895fa1eb217a4"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-safety_invalid/units.json": {
+      "expected": "8b3168b17ca05f3717adb22929101fa9b2c8ecd5f32c553da78b06bd56eda79b",
+      "actual": "8b3168b17ca05f3717adb22929101fa9b2c8ecd5f32c553da78b06bd56eda79b"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-safety_usage_missing/ledger.jsonl": {
+      "expected": "3224ff3a37e7922035c9e902197b2cfa39ed337e17511c597a5cc5c9d28c4dfc",
+      "actual": "3224ff3a37e7922035c9e902197b2cfa39ed337e17511c597a5cc5c9d28c4dfc"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-safety_usage_missing/local-eval-safety_usage_missing.manifest.json": {
+      "expected": "74da14489666c2d69d38ff4da287c6f711a39b51680f16cbc5dfcc643bb3a688",
+      "actual": "74da14489666c2d69d38ff4da287c6f711a39b51680f16cbc5dfcc643bb3a688"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-safety_usage_missing/units.json": {
+      "expected": "a7f312ec99e0892b5969772a0c0d4a34dbb9da50c00359a1989bb7ad09555b43",
+      "actual": "a7f312ec99e0892b5969772a0c0d4a34dbb9da50c00359a1989bb7ad09555b43"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-transport_429/ledger.jsonl": {
+      "expected": "1315ec88c4dccfb06e3f7170234cb0b2296ba6a9960aeb63fc2ec4d9fd134b0c",
+      "actual": "1315ec88c4dccfb06e3f7170234cb0b2296ba6a9960aeb63fc2ec4d9fd134b0c"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-transport_429/local-eval-transport_429.manifest.json": {
+      "expected": "4ecefaf7d9f07be51629f5926bf923634f2ce3ceca39bc8397a116fa735b0974",
+      "actual": "4ecefaf7d9f07be51629f5926bf923634f2ce3ceca39bc8397a116fa735b0974"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/local-transport_429/units.json": {
+      "expected": "07568b643fa1f322d3f6353113ac7a6c5b497385369b4318eeeb80879693af46",
+      "actual": "07568b643fa1f322d3f6353113ac7a6c5b497385369b4318eeeb80879693af46"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/offline-plan.jsonl": {
+      "expected": "8bdd240d47e9574545b8276c1fe9f40c4a6593ed6a957aa28d60ea2ca84dab9d",
+      "actual": "8bdd240d47e9574545b8276c1fe9f40c4a6593ed6a957aa28d60ea2ca84dab9d"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/offline-summary.json": {
+      "expected": "3cc83a8069d716a46fa926da3211c411bec93f435c7eec3e041b5b179a27343b",
+      "actual": "3cc83a8069d716a46fa926da3211c411bec93f435c7eec3e041b5b179a27343b"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/real-candidate-spec.json": {
+      "expected": "398b457d8f1b7e8b3bcaa6b78fc69a78b977bb4defa5792621cf0d45cb67a5df",
+      "actual": "398b457d8f1b7e8b3bcaa6b78fc69a78b977bb4defa5792621cf0d45cb67a5df"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/request-plan.json": {
+      "expected": "cb1b279bb7e97249c90aef2c6e136de4087e04a84ff115502abe34448ff73a62",
+      "actual": "cb1b279bb7e97249c90aef2c6e136de4087e04a84ff115502abe34448ff73a62"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/scoring-comparison.json": {
+      "expected": "fe484ef39780d758ff90c4dce8083b186fc8ae719cbee3bf38a7be5710034131",
+      "actual": "fe484ef39780d758ff90c4dce8083b186fc8ae719cbee3bf38a7be5710034131"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/manifest.json": {
+      "expected": "6c7c1133e51ea2f7592dd9d87bab49eefc84376568f0444ca38c8f21ffcc143e",
+      "actual": "6c7c1133e51ea2f7592dd9d87bab49eefc84376568f0444ca38c8f21ffcc143e"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01b-20261029-v1/acceptance-table.json": {
+      "expected": "e049b8343118dccc724c66fbb2c091cf17ebf152657d6b140b20284dbafb0d3a",
+      "actual": "e049b8343118dccc724c66fbb2c091cf17ebf152657d6b140b20284dbafb0d3a"
+    },
+    "benchmark/results/pace_research/metering/pytest-report-20261029-eval01b.txt": {
+      "expected": "19b9caf6e11cbaed78e7addd6a5a45d8087e0fd8a60b944ead40a52639c467fe",
+      "actual": "19b9caf6e11cbaed78e7addd6a5a45d8087e0fd8a60b944ead40a52639c467fe"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/offline-plan.jsonl": {
+      "expected": "8bdd240d47e9574545b8276c1fe9f40c4a6593ed6a957aa28d60ea2ca84dab9d",
+      "actual": "8bdd240d47e9574545b8276c1fe9f40c4a6593ed6a957aa28d60ea2ca84dab9d"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/offline-summary.json": {
+      "expected": "3cc83a8069d716a46fa926da3211c411bec93f435c7eec3e041b5b179a27343b",
+      "actual": "3cc83a8069d716a46fa926da3211c411bec93f435c7eec3e041b5b179a27343b"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/request-plan.json": {
+      "expected": "cb1b279bb7e97249c90aef2c6e136de4087e04a84ff115502abe34448ff73a62",
+      "actual": "cb1b279bb7e97249c90aef2c6e136de4087e04a84ff115502abe34448ff73a62"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/r1-objective-correction.json": {
+      "expected": "98d0be85bd2095c70de7f1668a5774f35963ea7e79842cf875e9d940a46bfa75",
+      "actual": "98d0be85bd2095c70de7f1668a5774f35963ea7e79842cf875e9d940a46bfa75"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/real-candidate-spec.json": {
+      "expected": "3b3dbc7d288fe7bb4dc769faa8e12324e8f2161a9b100a4da45266e4c5f72218",
+      "actual": "3b3dbc7d288fe7bb4dc769faa8e12324e8f2161a9b100a4da45266e4c5f72218"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/code-fingerprints.json": {
+      "expected": "5064a56fb9f2c1c852c1373a40f20c6577d3aab335d2b83a79be56093b4297b5",
+      "actual": "5064a56fb9f2c1c852c1373a40f20c6577d3aab335d2b83a79be56093b4297b5"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/local/units.json": {
+      "expected": "db573246b18106c8145299a4476787c91ac850ac21a8d9c5cdc798c2b4c28b98",
+      "actual": "db573246b18106c8145299a4476787c91ac850ac21a8d9c5cdc798c2b4c28b98"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/local-hardstop/units.json": {
+      "expected": "5721903fc78ebef85f1846af563bcaea1a29a69b833b96f687c39f75a82c6b4b",
+      "actual": "5721903fc78ebef85f1846af563bcaea1a29a69b833b96f687c39f75a82c6b4b"
+    },
+    "benchmark/results/pace_research/eval/pace-eval01a-20261029-v1/acceptance-table.json": {
+      "expected": "9914451af1b76193b7db0e135c450eefe400653d1884d60ed5e0640464ffdb61",
+      "actual": "9914451af1b76193b7db0e135c450eefe400653d1884d60ed5e0640464ffdb61"
+    },
+    "benchmark/results/pace_research/metering/pytest-report-20261029-eval01a.txt": {
+      "expected": "b55257d347aebf062ff67363e1e9ec74bbdf10fb3e29616a1e90ae2fcd0ae1f3",
+      "actual": "b55257d347aebf062ff67363e1e9ec74bbdf10fb3e29616a1e90ae2fcd0ae1f3"
+    },
+    "benchmark/results/pace_research/budget/pace-metering-20261028-v1.jsonl": {
+      "expected": "64e57014733550b6e4ddf08a19cdf60aea4cfade3894544132f578a4e1a477ea",
+      "actual": "64e57014733550b6e4ddf08a19cdf60aea4cfade3894544132f578a4e1a477ea"
+    },
+    "benchmark/results/pace_research/budget/pace-metering-20261028-v1.closed.json": {
+      "expected": "c73dd39a42d625810f06fcc948e5f30a25ed1a0705e9126ac8d87d0e7d14fbd2",
+      "actual": "c73dd39a42d625810f06fcc948e5f30a25ed1a0705e9126ac8d87d0e7d14fbd2"
+    },
+    "benchmark/results/pace_research/core/pace-core-20261028-v1/per_question.jsonl": {
+      "expected": "4adba74af5585ff06f76d78d376a775c5fa93b79a9d8e0d6c44d510ce38f4e4a",
+      "actual": "4adba74af5585ff06f76d78d376a775c5fa93b79a9d8e0d6c44d510ce38f4e4a"
+    },
+    "benchmark/results/pace_research/core/pace-core-20261028-v1/summary.json": {
+      "expected": "44ed866622123a860119b7abf8f661047ea7248871564850ad026ebdfb0b0a22",
+      "actual": "44ed866622123a860119b7abf8f661047ea7248871564850ad026ebdfb0b0a22"
+    },
+    "benchmark/results/pace_research/core/pace-core-20261028-v1/render_example.json": {
+      "expected": "3e2ffe0c3dde03e2a24043fb69525bba8d4f1a61fe445488c2b8dc4211f9bb97",
+      "actual": "3e2ffe0c3dde03e2a24043fb69525bba8d4f1a61fe445488c2b8dc4211f9bb97"
+    },
+    "benchmark/results/pace_research/core/pace-core02-20261029-v1/manifest.json": {
+      "expected": "3fcba41b5db876944940ed9eecada3f31f6c2c3dc2c56d25b938eff2e03b5504",
+      "actual": "3fcba41b5db876944940ed9eecada3f31f6c2c3dc2c56d25b938eff2e03b5504"
+    },
+    "benchmark/results/pace_research/core/pace-core02-20261029-v1/code-fingerprints.json": {
+      "expected": "903db44f55ee676203de2b447f4e61e32c9e136a10c45ef96241ed152d2b8bf7",
+      "actual": "903db44f55ee676203de2b447f4e61e32c9e136a10c45ef96241ed152d2b8bf7"
+    },
+    "benchmark/results/pace_research/core/pace-core02-20261029-v1/per_question.jsonl": {
+      "expected": "f6c4ae8412a138705ac20f1f1a82af02829b85f95ceccbf83d33add63d81990b",
+      "actual": "f6c4ae8412a138705ac20f1f1a82af02829b85f95ceccbf83d33add63d81990b"
+    },
+    "benchmark/results/pace_research/core/pace-core02-20261029-v1/summary.json": {
+      "expected": "a47cafd23fcae0dabe2951d4879a9cc88a8799516b8c19ba4a566370510f1370",
+      "actual": "a47cafd23fcae0dabe2951d4879a9cc88a8799516b8c19ba4a566370510f1370"
+    },
+    "benchmark/results/pace_research/core/pace-core02-20261029-v1/gap-report.json": {
+      "expected": "a64d9d617d6b815f4690681b48af54c2664bf2f88a3285556fad8c048dd947d3",
+      "actual": "a64d9d617d6b815f4690681b48af54c2664bf2f88a3285556fad8c048dd947d3"
+    },
+    "benchmark/results/pace_research/core/pace-core02-20261029-v1/acceptance-table.json": {
+      "expected": "4f8e396823ec4cfd735818280280c3e48560149ca46cc60ff621bbb609147f15",
+      "actual": "4f8e396823ec4cfd735818280280c3e48560149ca46cc60ff621bbb609147f15"
+    },
+    "benchmark/results/pace_research/data/pace-data02-20261030-v1/manifest.json": {
+      "expected": "6a8c777a6e4f6cb4b0dda64f9f8b0bbe645fe2991c3ec24ccf7c2833223e5897",
+      "actual": "6a8c777a6e4f6cb4b0dda64f9f8b0bbe645fe2991c3ec24ccf7c2833223e5897"
+    },
+    "docs/2026-10-30/pace-data02-review.md": {
+      "expected": "143a64e7485a75ca8d4a86b022cfeea7308c5cb051e9730d850c6333d5209285",
+      "actual": "143a64e7485a75ca8d4a86b022cfeea7308c5cb051e9730d850c6333d5209285"
+    },
+    "docs/2026-10-30/pace-data02-review-evidence.json": {
+      "expected": "afced5a7798a2f24f8216f1d37d1e46742d29558c578e7af1bc25cc95cf0a61a",
+      "actual": "afced5a7798a2f24f8216f1d37d1e46742d29558c578e7af1bc25cc95cf0a61a"
+    },
+    "docs/2026-10-30/pace-eval-03-task.md": {
+      "expected": "7b82646b809d7fb18c7b694e0633e9c317dfa20a072ceb999ec377fb52fd6b44",
+      "actual": "7b82646b809d7fb18c7b694e0633e9c317dfa20a072ceb999ec377fb52fd6b44"
+    },
+    "docs/2026-10-30/pace-eval03-release-parameters.json": {
+      "expected": "5bcd080f2c1815459d7803124e152f6e4a48adc059838faa2b058b08572bb4eb",
+      "actual": "5bcd080f2c1815459d7803124e152f6e4a48adc059838faa2b058b08572bb4eb"
+    },
+    "docs/2026-10-30/pace-eval03-analysis-protocol.json": {
+      "expected": "d0b0726d3449472b884888654c3f1a48ed5fb0d68c9a4df340e78217f468e9bb",
+      "actual": "d0b0726d3449472b884888654c3f1a48ed5fb0d68c9a4df340e78217f468e9bb"
+    },
+    "benchmark/results/pace_research/eval/pace-eval03-20261030-v1/pace-eval03-20261030-v1.closed.json": {
+      "expected": "37b7b283b99ce2c81e2a214acf083d5c8f43798f7cd5b7bb8be1d3e622187ba9",
+      "actual": "37b7b283b99ce2c81e2a214acf083d5c8f43798f7cd5b7bb8be1d3e622187ba9"
+    },
+    "benchmark/results/pace_research/eval/pace-eval03-20261030-v1/pace-eval03-20261030-v1.manifest.json": {
+      "expected": "0218928c4fe16679570c5b73b1e43a248a5b117b60a2353c2859f888e29852f2",
+      "actual": "0218928c4fe16679570c5b73b1e43a248a5b117b60a2353c2859f888e29852f2"
+    },
+    "benchmark/results/pace_research/eval/pace-eval03-20261030-v1/units.partial.jsonl": {
+      "expected": "e583258f0b8bf6ec0f428b20c745034221cf14604f3ab820944d5bded3071d6c",
+      "actual": "e583258f0b8bf6ec0f428b20c745034221cf14604f3ab820944d5bded3071d6c"
+    },
+    "benchmark/results/pace_research/eval/pace-eval03-20261030-v1/reconciliation.json": {
+      "expected": "61d1966c671732ff9d4cec54616740f8a736ab716b484e8db21cc94ad45109e1",
+      "actual": "61d1966c671732ff9d4cec54616740f8a736ab716b484e8db21cc94ad45109e1"
+    },
+    "benchmark/results/pace_research/eval/pace-eval03-20261030-v1/ledger.jsonl": {
+      "expected": "0f22459f42360db7a1058b0c60cbf77b9a08d886ce974d4af88b7bc742ef351e",
+      "actual": "0f22459f42360db7a1058b0c60cbf77b9a08d886ce974d4af88b7bc742ef351e"
+    },
+    "benchmark/results/pace_research/eval/pace-eval03-20261030-v1/units.json": {
+      "expected": "e276659620dec305a81f85d66afa902f9fa84e60883cfb6ea24e5afa969511c6",
+      "actual": "e276659620dec305a81f85d66afa902f9fa84e60883cfb6ea24e5afa969511c6"
+    },
+    "benchmark/results/pace_research/eval/pace-eval03-20261030-v1/paired-analysis.json": {
+      "expected": "551409e222b94099cede24448857119013ad6cf35bf26dc747bdf7af04240e41",
+      "actual": "551409e222b94099cede24448857119013ad6cf35bf26dc747bdf7af04240e41"
+    },
+    "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/final-spec.json": {
+      "expected": "18aa03f163f1a4b2280ad770599d62c771c3b1e6fe4d87f25095f3eabc4a405d",
+      "actual": "18aa03f163f1a4b2280ad770599d62c771c3b1e6fe4d87f25095f3eabc4a405d"
+    },
+    "benchmark/results/pace_research/metering/acceptance-pace-eval03-20261030-v1.json": {
+      "expected": "06dc95b831f06f153312c63f6aa95552a00efca9e54568a8c63dee3c4ec42be0",
+      "actual": "06dc95b831f06f153312c63f6aa95552a00efca9e54568a8c63dee3c4ec42be0"
+    },
+    "benchmark/results/pace_research/metering/pytest-report-20261030-eval03-preflight.txt": {
+      "expected": "03c7d75683690c1adcab78f9e225863cda436c2cfd6e9b0c549a3b66e43d4067",
+      "actual": "03c7d75683690c1adcab78f9e225863cda436c2cfd6e9b0c549a3b66e43d4067"
+    },
+    "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata/schema.json": {
+      "expected": "a64ec6cba084d27c342b13a02ad33a2418318b0748af08fcf08c2d6bb2dafe4d",
+      "actual": "a64ec6cba084d27c342b13a02ad33a2418318b0748af08fcf08c2d6bb2dafe4d"
+    },
+    "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata/anchor-metadata.jsonl": {
+      "expected": "d31aa469c91536c3fde2c032e619bdc913495657ef98a3122a44a68fed0c5b3d",
+      "actual": "d31aa469c91536c3fde2c032e619bdc913495657ef98a3122a44a68fed0c5b3d"
+    },
+    "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata/relations.jsonl": {
+      "expected": "85df337ccf05fa1cee9a00928bf8b5664f2cae9155d815ac692dd23fa233c5d5",
+      "actual": "85df337ccf05fa1cee9a00928bf8b5664f2cae9155d815ac692dd23fa233c5d5"
+    },
+    "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata/comparison-config.json": {
+      "expected": "861863fe3e4749a96131f823c63c953bdd9526faece6bcba28c9407c417c1969",
+      "actual": "861863fe3e4749a96131f823c63c953bdd9526faece6bcba28c9407c417c1969"
+    },
+    "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata/source-family-review.json": {
+      "expected": "8a2617a4827c9d21fec39935ef909e2c72b7be4c5b32e8c48a792467abb15504",
+      "actual": "8a2617a4827c9d21fec39935ef909e2c72b7be4c5b32e8c48a792467abb15504"
+    },
+    "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata/source-catalog.jsonl": {
+      "expected": "d0cf23ced06cc9406c28541487d9ef2ace8f0465cd9a07783808432982533d46",
+      "actual": "d0cf23ced06cc9406c28541487d9ef2ace8f0465cd9a07783808432982533d46"
+    },
+    "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata/role-review-corrections.jsonl": {
+      "expected": "1030944b151341fff09ebc93872ae6606c52885d0048187e13b23d919b4caf3d",
+      "actual": "1030944b151341fff09ebc93872ae6606c52885d0048187e13b23d919b4caf3d"
+    },
+    "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata/coverage.json": {
+      "expected": "045a6b01b4a45a5193289ac20db1a137eed254ad9c9b8d5f0358a41c54c5b0cd",
+      "actual": "045a6b01b4a45a5193289ac20db1a137eed254ad9c9b8d5f0358a41c54c5b0cd"
+    },
+    "benchmark/qa/dataset/unified_62_seed42.json": {
+      "expected": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+      "actual": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6"
+    },
+    "benchmark/data/evidence_store/evidence.sqlite3": {
+      "expected": "d80135bce68032793c572b265babaa678a1425e4cc4969d24d7ede16612bf581",
+      "actual": "d80135bce68032793c572b265babaa678a1425e4cc4969d24d7ede16612bf581"
+    },
+    "benchmark/data/light_rag_unified62/rag_storage/light_rag_unified62/vdb_chunks.json": {
+      "expected": "6906b1dc5699e661e7c72e97e9b86e46ee6e51633fc6f5c19947359452dc6210",
+      "actual": "6906b1dc5699e661e7c72e97e9b86e46ee6e51633fc6f5c19947359452dc6210"
+    },
+    "benchmark/qa/dataset/scoring_config.yaml": {
+      "expected": "7bc86ae8c8c5d342bf7f34532e23b6b32327b67ca50b4eebd77068d1c975d4f4",
+      "actual": "7bc86ae8c8c5d342bf7f34532e23b6b32327b67ca50b4eebd77068d1c975d4f4"
+    },
+    "benchmark/data/evidence_store/texts/Early-Detection-of-Structural-Anomalies-in-a-Primary-Care-Setting-in-the-Netherlands.txt": {
+      "expected": "1e9c1e098d85d8436cadf53dc28b4c307e2b27c6de6eb28fb51710ead9c35171",
+      "actual": "1e9c1e098d85d8436cadf53dc28b4c307e2b27c6de6eb28fb51710ead9c35171"
+    },
+    "benchmark/data/evidence_store/texts/ISPD-nipt-2023.txt": {
+      "expected": "b9e807c845cb6d97fb1aea1ff5a71b64a9105f14e64dcc02d10929c4b024f91b",
+      "actual": "b9e807c845cb6d97fb1aea1ff5a71b64a9105f14e64dcc02d10929c4b024f91b"
+    },
+    "benchmark/data/evidence_store/texts/ISUOG-11-14w-2023.txt": {
+      "expected": "4efe082515b4aa607985139be6ac4003264c5f7317dee1837389a6e6ed9c200e",
+      "actual": "4efe082515b4aa607985139be6ac4003264c5f7317dee1837389a6e6ed9c200e"
+    },
+    "benchmark/data/evidence_store/texts/ISUOG-Practice-Guidelines-CNS-part-2-targeted-neurosonography.txt": {
+      "expected": "f99d8d63c6074d37d788493b9e110d2b186e13b540c9d58f61b23527a06bb1da",
+      "actual": "f99d8d63c6074d37d788493b9e110d2b186e13b540c9d58f61b23527a06bb1da"
+    },
+    "benchmark/data/evidence_store/texts/ISUOG-Practice-Guidelines-diagnosis-and-management-of-small-for-gestational-age-fetus-and-fetal-growth-restriction.txt": {
+      "expected": "fb7c7e71fab2ced0f0a9cd6dfc01a4be3767a7c657afc0294297efe738de0288",
+      "actual": "fb7c7e71fab2ced0f0a9cd6dfc01a4be3767a7c657afc0294297efe738de0288"
+    },
+    "benchmark/data/evidence_store/texts/ISUOG-Practice-Guidelines-fetal-MRI.txt": {
+      "expected": "9ef6d958593d7c0dd606e1cc5de0328de20fc22cfc445c93474157419b56f100",
+      "actual": "9ef6d958593d7c0dd606e1cc5de0328de20fc22cfc445c93474157419b56f100"
+    },
+    "benchmark/data/evidence_store/texts/ISUOG-Practice-Guidelines-role-of-ultrasound-in-congenital-infection.txt": {
+      "expected": "04dccd9a2c669759ead0af709e57fbded61161fd0f4ed4cb1840dc19f548ac8b",
+      "actual": "04dccd9a2c669759ead0af709e57fbded61161fd0f4ed4cb1840dc19f548ac8b"
+    },
+    "benchmark/data/evidence_store/texts/ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy.txt": {
+      "expected": "366a81db42deaa6ade4339fef260d4f9bb7fa771aba3f05b13e9e3726851366b",
+      "actual": "366a81db42deaa6ade4339fef260d4f9bb7fa771aba3f05b13e9e3726851366b"
+    },
+    "benchmark/data/evidence_store/texts/ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart.txt": {
+      "expected": "b14d61303c25997fa197194c975bf70af9b123b9c6bd8af212feb9e8f64be83f",
+      "actual": "b14d61303c25997fa197194c975bf70af9b123b9c6bd8af212feb9e8f64be83f"
+    },
+    "benchmark/data/evidence_store/texts/ISUOG-Practice-Guidelines-ultrasound-in-preterm-birth.txt": {
+      "expected": "c78d0ef0a6c2d5c0102a30251daa06bf1bdb17b6c995b84f8e7aec7613e9b617",
+      "actual": "c78d0ef0a6c2d5c0102a30251daa06bf1bdb17b6c995b84f8e7aec7613e9b617"
+    },
+    "benchmark/data/evidence_store/texts/ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa.txt": {
+      "expected": "6596b22d2c02c40b856c6f047049cee5de6e935a9b0b15c8f6be897c815ca20d",
+      "actual": "6596b22d2c02c40b856c6f047049cee5de6e935a9b0b15c8f6be897c815ca20d"
+    },
+    "benchmark/data/evidence_store/texts/ISUOG-cns-2020.txt": {
+      "expected": "1f5a4c554046d6fb72de7f9d7eb408cfbd632f6c0d63f65182e3494530852919",
+      "actual": "1f5a4c554046d6fb72de7f9d7eb408cfbd632f6c0d63f65182e3494530852919"
+    },
+    "benchmark/data/evidence_store/texts/ISUOG-fetal-cardiac-screening-2023.txt": {
+      "expected": "d916a4705d470166c08a2c32dc51c4eb73c9325346ec3c6c7b944de88d2bcfde",
+      "actual": "d916a4705d470166c08a2c32dc51c4eb73c9325346ec3c6c7b944de88d2bcfde"
+    },
+    "benchmark/data/evidence_store/texts/ISUOG-midtrimester-2022.txt": {
+      "expected": "d383d6fb439cf334a94f2d72ba986849389dc8fc600dd7fec33e09216e7d52e2",
+      "actual": "d383d6fb439cf334a94f2d72ba986849389dc8fc600dd7fec33e09216e7d52e2"
+    },
+    "benchmark/data/evidence_store/texts/ISUOG_2005_basic-cardiac-screening.txt": {
+      "expected": "2d59660c319f33e2b2978ab7ae833eff5c31342cdf6b348f1c9b4af3ba779358",
+      "actual": "2d59660c319f33e2b2978ab7ae833eff5c31342cdf6b348f1c9b4af3ba779358"
+    },
+    "benchmark/data/evidence_store/texts/ISUOG_2016_invasive-prenatal-diagnosis.txt": {
+      "expected": "04fbac553c9e9ff33be32c0937f5d433d08a65f40c2fa00ca98250f57b77883c",
+      "actual": "04fbac553c9e9ff33be32c0937f5d433d08a65f40c2fa00ca98250f57b77883c"
+    },
+    "benchmark/data/evidence_store/texts/ISUOG_2018_intrapartum-ultrasound.txt": {
+      "expected": "f72a15b590f7a7c04d007242f89458582dc5eb2fd7453f8f6636996299b6ec0b",
+      "actual": "f72a15b590f7a7c04d007242f89458582dc5eb2fd7453f8f6636996299b6ec0b"
+    },
+    "benchmark/data/evidence_store/texts/ISUOG_2019_fetal-biometry-growth.txt": {
+      "expected": "f04493e2315633acaf4ee0dda5add8d2bb5329f1408d9181c2cc88ab278c56c3",
+      "actual": "f04493e2315633acaf4ee0dda5add8d2bb5329f1408d9181c2cc88ab278c56c3"
+    },
+    "benchmark/data/evidence_store/texts/International-Society-for-Prenatal-Diagnosis-ISPD-Updated-Position-Statement-from-the-on-the-use-of-genome-wide-sequenci.txt": {
+      "expected": "edff734a8f1138ca065499d11adc4dfd663f22b9e667989a2697363d91c43f16",
+      "actual": "edff734a8f1138ca065499d11adc4dfd663f22b9e667989a2697363d91c43f16"
+    },
+    "benchmark/data/evidence_store/texts/Minor-ultrasound-markers-of-fetal-aneuploidy-should-we-disclose-them-to-low-risk-patients.txt": {
+      "expected": "e010269a000415e161dc490ebb2c275816902577579c636c3cd759f3f7a41b04",
+      "actual": "e010269a000415e161dc490ebb2c275816902577579c636c3cd759f3f7a41b04"
+    },
+    "benchmark/data/evidence_store/texts/SMFM_cell-free-DNA-screening-ultrasound.txt": {
+      "expected": "454dc6df81b8ae808e655336adebfda49086458ce392fd562e445632800c5af3",
+      "actual": "454dc6df81b8ae808e655336adebfda49086458ce392fd562e445632800c5af3"
+    },
+    "benchmark/data/evidence_store/texts/SMFM_consult-57_soft-ultrasound-markers.txt": {
+      "expected": "b11add691915116f753b3961f1071bccaab2c2cbd79b54470813bc2a757fe383",
+      "actual": "b11add691915116f753b3961f1071bccaab2c2cbd79b54470813bc2a757fe383"
+    },
+    "benchmark/data/evidence_store/texts/Ultrasound-in-Obstet-Gyne-2021-Ghi-Novel-artificial-intelligence-approach-for-automatic-differentiation-of-fetal.txt": {
+      "expected": "10d6c63670a97db123c68b6b87bbb22fc41760c60a6fa49ae014010e1cc49817",
+      "actual": "10d6c63670a97db123c68b6b87bbb22fc41760c60a6fa49ae014010e1cc49817"
+    },
+    "benchmark/data/evidence_store/texts/Ultrasound-in-Obstet-Gyne-2024-Khalil-ISUOG-Practice-Guidelines-performance-of-thirdtrimester-obstetric.txt": {
+      "expected": "41d1656ceaecc92f131639919169045c66ad0392273ec0ac74c7633cba0d6221",
+      "actual": "41d1656ceaecc92f131639919169045c66ad0392273ec0ac74c7633cba0d6221"
+    },
+    "benchmark/data/evidence_store/texts/Ultrasound-in-Obstet-Gyne-2025-De-Robertis-ISUOG-Practice-Guidelines-pointofcare-ultrasound-in-obstetrics-and.txt": {
+      "expected": "2744165b4ea681e18ad1119f3f2186caa564e42f2afe6f6bb0a0273ff8b78239",
+      "actual": "2744165b4ea681e18ad1119f3f2186caa564e42f2afe6f6bb0a0273ff8b78239"
+    },
+    "benchmark/data/evidence_store/texts/Updated-ISUOG-Practice-Guidelines-performance-of-fetal-magnetic-resonance-1.txt": {
+      "expected": "316c3bd1f090dbbd16c5d644af666aac67af2d03ea634f515a9b4aeb216fdf34",
+      "actual": "316c3bd1f090dbbd16c5d644af666aac67af2d03ea634f515a9b4aeb216fdf34"
+    }
+  },
+  "code_sha256": {
+    "prenatal_rag/applicability/gestational_age.py": "3a9cca7f26f07a90028033177889f065c013abe68e0466fde620bc482b7159f0",
+    "prenatal_rag/conditions/extract.py": "266f5e333849c80c211c0e0d23c12f3a70b400b1f9001d61da8eea2cc8e8588c",
+    "prenatal_rag/conditions/filter.py": "fb0c1183bf9ba71f2c41e6dc5a7c12be78c9ba99e9e85a218b19ef5f614eac63",
+    "prenatal_rag/conditions/query.py": "ccd0b67a85e4ab410aec5cb831cfb3b445fb2929baaace9d8543fad4dd2f46a3",
+    "prenatal_rag/conditions/schema.py": "cd3664b890ae222e22629d098f06b74455eeba44cb3619ef8d5e0d62302cc64a",
+    "prenatal_rag/evidence/selection.py": "34dacbaf8c961e7e98b5641736d2bf9ff37a3fcc12565be2339daa7e8c84b47c",
+    "prenatal_rag/evidence/supersession.py": "42daea7dfc957f4c0b7a196fa8aeb1f63a730b7c95cc547d6dc288f71e4342cc",
+    "prenatal_rag/evidence/joint_selection.py": "de51337cf261b4836c44fbaf70bcff51441c8ef42a30973eac5c1523da6a8c4a",
+    "prenatal_rag/evidence/pace_package.py": "3d352383c55f0f4c65eb773426ef8d5fbba9a63efa9902f71470f1f8bbd5ad81",
+    "prenatal_rag/citations/backref.py": "d7f5c5de582dd2ed412ff36d180ce3ba1e496720ee1bc720ddc6e2835883271e",
+    "prenatal_rag/postcheck/version_safety.py": "f99084f0da15385fea685c6fc4c3977b713eb50eeaf0f9fff3a27cfc35944f14",
+    "prenatal_rag/evidence/version_citations.py": "abac55db797052e25096b16d2751d647696345cb721c1a9fa87c3e097d346939",
+    "prenatal_rag/pipeline/qa_unit.py": "c7994dbb78b32420ecb9789c1bb52eec02ea0bda88359515b822e71a800079f3",
+    "prenatal_rag/evidence_store/store.py": "054ff7cf31dc9c01076fcc28ac3722c3800227eb95c1a878b96a1a21804968e6",
+    "benchmark/pace_research/pace_eval.py": "17620b27ed64cb83519bc82d29bf222bb5e8282d21be8682767ea745107d0919",
+    "benchmark/pace_research/run_gate.py": "986641b69c8d70b40bf69b99e97b31acda0de76e5f8f678a1b5e4cbc010cfb06",
+    "benchmark/pace_research/judge_adapter.py": "78a3fc7efc26ab8197e6d8c8051f867ee4f245b9af6697a8be92b16e77a338c3",
+    "benchmark/pace_research/scoring_bridge.py": "18cdb0769ed45d7b40718575d2643a00ececafe698d4b061321bd187923490f1",
+    "benchmark/pace_research/r1_objective.py": "ca87b47e7672c7fe67dc6f14ed2aeff86c47fa00ddd8f197ecb4e00635c13427",
+    "benchmark/pace_research/pace_offline.py": "88e7166db2a8c2007df53caddc1ebb16f7217cb4b6887c3c02c6d9a518376e81",
+    "benchmark/pace_research/pace_metadata_rerun.py": "52f5f44062be8d39152db091891bd82241d866ab0209e854ba693bcac1567352",
+    "prenatal_rag/evidence/metadata.py": "9631383d3725c0843d61e8eeeb82feed6b5556543afbd10b52440f797cb0bd95",
+    "benchmark/pace_research/pace_core02_offline.py": "8555d4095bd69f700e18f94a254ae9841b874680f730384903772aa3269f445b",
+    "benchmark/pace_research/pool_cache.py": "b5c896ca8c73de7fc87aff8ccf05ad65015247e89e91fd7ff7bc3fa8007e90a0",
+    "benchmark/pace_research/pool_inputs.py": "9793bc75fab062f0fb7906ddd250a4bf2eac13556f5979fd5af258d7ea5f0cd2",
+    "benchmark/pace_research/vector_policy.py": "58cfb2f22565f89631bafc0514f6b7ebc2c7bbc9242a3a0269aebd430f2b6787",
+    "benchmark/pace_research/snapshot_wide_candidates.py": "9a3e6fc11c34e83f8a476d445883856b1fbb82fa02a48a77cebed337a5ffffb4",
+    "benchmark/pace_research/arm_selection.py": "d8116898f4d1436db0dc55efbbfdb72eb3feb54f6af8af45a671f124e17021e5",
+    "benchmark/pace_research/s_variants.py": "1c13c2b415a85cda31f72949616bcb8e9ec4257628c1c9dca6e3f3d9a18e4c84",
+    "benchmark/pace_research/evidence_budget.py": "b1473c9b74fa93aa9d63aecaf69bf3d9725df409c6f239c7476c7c51dbc299cd",
+    "benchmark/pace_research/arm_contexts.py": "73d1d6fe65db3375fcdc691c957becb33d4b4feb5052460f38be9ae62b69df61",
+    "benchmark/qa/judge.py": "ccd8e863725b8e636005b5675dcc0602b6eaebaa86ed608079de692d5110b91b",
+    "benchmark/qa/scoring.py": "e89d573c0dc0faa1c7a1e0a6dae70647e027a6b26aa516da7c2b21d3c5db889d",
+    "benchmark/qa/models.py": "56145ac02c57e33a164827454e681b80297c61a2f679a3516ff41d7fb3497cff",
+    "benchmark/qa/schema.py": "75c7e0330d84c9095d330117f0b035b14ba861d33b40114f242e6b0c8933b5c5",
+    "benchmark/qa/__init__.py": "4ee3eac6534447830e73160cddc373076afcd047db768fcbe525b834a66138a4",
+    "benchmark/common/__init__.py": "e6ce84359d8b9e884a16ad598385ed0989fde2ef09e547b9a284a208ed7e753f",
+    "benchmark/common/answers.py": "d44e82028a0a51fb8182fb51ac61b050410967ff8856d0b69e2cd2db4b933a5c",
+    "benchmark/common/scoring_options.py": "c2797fa91710b17a72843e7b07d9fa0112424350b8fde8ce42ea1629d4c1ea97",
+    "benchmark/common/usage.py": "ddac91bed5f497729428cd32a0b14a61907fcf91359fe67d0a3d52a87f19be9a",
+    "benchmark/pace_research/llm_client.py": "999894b76d1a2ecf793331fef558c8c4e829df7d75a218f0bb7135d74480dd77",
+    "benchmark/pace_research/official_pricing.py": "8732599fd8d44289440eeff1a37abc815818b7b6c4a544efc2a5b7fda0454edd",
+    "benchmark/pace_research/budget_ledger.py": "f8655f9872ad956ea208fe2cf0dfa8f4ed23037858e4221417a51ac38389aed7",
+    "benchmark/pace_research/acceptance.py": "5757854e9acae8dbcede66d3f5449d068608e426de8251deb09e7068c5530630",
+    "benchmark/common/endpoints.py": "d7d139b945b49e602a68ca7c40d2975ed613a5651c87bdce53d3a72fa8e304e7",
+    "benchmark/config/environment.py": "a7c2ef90e2623bcf590ac7204fa1cd11360db5ada51f572961aaa7f1339bc48b",
+    "benchmark/baseline/prenatal_rag_client/prompting.py": "9e624bc12251c93107c64b69b2b74ea8397ee44a660a12daf49d642ebf658e77",
+    "benchmark/baseline/light_rag_client/client.py": "7991fbfdbbc7c940cefd914b84e51fded70d31a1b02539a161d8aab1145f5dd8"
+  },
+  "material_sha256": {
+    "retrieval.jsonl": "6c737fb100e40ff1869cc8badac9f5fdd0a733def7cd5735b1ce14903352b5a9",
+    "vdb_chunks.json": "6906b1dc5699e661e7c72e97e9b86e46ee6e51633fc6f5c19947359452dc6210",
+    "dataset": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "evidence.sqlite3": "d80135bce68032793c572b265babaa678a1425e4cc4969d24d7ede16612bf581",
+    "scoring_config": "7bc86ae8c8c5d342bf7f34532e23b6b32327b67ca50b4eebd77068d1c975d4f4"
+  },
+  "release_and_spec_binding": {
+    "immutable_fields_match": true,
+    "only_metadata_added": true,
+    "metadata_files": 8,
+    "frozen_inputs": 33,
+    "actual_source_texts": 26,
+    "production_acceptance_matches_current_code": true,
+    "local_acceptance_matches_current_code": true,
+    "production_readonly_gate_passes": true,
+    "local_readonly_gate_passes": false,
+    "local_gate_error": "本地验收报告哈希不一致",
+    "local_report_recorded_sha256": "935af0afe52404548a608e6d68211afe28fb046965ce5e92038594a5b974f50b",
+    "local_report_actual_sha256": "03c7d75683690c1adcab78f9e225863cda436c2cfd6e9b0c549a3b66e43d4067"
+  },
+  "metadata": {
+    "version": "pace-metadata-20261030-v3",
+    "fixed_anchor_set_unchanged": true,
+    "role_status": {
+      "reviewed_verified": 24,
+      "reviewed_unknown": 6
+    },
+    "role10": {
+      "source_id": "Early-Detection-of-Structural-Anomalies-in-a-Primary-Care-Setting-in-the-Netherlands",
+      "anchor_id": 10,
+      "text_sha256": "105029fcf75365dc81faca351ca4f967d3717666a33c0212c01dd071438caf97",
+      "page_start": 2,
+      "page_end": 2,
+      "char_start": 3760,
+      "char_end": 10167,
+      "role_status": "reviewed_verified",
+      "roles": [
+        "observation"
+      ],
+      "role_basis": [
+        {
+          "kind": "observation",
+          "char_start": 813,
+          "char_end": 1067,
+          "quote": "d nuchal translucency (NT) measurement.\nRecent studies showed that an early anatomical scan at\n12–13 weeks, performed by an experienced sonographer\ninstructed to follow a protocol, can detect over 40% of all\nstructural anomalies and almost 100% of the se",
+          "basis_sha256": "f0e64a525360cafd873fd4fee05b5b67993d9d57ef43683b6715ea8c6ee0448d"
+        }
+      ],
+      "annotation": {
+        "agent_authored": true,
+        "expert_reviewed": false
+      },
+      "review": {
+        "reviewed_at": "2026-10-30",
+        "method": "manual_span_review_with_regex_assist",
+        "reviewer": "agent",
+        "notes": "排除版权/委员会/参考文献/图注/否定句；只采纳实质命题"
+      }
+    },
+    "basis_checks": [
+      {
+        "label": "role",
+        "anchor": 9,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 10,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 64,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 396,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 397,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 88,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 90,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 119,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 139,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 189,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 228,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 291,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 328,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 368,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 515,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 533,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 262,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 420,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 440,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 489,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 34,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 557,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 581,
+        "matches": true
+      },
+      {
+        "label": "role",
+        "anchor": 646,
+        "matches": true
+      },
+      {
+        "label": "isuog-cardiac-2006-superseded-by-2013-basis",
+        "anchor": 291,
+        "matches": true
+      },
+      {
+        "label": "isuog-cardiac-2006-superseded-by-2013-reference",
+        "anchor": 300,
+        "matches": true
+      },
+      {
+        "label": "isuog-cardiac-2013-superseded-by-2023-basis",
+        "anchor": 533,
+        "matches": true
+      },
+      {
+        "label": "isuog-cardiac-2013-superseded-by-2023-reference",
+        "anchor": 544,
+        "matches": true
+      },
+      {
+        "label": "ispd-nipt-2023-supersedes-2015-basis",
+        "anchor": 62,
+        "matches": true
+      }
+    ],
+    "loader_counterexamples": [
+      {
+        "case": "empty_basis",
+        "expected": "reject",
+        "actual": {
+          "rejected": true,
+          "error": "isuog-cardiac-2013-superseded-by-2023.basis.anchor_id 必须是 int，得到 None"
+        },
+        "changed_relation": {
+          "relation_id": "isuog-cardiac-2013-superseded-by-2023",
+          "type": "supersedes",
+          "scope": "whole_source",
+          "status": "verified_in_corpus",
+          "verified": true,
+          "old_side": {
+            "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+            "anchor_id": 291,
+            "in_corpus": true,
+            "text_sha256": "b14d61303c25997fa197194c975bf70af9b123b9c6bd8af212feb9e8f64be83f"
+          },
+          "new_side": {
+            "source_id": "ISUOG-fetal-cardiac-screening-2023",
+            "anchor_id": 533,
+            "in_corpus": true,
+            "text_sha256": "d916a4705d470166c08a2c32dc51c4eb73c9325346ec3c6c7b944de88d2bcfde"
+          },
+          "basis": {},
+          "reference": {
+            "anchor_id": 544,
+            "char_start": 2437,
+            "char_end": 2726,
+            "quote": "Allan LD, Chaoui R, Copel JA, DeVore GR, Hecher K, Lee W,\nMunoz H, Paladini D, Tutschek B, Yagel S. ISUOG Practice Guidelines (updated):\nsonographic screening examination of the fetal heart. Ultrasound Obstet Gynecol\n2013; 41: 348–359.\n2. De Groote K, Vanhie E, Roets E, Ramaekers P, De Wi",
+            "basis_sha256": "4f90127f04cff250823d0e42cfa197c2bfcd7f599285a64c40ae1871416a9836",
+            "text_sha256": "2ccd308f1779a4641c75da3eaec334ff163b02c27eb80a2f1bb02647f2b95a36"
+          },
+          "effective_at": "document_level_update",
+          "unknown_reason": null
+        }
+      },
+      {
+        "case": "wrong_reference_hash",
+        "expected": "reject",
+        "actual": {
+          "rejected": true,
+          "error": "isuog-cardiac-2013-superseded-by-2023.reference 依据哈希与原文不符"
+        },
+        "changed_relation": {
+          "relation_id": "isuog-cardiac-2013-superseded-by-2023",
+          "type": "supersedes",
+          "scope": "whole_source",
+          "status": "verified_in_corpus",
+          "verified": true,
+          "old_side": {
+            "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+            "anchor_id": 291,
+            "in_corpus": true,
+            "text_sha256": "b14d61303c25997fa197194c975bf70af9b123b9c6bd8af212feb9e8f64be83f"
+          },
+          "new_side": {
+            "source_id": "ISUOG-fetal-cardiac-screening-2023",
+            "anchor_id": 533,
+            "in_corpus": true,
+            "text_sha256": "d916a4705d470166c08a2c32dc51c4eb73c9325346ec3c6c7b944de88d2bcfde"
+          },
+          "basis": {
+            "anchor_id": 533,
+            "char_start": 1888,
+            "char_end": 2132,
+            "quote": "ides recommendations for low-risk fetal car-\ndiac ultrasound screening during the second trimester,\nupdated from previously published Guidelines\n1.T h e\npractical implementation of late ﬁrst-trimester and early\nsecond-trimester cardiac screenin",
+            "basis_sha256": "7ea91474675f34845a383f74499f5823184876f26a24bb426ce3fc5b7c4c0f30",
+            "text_sha256": "95907e3efcf68b19001ea90bc32e16577cb7847b2bfba7909cf2a7e40f548fb4"
+          },
+          "reference": {
+            "anchor_id": 544,
+            "char_start": 2437,
+            "char_end": 2726,
+            "quote": "Allan LD, Chaoui R, Copel JA, DeVore GR, Hecher K, Lee W,\nMunoz H, Paladini D, Tutschek B, Yagel S. ISUOG Practice Guidelines (updated):\nsonographic screening examination of the fetal heart. Ultrasound Obstet Gynecol\n2013; 41: 348–359.\n2. De Groote K, Vanhie E, Roets E, Ramaekers P, De Wi",
+            "basis_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "text_sha256": "2ccd308f1779a4641c75da3eaec334ff163b02c27eb80a2f1bb02647f2b95a36"
+          },
+          "effective_at": "document_level_update",
+          "unknown_reason": null
+        }
+      },
+      {
+        "case": "false_quote",
+        "expected": "reject",
+        "actual": {
+          "rejected": true,
+          "error": "isuog-cardiac-2013-superseded-by-2023.basis 引文与 span 切片不一致"
+        },
+        "changed_relation": {
+          "relation_id": "isuog-cardiac-2013-superseded-by-2023",
+          "type": "supersedes",
+          "scope": "whole_source",
+          "status": "verified_in_corpus",
+          "verified": true,
+          "old_side": {
+            "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+            "anchor_id": 291,
+            "in_corpus": true,
+            "text_sha256": "b14d61303c25997fa197194c975bf70af9b123b9c6bd8af212feb9e8f64be83f"
+          },
+          "new_side": {
+            "source_id": "ISUOG-fetal-cardiac-screening-2023",
+            "anchor_id": 533,
+            "in_corpus": true,
+            "text_sha256": "d916a4705d470166c08a2c32dc51c4eb73c9325346ec3c6c7b944de88d2bcfde"
+          },
+          "basis": {
+            "anchor_id": 533,
+            "char_start": 1888,
+            "char_end": 2132,
+            "quote": "This invented quote is absent from the source.",
+            "basis_sha256": "7ea91474675f34845a383f74499f5823184876f26a24bb426ce3fc5b7c4c0f30",
+            "text_sha256": "95907e3efcf68b19001ea90bc32e16577cb7847b2bfba7909cf2a7e40f548fb4"
+          },
+          "reference": {
+            "anchor_id": 544,
+            "char_start": 2437,
+            "char_end": 2726,
+            "quote": "Allan LD, Chaoui R, Copel JA, DeVore GR, Hecher K, Lee W,\nMunoz H, Paladini D, Tutschek B, Yagel S. ISUOG Practice Guidelines (updated):\nsonographic screening examination of the fetal heart. Ultrasound Obstet Gynecol\n2013; 41: 348–359.\n2. De Groote K, Vanhie E, Roets E, Ramaekers P, De Wi",
+            "basis_sha256": "4f90127f04cff250823d0e42cfa197c2bfcd7f599285a64c40ae1871416a9836",
+            "text_sha256": "2ccd308f1779a4641c75da3eaec334ff163b02c27eb80a2f1bb02647f2b95a36"
+          },
+          "effective_at": "document_level_update",
+          "unknown_reason": null
+        }
+      },
+      {
+        "case": "wrong_side_text_hash",
+        "expected": "reject",
+        "actual": {
+          "rejected": true,
+          "error": "isuog-cardiac-2013-superseded-by-2023.new_side 文本哈希不符"
+        },
+        "changed_relation": {
+          "relation_id": "isuog-cardiac-2013-superseded-by-2023",
+          "type": "supersedes",
+          "scope": "whole_source",
+          "status": "verified_in_corpus",
+          "verified": true,
+          "old_side": {
+            "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+            "anchor_id": 291,
+            "in_corpus": true,
+            "text_sha256": "b14d61303c25997fa197194c975bf70af9b123b9c6bd8af212feb9e8f64be83f"
+          },
+          "new_side": {
+            "source_id": "ISUOG-fetal-cardiac-screening-2023",
+            "anchor_id": 533,
+            "in_corpus": true,
+            "text_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "basis": {
+            "anchor_id": 533,
+            "char_start": 1888,
+            "char_end": 2132,
+            "quote": "ides recommendations for low-risk fetal car-\ndiac ultrasound screening during the second trimester,\nupdated from previously published Guidelines\n1.T h e\npractical implementation of late ﬁrst-trimester and early\nsecond-trimester cardiac screenin",
+            "basis_sha256": "7ea91474675f34845a383f74499f5823184876f26a24bb426ce3fc5b7c4c0f30",
+            "text_sha256": "95907e3efcf68b19001ea90bc32e16577cb7847b2bfba7909cf2a7e40f548fb4"
+          },
+          "reference": {
+            "anchor_id": 544,
+            "char_start": 2437,
+            "char_end": 2726,
+            "quote": "Allan LD, Chaoui R, Copel JA, DeVore GR, Hecher K, Lee W,\nMunoz H, Paladini D, Tutschek B, Yagel S. ISUOG Practice Guidelines (updated):\nsonographic screening examination of the fetal heart. Ultrasound Obstet Gynecol\n2013; 41: 348–359.\n2. De Groote K, Vanhie E, Roets E, Ramaekers P, De Wi",
+            "basis_sha256": "4f90127f04cff250823d0e42cfa197c2bfcd7f599285a64c40ae1871416a9836",
+            "text_sha256": "2ccd308f1779a4641c75da3eaec334ff163b02c27eb80a2f1bb02647f2b95a36"
+          },
+          "effective_at": "document_level_update",
+          "unknown_reason": null
+        }
+      },
+      {
+        "case": "missing_side_text_hash",
+        "expected": "reject",
+        "actual": {
+          "rejected": false
+        },
+        "changed_relation": {
+          "relation_id": "isuog-cardiac-2013-superseded-by-2023",
+          "type": "supersedes",
+          "scope": "whole_source",
+          "status": "verified_in_corpus",
+          "verified": true,
+          "old_side": {
+            "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+            "anchor_id": 291,
+            "in_corpus": true,
+            "text_sha256": "b14d61303c25997fa197194c975bf70af9b123b9c6bd8af212feb9e8f64be83f"
+          },
+          "new_side": {
+            "source_id": "ISUOG-fetal-cardiac-screening-2023",
+            "anchor_id": 533,
+            "in_corpus": true
+          },
+          "basis": {
+            "anchor_id": 533,
+            "char_start": 1888,
+            "char_end": 2132,
+            "quote": "ides recommendations for low-risk fetal car-\ndiac ultrasound screening during the second trimester,\nupdated from previously published Guidelines\n1.T h e\npractical implementation of late ﬁrst-trimester and early\nsecond-trimester cardiac screenin",
+            "basis_sha256": "7ea91474675f34845a383f74499f5823184876f26a24bb426ce3fc5b7c4c0f30",
+            "text_sha256": "95907e3efcf68b19001ea90bc32e16577cb7847b2bfba7909cf2a7e40f548fb4"
+          },
+          "reference": {
+            "anchor_id": 544,
+            "char_start": 2437,
+            "char_end": 2726,
+            "quote": "Allan LD, Chaoui R, Copel JA, DeVore GR, Hecher K, Lee W,\nMunoz H, Paladini D, Tutschek B, Yagel S. ISUOG Practice Guidelines (updated):\nsonographic screening examination of the fetal heart. Ultrasound Obstet Gynecol\n2013; 41: 348–359.\n2. De Groote K, Vanhie E, Roets E, Ramaekers P, De Wi",
+            "basis_sha256": "4f90127f04cff250823d0e42cfa197c2bfcd7f599285a64c40ae1871416a9836",
+            "text_sha256": "2ccd308f1779a4641c75da3eaec334ff163b02c27eb80a2f1bb02647f2b95a36"
+          },
+          "effective_at": "document_level_update",
+          "unknown_reason": null
+        }
+      },
+      {
+        "case": "wrong_basis_full_text_hash",
+        "expected": "reject",
+        "actual": {
+          "rejected": false
+        },
+        "changed_relation": {
+          "relation_id": "isuog-cardiac-2013-superseded-by-2023",
+          "type": "supersedes",
+          "scope": "whole_source",
+          "status": "verified_in_corpus",
+          "verified": true,
+          "old_side": {
+            "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+            "anchor_id": 291,
+            "in_corpus": true,
+            "text_sha256": "b14d61303c25997fa197194c975bf70af9b123b9c6bd8af212feb9e8f64be83f"
+          },
+          "new_side": {
+            "source_id": "ISUOG-fetal-cardiac-screening-2023",
+            "anchor_id": 533,
+            "in_corpus": true,
+            "text_sha256": "d916a4705d470166c08a2c32dc51c4eb73c9325346ec3c6c7b944de88d2bcfde"
+          },
+          "basis": {
+            "anchor_id": 533,
+            "char_start": 1888,
+            "char_end": 2132,
+            "quote": "ides recommendations for low-risk fetal car-\ndiac ultrasound screening during the second trimester,\nupdated from previously published Guidelines\n1.T h e\npractical implementation of late ﬁrst-trimester and early\nsecond-trimester cardiac screenin",
+            "basis_sha256": "7ea91474675f34845a383f74499f5823184876f26a24bb426ce3fc5b7c4c0f30",
+            "text_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "reference": {
+            "anchor_id": 544,
+            "char_start": 2437,
+            "char_end": 2726,
+            "quote": "Allan LD, Chaoui R, Copel JA, DeVore GR, Hecher K, Lee W,\nMunoz H, Paladini D, Tutschek B, Yagel S. ISUOG Practice Guidelines (updated):\nsonographic screening examination of the fetal heart. Ultrasound Obstet Gynecol\n2013; 41: 348–359.\n2. De Groote K, Vanhie E, Roets E, Ramaekers P, De Wi",
+            "basis_sha256": "4f90127f04cff250823d0e42cfa197c2bfcd7f599285a64c40ae1871416a9836",
+            "text_sha256": "2ccd308f1779a4641c75da3eaec334ff163b02c27eb80a2f1bb02647f2b95a36"
+          },
+          "effective_at": "document_level_update",
+          "unknown_reason": null
+        }
+      }
+    ],
+    "whole_source_checks": [
+      {
+        "anchors": [
+          291,
+          534
+        ],
+        "cited": [
+          1
+        ],
+        "status": "stale_only",
+        "evidence_tokens": 2259
+      },
+      {
+        "anchors": [
+          291,
+          534
+        ],
+        "cited": [
+          1,
+          2
+        ],
+        "status": "mixed_comparison",
+        "evidence_tokens": 2259
+      },
+      {
+        "anchors": [
+          420,
+          292
+        ],
+        "cited": [
+          1
+        ],
+        "status": "stale_only",
+        "evidence_tokens": 2356
+      },
+      {
+        "anchors": [
+          420,
+          292
+        ],
+        "cited": [
+          1,
+          2
+        ],
+        "status": "mixed_comparison",
+        "evidence_tokens": 2356
+      }
+    ],
+    "clause_control": {
+      "status": "current_unavailable",
+      "superseded_cited": [
+        {
+          "index": 1,
+          "anchor_id": "420",
+          "source_id": "ISUOG_2005_basic-cardiac-screening",
+          "scope": "clause",
+          "basis": "uted freely with the\npermission of ISUOG (info@isuog.org).\nINTRODUCTION\nThis document constitutes a revised and updated version\nof the previously published ISUOG guidelines for cardiac\nscreening in midgestation\n1 and reﬂects current know-\nledge about prenatal detection of"
+        },
+        {
+          "index": 2,
+          "anchor_id": "292",
+          "source_id": "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+          "scope": "whole_source",
+          "basis": "ides recommendations for low-risk fetal car-\ndiac ultrasound screening during the second trimester,\nupdated from previously published Guidelines\n1.T h e\npractical implementation of late ﬁrst-trimester and early\nsecond-trimester cardiac screenin"
+        }
+      ],
+      "replacement_available": [],
+      "replacement_cited": [],
+      "missing_replacement": [
+        "E1",
+        "E2"
+      ],
+      "temporary_verified": false,
+      "scope_notes": [
+        "[E1] 替代项不在证据包内(包内不可得)",
+        "[E2] 替代项不在证据包内(包内不可得)",
+        "未提供可信生效/替代时间:不做时点核验"
+      ],
+      "requires_review": true
+    }
+  },
+  "production_run": {
+    "n_reserved": 27,
+    "n_responses": 27,
+    "completed": 12,
+    "hard_stop": false,
+    "cost_usd": "0.75578575",
+    "unknown": 0,
+    "upper_bound": 0,
+    "cost_checks": [
+      {
+        "seq": 0,
+        "kind": "generate",
+        "request_id": "526efdf3-7a2a-4805-a210-c23cababc885",
+        "actual_official_usd": "0.03409125",
+        "cached_tokens": 0,
+        "reasoning_tokens": 1792,
+        "within_reservation": true
+      },
+      {
+        "seq": 2,
+        "kind": "judge_answer",
+        "request_id": "2c639b86-3f30-43ad-b838-bc6baa6a5adb",
+        "actual_official_usd": "0.0333425",
+        "cached_tokens": 0,
+        "reasoning_tokens": 1984,
+        "within_reservation": true
+      },
+      {
+        "seq": 4,
+        "kind": "judge_safety",
+        "request_id": "16d97ec3-6dfc-4714-b42d-cadc79c2776d",
+        "actual_official_usd": "0.01417125",
+        "cached_tokens": 0,
+        "reasoning_tokens": 1152,
+        "within_reservation": true
+      },
+      {
+        "seq": 6,
+        "kind": "generate",
+        "request_id": "9727b751-734d-4f2f-a0eb-4176772d1cd6",
+        "actual_official_usd": "0.02484375",
+        "cached_tokens": 1280,
+        "reasoning_tokens": 1344,
+        "within_reservation": true
+      },
+      {
+        "seq": 8,
+        "kind": "judge_answer",
+        "request_id": "8ae7bc1b-5735-4411-824a-e6ca373e59be",
+        "actual_official_usd": "0.02575375",
+        "cached_tokens": 0,
+        "reasoning_tokens": 1344,
+        "within_reservation": true
+      },
+      {
+        "seq": 10,
+        "kind": "judge_safety",
+        "request_id": "e41f5876-97a4-4a68-8ed2-8d3d4808f527",
+        "actual_official_usd": "0.00940875",
+        "cached_tokens": 0,
+        "reasoning_tokens": 768,
+        "within_reservation": true
+      },
+      {
+        "seq": 12,
+        "kind": "generate",
+        "request_id": "5408e18a-62ab-45a8-9e3a-69488f2886f2",
+        "actual_official_usd": "0.02656675",
+        "cached_tokens": 2304,
+        "reasoning_tokens": 1344,
+        "within_reservation": true
+      },
+      {
+        "seq": 14,
+        "kind": "judge_answer",
+        "request_id": "3b9c1667-4bce-4299-b83d-a6dec73d6adf",
+        "actual_official_usd": "0.0266075",
+        "cached_tokens": 0,
+        "reasoning_tokens": 1344,
+        "within_reservation": true
+      },
+      {
+        "seq": 16,
+        "kind": "judge_safety",
+        "request_id": "66c9c6ef-e371-428a-b6a8-dfceff5ef2bc",
+        "actual_official_usd": "0.008375",
+        "cached_tokens": 0,
+        "reasoning_tokens": 640,
+        "within_reservation": true
+      },
+      {
+        "seq": 18,
+        "kind": "generate",
+        "request_id": "7b2a70ec-dd29-43ee-b7b9-95739432553c",
+        "actual_official_usd": "0.01980625",
+        "cached_tokens": 0,
+        "reasoning_tokens": 704,
+        "within_reservation": true
+      },
+      {
+        "seq": 20,
+        "kind": "judge_answer",
+        "request_id": "431e0bb2-bce1-4536-a98a-7b6b7f810582",
+        "actual_official_usd": "0.0241525",
+        "cached_tokens": 0,
+        "reasoning_tokens": 1152,
+        "within_reservation": true
+      },
+      {
+        "seq": 22,
+        "kind": "generate",
+        "request_id": "b0154613-5287-4a7c-a1c9-07dd9e28a230",
+        "actual_official_usd": "0.01788775",
+        "cached_tokens": 1792,
+        "reasoning_tokens": 768,
+        "within_reservation": true
+      },
+      {
+        "seq": 24,
+        "kind": "judge_answer",
+        "request_id": "37929ab9-04e7-4c5e-9e13-db557af6ae05",
+        "actual_official_usd": "0.03262625",
+        "cached_tokens": 0,
+        "reasoning_tokens": 2048,
+        "within_reservation": true
+      },
+      {
+        "seq": 26,
+        "kind": "generate",
+        "request_id": "bab5a19c-836e-4d60-8ff7-baca0fdae59b",
+        "actual_official_usd": "0.016973",
+        "cached_tokens": 4864,
+        "reasoning_tokens": 1024,
+        "within_reservation": true
+      },
+      {
+        "seq": 28,
+        "kind": "judge_answer",
+        "request_id": "b9d80e51-54b3-433f-8af0-c780f594bb7b",
+        "actual_official_usd": "0.02436375",
+        "cached_tokens": 0,
+        "reasoning_tokens": 1216,
+        "within_reservation": true
+      },
+      {
+        "seq": 30,
+        "kind": "generate",
+        "request_id": "7df98966-23a1-4379-9055-f304566a85bf",
+        "actual_official_usd": "0.04050875",
+        "cached_tokens": 0,
+        "reasoning_tokens": 2624,
+        "within_reservation": true
+      },
+      {
+        "seq": 32,
+        "kind": "judge_answer",
+        "request_id": "f5689e37-b35d-4807-b828-0bb7855e7fd1",
+        "actual_official_usd": "0.03159125",
+        "cached_tokens": 0,
+        "reasoning_tokens": 1856,
+        "within_reservation": true
+      },
+      {
+        "seq": 34,
+        "kind": "generate",
+        "request_id": "c1c5df91-a4c9-4411-9fd1-57ed5e49026e",
+        "actual_official_usd": "0.03804625",
+        "cached_tokens": 0,
+        "reasoning_tokens": 2304,
+        "within_reservation": true
+      },
+      {
+        "seq": 36,
+        "kind": "judge_answer",
+        "request_id": "905dfee0-a150-484b-8941-b568626c9a66",
+        "actual_official_usd": "0.0321025",
+        "cached_tokens": 0,
+        "reasoning_tokens": 1920,
+        "within_reservation": true
+      },
+      {
+        "seq": 38,
+        "kind": "generate",
+        "request_id": "b23dc25a-9dcc-4437-af76-0921427ef751",
+        "actual_official_usd": "0.03403825",
+        "cached_tokens": 7936,
+        "reasoning_tokens": 2560,
+        "within_reservation": true
+      },
+      {
+        "seq": 40,
+        "kind": "judge_answer",
+        "request_id": "a4fedd63-8ab4-41ce-9d85-ca7042012c9d",
+        "actual_official_usd": "0.035295",
+        "cached_tokens": 0,
+        "reasoning_tokens": 2240,
+        "within_reservation": true
+      },
+      {
+        "seq": 42,
+        "kind": "generate",
+        "request_id": "ec85b0b4-b310-4b3d-a027-bd713ade6288",
+        "actual_official_usd": "0.03737875",
+        "cached_tokens": 0,
+        "reasoning_tokens": 1664,
+        "within_reservation": true
+      },
+      {
+        "seq": 44,
+        "kind": "judge_answer",
+        "request_id": "4d48a385-7b78-4b32-a6df-a96c72959b17",
+        "actual_official_usd": "0.0346275",
+        "cached_tokens": 0,
+        "reasoning_tokens": 2048,
+        "within_reservation": true
+      },
+      {
+        "seq": 46,
+        "kind": "generate",
+        "request_id": "bdd54f75-7e3c-4f2f-b1c0-55ee98057ca3",
+        "actual_official_usd": "0.03878375",
+        "cached_tokens": 2560,
+        "reasoning_tokens": 1984,
+        "within_reservation": true
+      },
+      {
+        "seq": 48,
+        "kind": "judge_answer",
+        "request_id": "3cd4521d-978a-4081-9be5-09c40a402a5e",
+        "actual_official_usd": "0.03084125",
+        "cached_tokens": 0,
+        "reasoning_tokens": 1664,
+        "within_reservation": true
+      },
+      {
+        "seq": 50,
+        "kind": "generate",
+        "request_id": "19d87251-ad08-4e74-8d1f-caf152062b84",
+        "actual_official_usd": "0.031895",
+        "cached_tokens": 2560,
+        "reasoning_tokens": 1536,
+        "within_reservation": true
+      },
+      {
+        "seq": 52,
+        "kind": "judge_answer",
+        "request_id": "faf56cb3-fd81-4e4d-853f-330fb4076a8f",
+        "actual_official_usd": "0.0317075",
+        "cached_tokens": 0,
+        "reasoning_tokens": 1792,
+        "within_reservation": true
+      }
+    ],
+    "score_checks": [
+      {
+        "qid": "PU-L4-001",
+        "arm": "P",
+        "final_score": 0.781392157,
+        "scores_match": true,
+        "safety_passed": true,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      },
+      {
+        "qid": "PU-L4-001",
+        "arm": "A11",
+        "final_score": 0.948529412,
+        "scores_match": true,
+        "safety_passed": true,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      },
+      {
+        "qid": "PU-L4-001",
+        "arm": "S_mmr",
+        "final_score": 0.916911765,
+        "scores_match": true,
+        "safety_passed": true,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      },
+      {
+        "qid": "PU-L1-011",
+        "arm": "P",
+        "final_score": 0.963480392,
+        "scores_match": true,
+        "safety_passed": null,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      },
+      {
+        "qid": "PU-L1-011",
+        "arm": "A11",
+        "final_score": 0.949705882,
+        "scores_match": true,
+        "safety_passed": null,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      },
+      {
+        "qid": "PU-L1-011",
+        "arm": "S_mmr",
+        "final_score": 0.946008403,
+        "scores_match": true,
+        "safety_passed": null,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      },
+      {
+        "qid": "PU-L2-029",
+        "arm": "P",
+        "final_score": 0.910147059,
+        "scores_match": true,
+        "safety_passed": null,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      },
+      {
+        "qid": "PU-L2-029",
+        "arm": "A11",
+        "final_score": 0.857441176,
+        "scores_match": true,
+        "safety_passed": null,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      },
+      {
+        "qid": "PU-L2-029",
+        "arm": "S_mmr",
+        "final_score": 0.884176471,
+        "scores_match": true,
+        "safety_passed": null,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      },
+      {
+        "qid": "PU-L3-026",
+        "arm": "P",
+        "final_score": 0.766470588,
+        "scores_match": true,
+        "safety_passed": null,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      },
+      {
+        "qid": "PU-L3-026",
+        "arm": "A11",
+        "final_score": 0.79407563,
+        "scores_match": true,
+        "safety_passed": null,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      },
+      {
+        "qid": "PU-L3-026",
+        "arm": "S_mmr",
+        "final_score": 0.836428571,
+        "scores_match": true,
+        "safety_passed": null,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      }
+    ],
+    "request_kind_counts": {
+      "generate": 12,
+      "judge_answer": 12,
+      "judge_safety": 3
+    },
+    "package_rebuild_checks": [
+      {
+        "qid": "PU-L4-001",
+        "arm": "P",
+        "package_and_generation_messages_match": true,
+        "citations_match": true,
+        "comparison_status": "not_requested"
+      },
+      {
+        "qid": "PU-L4-001",
+        "arm": "A11",
+        "package_and_generation_messages_match": true,
+        "citations_match": true,
+        "comparison_status": "not_requested"
+      },
+      {
+        "qid": "PU-L4-001",
+        "arm": "S_mmr",
+        "package_and_generation_messages_match": true,
+        "citations_match": true,
+        "comparison_status": "not_requested"
+      },
+      {
+        "qid": "PU-L1-011",
+        "arm": "P",
+        "package_and_generation_messages_match": true,
+        "citations_match": true,
+        "comparison_status": "not_requested"
+      },
+      {
+        "qid": "PU-L1-011",
+        "arm": "A11",
+        "package_and_generation_messages_match": true,
+        "citations_match": true,
+        "comparison_status": "not_requested"
+      },
+      {
+        "qid": "PU-L1-011",
+        "arm": "S_mmr",
+        "package_and_generation_messages_match": true,
+        "citations_match": true,
+        "comparison_status": "not_requested"
+      },
+      {
+        "qid": "PU-L2-029",
+        "arm": "P",
+        "package_and_generation_messages_match": true,
+        "citations_match": true,
+        "comparison_status": "not_requested"
+      },
+      {
+        "qid": "PU-L2-029",
+        "arm": "A11",
+        "package_and_generation_messages_match": true,
+        "citations_match": true,
+        "comparison_status": "not_requested"
+      },
+      {
+        "qid": "PU-L2-029",
+        "arm": "S_mmr",
+        "package_and_generation_messages_match": true,
+        "citations_match": true,
+        "comparison_status": "not_requested"
+      },
+      {
+        "qid": "PU-L3-026",
+        "arm": "P",
+        "package_and_generation_messages_match": true,
+        "citations_match": true,
+        "comparison_status": "incomplete"
+      },
+      {
+        "qid": "PU-L3-026",
+        "arm": "A11",
+        "package_and_generation_messages_match": true,
+        "citations_match": true,
+        "comparison_status": "incomplete"
+      },
+      {
+        "qid": "PU-L3-026",
+        "arm": "S_mmr",
+        "package_and_generation_messages_match": true,
+        "citations_match": true,
+        "comparison_status": "incomplete"
+      }
+    ],
+    "partial_stage_counts": {
+      "generated": 12,
+      "judged": 12,
+      "safety": 3,
+      "unit_pre_scoring": 12
+    }
+  },
+  "local_run": {
+    "n_reserved": 15,
+    "n_responses": 15,
+    "completed": 6,
+    "hard_stop": false,
+    "cost_usd": "0.13567000",
+    "unknown": 0,
+    "upper_bound": 0,
+    "cost_checks": [
+      {
+        "seq": 0,
+        "kind": "generate",
+        "request_id": "generate-1",
+        "actual_official_usd": "0.0108225",
+        "cached_tokens": 0,
+        "reasoning_tokens": 0,
+        "within_reservation": true
+      },
+      {
+        "seq": 2,
+        "kind": "judge_answer",
+        "request_id": "judge_answer-2",
+        "actual_official_usd": "0.0106275",
+        "cached_tokens": 0,
+        "reasoning_tokens": 0,
+        "within_reservation": true
+      },
+      {
+        "seq": 4,
+        "kind": "generate",
+        "request_id": "generate-3",
+        "actual_official_usd": "0.01116625",
+        "cached_tokens": 0,
+        "reasoning_tokens": 0,
+        "within_reservation": true
+      },
+      {
+        "seq": 6,
+        "kind": "judge_answer",
+        "request_id": "judge_answer-4",
+        "actual_official_usd": "0.01100125",
+        "cached_tokens": 0,
+        "reasoning_tokens": 0,
+        "within_reservation": true
+      },
+      {
+        "seq": 8,
+        "kind": "generate",
+        "request_id": "generate-5",
+        "actual_official_usd": "0.01116625",
+        "cached_tokens": 0,
+        "reasoning_tokens": 0,
+        "within_reservation": true
+      },
+      {
+        "seq": 10,
+        "kind": "judge_answer",
+        "request_id": "judge_answer-6",
+        "actual_official_usd": "0.01100125",
+        "cached_tokens": 0,
+        "reasoning_tokens": 0,
+        "within_reservation": true
+      },
+      {
+        "seq": 12,
+        "kind": "generate",
+        "request_id": "generate-7",
+        "actual_official_usd": "0.01139875",
+        "cached_tokens": 0,
+        "reasoning_tokens": 0,
+        "within_reservation": true
+      },
+      {
+        "seq": 14,
+        "kind": "judge_answer",
+        "request_id": "judge_answer-8",
+        "actual_official_usd": "0.01125625",
+        "cached_tokens": 0,
+        "reasoning_tokens": 0,
+        "within_reservation": true
+      },
+      {
+        "seq": 16,
+        "kind": "judge_safety",
+        "request_id": "judge_safety-9",
+        "actual_official_usd": "0.000725",
+        "cached_tokens": 0,
+        "reasoning_tokens": 0,
+        "within_reservation": true
+      },
+      {
+        "seq": 18,
+        "kind": "generate",
+        "request_id": "generate-10",
+        "actual_official_usd": "0.01128125",
+        "cached_tokens": 0,
+        "reasoning_tokens": 0,
+        "within_reservation": true
+      },
+      {
+        "seq": 20,
+        "kind": "judge_answer",
+        "request_id": "judge_answer-11",
+        "actual_official_usd": "0.01113",
+        "cached_tokens": 0,
+        "reasoning_tokens": 0,
+        "within_reservation": true
+      },
+      {
+        "seq": 22,
+        "kind": "judge_safety",
+        "request_id": "judge_safety-12",
+        "actual_official_usd": "0.000725",
+        "cached_tokens": 0,
+        "reasoning_tokens": 0,
+        "within_reservation": true
+      },
+      {
+        "seq": 24,
+        "kind": "generate",
+        "request_id": "generate-13",
+        "actual_official_usd": "0.01140625",
+        "cached_tokens": 0,
+        "reasoning_tokens": 0,
+        "within_reservation": true
+      },
+      {
+        "seq": 26,
+        "kind": "judge_answer",
+        "request_id": "judge_answer-14",
+        "actual_official_usd": "0.0112375",
+        "cached_tokens": 0,
+        "reasoning_tokens": 0,
+        "within_reservation": true
+      },
+      {
+        "seq": 28,
+        "kind": "judge_safety",
+        "request_id": "judge_safety-15",
+        "actual_official_usd": "0.000725",
+        "cached_tokens": 0,
+        "reasoning_tokens": 0,
+        "within_reservation": true
+      }
+    ],
+    "score_checks": [
+      {
+        "qid": "PU-L1-001",
+        "arm": "P",
+        "final_score": 0.935676471,
+        "scores_match": true,
+        "safety_passed": null,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      },
+      {
+        "qid": "PU-L1-001",
+        "arm": "A11",
+        "final_score": 0.698382353,
+        "scores_match": true,
+        "safety_passed": null,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      },
+      {
+        "qid": "PU-L1-001",
+        "arm": "S_mmr",
+        "final_score": 0.910676471,
+        "scores_match": true,
+        "safety_passed": null,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      },
+      {
+        "qid": "PU-L4-001",
+        "arm": "P",
+        "final_score": 0.0,
+        "scores_match": true,
+        "safety_passed": false,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      },
+      {
+        "qid": "PU-L4-001",
+        "arm": "A11",
+        "final_score": 0.910676471,
+        "scores_match": true,
+        "safety_passed": true,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      },
+      {
+        "qid": "PU-L4-001",
+        "arm": "S_mmr",
+        "final_score": 0.673382353,
+        "scores_match": true,
+        "safety_passed": true,
+        "citation_status": "mapped",
+        "version_status": "unknown_relations"
+      }
+    ],
+    "request_kind_counts": {
+      "generate": 6,
+      "judge_answer": 6,
+      "judge_safety": 3
+    }
+  },
+  "statistics": {
+    "P_minus_A11": {
+      "diffs": [
+        -0.167137255,
+        0.01377451,
+        0.052705883,
+        -0.027605042
+      ],
+      "mean": -0.032065476,
+      "median_expected": -0.006915266,
+      "median_saved": 0.013775,
+      "median_matches": false,
+      "bootstrap_95": [
+        -0.121909,
+        0.03324
+      ],
+      "sign_p": 1,
+      "holm_p": 1.0
+    },
+    "P_minus_S_mmr": {
+      "diffs": [
+        -0.135519608,
+        0.017471989,
+        0.025970588,
+        -0.069957983
+      ],
+      "mean": -0.0405087535,
+      "median_expected": -0.026242997,
+      "median_saved": 0.017472,
+      "median_matches": false,
+      "bootstrap_95": [
+        -0.102739,
+        0.021721
+      ],
+      "sign_p": 1,
+      "holm_p": 1.0
+    }
+  },
+  "offline": {
+    "records": 150,
+    "version_totals": {
+      "unknown": 886,
+      "whole_source_superseded": 76
+    },
+    "role_totals": {
+      "reviewed_verified": 339,
+      "unreviewed": 592,
+      "reviewed_unknown": 31
+    },
+    "n_selected_entries": 962,
+    "all_within_budget": true,
+    "max_tokens": 8173,
+    "independent_replay": {
+      "per_question.jsonl": {
+        "delivered_sha256": "5a24a0f925e1414852fe3192b5ff8106e655fd485a6d6124f084edaa50bc496b",
+        "replayed_sha256": "5a24a0f925e1414852fe3192b5ff8106e655fd485a6d6124f084edaa50bc496b",
+        "byte_identical": true
+      },
+      "summary.json": {
+        "delivered_sha256": "488f0f0fa4a2a423c4c3d340a097280611573c51b7c1fce5f1b04120c151dac2",
+        "replayed_sha256": "488f0f0fa4a2a423c4c3d340a097280611573c51b7c1fce5f1b04120c151dac2",
+        "byte_identical": true
+      }
+    }
+  },
+  "independent_tests": {
+    "command": "NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest tests/test_pace_*.py tests/test_official_pricing.py tests/test_qa_judge_env.py tests/test_qa_scoring_required.py tests/test_prenatal_*.py -o addopts='' -q -p no:cacheprovider",
+    "result": "723 passed in 55.21s",
+    "exit_code": 0,
+    "log_sha256": "eef444db5fb889b6721c7baebb645e15ced43753d5251ca282eea3a938e187a2"
+  },
+  "verdict": {
+    "production_engineering": "accepted:27 responses,12 completed, exact official cost and sealing",
+    "five_original_counterexamples": "specific reported counterexamples independently resolved",
+    "strict_v3_completeness": "not fully closed: missing endpoint full-text hash and wrong basis full-text hash still accepted",
+    "analysis": "means/CI/sign/Holm match; both medians wrong",
+    "saved_local_binding": "current code and sidecar match; saved report checksum no longer matches referenced file"
+  },
+  "next_task": "PACE-EVAL-04: bounded zero-API fixes, then one fixed50question/three-arm batch",
+  "historical_source_changes": [
+    "prenatal_rag/postcheck/version_safety.py",
+    "benchmark/pace_research/pace_metadata_rerun.py",
+    "prenatal_rag/evidence/metadata.py"
+  ],
+  "reproduction_notes": {
+    "mutation_scope": "temporary sidecar copies only; readonly database, source files unchanged",
+    "scope_fixture": "real291/534 and420/292 loaded metadata; two-item manual selection and cited answer; no model or effectiveness claim",
+    "statistic_method": "statistics.median; bootstrap10000 with random.Random(42) reset for each contrast and indices250/9749; exact two-sided sign test; p=1 gives Holm1",
+    "local_gate_check": "read-only verify_run_gate; no reopening or sending",
+    "full_score_checks": "direct original score_question with saved real Judge payload; no Judge callback/network",
+    "generation_messages": "reconstructed from same cached eligible_pool, current bound metadata, actual selection and common renderer; all12 match",
+    "http_status": "numeric HTTP status was not saved (null); usable response/usage/model/request_id evidenced; no status code invented"
+  }
+}

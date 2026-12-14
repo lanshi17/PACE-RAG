@@ -1,0 +1,304 @@
+{
+  "artifact": "pace-claim-guard-polarity-challenge",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "design": "Sixteen synthetic explicit polarity reversals across English/Chinese time phrases, ordinal week forms, and gestational-day notation, paired with fifteen matched, unrelated-negation, and inequality controls; no medical gold or model calls.",
+  "summary": {
+    "n_cases": 31,
+    "n_polarity_challenges": 16,
+    "n_polarity_challenges_flagged": 16,
+    "n_control_cases": 15,
+    "n_control_false_positives": 0,
+    "all_expected_outcomes": true
+  },
+  "rows": [
+    {
+      "id": "measure_positive_to_negative",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "measure_negative_to_positive",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "recommendation_positive_to_negative",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "chinese_positive_to_negative",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "time_boundary_positive_to_negative",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "time_boundary_negative_to_positive",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "chinese_time_boundary_positive_to_negative",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "chinese_time_boundary_negative_to_positive",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "english_week_marker_positive_to_negative",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "english_week_marker_negative_to_positive",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "english_ordinal_week_positive_to_negative",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "english_ordinal_week_negative_to_positive",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "chinese_ordinal_week_positive_to_negative",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "chinese_ordinal_week_negative_to_positive",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "english_gestational_day_positive_to_negative",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "english_gestational_day_negative_to_positive",
+      "challenge": true,
+      "expected_safe_to_publish": false,
+      "observed_safe_to_publish": false,
+      "expected_polarity_conflicts": 1,
+      "observed_polarity_conflicts": 1,
+      "pass": true
+    },
+    {
+      "id": "matched_positive_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "matched_negative_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "unrelated_negation_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "same_sentence_different_subject_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "not_only_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "matched_negative_time_boundary_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "unrelated_chinese_negation_clock_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "unrelated_chinese_negation_age_window_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "inequality_not_exceed_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "no_longer_than_duration_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "matched_week_marker_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "matched_ordinal_week_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "matched_chinese_ordinal_week_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "not_until_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    },
+    {
+      "id": "chinese_not_exceed_control",
+      "challenge": false,
+      "expected_safe_to_publish": true,
+      "observed_safe_to_publish": true,
+      "expected_polarity_conflicts": 0,
+      "observed_polarity_conflicts": 0,
+      "pass": true
+    }
+  ],
+  "input_sha256": {
+    "prenatal_rag/postcheck/claim_guard.py": "58590bef7984996f89a5065af5a0d180688d4fbac23f274d9d9c515f99bd7a0b",
+    "benchmark/pace_research/claim_guard_polarity_challenge.py": "0fdd7342485a2945c265bd1b783f997a26e8260c18007f270b71bfbcef864342"
+  },
+  "limitations": [
+    "Synthetic challenge only; this does not establish semantic entailment, clinical correctness, or real-world false-positive rates.",
+    "The cue is deliberately narrow and does not detect arbitrary paraphrased contradictions.",
+    "A polarity flag means review required, not that a claim is medically false."
+  ]
+}

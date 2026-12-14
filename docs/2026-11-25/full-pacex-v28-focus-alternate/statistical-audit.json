@@ -1,0 +1,68 @@
+{
+  "artifact": "full-v28-focus-alternate-statistical-audit",
+  "status": "completed_offline_no_model_requests",
+  "source": "docs/2026-11-25/full-pacex-v28-focus-alternate/summary-complete.json",
+  "n_pairs": 50,
+  "bootstrap_resamples": 20000,
+  "metrics": {
+    "faithfulness": {
+      "mean": 0.002199999999999993,
+      "bootstrap_95_ci": [
+        -0.02080000000000001,
+        0.02919999999999999
+      ],
+      "wins": 11,
+      "ties": 23,
+      "losses": 16,
+      "exact_sign_test_p": 0.44206833839416504
+    },
+    "answer_relevance": {
+      "mean": 0.0174,
+      "bootstrap_95_ci": [
+        -0.0021999999999999954,
+        0.039799999999999995
+      ],
+      "wins": 13,
+      "ties": 25,
+      "losses": 12,
+      "exact_sign_test_p": 0.6900379657745361
+    },
+    "completeness": {
+      "mean": 0.029999999999999995,
+      "bootstrap_95_ci": [
+        -0.014800000000000004,
+        0.0782
+      ],
+      "wins": 14,
+      "ties": 22,
+      "losses": 14,
+      "exact_sign_test_p": 0.8505540192127228
+    },
+    "answer_correctness": {
+      "mean": 0.003999999999999992,
+      "bootstrap_95_ci": [
+        -0.028200000000000003,
+        0.036799999999999986
+      ],
+      "wins": 13,
+      "ties": 20,
+      "losses": 17,
+      "exact_sign_test_p": 0.584664711728692
+    },
+    "four_axis_mean": {
+      "mean": 0.013399999999999994,
+      "bootstrap_95_ci": [
+        -0.007200000000000004,
+        0.036199999999999996
+      ],
+      "wins": 24,
+      "ties": 4,
+      "losses": 22,
+      "exact_sign_test_p": 0.6587380770236564
+    }
+  },
+  "limitations": [
+    "Alternate Judge only; not formal GPT-5 gate.",
+    "Bootstrap resamples question pairs and does not model Judge uncertainty."
+  ]
+}

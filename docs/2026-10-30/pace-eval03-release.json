@@ -1,0 +1,75 @@
+{
+  "artifact": "pace_task_release",
+  "released_at": "2026-10-30T11:52:57.860579+08:00",
+  "task_id": "PACE-EVAL-03",
+  "status": "conditionally released; zero-external-request prerequisites first",
+  "review_verdict": "PACE-DATA-02 partially accepted, five findings remain",
+  "reviewer_role": "publish, inspect, reproduce locally and accept; executor implements and runs",
+  "files": {
+    "docs/2026-10-30/pace-data02-review.md": "143a64e7485a75ca8d4a86b022cfeea7308c5cb051e9730d850c6333d5209285",
+    "docs/2026-10-30/pace-data02-review-evidence.json": "afced5a7798a2f24f8216f1d37d1e46742d29558c578e7af1bc25cc95cf0a61a",
+    "docs/2026-10-30/pace-eval-03-task.md": "7b82646b809d7fb18c7b694e0633e9c317dfa20a072ceb999ec377fb52fd6b44",
+    "docs/2026-10-30/pace-eval03-release-parameters.json": "5bcd080f2c1815459d7803124e152f6e4a48adc059838faa2b058b08572bb4eb",
+    "docs/2026-10-30/pace-eval03-analysis-protocol.json": "d0b0726d3449472b884888654c3f1a48ed5fb0d68c9a4df340e78217f468e9bb"
+  },
+  "preflight": {
+    "dir": "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1",
+    "metadata_version": "pace-metadata-20261030-v3",
+    "external_model_request_cap": 0,
+    "embedding_request_cap": 0,
+    "required_findings": [
+      "D2A",
+      "D3A",
+      "D3B",
+      "D4A",
+      "D5"
+    ]
+  },
+  "conditional_batch": {
+    "batch_id": "pace-eval03-20261030-v1",
+    "question_ids": [
+      "PU-L4-001",
+      "PU-L1-011",
+      "PU-L2-029",
+      "PU-L3-026"
+    ],
+    "planned_units": 12,
+    "request_attempt_cap": 27,
+    "official_standard_cost_cap_usd": 3.0,
+    "currency": "USD",
+    "run_once": true,
+    "retry_cap": 0,
+    "release_parameters_path": "docs/2026-10-30/pace-eval03-release-parameters.json",
+    "binding_rule": "exact immutable fields plus mechanically bound fixed-directory v3 metadata; fresh acceptance after prerequisite closure",
+    "prerequisite_failure": "zero production sends; no production directory or ledger",
+    "first_anomaly": "stop and seal; unused allowance void; no replacement batch authorized"
+  },
+  "verification": {
+    "independent_regression": "714 passed in 47.02s",
+    "test_exit_code": 0,
+    "historical_and_delivery_hash_checks": 177,
+    "hash_failures": 0,
+    "offline_150_record_replay_byte_identical": true,
+    "release_plan_validation": {
+      "n_questions": 4,
+      "n_units": 12,
+      "n_safety_steps": 3,
+      "planned_requests": 27,
+      "formula": "repeats*len(arms)*(2*len(question_ids)+len(safety_question_ids))"
+    },
+    "frozen_inputs_count": 33,
+    "actual_source_text_files_frozen": 26,
+    "implementation_and_material_fingerprints_unchanged_by_reviewer": true,
+    "new_markdown_links_resolve": true
+  },
+  "external_model_requests_by_reviewer": 0,
+  "embedding_requests_by_reviewer": 0,
+  "production_acceptance_created": false,
+  "production_ledger_created": false,
+  "implementation_changes_by_reviewer": false,
+  "B_c_S": "not frozen",
+  "message_overhead_tokens": {
+    "value": 16,
+    "status": "estimate; not recalibrated"
+  }
+}

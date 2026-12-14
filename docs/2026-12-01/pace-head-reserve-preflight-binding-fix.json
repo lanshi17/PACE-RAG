@@ -1,0 +1,24 @@
+{
+  "artifact": "pace-head-reserve-preflight-binding-fix",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "changes": [
+    "New preflight bindings use rendered E labels and preserve original PACE index separately.",
+    "Preflight rejects mismatched rendered prompts, labels, original indices, anchors, sources and text hashes.",
+    "Context token budget is counted from the rendered generation evidence.",
+    "Historical preflight and judge ledgers remain unchanged."
+  ],
+  "validation": {
+    "local_related_tests": "56 passed",
+    "ruff": "passed",
+    "diff_check": "passed"
+  },
+  "source_sha256": {
+    "benchmark/pace_research/frontier_head_reserve_preflight.py": "57345bc73e98df793d316819e5c46a932353ef28d2a46c109effe4eea3227343",
+    "tests/test_frontier_head_reserve_preflight.py": "60e0e7def7a3af78cdc092b3cf0066db4a8a3c1e18fb8e301ea66b391c0f7b15"
+  },
+  "limitations": [
+    "This fixes new head-reserve preflights; historical frozen runs retain their original bindings.",
+    "No external Judge or model call was made."
+  ]
+}

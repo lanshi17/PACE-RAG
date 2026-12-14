@@ -1,0 +1,39 @@
+{
+  "artifact": "reme-plus-v47-paired-preflight",
+  "date": "2026-11-17",
+  "status": "preflight_passed_no_requests_sent",
+  "external_requests": 0,
+  "question_count": 50,
+  "protocol": {
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5",
+    "generation_prompt_versions": {
+      "PACE": "pace-reme-plus-facet-contract",
+      "ReMe": "pace-v2"
+    },
+    "generation_max_output_tokens": 512,
+    "judge_max_output_tokens": 512,
+    "safety_max_output_tokens": 256,
+    "request_interval_seconds": 5.0,
+    "promotion_rate_gate_minimum_seconds": 5.0,
+    "route": "https://linxi.chat/v1"
+  },
+  "request_plan": {
+    "max_requests": 206,
+    "generation_requests": 100,
+    "answer_judge_requests": 100,
+    "safety_judge_requests": 6,
+    "reserved_cost_usd_upper_bound": 4.452088
+  },
+  "materials": {
+    "comparison": "tmp/pace-reme-plus-pipeline-comparison-20261117-v47.json",
+    "path_input_mode": "repo-relative paths accepted and normalized before hashing"
+  },
+  "reliability_fix": {
+    "issue": "relative material paths previously failed during protocol serialization",
+    "behavior": "inputs are resolved before hashing; repo-relative paths remain stable in the frozen manifest",
+    "regression_test": "test_prepare_run_resolves_repo_relative_material_paths"
+  },
+  "budget_status": "frozen_only; execution remains deferred until conservative project headroom covers the reservation",
+  "superiority_claim": false
+}

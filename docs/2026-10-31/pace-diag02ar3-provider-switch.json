@@ -1,0 +1,53 @@
+{
+  "artifact": "dsh_provider_switch",
+  "task_id": "PACE-DIAG-02A-R3",
+  "authorized_by": "user: 授权；dsh换一个模型供应商",
+  "created_at": "2026-10-31T22:32:01.665799+08:00",
+  "session_id": "session-14fbf79f-1eb6-43c9-9231-14321ae9fc4f",
+  "from": {
+    "provider": "ark",
+    "model": "deepseek-v4.1-flash"
+  },
+  "to": {
+    "provider": "qwen",
+    "model": "deepseek-v4.1-flash-1017",
+    "api": "openai-responses",
+    "baseURL": "https://llm-jkbw4lmh2jpi2979.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+    "credential_reference": "QWEN_API_KEY"
+  },
+  "route_path": "/home/yangzs/.dsh/handoffs/pace-diag02ar2-20261031-160014/executor-qwen-route.patch.yml",
+  "route_sha256": "7b8c45327f94d8a6b2274a716a62b190ec144fdb5aa3a104b337221b4c1b125f",
+  "preflight": {
+    "frozen_inputs": {
+      "count": 878,
+      "missing_or_mismatched": []
+    },
+    "baseline_code_sha256": {
+      "count": 53,
+      "missing_or_mismatched": []
+    },
+    "baseline_auxiliary_sha256": {
+      "count": 3,
+      "missing_or_mismatched": []
+    }
+  },
+  "preserves_existing_mcp_bridge": true,
+  "pace_production_authorization": false,
+  "state": "verified; R3 execution and independent acceptance complete",
+  "attempt": "/home/yangzs/.dsh/handoffs/pace-diag02ar2-20261031-160014/attempt07-r3-qwen",
+  "prior_quota_failure_preserved": "/home/yangzs/.dsh/handoffs/pace-diag02ar2-20261031-160014/attempt06-r3",
+  "execution_process": {
+    "pid": 1380956,
+    "session_id": "session-14fbf79f-1eb6-43c9-9231-14321ae9fc4f",
+    "task_id": "PACE-DIAG-02A-R3",
+    "provider": "qwen",
+    "model": "deepseek-v4.1-flash-1017",
+    "started_at": "2026-10-31T22:33:15.753748+08:00",
+    "finished_at": "2026-10-31T22:49:08.994370+08:00",
+    "exit_code": 0,
+    "state": "exited"
+  },
+  "independent_review": "docs/2026-10-31/pace-diag02ar3-review.md",
+  "independent_review_evidence": "docs/2026-10-31/pace-diag02ar3-review-evidence.json",
+  "retains_old_ark_quota_failure": true
+}

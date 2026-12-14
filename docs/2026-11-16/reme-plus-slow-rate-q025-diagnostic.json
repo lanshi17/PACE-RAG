@@ -1,0 +1,173 @@
+{
+  "artifact": "reme-plus-slow-rate-q025-answer-diagnostic",
+  "status": "completed_full_pair_development_diagnostic",
+  "question_id": "PU-L2-025",
+  "generation_model": "gpt-4o-mini",
+  "judge_model": "gpt-4o-mini",
+  "route": "https://linxi.chat/v1",
+  "request_interval_seconds": 5.0,
+  "preflight_reserved_cost_usd_upper_bound": 0.013386,
+  "known_actual_cost_usd": 0.00601755,
+  "external_requests": 4,
+  "all_generations_completed": true,
+  "all_answer_judges_scored": true,
+  "paired_metrics": {
+    "claim_support": {
+      "PACE": {
+        "expressed_supported_rate": 1.0,
+        "n_must_have": 3,
+        "verdict_counts": {
+          "cannot_determine": 0,
+          "evidence_insufficient": 0,
+          "expressed_supported": 3,
+          "expressed_unsupported": 0,
+          "not_expressed": 0,
+          "wording_difference": 0
+        }
+      },
+      "ReMe": {
+        "expressed_supported_rate": 1.0,
+        "n_must_have": 3,
+        "verdict_counts": {
+          "cannot_determine": 0,
+          "evidence_insufficient": 0,
+          "expressed_supported": 3,
+          "expressed_unsupported": 0,
+          "not_expressed": 0,
+          "wording_difference": 0
+        }
+      }
+    },
+    "metrics": {
+      "answer_correctness": {
+        "mean_paired_difference_pace_minus_reme": 0.0,
+        "n_pairs": 1,
+        "pace_mean": 1.0,
+        "paired_bootstrap_95_percent_ci": [
+          0.0,
+          0.0
+        ],
+        "paired_losses": 0,
+        "paired_ties": 1,
+        "paired_wins": 0,
+        "reme_mean": 1.0,
+        "two_sided_exact_sign_test_p": 1.0
+      },
+      "answer_relevance": {
+        "mean_paired_difference_pace_minus_reme": 0.0,
+        "n_pairs": 1,
+        "pace_mean": 1.0,
+        "paired_bootstrap_95_percent_ci": [
+          0.0,
+          0.0
+        ],
+        "paired_losses": 0,
+        "paired_ties": 1,
+        "paired_wins": 0,
+        "reme_mean": 1.0,
+        "two_sided_exact_sign_test_p": 1.0
+      },
+      "completeness": {
+        "mean_paired_difference_pace_minus_reme": 0.0,
+        "n_pairs": 1,
+        "pace_mean": 1.0,
+        "paired_bootstrap_95_percent_ci": [
+          0.0,
+          0.0
+        ],
+        "paired_losses": 0,
+        "paired_ties": 1,
+        "paired_wins": 0,
+        "reme_mean": 1.0,
+        "two_sided_exact_sign_test_p": 1.0
+      },
+      "faithfulness": {
+        "mean_paired_difference_pace_minus_reme": 0.0,
+        "n_pairs": 1,
+        "pace_mean": 1.0,
+        "paired_bootstrap_95_percent_ci": [
+          0.0,
+          0.0
+        ],
+        "paired_losses": 0,
+        "paired_ties": 1,
+        "paired_wins": 0,
+        "reme_mean": 1.0,
+        "two_sided_exact_sign_test_p": 1.0
+      },
+      "four_axis_mean": {
+        "mean_paired_difference_pace_minus_reme": 0.0,
+        "n_pairs": 1,
+        "pace_mean": 1.0,
+        "paired_bootstrap_95_percent_ci": [
+          0.0,
+          0.0
+        ],
+        "paired_losses": 0,
+        "paired_ties": 1,
+        "paired_wins": 0,
+        "reme_mean": 1.0,
+        "two_sided_exact_sign_test_p": 1.0
+      }
+    },
+    "n_complete_paired_questions": 1,
+    "n_questions_expected": 1,
+    "n_questions_scored_paired": 1
+  },
+  "promotion_gate": {
+    "artifact": "reme-plus-promotion-gate",
+    "status": "promotion_rejected",
+    "candidate_label": "ReMe+",
+    "baseline_label": "ReMe",
+    "requirements": {
+      "expected_questions": 1,
+      "all_questions_scored": true,
+      "all_four_axes_non_regressing": true,
+      "composite_bootstrap_ci_lower_gt_zero": true,
+      "composite_sign_test_p_le_0_05": true,
+      "safety_violations_not_increased": true
+    },
+    "reasons": [
+      "evaluation_scope='development_diagnostic'",
+      "composite_mean_not_positive",
+      "composite_ci_includes_zero",
+      "composite_sign_test_not_significant"
+    ],
+    "question_count": 1,
+    "paired_questions_scored": 1,
+    "axis_metrics": {
+      "faithfulness": {
+        "mean_difference": 0.0,
+        "ci_lower": 0.0
+      },
+      "answer_relevance": {
+        "mean_difference": 0.0,
+        "ci_lower": 0.0
+      },
+      "completeness": {
+        "mean_difference": 0.0,
+        "ci_lower": 0.0
+      },
+      "answer_correctness": {
+        "mean_difference": 0.0,
+        "ci_lower": 0.0
+      }
+    },
+    "four_axis_mean": {
+      "mean_difference": 0.0,
+      "ci_lower": 0.0,
+      "sign_test_p": 1.0
+    },
+    "safety": {
+      "candidate_violations": 0,
+      "baseline_violations": 0
+    },
+    "source_run_status": "completed"
+  },
+  "limitations": [
+    "One development question only; no generalization or superiority claim.",
+    "Both arms used gpt-4o-mini and the Judge used gpt-4o-mini, so this is not comparable to historical gpt-5 Judge batches.",
+    "Five-second request start interval was used to reduce relay pressure."
+  ],
+  "superiority_claim": false
+}

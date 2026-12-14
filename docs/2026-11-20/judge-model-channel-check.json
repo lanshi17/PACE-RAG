@@ -1,0 +1,19 @@
+{
+  "artifact": "judge-model-channel-check",
+  "checked_at_local": "2026-11-20T13:06:26+08:00",
+  "route": "https://linxi.chat/v1",
+  "request_type": "GET /models",
+  "external_requests_for_scoring": 0,
+  "visible_models": {
+    "gpt-5": true,
+    "gpt-5-mini": false,
+    "gpt-4o-mini": true,
+    "gpt-4.1-mini": true
+  },
+  "limitations": [
+    "Model visibility does not establish capacity or successful completion.",
+    "Historical GPT-5 Judge results are not mixed with alternate-model results.",
+    "No credentials or response payloads are stored."
+  ],
+  "decision": "no_new_scoring_started_after_check"
+}

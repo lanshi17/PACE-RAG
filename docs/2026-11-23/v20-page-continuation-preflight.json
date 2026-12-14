@@ -1,0 +1,68 @@
+{
+  "artifact": "pace-v20-page-continuation-preflight",
+  "status": "preflight_passed_no_requests_sent",
+  "source_failure": {
+    "question_id": "PU-L1-008",
+    "finding": "The selected page 842 anchor ended mid-sentence after 'may be'; the next page contained the predicate that HC alone or HC+FL is the most accurate gestational-age predictor and the high-quality early-scan no-redating rule.",
+    "prior_answer_drift": "v19 changed the source's 'after 14 weeks' to 'at or after 14 weeks'."
+  },
+  "source_binding": {
+    "source_id": "ISUOG-midtrimester-2022",
+    "pdf_path": "benchmark/data/raw/ISUOG-Practice-Guidelines-routine-mid-trimester-fetal-ultrasound.pdf",
+    "source_pdf_sha256": "182ace79c14ca6168e3776db551093ff134c273f9d056d97c601bd78c4eed97b",
+    "previous_anchor_id": 264,
+    "previous_page": 3,
+    "previous_db_text_sha256": "7fa9986b75ec91735ee49fe4f1b97a455d4a85eec0451c900fa3c81317fecf3e",
+    "continuation_anchor_id": 265,
+    "continuation_page": 4,
+    "continuation_db_text_sha256": "babb17a04782ab79df4c65766bb388b06a37619683e0b0835be2bd63c1f63a89",
+    "continuation_start": 173,
+    "continuation_end": 420,
+    "continuation_text_sha256": "1fc65170168a1a1084829bc574a2585539757db159a13559122a6a571c32e061"
+  },
+  "intervention": {
+    "page_continuation_bridge": "append the verified 247-character next-page sentence continuation to both arms only when the question is about dating and each arm contains the same pinned truncated anchor",
+    "prompt_version": "pace-v20-strict-gestational-boundary",
+    "paired_evidence": true,
+    "question_count": 1,
+    "request_interval_seconds": 600
+  },
+  "preflight": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261123-v20-page-bridge-preflight-r3",
+    "max_requests": 4,
+    "reserved_cost_usd_upper_bound": 0.271137,
+    "cost_cap_usd": 1.2,
+    "full_project_cap_usd": 100,
+    "frozen_run_validation": "passed_with_adjacent_order_verified",
+    "external_requests_sent_by_preflight": 0
+  },
+  "validation": {
+    "targeted_tests_passed": 92,
+    "git_diff_check": "passed",
+    "scope": "source-binding, pair-symmetry, prompt registration, runner, layout correction, and qualifier audit"
+  },
+  "limitations": [
+    "One development question only; no superiority or safety conclusion.",
+    "Alternate gpt-5.6-sol generator/Judge is not the formal GPT-5 protocol.",
+    "The source continuation is a development-time evidence repair; retrieval candidate ranks are unchanged."
+  ],
+  "full_50_preflight": {
+    "status": "preflight_passed_no_requests_sent",
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261123-v20-formal-preflight",
+    "frozen_run_validation": "passed",
+    "question_count": 50,
+    "generation_prompt_versions": {
+      "PACE": "pace-v20-strict-gestational-boundary",
+      "ReMe": "pace-v2"
+    },
+    "request_interval_seconds": 600,
+    "max_requests": 206,
+    "reserved_cost_usd_upper_bound": 13.720269,
+    "project_cost_cap_usd": 100,
+    "layout_table_split_columns": true,
+    "page_continuation_targets": [
+      "PU-L1-008"
+    ],
+    "external_requests_sent": 0
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "artifact": "pace-local-validation-run",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "commands": [
+    {
+      "command": "uv run pytest -q tests/test_current_experiment_audit.py tests/test_current_goal_binding.py tests/test_goal_audit_evidence_hashes.py tests/test_current_state_references.py tests/test_rebuild_current_experiment.py tests/test_eval05_current_source_manifest.py tests/test_eval05_supplement.py",
+      "returncode": 0,
+      "stdout_sha256": "a82a0b51cd86fa0131904e08c34ef556963104f0e3677f688117e093ebf2d3fe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "duration_seconds": 0.868833
+    },
+    {
+      "command": "uv run ruff check benchmark/pace_research/current_experiment_audit.py benchmark/pace_research/rebuild_current_experiment.py tests/test_current_experiment_audit.py tests/test_rebuild_current_experiment.py tests/test_goal_audit_evidence_hashes.py",
+      "returncode": 0,
+      "stdout_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "duration_seconds": 0.045674
+    },
+    {
+      "command": "uv run python -m compileall -q benchmark/pace_research/current_experiment_audit.py benchmark/pace_research/rebuild_current_experiment.py reme_pace_adapter prenatal_rag",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "duration_seconds": 0.063548
+    }
+  ],
+  "command_count": 3,
+  "completed_count": 3,
+  "duration_seconds": 0.978258,
+  "policy": "Only approved local uv run commands are executed; no network/model client is invoked."
+}

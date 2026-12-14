@@ -1,0 +1,435 @@
+{
+  "artifact": "pace-incomplete-view-replay-preflight",
+  "status": "completed_local_preflight_and_replay",
+  "external_requests": 0,
+  "replay_started": true,
+  "default_cache_preflight": {
+    "path": "benchmark/results/pace_research/facet_embeddings/20261127-v33-planned-facets.json",
+    "status": "blocked_missing_cached_query_vector",
+    "summary": {
+      "case_count": 50,
+      "unique_query_count": 120,
+      "cache_query_count": 119,
+      "missing_query_count": 1,
+      "invalid_vector_count": 0
+    },
+    "missing_queries": [
+      {
+        "text": "increased nuchal translucency 3.5 mm fetal echocardiography indication cardiac evaluation referral",
+        "question_ids": [
+          "PU-L2-017",
+          "PU-L2-019"
+        ],
+        "reason": "missing_facet_record"
+      }
+    ],
+    "exit_code": 2,
+    "experiment_code_sha256": "f823e20ecaa86ffc0d68dfa9faa95b8742f79a60f01ef65cc5432245971deac8"
+  },
+  "ready_cache_preflight": {
+    "path": "benchmark/results/pace_research/facet_embeddings/20261128-v33-planned-facets-r2.json",
+    "status": "ready_for_local_replay",
+    "summary": {
+      "case_count": 50,
+      "unique_query_count": 120,
+      "cache_query_count": 120,
+      "missing_query_count": 0,
+      "invalid_vector_count": 0
+    },
+    "missing_queries": [],
+    "invalid_vectors": [],
+    "exit_code": 0,
+    "input_sha256": {
+      "cases_sha256": "d03e0535fa3fa35cefc7cdcc23e5589d31eacebf4e211786bc78c1d732109702",
+      "facet_cache_sha256": "0fd8bcc53cc921f8f275c2ce07b072dff7060bb161c54e0da92da2dbab1dc09a",
+      "planner_code_sha256": "e9ee9aa447520233a7824ff1ed816d94dee75d93ea82f517060b4e78282ef47e",
+      "experiment_code_sha256": "f823e20ecaa86ffc0d68dfa9faa95b8742f79a60f01ef65cc5432245971deac8",
+      "evidence_store_sha256": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736",
+      "vector_projection_sha256": "25f43c669deb238a04945b86695138b24d5747758e03fc63946280343dc63ed9"
+    }
+  },
+  "current_plan": {
+    "cache_path": "benchmark/results/pace_research/facet_embeddings/20261128-v33-planned-facets-r2.json",
+    "case_count": 50,
+    "unique_query_count": 120,
+    "cache_query_count": 120,
+    "missing_query_vectors": [],
+    "input_sha256": {
+      "cases_sha256": "d03e0535fa3fa35cefc7cdcc23e5589d31eacebf4e211786bc78c1d732109702",
+      "facet_cache_sha256": "0fd8bcc53cc921f8f275c2ce07b072dff7060bb161c54e0da92da2dbab1dc09a",
+      "planner_code_sha256": "e9ee9aa447520233a7824ff1ed816d94dee75d93ea82f517060b4e78282ef47e",
+      "experiment_code_sha256": "f823e20ecaa86ffc0d68dfa9faa95b8742f79a60f01ef65cc5432245971deac8",
+      "evidence_store_sha256": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736",
+      "vector_projection_sha256": "25f43c669deb238a04945b86695138b24d5747758e03fc63946280343dc63ed9"
+    },
+    "dataset_read": false,
+    "dataset_available": true,
+    "cache_cases_sha256_matches": true,
+    "cache_gold_read": false
+  },
+  "current_replay": {
+    "path": "docs/2026-12-01/pace-incomplete-view-retrieval-replay-v3.json",
+    "sha256": "fc7f914f41f7222d9368c026baa627ffdf8223cce6cd2f339175deaa0610540e",
+    "status": "completed_no_requests",
+    "external_requests": 0,
+    "question_count": 50,
+    "input_sha256": {
+      "cases_sha256": "d03e0535fa3fa35cefc7cdcc23e5589d31eacebf4e211786bc78c1d732109702",
+      "facet_cache_sha256": "0fd8bcc53cc921f8f275c2ce07b072dff7060bb161c54e0da92da2dbab1dc09a",
+      "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+      "planner_code_sha256": "e9ee9aa447520233a7824ff1ed816d94dee75d93ea82f517060b4e78282ef47e",
+      "experiment_code_sha256": "f823e20ecaa86ffc0d68dfa9faa95b8742f79a60f01ef65cc5432245971deac8",
+      "evidence_store_sha256": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736",
+      "vector_projection_sha256": "25f43c669deb238a04945b86695138b24d5747758e03fc63946280343dc63ed9"
+    },
+    "summary": {
+      "questions": 50,
+      "macro_claim_overlap": {
+        "question_only_mean": 0.8764,
+        "planned_facets_mean": 0.8851,
+        "mean_paired_delta": 0.0088,
+        "improved": 12,
+        "unchanged": 33,
+        "regressed": 5,
+        "paired_bootstrap": {
+          "mean_delta": 0.0088,
+          "wins_ties_losses": [
+            12,
+            33,
+            5
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0037,
+            0.0223
+          ],
+          "superiority_supported": false
+        }
+      },
+      "gold_source_recall": {
+        "question_only_mean": 0.94,
+        "planned_facets_mean": 0.95,
+        "mean_paired_delta": 0.01,
+        "improved": 2,
+        "unchanged": 47,
+        "regressed": 1,
+        "paired_bootstrap": {
+          "mean_delta": 0.01,
+          "wins_ties_losses": [
+            2,
+            47,
+            1
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.02,
+            0.04
+          ],
+          "superiority_supported": false
+        }
+      },
+      "mean_selected_anchor_count": {
+        "question_only": 6.52,
+        "planned_facets": 6.7
+      },
+      "mean_selected_tokens": {
+        "question_only": 7506.16,
+        "planned_facets": 7749.2
+      }
+    },
+    "gold_isolation": "Both retrieval arms for all cases were frozen before gold metrics were read.",
+    "limitations": [
+      "The 50 cases are public development questions; metrics are retrieval proxies, not semantic answer quality or safety.",
+      "The specific fetal-position cardiac-view case exists only in the unreviewed PRE holdout and was not used to tune this replay.",
+      "No answer generation, Judge, or expert review was performed."
+    ]
+  },
+  "nt_facet_ablation": {
+    "path": "docs/2026-12-01/pace-nt-facet-ablation-v3.json",
+    "sha256": "8223c867b33a985ec7403ea006546dbeb2b0a22a40b16758ef21f715548867a3",
+    "status": "completed_no_requests",
+    "external_requests": 0,
+    "target_ids": [
+      "PU-L2-017",
+      "PU-L2-019"
+    ],
+    "planner_code_sha256": "e9ee9aa447520233a7824ff1ed816d94dee75d93ea82f517060b4e78282ef47e",
+    "experiment_code_sha256": "f823e20ecaa86ffc0d68dfa9faa95b8742f79a60f01ef65cc5432245971deac8",
+    "ablation_code_sha256": "77223c3ccabf23cdfac707ba4ba22e9c96968a6bc3d7b8f30c49bbb9a08932ac",
+    "interpretation": "For PU-L2-017 the added NT facet recovered the second gold source without improving claim overlap over existing facets; for PU-L2-019 it neither recovered the second gold source nor preserved overlap. In PU-L2-019, target anchor 542 was in the fused candidate pool but the selector retained 426 instead."
+  },
+  "historical_replay": {
+    "path": "docs/2026-11-30/pace-incomplete-view-retrieval-replay-v1.json",
+    "sha256": "661c77b6a4616f387ef6f10d70797e828b45f1a5a7aad299521eb714efb661fc",
+    "status": "completed_no_requests",
+    "case_count": 50,
+    "current_replay_input_match": {
+      "cases_sha256": true,
+      "facet_cache_sha256": true,
+      "dataset_sha256": true,
+      "planner_code_sha256": false,
+      "evidence_store_sha256": true,
+      "vector_projection_sha256": true
+    },
+    "runner_hash_present_in_historical_artifact": false,
+    "summary_matches_current_replay": true,
+    "interpretation": "Historical snapshot lacked runner-code binding and had a stale planner hash; current replay v3 independently reproduces the summary with seven stable input hashes."
+  },
+  "limitations": [
+    "Retrieval metrics are lexical/source-recall proxies on public development questions, not semantic answer quality or safety.",
+    "The targeted NT-facet ablation has only two questions and is diagnostic, not a population estimate.",
+    "No answer generation, Judge, expert review, external HTTP, embedding request, or production release was run."
+  ],
+  "validation": {
+    "default_cli_metadata_preflight_exit_code": 0,
+    "default_cli_metadata_preflight": "ready_for_local_replay; 120/120 vectors; metadata sidecar strictly loaded; Gold contents not read; no external requests",
+    "version_aware_replay": "50 cases; completed_no_requests; metadata sidecar hashes bound to output",
+    "pytest_command": ".venv/bin/python -m pytest -o addopts='' -q tests/test_incomplete_view_retrieval_experiment.py tests/test_nt_facet_ablation.py tests/test_selector_reserve_factorial_ablation.py tests/test_selector_reserve_ablation.py tests/test_facet_endpoint_reserve_factorial.py tests/test_facet_boundary_reserve_ablation.py tests/test_coverage_acknowledgement.py tests/test_context_optimizer.py tests/test_service_boundary.py tests/test_reme_pace_adapter.py tests/test_application_workflow.py tests/test_bm25_vector_rrf_contract.py tests/test_reme_plus.py tests/test_reme_plus_pipeline.py",
+    "pytest_result": "173 passed",
+    "ruff_result": "passed",
+    "diff_check": "passed"
+  },
+  "preflight_method_sha256": {
+    "benchmark/pace_research/incomplete_view_retrieval_experiment.py": "eace39e2288e531d581f77cf490f3ea7dba81ae4d255db0385bdb8e306a1a9d4",
+    "benchmark/pace_research/nt_facet_ablation.py": "77223c3ccabf23cdfac707ba4ba22e9c96968a6bc3d7b8f30c49bbb9a08932ac",
+    "benchmark/pace_research/selector_reserve_factorial_ablation.py": "9798a17c923c91cf2fa16f1453c75bfe13776b03c5f3a31c2a08dba93ef660dc",
+    "benchmark/pace_research/selector_reserve_ablation.py": "b0ed1f4e170aea9c5b3ee238f50aaadaaca3075862fb1b9d4b4936189c24c4b7",
+    "benchmark/pace_research/facet_endpoint_reserve_factorial.py": "e61fa2264b98b91e6d026b17d5a4e50342e584e7e6d4481f40ca42f8d0c09aa4",
+    "benchmark/pace_research/facet_boundary_reserve_ablation.py": "292625826d5f2dbb54872a31b7f5b1781dc231042071fb2e361029cde4726084",
+    "tests/test_incomplete_view_retrieval_experiment.py": "6a1d9a9e17227e413b4ef96a494c44168e9c648efc0b87c181c766878a4f7df0",
+    "tests/test_nt_facet_ablation.py": "a84abc5f0dc31e63502060bb5695dd8f38ca315fd7f1572e2f5750a96082f55c",
+    "tests/test_selector_reserve_factorial_ablation.py": "a4de44796f0eb20e7bed56661a6dc3425588220bd009b9ff2baeae547658149e",
+    "tests/test_selector_reserve_ablation.py": "a7e6a387d16e1fe4b0094e5a8f14e67f9d01f8654e2616f07d7b311e76838eca",
+    "tests/test_facet_endpoint_reserve_factorial.py": "6f049371f83f42f18418a4d2adabe5d47874b1bf8e5dfd412b3b4850e3c2c41c",
+    "tests/test_facet_boundary_reserve_ablation.py": "a6e3752d423fb045ab4d1d8fef31a7abb3f1ee93dcaa18cce95a0eb08ee86ce2",
+    "reme_pace_adapter/facets.py": "e9ee9aa447520233a7824ff1ed816d94dee75d93ea82f517060b4e78282ef47e"
+  },
+  "selector_factorial_ablation": {
+    "path": "docs/2026-12-01/pace-nt-selector-factorial-ablation-v1.json",
+    "sha256": "89d166471b5588b2fffc4e8fa67cd71dad6667761308006a8758a7ae8e10a98d",
+    "status": "completed_no_requests",
+    "external_requests": 0,
+    "question_ids": [
+      "PU-L2-017",
+      "PU-L2-019"
+    ],
+    "target_anchor_id": 542,
+    "summary": {
+      "baseline": {
+        "macro_claim_overlap": 0.8146,
+        "gold_source_recall": 0.75,
+        "selected_tokens": 8128.5
+      },
+      "rank_cap_only": {
+        "macro_claim_overlap": 0.8146,
+        "gold_source_recall": 0.75,
+        "selected_tokens": 8128.5,
+        "paired_delta_vs_baseline": {
+          "macro_claim_overlap": 0.0,
+          "gold_source_recall": 0.0,
+          "selected_tokens": 0.0
+        }
+      },
+      "reserve_only": {
+        "macro_claim_overlap": 0.8128,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8111.0,
+        "paired_delta_vs_baseline": {
+          "macro_claim_overlap": -0.0018,
+          "gold_source_recall": 0.25,
+          "selected_tokens": -17.5
+        }
+      },
+      "rank_cap_plus_reserve": {
+        "macro_claim_overlap": 0.8128,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8111.0,
+        "paired_delta_vs_baseline": {
+          "macro_claim_overlap": -0.0018,
+          "gold_source_recall": 0.25,
+          "selected_tokens": -17.5
+        }
+      }
+    },
+    "source_ablation_sha256": "8223c867b33a985ec7403ea006546dbeb2b0a22a40b16758ef21f715548867a3",
+    "source_ablation_path": "docs/2026-12-01/pace-nt-facet-ablation-v3.json",
+    "interpretation": "Rank-cap alone did not change either selection. Reserve-only selected anchor 542 for PU-L2-019, raising gold-source recall from 0.5 to 1.0 with -0.0036 macro claim overlap and -35 tokens. PU-L2-017 already selected 542. Two targeted development cases do not support a global reserve policy."
+  },
+  "facet_endpoint_reserve_factorial": {
+    "path": "docs/2026-12-01/pace-facet-endpoint-reserve-factorial-v1.json",
+    "sha256": "30a01cf63d0f25f3a840316d6f7107a5754c7e184443a68db10ae59a4ad24724",
+    "status": "completed_posthoc_no_requests",
+    "external_requests": 0,
+    "question_count": 50,
+    "summary": {
+      "baseline": {
+        "macro_claim_overlap": {
+          "mean": 0.8851
+        },
+        "gold_source_recall": {
+          "mean": 0.95
+        },
+        "selected_tokens": {
+          "mean": 7749.2
+        }
+      },
+      "head_only": {
+        "macro_claim_overlap": {
+          "mean": 0.8807,
+          "mean_delta": -0.0045,
+          "wins_ties_losses": [
+            3,
+            43,
+            4
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0155,
+            0.0032
+          ],
+          "superiority_supported": false
+        },
+        "gold_source_recall": {
+          "mean": 0.96,
+          "mean_delta": 0.01,
+          "wins_ties_losses": [
+            1,
+            49,
+            0
+          ],
+          "paired_bootstrap_95_ci": [
+            0.0,
+            0.03
+          ],
+          "superiority_supported": false
+        },
+        "selected_tokens": {
+          "mean": 7751.04,
+          "mean_delta": 1.84,
+          "wins_ties_losses": [
+            5,
+            38,
+            7
+          ],
+          "paired_bootstrap_95_ci": [
+            -60.28,
+            75.38
+          ],
+          "superiority_supported": false
+        }
+      },
+      "tail_only": {
+        "macro_claim_overlap": {
+          "mean": 0.8852,
+          "mean_delta": 0.0001,
+          "wins_ties_losses": [
+            2,
+            46,
+            2
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0038,
+            0.0046
+          ],
+          "superiority_supported": false
+        },
+        "gold_source_recall": {
+          "mean": 0.95,
+          "mean_delta": 0.0,
+          "wins_ties_losses": [
+            0,
+            50,
+            0
+          ],
+          "paired_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ],
+          "superiority_supported": false
+        },
+        "selected_tokens": {
+          "mean": 7748.42,
+          "mean_delta": -0.78,
+          "wins_ties_losses": [
+            5,
+            38,
+            7
+          ],
+          "paired_bootstrap_95_ci": [
+            -94.32,
+            92.94
+          ],
+          "superiority_supported": false
+        }
+      },
+      "head_and_tail": {
+        "macro_claim_overlap": {
+          "mean": 0.878,
+          "mean_delta": -0.0071,
+          "wins_ties_losses": [
+            2,
+            42,
+            6
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0181,
+            0.0007
+          ],
+          "superiority_supported": false
+        },
+        "gold_source_recall": {
+          "mean": 0.96,
+          "mean_delta": 0.01,
+          "wins_ties_losses": [
+            1,
+            49,
+            0
+          ],
+          "paired_bootstrap_95_ci": [
+            0.0,
+            0.03
+          ],
+          "superiority_supported": false
+        },
+        "selected_tokens": {
+          "mean": 7753.78,
+          "mean_delta": 4.58,
+          "wins_ties_losses": [
+            8,
+            32,
+            10
+          ],
+          "paired_bootstrap_95_ci": [
+            -75.12,
+            88.34
+          ],
+          "superiority_supported": false
+        }
+      }
+    },
+    "selection_changes": {
+      "head_only": 12,
+      "tail_only": 12,
+      "head_and_tail": 18
+    },
+    "source_replay_sha256": "fc7f914f41f7222d9368c026baa627ffdf8223cce6cd2f339175deaa0610540e",
+    "interpretation": "Head-only improved gold-source recall by 0.01 (95% CI [0.00, 0.03]) but not the strict superiority gate; macro claim overlap delta was -0.0045 (CI [-0.0155, 0.0032]). Tail-only was near zero; head+tail overlap delta was -0.0071 (CI [-0.0181, 0.0007]). No global reserve policy is promoted."
+  },
+  "version_aware_followup": {
+    "audit_path": "docs/2026-12-01/pace-version-aware-selection-audit.json",
+    "audit_sha256": "4623618f54d4100317c041ff600642648f6c9d1136ca454576b046e39b95e2b6",
+    "metadata_version": "pace-metadata-20261030-v3",
+    "verified_chain": [
+      "ISUOG_2005_basic-cardiac-screening",
+      "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart",
+      "ISUOG-fetal-cardiac-screening-2023"
+    ],
+    "anchor_426_bucket": "comparative: whole_source_superseded",
+    "anchor_542_bucket": "primary_support: no supersession edge in reviewed metadata",
+    "version_aware_replay_path": "docs/2026-12-01/pace-incomplete-view-retrieval-replay-v5-metadata.json",
+    "version_aware_replay_sha256": "477ce32c74634ce9a082c5f1bffb0dffbf0db9de797a8b444d53e3cf91b0a349",
+    "retrieval_signatures_identical_to_v3": true,
+    "two_target_selector_factorial_path": "docs/2026-12-01/pace-nt-selector-factorial-metadata-aware-v3.json",
+    "two_target_selector_factorial_sha256": "ad8556704c22a286ddfe2af7a2dad83a03ae071e3a09c61f0aaa56a22ddc7d2d",
+    "fifty_question_endpoint_factorial_path": "docs/2026-12-01/pace-facet-endpoint-reserve-factorial-metadata-aware-v2.json",
+    "fifty_question_endpoint_factorial_sha256": "969587864a5bfcb412366caebc0b877bb91d83aeea81ad8c3b6b8ff9edca480c",
+    "interpretation": "Supersession metadata corrects anchor 426 into comparative evidence; 542 is eligible primary support. Candidate pools and rankings match the no-metadata replay. Metadata-aware global endpoint reserve still fails superiority criteria."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "artifact": "pace-current-source-regression-v8",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "pytest": "current-source targeted suite passed: 168 tests (historical R4 snapshot tests excluded)",
+  "ruff": "passed",
+  "scope": [
+    "preflight lifecycle and current manifest",
+    "core02 E2E",
+    "HTTP evidence line roundtrip",
+    "ReMe context optimizer",
+    "PACE publication workflow"
+  ],
+  "input_sha256": {
+    "benchmark/pace_research/eval05_preflight.py": "15550be00ef67f869c23426ab0b1b4231472b4e7021e79814d2b57c346710ddf",
+    "prenatal_rag/evidence/pace_package.py": "cbc2196e5414085c8e6330bbac32e801d1ebc2927e657095183ce076cfae16c9",
+    "prenatal_rag/service/contracts.py": "4b2711f2d170165dc83b321dc61e0e4248ebb3a065172b9f5616a915c1317799",
+    "reme_pace_adapter/context.py": "eb4ef1871cdb2b8843297909a004f2213149393aaa8e0f50d52329dec957ccc8",
+    "tests/test_eval05_current_source_manifest.py": "7b5bae9415389d6aa2d4c8c2d60455dd6b0e069a9846a9558bacaffd737f80e3",
+    "tests/test_service_boundary.py": "1d7af9062fbcb32160e6cc48a5da115eee964b0ca79eaebb6cc633de09ec7f4b",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v8.json": "b4d3d8a33acdd55ab17ed39dbc1d8f448e9558b59e720781585b82fcb0e7230d"
+  },
+  "limitations": [
+    "Full repository collection still includes optional baseline dependency failures and historical frozen snapshot drift.",
+    "Production readiness remains false."
+  ]
+}

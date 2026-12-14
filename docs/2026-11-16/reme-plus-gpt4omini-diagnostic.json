@@ -1,0 +1,29 @@
+{
+  "artifact": "reme-plus-gpt4omini-diagnostic-20261116",
+  "status": "closed_incomplete_pair",
+  "evaluation_scope": "development_diagnostic",
+  "question_ids": [
+    "PU-L3-026"
+  ],
+  "question_count": 1,
+  "generation_model": "gpt-4o-mini",
+  "judge_model": "gpt-5",
+  "prompt_versions": {
+    "PACE": "pace-reme-plus-facet-contract",
+    "ReMe": "pace-v2"
+  },
+  "generation_requests": 2,
+  "generation_answers_available": 0,
+  "answer_judge_requests": 0,
+  "answer_judges_scored": false,
+  "external_requests": 2,
+  "known_actual_cost_usd": 0.00287655,
+  "unknown_cost_entries": 0,
+  "finish_reason": "max_output_tokens",
+  "generation_max_output_tokens": 200,
+  "judge_max_output_tokens": 200,
+  "retry": false,
+  "sealed_run_dir": "tmp/reme-plus-paired-gpt4omini-20261116",
+  "protocol_sha256": "575165eac68db74682a7452e01faa66777757d3c33d9d468846d5becf1632d3e",
+  "interpretation": "Both generation responses were truncated at the deliberately tiny preflight cap; no answer-level quality score exists and this batch is excluded from superiority claims."
+}

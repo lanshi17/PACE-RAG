@@ -1,0 +1,53 @@
+{
+  "artifact": "pace-iteration-status-v193",
+  "date": "2026-11-27",
+  "goal_status": "active",
+  "service_candidate_depth_sweep": {
+    "artifact": "docs/2026-11-27/pace-service-candidate-depth-sweep.json",
+    "depths": [
+      8,
+      16,
+      32
+    ],
+    "top8": {
+      "macro_claim_overlap": 0.8736,
+      "source_recall": 0.94
+    },
+    "top16": {
+      "macro_claim_overlap": 0.875,
+      "source_recall": 0.95,
+      "delta_vs_top8": 0.0013,
+      "ci95": [
+        -0.0094,
+        0.0122
+      ],
+      "superiority_supported": false
+    },
+    "top32": {
+      "macro_claim_overlap": 0.8593,
+      "source_recall": 0.94,
+      "delta_vs_top8": -0.0143,
+      "ci95": [
+        -0.035,
+        0.0042
+      ],
+      "superiority_supported": false
+    },
+    "external_requests": 0,
+    "gold_isolation": true,
+    "facet_expansion": false
+  },
+  "active_gpt6_luna": {
+    "pid": 3248740,
+    "status": "running",
+    "results_rows": 17,
+    "valid_complete_pairs": 4,
+    "contract_errors": 6,
+    "formal_replacement_allowed": false,
+    "scored_rows": 11
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "No complete online facet end-to-end answer and safety evaluation; service depth differences are proxy-only."
+  }
+}

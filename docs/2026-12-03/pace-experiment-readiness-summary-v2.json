@@ -1,0 +1,142 @@
+{
+  "artifact": "pace-experiment-readiness-summary-v1",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "ready_for_execution": false,
+  "ready_for_promotion": false,
+  "blockers": [
+    "independent_candidate_not_ready",
+    "execution_gate_blocked"
+  ],
+  "blocker_details": {
+    "candidate_preflight_errors": [
+      "split_not_independent:0",
+      "split_not_independent:1",
+      "split_not_independent:2",
+      "split_not_independent:3",
+      "split_not_independent:4",
+      "split_not_independent:5",
+      "split_not_independent:6",
+      "split_not_independent:7",
+      "split_not_independent:8",
+      "split_not_independent:9",
+      "split_not_independent:10",
+      "split_not_independent:11",
+      "split_not_independent:12",
+      "split_not_independent:13",
+      "split_not_independent:14",
+      "split_not_independent:15",
+      "split_not_independent:16",
+      "split_not_independent:17",
+      "split_not_independent:18",
+      "split_not_independent:19",
+      "split_not_independent:20",
+      "split_not_independent:21",
+      "split_not_independent:22",
+      "split_not_independent:23",
+      "split_not_independent:24",
+      "split_not_independent:25",
+      "split_not_independent:26",
+      "split_not_independent:27",
+      "split_not_independent:28",
+      "split_not_independent:29",
+      "split_not_independent:30",
+      "split_not_independent:31",
+      "split_not_independent:32",
+      "split_not_independent:33",
+      "split_not_independent:34",
+      "split_not_independent:35",
+      "split_not_independent:36",
+      "split_not_independent:37",
+      "split_not_independent:38",
+      "split_not_independent:39",
+      "split_not_independent:40",
+      "split_not_independent:41",
+      "split_not_independent:42",
+      "split_not_independent:43",
+      "split_not_independent:44",
+      "split_not_independent:45",
+      "split_not_independent:46",
+      "split_not_independent:47",
+      "split_not_independent:48",
+      "split_not_independent:49",
+      "candidate_path_reused",
+      "question_ids_reused"
+    ],
+    "candidate_preflight_error_counts": {
+      "candidate_path_reused": 1,
+      "question_ids_reused": 1,
+      "split_not_independent": 50
+    },
+    "execution_gate_reasons": [
+      "execution_not_ready",
+      "execution_not_authorized",
+      "registration_not_preregistered",
+      "data_not_independent_holdout"
+    ],
+    "mutation_audit_errors": []
+  },
+  "next_action": "Freeze an independent question set, bind its candidate preflight, authorize semantic and safety rubrics, then re-run the execution gate.",
+  "required_inputs": [
+    {
+      "id": "independent_question_set",
+      "required_when": true,
+      "requirements": [
+        "at least 50 questions",
+        "split=independent_holdout",
+        "no historical question ID reuse",
+        "no normalized/NFKC question text reuse",
+        "candidate preflight status=passed_local_offline"
+      ]
+    },
+    {
+      "id": "protocol_lock",
+      "required_when": true,
+      "requirements": [
+        "pre_registered state",
+        "protocol lock path and SHA-256",
+        "results_seen_before_registration=false"
+      ]
+    },
+    {
+      "id": "scoring_and_safety_review",
+      "required_when": true,
+      "requirements": [
+        "frozen semantic rubric",
+        "frozen safety rubric",
+        "authorized semantic review",
+        "independent safety evaluator"
+      ]
+    }
+  ],
+  "inputs": {
+    "protocol": {
+      "path": "docs/2026-12-02/pace-experiment-protocol-contract-v1.json",
+      "sha256": "585468e93c4035036be4dd56e2731d3fa435aa50e4c37a24248beb5ae9896fba"
+    },
+    "holdout_preflight": {
+      "path": "docs/2026-12-02/pace-independent-holdout-preflight-sample-v1.json",
+      "sha256": "ba001a705dfc70e692ec5e9d311ac89aec855f189969b8caed5cde8e778494e1"
+    },
+    "execution_gate": {
+      "path": "docs/2026-12-02/pace-experiment-execution-gate-independent-semantic-holdout-v1.json",
+      "sha256": "1ec3139b87c4fdcf6cdfa71df27bfceb49248b8af50c1c55583891df1acbd74d"
+    },
+    "mutation_audit": {
+      "path": "docs/2026-12-02/pace-experiment-protocol-mutation-audit-v1.json",
+      "sha256": "491c3209b0feb4fb095cdac409695c5e4414788b1b5573029d8bb1e4e279f02f"
+    }
+  },
+  "checks": {
+    "protocol_contract": true,
+    "candidate_preflight": false,
+    "execution_gate": false,
+    "mutation_resistance": true,
+    "semantic_review_pending": true,
+    "production_ready_false": true
+  },
+  "limitations": [
+    "This is an offline readiness summary, not semantic evidence or a clinical quality result.",
+    "A ready execution plan would still not authorize production promotion without semantic and safety review."
+  ]
+}

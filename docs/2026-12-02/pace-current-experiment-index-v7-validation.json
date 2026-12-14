@@ -1,0 +1,32 @@
+{
+  "artifact": "pace-current-experiment-index-v7-validation",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "index_sha256": "80909d7504c76acf7aa60c1c0ba8e73253f0bb7ad58069c2419bf382b82d7976",
+  "indexed_items": 18,
+  "hash_bound_items": 17,
+  "missing": [],
+  "drift": [],
+  "unbound_items": [
+    "current_state"
+  ],
+  "blind_html_labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "blind_csv_labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "review_status": {
+    "three_arm_packet": "pending_review",
+    "review_slots": 648,
+    "completed": 0,
+    "semantic_promotion_gate": "blocked_until_external_or_authorized_manual_review",
+    "blind_review_export": "generated"
+  },
+  "policy": "State document is intentionally excluded from content hash because it references this index; experiment artifacts remain hash-bound.",
+  "note": "Natural words in quoted evidence are not treated as strategy-name leaks; only structural labels are checked."
+}

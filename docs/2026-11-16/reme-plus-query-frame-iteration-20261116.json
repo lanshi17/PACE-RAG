@@ -1,0 +1,83 @@
+{
+  "artifact": "reme-plus-query-frame-iteration-20261116",
+  "status": "implemented_offline_validated_answer_quality_not_reverified",
+  "architecture": {
+    "native_anchor_coverage_preserved": true,
+    "native_long_hit_fragmentation": true,
+    "differential_search_profiles": [
+      "discriminator/blood supply",
+      "hybrid overlap/exception",
+      "risk threshold/CVR/hydrops"
+    ],
+    "answer_facets_separate_from_search_facets": true,
+    "deduplicate_text_merge_retrieval_query_provenance": true,
+    "distinct_source_quota_per_search_query": 2,
+    "bounded_context_budget_tokens": 8192
+  },
+  "offline_gold_blind_audit": {
+    "artifact": "tmp/reme-plus-pipeline-offline-audit-20261116-v15.json",
+    "external_requests": 0,
+    "summary": {
+      "question_count": 50,
+      "facet_count": 58,
+      "uncovered_facet_count": 2,
+      "questions_with_uncovered_facets": 1,
+      "native_mean_lexical_coverage": 0.8776966666666667,
+      "reme_plus_mean_lexical_coverage": 0.8801722222222222,
+      "mean_lexical_coverage_delta": 0.002475555555555564,
+      "native_mean_source_recall": 0.94,
+      "reme_plus_mean_source_recall": 0.95,
+      "native_preservation_failure_count": 0,
+      "mean_added_fragments": 0.42,
+      "PU-L3-024": {
+        "native_mean_lexical_coverage": 0.8091,
+        "reme_plus_mean_lexical_coverage": 0.8636400000000001,
+        "native_source_recall": 0.5,
+        "reme_plus_source_recall": 1.0,
+        "native_preserved": true,
+        "selected_count": 14,
+        "added_count": 4
+      }
+    },
+    "interpretation": "retrieval proxies only; do not establish answer correctness or superiority"
+  },
+  "paired_context_snapshot": {
+    "artifact": "tmp/pace-reme-plus-pipeline-comparison-20261116-v3.json",
+    "status": "validated_offline_gold_blind_context_transform",
+    "question_count": 50,
+    "external_requests": 0
+  },
+  "endpoint_attempt": {
+    "batch": "tmp/reme-plus-query-frame-paired-gpt4omini-judge-mini-20261116-v1",
+    "generation_model": "gpt-4o-mini",
+    "judge_model": "gpt-4o-mini",
+    "external_requests": 1,
+    "status": "aborted_unknown_transport",
+    "error": "TLS EndOfStream/SSLEOFError before any HTTP response",
+    "known_cost_usd": 0.0,
+    "unknown_cost_reserve_usd": 0.0045864,
+    "retry": false,
+    "answer_judge_requests": 0
+  },
+  "retry_preflight": {
+    "artifact": "docs/2026-11-16/reme-plus-query-frame-retry-preflight-20261116-v2.json",
+    "status": "rejected_budget_before_requests",
+    "remaining_budget_usd": 0.0395308,
+    "required_reserved_cost_usd_upper_bound": 0.045731,
+    "external_requests": 0
+  },
+  "accounting": {
+    "conservative_exposure_before_unknown_attempt_usd": 9.9558828,
+    "unknown_attempt_reserve_usd": 0.0045864,
+    "conservative_exposure_after_attempt_usd": 9.9604692,
+    "remaining_to_10_usd": 0.0395308
+  },
+  "validation": {
+    "targeted_test_command": "pytest tests/test_question_clause_fragment_rrf.py tests/test_reme_plus*.py tests/test_reme_graph_repair_offline_audit.py tests/test_reme_plus_promotion_gate.py tests/test_reme_plus_current_runtime_replay.py tests/test_build_reme_plus_pipeline_comparison.py tests/test_pace_prompt_versions.py tests/test_qa_judge_env.py tests/test_paired_framework_run.py tests/test_paired_framework_gate.py tests/test_paired_context_variant_analysis.py tests/test_answer_contract_offline_audit.py",
+    "result": "passed",
+    "compileall": "passed",
+    "git_diff_check": "passed"
+  },
+  "superiority_claim": false,
+  "next_required_evidence": "a complete same-model paired generation and Judge run after network is stable and at least $0.006201 additional budget is available"
+}

@@ -1,0 +1,48 @@
+{
+  "artifact": "pace-eval05-r6-restricted-loopback-v33-validation",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "network_policy": "Preflight-owned fixture only: ephemeral loopback port is registered explicitly; all unregistered loopback, Unix socket and non-loopback connect/sendto attempts are rejected. LiteLLM local model cost map forced; inherited proxy variables removed.",
+  "run_summary": {
+    "artifact": "pace_eval05_run_summary",
+    "built_at": "2026-12-02T10:58:26.111001+00:00",
+    "supplement": {
+      "ok": true,
+      "sha256": "921285572fc7b74e6a2b65ec5c59c19e573011f1b75a6424563dc70ff17fdbbc",
+      "checked": 49
+    },
+    "network_blocked_attempts": [],
+    "sends_anything": false,
+    "creates_ledger": false,
+    "spec_ok": true,
+    "schedule_ok": true,
+    "offline_equal": true,
+    "simulation_ok": true,
+    "production_ready": false,
+    "n_units": 150,
+    "n_steps": 309,
+    "n_offline_rows": 150,
+    "local_status": "pass",
+    "budget_sum_usd": "19.999999",
+    "history_reconstructed": 70,
+    "history_mismatch": 0,
+    "history_usage_pairs": 69,
+    "db_original_non_ro": 0,
+    "gate_compatible": true
+  },
+  "input_sha256": {
+    "run_summary": "8dbc53afd0bc1342dcf8398e1e404859e463bd8879cfa9fee67ed629c761a4b5",
+    "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json": "1d55f935aac7879622848855aa8d871bccd039a8a105ae7d17b1ac42f25cb616",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v33.json": "921285572fc7b74e6a2b65ec5c59c19e573011f1b75a6424563dc70ff17fdbbc",
+    "benchmark/pace_research/eval05_preflight.py": "643fb880d7eb0aa399d883134d5903a1a9404e072fea5c0aa57b0f41ec243d95",
+    "tests/test_eval05_offline_network_guard.py": "7fb889e1e85be17fa9a5de085291ae77061311b586665b4197df96db2157a3fe",
+    "benchmark/pace_research/frontier_answer_verify.py": "896064f10e0c03877d0f614d1af9bedb62f48759dc00a7a1cb503cb6996c047f",
+    "tests/test_frontier_answer_verify.py": "2b948a3227bb5b6011aa0751ba375792e5bbbc6ec6e4ea316f72eb0e53b1768c",
+    "docs/2026-12-02/pace-frontier-answer-verify-gated-v3.json": "8acd083ea576c5f293da7651d4b6d4cc62931843c587c56e3fbb8e0ab633ef85"
+  },
+  "prior_attempt_disclosure": "An earlier v20 preflight attempted remote LiteLLM pricing retrieval through inherited proxy variables and failed; later runs force local pricing and remove proxies. No external attempt was observed during v23. A v24 local run was rejected by the pinned supplement because it did not bind the already-modified claim_guard.py; no preflight work began. The v25 supplement refreshes that binding. A direct script-path invocation also failed before execution because the repository module path was absent; the successful run used the module entry point. v26 required no external network; all proxy variables were removed and local LiteLLM pricing was forced. The v27 test run exposed that the state doc still selected v26, so the test rejected the correct current binding; state now selects v28. No external access was attempted.",
+  "limitations": [
+    "This proves the guarded preflight process and its owned local fixture, not arbitrary external processes.",
+    "Production readiness remains false."
+  ]
+}

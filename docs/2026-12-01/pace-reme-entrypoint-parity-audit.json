@@ -1,0 +1,33 @@
+{
+  "artifact": "pace-reme-entrypoint-parity-audit",
+  "status": "completed_static_audit",
+  "external_requests": 0,
+  "entries": [
+    {
+      "entrypoint": "reme_pace_adapter.qa.run_qa",
+      "optimization": "ReMeContextOptimizer.optimize_response",
+      "verification": "verify_and_decide -> PublicationDecision",
+      "result": "QaResult"
+    },
+    {
+      "entrypoint": "reme_pace_adapter.qa.create_answer_workflow",
+      "optimization": "ReMeContextOptimizer.optimize_response",
+      "verification": "AnswerWorkflow -> KnowledgeBase.verify",
+      "result": "AnswerResult"
+    }
+  ],
+  "shared_invariants": [
+    "Both paths optimize the PACE SearchResponse before prompt rendering.",
+    "Both paths pass the optimized response items to verification.",
+    "Neither path makes PACE import ReMe."
+  ],
+  "intentional_difference": "run_qa exposes a ReMe-side publication reason; AnswerWorkflow remains transport/optimizer-neutral and exposes the raw PACE VerifyResponse.",
+  "source_sha256": {
+    "reme_pace_adapter/qa.py": "0d3091d8d65c6095965f7f743b8a732f9b4db768a814e5a607b616a9bbd3c11d",
+    "prenatal_rag/application/answer.py": "3d5303ca6fbcec57c206ac33888dfa923c116bdaffa8acfe57404a16193a67c2",
+    "reme_pace_adapter/gate.py": "5cf90fd527a473651a7b87bc20f4564c44548084b0e33740b8f9bb5bc7af1df9"
+  },
+  "limitations": [
+    "Static source audit only; no imports, tests, model calls, or HTTP calls."
+  ]
+}

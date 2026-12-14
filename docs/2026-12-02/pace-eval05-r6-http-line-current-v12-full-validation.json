@@ -1,0 +1,44 @@
+{
+  "artifact": "pace-eval05-r6-http-line-current-v12-full-validation",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "run_summary": {
+    "artifact": "pace_eval05_run_summary",
+    "built_at": "2026-12-02T05:43:57.479477+00:00",
+    "supplement": {
+      "ok": true,
+      "sha256": "fbfea65ee3ddd412cecf27e519d55bda435df5769792ca4b55123db1f7601876",
+      "checked": 33
+    },
+    "network_blocked_attempts": [],
+    "sends_anything": false,
+    "creates_ledger": false,
+    "spec_ok": true,
+    "schedule_ok": true,
+    "offline_equal": true,
+    "simulation_ok": true,
+    "production_ready": false,
+    "n_units": 150,
+    "n_steps": 309,
+    "n_offline_rows": 150,
+    "local_status": "pass",
+    "budget_sum_usd": "19.999999",
+    "history_reconstructed": 70,
+    "history_mismatch": 0,
+    "history_usage_pairs": 69,
+    "db_original_non_ro": 0,
+    "gate_compatible": true
+  },
+  "input_sha256": {
+    "run_summary": "4b1ff8c51ade51d1574a8adf577edd849be70fac71744eb85a2f5145e9bf1040",
+    "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json": "1d55f935aac7879622848855aa8d871bccd039a8a105ae7d17b1ac42f25cb616",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v12.json": "fbfea65ee3ddd412cecf27e519d55bda435df5769792ca4b55123db1f7601876",
+    "benchmark/pace_research/eval05_preflight.py": "15550be00ef67f869c23426ab0b1b4231472b4e7021e79814d2b57c346710ddf",
+    "tests/test_eval05_current_source_manifest.py": "e68892167a3f6a68d04464f46b9fadaf20087acb4d0e1d0bf8d69a691aa2b0ca"
+  },
+  "limitations": [
+    "Production readiness remains false.",
+    "Historical frozen tests and optional baseline dependency failures are excluded from current-source evidence.",
+    "Only local offline execution was authorized; no model, embedding or external HTTP request was made."
+  ]
+}

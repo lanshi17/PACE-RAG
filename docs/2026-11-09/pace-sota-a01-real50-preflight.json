@@ -1,0 +1,79 @@
+{
+  "artifact": "PACE-SOTA-A-01-REAL50-PREFLIGHT-20261109",
+  "created_at": "2026-11-09T12:27:25.247243+00:00",
+  "candidate_root": "benchmark/results/pace_research/runtime/pace-sota-a01-real50-20261109-v1",
+  "preview": {
+    "status": "offline_candidate_blocked",
+    "ok": true,
+    "checks": {
+      "protocol_hash": true,
+      "blocks_questions": true,
+      "unique_questions": true,
+      "requests": true,
+      "model_interface": true,
+      "unresolved_fail_closed": true,
+      "code_current": true,
+      "material_current": true,
+      "no_external_requests": true,
+      "plan_formula": true
+    },
+    "errors": [],
+    "external_requests": 0,
+    "authorization": {
+      "production_authorized": false,
+      "release_record": null
+    },
+    "note": "preview only; unresolved provider/route/credential/pricing intentionally fail closed"
+  },
+  "model": "gpt-6-luna:stable",
+  "interface": "Responses",
+  "planned_requests": 309,
+  "external_requests": 0,
+  "production_authorized": false,
+  "executed": false,
+  "historical_gpt5_candidate_untouched": true,
+  "candidate_files": [
+    {
+      "path": "candidate.json",
+      "sha256": "fea7b7fd9d41d5fe368a9eee57eb7bebb00616d71d4ea539d1faa72eaec28041",
+      "bytes": 333
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "0194f4a681c32ff8d8d9913beb29c66d833167d4067c8a49f3e22430c795d00c",
+      "bytes": 10382
+    },
+    {
+      "path": "specs/B1.json",
+      "sha256": "e2c8c48ee7be31b0eaa6606c939c99b18c95450b694de2110f28145c7425ff64",
+      "bytes": 1294
+    },
+    {
+      "path": "specs/B2.json",
+      "sha256": "35b58f4e02489bfe5de6a246e05f1391def7498b7362aa89a3b00b810fc16c17",
+      "bytes": 1294
+    },
+    {
+      "path": "specs/B3.json",
+      "sha256": "86ff64654769e847c8bb56e0623db2b7b6db846e5c48a51e5acaaa977d6fd309",
+      "bytes": 1294
+    },
+    {
+      "path": "specs/B4.json",
+      "sha256": "9d8a7272acc1ef636bf061e83aae1e7b3ec440d8fb53f963073951b23f43dad9",
+      "bytes": 1294
+    },
+    {
+      "path": "specs/B5.json",
+      "sha256": "f19f411e0ccb758644c65ce54b0d09aebece4a5c4bdb4668f318f406911888b3",
+      "bytes": 1346
+    }
+  ],
+  "gate_status": "offline_preview_passed_runtime_blocked",
+  "blockers": [
+    "provider unresolved",
+    "route/api_base unresolved",
+    "credential_env unresolved",
+    "official pricing unresolved"
+  ]
+}

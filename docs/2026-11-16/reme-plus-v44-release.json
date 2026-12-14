@@ -1,0 +1,47 @@
+{
+  "artifact": "reme-plus-v44-release",
+  "date": "2026-11-16",
+  "status": "offline_retrieval_improved_answer_level_unverified",
+  "model_for_future_runs": "gpt-4.1-mini",
+  "offline_audit": {
+    "artifact": "tmp/reme-plus-pipeline-offline-audit-20261116-v44.json",
+    "question_count": 50,
+    "mean_lexical_coverage_delta": 0.002626111111111107,
+    "source_recall_delta": 0.010000000000000009,
+    "native_preservation_failure_count": 0,
+    "mean_added_fragments": 1.5,
+    "positive_questions": [
+      "PU-L3-024",
+      "PU-L2-017"
+    ],
+    "negative_questions": [],
+    "q024": {
+      "native_mean_lexical_coverage": 0.8091,
+      "reme_plus_mean_lexical_coverage": 0.8636400000000001,
+      "native_source_recall": 0.5,
+      "reme_plus_source_recall": 1.0,
+      "added_count": 4,
+      "native_preserved": true
+    }
+  },
+  "selector_changes": [
+    "local topic context with decimal-safe fragmentation",
+    "RRF/question-overlap native representative",
+    "restricted generic action retrieval probe that does not alter answer facets"
+  ],
+  "validation": {
+    "targeted_tests": "passed",
+    "compileall": true,
+    "git_diff_check": true,
+    "external_requests_for_audit": 0
+  },
+  "endpoint": {
+    "status": "two prior gpt-4o-mini HTTP 503 attempts; no new Judge score",
+    "model_switch": "gpt-4.1-mini selected for future runs",
+    "superiority_claim": false
+  },
+  "code_sha256": {
+    "prenatal_rag/evidence/reme_plus.py": "56a83aa75e15ca63f2bc0b21bd7d54c3806761ce00ae120e47197a3efd6da1c6",
+    "prenatal_rag/evidence/reme_plus_pipeline.py": "07b9e1ea672e77a3280e21507905fde8a8292f0baf259593a9cb773d1ee588ad"
+  }
+}

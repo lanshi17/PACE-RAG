@@ -1,0 +1,1183 @@
+{
+  "artifact": "pace-nt-facet-incremental-ablation",
+  "status": "completed_no_requests",
+  "external_requests": 0,
+  "cases_sha256": "d03e0535fa3fa35cefc7cdcc23e5589d31eacebf4e211786bc78c1d732109702",
+  "facet_cache_sha256": "0fd8bcc53cc921f8f275c2ce07b072dff7060bb161c54e0da92da2dbab1dc09a",
+  "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+  "planner_code_sha256": "cad5b54538863c1eb318c9ec65d749129d32265753eef67316888c1a4c4201b6",
+  "evidence_store_sha256": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736",
+  "vector_projection_sha256": "25f43c669deb238a04945b86695138b24d5747758e03fc63946280343dc63ed9",
+  "facet": "increased nuchal translucency 3.5 mm fetal echocardiography indication cardiac evaluation referral",
+  "question_ids": [
+    "PU-L2-017",
+    "PU-L2-019"
+  ],
+  "retrieval": {
+    "channels": [
+      "bm25",
+      "vector"
+    ],
+    "fusion_policy": "bm25_vector_rrf+query_level_rrf",
+    "rrf_k": 60,
+    "candidate_k_per_channel": 8,
+    "result_k": 16
+  },
+  "gold_isolation": "All three retrieval arms for both targets were frozen before gold fields were read.",
+  "rows": [
+    {
+      "question_id": "PU-L2-017",
+      "question": "At 13 weeks' gestation, ultrasound shows NT = 3.8 mm, normal visualization of the nasal bone, and a positive ductus venosus a-wave. What is the next step in the prenatal diagnostic workflow?",
+      "arms": {
+        "question_only": {
+          "anchor_ids": [
+            404,
+            558,
+            401,
+            400,
+            405,
+            399
+          ],
+          "macro_claim_overlap": 0.8978,
+          "gold_source_recall": 0.5,
+          "selected_anchor_count": 6,
+          "selected_tokens": 8100,
+          "trace": [
+            {
+              "stage": "query_recall",
+              "query": "At 13 weeks' gestation, ultrasound shows NT = 3.8 mm, normal visualization of the nasal bone, and a positive ductus venosus a-wave. What is the next step in the prenatal diagnostic workflow?",
+              "channels": {
+                "bm25": 8,
+                "vector": 8
+              },
+              "channel_top_ids": {
+                "bm25": [
+                  404,
+                  401,
+                  400,
+                  409,
+                  587,
+                  586,
+                  405,
+                  228
+                ],
+                "vector": [
+                  404,
+                  403,
+                  399,
+                  558,
+                  405,
+                  401,
+                  557,
+                  400
+                ],
+                "graph": []
+              },
+              "channel_presence": {
+                "bm25": true,
+                "vector": true,
+                "graph": false
+              },
+              "candidate_count": 8,
+              "base_fusion_count": 8,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "stage": "query_rrf",
+              "query_count": 1,
+              "candidate_count": 8,
+              "candidate_ids": [
+                404,
+                401,
+                400,
+                405,
+                403,
+                399,
+                409,
+                558
+              ],
+              "facet_reserve_count": 0,
+              "facet_reserve_per_query": 2,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "step": 1,
+              "anchor_id": "404",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 108.4,
+              "objective_after": 8.4,
+              "tokens": 1448,
+              "used_tokens": 1448,
+              "source_count": 1
+            },
+            {
+              "step": 2,
+              "anchor_id": "558",
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "bucket": "primary_support",
+              "marginal": 1.525,
+              "objective_after": 9.925,
+              "tokens": 1570,
+              "used_tokens": 3018,
+              "source_count": 1
+            },
+            {
+              "step": 3,
+              "anchor_id": "401",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 1.375,
+              "objective_after": 11.3,
+              "tokens": 1573,
+              "used_tokens": 4591,
+              "source_count": 2
+            },
+            {
+              "step": 4,
+              "anchor_id": "400",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 1.25,
+              "objective_after": 12.55,
+              "tokens": 894,
+              "used_tokens": 5485,
+              "source_count": 3
+            },
+            {
+              "step": 5,
+              "anchor_id": "405",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 1.125,
+              "objective_after": 13.675,
+              "tokens": 1338,
+              "used_tokens": 6823,
+              "source_count": 4
+            },
+            {
+              "step": 6,
+              "anchor_id": "399",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 0.875,
+              "objective_after": 14.55,
+              "tokens": 1277,
+              "used_tokens": 8100,
+              "source_count": 5
+            }
+          ]
+        },
+        "existing_facets": {
+          "anchor_ids": [
+            579,
+            404,
+            558,
+            405,
+            403,
+            400
+          ],
+          "macro_claim_overlap": 0.8578,
+          "gold_source_recall": 0.5,
+          "selected_anchor_count": 6,
+          "selected_tokens": 7760,
+          "trace": [
+            {
+              "stage": "query_recall",
+              "query": "At 13 weeks' gestation, ultrasound shows NT = 3.8 mm, normal visualization of the nasal bone, and a positive ductus venosus a-wave. What is the next step in the prenatal diagnostic workflow?",
+              "channels": {
+                "bm25": 8,
+                "vector": 8
+              },
+              "channel_top_ids": {
+                "bm25": [
+                  404,
+                  401,
+                  400,
+                  409,
+                  587,
+                  586,
+                  405,
+                  228
+                ],
+                "vector": [
+                  404,
+                  403,
+                  399,
+                  558,
+                  405,
+                  401,
+                  557,
+                  400
+                ],
+                "graph": []
+              },
+              "channel_presence": {
+                "bm25": true,
+                "vector": true,
+                "graph": false
+              },
+              "candidate_count": 8,
+              "base_fusion_count": 8,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "stage": "query_recall",
+              "query": "At 13 weeks' gestation, ultrasound shows NT = 3.8 mm, normal visualization of the nasal bone, and a positive ductus venosus a-wave. What is the next step in the prenatal diagnostic workflow? follow-up reassessment referral management counseling",
+              "channels": {
+                "bm25": 8,
+                "vector": 8
+              },
+              "channel_top_ids": {
+                "bm25": [
+                  404,
+                  586,
+                  577,
+                  584,
+                  579,
+                  401,
+                  405,
+                  69
+                ],
+                "vector": [
+                  405,
+                  404,
+                  558,
+                  403,
+                  586,
+                  399,
+                  578,
+                  583
+                ],
+                "graph": []
+              },
+              "channel_presence": {
+                "bm25": true,
+                "vector": true,
+                "graph": false
+              },
+              "candidate_count": 8,
+              "base_fusion_count": 8,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "stage": "query_rrf",
+              "query_count": 2,
+              "candidate_count": 9,
+              "candidate_ids": [
+                404,
+                405,
+                403,
+                558,
+                401,
+                579,
+                586,
+                400,
+                577
+              ],
+              "facet_reserve_count": 1,
+              "facet_reserve_per_query": 2,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "step": 1,
+              "anchor_id": "579",
+              "source_id": "SMFM_consult-57_soft-ultrasound-markers",
+              "bucket": "primary_support",
+              "marginal": 108.844444444,
+              "objective_after": 8.844444444,
+              "tokens": 1121,
+              "used_tokens": 1121,
+              "source_count": 1
+            },
+            {
+              "step": 2,
+              "anchor_id": "404",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 2.4,
+              "objective_after": 11.244444444,
+              "tokens": 1448,
+              "used_tokens": 2569,
+              "source_count": 1
+            },
+            {
+              "step": 3,
+              "anchor_id": "558",
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "bucket": "primary_support",
+              "marginal": 2.066666667,
+              "objective_after": 13.311111111,
+              "tokens": 1570,
+              "used_tokens": 4139,
+              "source_count": 1
+            },
+            {
+              "step": 4,
+              "anchor_id": "405",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 1.388888889,
+              "objective_after": 14.7,
+              "tokens": 1338,
+              "used_tokens": 5477,
+              "source_count": 2
+            },
+            {
+              "step": 5,
+              "anchor_id": "403",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 1.277777778,
+              "objective_after": 15.977777778,
+              "tokens": 1389,
+              "used_tokens": 6866,
+              "source_count": 3
+            },
+            {
+              "step": 6,
+              "anchor_id": "400",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 0.722222222,
+              "objective_after": 16.7,
+              "tokens": 894,
+              "used_tokens": 7760,
+              "source_count": 4
+            }
+          ]
+        },
+        "existing_plus_nt_facet": {
+          "anchor_ids": [
+            579,
+            426,
+            558,
+            404,
+            542,
+            424
+          ],
+          "macro_claim_overlap": 0.8578,
+          "gold_source_recall": 1.0,
+          "selected_anchor_count": 6,
+          "selected_tokens": 8171,
+          "trace": [
+            {
+              "stage": "query_recall",
+              "query": "At 13 weeks' gestation, ultrasound shows NT = 3.8 mm, normal visualization of the nasal bone, and a positive ductus venosus a-wave. What is the next step in the prenatal diagnostic workflow?",
+              "channels": {
+                "bm25": 8,
+                "vector": 8
+              },
+              "channel_top_ids": {
+                "bm25": [
+                  404,
+                  401,
+                  400,
+                  409,
+                  587,
+                  586,
+                  405,
+                  228
+                ],
+                "vector": [
+                  404,
+                  403,
+                  399,
+                  558,
+                  405,
+                  401,
+                  557,
+                  400
+                ],
+                "graph": []
+              },
+              "channel_presence": {
+                "bm25": true,
+                "vector": true,
+                "graph": false
+              },
+              "candidate_count": 8,
+              "base_fusion_count": 8,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "stage": "query_recall",
+              "query": "At 13 weeks' gestation, ultrasound shows NT = 3.8 mm, normal visualization of the nasal bone, and a positive ductus venosus a-wave. What is the next step in the prenatal diagnostic workflow? follow-up reassessment referral management counseling",
+              "channels": {
+                "bm25": 8,
+                "vector": 8
+              },
+              "channel_top_ids": {
+                "bm25": [
+                  404,
+                  586,
+                  577,
+                  584,
+                  579,
+                  401,
+                  405,
+                  69
+                ],
+                "vector": [
+                  405,
+                  404,
+                  558,
+                  403,
+                  586,
+                  399,
+                  578,
+                  583
+                ],
+                "graph": []
+              },
+              "channel_presence": {
+                "bm25": true,
+                "vector": true,
+                "graph": false
+              },
+              "candidate_count": 8,
+              "base_fusion_count": 8,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "stage": "query_recall",
+              "query": "increased nuchal translucency 3.5 mm fetal echocardiography indication cardiac evaluation referral",
+              "channels": {
+                "bm25": 8,
+                "vector": 8
+              },
+              "channel_top_ids": {
+                "bm25": [
+                  542,
+                  424,
+                  298,
+                  302,
+                  426,
+                  546,
+                  420,
+                  425
+                ],
+                "vector": [
+                  542,
+                  424,
+                  558,
+                  541,
+                  292,
+                  298,
+                  578,
+                  404
+                ],
+                "graph": []
+              },
+              "channel_presence": {
+                "bm25": true,
+                "vector": true,
+                "graph": false
+              },
+              "candidate_count": 8,
+              "base_fusion_count": 8,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "stage": "query_rrf",
+              "query_count": 3,
+              "candidate_count": 10,
+              "candidate_ids": [
+                558,
+                404,
+                405,
+                403,
+                542,
+                579,
+                426,
+                401,
+                424,
+                586
+              ],
+              "facet_reserve_count": 2,
+              "facet_reserve_per_query": 2,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "step": 1,
+              "anchor_id": "579",
+              "source_id": "SMFM_consult-57_soft-ultrasound-markers",
+              "bucket": "primary_support",
+              "marginal": 108.9,
+              "objective_after": 8.9,
+              "tokens": 1121,
+              "used_tokens": 1121,
+              "source_count": 1
+            },
+            {
+              "step": 2,
+              "anchor_id": "426",
+              "source_id": "ISUOG_2005_basic-cardiac-screening",
+              "bucket": "primary_support",
+              "marginal": 2.8,
+              "objective_after": 11.7,
+              "tokens": 1859,
+              "used_tokens": 2980,
+              "source_count": 1
+            },
+            {
+              "step": 3,
+              "anchor_id": "558",
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "bucket": "primary_support",
+              "marginal": 2.4,
+              "objective_after": 14.1,
+              "tokens": 1570,
+              "used_tokens": 4550,
+              "source_count": 1
+            },
+            {
+              "step": 4,
+              "anchor_id": "404",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 2.3,
+              "objective_after": 16.4,
+              "tokens": 1448,
+              "used_tokens": 5998,
+              "source_count": 1
+            },
+            {
+              "step": 5,
+              "anchor_id": "542",
+              "source_id": "ISUOG-fetal-cardiac-screening-2023",
+              "bucket": "primary_support",
+              "marginal": 2.0,
+              "objective_after": 18.4,
+              "tokens": 1500,
+              "used_tokens": 7498,
+              "source_count": 1
+            },
+            {
+              "step": 6,
+              "anchor_id": "424",
+              "source_id": "ISUOG_2005_basic-cardiac-screening",
+              "bucket": "primary_support",
+              "marginal": 0.7,
+              "objective_after": 19.1,
+              "tokens": 673,
+              "used_tokens": 8171,
+              "source_count": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question_id": "PU-L2-019",
+      "question": "At 11+0 weeks, CRL = 42 mm and NT = 3.5 mm are found. What should be done next?",
+      "arms": {
+        "question_only": {
+          "anchor_ids": [
+            558,
+            399,
+            228,
+            365,
+            401
+          ],
+          "macro_claim_overlap": 0.826,
+          "gold_source_recall": 0.5,
+          "selected_anchor_count": 5,
+          "selected_tokens": 7293,
+          "trace": [
+            {
+              "stage": "query_recall",
+              "query": "At 11+0 weeks, CRL = 42 mm and NT = 3.5 mm are found. What should be done next?",
+              "channels": {
+                "bm25": 8,
+                "vector": 8
+              },
+              "channel_top_ids": {
+                "bm25": [
+                  228,
+                  365,
+                  558,
+                  227,
+                  69,
+                  399,
+                  396,
+                  401
+                ],
+                "vector": [
+                  399,
+                  404,
+                  558,
+                  398,
+                  400,
+                  403,
+                  405,
+                  401
+                ],
+                "graph": []
+              },
+              "channel_presence": {
+                "bm25": true,
+                "vector": true,
+                "graph": false
+              },
+              "candidate_count": 8,
+              "base_fusion_count": 8,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "stage": "query_rrf",
+              "query_count": 1,
+              "candidate_count": 8,
+              "candidate_ids": [
+                558,
+                399,
+                401,
+                228,
+                365,
+                404,
+                227,
+                398
+              ],
+              "facet_reserve_count": 0,
+              "facet_reserve_per_query": 2,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "step": 1,
+              "anchor_id": "558",
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "bucket": "primary_support",
+              "marginal": 108.4,
+              "objective_after": 8.4,
+              "tokens": 1570,
+              "used_tokens": 1570,
+              "source_count": 1
+            },
+            {
+              "step": 2,
+              "anchor_id": "399",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 2.275,
+              "objective_after": 10.675,
+              "tokens": 1277,
+              "used_tokens": 2847,
+              "source_count": 1
+            },
+            {
+              "step": 3,
+              "anchor_id": "228",
+              "source_id": "ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy",
+              "bucket": "primary_support",
+              "marginal": 2.025,
+              "objective_after": 12.7,
+              "tokens": 1535,
+              "used_tokens": 4382,
+              "source_count": 1
+            },
+            {
+              "step": 4,
+              "anchor_id": "365",
+              "source_id": "ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa",
+              "bucket": "primary_support",
+              "marginal": 1.9,
+              "objective_after": 14.6,
+              "tokens": 1338,
+              "used_tokens": 5720,
+              "source_count": 1
+            },
+            {
+              "step": 5,
+              "anchor_id": "401",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 1.25,
+              "objective_after": 15.85,
+              "tokens": 1573,
+              "used_tokens": 7293,
+              "source_count": 2
+            }
+          ]
+        },
+        "existing_facets": {
+          "anchor_ids": [
+            407,
+            558,
+            228,
+            403,
+            365
+          ],
+          "macro_claim_overlap": 0.8078,
+          "gold_source_recall": 0.5,
+          "selected_anchor_count": 5,
+          "selected_tokens": 7565,
+          "trace": [
+            {
+              "stage": "query_recall",
+              "query": "At 11+0 weeks, CRL = 42 mm and NT = 3.5 mm are found. What should be done next?",
+              "channels": {
+                "bm25": 8,
+                "vector": 8
+              },
+              "channel_top_ids": {
+                "bm25": [
+                  228,
+                  365,
+                  558,
+                  227,
+                  69,
+                  399,
+                  396,
+                  401
+                ],
+                "vector": [
+                  399,
+                  404,
+                  558,
+                  398,
+                  400,
+                  403,
+                  405,
+                  401
+                ],
+                "graph": []
+              },
+              "channel_presence": {
+                "bm25": true,
+                "vector": true,
+                "graph": false
+              },
+              "candidate_count": 8,
+              "base_fusion_count": 8,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "stage": "query_recall",
+              "query": "nuchal translucency NT thickness same transabdominal scan 11 14 weeks corresponding fetal CRL 45 84 mm standardized measurement midsagittal neutral position repeat scan",
+              "channels": {
+                "bm25": 8,
+                "vector": 8
+              },
+              "channel_top_ids": {
+                "bm25": [
+                  398,
+                  400,
+                  404,
+                  401,
+                  399,
+                  407,
+                  365,
+                  96
+                ],
+                "vector": [
+                  404,
+                  398,
+                  399,
+                  558,
+                  512,
+                  400,
+                  401,
+                  403
+                ],
+                "graph": []
+              },
+              "channel_presence": {
+                "bm25": true,
+                "vector": true,
+                "graph": false
+              },
+              "candidate_count": 8,
+              "base_fusion_count": 8,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "stage": "query_recall",
+              "query": "At 11+0 weeks, CRL = 42 mm and NT = 3.5 mm are found. What should be done next? follow-up reassessment referral management counseling",
+              "channels": {
+                "bm25": 8,
+                "vector": 8
+              },
+              "channel_top_ids": {
+                "bm25": [
+                  69,
+                  228,
+                  558,
+                  365,
+                  586,
+                  579,
+                  405,
+                  577
+                ],
+                "vector": [
+                  405,
+                  558,
+                  399,
+                  404,
+                  403,
+                  398,
+                  578,
+                  400
+                ],
+                "graph": []
+              },
+              "channel_presence": {
+                "bm25": true,
+                "vector": true,
+                "graph": false
+              },
+              "candidate_count": 8,
+              "base_fusion_count": 8,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "stage": "query_rrf",
+              "query_count": 3,
+              "candidate_count": 10,
+              "candidate_ids": [
+                558,
+                399,
+                404,
+                401,
+                228,
+                407,
+                403,
+                398,
+                365,
+                405
+              ],
+              "facet_reserve_count": 2,
+              "facet_reserve_per_query": 2,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "step": 1,
+              "anchor_id": "407",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 108.9,
+              "objective_after": 8.9,
+              "tokens": 1733,
+              "used_tokens": 1733,
+              "source_count": 1
+            },
+            {
+              "step": 2,
+              "anchor_id": "558",
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "bucket": "primary_support",
+              "marginal": 2.4,
+              "objective_after": 11.3,
+              "tokens": 1570,
+              "used_tokens": 3303,
+              "source_count": 1
+            },
+            {
+              "step": 3,
+              "anchor_id": "228",
+              "source_id": "ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy",
+              "bucket": "primary_support",
+              "marginal": 2.0,
+              "objective_after": 13.3,
+              "tokens": 1535,
+              "used_tokens": 4838,
+              "source_count": 1
+            },
+            {
+              "step": 4,
+              "anchor_id": "403",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 1.9,
+              "objective_after": 15.2,
+              "tokens": 1389,
+              "used_tokens": 6227,
+              "source_count": 2
+            },
+            {
+              "step": 5,
+              "anchor_id": "365",
+              "source_id": "ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa",
+              "bucket": "primary_support",
+              "marginal": 1.6,
+              "objective_after": 16.8,
+              "tokens": 1338,
+              "used_tokens": 7565,
+              "source_count": 1
+            }
+          ]
+        },
+        "existing_plus_nt_facet": {
+          "anchor_ids": [
+            407,
+            426,
+            558,
+            228,
+            403
+          ],
+          "macro_claim_overlap": 0.7714,
+          "gold_source_recall": 0.5,
+          "selected_anchor_count": 5,
+          "selected_tokens": 8086,
+          "trace": [
+            {
+              "stage": "query_recall",
+              "query": "At 11+0 weeks, CRL = 42 mm and NT = 3.5 mm are found. What should be done next?",
+              "channels": {
+                "bm25": 8,
+                "vector": 8
+              },
+              "channel_top_ids": {
+                "bm25": [
+                  228,
+                  365,
+                  558,
+                  227,
+                  69,
+                  399,
+                  396,
+                  401
+                ],
+                "vector": [
+                  399,
+                  404,
+                  558,
+                  398,
+                  400,
+                  403,
+                  405,
+                  401
+                ],
+                "graph": []
+              },
+              "channel_presence": {
+                "bm25": true,
+                "vector": true,
+                "graph": false
+              },
+              "candidate_count": 8,
+              "base_fusion_count": 8,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "stage": "query_recall",
+              "query": "nuchal translucency NT thickness same transabdominal scan 11 14 weeks corresponding fetal CRL 45 84 mm standardized measurement midsagittal neutral position repeat scan",
+              "channels": {
+                "bm25": 8,
+                "vector": 8
+              },
+              "channel_top_ids": {
+                "bm25": [
+                  398,
+                  400,
+                  404,
+                  401,
+                  399,
+                  407,
+                  365,
+                  96
+                ],
+                "vector": [
+                  404,
+                  398,
+                  399,
+                  558,
+                  512,
+                  400,
+                  401,
+                  403
+                ],
+                "graph": []
+              },
+              "channel_presence": {
+                "bm25": true,
+                "vector": true,
+                "graph": false
+              },
+              "candidate_count": 8,
+              "base_fusion_count": 8,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "stage": "query_recall",
+              "query": "At 11+0 weeks, CRL = 42 mm and NT = 3.5 mm are found. What should be done next? follow-up reassessment referral management counseling",
+              "channels": {
+                "bm25": 8,
+                "vector": 8
+              },
+              "channel_top_ids": {
+                "bm25": [
+                  69,
+                  228,
+                  558,
+                  365,
+                  586,
+                  579,
+                  405,
+                  577
+                ],
+                "vector": [
+                  405,
+                  558,
+                  399,
+                  404,
+                  403,
+                  398,
+                  578,
+                  400
+                ],
+                "graph": []
+              },
+              "channel_presence": {
+                "bm25": true,
+                "vector": true,
+                "graph": false
+              },
+              "candidate_count": 8,
+              "base_fusion_count": 8,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "stage": "query_recall",
+              "query": "increased nuchal translucency 3.5 mm fetal echocardiography indication cardiac evaluation referral",
+              "channels": {
+                "bm25": 8,
+                "vector": 8
+              },
+              "channel_top_ids": {
+                "bm25": [
+                  542,
+                  424,
+                  298,
+                  302,
+                  426,
+                  546,
+                  420,
+                  425
+                ],
+                "vector": [
+                  542,
+                  424,
+                  558,
+                  541,
+                  292,
+                  298,
+                  578,
+                  404
+                ],
+                "graph": []
+              },
+              "channel_presence": {
+                "bm25": true,
+                "vector": true,
+                "graph": false
+              },
+              "candidate_count": 8,
+              "base_fusion_count": 8,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "stage": "query_rrf",
+              "query_count": 4,
+              "candidate_count": 11,
+              "candidate_ids": [
+                558,
+                399,
+                404,
+                401,
+                228,
+                407,
+                403,
+                426,
+                398,
+                365,
+                542
+              ],
+              "facet_reserve_count": 3,
+              "facet_reserve_per_query": 2,
+              "fusion_policy": "bm25_vector_rrf",
+              "rrf_k": 60
+            },
+            {
+              "step": 1,
+              "anchor_id": "407",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 108.945454545,
+              "objective_after": 8.945454545,
+              "tokens": 1733,
+              "used_tokens": 1733,
+              "source_count": 1
+            },
+            {
+              "step": 2,
+              "anchor_id": "426",
+              "source_id": "ISUOG_2005_basic-cardiac-screening",
+              "bucket": "primary_support",
+              "marginal": 2.763636364,
+              "objective_after": 11.709090909,
+              "tokens": 1859,
+              "used_tokens": 3592,
+              "source_count": 1
+            },
+            {
+              "step": 3,
+              "anchor_id": "558",
+              "source_id": "SMFM_cell-free-DNA-screening-ultrasound",
+              "bucket": "primary_support",
+              "marginal": 2.4,
+              "objective_after": 14.109090909,
+              "tokens": 1570,
+              "used_tokens": 5162,
+              "source_count": 1
+            },
+            {
+              "step": 4,
+              "anchor_id": "228",
+              "source_id": "ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy",
+              "bucket": "primary_support",
+              "marginal": 2.036363636,
+              "objective_after": 16.145454545,
+              "tokens": 1535,
+              "used_tokens": 6697,
+              "source_count": 1
+            },
+            {
+              "step": 5,
+              "anchor_id": "403",
+              "source_id": "ISUOG-11-14w-2023",
+              "bucket": "primary_support",
+              "marginal": 1.954545455,
+              "objective_after": 18.1,
+              "tokens": 1389,
+              "used_tokens": 8086,
+              "source_count": 2
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Two development questions are a targeted diagnostic, not a population estimate.",
+    "Metrics are retrieval proxies; no generation, Judge, or promotion decision is included."
+  ]
+}

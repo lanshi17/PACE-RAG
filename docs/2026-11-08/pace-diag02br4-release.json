@@ -1,0 +1,28 @@
+{
+  "artifact": "pace_diag02b_r4_release",
+  "task_id": "PACE-DIAG-02B-R4",
+  "version": "pace-diag02br4-20261108-v1",
+  "status": "accepted",
+  "production_authorized": false,
+  "external_requests": 0,
+  "output_dir": "benchmark/results/pace_research/diagnostics/pace-diag02br4-20261108-v1",
+  "manifest_sha256": "a98af5418b4cfbc508dee9df1577b74a08bf67d4862efc61f505a07596a61cbb",
+  "inputs_sha256": "6e940307507b924113aea933e5bcc03ab5ba921411c9d5c418a5967b94f8e277",
+  "supersedes": "pace-diag02br3-20261101-v1",
+  "rebind_revision": 1,
+  "frozen_history_untouched": true,
+  "acceptance": {
+    "inputs": true,
+    "records": true,
+    "timeline": true,
+    "structure": true,
+    "protocol": true,
+    "network_blocked_attempts": 0,
+    "n_questions": 10,
+    "n_units": 30,
+    "n_candidates": 285,
+    "n_arm_judgements": 120,
+    "max_final_residual": 0.0,
+    "max_diag01_component_residual": 0.0
+  }
+}

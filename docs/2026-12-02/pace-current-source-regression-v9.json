@@ -1,0 +1,18 @@
+{
+  "artifact": "pace-current-source-regression-v9",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "pytest": "all current-source tests passed with tests/baseline, test_pace_eval05_preflight_r4.py and test_pace_diag_02b.py excluded",
+  "targeted_regression": "168 tests passed in the focused current-source suite",
+  "ruff": "passed",
+  "input_sha256": {
+    "benchmark/pace_research/eval05_preflight.py": "15550be00ef67f869c23426ab0b1b4231472b4e7021e79814d2b57c346710ddf",
+    "tests/test_eval05_current_source_manifest.py": "7b5bae9415389d6aa2d4c8c2d60455dd6b0e069a9846a9558bacaffd737f80e3",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v8.json": "b4d3d8a33acdd55ab17ed39dbc1d8f448e9558b59e720781585b82fcb0e7230d"
+  },
+  "limitations": [
+    "Excluded baseline tests require optional dependencies.",
+    "Excluded R4 and diag02b tests are historical frozen snapshots with documented source drift.",
+    "Production readiness remains false."
+  ]
+}

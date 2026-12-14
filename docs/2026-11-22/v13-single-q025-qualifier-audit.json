@@ -1,0 +1,19 @@
+{
+  "artifact": "v13-single-q025-clinical-qualifier-audit",
+  "status": "completed_offline_no_model_requests",
+  "question_id": "PU-L2-025",
+  "model": "gpt-6.2-sol",
+  "source_record": "benchmark/results/pace_research/diagnostics/20261122-v13-gpt62sol-single-q025.json",
+  "audit": {
+    "finding_count": 1,
+    "findings": [
+      {
+        "rule": "table_branch_omission",
+        "evidence": "晚发型 FGR",
+        "reason": "证据含 Early FGR 与 Late FGR 两栏，但回答只覆盖了一栏。"
+      }
+    ],
+    "status": "review_required",
+    "interpretation": "规则告警是词面质检信号，不是语义蕴含或专家医学裁决。"
+  }
+}

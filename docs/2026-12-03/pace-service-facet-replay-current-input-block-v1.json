@@ -1,0 +1,15 @@
+{
+  "artifact": "pace-service-facet-replay-current-input-block",
+  "status": "blocked_local_offline_input_mismatch",
+  "external_requests": 0,
+  "failure": "facet cache missing planned facet for PU-L1-001",
+  "source": "benchmark/pace_research/service_facet_replay.py",
+  "inputs": {
+    "benchmark/results/pace_research/paired_framework/20261127-v32-obligation-rrf8-preflight-r2/cases.jsonl": "d03e0535fa3fa35cefc7cdcc23e5589d31eacebf4e211786bc78c1d732109702",
+    "benchmark/results/pace_research/facet_embeddings/20261127-v32-planned-facets.json": "0bd3140d360a7214a340e4aae1b3cf94c13c27931a74f761bf768750cbda753a",
+    "benchmark/qa/dataset/unified_62_seed42.json": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store/evidence.sqlite3": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736",
+    "benchmark/data/light_rag_pace_b0_20260914/rag_storage/light_rag_pace_b0_20260914/vdb_chunks.json": "25f43c669deb238a04945b86695138b24d5747758e03fc63946280343dc63ed9"
+  },
+  "decision": "do not regenerate or overwrite the historical facet cache; a new replay requires a newly frozen facet cache bound to the same dataset, cases and planner code"
+}

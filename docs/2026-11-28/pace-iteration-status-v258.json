@@ -1,0 +1,254 @@
+{
+  "artifact": "pace-iteration-status-v258",
+  "date": "2026-11-28",
+  "goal_status": "active",
+  "model_preference": "gpt-6-luna:stable",
+  "full50_gpt6_luna_baseline": {
+    "status": "running",
+    "run_dir": "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-full50-span",
+    "model": "gpt-6-luna:stable",
+    "question_count": 50,
+    "interval_seconds": 600,
+    "planned_external_requests": 188,
+    "request_rows": 26,
+    "judge_rows": 0,
+    "reused_generations": 12,
+    "all_new_rows_completed": true,
+    "all_new_model_readbacks": [
+      "gpt-6-luna"
+    ],
+    "last_request": {
+      "kind": "generate",
+      "question_id": "PU-L1-016",
+      "system": "ReMe",
+      "status": "response_received",
+      "response_model": "gpt-6-luna"
+    },
+    "frozen_cases_sha256": "33b409253f46890ee5d60e8c75da01b150284a11cd8e8e033142e48f54427445",
+    "scope": "Exploratory only; no mixing with formal GPT-5 score ledger."
+  },
+  "interim_contract_audit": {
+    "path": "docs/2026-11-28/gpt6-luna-v33-interim-citation-audit-v8.json",
+    "generation_rows": 38,
+    "complete_pairs": 19,
+    "PACE": {
+      "n_generations": 19,
+      "response_models": [
+        "gpt-6-luna"
+      ],
+      "all_completed": true,
+      "citation_free_n": 0,
+      "any_invalid_citation_n": 0,
+      "mean_unique_citations": 1.53,
+      "mean_answer_chars": 258.9
+    },
+    "ReMe": {
+      "n_generations": 19,
+      "response_models": [
+        "gpt-6-luna"
+      ],
+      "all_completed": true,
+      "citation_free_n": 0,
+      "any_invalid_citation_n": 0,
+      "mean_unique_citations": 2.05,
+      "mean_answer_chars": 433.4
+    },
+    "scope": "Message-hash binding, model readback, finish reason and citation index syntax only; not a Judge score."
+  },
+  "fragment_candidate": {
+    "status": "preflight_ready_same_model_pair",
+    "preflight": "docs/2026-11-27/gpt6-luna-v33-fragment-paired-preflight.json",
+    "question_ids": [
+      "PU-L3-024",
+      "PU-L3-027"
+    ],
+    "planned_requests_if_ReMe_seed_hashes_match": 6,
+    "trigger": "Execute after the frozen 50-question baseline run is terminal."
+  },
+  "numeric_nt_retrieval_probe": {
+    "status": "query_added_vector_pending",
+    "facet": "increased nuchal translucency 3.5 mm fetal echocardiography indication cardiac evaluation referral",
+    "BM25_target_rank": 1,
+    "no_embedding_sent_while_full50_running": true,
+    "facet_cache_delta_plan": {
+      "path": "docs/2026-11-28/pace-v33-facet-cache-delta-plan-v2.json",
+      "status": "ready_no_requests",
+      "new_facet_count": 1,
+      "questions": [
+        "PU-L2-017",
+        "PU-L2-019"
+      ],
+      "expected_embedding_requests": 1,
+      "external_requests": 0
+    }
+  },
+  "validation": {
+    "retrieval_fragmentation_citation_HTTP_tests": "passed",
+    "Ruff": "passed",
+    "Pyright": "0 errors, 0 warnings, 0 informations"
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "The full50 Judge phase has not started. Interim output-contract diagnostics do not establish superiority over ReMe."
+  },
+  "next": "Keep one sequential low-rate recovery stream. Audit generation completion and Judge scores; after it reaches terminal, perform gold-flag sensitivity and resume the preflighted fragment/NT-facet experiments sequentially.",
+  "fragment_answer_level_ablation": {
+    "status": "completed_offline_current_code_no_model_requests",
+    "cases": "benchmark/results/pace_research/paired_framework/20261127-v32-obligation-rrf8-preflight-r2/cases.jsonl",
+    "query_vectors": "benchmark/results/pace_research/facet_embeddings/20261127-v33-planned-facets.json",
+    "threshold_tokens": 1200,
+    "max_fragment_tokens": 900,
+    "questions": 50,
+    "control_macro_claim_overlap": 0.8859,
+    "candidate_macro_claim_overlap": 0.8981,
+    "control_source_recall": 0.94,
+    "candidate_source_recall": 0.96,
+    "paired_bootstrap_95_ci": [
+      -0.0009,
+      0.0286
+    ],
+    "paired_bootstrap_superiority_supported": false,
+    "ci_excluding_gold_flags": [
+      -0.001,
+      0.03
+    ],
+    "paired_contexts_changed": 50,
+    "baseline_r5_context_reproduction_mismatches": 5,
+    "candidate_budget_overflows": 0,
+    "promotion": "not promoted; proxy improvement is uncertain and context replay differs from historical frozen output on 5/50 cases."
+  },
+  "code_sha256": {
+    "benchmark/pace_research/alternate_paired_span_diagnostic.py": "c8db65bf000703c62ce98299b660ab87fddc1fc5a3608a338b166cbc661b85fa",
+    "tests/test_alternate_paired_span_diagnostic.py": "8fcd742b72d5fff2749e8f057fe863981047728d502286e5a4611423b2998ee2",
+    "prenatal_rag/evidence/fragmentation.py": "1e3c5312b75b7ed1f75d547ce3f55a96fec905143ab8bd998a68d0e8ad57b453",
+    "prenatal_rag/evidence/pace_package.py": "5e71f04ef390063cd41a15e0a912f2720eac835645496ed765adfa7555a2eae5",
+    "prenatal_rag/citations/backref.py": "536e6eead61086b72fa6f2b4d05c09bc7c2ffcfaaa35f8ff8b3bf8d17745cb54",
+    "prenatal_rag/service/contracts.py": "4f8c9dfee785d00729bf5349f8699bcb5aa78063ec4f819f52636abdd0f960b8",
+    "prenatal_rag/service/candidates.py": "ae181aa2d1d23f5dced8c1beb9913b55aa14569e62d967222f22a6e5d298f9c9",
+    "prenatal_rag/service/search.py": "658a1c8d41f12f6afc3fa87a4c24c2adb1f2bbfd5e4d8264614fa3cf896a5d7c",
+    "prenatal_rag/service/http.py": "fdacc2c1ac8d9d406c49bd399e66ae2d8b4d6776c5cd55b92ad708096114b357",
+    "reme_pace_adapter/facets.py": "84d700986b508f4126c2f0ace651e1971d9171b5a8108229646a7c52c9b6cd01",
+    "tests/test_evidence_fragmentation.py": "1c6c0c090af0641f65a848145208a0e9b91ab6cd6406f756418c6951b8f2caa0",
+    "tests/test_service_boundary.py": "d17d3dfcb1cc6563f724db9992821412bdeba6b9c6781393b2dd46d1b1871483",
+    "tests/test_reme_pace_adapter.py": "f7f9d44d0fe9c1bed038541c06be2a6a89f71203e9f7ddb088adb18532ef8251",
+    "tests/test_reme_plus.py": "1e23e94f05634257b9302a7ac97cc219c4428df7c80e3cf6ec52b01e9e832243"
+  },
+  "latest_observation": {
+    "process_pid": 794942,
+    "process_state": "alive",
+    "manifest_state": "running",
+    "run_dir": "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-full50-span",
+    "results_rows": 42,
+    "generation_rows": 42,
+    "judge_rows": 0,
+    "complete_generation_pairs": 21,
+    "response_models": [
+      "gpt-6-luna"
+    ],
+    "preflight_message_hash_matches": 42,
+    "generation_contract_issues": [],
+    "results_sha256": "8d9c3a78c979b963b7625fa7c422a286d8405ebb68a67ba780da6828cb610bdf",
+    "cases_sha256": "33b409253f46890ee5d60e8c75da01b150284a11cd8e8e033142e48f54427445",
+    "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "external_requests_manifest_counter": 0,
+    "last_generation": {
+      "question_id": "PU-L2-024",
+      "system": "ReMe",
+      "status": "response_received",
+      "response_model": "gpt-6-luna",
+      "finish_reason": "completed"
+    },
+    "scope": "Exploratory paired gpt-6-luna only; no merging into formal GPT-5 score ledger."
+  },
+  "answer_level_findings": {
+    "PU-L2-017": {
+      "PACE": "selects CVS from a cited >3.5 mm pathway but omits detailed fetal cardiac evaluation and 18-22 week anatomy scan.",
+      "ReMe": "recommends anatomy/risk screening and misses the gold diagnostic-testing offer and detailed fetal cardiac evaluation.",
+      "retrieval_gap": "both frozen contexts omit ISUOG-fetal-cardiac-screening-2023 anchor 542; planned NT >=3.5 mm facet ranks 542 first in BM25 only; vector pending."
+    },
+    "PU-L2-019": {
+      "PACE": "does not state CRL 42 mm is below the validated 45-84 mm range, repeat a valid NT measurement, or arrange fetal cardiac evaluation.",
+      "ReMe": "mentions interpreting NT against CRL but does not state the out-of-range comparison, repeat measurement, or fetal cardiac evaluation.",
+      "retrieval_gap": "PACE frozen context contains anchor 407 with the 45-84 mm passage, but in a long anchor; echo anchor absent."
+    },
+    "PU-L2-020": {
+      "PACE": "manual checklist review covers all 3 gold must-have statements and cites E3, whose source passage directly contains them.",
+      "ReMe": "covers repeat/referral and promptness but omits abnormality frequency 0.5-5%.",
+      "status": "manual gold/quote audit only; not a Judge result."
+    },
+    "PU-L1-008": {
+      "PACE": "states the cited threshold as after 14 weeks and explicitly withholds a conclusion for exactly 14 weeks.",
+      "ReMe": "says at or after 14 weeks despite the cited singleton passage saying after 14; lexical source-bound audit flagged gestational_boundary_drift.",
+      "status": "gold/source wording review required; no automatic score adjustment."
+    },
+    "PU-L2-022": {
+      "PACE": "covers normal left position, approximately one-third size, referral triggers and specific examples; omits that fetal stomach and heart on the same left side determine cardiac situs. The cited E2 passage contains this relationship.",
+      "classification": "answer completeness omission, not retrieval absence; manually checked against frozen context and gold.",
+      "ReMe": "covers stomach position/size/referral examples and notes association with congenital anomaly; omits that the stomach and heart on the same left side determine situs.",
+      "paired_status": "both answers omit the gold situs relation; both have direct stomach/referral evidence in their cited passage."
+    },
+    "PU-L2-023": {
+      "PACE": "covers stomach, umbilical vein, optional gallbladder from left to right and abnormal-location association with congenital anomalies; all three gold must-have statements are represented in one directly supporting cited passage E5.",
+      "status": "manual source-bound review; not a Judge score.",
+      "ReMe": "covers all three gold statements in two sentences, with E1 directly supporting the source passage.",
+      "paired_status": "both PACE and ReMe cover all gold must-have statements in this generated pair; no Judge score yet."
+    },
+    "PU-L2-024": {
+      "PACE": "covers the stated high-risk context, all five PAS sonographic features, and need for detailed evaluation, with direct citation E4.",
+      "status": "manual source-bound review; pending ReMe pair/Judge.",
+      "ReMe": "covers the same five PAS features and risk context; both arms currently appear complete on this case by manual source-bound audit.",
+      "paired_status": "both PACE and ReMe answers cover the frozen gold must-have features; awaiting independent Judge."
+    },
+    "PU-L2-025": {
+      "PACE_retry": "retry is now complete at finish_reason=completed with requested model readback; this replaces only the prior truncated answer.",
+      "gold_gap": "does not mention emergency referral for abnormal UA Doppler or maternal hypertension/pre-eclampsia symptoms, although the rule is present in cited frozen context E1.",
+      "classification": "answer omission; retrieval evidence exists; await independent Judge."
+    }
+  },
+  "recovery": {
+    "status": "running",
+    "pid": 1349045,
+    "exec_session_id": 89912,
+    "process_state": "alive",
+    "source_run": "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-full50-span",
+    "source_manifest_status": "aborted_on_incomplete_generation",
+    "source_results_sha256": "8cf54259f3971a3255d8c9d9ab116affe31e6e1a947f0cc152c036236b18a43f",
+    "preflight": "docs/2026-11-28/gpt6-luna-v33-full50-recovery-preflight-v2.json",
+    "preflight_sha256": "5ee8fc8684de46bbf550411579ed684c6de493e58f749882ce2e8dab80079739",
+    "output_dir": "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-full50-recovery-v2",
+    "manifest_status": "running",
+    "external_requests": 1,
+    "interval_seconds": 600.0,
+    "initial_delay_seconds": 600.0,
+    "generation_max_output_tokens": 4500,
+    "reused_generation_count": 54,
+    "incomplete_seed_excluded_before_merge": 1,
+    "missing_generation_cells": 46,
+    "planned_judge_requests": 100,
+    "seed_results_sha256": "52d1e4ff4ba36de4fb1c54ae38b0758d7f58b8aec2864986acf446574a9863df",
+    "seed_manifest_sha256": "1f0da051b3579722d9f5536384014759e741508030ea3e05f0f74a26c3fea47c",
+    "in_flight": null,
+    "last_request": {
+      "kind": "generate",
+      "question_id": "PU-L2-025",
+      "system": "PACE",
+      "status": "response_received",
+      "request_id": "69ecceae-f2e6-4e1b-9c3c-3caf6f9aa2c5",
+      "response_model": "gpt-6-luna"
+    },
+    "scope": "exploratory gpt-6-luna only; never merge with formal GPT-5 score ledger.",
+    "result_rows": 1,
+    "recovery_results_sha256": "19b95738207460d8a6b7bc11614e9eb0fed0379c886cd746894907bfd1f0f0a6",
+    "recovery_manifest_sha256": "447bb4af08468cc6f2bfef50e7c8fea8a20e75918805e4bd9cbf11e91d59d42d",
+    "first_retry": {
+      "question_id": "PU-L2-025",
+      "system": "PACE",
+      "status": "response_received",
+      "finish_reason": "completed",
+      "response_model": "gpt-6-luna",
+      "request_id": "69ecceae-f2e6-4e1b-9c3c-3caf6f9aa2c5",
+      "elapsed_seconds": 20.368
+    },
+    "first_retry_completed": true
+  }
+}

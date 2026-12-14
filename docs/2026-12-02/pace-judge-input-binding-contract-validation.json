@@ -1,0 +1,69 @@
+{
+  "artifact": "pace-judge-input-binding-contract-validation",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "scope": "Strengthen the offline promotion evidence contract so Judge input hashes are independently recomputable without storing full evidence context.",
+  "changes": {
+    "binding_schema": "pace-judge-input-binding-v1",
+    "descriptor_fields": [
+      "schema_version",
+      "question_sha256",
+      "answer_sha256",
+      "context_sha256",
+      "question_utf8_bytes",
+      "answer_utf8_bytes",
+      "context_utf8_bytes",
+      "judge_system_prompt_sha256",
+      "judge_user_prompt_sha256",
+      "judge_system_prompt_utf8_bytes",
+      "judge_user_prompt_utf8_bytes",
+      "judge_messages_sha256",
+      "context_renderer_version"
+    ],
+    "judge_input_sha256": "legacy payload digest retained as sha256 of canonical question/answer/context JSON",
+    "judge_payload_sha256": "explicit alias of the legacy payload digest; equality is required to detect one-sided tampering",
+    "promotion_gate": "requires exact descriptor keys, recomputed question/answer hashes, context-hash equality, byte-length checks, descriptor digest equality, and payload digest format",
+    "offline_dependency_boundary": "promotion gate statistics are recomputed locally and no longer import the optional runner/tiktoken dependency",
+    "prompt_binding": "Hashes and byte lengths of the exact Judge system and user prompts are included; production runner passes the prompts after build_judge_messages, and the gate compares the recorded messages_sha256 to the binding.",
+    "judge_input_binding_sha256": "new sha256 of canonical descriptor; independently recomputable from the saved row and context digest",
+    "safety_judge_binding": "L4 safety Judge rows now use the same binding schema with context_renderer_version=safety-v1; promotion validation checks their question, answer digest, prompt/message digest, and descriptor digest before counting safety flags."
+  },
+  "validation": {
+    "command": ".venv/bin/pytest -q tests/test_paired_framework_run.py tests/test_reme_plus_promotion_gate.py tests/test_judge_binding.py tests/test_bm25_vector_rrf_contract.py tests/test_history_archive.py tests/test_reme_qa_contract.py",
+    "tests_collected": 104,
+    "tests_passed": 104,
+    "external_requests": 0,
+    "ruff": "passed",
+    "py_compile": "passed",
+    "git_diff_check": "passed",
+    "static_audit_index_before_update": "69 artifacts, 69 hashes matched",
+    "latest_test_breakdown": {
+      "tests/test_bm25_vector_rrf_contract.py": 7,
+      "tests/test_history_archive.py": 2,
+      "tests/test_judge_binding.py": 4,
+      "tests/test_paired_framework_run.py": 47,
+      "tests/test_reme_plus_promotion_gate.py": 37,
+      "tests/test_reme_qa_contract.py": 7
+    },
+    "runtime_environment": "repository .venv (pre-existing; no package installation or network access)"
+  },
+  "negative_cases_covered": [
+    "missing or malformed binding is rejected",
+    "changed answer is rejected by answer hash and descriptor checks",
+    "changed context digest is rejected",
+    "descriptor length tampering changes the recomputed digest",
+    "historical rows without the new binding are not promotion eligible"
+  ],
+  "limitations": [
+    "No external model, HTTP request, embedding service, or online judge was used.",
+    "The payload digest is retained for correlation; independent recomputation of the full payload still requires the original context, while the descriptor digest is independently recomputable.",
+    "Existing historical paired-results artifacts predate this schema and must be rerun before any formal promotion claim."
+  ],
+  "source_sha256": {
+    "benchmark/pace_research/judge_binding.py": "952e4b32af8817db98ce46236df36981f8a8cc7a125fbaa70f9a8d73bd19dac5",
+    "benchmark/pace_research/reme_plus_promotion_gate.py": "96762ee05362bbd09fc5bb4c9e5e75a52f34a752bec348c65acb1a902ead4626",
+    "benchmark/pace_research/paired_framework_run.py": "6edcae4e4ca91770fee61bde6cb22fdb43266650859ed6b46ebf4a09800e70cf",
+    "tests/test_judge_binding.py": "c45ffafb69c2179af2096acbf4d4640e08b390a4cbf1dbf70693d0a2611e6f3f",
+    "tests/test_reme_plus_promotion_gate.py": "4ae14be7b09cedfdef0e6c13a7ec6310994bfe45f2e39d19aa2e9d860e8f1082"
+  }
+}

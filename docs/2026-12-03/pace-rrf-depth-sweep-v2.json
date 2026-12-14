@@ -1,0 +1,687 @@
+{
+  "artifact": "pace-fixed-rrf-retrieval-depth-sweep",
+  "scope": "offline gold-aware retrieval/context diagnostic; not an answer-quality or safety evaluation",
+  "rrf_policy": "bm25_vector_rrf",
+  "rrf_k": 60,
+  "depths_per_channel": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    16,
+    32,
+    48
+  ],
+  "question_count": 50,
+  "external_requests": 0,
+  "gold_isolation": "Each depth's candidate contexts are built from query text, channel rankings, source text and frozen selection rules; gold is read only for that depth's post-hoc metrics.",
+  "inputs": {
+    "comparison_sha256": "8eadc93272a6c5e498b95806b757cf4d96e1f389188cdd83f75416a11bbcc4dd",
+    "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "results_sha256": "8865399c37c148fea0fd185ed0ab693f6679de8ab39a8a68e0a6c422b99e5fac",
+    "evidence_store_sha256": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736",
+    "vector_index_sha256": "25f43c669deb238a04945b86695138b24d5747758e03fc63946280343dc63ed9",
+    "query_vectors_sha256": "e6b037f790ec92737dac3571100da2ce48ed6a358f0b9bf0c2b130e20887cf54"
+  },
+  "code_sha256": {
+    "depth_sweep": "31874a726d5a85941d5480e986a9b33b547f7cb582b832b2f96ad5b8045131ba",
+    "context_builder": "df6640dd959d046676c3b15c5defc522d84481a7cdb30722832ad6c896d34da0",
+    "fragmenter": "81862f52322937f7855333d4e4513a6f03d52e20a9a7c69ec51f095a978d5ca3",
+    "evidence_budget": "b1473c9b74fa93aa9d63aecaf69bf3d9725df409c6f239c7476c7c51dbc299cd",
+    "gold_coverage": "9857dbf0bd6b9249fc315c001de909d2ff27c2e1545c3aefd758882a084d64ef",
+    "rrf_ablation_metrics": "1ea3f4b0a0d30417dceede91d3f788e56ba2c478d1ac0d5a88163bd7a8f8d9de",
+    "retrieval_pipeline": "beb76794d8497abdbce8a8a48079f37d03352add2a42635a5307e76252bdbcaa",
+    "rrf_implementation": "3fae43afcbaab219907dcbec159629047bb382584710f25f1e134bc106a1ed94"
+  },
+  "per_depth": {
+    "4": {
+      "retrieval_means": {
+        "bm25": {
+          "recall_at_k": 0.9,
+          "source_precision_at_k": 0.4467,
+          "gold_facet_term_recall": 0.8184
+        },
+        "vector": {
+          "recall_at_k": 0.82,
+          "source_precision_at_k": 0.4583,
+          "gold_facet_term_recall": 0.7594
+        },
+        "rrf": {
+          "recall_at_k": 0.91,
+          "source_precision_at_k": 0.4633,
+          "gold_facet_term_recall": 0.8244
+        }
+      },
+      "rrf_vs_per_question_best_single": {
+        "recall_at_k": {
+          "mean_delta": -0.02,
+          "wins_ties_losses": [
+            1,
+            47,
+            2
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.07,
+            0.02
+          ],
+          "superiority_supported": false
+        },
+        "source_precision_at_k": {
+          "mean_delta": -0.0983,
+          "wins_ties_losses": [
+            6,
+            23,
+            21
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.155,
+            -0.0467
+          ],
+          "superiority_supported": false
+        },
+        "gold_facet_term_recall": {
+          "mean_delta": -0.0128,
+          "wins_ties_losses": [
+            6,
+            31,
+            13
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0283,
+            0.0022
+          ],
+          "superiority_supported": false
+        }
+      },
+      "selected_context": {
+        "questions_with_any_gold_source": 49,
+        "mean_selected_gold_source_recall": 0.91,
+        "macro_claim_overlap": 0.8635,
+        "pooled_claim_overlap": 0.8532,
+        "claims_ge_0_4": 174,
+        "n_claims": 180,
+        "macro_delta_vs_bm25_top16_control": 0.1124,
+        "paired_ci_95_vs_bm25_top16_control": [
+          0.0856,
+          0.1401
+        ],
+        "wins_ties_losses_vs_bm25_top16_control": [
+          44,
+          2,
+          4
+        ],
+        "mean_tokens": 4981.72,
+        "max_tokens": 7832,
+        "all_within_budget": true
+      }
+    },
+    "6": {
+      "retrieval_means": {
+        "bm25": {
+          "recall_at_k": 0.94,
+          "source_precision_at_k": 0.3543,
+          "gold_facet_term_recall": 0.8552
+        },
+        "vector": {
+          "recall_at_k": 0.82,
+          "source_precision_at_k": 0.3387,
+          "gold_facet_term_recall": 0.8141
+        },
+        "rrf": {
+          "recall_at_k": 0.95,
+          "source_precision_at_k": 0.385,
+          "gold_facet_term_recall": 0.8561
+        }
+      },
+      "rrf_vs_per_question_best_single": {
+        "recall_at_k": {
+          "mean_delta": 0.01,
+          "wins_ties_losses": [
+            2,
+            47,
+            1
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.02,
+            0.05
+          ],
+          "superiority_supported": false
+        },
+        "source_precision_at_k": {
+          "mean_delta": -0.0357,
+          "wins_ties_losses": [
+            11,
+            18,
+            21
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.08,
+            0.009
+          ],
+          "superiority_supported": false
+        },
+        "gold_facet_term_recall": {
+          "mean_delta": -0.0195,
+          "wins_ties_losses": [
+            3,
+            31,
+            16
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0333,
+            -0.006
+          ],
+          "superiority_supported": false
+        }
+      },
+      "selected_context": {
+        "questions_with_any_gold_source": 50,
+        "mean_selected_gold_source_recall": 0.95,
+        "macro_claim_overlap": 0.8812,
+        "pooled_claim_overlap": 0.8707,
+        "claims_ge_0_4": 175,
+        "n_claims": 180,
+        "macro_delta_vs_bm25_top16_control": 0.1301,
+        "paired_ci_95_vs_bm25_top16_control": [
+          0.1062,
+          0.155
+        ],
+        "wins_ties_losses_vs_bm25_top16_control": [
+          48,
+          2,
+          0
+        ],
+        "mean_tokens": 6782.14,
+        "max_tokens": 7835,
+        "all_within_budget": true
+      }
+    },
+    "8": {
+      "retrieval_means": {
+        "bm25": {
+          "recall_at_k": 0.95,
+          "source_precision_at_k": 0.2739,
+          "gold_facet_term_recall": 0.8771
+        },
+        "vector": {
+          "recall_at_k": 0.85,
+          "source_precision_at_k": 0.29,
+          "gold_facet_term_recall": 0.8304
+        },
+        "rrf": {
+          "recall_at_k": 0.96,
+          "source_precision_at_k": 0.31,
+          "gold_facet_term_recall": 0.879
+        }
+      },
+      "rrf_vs_per_question_best_single": {
+        "recall_at_k": {
+          "mean_delta": 0.01,
+          "wins_ties_losses": [
+            2,
+            47,
+            1
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.02,
+            0.04
+          ],
+          "superiority_supported": false
+        },
+        "source_precision_at_k": {
+          "mean_delta": -0.0194,
+          "wins_ties_losses": [
+            10,
+            20,
+            20
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.046,
+            0.0064
+          ],
+          "superiority_supported": false
+        },
+        "gold_facet_term_recall": {
+          "mean_delta": -0.0108,
+          "wins_ties_losses": [
+            4,
+            33,
+            13
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.025,
+            0.0012
+          ],
+          "superiority_supported": false
+        }
+      },
+      "selected_context": {
+        "questions_with_any_gold_source": 50,
+        "mean_selected_gold_source_recall": 0.96,
+        "macro_claim_overlap": 0.8866,
+        "pooled_claim_overlap": 0.8775,
+        "claims_ge_0_4": 177,
+        "n_claims": 180,
+        "macro_delta_vs_bm25_top16_control": 0.1355,
+        "paired_ci_95_vs_bm25_top16_control": [
+          0.11,
+          0.1615
+        ],
+        "wins_ties_losses_vs_bm25_top16_control": [
+          47,
+          3,
+          0
+        ],
+        "mean_tokens": 7528.08,
+        "max_tokens": 7870,
+        "all_within_budget": true
+      }
+    },
+    "10": {
+      "retrieval_means": {
+        "bm25": {
+          "recall_at_k": 0.95,
+          "source_precision_at_k": 0.2289,
+          "gold_facet_term_recall": 0.8898
+        },
+        "vector": {
+          "recall_at_k": 0.87,
+          "source_precision_at_k": 0.2494,
+          "gold_facet_term_recall": 0.8606
+        },
+        "rrf": {
+          "recall_at_k": 0.96,
+          "source_precision_at_k": 0.254,
+          "gold_facet_term_recall": 0.8914
+        }
+      },
+      "rrf_vs_per_question_best_single": {
+        "recall_at_k": {
+          "mean_delta": 0.01,
+          "wins_ties_losses": [
+            2,
+            47,
+            1
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.02,
+            0.04
+          ],
+          "superiority_supported": false
+        },
+        "source_precision_at_k": {
+          "mean_delta": -0.0285,
+          "wins_ties_losses": [
+            11,
+            13,
+            26
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0525,
+            -0.0052
+          ],
+          "superiority_supported": false
+        },
+        "gold_facet_term_recall": {
+          "mean_delta": -0.0136,
+          "wins_ties_losses": [
+            3,
+            31,
+            16
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0262,
+            -0.0016
+          ],
+          "superiority_supported": false
+        }
+      },
+      "selected_context": {
+        "questions_with_any_gold_source": 50,
+        "mean_selected_gold_source_recall": 0.96,
+        "macro_claim_overlap": 0.8795,
+        "pooled_claim_overlap": 0.8711,
+        "claims_ge_0_4": 176,
+        "n_claims": 180,
+        "macro_delta_vs_bm25_top16_control": 0.1284,
+        "paired_ci_95_vs_bm25_top16_control": [
+          0.102,
+          0.1553
+        ],
+        "wins_ties_losses_vs_bm25_top16_control": [
+          46,
+          2,
+          2
+        ],
+        "mean_tokens": 7520.84,
+        "max_tokens": 7860,
+        "all_within_budget": true
+      }
+    },
+    "12": {
+      "retrieval_means": {
+        "bm25": {
+          "recall_at_k": 0.96,
+          "source_precision_at_k": 0.2075,
+          "gold_facet_term_recall": 0.9093
+        },
+        "vector": {
+          "recall_at_k": 0.87,
+          "source_precision_at_k": 0.2327,
+          "gold_facet_term_recall": 0.8677
+        },
+        "rrf": {
+          "recall_at_k": 0.96,
+          "source_precision_at_k": 0.2335,
+          "gold_facet_term_recall": 0.8995
+        }
+      },
+      "rrf_vs_per_question_best_single": {
+        "recall_at_k": {
+          "mean_delta": 0.0,
+          "wins_ties_losses": [
+            1,
+            48,
+            1
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.03,
+            0.03
+          ],
+          "superiority_supported": false
+        },
+        "source_precision_at_k": {
+          "mean_delta": -0.0322,
+          "wins_ties_losses": [
+            9,
+            14,
+            27
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0551,
+            -0.0092
+          ],
+          "superiority_supported": false
+        },
+        "gold_facet_term_recall": {
+          "mean_delta": -0.0193,
+          "wins_ties_losses": [
+            2,
+            32,
+            16
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0319,
+            -0.0069
+          ],
+          "superiority_supported": false
+        }
+      },
+      "selected_context": {
+        "questions_with_any_gold_source": 50,
+        "mean_selected_gold_source_recall": 0.96,
+        "macro_claim_overlap": 0.88,
+        "pooled_claim_overlap": 0.8721,
+        "claims_ge_0_4": 176,
+        "n_claims": 180,
+        "macro_delta_vs_bm25_top16_control": 0.1289,
+        "paired_ci_95_vs_bm25_top16_control": [
+          0.1008,
+          0.1571
+        ],
+        "wins_ties_losses_vs_bm25_top16_control": [
+          45,
+          2,
+          3
+        ],
+        "mean_tokens": 7539.88,
+        "max_tokens": 7877,
+        "all_within_budget": true
+      }
+    },
+    "16": {
+      "retrieval_means": {
+        "bm25": {
+          "recall_at_k": 0.98,
+          "source_precision_at_k": 0.17,
+          "gold_facet_term_recall": 0.9186
+        },
+        "vector": {
+          "recall_at_k": 0.88,
+          "source_precision_at_k": 0.1956,
+          "gold_facet_term_recall": 0.8837
+        },
+        "rrf": {
+          "recall_at_k": 0.97,
+          "source_precision_at_k": 0.1927,
+          "gold_facet_term_recall": 0.9197
+        }
+      },
+      "rrf_vs_per_question_best_single": {
+        "recall_at_k": {
+          "mean_delta": -0.02,
+          "wins_ties_losses": [
+            0,
+            48,
+            2
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.05,
+            0.0
+          ],
+          "superiority_supported": false
+        },
+        "source_precision_at_k": {
+          "mean_delta": -0.0306,
+          "wins_ties_losses": [
+            9,
+            12,
+            29
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0471,
+            -0.0143
+          ],
+          "superiority_supported": false
+        },
+        "gold_facet_term_recall": {
+          "mean_delta": -0.0085,
+          "wins_ties_losses": [
+            5,
+            33,
+            12
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0199,
+            0.0027
+          ],
+          "superiority_supported": false
+        }
+      },
+      "selected_context": {
+        "questions_with_any_gold_source": 50,
+        "mean_selected_gold_source_recall": 0.97,
+        "macro_claim_overlap": 0.8654,
+        "pooled_claim_overlap": 0.8582,
+        "claims_ge_0_4": 177,
+        "n_claims": 180,
+        "macro_delta_vs_bm25_top16_control": 0.1143,
+        "paired_ci_95_vs_bm25_top16_control": [
+          0.0839,
+          0.1462
+        ],
+        "wins_ties_losses_vs_bm25_top16_control": [
+          41,
+          2,
+          7
+        ],
+        "mean_tokens": 7567.32,
+        "max_tokens": 7865,
+        "all_within_budget": true
+      }
+    },
+    "32": {
+      "retrieval_means": {
+        "bm25": {
+          "recall_at_k": 0.99,
+          "source_precision_at_k": 0.1029,
+          "gold_facet_term_recall": 0.9382
+        },
+        "vector": {
+          "recall_at_k": 0.9,
+          "source_precision_at_k": 0.1261,
+          "gold_facet_term_recall": 0.9134
+        },
+        "rrf": {
+          "recall_at_k": 0.99,
+          "source_precision_at_k": 0.1254,
+          "gold_facet_term_recall": 0.9407
+        }
+      },
+      "rrf_vs_per_question_best_single": {
+        "recall_at_k": {
+          "mean_delta": 0.0,
+          "wins_ties_losses": [
+            0,
+            50,
+            0
+          ],
+          "paired_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ],
+          "superiority_supported": false
+        },
+        "source_precision_at_k": {
+          "mean_delta": -0.0142,
+          "wins_ties_losses": [
+            11,
+            11,
+            28
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0238,
+            -0.0048
+          ],
+          "superiority_supported": false
+        },
+        "gold_facet_term_recall": {
+          "mean_delta": -0.0029,
+          "wins_ties_losses": [
+            5,
+            37,
+            8
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0084,
+            0.0024
+          ],
+          "superiority_supported": false
+        }
+      },
+      "selected_context": {
+        "questions_with_any_gold_source": 50,
+        "mean_selected_gold_source_recall": 0.99,
+        "macro_claim_overlap": 0.862,
+        "pooled_claim_overlap": 0.8542,
+        "claims_ge_0_4": 175,
+        "n_claims": 180,
+        "macro_delta_vs_bm25_top16_control": 0.1109,
+        "paired_ci_95_vs_bm25_top16_control": [
+          0.079,
+          0.1429
+        ],
+        "wins_ties_losses_vs_bm25_top16_control": [
+          42,
+          1,
+          7
+        ],
+        "mean_tokens": 7713.88,
+        "max_tokens": 7879,
+        "all_within_budget": true
+      }
+    },
+    "48": {
+      "retrieval_means": {
+        "bm25": {
+          "recall_at_k": 1.0,
+          "source_precision_at_k": 0.0756,
+          "gold_facet_term_recall": 0.9451
+        },
+        "vector": {
+          "recall_at_k": 0.91,
+          "source_precision_at_k": 0.0952,
+          "gold_facet_term_recall": 0.9257
+        },
+        "rrf": {
+          "recall_at_k": 1.0,
+          "source_precision_at_k": 0.0925,
+          "gold_facet_term_recall": 0.9494
+        }
+      },
+      "rrf_vs_per_question_best_single": {
+        "recall_at_k": {
+          "mean_delta": 0.0,
+          "wins_ties_losses": [
+            0,
+            50,
+            0
+          ],
+          "paired_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ],
+          "superiority_supported": false
+        },
+        "source_precision_at_k": {
+          "mean_delta": -0.0114,
+          "wins_ties_losses": [
+            10,
+            8,
+            32
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0165,
+            -0.0067
+          ],
+          "superiority_supported": false
+        },
+        "gold_facet_term_recall": {
+          "mean_delta": -0.0042,
+          "wins_ties_losses": [
+            2,
+            40,
+            8
+          ],
+          "paired_bootstrap_95_ci": [
+            -0.0091,
+            0.0002
+          ],
+          "superiority_supported": false
+        }
+      },
+      "selected_context": {
+        "questions_with_any_gold_source": 50,
+        "mean_selected_gold_source_recall": 1.0,
+        "macro_claim_overlap": 0.8437,
+        "pooled_claim_overlap": 0.8356,
+        "claims_ge_0_4": 173,
+        "n_claims": 180,
+        "macro_delta_vs_bm25_top16_control": 0.0926,
+        "paired_ci_95_vs_bm25_top16_control": [
+          0.0624,
+          0.1238
+        ],
+        "wins_ties_losses_vs_bm25_top16_control": [
+          42,
+          1,
+          7
+        ],
+        "mean_tokens": 7770.04,
+        "max_tokens": 7900,
+        "all_within_budget": true
+      }
+    }
+  }
+}

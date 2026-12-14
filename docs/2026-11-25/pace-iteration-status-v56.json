@@ -1,0 +1,29 @@
+{
+  "artifact": "pace-iteration-status-v56",
+  "date": "2026-11-25",
+  "objective": "gold-and-experiment-driven PACE iteration against ReMe",
+  "formal_run": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v28-formal-preflight-arm-specific",
+    "status_at_artifact_creation": "generation_in_progress",
+    "observed_completed_generation_rows": 3,
+    "observed_http_errors": 0,
+    "frozen_protocol_unchanged": true
+  },
+  "gold_driven_finding": {
+    "question_id": "PU-L1-001",
+    "finding": "Formal PACE context contained an explicit CRL 45-84 mm passage, but the generated answer claimed the numeric range was unsupported.",
+    "cause": "v28 narrow routing covered CRL=42 mm next-step questions but did not cover CRL/NT measurement-standard questions.",
+    "repair": "Add a gold-blind CRL/NT validated-range retrieval probe and an answer contract that binds explicit 45-84 mm evidence while distinguishing CRL from the 11-14 week window.",
+    "formal_effect": "not applied to the already frozen run; reserved for the next preflight"
+  },
+  "validation": {
+    "tests": "tests/test_reme_plus.py tests/test_reme_plus_pipeline.py",
+    "result": "all passed",
+    "compileall": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "The running formal protocol remains the authoritative v28 result and cannot be retroactively changed.",
+    "A new preflight is required to evaluate this repair formally."
+  ]
+}

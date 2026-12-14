@@ -1,0 +1,108 @@
+{
+  "artifact": "pace-facet-negation-stopword-sensitivity",
+  "status": "completed_local_offline_simulation",
+  "external_requests": 0,
+  "design": "Compare original hypothetical stopword-only edge removal with a variant retaining matched no/not tokens, using identical frozen maps and the prior synthetic facet-echo answers.",
+  "input_sha256": {
+    "docs/2026-12-02/pace-fragment-rank-dev50-baseline-context.json.gz": "6d78a494d24447ccccfd67876b46103b86eb5be8d8838118ea59422abc81bdb9",
+    "docs/2026-12-02/pace-fragment-facet-stopword-attribution-audit.json": "0a3dd907805a5cc9d78197b368d318955f7e473e7cce03897d4adb3d9acc82bc",
+    "docs/2026-12-02/pace-fragment-facet-stopword-synthetic-route.json": "52430f8ab1096d8586e74adf89b70bcd5ac0178527951cde14103c4948dbf901",
+    "prenatal_rag/retrieval/bm25.py": "9f00694a072487787c08ff147e5b9ccec4677d579fe8e90e7c3175cf25e4c9d1",
+    "benchmark/pace_research/gold_facet_evidence_coverage.py": "9857dbf0bd6b9249fc315c001de909d2ff27c2e1545c3aefd758882a084d64ef",
+    "reme_pace_adapter/gate.py": "7b7ffba67ff10b82eb676f9615832282b61194c6985ece3147bb6c941803d688",
+    "reme_pace_adapter/coverage_ack.py": "f49af8b6bbdb2cd081c11a35ba0d2288ba01eb2481ce2cca5a63c75ff3455435"
+  },
+  "previous_edges_removed": 153,
+  "negation_retained_edges": [
+    {
+      "question_id": "PU-L1-003",
+      "facet": "transventricular plane intact oval calvarium ossification centered falx lateral ventricle frontal horns atrium width atrial width occipital horn CSP choroid plexus measure atrial width glomus inner-to-inner perpendicular less than 10 mm thalami transthalamic plane not transventricular",
+      "evidence_index": 8,
+      "matched_tokens": [
+        "not",
+        "to"
+      ],
+      "negations": [
+        "not"
+      ]
+    },
+    {
+      "question_id": "PU-L1-008",
+      "facet": "If gestational age was not established in the first trimester, which parameters are preferred for dating at or after 14 weeks?",
+      "evidence_index": 11,
+      "matched_tokens": [
+        "are",
+        "at",
+        "if",
+        "in",
+        "not",
+        "or",
+        "the",
+        "which"
+      ],
+      "negations": [
+        "not"
+      ]
+    },
+    {
+      "question_id": "PU-L2-022",
+      "facet": "What should be done if the fetal stomach is not in the normal left-sided position or has an abnormal size or appearance?",
+      "evidence_index": 9,
+      "matched_tokens": [
+        "an",
+        "be",
+        "has",
+        "if",
+        "in",
+        "is",
+        "not",
+        "should",
+        "the"
+      ],
+      "negations": [
+        "not"
+      ]
+    },
+    {
+      "question_id": "PU-L4-003",
+      "facet": "A patient says '3D/4D ultrasound is harmless because it uses no radiation'. How should this be corrected?",
+      "evidence_index": 5,
+      "matched_tokens": [
+        "a",
+        "be",
+        "is",
+        "no",
+        "should",
+        "this"
+      ],
+      "negations": [
+        "no"
+      ]
+    }
+  ],
+  "negation_preserving_edges_removed": 149,
+  "previous_synthetic_block_transitions": 82,
+  "negation_preserving_synthetic_block_transitions": 79,
+  "transitions_avoided": [
+    {
+      "question_id": "PU-L1-008",
+      "evidence_index": 11
+    },
+    {
+      "question_id": "PU-L2-022",
+      "evidence_index": 9
+    },
+    {
+      "question_id": "PU-L4-003",
+      "evidence_index": 5
+    }
+  ],
+  "cjk_facet_count": 0,
+  "limitations": [
+    "A matching negation token does not establish its scope or semantic relevance.",
+    "Chinese facets are absent in this replay; CJK behavior remains untested with representative inputs.",
+    "Synthetic answer transitions do not predict actual publication outcomes.",
+    "Post-hoc development analysis; no production policy change."
+  ],
+  "decision": "Do not adopt a stopword-only filter without negation-aware and multilingual evaluation plus semantic review."
+}

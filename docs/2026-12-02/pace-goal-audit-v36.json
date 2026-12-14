@@ -1,0 +1,236 @@
+{
+  "artifact": "pace-goal-audit-v36",
+  "status": "current_local_offline_audit",
+  "external_requests": 0,
+  "goal": "实验驱动框架,不断优化",
+  "items": [
+    {
+      "id": "architecture_boundary",
+      "status": "verified",
+      "requirement": "PACE owns retrieval/evidence verification; ReMe is QA context processing, not RAG",
+      "evidence": [
+        "state",
+        "answer_workflow",
+        "reme_qa",
+        "reme_context"
+      ]
+    },
+    {
+      "id": "fixed_rrf",
+      "status": "verified",
+      "requirement": "BM25 and vector retrieval use fixed RRF",
+      "evidence": [
+        "search",
+        "rrf"
+      ]
+    },
+    {
+      "id": "mandatory_context_processing",
+      "status": "verified",
+      "requirement": "QA paths optimize context before generation",
+      "evidence": [
+        "reme_qa",
+        "reme_context",
+        "regression"
+      ]
+    },
+    {
+      "id": "publication_fail_closed",
+      "status": "verified",
+      "requirement": "Citation/version/safety/claim binding gates are shared and fail closed",
+      "evidence": [
+        "answer_workflow",
+        "gate",
+        "verify",
+        "regression"
+      ]
+    },
+    {
+      "id": "offline_reproducibility",
+      "status": "verified",
+      "requirement": "Current-source manifest, supplement, frozen/runtime/probes and full preflight are bound",
+      "evidence": [
+        "preflight",
+        "index"
+      ]
+    },
+    {
+      "id": "fragment_experiment",
+      "status": "exploratory",
+      "requirement": "Fragment ranking candidates have reproducible paired proxy results",
+      "evidence": [
+        "index",
+        "review_packet"
+      ]
+    },
+    {
+      "id": "endpoint_reserve_factorial_experiment",
+      "status": "exploratory",
+      "requirement": "Current-source endpoint reserve variants are evaluated with fixed PACE candidates and mandatory ReMe before any promotion.",
+      "evidence": [
+        "endpoint_preflight",
+        "endpoint_posthoc",
+        "endpoint_tests"
+      ]
+    },
+    {
+      "id": "reme_context_binding_integrity",
+      "status": "verified",
+      "requirement": "Mandatory ReMe context processing preserves canonical prompt labels, evidence identity, hashes and candidate-pool boundaries.",
+      "evidence": [
+        "context_binding_audit",
+        "context_binding_test"
+      ]
+    },
+    {
+      "id": "runtime_label_contract",
+      "status": "verified",
+      "requirement": "The live local QA context path preserves PACE package citation indices when ReMe reorders context before generation.",
+      "evidence": [
+        "runtime_label_probe",
+        "runtime_label_test",
+        "context_trace"
+      ]
+    },
+    {
+      "id": "qa_application_runtime_flow",
+      "status": "verified",
+      "requirement": "The local QA application path passes ReMe-optimized evidence to generation and PACE verification before publication gating.",
+      "evidence": [
+        "qa_runtime_probe",
+        "qa_runtime_source",
+        "qa_runtime_test"
+      ]
+    },
+    {
+      "id": "reme_failure_fail_closed",
+      "status": "verified",
+      "requirement": "If mandatory ReMe context processing fails, both local and async QA paths stop before generation and PACE verification.",
+      "evidence": [
+        "fail_closed_probe",
+        "fail_closed_source",
+        "fail_closed_test"
+      ]
+    },
+    {
+      "id": "reme_dropped_citation_boundary",
+      "status": "verified",
+      "requirement": "Evidence dropped by ReMe cannot be cited or published; retained sparse PACE indices still map correctly through verify.",
+      "evidence": [
+        "dropped_citation_probe",
+        "dropped_citation_source",
+        "dropped_citation_test"
+      ]
+    },
+    {
+      "id": "reme_compaction_failure_fail_closed",
+      "status": "verified",
+      "requirement": "If async ReMe compaction fails, both run_qa entrypoints stop before generation and PACE verification.",
+      "evidence": [
+        "compaction_fail_closed_probe",
+        "compaction_fail_closed_source",
+        "compaction_fail_closed_test"
+      ]
+    },
+    {
+      "id": "http_reme_roundtrip_boundary",
+      "status": "verified",
+      "requirement": "Loopback HTTP serialization preserves evidence lines, sparse indices and hashes through ReMe; dropped citations and un-routed coverage remain blocked.",
+      "evidence": [
+        "http_roundtrip_probe",
+        "http_roundtrip_source",
+        "http_roundtrip_test"
+      ]
+    },
+    {
+      "id": "semantic_review",
+      "status": "blocked_pending_review",
+      "requirement": "Semantic evidence review before candidate promotion",
+      "evidence": [
+        "review_packet",
+        "review_summary"
+      ]
+    },
+    {
+      "id": "production_readiness",
+      "status": "not_ready",
+      "requirement": "Production release readiness",
+      "evidence": [
+        "preflight",
+        "state"
+      ]
+    }
+  ],
+  "evidence_sha256": {
+    "preflight": "00a9822098792d1a76d0e48942a16f22113e004bc1fdef98d20fce0f19818e92",
+    "regression": "1adff5d24baef9b8100ed5a59a6d959198a47b95da064bba7796a22e918d7c40",
+    "answer_workflow": "1a3b64b2e43164357b31648e9cc7f34a7e9eda442ef5bff9441efc757f56f3fd",
+    "search": "7ddefd98d285e04e7f615b37fc5f2eac37ace2f10b496f9f1e2f289535750e27",
+    "reme_qa": "249c4a7b34e8fda9f32aaa91fa4dcd1f6efdb64848b08547ee34bacbab4d09fc",
+    "reme_context": "eb4ef1871cdb2b8843297909a004f2213149393aaa8e0f50d52329dec957ccc8",
+    "rrf": "beb76794d8497abdbce8a8a48079f37d03352add2a42635a5307e76252bdbcaa",
+    "gate": "7b7ffba67ff10b82eb676f9615832282b61194c6985ece3147bb6c941803d688",
+    "verify": "7439fa9e10cf2ad2496d152159b755c1f0f2bd5dd993124a290fb14c2e48c7b7",
+    "review_packet": "ab443075b5081514f53495273e5c720a49016a6747c8e9bef426a9e3ebd52485",
+    "review_summary": "fc62427ac7ca4ed9bba4969e6466f385df1a901e31d8a073b37e9290d76d49de",
+    "supplement": "2958195deeaa6489199752ed6421452531e333bee14edb68374402cd8146df1c",
+    "fragment_policy_replay_check": "e49d73e7f8dbe290f8b15facc57393f02f207734f9e76c4cd276de38905f4abe",
+    "depth_sweep": "e27e18113b3e16e25c6edce77538d161f6ade77c40e3eb328e7560691a949694",
+    "claim_guard": "58590bef7984996f89a5065af5a0d180688d4fbac23f274d9d9c515f99bd7a0b",
+    "polarity_challenge": "94018829b29644a39f91c4a8698771f6940671cd5e40abbdc34cd6a81e9cf69a",
+    "polarity_historical_replay": "0e875f40ffab8198ce4f36fd633e4af1916d59936f7bb185ca0099c6b692164f",
+    "polarity_integration_test": "96c258eaf57d54e1e09c7b426e8a3bff1d20e3db9e50ac05b8e9e7c4c5b9fd50",
+    "network_guard_test": "349e3d152dc4b4e946ff6b43b00214da5e1abad706a8619fcca3e2d4c9b95500",
+    "claim_guard_test": "b65eaf0301634700325c3b95a13a0bbeb73ca5cb6bf61c53d904539c3e704af4",
+    "polarity_precision_comparison": "79f4019e36829801a680247d3af0378702ca00cee105e5a134bf945b1bd677b7",
+    "temporal_variant_comparison": "03eb2e83cd2a3cbc5a370f93cee7367b5c76506ec2eb1ef75b3a2efc4a0c928a",
+    "gate_holdout": "2ee3e4da88937334783ce253d784802ffe7a50361312dd268a354645ef023548",
+    "frontier_gate_sweep": "484adadf53359d0f0de2e17ba3ccae8bf3d8b30afd5d1d4d617b18794ca78cc9",
+    "frontier_holdout": "3a685998f672d961b4505d045d63fc01b4c7262ae8ddc20ea46b86de27b8f560",
+    "frontier_answer_verify": "8acd083ea576c5f293da7651d4b6d4cc62931843c587c56e3fbb8e0ab633ef85",
+    "publication_gate_matrix": "c4dd93063f1f76072b9bf9d939d58db08bb2878fdd7a997d90bd4aa4b78f4f8c",
+    "endpoint_preflight": "e0a3605f0cd781cade336b948f23ac732bf364a8282bb760d3bf7fa3fb92651c",
+    "endpoint_posthoc": "60107afcdc6352c9c0981b967970191395a15b77d20e432ce75b64a4bd639c37",
+    "endpoint_tests": "7f89f2fbd7019cb6772ea9549bcc482a9d4deadc83577bbfece650d04c01e465",
+    "context_binding_audit": "a0372fa9d1ba712871bfcdc3e72c5d6d43e5ff534977dae201ce11b8de6e7fe6",
+    "context_binding_test": "8baa40cfba356234a8c527317a113235d0aaa7d275458c2486add5360c649c7a",
+    "runtime_label_probe": "972b6c66a466d7a14e78c5dfa484a1afc2263edb8fe6163a305a1aafc1a8be19",
+    "runtime_label_test": "63b47c2982168a953536dfada9d44620c0a344e7adf19cde53f17db1a6bf98b9",
+    "context_trace": "53c354e6c7ec3f2a1ea8e80f438f28d7aecb8c7bce27192088edadde30715db0",
+    "qa_runtime_probe": "4af9abbeaf6163e7cbee332039581b7cff0cc913551f9f1d9426f816e9683e00",
+    "qa_runtime_source": "249c4a7b34e8fda9f32aaa91fa4dcd1f6efdb64848b08547ee34bacbab4d09fc",
+    "qa_runtime_test": "f57cee094bd40778ae79dfc82a717a6d835263d6d0be54be7eb27bf97f53fc12",
+    "fail_closed_probe": "d09cc6c5e79d9443df8da5a5d11f6201873267d3a42df437edfb0a7e7ce5a431",
+    "fail_closed_source": "249c4a7b34e8fda9f32aaa91fa4dcd1f6efdb64848b08547ee34bacbab4d09fc",
+    "fail_closed_test": "16172db04b98d27e34ba71eca555ad2355efcee8711f91b8376f65b61490b310",
+    "dropped_citation_probe": "6eb2610ca0a1de8f3771cfd0bc59179d8a397d67e3d0bebf83b192624e8c60fd",
+    "dropped_citation_source": "9f11c396498dce6dd8484d4b2a73439af7eaf373271517081325ddde2c582f97",
+    "dropped_citation_test": "be86ebf691ef594b8703d9e52b9a521d26092aa26e7113b2a6b935781407206b",
+    "compaction_fail_closed_probe": "0e4c2ffde7d2fe8dba93042464180a6131852b2cff766ef7de239c6541d26ca7",
+    "compaction_fail_closed_source": "249c4a7b34e8fda9f32aaa91fa4dcd1f6efdb64848b08547ee34bacbab4d09fc",
+    "compaction_fail_closed_test": "bf4a0bff9769a47da5ded3f94cc1687bb74cf2dbe7a9a38125f39b14f78b5ee9",
+    "http_roundtrip_probe": "b42939db4b69283e327b2b739a82ed81eb6cb1c300b1c180c7c5f62cad751ebf",
+    "http_roundtrip_source": "62bc6a4435d4a7bdecd828b48553b6305fc0627c286b5790e671cf2793a4960f",
+    "http_roundtrip_test": "b0d80fc3e6114c1dd8551662f61769f4d73de7339f959f030a58a559384e0a5d"
+  },
+  "missing": [],
+  "next_actions": [
+    "Continue offline answer-level contract and diagnostic tests; preserve fail-closed publication when required safety evidence is missing.",
+    "Keep endpoint reserve and other candidate strategies exploratory pending semantic review; do not promote from lexical proxy results.",
+    "Keep fixed RRF(k=60), candidate_limit=8, mandatory ReMe, and production_ready=false."
+  ],
+  "limitations": [
+    "This audit proves repository state and local evidence bindings, not clinical superiority.",
+    "No external model/service or production deployment was exercised.",
+    "One preflight attempted a LiteLLM price-map fetch via an inherited proxy and failed; subsequent rerun forced the local map and removed proxy environment variables.",
+    "A v20 preflight previously attempted remote LiteLLM price-map retrieval through an inherited proxy; v22 forced local prices, removed proxy variables and rejected unregistered loopback destinations.",
+    "Claim guard polarity challenges cover synthetic boundary-only and action-level reversals; historical replay has no independent labels.",
+    "The v26 claim-guard numeric-polarity refinement removes historical heuristic flags but has no independent correctness labels; it is not evidence of higher semantic accuracy.",
+    "The v28 temporal variants are curated examples, not a comprehensive multilingual recall evaluation."
+  ],
+  "state_doc_hash_policy": "State document is intentionally excluded because it references the audit; all other evidence is hash-bound.",
+  "supersedes": {
+    "path": "docs/2026-12-02/pace-goal-audit-v35.json",
+    "sha256": "fc069dd25fc463945035372f7be08eb08bc66d0e4fa729247284b2e084a84f3f"
+  }
+}

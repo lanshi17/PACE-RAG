@@ -1,0 +1,21 @@
+{
+  "artifact": "pace-generation-contract-parity-validation",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "finding": "The explicit local AnswerWorkflow previously accepted incomplete structured generations and stringified non-text objects.",
+  "change": "Both ReMe QA and AnswerWorkflow now use the same generation answer extractor, rejecting incomplete status, invalid finish reason, empty text and non-text answers before PACE verification.",
+  "validation": {
+    "tests_passed": 61,
+    "suite": "tests/test_application_workflow.py tests/test_reme_qa_contract.py tests/test_reme_pace_adapter.py tests/test_coverage_acknowledgement.py tests/test_reme_history_compaction.py",
+    "ruff_compile_diff_check": "passed"
+  },
+  "limitations": [
+    "Local stub tests do not establish behavior of a real ReMe SDK or remote model."
+  ],
+  "source_sha256": {
+    "prenatal_rag/application/answer.py": "f08b24069bb4967512a121fe6c86a8c90731286e401868dd932b6e588ff1d800",
+    "reme_pace_adapter/qa.py": "249c4a7b34e8fda9f32aaa91fa4dcd1f6efdb64848b08547ee34bacbab4d09fc",
+    "tests/test_application_workflow.py": "decb7302cd84f2516bec81fca3552b851e4b9684ed8e4d8a23d810443c058c1b",
+    "tests/test_reme_qa_contract.py": "3d7341805b80b8591a9349e6d9cccf31623a78aecbe5c8b95ac15145fffcc6a3"
+  }
+}

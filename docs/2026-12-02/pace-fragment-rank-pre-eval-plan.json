@@ -1,0 +1,25 @@
+{
+  "artifact": "pace-fragment-rank-pre-eval-plan",
+  "status": "frozen_before_context_generation",
+  "design": "Paired PRE replay: candidate_limit=16, k=16, 8192 token budget, 600-token fragment threshold and size; baseline existing selector; candidate linear relevance and retrieval rank follow fused fragment candidate order. BM25+vector RRF k=60 unchanged. Freeze both contexts before loading gold.",
+  "metrics": [
+    "mean paired per-question macro lexical overlap delta",
+    "mean paired gold-source recall delta",
+    "wins/ties/losses for each"
+  ],
+  "inputs_sha256": {
+    "benchmark/results/pace_research/holdout/pre_cases.jsonl": "68db5f7d42fc420777b1a0c424782e34f610741dd0cdfcee995039c9d795fabe",
+    "benchmark/results/pace_research/holdout/pre_facet_embeddings.json": "a615b09df9e42207176ac8a39dc26e1e839898c92fee13f13b1ff5b464d0885d",
+    "docs/2026-12-02/pace-fragment-rank-experiment.py": "106c09504d0e8e17e4cebd98164daf1f401f723550bd328cbfa66462d1e1eb53",
+    "benchmark/qa/dataset/unified_62_seed42.json": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "prenatal_rag/service/search.py": "7ddefd98d285e04e7f615b37fc5f2eac37ace2f10b496f9f1e2f289535750e27",
+    "prenatal_rag/evidence/joint_selection.py": "e5583482fe81f140fb41d3329836a6daa0326cee54d547ab6f238fcf7e3b9aa8",
+    "prenatal_rag/service/candidates.py": "ae181aa2d1d23f5dced8c1beb9913b55aa14569e62d967222f22a6e5d298f9c9"
+  },
+  "limitations": [
+    "12 PRE questions previously used for other experimental policies; additional development evaluation, not independent confirmation.",
+    "Offline proxies do not establish answer correctness, evidence support, or safety.",
+    "No model calls or ReMe evaluation."
+  ],
+  "decision_rule": "Report all cases and both metrics; no promotion based on these post-hoc exploratory results."
+}

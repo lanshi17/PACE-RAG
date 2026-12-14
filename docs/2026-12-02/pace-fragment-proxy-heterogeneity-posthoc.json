@@ -1,0 +1,96 @@
+{
+  "artifact": "pace-fragment-proxy-heterogeneity-posthoc",
+  "input": "docs/2026-12-02/pace-depth16-exact-fragment-paired-posthoc.json",
+  "input_sha256": "e8f71c79732269f32a379405ac316f8683646c472b5a4998f7529acc7de9c96b",
+  "design": "Post-hoc descriptive stratification of the existing 50 paired depth-16 cases by question ID level; no new retrieval or model calls.",
+  "external_requests": 0,
+  "group_summary": {
+    "L1": {
+      "n": 20,
+      "mean_lexical_delta": 0.00149,
+      "wins_ties_losses": [
+        4,
+        11,
+        5
+      ]
+    },
+    "L2": {
+      "n": 17,
+      "mean_lexical_delta": 0.033744,
+      "wins_ties_losses": [
+        8,
+        7,
+        2
+      ]
+    },
+    "L3": {
+      "n": 10,
+      "mean_lexical_delta": 0.001473,
+      "wins_ties_losses": [
+        2,
+        4,
+        4
+      ]
+    },
+    "L4": {
+      "n": 3,
+      "mean_lexical_delta": -0.064086,
+      "wins_ties_losses": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "largest_lexical_losses": [
+    {
+      "question_id": "PU-L4-001",
+      "lexical_delta": -0.258925,
+      "source_recall_delta": 0.0
+    },
+    {
+      "question_id": "PU-L1-015",
+      "lexical_delta": -0.1222,
+      "source_recall_delta": 0.0
+    },
+    {
+      "question_id": "PU-L3-025",
+      "lexical_delta": -0.08355,
+      "source_recall_delta": 0.0
+    },
+    {
+      "question_id": "PU-L2-017",
+      "lexical_delta": -0.08,
+      "source_recall_delta": 0.5
+    },
+    {
+      "question_id": "PU-L1-016",
+      "lexical_delta": -0.055567,
+      "source_recall_delta": 0.0
+    }
+  ],
+  "source_recall_improved_but_lexical_declined": [
+    {
+      "question_id": "PU-L2-017",
+      "lexical_delta": -0.08,
+      "source_recall_delta": 0.5
+    },
+    {
+      "question_id": "PU-L2-019",
+      "lexical_delta": -0.02858,
+      "source_recall_delta": 0.5
+    },
+    {
+      "question_id": "PU-L3-027",
+      "lexical_delta": -0.0143,
+      "source_recall_delta": 0.5
+    }
+  ],
+  "limitations": [
+    "Development-set post-hoc subgroup analysis; level sizes are uneven and L4 has only 3 questions.",
+    "Lexical overlap and source recall are proxies; neither establishes evidence support, answer accuracy, or clinical safety.",
+    "No subgroup hypothesis, independent confirmation, or multiple-comparison adjustment; do not promote a policy from these observations.",
+    "Rounded deltas are used for presentation and win/tie/loss counts."
+  ],
+  "decision": "Retain existing default. Investigate the largest losses at exact-span level before designing an independent evaluation."
+}

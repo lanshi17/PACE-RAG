@@ -1,0 +1,39 @@
+{
+  "artifact": "pace-static-audit-index-v12",
+  "parent_index": {
+    "path": "docs/2026-12-02/pace-static-audit-index-v11.json",
+    "sha256": "f0c517fe5f6ee3245be411559652d0c7c7966eae1823376738a62384672bd400"
+  },
+  "artifacts": [
+    {
+      "path": "benchmark/pace_research/service_facet_replay.py",
+      "sha256": "0b13bf24707db4341170b1784e5e90c29d0d27dc1cbbe4a2334ca9e1c99e8b30"
+    },
+    {
+      "path": "benchmark/pace_research/service_lexical_audit.py",
+      "sha256": "78669a77c973a69744adab4e14d5d1fcfe06c56e79ffcfdda832c55e596c1ff6"
+    },
+    {
+      "path": "tests/test_service_lexical_audit.py",
+      "sha256": "f02539f8bad1c8a5ecbe30c43133ff9de85f58a56c12fa604d724f91190f7e76"
+    },
+    {
+      "path": "docs/2026-12-02/pace-service-facet-bound-replay.json",
+      "sha256": "37f4540fb2e2c0af40e45eb1b22279daa44bbdd02e678a45d45f5ed9795d137b"
+    },
+    {
+      "path": "docs/2026-12-02/pace-service-lexical-bound-audit.json",
+      "sha256": "9d44766ca46d33b403e4692f839850bcb001bd5388d0ff068231b5e7bf6cae72"
+    }
+  ],
+  "external_requests": 0,
+  "validation": {
+    "local_tests_passed": 8,
+    "replay_questions": 50,
+    "claims_audited": 180,
+    "ruff_compile_diff_check": "passed"
+  },
+  "limitations": [
+    "Input hashes checked before and after replay are not a filesystem snapshot."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "artifact": "reme-plus-rate-control",
+  "date": "2026-11-17",
+  "status": "active_safe_default",
+  "scope": "paired ReMe/ ReMe+ benchmark outbound requests",
+  "request_interval_seconds": 5.0,
+  "applies_between": [
+    "generation requests",
+    "Judge requests",
+    "L4 safety requests"
+  ],
+  "configuration": {
+    "environment_file": "benchmark/.env",
+    "environment_key": "RAG_REQUEST_INTERVAL_SECONDS",
+    "environment_value": "5",
+    "code_default": "benchmark/pace_research/paired_framework_run.py:DEFAULT_REQUEST_INTERVAL_SECONDS",
+    "cli_override": "--request-interval-seconds",
+    "explicit_zero_remains_supported": true
+  },
+  "offline_preflight": {
+    "status": "passed",
+    "external_requests": 0,
+    "frozen_50_question_materials": true,
+    "protocol_bound_interval_seconds": 5.0
+  },
+  "validation": {
+    "tests": "paired runner, paired gate, ReMe+, and ReMe+ pipeline tests passed",
+    "compileall": true,
+    "git_diff_check": true
+  },
+  "superiority_claim": false,
+  "note": "This changes request pacing only; it does not constitute a new answer-quality comparison."
+}

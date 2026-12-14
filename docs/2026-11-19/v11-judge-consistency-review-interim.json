@@ -1,0 +1,46 @@
+{
+  "artifact": "judge-consistency-review-queue",
+  "min_absolute_gap": 0.2,
+  "n_complete_pairs": 36,
+  "status_counts": {
+    "scored": 83,
+    "judge_contract_error": 1
+  },
+  "n_review_flags": 2,
+  "flags": [
+    {
+      "question_id": "PU-L1-001",
+      "verdicts": [
+        "expressed_supported",
+        "wording_difference",
+        "not_expressed",
+        "not_expressed"
+      ],
+      "pace_completeness": 0.5,
+      "reme_completeness": 1.0,
+      "difference": -0.5,
+      "pace_rationale": "答案明确给出CRL范围45–84 mm，且与检索到的ISUOG指南内容基本一致；但未提及中矢状面和中立体位，且孕周对应表述为11–14周而非11+0至13+6周，因而完整性不足。",
+      "reme_rationale": "答案直接给出CRL范围45–84 mm，且与金标准一致；但将该范围与NT测量的必备条件的关联在检索文本中并未被明确陈述，仅有CRL用于作为NT等指标的妊娠参考，因而真实性略降。答案附带的孕周为11+0至14+0，较金标准的13+6稍宽。未涉及体位与成像平面。"
+    },
+    {
+      "question_id": "PU-L1-011",
+      "verdicts": [
+        "expressed_supported",
+        "expressed_supported",
+        "wording_difference",
+        "not_expressed"
+      ],
+      "pace_completeness": 0.7,
+      "reme_completeness": 0.5,
+      "difference": 0.2,
+      "pace_rationale": "答案准确列出了中期胎心筛查所包含的视图（四腔心、LVOT、RVOT、3V、3VT），与检索到的指南一致，且补充的扫查方法与孕周信息亦受上下文支持。但未明确表达“四腔心视图单独不足以排除先心病”，且对3VTV在“流出道异常”检出方面的提升未直接表述，故完整性扣分。",
+      "reme_rationale": "答案准确回答了所含视图并与检索上下文一致，但未表达“四腔心单独不足以排除先心病”，且对3VTV的“提高发现出流道、主动脉弓与体静脉异常”未完整表述，故完整性受限。"
+    }
+  ],
+  "limitation": "Identical gold-claim verdicts do not prove equal completeness or score error; review full answers and evidence.",
+  "source": {
+    "path": "benchmark/results/pace_research/paired_framework/20261119-pacev11-compact-facet-full50-cont11/judge.jsonl",
+    "sha256": "d2564ce1037e78f71611a2c5dc990df5c37f1772e01bf83842ca42594d8e2286",
+    "rows": 84
+  }
+}

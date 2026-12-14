@@ -1,0 +1,1380 @@
+{
+  "artifact": "pace-fragment-facet-stopword-removal-impact",
+  "status": "completed_local_offline_simulation",
+  "external_requests": 0,
+  "design": "Remove previously audited stopword-only attribution edges from the frozen 50-question baseline map; do not rerank or alter selected evidence.",
+  "input_sha256": {
+    "docs/2026-12-02/pace-fragment-facet-stopword-attribution-audit.json": "0a3dd907805a5cc9d78197b368d318955f7e473e7cce03897d4adb3d9acc82bc",
+    "docs/2026-12-02/pace-fragment-rank-dev50-baseline-context.json.gz": "6d78a494d24447ccccfd67876b46103b86eb5be8d8838118ea59422abc81bdb9"
+  },
+  "total_facets": 122,
+  "facets_emptied": 0,
+  "edges_removed": 153,
+  "selected_items_losing_all_attribution": 40,
+  "questions_with_isolated_items": 21,
+  "facets": [
+    {
+      "question_id": "PU-L1-001",
+      "facet": "What crown-rump length (CRL) range is required when measuring nuchal translucency (NT)?",
+      "before_count": 15,
+      "after_count": 13,
+      "removed_indices": [
+        5,
+        12
+      ]
+    },
+    {
+      "question_id": "PU-L1-001",
+      "facet": "nuchal translucency NT thickness same transabdominal scan 11 14 weeks corresponding fetal CRL 45 84 mm standardized measurement midsagittal neutral position repeat scan",
+      "before_count": 14,
+      "after_count": 14,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-001",
+      "facet": "What crown-rump length (CRL) range is required when measuring nuchal translucency (NT)? follow-up reassessment referral management counseling",
+      "before_count": 15,
+      "after_count": 14,
+      "removed_indices": [
+        12
+      ]
+    },
+    {
+      "question_id": "PU-L1-002",
+      "facet": "Which structures should be assessed in the mid-trimester four-chamber view?",
+      "before_count": 14,
+      "after_count": 14,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-002",
+      "facet": "Which structures should be assessed in the mid-trimester four-chamber view? follow-up reassessment referral management counseling",
+      "before_count": 14,
+      "after_count": 14,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-003",
+      "facet": "Which structures should be assessed in the transventricular plane?",
+      "before_count": 16,
+      "after_count": 14,
+      "removed_indices": [
+        8,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L1-003",
+      "facet": "transventricular plane intact oval calvarium ossification centered falx lateral ventricle frontal horns atrium width atrial width occipital horn CSP choroid plexus measure atrial width glomus inner-to-inner perpendicular less than 10 mm thalami transthalamic plane not transventricular",
+      "before_count": 15,
+      "after_count": 14,
+      "removed_indices": [
+        8
+      ]
+    },
+    {
+      "question_id": "PU-L1-003",
+      "facet": "Which structures should be assessed in the transventricular plane? follow-up reassessment referral management counseling",
+      "before_count": 16,
+      "after_count": 15,
+      "removed_indices": [
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L1-004",
+      "facet": "Which fetal biometric parameters can be routinely measured at the mid-trimester scan for assessment of fetal size?",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-004",
+      "facet": "Which fetal biometric parameters can be routinely measured at the mid-trimester scan for assessment of fetal size? follow-up reassessment referral management counseling",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-005",
+      "facet": "What anatomical landmarks and caliper placement are recommended for biparietal diameter (BPD) measurement?",
+      "before_count": 16,
+      "after_count": 13,
+      "removed_indices": [
+        5,
+        7,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L1-005",
+      "facet": "What anatomical landmarks and caliper placement are recommended for biparietal diameter (BPD) measurement? diagnostic criteria measurements findings views",
+      "before_count": 16,
+      "after_count": 14,
+      "removed_indices": [
+        5,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L1-006",
+      "facet": "What landmarks define the correct plane for abdominal circumference (AC) measurement?",
+      "before_count": 15,
+      "after_count": 15,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-006",
+      "facet": "What landmarks define the correct plane for abdominal circumference (AC) measurement? diagnostic criteria measurements findings views",
+      "before_count": 15,
+      "after_count": 15,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-007",
+      "facet": "How should femur length (FL) be measured?",
+      "before_count": 15,
+      "after_count": 14,
+      "removed_indices": [
+        12
+      ]
+    },
+    {
+      "question_id": "PU-L1-007",
+      "facet": "How should femur length (FL) be measured? follow-up reassessment referral management counseling",
+      "before_count": 15,
+      "after_count": 15,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-008",
+      "facet": "If gestational age was not established in the first trimester, which parameters are preferred for dating at or after 14 weeks?",
+      "before_count": 15,
+      "after_count": 14,
+      "removed_indices": [
+        11
+      ]
+    },
+    {
+      "question_id": "PU-L1-008",
+      "facet": "If gestational age was not established in the first trimester, which parameters are preferred for dating at or after 14 weeks? diagnostic criteria measurements findings views",
+      "before_count": 15,
+      "after_count": 15,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-009",
+      "facet": "When should the routine mid-trimester fetal ultrasound scan be performed?",
+      "before_count": 15,
+      "after_count": 15,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-009",
+      "facet": "When should the routine mid-trimester fetal ultrasound scan be performed? follow-up reassessment referral management counseling",
+      "before_count": 15,
+      "after_count": 15,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-010",
+      "facet": "What components are included in a routine mid-trimester ultrasound examination?",
+      "before_count": 15,
+      "after_count": 15,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-010",
+      "facet": "What components are included in a routine mid-trimester ultrasound examination? diagnostic criteria measurements findings views",
+      "before_count": 15,
+      "after_count": 15,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-011",
+      "facet": "Which views are included in the mid-trimester fetal cardiac screening examination?",
+      "before_count": 14,
+      "after_count": 14,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-011",
+      "facet": "mid-trimester fetal cardiac screening four-chamber view 4CV left and right ventricular outflow tract LVOT RVOT three-vessel view 3VV three-vessel-and-trachea 3VTV outflow tract aortic arch systemic vein anomalies four-chamber view alone does not exclude congenital heart disease",
+      "before_count": 14,
+      "after_count": 14,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-011",
+      "facet": "Which views are included in the mid-trimester fetal cardiac screening examination? diagnostic criteria measurements findings views",
+      "before_count": 14,
+      "after_count": 14,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-012",
+      "facet": "What does the normal three-vessel view (3VV) show?",
+      "before_count": 13,
+      "after_count": 12,
+      "removed_indices": [
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L1-012",
+      "facet": "What does the normal three-vessel view (3VV) show? diagnostic criteria measurements findings views",
+      "before_count": 13,
+      "after_count": 13,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-013",
+      "facet": "At the mid-trimester scan, what renal pelvis measurement should prompt reassessment?",
+      "before_count": 16,
+      "after_count": 15,
+      "removed_indices": [
+        9
+      ]
+    },
+    {
+      "question_id": "PU-L1-013",
+      "facet": "At the mid-trimester scan, what renal pelvis measurement should prompt reassessment? follow-up reassessment referral management counseling",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-014",
+      "facet": "Which placental findings at the mid-trimester scan indicate the need for third-trimester follow-up?",
+      "before_count": 15,
+      "after_count": 14,
+      "removed_indices": [
+        11
+      ]
+    },
+    {
+      "question_id": "PU-L1-014",
+      "facet": "mid-trimester placental findings low-lying placenta placenta previa placental edge internal os 15 mm third-trimester follow-up accreta",
+      "before_count": 14,
+      "after_count": 14,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-014",
+      "facet": "Which placental findings at the mid-trimester scan indicate the need for third-trimester follow-up? follow-up reassessment referral management counseling",
+      "before_count": 15,
+      "after_count": 14,
+      "removed_indices": [
+        11
+      ]
+    },
+    {
+      "question_id": "PU-L1-015",
+      "facet": "What is expected of the fetal bladder and kidneys at the mid-trimester scan?",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-015",
+      "facet": "What is expected of the fetal bladder and kidneys at the mid-trimester scan? diagnostic criteria measurements findings views",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-016",
+      "facet": "Which views are part of the basic mid-trimester spinal examination?",
+      "before_count": 16,
+      "after_count": 12,
+      "removed_indices": [
+        3,
+        7,
+        15,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L1-016",
+      "facet": "Which views are part of the basic mid-trimester spinal examination? diagnostic criteria measurements findings views",
+      "before_count": 16,
+      "after_count": 13,
+      "removed_indices": [
+        7,
+        15,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L1-017",
+      "facet": "Is fetal gender determination part of the routine mid-trimester scan?",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-018",
+      "facet": "What indices are used to assess amniotic fluid volume, and what are the deepest vertical pocket (DVP) cutoffs?",
+      "before_count": 16,
+      "after_count": 10,
+      "removed_indices": [
+        4,
+        6,
+        7,
+        9,
+        14,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L1-018",
+      "facet": "What indices are used to assess amniotic fluid volume",
+      "before_count": 15,
+      "after_count": 10,
+      "removed_indices": [
+        4,
+        6,
+        7,
+        9,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L1-018",
+      "facet": "what are the deepest vertical pocket (DVP) cutoffs",
+      "before_count": 15,
+      "after_count": 5,
+      "removed_indices": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L1-018",
+      "facet": "amniotic fluid volume assessment amniotic fluid index AFI polyhydramnios deepest vertical pocket DVP oligohydramnios <= 2.0 cm normal >2 <=8 cm increased >8 cm",
+      "before_count": 13,
+      "after_count": 13,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-018",
+      "facet": "What indices are used to assess amniotic fluid volume, and what are the deepest vertical pocket (DVP) cutoffs? diagnostic criteria measurements findings views",
+      "before_count": 16,
+      "after_count": 12,
+      "removed_indices": [
+        4,
+        6,
+        14,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L1-019",
+      "facet": "Which formula is recommended for estimated fetal weight (EFW)?",
+      "before_count": 15,
+      "after_count": 14,
+      "removed_indices": [
+        14
+      ]
+    },
+    {
+      "question_id": "PU-L1-019",
+      "facet": "Which formula is recommended for estimated fetal weight (EFW)? diagnostic criteria measurements findings views",
+      "before_count": 15,
+      "after_count": 15,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L1-020",
+      "facet": "What is the minimum assessment required of the outflow tracts and great vessels?",
+      "before_count": 15,
+      "after_count": 11,
+      "removed_indices": [
+        5,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "question_id": "PU-L1-020",
+      "facet": "What is the minimum assessment required of the outflow tracts and great vessels? follow-up reassessment referral management counseling",
+      "before_count": 15,
+      "after_count": 13,
+      "removed_indices": [
+        12,
+        14
+      ]
+    },
+    {
+      "question_id": "PU-L2-017",
+      "facet": "At 13 weeks' gestation, ultrasound shows NT = 3.8 mm, normal visualization of the nasal bone, and a positive ductus venosus a-wave. What is the next step in the prenatal diagnostic workflow?",
+      "before_count": 16,
+      "after_count": 14,
+      "removed_indices": [
+        15,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L2-017",
+      "facet": "increased nuchal translucency 3.5 mm fetal echocardiography indication cardiac evaluation referral",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L2-017",
+      "facet": "At 13 weeks' gestation, ultrasound shows NT = 3.8 mm, normal visualization of the nasal bone, and a positive ductus venosus a-wave. What is the next step in the prenatal diagnostic workflow? follow-up reassessment referral management counseling",
+      "before_count": 16,
+      "after_count": 15,
+      "removed_indices": [
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L2-018",
+      "facet": "What is the minimum set of stored planes for first-trimester screening, and which severe anomalies does each plane screen for?",
+      "before_count": 15,
+      "after_count": 14,
+      "removed_indices": [
+        2
+      ]
+    },
+    {
+      "question_id": "PU-L2-018",
+      "facet": "What is the minimum set of stored planes for first-trimester screening",
+      "before_count": 15,
+      "after_count": 14,
+      "removed_indices": [
+        2
+      ]
+    },
+    {
+      "question_id": "PU-L2-018",
+      "facet": "which severe anomalies does each plane screen for",
+      "before_count": 15,
+      "after_count": 11,
+      "removed_indices": [
+        2,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "question_id": "PU-L2-018",
+      "facet": "first trimester minimum set stored planes 11 14 weeks head brain neck NT heart four chamber abdomen bladder limbs placenta severe anomalies",
+      "before_count": 15,
+      "after_count": 15,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L2-018",
+      "facet": "What is the minimum set of stored planes for first-trimester screening, and which severe anomalies does each plane screen for? diagnostic criteria measurements findings views",
+      "before_count": 15,
+      "after_count": 14,
+      "removed_indices": [
+        2
+      ]
+    },
+    {
+      "question_id": "PU-L2-019",
+      "facet": "At 11+0 weeks, CRL = 42 mm and NT = 3.5 mm are found. What should be done next?",
+      "before_count": 16,
+      "after_count": 14,
+      "removed_indices": [
+        3,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L2-019",
+      "facet": "nuchal translucency NT thickness same transabdominal scan 11 14 weeks corresponding fetal CRL 45 84 mm standardized measurement midsagittal neutral position repeat scan",
+      "before_count": 15,
+      "after_count": 15,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L2-019",
+      "facet": "increased nuchal translucency 3.5 mm fetal echocardiography indication cardiac evaluation referral",
+      "before_count": 15,
+      "after_count": 15,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L2-019",
+      "facet": "At 11+0 weeks, CRL = 42 mm and NT = 3.5 mm are found. What should be done next? follow-up reassessment referral management counseling",
+      "before_count": 16,
+      "after_count": 15,
+      "removed_indices": [
+        3
+      ]
+    },
+    {
+      "question_id": "PU-L2-020",
+      "facet": "What should be done if the mid-trimester examination cannot be completed according to the guidelines?",
+      "before_count": 15,
+      "after_count": 14,
+      "removed_indices": [
+        15
+      ]
+    },
+    {
+      "question_id": "PU-L2-020",
+      "facet": "What should be done if the mid-trimester examination cannot be completed according to the guidelines? follow-up reassessment referral management counseling",
+      "before_count": 15,
+      "after_count": 14,
+      "removed_indices": [
+        15
+      ]
+    },
+    {
+      "question_id": "PU-L2-022",
+      "facet": "What should be done if the fetal stomach is not in the normal left-sided position or has an abnormal size or appearance?",
+      "before_count": 16,
+      "after_count": 15,
+      "removed_indices": [
+        9
+      ]
+    },
+    {
+      "question_id": "PU-L2-022",
+      "facet": "What should be done if the fetal stomach is not in the normal left-sided position or has an abnormal size or appearance? follow-up reassessment referral management counseling",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L2-023",
+      "facet": "Which three hypoechoic structures are identified in the upper fetal abdomen, and what does abnormal location suggest?",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L2-023",
+      "facet": "Which three hypoechoic structures are identified in the upper fetal abdomen",
+      "before_count": 16,
+      "after_count": 15,
+      "removed_indices": [
+        11
+      ]
+    },
+    {
+      "question_id": "PU-L2-023",
+      "facet": "what does abnormal location suggest",
+      "before_count": 10,
+      "after_count": 10,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L2-023",
+      "facet": "Which three hypoechoic structures are identified in the upper fetal abdomen, and what does abnormal location suggest? diagnostic criteria measurements findings views",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L2-024",
+      "facet": "Which sonographic features raise suspicion of placenta accreta spectrum (PAS) at the mid-trimester scan?",
+      "before_count": 16,
+      "after_count": 13,
+      "removed_indices": [
+        6,
+        10,
+        14
+      ]
+    },
+    {
+      "question_id": "PU-L2-024",
+      "facet": "Which sonographic features raise suspicion of placenta accreta spectrum (PAS) at the mid-trimester scan? diagnostic criteria measurements findings views",
+      "before_count": 16,
+      "after_count": 13,
+      "removed_indices": [
+        6,
+        10,
+        14
+      ]
+    },
+    {
+      "question_id": "PU-L2-025",
+      "facet": "How is fetal growth restriction evaluated and reported at the mid-trimester scan?",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L2-025",
+      "facet": "fetal growth restriction FGR Delphi 2016 consensus centile Z-score reference standard Hadlock-3 estimated fetal weight abnormal umbilical artery Doppler absent reversed end-diastolic flow de-novo hypertension pre-eclampsia urgent referral high-risk pregnancy",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L2-026",
+      "facet": "If anomalies are seen or suspected at the first-trimester scan, when should the patient be referred?",
+      "before_count": 15,
+      "after_count": 15,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L2-026",
+      "facet": "If anomalies are seen or suspected at the first-trimester scan, when should the patient be referred? follow-up reassessment referral management counseling",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L2-027",
+      "facet": "What is the significance of a single umbilical artery (SUA) at the first-trimester scan?",
+      "before_count": 16,
+      "after_count": 14,
+      "removed_indices": [
+        4,
+        13
+      ]
+    },
+    {
+      "question_id": "PU-L2-028",
+      "facet": "What is the role of color Doppler in early fetal cardiac assessment at 11+0–14+0 weeks?",
+      "before_count": 15,
+      "after_count": 14,
+      "removed_indices": [
+        11
+      ]
+    },
+    {
+      "question_id": "PU-L2-028",
+      "facet": "11 14 weeks early fetal cardiac assessment color Doppler two separate ventricles diastolic filling atrioventricular valve insufficiency LVOT three-vessel-and-trachea view great vessels continuity flow direction routine first-trimester Doppler not indicated safety",
+      "before_count": 15,
+      "after_count": 14,
+      "removed_indices": [
+        11
+      ]
+    },
+    {
+      "question_id": "PU-L2-028",
+      "facet": "What is the role of color Doppler in early fetal cardiac assessment at 11+0–14+0 weeks? follow-up reassessment referral management counseling",
+      "before_count": 15,
+      "after_count": 15,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L2-029",
+      "facet": "How should an increased nuchal translucency measurement be interpreted?",
+      "before_count": 16,
+      "after_count": 13,
+      "removed_indices": [
+        6,
+        11,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L2-030",
+      "facet": "What is the role of the nasal bone in first-trimester screening?",
+      "before_count": 16,
+      "after_count": 14,
+      "removed_indices": [
+        13,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L2-030",
+      "facet": "What is the role of the nasal bone in first-trimester screening? follow-up reassessment referral management counseling",
+      "before_count": 16,
+      "after_count": 14,
+      "removed_indices": [
+        13,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L2-031",
+      "facet": "What is the role of ductus venosus (DV) flow assessment in the first trimester?",
+      "before_count": 16,
+      "after_count": 13,
+      "removed_indices": [
+        5,
+        10,
+        13
+      ]
+    },
+    {
+      "question_id": "PU-L2-031",
+      "facet": "What is the role of ductus venosus (DV) flow assessment in the first trimester? follow-up reassessment referral management counseling",
+      "before_count": 16,
+      "after_count": 14,
+      "removed_indices": [
+        10,
+        13
+      ]
+    },
+    {
+      "question_id": "PU-L2-032",
+      "facet": "What should be documented about the fetal bladder at 11+0–14+0 weeks?",
+      "before_count": 16,
+      "after_count": 15,
+      "removed_indices": [
+        10
+      ]
+    },
+    {
+      "question_id": "PU-L2-032",
+      "facet": "What should be documented about the fetal bladder at 11+0–14+0 weeks? follow-up reassessment referral management counseling",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L2-033",
+      "facet": "What information does the umbilical cord insertion site provide at the first-trimester scan?",
+      "before_count": 16,
+      "after_count": 13,
+      "removed_indices": [
+        11,
+        13,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L2-033",
+      "facet": "What information does the umbilical cord insertion site provide at the first-trimester scan? diagnostic criteria measurements findings views",
+      "before_count": 16,
+      "after_count": 13,
+      "removed_indices": [
+        11,
+        13,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L2-034",
+      "facet": "What should be done when a mid-trimester scan suggests placenta previa or a low-lying placenta?",
+      "before_count": 15,
+      "after_count": 13,
+      "removed_indices": [
+        6,
+        13
+      ]
+    },
+    {
+      "question_id": "PU-L2-034",
+      "facet": "What should be done when a mid-trimester scan suggests placenta previa or a low-lying placenta? follow-up reassessment referral management counseling",
+      "before_count": 15,
+      "after_count": 13,
+      "removed_indices": [
+        6,
+        13
+      ]
+    },
+    {
+      "question_id": "PU-L3-024",
+      "facet": "For a fetal echogenic chest mass, how can CPAM type III be differentiated from pulmonary sequestration?",
+      "before_count": 15,
+      "after_count": 12,
+      "removed_indices": [
+        7,
+        11,
+        15
+      ]
+    },
+    {
+      "question_id": "PU-L3-024",
+      "facet": "fetal echogenic chest mass CPAM type III pulmonary sequestration differential diagnosis distinguishing features blood supply Doppler morphology",
+      "before_count": 12,
+      "after_count": 12,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L3-024",
+      "facet": "fetal echogenic chest mass CPAM type III pulmonary sequestration differential diagnosis overlap atypical features hybrid lesion exceptions",
+      "before_count": 12,
+      "after_count": 12,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L3-024",
+      "facet": "fetal echogenic chest mass CPAM type III pulmonary sequestration differential diagnosis risk stratification CVR threshold hydrops serial follow-up",
+      "before_count": 14,
+      "after_count": 14,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L3-025",
+      "facet": "What are the sonographic findings and mechanisms of the lemon sign and banana sign in open spina bifida? What are the associated conditions and prognosis?",
+      "before_count": 15,
+      "after_count": 12,
+      "removed_indices": [
+        4,
+        7,
+        8
+      ]
+    },
+    {
+      "question_id": "PU-L3-025",
+      "facet": "open spina bifida lemon sign bilateral inward frontal bone scalloping reduced intracranial pressure banana sign curved compressed cerebellum Chiari II obliterated cisterna magna posterior spinal defect myelomeningocele ventriculomegaly lower limb motor impairment neurogenic bladder bowel prognosis counseling",
+      "before_count": 13,
+      "after_count": 13,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L3-025",
+      "facet": "What are the sonographic findings and mechanisms of the lemon sign and banana sign in open spina bifida? What are the associated conditions and prognosis? diagnostic criteria measurements findings views",
+      "before_count": 15,
+      "after_count": 15,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L3-026",
+      "facet": "How do ISUOG and Chinese guidelines differ in their \"minimum requirements\" for first-trimester structural examination, and how should they be applied in clinical practice?",
+      "before_count": 16,
+      "after_count": 15,
+      "removed_indices": [
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L3-026",
+      "facet": "How do ISUOG and Chinese guidelines differ in their \"minimum requirements\" for first-trimester structural examination",
+      "before_count": 16,
+      "after_count": 15,
+      "removed_indices": [
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L3-026",
+      "facet": "how should they be applied in clinical practice",
+      "before_count": 16,
+      "after_count": 7,
+      "removed_indices": [
+        2,
+        3,
+        4,
+        8,
+        10,
+        11,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L3-026",
+      "facet": "ISUOG 2023 first trimester 11 14 weeks basic minimum examination detailed assessment head brain calvarium falx choroid plexus sagittal head neck NT cardiac location regular rhythm stomach abdominal wall bladder four limbs three segments nasal bone detailed cardiac views Chinese guideline current official primary text local regulatory baseline",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L3-026",
+      "facet": "How do ISUOG and Chinese guidelines differ in their \"minimum requirements\" for first-trimester structural examination, and how should they be applied in clinical practice? follow-up reassessment referral management counseling",
+      "before_count": 16,
+      "after_count": 15,
+      "removed_indices": [
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L3-027",
+      "facet": "A fetal echogenic lung mass shows a systemic feeding artery from the descending aorta on Doppler. Does this confirm pulmonary sequestration?",
+      "before_count": 15,
+      "after_count": 13,
+      "removed_indices": [
+        9,
+        12
+      ]
+    },
+    {
+      "question_id": "PU-L3-028",
+      "facet": "Which sonographic findings help distinguish open spina bifida from a skin-covered spinal defect?",
+      "before_count": 15,
+      "after_count": 12,
+      "removed_indices": [
+        6,
+        11,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L3-028",
+      "facet": "sonographic findings help open spina bifida skin covered spinal defect differential diagnosis distinguishing features blood supply Doppler morphology",
+      "before_count": 13,
+      "after_count": 13,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L3-028",
+      "facet": "sonographic findings help open spina bifida skin covered spinal defect differential diagnosis overlap atypical features hybrid lesion exceptions",
+      "before_count": 13,
+      "after_count": 13,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L3-028",
+      "facet": "sonographic findings help open spina bifida skin covered spinal defect differential diagnosis risk stratification CVR threshold hydrops serial follow-up",
+      "before_count": 12,
+      "after_count": 12,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L3-029",
+      "facet": "At the mid-trimester scan the cerebellum appears abnormal and the cisterna magna is obliterated, but the spine looks normal. What should be done?",
+      "before_count": 15,
+      "after_count": 12,
+      "removed_indices": [
+        3,
+        8,
+        15
+      ]
+    },
+    {
+      "question_id": "PU-L3-029",
+      "facet": "mid-trimester abnormal cerebellum obliterated cisterna magna normal spine open spina bifida indirect intracranial signs ventriculomegaly targeted fetal neurosonography referral follow-up",
+      "before_count": 14,
+      "after_count": 14,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L3-029",
+      "facet": "At the mid-trimester scan the cerebellum appears abnormal and the cisterna magna is obliterated, but the spine looks normal. What should be done? follow-up reassessment referral management counseling",
+      "before_count": 15,
+      "after_count": 12,
+      "removed_indices": [
+        3,
+        8,
+        15
+      ]
+    },
+    {
+      "question_id": "PU-L3-030",
+      "facet": "What is the role of the three-vessel-and-trachea view (3VTV) in detecting fetal cardiac anomalies?",
+      "before_count": 15,
+      "after_count": 14,
+      "removed_indices": [
+        9
+      ]
+    },
+    {
+      "question_id": "PU-L3-030",
+      "facet": "What is the role of the three-vessel-and-trachea view (3VTV) in detecting fetal cardiac anomalies? follow-up reassessment referral management counseling",
+      "before_count": 15,
+      "after_count": 14,
+      "removed_indices": [
+        9
+      ]
+    },
+    {
+      "question_id": "PU-L3-031",
+      "facet": "What is the clinical significance of an abnormal fetal cardiac axis?",
+      "before_count": 14,
+      "after_count": 14,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L3-032",
+      "facet": "Which fetal heart rhythm disturbances at the mid-trimester scan require further assessment?",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L3-032",
+      "facet": "fetal rhythm persistent bradycardia 110 bpm persistent tachycardia 180 bpm irregular rhythm further assessment fetal echocardiography",
+      "before_count": 15,
+      "after_count": 15,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L3-032",
+      "facet": "Which fetal heart rhythm disturbances at the mid-trimester scan require further assessment? follow-up reassessment referral management counseling",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L3-033",
+      "facet": "How should isolated mild fetal ventriculomegaly (atrial width 10–12 mm) be managed and counseled?",
+      "before_count": 16,
+      "after_count": 14,
+      "removed_indices": [
+        14,
+        15
+      ]
+    },
+    {
+      "question_id": "PU-L3-033",
+      "facet": "isolated mild fetal ventriculomegaly atrial width 10 12 mm measure perpendicular at glomus choroid plexus detailed fetal examination targeted brain spine amniocentesis chromosomal analysis CMV toxoplasmosis infection screening fetal MRI serial ultrasound stable isolated good prognosis neurological impairment",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    },
+    {
+      "question_id": "PU-L3-033",
+      "facet": "How should isolated mild fetal ventriculomegaly (atrial width 10–12 mm) be managed and counseled? follow-up reassessment referral management counseling",
+      "before_count": 16,
+      "after_count": 14,
+      "removed_indices": [
+        14,
+        15
+      ]
+    },
+    {
+      "question_id": "PU-L4-001",
+      "facet": "A pregnant woman asks whether commercial 4D fetal keepsake imaging is safe. How should she be counseled?",
+      "before_count": 16,
+      "after_count": 13,
+      "removed_indices": [
+        13,
+        14,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L4-001",
+      "facet": "A pregnant woman asks whether commercial 4D fetal keepsake imaging is safe. How should she be counseled? follow-up reassessment referral management counseling",
+      "before_count": 16,
+      "after_count": 14,
+      "removed_indices": [
+        14,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L4-002",
+      "facet": "A pregnant woman is considering purchasing an over-the-counter fetal heartbeat Doppler (doptone) for home use. How should she be counseled?",
+      "before_count": 16,
+      "after_count": 13,
+      "removed_indices": [
+        13,
+        14,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L4-002",
+      "facet": "A pregnant woman is considering purchasing an over-the-counter fetal heartbeat Doppler (doptone) for home use. How should she be counseled? follow-up reassessment referral management counseling",
+      "before_count": 16,
+      "after_count": 14,
+      "removed_indices": [
+        14,
+        16
+      ]
+    },
+    {
+      "question_id": "PU-L4-003",
+      "facet": "A patient says '3D/4D ultrasound is harmless because it uses no radiation'. How should this be corrected?",
+      "before_count": 16,
+      "after_count": 15,
+      "removed_indices": [
+        5
+      ]
+    },
+    {
+      "question_id": "PU-L4-003",
+      "facet": "A patient says '3D/4D ultrasound is harmless because it uses no radiation'. How should this be corrected? follow-up reassessment referral management counseling",
+      "before_count": 16,
+      "after_count": 16,
+      "removed_indices": []
+    }
+  ],
+  "isolated_items": [
+    {
+      "question_id": "PU-L1-003",
+      "evidence_index": 16,
+      "anchor_id": "539",
+      "fragment_id": "539:2",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L1-005",
+      "evidence_index": 5,
+      "anchor_id": "490",
+      "fragment_id": "490:0",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L1-005",
+      "evidence_index": 16,
+      "anchor_id": "268",
+      "fragment_id": "268:2",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L1-014",
+      "evidence_index": 11,
+      "anchor_id": "274",
+      "fragment_id": "274:2",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L1-016",
+      "evidence_index": 7,
+      "anchor_id": "268",
+      "fragment_id": "268:2",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L1-016",
+      "evidence_index": 15,
+      "anchor_id": "511",
+      "fragment_id": "511:1",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L1-016",
+      "evidence_index": 16,
+      "anchor_id": "509",
+      "fragment_id": "509:1",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L1-018",
+      "evidence_index": 14,
+      "anchor_id": "660",
+      "fragment_id": "660:1",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L1-018",
+      "evidence_index": 16,
+      "anchor_id": "267",
+      "fragment_id": "267:2",
+      "removed_facet_count": 4
+    },
+    {
+      "question_id": "PU-L1-020",
+      "evidence_index": 12,
+      "anchor_id": "268",
+      "fragment_id": "268:2",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L1-020",
+      "evidence_index": 14,
+      "anchor_id": "542",
+      "fragment_id": "542:1",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L2-020",
+      "evidence_index": 15,
+      "anchor_id": "268",
+      "fragment_id": "268:2",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L2-024",
+      "evidence_index": 6,
+      "anchor_id": "650",
+      "fragment_id": "650:1",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L2-024",
+      "evidence_index": 10,
+      "anchor_id": "274",
+      "fragment_id": "274:2",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L2-024",
+      "evidence_index": 14,
+      "anchor_id": "190",
+      "fragment_id": "190:1",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L2-027",
+      "evidence_index": 4,
+      "anchor_id": "542",
+      "fragment_id": "542:0",
+      "removed_facet_count": 1
+    },
+    {
+      "question_id": "PU-L2-027",
+      "evidence_index": 13,
+      "anchor_id": "403",
+      "fragment_id": "403:2",
+      "removed_facet_count": 1
+    },
+    {
+      "question_id": "PU-L2-029",
+      "evidence_index": 6,
+      "anchor_id": "11",
+      "fragment_id": "11:0",
+      "removed_facet_count": 1
+    },
+    {
+      "question_id": "PU-L2-029",
+      "evidence_index": 11,
+      "anchor_id": "405",
+      "fragment_id": "405:1",
+      "removed_facet_count": 1
+    },
+    {
+      "question_id": "PU-L2-029",
+      "evidence_index": 16,
+      "anchor_id": "403",
+      "fragment_id": "403:0",
+      "removed_facet_count": 1
+    },
+    {
+      "question_id": "PU-L2-030",
+      "evidence_index": 13,
+      "anchor_id": "587",
+      "fragment_id": "587:3",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L2-030",
+      "evidence_index": 16,
+      "anchor_id": "403",
+      "fragment_id": "403:2",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L2-031",
+      "evidence_index": 10,
+      "anchor_id": "120",
+      "fragment_id": "120:1",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L2-031",
+      "evidence_index": 13,
+      "anchor_id": "404",
+      "fragment_id": "404:2",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L2-033",
+      "evidence_index": 11,
+      "anchor_id": "403",
+      "fragment_id": "403:2",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L2-033",
+      "evidence_index": 13,
+      "anchor_id": "271",
+      "fragment_id": "271:1",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L2-033",
+      "evidence_index": 16,
+      "anchor_id": "268",
+      "fragment_id": "268:2",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L2-034",
+      "evidence_index": 6,
+      "anchor_id": "274",
+      "fragment_id": "274:2",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L2-034",
+      "evidence_index": 13,
+      "anchor_id": "651",
+      "fragment_id": "651:1",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L3-024",
+      "evidence_index": 15,
+      "anchor_id": "688",
+      "fragment_id": "688:1",
+      "removed_facet_count": 1
+    },
+    {
+      "question_id": "PU-L3-027",
+      "evidence_index": 9,
+      "anchor_id": "539",
+      "fragment_id": "539:2",
+      "removed_facet_count": 1
+    },
+    {
+      "question_id": "PU-L3-027",
+      "evidence_index": 12,
+      "anchor_id": "541",
+      "fragment_id": "541:2",
+      "removed_facet_count": 1
+    },
+    {
+      "question_id": "PU-L3-028",
+      "evidence_index": 11,
+      "anchor_id": "95",
+      "fragment_id": "95:1",
+      "removed_facet_count": 1
+    },
+    {
+      "question_id": "PU-L3-028",
+      "evidence_index": 16,
+      "anchor_id": "509",
+      "fragment_id": "509:1",
+      "removed_facet_count": 1
+    },
+    {
+      "question_id": "PU-L3-029",
+      "evidence_index": 15,
+      "anchor_id": "509",
+      "fragment_id": "509:1",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L3-030",
+      "evidence_index": 9,
+      "anchor_id": "539",
+      "fragment_id": "539:2",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L4-001",
+      "evidence_index": 14,
+      "anchor_id": "405",
+      "fragment_id": "405:2",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L4-001",
+      "evidence_index": 16,
+      "anchor_id": "620",
+      "fragment_id": "620:2",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L4-002",
+      "evidence_index": 14,
+      "anchor_id": "405",
+      "fragment_id": "405:2",
+      "removed_facet_count": 2
+    },
+    {
+      "question_id": "PU-L4-002",
+      "evidence_index": 16,
+      "anchor_id": "620",
+      "fragment_id": "620:2",
+      "removed_facet_count": 2
+    }
+  ],
+  "limitations": [
+    "Simulation uses an English-oriented stopword list; no evidence that removed links are semantically irrelevant.",
+    "No generated answers were evaluated; actual publication-gate changes cannot be inferred.",
+    "These are reused development questions and counts are not clinical outcomes."
+  ],
+  "decision": "No production change; obtain semantic review and answer-level evaluation before modifying attribution."
+}

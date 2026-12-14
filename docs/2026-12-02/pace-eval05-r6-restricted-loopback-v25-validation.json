@@ -1,0 +1,51 @@
+{
+  "artifact": "pace-eval05-r6-restricted-loopback-v25-validation",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "network_policy": "Preflight-owned fixture only: ephemeral loopback port is registered explicitly; all unregistered loopback, Unix socket and non-loopback connect/sendto attempts are rejected. LiteLLM local model cost map forced; inherited proxy variables removed.",
+  "run_summary": {
+    "artifact": "pace_eval05_run_summary",
+    "built_at": "2026-12-02T08:44:01.343218+00:00",
+    "supplement": {
+      "ok": true,
+      "sha256": "9876803e623d59d08c84a3286df59f0b866e13f35b1285a4cf540b4b15960396",
+      "checked": 40
+    },
+    "network_blocked_attempts": [],
+    "sends_anything": false,
+    "creates_ledger": false,
+    "spec_ok": true,
+    "schedule_ok": true,
+    "offline_equal": true,
+    "simulation_ok": true,
+    "production_ready": false,
+    "n_units": 150,
+    "n_steps": 309,
+    "n_offline_rows": 150,
+    "local_status": "pass",
+    "budget_sum_usd": "19.999999",
+    "history_reconstructed": 70,
+    "history_mismatch": 0,
+    "history_usage_pairs": 69,
+    "db_original_non_ro": 0,
+    "gate_compatible": true
+  },
+  "input_sha256": {
+    "run_summary": "b045baa78fee30e3096a9cce168962467b16f591cac5b1a112875b16ed4e63b7",
+    "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json": "1d55f935aac7879622848855aa8d871bccd039a8a105ae7d17b1ac42f25cb616",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v25.json": "9876803e623d59d08c84a3286df59f0b866e13f35b1285a4cf540b4b15960396",
+    "benchmark/pace_research/eval05_preflight.py": "643fb880d7eb0aa399d883134d5903a1a9404e072fea5c0aa57b0f41ec243d95",
+    "tests/test_eval05_offline_network_guard.py": "7fb889e1e85be17fa9a5de085291ae77061311b586665b4197df96db2157a3fe",
+    "prenatal_rag/postcheck/claim_guard.py": "6d344662990467032ac9990298daa9476d6239e01017379c7f9ce75a155b85f1",
+    "benchmark/pace_research/claim_guard_polarity_challenge.py": "749d967723a900659abcf40b5fd3f2c3f79823aa4b160802018e15a127331c67",
+    "tests/test_claim_guard.py": "0645277779d85fa232e3bf28071def7baf51a929cc5a3c399a18524d0190a23e",
+    "tests/test_polarity_publication_integration.py": "119db6d768f4d579d14161ce4f0662c7c568e2d07f9d6ef4fe3e883dfaa6ab3f",
+    "docs/2026-12-02/pace-claim-guard-polarity-challenge-v3.json": "33df0581c27b46834c834c28c01e84f57bab502979ce39fd8c6d4bbabf9abbd9",
+    "docs/2026-12-02/pace-claim-guard-polarity-historical-replay-v2.json": "bb453bbd19ba16cde5a9750a2e2484fcddfd57d2d15981fb21814ea8d698f4fb"
+  },
+  "prior_attempt_disclosure": "An earlier v20 preflight attempted remote LiteLLM pricing retrieval through inherited proxy variables and failed; later runs force local pricing and remove proxies. No external attempt was observed during v23. A v24 local run was rejected by the pinned supplement because it did not bind the already-modified claim_guard.py; no preflight work began. The v25 supplement refreshes that binding. A direct script-path invocation also failed before execution because the repository module path was absent; the successful run used the module entry point.",
+  "limitations": [
+    "This proves the guarded preflight process and its owned local fixture, not arbitrary external processes.",
+    "Production readiness remains false."
+  ]
+}

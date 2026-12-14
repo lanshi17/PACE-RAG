@@ -1,0 +1,28 @@
+{
+  "artifact": "pace_task_release",
+  "task_id": "PACE-DIAG-02A",
+  "parent_task": "PACE-DIAG-02",
+  "released_at": "2026-10-31T10:31:37.428610+08:00",
+  "status": "released; zero-external-request limited task",
+  "role": "reviewer publishes and accepts; executor implements",
+  "supersedes_execution_plan_only": "Immediate work limited to F1-F3; parent not closed and F4/timeline/candidate protocol not waived",
+  "files": {
+    "docs/2026-10-31/pace-diag02-review.md": "5b25ef3950701de52c40300a53a5269a72f5c03293fc1a93f0679dcbab6606f8",
+    "docs/2026-10-31/pace-diag02-review-evidence.json": "d7707f8dcd854c720a77a7ef192d343dacad6fe335d4f524e4b2ea48e57dd4c3",
+    "docs/2026-10-31/pace-diag-02a-task.md": "186de7af04a4011958af9ee26639460b23822811f768d95236f215bbf19daefa",
+    "docs/2026-10-31/pace-diag02a-inputs.json": "41c081c202359e6a2abfee8a8a9094b59b97d289d4b211422663856e1a3cb956"
+  },
+  "frozen_inputs": 380,
+  "baseline_code_files": 50,
+  "limits": {
+    "external_model_requests": 0,
+    "embedding_requests": 0,
+    "paid_budget_usd": 0,
+    "production_batch_id": null,
+    "production_acceptance_or_ledger": false,
+    "local_http": "loopback + dummy key, new independent fixture IDs only",
+    "old_batches": "sealed, no append, reopen or rerun"
+  },
+  "production_authorization": false,
+  "deferred_next_stage": "Only publish F4/timeline/protocol task after engineering acceptance; no automatic paid execution"
+}

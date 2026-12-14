@@ -1,0 +1,134 @@
+{
+  "artifact": "pace-preflight-rebind-tool-validation",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "scope": "Add a safe, history-preserving rebind path for stale frozen preflight manifests.",
+  "changes": {
+    "module": "benchmark/pace_research/rebind_preflight_inputs.py",
+    "behavior": [
+      "copies source manifest to a new output",
+      "updates hashes only for files currently present under repository root",
+      "preserves missing/external snapshot hashes",
+      "records supersedes path/hash/task/revision",
+      "refuses overwrite"
+    ],
+    "historical_policy": "R4 and earlier manifests remain unchanged; a fresh task ID is required for a new binding.",
+    "validator": "validate_rebound_manifest independently checks supersedes source hash/task, current available file hashes, counts, and reports unavailable external sources without writing.",
+    "eval05_inputs_override": "eval05_preflight.run and CLI now accept explicit --inputs manifests; default remains immutable R4.",
+    "validator_invariants": "Validator now rejects inconsistent input counts, invalid revision, duplicate or unknown rebound paths, current-hash tampering, and untracked input removal.",
+    "explicit_unavailable_pruning": "--drop-unavailable is opt-in only; removed paths retain map/path/sha256 records and are required to remain unavailable during validation."
+  },
+  "validation": {
+    "command": ".venv/bin/pytest -q tests/test_rebind_preflight_inputs.py",
+    "tests_collected": 8,
+    "tests_passed": 8,
+    "external_requests": 0,
+    "ruff": "passed",
+    "py_compile": "passed",
+    "git_diff_check": "passed",
+    "cli_help": "passed",
+    "real_r4_smoke": {
+      "status": "passed",
+      "frozen_count": 2034,
+      "runtime_count": 54,
+      "rebound_files": 36,
+      "output": "temporary /tmp manifest only",
+      "historical_r4_modified": false
+    },
+    "validator_real_r4": "passed; verified real R4 lineage with unavailable external source list",
+    "eval05_explicit_inputs_test": "passed; explicit inputs_path is consumed before freeze_check and default behavior remains unchanged",
+    "real_r5_cli_smoke": {
+      "status": "passed",
+      "task_id": "PACE-EVAL-05-PREFLIGHT-R5-CANDIDATE",
+      "rebind_revision": 2,
+      "exit_code": 1,
+      "freeze_ok": false,
+      "runtime_ok": true,
+      "probes_ok": true,
+      "writes": false,
+      "db_original_non_ro": 0
+    },
+    "negative_cases": [
+      "overwrite",
+      "current hash tampering",
+      "count tampering",
+      "revision tampering",
+      "unknown rebound path"
+    ],
+    "real_r5_validator_cli": {
+      "status": "verified_with_unavailable_sources",
+      "ok": true,
+      "checked_files": 2087,
+      "unavailable_count": 1,
+      "rebound_count": 36,
+      "writes": false
+    },
+    "real_r5_current_source_candidate": {
+      "status": "passed",
+      "manifest": "docs/2026-12-02/pace-eval05-preflight-r5-current-inputs.json",
+      "task_id": "PACE-EVAL-05-PREFLIGHT-R5-CURRENT",
+      "rebind_revision": 2,
+      "frozen_count": 2033,
+      "runtime_count": 54,
+      "removed_unavailable_count": 1,
+      "removed_unavailable_recorded": true,
+      "validate_source": "verified",
+      "eval05_check_inputs": {
+        "ok": true,
+        "spec_errors": 0,
+        "schedule_units": 150,
+        "schedule_steps": 309,
+        "freeze_ok": true,
+        "runtime_ok": true,
+        "probes_ok": true,
+        "db_original_non_ro": 0
+      },
+      "eval05_full_local_preflight": {
+        "exit_code": 0,
+        "offline_equal": true,
+        "simulation_ok": true,
+        "history_reconstructed": 70,
+        "history_mismatch": 0,
+        "history_usage_pairs": 69,
+        "production_ready": false,
+        "local_status": "pass",
+        "local_requests": 15,
+        "local_completed_units": 6,
+        "local_safety_negative_final_zero": true,
+        "local_original_db_unchanged": true,
+        "local_original_texts_unchanged": true,
+        "release_readiness_blocked_items": [
+          "R6"
+        ],
+        "local_coordination_contract_tests": 28,
+        "local_coordination_contract_tests_passed": 28,
+        "local_coordination_ready": true,
+        "production_cross_block_release_ready": false,
+        "full_local_coordination_matrix": {
+          "status": "passed",
+          "blocks": 5,
+          "units": 150,
+          "requests": 309,
+          "selection_hashes_compared": 600,
+          "messages_bound": 309,
+          "paired_questions": 50,
+          "fault_scenarios": 19,
+          "historical_r1_drift_count": 60,
+          "historical_drift_policy": "diagnostic_only; current-source baseline is the pass reference"
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "benchmark/pace_research/rebind_preflight_inputs.py": "b19ce17a199e6e36ed792d2deb98da8319a8a1ab6fabe80aef94fb63849e1015",
+    "tests/test_rebind_preflight_inputs.py": "c36aabe255786f75cf4d54c825f01185fb74de37ed24b08fb65995fcf662e120",
+    "benchmark/pace_research/eval05_preflight.py": "c0ddebc0b09c3a6e1b49f47f4237b58aed83391ad112d621112aa716bd0ddca4",
+    "tests/test_pace_eval05_preflight.py": "3695e6b251c193d1895b39fec2cecf5ac418f3b3bcbcc2d6a9a499a26c40a239",
+    "benchmark/pace_research/coord_coordinator.py": "8b24b233d3bf96e93d9f457de571cdd69b9fdb4401f8ecff0c5fc55b3d89b710",
+    "benchmark/pace_research/coord_ledger.py": "840f76ddd41803442ef82c6ec8b864811d54d01159d59c860cf0e2789fc8cd1e",
+    "benchmark/pace_research/coord01_local.py": "deaa22a7ee78115c40c948059a61e71994d3e1146ced3a77924d2c8e4d9491e2"
+  },
+  "limitations": [
+    "The tool only creates a new manifest; it does not silently switch eval05 to a new revision or claim production readiness. R5 current-source preflight and local coordinator contracts passed; production release remains blocked until the real release identity path and full multi-block authorization are independently certified."
+  ]
+}

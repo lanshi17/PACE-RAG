@@ -1,0 +1,132 @@
+{
+  "artifact": "pace_independent_acceptance",
+  "task_id": "PACE-DIAG-02B-R3",
+  "reviewed_at": "2026-11-02T00:06:00.517608+08:00",
+  "decision": "accepted_with_review_annotations",
+  "parent_task": "PACE-DIAG-02",
+  "parent_status": "closed within published diagnostic scope",
+  "implementation": "DSH existing single-task session; qwen / deepseek-v4.1-flash-1017; MCP bridge retained",
+  "reviewer": "Codex; no implementation edits",
+  "delivery_manifest": {
+    "path": "benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/manifest.json",
+    "sha256": "c39798cd40f370baacaa727d1533e3bf3219714d4a357b79c8f47ea6431674c1",
+    "registered_files": 37
+  },
+  "independent_archive": {
+    "path": "benchmark/results/pace_research/diagnostics/pace-diag02br3-review-20261102-v1",
+    "manifest_sha256": "dcc4563a2caddfc224cec62c1e5619c8a0068c829d75f15b6f128c110043339c",
+    "registered_files": 220
+  },
+  "regression": {
+    "main_passed": 776,
+    "main_deselected": 1,
+    "isolated_guard_passed": 1,
+    "total_distinct_passed": 777,
+    "failed_in_final_venv_runs": 0,
+    "reports": [
+      "benchmark/results/pace_research/diagnostics/pace-diag02br3-review-20261102-v1/pytest-independent-venv.txt",
+      "benchmark/results/pace_research/diagnostics/pace-diag02br3-review-20261102-v1/network-guard-venv.txt"
+    ],
+    "first_attempt_system_python_failure_preserved": true
+  },
+  "reviewer_check_script_correction": "absolute residual semantics; signed v1 review script/report retained",
+  "counterexamples": {
+    "positive_current_schema_passed": true,
+    "original_12_rejected": 12,
+    "must_have_link_sources_rejected": 4,
+    "extra_link_sources_rejected": 4,
+    "independently_replayed_total": 20,
+    "executor_claimed_rejections": 52,
+    "executor_52_not_misrepresented_as_independent": true
+  },
+  "semantic": {
+    "items": 40,
+    "arm_judgements": 120,
+    "main_claim_links": 60,
+    "extra_claims": 20,
+    "extra_links": 20,
+    "source_quotes_checked": 77,
+    "all_link_sources_checked": 80,
+    "agent_reviewed": true,
+    "expert_reviewed": false,
+    "review_annotations": "benchmark/results/pace_research/diagnostics/pace-diag02br3-review-20261102-v1/review-annotations.json"
+  },
+  "artifact_audit": {
+    "artifact": "independent_artifact_audit",
+    "checks": 3338,
+    "frozen_inputs": 1558,
+    "runtime_files": 54,
+    "manifest_files": 37,
+    "package_comparisons": 30,
+    "timeline_requests": 64,
+    "paired_rows": 20,
+    "max_residual": "4.24E-7",
+    "means": {
+      "A11": "-0.0310393557",
+      "S_mmr": "-0.0303320261"
+    },
+    "problems": [],
+    "ok": true
+  },
+  "network_audit": {
+    "pytest-venv-connect.strace": {
+      "inet_calls": 202,
+      "non_loopback_calls": 0,
+      "non_loopback": []
+    },
+    "network-guard-venv-connect.strace": {
+      "inet_calls": 0,
+      "non_loopback_calls": 0,
+      "non_loopback": []
+    },
+    "cli-connect.strace": {
+      "inet_calls": 0,
+      "non_loopback_calls": 0,
+      "non_loopback": []
+    }
+  },
+  "database": {
+    "sqlite_uri_mode": "ro",
+    "quick_check": "ok",
+    "journal_mode": "delete",
+    "sha256_before": "d80135bce68032793c572b265babaa678a1425e4cc4969d24d7ede16612bf581",
+    "sha256_after": "d80135bce68032793c572b265babaa678a1425e4cc4969d24d7ede16612bf581",
+    "expected_sha256": "d80135bce68032793c572b265babaa678a1425e4cc4969d24d7ede16612bf581",
+    "side_files": [],
+    "ok": true
+  },
+  "replay_comparison": {
+    "checked_files": [
+      "questions.json",
+      "candidate-pool.jsonl",
+      "candidate-texts.jsonl",
+      "packages.json",
+      "answers.json",
+      "score-decomposition.json",
+      "paired-decomposition.json",
+      "diag01-comparison.json",
+      "candidate-protocol.json",
+      "timeline-64.json",
+      "history-annotation.json",
+      "structure-summary.json",
+      "run-summary.json"
+    ],
+    "ignored_fields": [
+      "built_at",
+      "created_at",
+      "checked_at"
+    ],
+    "differences": [],
+    "ok": true
+  },
+  "production_authorization": false,
+  "pace_production_requests": 0,
+  "dsh_assistant_inference": "separately authorized; not counted as zero external model requests",
+  "remaining_project_work": [
+    "50-question complete real development evaluation",
+    "expert review",
+    "Chinese original source material",
+    "16-token margin calibration",
+    "B/c/S unfrozen"
+  ]
+}

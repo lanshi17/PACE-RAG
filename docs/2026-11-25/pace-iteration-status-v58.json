@@ -1,0 +1,41 @@
+{
+  "artifact": "pace-iteration-status-v58",
+  "date": "2026-11-25",
+  "objective": "gold-and-experiment-driven PACE iteration against ReMe",
+  "finding": {
+    "question_id": "PU-L1-004",
+    "prior_judge_completeness_delta_pace_minus_reme": -0.30,
+    "evidence": "Exact frozen case text contains the mid-trimester anchor with both the per-measurement image requirement and the after-14-week HC/HC+FL dating fallback.",
+    "implementation_issue_found": "PDF line wrapping split the evidence phrase as 'HC or HC\\nplus FL', so an initial contiguous-string detector passed synthetic tests but failed on the real frozen case."
+  },
+  "repair": {
+    "scope": "paired renderer and ReMe+ runtime answer contract",
+    "behavior": "Normalize evidence whitespace before checking explicit per-measurement image and dating-fallback statements; include each requirement only when the retrieved context contains it.",
+    "verified_against_frozen_case": {
+      "every_measurement_image": true,
+      "hc_hcfl_fallback": true,
+      "after_14_weeks": true,
+      "off_topic_expansion_bounded": true
+    },
+    "frozen_formal_run_changed": false
+  },
+  "validation": {
+    "tests": "tests/test_pace_prompt_versions.py tests/test_paired_framework_run.py tests/test_reme_plus.py tests/test_reme_plus_pipeline.py",
+    "result": "all passed",
+    "compileall": "passed",
+    "git_diff_check": "passed"
+  },
+  "formal_run": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v28-formal-preflight-arm-specific",
+    "status_at_artifact_creation": "generation_in_progress",
+    "generation_rows": 10,
+    "question_count_completed": 5,
+    "judge_rows": 0,
+    "known_actual_generation_cost_usd": 0.0435236,
+    "http_errors": 0
+  },
+  "limitations": [
+    "The evidence-conditioned prompt repair has not yet been scored in a formal run.",
+    "The GPT-5 Judge phase has not started in the frozen formal run."
+  ]
+}

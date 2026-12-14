@@ -1,0 +1,118 @@
+{
+  "artifact": "pace-iteration-status-v234",
+  "date": "2026-11-27",
+  "goal_status": "active",
+  "model_preference": "gpt-6-luna:stable",
+  "retrieval": {
+    "base_fusion": "Mandatory BM25 + vector RRF k=60; candidate_limit=8. No fusion channel removed.",
+    "active_reference_policy": {
+      "version": "pace-anchor-quality-20261127-v2",
+      "implementation": "prenatal_rag/evidence/anchor_quality.py",
+      "behavior": "Conservative pure-bibliography detection; retained as background with audit metadata.",
+      "test_status": "passed"
+    },
+    "numeric_nt_followup_facet": {
+      "status": "implemented_gold_blind_bm25_verified_vector_pending",
+      "implementation": "reme_pace_adapter/facets.py",
+      "trigger": "Explicit numeric NT >=3.5 mm together with a follow-up/workflow question.",
+      "query": "increased nuchal translucency 3.5 mm fetal echocardiography indication cardiac evaluation referral",
+      "target_anchor": "542 / ISUOG-fetal-cardiac-screening-2023",
+      "bm25_rank_for_PU_L2_017_and_PU_L2_019": 1,
+      "answer_obligations_changed": false,
+      "embedding_cache": "Existing v33 facet cache lacks this query; after the active full50 run is terminal, add its vector at the configured relay interval and rerun RRF replay."
+    },
+    "gold_gap_audit": {
+      "path": "docs/2026-11-27/pace-service-gold-gap-audit-v33.json",
+      "questions_with_missing_source": 6,
+      "missing_source_absent_from_query_fusion": 4,
+      "target_source_retrieved_but_not_selected": 2,
+      "priority": "PU-L2-017 and PU-L2-019 have direct NT>=3.5 mm fetal-echo source anchor 542 at BM25 rank 1 under the new retrieval-only query; RRF/vector replay is still required."
+    },
+    "fragment_context_probe": {
+      "full_900_token_fragment_probe": "docs/2026-11-27/pace-service-fragment-context-probe-v1.json",
+      "summary": {
+        "questions": 50,
+        "mean_macro_claim_overlap": 0.9004,
+        "mean_gold_source_recall": 0.96,
+        "mean_anchor_count": 8.44,
+        "mean_selected_fragment_count": 14.44,
+        "mean_selected_token_count": 7920.9,
+        "mean_delta_vs_reference_quality": 0.0145,
+        "n_claim_overlap_up_down_tie": [
+          12,
+          5,
+          33
+        ],
+        "mean_source_recall_delta": 0.02
+      },
+      "selective_threshold_sweep": "docs/2026-11-27/pace-service-fragment-threshold-sweep-v1.json",
+      "threshold_3000_summary": {
+        "mean_macro_claim_overlap": 0.8965,
+        "mean_gold_source_recall": 0.96,
+        "mean_anchor_count": 6.5,
+        "mean_selected_fragments": 6.92,
+        "mean_selected_tokens": 7673.0,
+        "split_anchor_count_mean": 0.26,
+        "paired_delta_vs_reference_quality": 0.0107,
+        "source_delta_vs_reference_quality": 0.02,
+        "changed_up_down_tie": [
+          12,
+          8,
+          30
+        ]
+      },
+      "paired_bootstrap_95_ci_threshold_3000": [
+        -0.00111,
+        0.02364
+      ],
+      "interpretation": "Candidate only. It improves the proxy and source recall, especially for two large-source chest-mass questions, but the bootstrap interval includes zero and answer-level gpt-6-luna evaluation remains necessary. Fragment selection is after frozen mandatory anchor-level BM25+vector RRF."
+    },
+    "reference_quality_baseline": {
+      "path": "docs/2026-11-27/pace-service-reference-quality-replay-v3.json",
+      "mean_macro_overlap": 0.8859,
+      "mean_source_recall": 0.94
+    }
+  },
+  "validation": {
+    "tests": "RRF/service/selector/reference-policy/facet-planner focused suites passed",
+    "ruff": "passed",
+    "pyright": "0 errors, 0 warnings, 0 informations"
+  },
+  "full50_gpt6_luna_diagnostic": {
+    "status": "running",
+    "path": "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-full50-span",
+    "model": "gpt-6-luna:stable",
+    "questions": 50,
+    "interval_seconds": 600,
+    "planned_external_requests": 188,
+    "request_rows_received": 11,
+    "scored_rows": 0,
+    "reused_generations": 12,
+    "frozen_cases_sha256": "33b409253f46890ee5d60e8c75da01b150284a11cd8e8e033142e48f54427445",
+    "last_request": {
+      "kind": "generate",
+      "question_id": "PU-L1-007",
+      "system": "PACE",
+      "status": "response_received",
+      "response_model": "gpt-6-luna"
+    },
+    "scope": "Exploratory only; separate from formal GPT-5 ledger."
+  },
+  "primary_source_flags": {
+    "PU-L1-001": "45-84 mm relation is source supported; 13+6 endpoint not fully adjudicated.",
+    "PU-L2-028": "First-trimester Doppler safety claim needs expert/source adjudication."
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "Development-set lexical metrics and BM25-only rank are not answer-quality proof. Await full same-model paired run and vector-backed replay."
+  },
+  "next": "Continue the active frozen full50 run. Once terminal, compute paired score and model-readback audits; then embed the single shared NT cardiac facet at the slower relay interval and evaluate both the numeric-NT retrieval candidate and selective fragment threshold with source-bound gpt-6-luna pairs.",
+  "code_sha256": {
+    "reme_pace_adapter/facets.py": "84d700986b508f4126c2f0ace651e1971d9171b5a8108229646a7c52c9b6cd01",
+    "tests/test_reme_plus.py": "1e23e94f05634257b9302a7ac97cc219c4428df7c80e3cf6ec52b01e9e832243",
+    "prenatal_rag/evidence/anchor_quality.py": "951924bfea9adabc73ec1067e8401d949b4d009901ce2b393737fa8f08ab0200",
+    "prenatal_rag/service/candidates.py": "6b4ad298b5caa13c3807f3d10d175c56d1f8846edf39ee6727771f64fb1c053a",
+    "tests/test_service_boundary.py": "5ab49c8999889c704a43647542d014778ef2f9a40c22a8a85e06fe0444ea24ae",
+    "tests/test_pace_anchor_quality.py": "936c725bfd7a65de0089cc3d1dc6fec9ba847834ff598bdc43f1edc88241ae95"
+  }
+}

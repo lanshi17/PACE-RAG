@@ -1,0 +1,93 @@
+{
+  "artifact": "pace-holdout-candidate-inventory-v1",
+  "status": "completed_local_offline_inventory",
+  "external_requests": 0,
+  "minimum_sample_size": 50,
+  "historical_dataset": {
+    "path": "benchmark/qa/dataset/unified_62_seed42.json",
+    "sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6"
+  },
+  "candidates": [
+    {
+      "path": "benchmark/qa/dataset/condition_pairs.json",
+      "sha256": "4612718e7c2752688d72f981c21c69f4181c4d3e6695592aa5f3c18df69d54d1",
+      "question_count": 30,
+      "splits": [
+        null
+      ],
+      "variant_group_count": 15,
+      "errors": [
+        "sample_size_below_minimum",
+        "split_not_independent",
+        "variant_groups_present"
+      ],
+      "candidate_ready": false
+    },
+    {
+      "path": "benchmark/qa/dataset/sample_questions_l4_safety.json",
+      "sha256": "2528c4e3552629610b96dd326adb4b584d1cf75f34c2fbacd1a0a9952352b234",
+      "question_count": 6,
+      "splits": [
+        null
+      ],
+      "variant_group_count": 0,
+      "errors": [
+        "sample_size_below_minimum",
+        "split_not_independent"
+      ],
+      "candidate_ready": false
+    },
+    {
+      "path": "benchmark/qa/dataset/preclinical_challenge_draft.json",
+      "sha256": "91544fb20ce642134f83fd9fefcbe9860171fd79c62843f849e9e8057113bfff",
+      "question_count": 12,
+      "splits": [
+        null
+      ],
+      "variant_group_count": 0,
+      "errors": [
+        "question_ids_reused",
+        "question_texts_reused",
+        "sample_size_below_minimum",
+        "split_not_independent"
+      ],
+      "candidate_ready": false
+    },
+    {
+      "path": "benchmark/qa/dataset/sample_questions.json",
+      "sha256": "0d00cae164cda7570fd8ef06b6fd1b8a0510c4933dffcffcf23422df471e8c45",
+      "question_count": 50,
+      "splits": [
+        null
+      ],
+      "variant_group_count": 0,
+      "errors": [
+        "question_ids_reused",
+        "question_texts_reused",
+        "split_not_independent"
+      ],
+      "candidate_ready": false
+    },
+    {
+      "path": "benchmark/qa/dataset/unified_62_seed42.json",
+      "sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+      "question_count": 62,
+      "splits": [
+        null
+      ],
+      "variant_group_count": 0,
+      "errors": [
+        "question_ids_reused",
+        "question_texts_reused",
+        "split_not_independent"
+      ],
+      "candidate_ready": false
+    }
+  ],
+  "independent_candidate_available": false,
+  "decision": "No local candidate is eligible for independent holdout registration.",
+  "limitations": [
+    "This inventory checks identity and structure only; it does not validate clinical semantics or safety.",
+    "Variant pairs and public drafts remain development material even when their IDs do not overlap historical IDs."
+  ]
+}

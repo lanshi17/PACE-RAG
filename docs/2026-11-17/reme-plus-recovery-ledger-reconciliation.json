@@ -1,0 +1,25 @@
+{
+  "description": "Recovery snapshots captured stale run-status ledger; original append-only ledgers are authoritative. Add correction to reported descendant chain exposure.",
+  "corrections": [
+    {
+      "run": "benchmark/results/pace_research/paired_framework/20261117-reme-plus-gpt41mini-gpt5-quote-v2-full50-cont7",
+      "reported_exposure_usd": 0.1309844,
+      "ledger_exposure_usd": 0.149702,
+      "correction_usd": 0.0187176
+    },
+    {
+      "run": "benchmark/results/pace_research/paired_framework/20261117-reme-plus-gpt41mini-gpt5-quote-v2-full50-cont8",
+      "reported_exposure_usd": 0.0057932,
+      "ledger_exposure_usd": 0.0162992,
+      "correction_usd": 0.010506
+    },
+    {
+      "run": "benchmark/results/pace_research/paired_framework/20261117-reme-plus-gpt41mini-gpt5-quote-v2-full50-cont9",
+      "reported_exposure_usd": 0.006054,
+      "ledger_exposure_usd": 0.0167152,
+      "correction_usd": 0.0106612
+    }
+  ],
+  "total_correction_usd": 0.0398848,
+  "recorded_at": "2026-11-18T06:24:28.435466+00:00"
+}

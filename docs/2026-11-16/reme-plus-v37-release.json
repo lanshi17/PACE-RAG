@@ -1,0 +1,49 @@
+{
+  "artifact": "reme-plus-v37-release",
+  "date": "2026-11-16",
+  "status": "offline_improved_endpoint_validation_blocked_by_503",
+  "architecture": {
+    "native_fragment_tokens": 1600,
+    "native_representative": "facet_rrf_then_question_term_overlap_then_token_cost",
+    "local_topic_context": true,
+    "decimal_threshold_safe_split": true,
+    "shared_relay_env": [
+      "RAG_API_KEY",
+      "RAG_API_BASE"
+    ]
+  },
+  "offline_audit": {
+    "artifact": "tmp/reme-plus-pipeline-offline-audit-20261116-v37.json",
+    "question_count": 50,
+    "mean_lexical_coverage_delta": 0.001515000000000044,
+    "source_recall_delta": 0.010000000000000009,
+    "native_preservation_failure_count": 0,
+    "mean_added_fragments": 0.3,
+    "q024": {
+      "native_mean_lexical_coverage": 0.8091,
+      "reme_plus_mean_lexical_coverage": 0.8636400000000001,
+      "native_source_recall": 0.5,
+      "reme_plus_source_recall": 1.0,
+      "added_count": 4,
+      "native_preserved": true,
+      "status": "complete"
+    }
+  },
+  "validation": {
+    "targeted_tests": "122 passed",
+    "compileall": true,
+    "git_diff_check": true,
+    "external_requests_for_offline_audit": 0
+  },
+  "endpoint": {
+    "artifact": "docs/2026-11-16/reme-plus-v37-q024-endpoint-retry-accounting.json",
+    "answer_judge_scores_added": 0,
+    "status": "two_http_503_pace_generation_attempts",
+    "superiority_claim": false
+  },
+  "code_sha256": {
+    "prenatal_rag/evidence/reme_plus_pipeline.py": "88e8e55219eb193051bc1575c1163e3a1742539724446ac34c7bf880b4fa7ad2",
+    "benchmark/pace_research/paired_framework_run.py": "42c9646506fde4523b238a63e83229648836ffcc12e5b6e567d8ea3930ac7ed4"
+  },
+  "superiority_claim": false
+}

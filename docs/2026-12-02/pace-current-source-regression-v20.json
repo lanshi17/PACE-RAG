@@ -1,0 +1,26 @@
+{
+  "artifact": "pace-current-source-regression-v20",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "pytest": "190 focused current-source, offline preflight, publication, network guard and experiment tests passed; pytest exit code 0",
+  "network_guard": "registered fixture loopback port only; unregistered loopback, Unix socket, and external destinations denied",
+  "compileall": "passed",
+  "ruff": "not available in the authorized local environment; no package installation/network access performed",
+  "input_sha256": {
+    "benchmark/pace_research/eval05_preflight.py": "ca23de5ceecc691821a1f3ebc256aa224c713a7fbe88388b773c8b6ccc3b29cc",
+    "tests/test_pace_eval05_preflight.py": "ab1da107814f07e4fb50f5dd499d347f5d091ec9827301660add828b1770d277",
+    "tests/test_eval05_offline_network_guard.py": "349e3d152dc4b4e946ff6b43b00214da5e1abad706a8619fcca3e2d4c9b95500",
+    "tests/test_eval05_current_source_manifest.py": "f0bbfc030be76eeee207b70213724d833a0307db3c2b37d1a707af23772659db",
+    "tests/test_polarity_publication_integration.py": "3de05cf4a1e539a085a0d16e1f62598ecbe30db2dd213eb89505082a69ec2045",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v22.json": "08a053bb348e33b355b8cd7efb78b9c0c400bb71ddde9075dc5f9ff2f78a85ec"
+  },
+  "limitations": [
+    "An earlier v20 process attempted a remote LiteLLM pricing fetch through inherited proxy settings and failed; the v22 run forced local pricing and removed proxies.",
+    "Historical frozen snapshot and optional baseline dependency failures remain excluded.",
+    "Semantic review remains pending; production_ready=false."
+  ],
+  "supersedes": {
+    "path": "docs/2026-12-02/pace-current-source-regression-v19.json",
+    "sha256": "3e5f435891b46dcd42d48edcf0d7a334b0b2e40aeb3658948da6edffb2d28956"
+  }
+}

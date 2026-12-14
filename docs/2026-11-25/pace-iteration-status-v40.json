@@ -1,0 +1,181 @@
+{
+  "artifact": "pace-iteration-status-v40",
+  "date": "2026-11-25",
+  "objective": "gold-and-experiment-driven PACE iteration against ReMe",
+  "formal_promotion": {
+    "status": "not_eligible",
+    "reason": "GPT-5 route probe v32 after 600-second cooldown returned HTTP 429 upstream saturated",
+    "model_catalog_decision": "retain GPT-5 formal binding; do not substitute gpt-5.6-sol",
+    "protocol_fix": "arm-specific PACE v28 vs ReMe v22 formal baseline"
+  },
+  "full_v28_focus_alternate": {
+    "artifact": "docs/2026-11-25/full-pacex-v28-focus-alternate/summary-complete.json",
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5.1",
+    "n_pairs": 50,
+    "summary": {
+      "faithfulness": {
+        "mean_difference": 0.002199999999999993,
+        "wins": 11,
+        "ties": 23,
+        "losses": 16
+      },
+      "answer_relevance": {
+        "mean_difference": 0.0174,
+        "wins": 13,
+        "ties": 25,
+        "losses": 12
+      },
+      "completeness": {
+        "mean_difference": 0.029999999999999995,
+        "wins": 14,
+        "ties": 22,
+        "losses": 14
+      },
+      "answer_correctness": {
+        "mean_difference": 0.003999999999999992,
+        "wins": 13,
+        "ties": 20,
+        "losses": 17
+      },
+      "four_axis_mean": {
+        "mean_difference": 0.013399999999999994,
+        "wins": 24,
+        "ties": 4,
+        "losses": 22
+      }
+    },
+    "interpretation": "full regenerated PACE with deterministic specialized retrieval and v28 routing is positive on all four axes after numeric CRL context correction; alternate-only diagnostic evidence, not formal promotion"
+  },
+  "clinical_audit": {
+    "artifact": "docs/2026-11-25/full-pacex-v28-focus-alternate/clinical-qualifier-audit.json",
+    "n_answers": 50,
+    "n_review_required": 2,
+    "normal_spine_exclusion_conflict": 0,
+    "number_absent_from_context": 2
+  },
+  "targeted_evidence": {
+    "artifact": "docs/2026-11-25/targeted-focus-v27-diagnostic/summary.json",
+    "mean_four_axis_gain": 0.11125
+  },
+  "implemented": [
+    "specialized retrieval-only probes for transventricular, first-trimester stored planes, placental follow-up, and posterior-fossa questions",
+    "v28 narrow-question routing in benchmark renderer and runtime ReMe+ generation_messages",
+    "runtime now defaults to v28 boundary while preserving explicit prompt override",
+    "clinical qualifier audit detects normal-spine exclusion conflict",
+    "FGR retrieval probe for Delphi/centile/Z-score/Hadlock-3 and urgent referral triggers",
+    "lemon/banana sign retrieval and answer-boundary probe for full prognosis contract"
+  ],
+  "validation": {
+    "targeted_pytest": "passed after FGR and lemon/banana routing additions",
+    "py_compile": "passed",
+    "git_diff_check": "passed",
+    "offline_coverage_audit": "completed; 1 truncation candidate"
+  },
+  "limitations": [
+    "gpt-5.1 alternate Judge is not registered GPT-5 formal protocol",
+    "ReMe Judge scores are reused from completed alternate batch",
+    "positive alternate evidence does not establish statistical significance or formal promotion",
+    "Lemon-sign probe cannot manufacture missing source evidence; answer must abstain on unsupported details"
+  ],
+  "next_iteration": {
+    "priority": "reduce residual correctness/completeness losses without sacrificing gains",
+    "known_regressions": [
+      "PU-L3-025 lemon-sign details are not present in the indexed guideline corpus; probe is retained but must abstain rather than use gold text",
+      "formal GPT-5 route remains saturated"
+    ],
+    "successful_repairs": [
+      "PU-L3-029 posterior-fossa safety bundle",
+      "PU-L2-019 CRL 42 mm below 45 mm boundary binding",
+      "PU-L2-025 FGR source-context repair reaches 3/3 supported must-have claims"
+    ]
+  },
+  "formal_preflight": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v28-formal-preflight-specialized",
+    "status": "preflight_passed_no_requests_sent",
+    "max_requests": 206,
+    "reserved_cost_usd_upper_bound": 7.853523,
+    "specialized_comparison": "docs/2026-11-25/v28-formal-specialized-comparison.json",
+    "route_probe": "docs/2026-11-25/gpt5-route-probe-v30.json"
+  },
+  "targeted_fgr_repair": {
+    "artifact": "docs/2026-11-25/q025-fgr-targeted-diagnostic/state.json",
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5.1",
+    "scores": {
+      "faithfulness": 0.94,
+      "answer_relevance": 0.95,
+      "completeness": 1.0,
+      "answer_correctness": 0.93
+    },
+    "claim_verdicts": [
+      [
+        1,
+        "expressed_supported"
+      ],
+      [
+        2,
+        "expressed_supported"
+      ],
+      [
+        3,
+        "expressed_supported"
+      ]
+    ],
+    "interpretation": "source-bound FGR retrieval probe recovers the missing urgent-referral trigger and reaches full must-have coverage",
+    "status": "validated"
+  },
+  "statistical_audit": {
+    "artifact": "docs/2026-11-25/full-pacex-v28-focus-alternate/statistical-audit.json",
+    "four_axis_mean_bootstrap_ci": [
+      -0.0072,
+      0.0362
+    ],
+    "four_axis_sign_test_p": 0.6587,
+    "interpretation": "positive alternate mean is not statistically decisive; formal gate remains required"
+  },
+  "formal_preflight_v2": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v28-formal-preflight-specialized2",
+    "status": "preflight_passed_no_requests_sent",
+    "reserved_cost_usd_upper_bound": 7.840868,
+    "comparison": "docs/2026-11-25/v28-formal-specialized-comparison2.json",
+    "added_source_fix": "PU-L2-025 FGR anchors 493,494,117"
+  },
+  "route_probe_v32": "docs/2026-11-25/gpt5-route-probe-v32.json",
+  "retrieval_gap_audit": {
+    "artifact": "docs/2026-11-25/anchor-completeness-v22.json",
+    "n_gap_facets": 1,
+    "category_counts": {
+      "selected_anchor_truncated_candidate": 1
+    },
+    "interpretation": "only one PACE must-have gap showed a full-anchor completion signal; most residual gaps are generation/answer-level rather than broad retrieval absence"
+  },
+  "model_catalog": {
+    "artifact": "docs/2026-11-23/model-catalog-probe.json",
+    "available_closest_fallback": "gpt-5.6-sol",
+    "formal_substitution": "not_allowed",
+    "reason": "previous gpt-5.6 quote diagnostic had zero valid pairs; catalog availability does not establish protocol comparability"
+  },
+  "formal_preflight_arm_specific": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v28-formal-preflight-arm-specific",
+    "status": "preflight_passed_no_requests_sent",
+    "reserved_cost_usd_upper_bound": 7.840237,
+    "comparison": "docs/2026-11-25/v28-formal-specialized-comparison2.json",
+    "PACE_prompt": "pace-v28-narrow-question-routing",
+    "ReMe_prompt": "pace-v22-verbatim-modality-boundary",
+    "reason": "fair candidate-vs-baseline prompt binding"
+  },
+  "route_watch": {
+    "artifact": "docs/2026-11-25/gpt5-route-watch-v37.json",
+    "status": "watching",
+    "interval_seconds": 600,
+    "max_attempts": 12,
+    "formal_run_dir": "benchmark/results/pace_research/paired_framework/20261125-v28-formal-preflight-arm-specific"
+  },
+  "route_watch_attempt_1": {
+    "status": "429_upstream_saturated",
+    "request_id": "20261125085521713995609DRODD7Hx",
+    "artifact": "docs/2026-11-25/gpt5-route-watch-v37.json"
+  },
+  "release_candidate": "docs/2026-11-25/pace-v28-release-candidate.json"
+}

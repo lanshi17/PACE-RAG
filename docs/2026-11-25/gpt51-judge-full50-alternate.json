@@ -1,0 +1,49 @@
+{
+  "artifact": "gpt51-judge-full50-alternate",
+  "status": "partial",
+  "judge_model": "gpt-5.1",
+  "question_count": 50,
+  "n_pairs_scored": 48,
+  "summary": {
+    "faithfulness": {
+      "mean_difference": -0.023125000000000007,
+      "wins": 10,
+      "ties": 19,
+      "losses": 19
+    },
+    "answer_relevance": {
+      "mean_difference": 0.0027083333333333265,
+      "wins": 12,
+      "ties": 26,
+      "losses": 10
+    },
+    "completeness": {
+      "mean_difference": 0.009166666666666658,
+      "wins": 15,
+      "ties": 15,
+      "losses": 18
+    },
+    "answer_correctness": {
+      "mean_difference": -0.014375000000000004,
+      "wins": 12,
+      "ties": 17,
+      "losses": 19
+    },
+    "four_axis_mean": {
+      "mean_difference": -0.006406250000000006,
+      "wins": 17,
+      "ties": 5,
+      "losses": 26
+    }
+  },
+  "source_runs": [
+    "benchmark/results/pace_research/paired_framework/20261124-v22-formal-judge-gpt41mini-noquote-cont5",
+    "benchmark/results/pace_research/paired_framework/20261125-v2-numeric-retrieval-v28-diagnostic",
+    "benchmark/results/pace_research/paired_framework/20261125-v3-rhythm-retrieval-diagnostic"
+  ],
+  "limitations": [
+    "Generation answers are reused from gpt-4.1-mini batches.",
+    "This alternate Judge is not the registered GPT-5 formal protocol.",
+    "No promotion decision is made from this alternate score alone."
+  ]
+}

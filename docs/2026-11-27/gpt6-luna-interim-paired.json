@@ -1,0 +1,49 @@
+{
+  "artifact": "gpt6-luna-interim-paired-diagnostic",
+  "source": "benchmark/results/pace_research/alternate_judge/gpt6-luna-probe-20261126-r1/results.jsonl",
+  "source_sha256": "f7a6b1a9025b890ecc313d59061fddb1394f68fcc12e47aeba78eb4703987654",
+  "status": "interim_running",
+  "summary": {
+    "n_requests": 13,
+    "n_scored": 9,
+    "n_contract_errors": 4,
+    "n_request_errors": 0,
+    "n_complete_pairs": 3,
+    "mean_pace_minus_reme": {
+      "faithfulness": 0.0367,
+      "answer_relevance": -0.0367,
+      "completeness": -0.1533,
+      "answer_correctness": -0.1567,
+      "four_axis_mean": -0.0775
+    },
+    "paired_differences": {
+      "PU-L1-001": {
+        "faithfulness": -0.05,
+        "answer_relevance": -0.33,
+        "completeness": -0.5,
+        "answer_correctness": -0.52,
+        "four_axis_mean": -0.35
+      },
+      "PU-L1-003": {
+        "faithfulness": 0.16,
+        "answer_relevance": 0.22,
+        "completeness": 0.04,
+        "answer_correctness": 0.05,
+        "four_axis_mean": 0.1175
+      },
+      "PU-L1-006": {
+        "faithfulness": 0.0,
+        "answer_relevance": 0.0,
+        "completeness": 0.0,
+        "answer_correctness": 0.0,
+        "four_axis_mean": 0.0
+      }
+    }
+  },
+  "limitations": [
+    "Only complete valid pairs are included; failed Judge contracts remain unscored.",
+    "Three pairs are insufficient for a general superiority claim.",
+    "Frozen v28 answers; not a v32 evaluation.",
+    "Alternate Judge scores are not merged with GPT-5 formal results."
+  ]
+}

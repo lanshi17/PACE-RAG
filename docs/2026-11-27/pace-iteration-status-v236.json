@@ -1,0 +1,100 @@
+{
+  "artifact": "pace-iteration-status-v236",
+  "date": "2026-11-27",
+  "goal_status": "active",
+  "model_preference": "gpt-6-luna:stable",
+  "retrieval": {
+    "mandatory_fusion": "BM25 + vector RRF k=60; no channel or anchor-pool behavior removed.",
+    "opt_in_fragment_route": {
+      "default": "disabled unless fragment_threshold_tokens is set",
+      "service_request_fields": [
+        "fragment_threshold_tokens",
+        "fragment_max_tokens"
+      ],
+      "http_transport": "supports both optional fields",
+      "post_retrieval_policy": "For long retrieved anchors only, exact-offset sentence fragments are created and BM25 fragment rankings are fused with the frozen anchor pool order and facet rankings at RRF k=60.",
+      "citation_safety": "Each fragment returns base numeric anchor_id and exact character offsets; citation mapping checks fragment substring and full anchor hash against normalized truth-store text."
+    },
+    "integrated_offline_replay": {
+      "path": "docs/2026-11-27/pace-service-fragment-integrated-replay-v2.json",
+      "cases": 50,
+      "threshold_tokens": 3000,
+      "max_fragment_tokens": 600,
+      "baseline_macro_claim_overlap": 0.8859,
+      "candidate_macro_claim_overlap": 0.8885,
+      "paired_delta": 0.0027,
+      "up_down_tie": [
+        2,
+        0,
+        48
+      ],
+      "baseline_source_recall": 0.94,
+      "candidate_source_recall": 0.96,
+      "max_selected_token_count": 8170,
+      "over_budget_cases": 0,
+      "contexts_with_exact_span_lineage_verified": 50,
+      "changed_question_ids": [
+        "PU-L3-024",
+        "PU-L3-027"
+      ],
+      "query_set": "Frozen prior r5 query strings/vectors; new numeric-NT query facet not included."
+    },
+    "numeric_nt_facet": {
+      "status": "implemented_in_planner_vector_pending",
+      "question_ids": [
+        "PU-L2-017",
+        "PU-L2-019"
+      ],
+      "bm25_rank_for_anchor_542": 1,
+      "query_vector_required": "one shared facet vector; defer relay call until current serialized full50 process is terminal."
+    }
+  },
+  "validation": {
+    "tests": "focused retrieval, fragmenter, HTTP round-trip, citation-span tests passed",
+    "ruff": "passed",
+    "pyright": "0 errors, 0 warnings, 0 informations"
+  },
+  "full50_gpt6_luna_baseline": {
+    "status": "running",
+    "path": "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-full50-span",
+    "model": "gpt-6-luna:stable",
+    "questions": 50,
+    "interval_seconds": 600,
+    "planned_requests": 188,
+    "request_rows": 17,
+    "judge_rows": 0,
+    "reused_generations": 12,
+    "frozen_cases_sha256": "33b409253f46890ee5d60e8c75da01b150284a11cd8e8e033142e48f54427445",
+    "last_request": {
+      "kind": "generate",
+      "question_id": "PU-L1-010",
+      "system": "PACE",
+      "status": "response_received",
+      "response_model": "gpt-6-luna"
+    },
+    "scope": "Exploratory; separate from GPT-5 formal ledger."
+  },
+  "gold_review_flags": {
+    "PU-L1-001": "Source supports CRL 45-84 mm relation; 13+6 endpoint still needs adjudication.",
+    "PU-L2-028": "Doppler safety claim remains flagged for source/clinical review."
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "Fragment route shows only a small proxy lift on 2 changed questions; requires paired same-model answer/Judge validation."
+  },
+  "next": "Continue the live frozen full50 baseline. When it finishes, reuse matching ReMe answers and run a 2-question same-model span-Judge A/B of the opt-in fragment route; then embed the shared numeric-NT facet once at the configured slow interval and repeat anchor RRF replay.",
+  "code_sha256": {
+    "prenatal_rag/evidence/fragmentation.py": "1e3c5312b75b7ed1f75d547ce3f55a96fec905143ab8bd998a68d0e8ad57b453",
+    "prenatal_rag/evidence/pace_package.py": "5e71f04ef390063cd41a15e0a912f2720eac835645496ed765adfa7555a2eae5",
+    "prenatal_rag/citations/backref.py": "536e6eead61086b72fa6f2b4d05c09bc7c2ffcfaaa35f8ff8b3bf8d17745cb54",
+    "prenatal_rag/service/contracts.py": "4f8c9dfee785d00729bf5349f8699bcb5aa78063ec4f819f52636abdd0f960b8",
+    "prenatal_rag/service/candidates.py": "ae181aa2d1d23f5dced8c1beb9913b55aa14569e62d967222f22a6e5d298f9c9",
+    "prenatal_rag/service/search.py": "658a1c8d41f12f6afc3fa87a4c24c2adb1f2bbfd5e4d8264614fa3cf896a5d7c",
+    "prenatal_rag/service/http.py": "fdacc2c1ac8d9d406c49bd399e66ae2d8b4d6776c5cd55b92ad708096114b357",
+    "reme_pace_adapter/facets.py": "84d700986b508f4126c2f0ace651e1971d9171b5a8108229646a7c52c9b6cd01",
+    "tests/test_evidence_fragmentation.py": "1c6c0c090af0641f65a848145208a0e9b91ab6cd6406f756418c6951b8f2caa0",
+    "tests/test_service_boundary.py": "d17d3dfcb1cc6563f724db9992821412bdeba6b9c6781393b2dd46d1b1871483",
+    "tests/test_reme_pace_adapter.py": "f7f9d44d0fe9c1bed038541c06be2a6a89f71203e9f7ddb088adb18532ef8251",
+    "tests/test_reme_plus.py": "1e23e94f05634257b9302a7ac97cc219c4428df7c80e3cf6ec52b01e9e832243"
+  }
+}

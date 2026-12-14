@@ -1,0 +1,53 @@
+{
+  "artifact": "pace-recombined-diagnostic-estimate-20261125",
+  "status": "completed_non_gate_estimate",
+  "base_run": "benchmark/results/pace_research/paired_framework/20261124-v22-formal-judge-gpt41mini-noquote-cont5",
+  "replacement_runs": [
+    "benchmark/results/pace_research/paired_framework/20261125-v2-numeric-retrieval-v28-diagnostic",
+    "benchmark/results/pace_research/paired_framework/20261125-v3-rhythm-retrieval-diagnostic"
+  ],
+  "replacement_question_ids": [
+    "PU-L2-019",
+    "PU-L3-032"
+  ],
+  "n_questions": 50,
+  "pace_minus_reme_means": {
+    "faithfulness": 0.004,
+    "answer_relevance": 0.0,
+    "completeness": 0.016,
+    "answer_correctness": 0.019,
+    "four_axis_mean": 0.0097
+  },
+  "paired_counts": {
+    "faithfulness": {
+      "wins": 4,
+      "ties": 42,
+      "losses": 4
+    },
+    "answer_relevance": {
+      "wins": 0,
+      "ties": 50,
+      "losses": 0
+    },
+    "completeness": {
+      "wins": 8,
+      "ties": 40,
+      "losses": 2
+    },
+    "answer_correctness": {
+      "wins": 5,
+      "ties": 45,
+      "losses": 0
+    },
+    "four_axis_mean": {
+      "wins": 9,
+      "ties": 37,
+      "losses": 4
+    }
+  },
+  "limitations": [
+    "This recombines 48 sealed parent rows with two newly generated diagnostic rows; it is not a single frozen same-request run.",
+    "Both replacement rows use gpt-4.1-mini fallback Judge, not GPT-5 formal Judge.",
+    "Do not use this estimate for promotion; a fresh full-50 run is required."
+  ]
+}

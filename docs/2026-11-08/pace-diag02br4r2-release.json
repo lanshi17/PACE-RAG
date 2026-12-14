@@ -1,0 +1,30 @@
+{
+  "artifact": "pace_diag02b_r4r2_release",
+  "task_id": "PACE-DIAG-02B-R4-R2",
+  "status": "accepted",
+  "output_dir": "benchmark/results/pace_research/diagnostics/pace-diag02br4r2-20261108-v1",
+  "manifest_sha256": "5c10825c10905be03fa209b53c3ddb57d8d525af67404d355c938d10443bfab5",
+  "inputs_sha256": "ab05f9bffdd3cb933467ee91634f2b1cab7c3000b39fc4891a6610afe90488c7",
+  "external_requests": 0,
+  "production_authorized": false,
+  "frozen_history_untouched": true,
+  "acceptance": {
+    "inputs": "1459/1459; runtime 54/54",
+    "sqlite_quick_check": "ok",
+    "n_questions": 10,
+    "n_units": 30,
+    "n_candidates": 285,
+    "n_arm_judgements": 120,
+    "max_final_residual": 0.0,
+    "max_diag01_component_residual": 0.0,
+    "records": true,
+    "timeline": true,
+    "protocol": true,
+    "network_blocked_attempts": 0
+  },
+  "test_report": {
+    "path": "metering/pytest-report-20261108-r4r2.txt",
+    "sha256": "0be59fb898f4d1eb45d07abfe32968484b1bf557de98adc42168ba44b70e3f1f",
+    "result": "37 passed"
+  }
+}

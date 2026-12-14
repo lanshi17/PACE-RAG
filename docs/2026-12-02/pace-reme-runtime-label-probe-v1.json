@@ -1,0 +1,29 @@
+{
+  "artifact": "pace-reme-runtime-label-probe",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "forced_reorder": true,
+  "input_indices": [
+    1,
+    2
+  ],
+  "optimized_indices": [
+    2,
+    1
+  ],
+  "evidence_block_citations": [
+    2,
+    1
+  ],
+  "prompt_contains_evidence_block": true,
+  "trace_policy": "preserve_package_indices",
+  "trace_evidence_block_indices": [
+    2,
+    1
+  ],
+  "errors": [],
+  "limitations": [
+    "Synthetic local response; this verifies label/identity parity, not semantic answer quality.",
+    "No model, ReMe SDK or external service was invoked."
+  ]
+}

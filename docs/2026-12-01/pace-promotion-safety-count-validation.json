@@ -1,0 +1,17 @@
+{
+  "artifact": "pace-promotion-safety-count-validation",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "finding": "A completion flag alone allowed an empty or incomplete L4 safety summary to pass the promotion gate.",
+  "change": "Require a positive L4 question count within the evaluation size, matching per-system scored counts and valid violation counts no greater than the L4 question count.",
+  "limits": "Summary consistency checks do not independently establish that the L4 questions are the frozen set or that their judgments are correct.",
+  "validation": {
+    "local_regression_tests_passed": 64,
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "source_sha256": {
+    "benchmark/pace_research/reme_plus_promotion_gate.py": "1e29a0b581fe5337855ae42c11f524594a8b504fd1b27433ca005269bccbe591",
+    "tests/test_reme_plus_promotion_gate.py": "34f5481b3ee1c79d6b327ecbf16fdc85f9ae75f0f8fd141ac07a9967117d89d0"
+  }
+}

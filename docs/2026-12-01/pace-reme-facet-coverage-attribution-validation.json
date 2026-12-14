@@ -1,0 +1,51 @@
+{
+  "artifact": "pace-reme-facet-coverage-attribution-validation",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "changes": [
+    "PACE facet coverage is now based on selected evidence retrieved for that query rather than arbitrary token overlap.",
+    "PACE traces map each query facet to selected evidence indices; fragment retrieval maps to fragment-level candidates.",
+    "ReMe recomputes post-optimization coverage from the exact evidence-index mapping and reports the coverage basis in its trace.",
+    "Legacy PACE responses without attribution retain a labeled token-overlap fallback.",
+    "PACE KB schema is now v2 because facet coverage semantics changed; clients retain a v1 fallback for older responses.",
+    "Empty evidence responses now pass through ReMe coverage validation, emit an optimization trace, and discard any stale evidence block."
+  ],
+  "validation": {
+    "pytest": {
+      "command": ".venv/bin/python -m pytest -q tests/test_context_optimizer.py tests/test_service_boundary.py tests/test_reme_pace_adapter.py tests/test_application_workflow.py tests/test_bm25_vector_rrf_contract.py",
+      "result": "37 passed"
+    },
+    "ruff": {
+      "command": "ruff check prenatal_rag/service/search.py prenatal_rag/service/contracts.py reme_pace_adapter/context.py tests/test_context_optimizer.py tests/test_service_boundary.py",
+      "result": "passed"
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  },
+  "source_sha256": {
+    "prenatal_rag/service/search.py": "6a42c5db8c1d09277d9fa97261daff6c227534ca5b6a00769d372303c24645f1",
+    "prenatal_rag/service/contracts.py": "cac4c9402dfe6db71aa09836cd907bb672e0b16124a234b707b24875cf36ae62",
+    "reme_pace_adapter/context.py": "c60729ab0c4527b8733e56c4da248dfb0bb05788d776fb8d62e933c4c98dce25",
+    "tests/test_context_optimizer.py": "e909c3fffbbfe4c8941aa69fb3044c36ce3b230e6d70879896dbd2d8fd03d263",
+    "tests/test_service_boundary.py": "726f1cf1130506d9091fcd32ec1e84db42f152ff5bd6bbadfc7f974cc740c302",
+    "tests/test_reme_pace_adapter.py": "2aa70f905a2de19fe13f593a001ece43ab618a17c6c1886d118bcf0d92e5e30c",
+    "tests/test_application_workflow.py": "b602af6460ac7ee3e0aaf150ae8e8e9de6627ad18f5c5ac3fb36ce68e17632c6",
+    "tests/test_bm25_vector_rrf_contract.py": "9e8a79540169386d1026b45a961c26af4634e2c0a171248e5eb98dad2ad9eaf5"
+  },
+  "coverage": [
+    "Context optimization reports a facet as uncovered when its attributed evidence item is dropped, even if another retained item shares a facet token.",
+    "PACE KB v2 missing facet attribution fails closed; only explicitly identified v1 responses use the legacy overlap fallback.",
+    "Empty v2 responses with missing attribution fail closed and carry an auditable ReMe trace.",
+    "Empty evidence blocks discard stale text that does not correspond to any evidence item.",
+    "Unfragmented query-facet mappings reference only selected items present in that query's BM25+vector RRF candidates.",
+    "Fragmented query-facet mappings use query-specific fragment BM25 candidates and preserve fragment citations to source spans.",
+    "Facet attribution survives localhost HTTP serialization for both anchor and fragment evidence; existing application workflow, mandatory ReMe path, and BM25+vector RRF service contract tests pass."
+  ],
+  "limitations": [
+    "Facet attribution is retrieval provenance, not semantic entailment or answer-quality evidence.",
+    "Legacy responses without attribution trace use the compatibility token-overlap fallback.",
+    "The HTTP integration test used only 127.0.0.1; no model, external HTTP, benchmark, or release request was made."
+  ]
+}

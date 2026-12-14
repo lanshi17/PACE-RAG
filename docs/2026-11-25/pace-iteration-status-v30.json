@@ -1,0 +1,86 @@
+{
+  "artifact": "pace-iteration-status-v30",
+  "date": "2026-11-25",
+  "objective": "gold-and-experiment-driven PACE iteration against ReMe",
+  "formal_promotion": {
+    "status": "not_eligible",
+    "reason": "GPT-5 formal route remains unavailable; all current evidence uses gpt-5.1 alternate Judge"
+  },
+  "full_v28_focus_alternate": {
+    "artifact": "docs/2026-11-25/full-pacex-v28-focus-alternate/summary-complete.json",
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5.1",
+    "n_pairs": 50,
+    "summary": {
+      "faithfulness": {
+        "mean_difference": 0.002199999999999993,
+        "wins": 11,
+        "ties": 23,
+        "losses": 16
+      },
+      "answer_relevance": {
+        "mean_difference": 0.0174,
+        "wins": 13,
+        "ties": 25,
+        "losses": 12
+      },
+      "completeness": {
+        "mean_difference": 0.029999999999999995,
+        "wins": 14,
+        "ties": 22,
+        "losses": 14
+      },
+      "answer_correctness": {
+        "mean_difference": 0.003999999999999992,
+        "wins": 13,
+        "ties": 20,
+        "losses": 17
+      },
+      "four_axis_mean": {
+        "mean_difference": 0.013399999999999994,
+        "wins": 24,
+        "ties": 4,
+        "losses": 22
+      }
+    },
+    "interpretation": "full regenerated PACE with deterministic specialized retrieval and v28 routing is positive on all four axes after numeric CRL context correction; alternate-only diagnostic evidence, not formal promotion"
+  },
+  "clinical_audit": {
+    "artifact": "docs/2026-11-25/full-pacex-v28-focus-alternate/clinical-qualifier-audit.json",
+    "n_answers": 50,
+    "n_review_required": 2,
+    "normal_spine_exclusion_conflict": 0,
+    "number_absent_from_context": 2
+  },
+  "targeted_evidence": {
+    "artifact": "docs/2026-11-25/targeted-focus-v27-diagnostic/summary.json",
+    "mean_four_axis_gain": 0.11125
+  },
+  "implemented": [
+    "specialized retrieval-only probes for transventricular, first-trimester stored planes, placental follow-up, and posterior-fossa questions",
+    "v28 narrow-question routing in benchmark renderer and runtime ReMe+ generation_messages",
+    "runtime now defaults to v28 boundary while preserving explicit prompt override",
+    "clinical qualifier audit detects normal-spine exclusion conflict"
+  ],
+  "validation": {
+    "targeted_pytest": "passed",
+    "py_compile": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "gpt-5.1 alternate Judge is not registered GPT-5 formal protocol",
+    "ReMe Judge scores are reused from completed alternate batch",
+    "positive alternate evidence does not establish statistical significance or formal promotion"
+  ],
+  "next_iteration": {
+    "priority": "reduce residual correctness/completeness losses without sacrificing gains",
+    "known_regressions": [
+      "PU-L3-025 lemon/banana prognosis and mechanism remains evidence-incomplete",
+      "PU-L2-025 misses explicit urgent referral trigger"
+    ],
+    "successful_repairs": [
+      "PU-L3-029 posterior-fossa safety bundle",
+      "PU-L2-019 CRL 42 mm below 45 mm boundary binding"
+    ]
+  }
+}

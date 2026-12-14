@@ -1,0 +1,51 @@
+{
+  "artifact": "pace_dsh_execution_status",
+  "task_id": "PACE-DIAG-02A-R3",
+  "recorded_at": "2026-10-31T17:08:51.411253+08:00",
+  "state": "stopped_by_provider_quota_before_implementation",
+  "session_id": "session-14fbf79f-1eb6-43c9-9231-14321ae9fc4f",
+  "process": {
+    "pid": 1159401,
+    "session_id": "session-14fbf79f-1eb6-43c9-9231-14321ae9fc4f",
+    "task_id": "PACE-DIAG-02A-R3",
+    "started_at": "2026-10-31T17:07:14.675812+08:00",
+    "finished_at": "2026-10-31T17:07:46.046208+08:00",
+    "exit_code": 1,
+    "state": "exited"
+  },
+  "provider_error": {
+    "message": "ark API error (429): {\"code\":\"AccountQuotaExceeded\",\"message\":\"You have exceeded the 5-hour usage quota. It will reset at 2026-10-31 20:14:15 +0800 CST. We recommend upgrading your plan for more quota, or waiting for the reset. Request id: 021793437665347b6facf02ebac6f8e2d6055a5df25a907107a66\",\"param\":\"\",\"type\":\"TooManyRequests\"}",
+    "code": "RATE_LIMIT"
+  },
+  "quota_reset_advertised": "2026-10-31T20:14:15+08:00",
+  "automatic_retry_or_provider_switch": false,
+  "completed_actions": "read-only directory listing and reading task/review; no implementation edits",
+  "post_exit_checks": {
+    "baseline_code_sha256": {
+      "count": 53,
+      "missing_or_mismatched": []
+    },
+    "baseline_auxiliary_sha256": {
+      "count": 3,
+      "missing_or_mismatched": []
+    },
+    "frozen_inputs": {
+      "count": 878,
+      "missing_or_mismatched": []
+    }
+  },
+  "output_dir_created": false,
+  "logs": {
+    "/home/yangzs/.dsh/handoffs/pace-diag02ar2-20261031-160014/attempt06-r3/command.json": "04c63e5153564502ed8d2e8d9f0d8d9cda2d8ce0f708b5dc513e9e030a72f180",
+    "/home/yangzs/.dsh/handoffs/pace-diag02ar2-20261031-160014/attempt06-r3/events.jsonl": "821d4d37e83620c6038eace6d5133a7b1b751c8db8b88a393a95133ba60e51ba",
+    "/home/yangzs/.dsh/handoffs/pace-diag02ar2-20261031-160014/attempt06-r3/stderr.log": "ddb811480fbf461b90411b2647ba1a129ecf6fc5a07073b67965af71e4fdc98d",
+    "/home/yangzs/.dsh/handoffs/pace-diag02ar2-20261031-160014/attempt06-r3/process.json": "3f99b3aea3a31212d42d4380e01d36409c5442ea02b48d695dc2955ac3f86501"
+  },
+  "acceptance": "not performed; no R3 delivery",
+  "r2_acceptance": "partial; three-position synthetic-response provenance counterexample remains",
+  "limits": {
+    "pace_model_requests": 0,
+    "embedding_requests": 0,
+    "production_batch_created": false
+  }
+}

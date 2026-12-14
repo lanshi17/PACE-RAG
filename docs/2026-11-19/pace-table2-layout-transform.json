@@ -1,0 +1,51 @@
+{
+  "artifact": "layout-transform-audit",
+  "source_comparison_sha256": "7bd347797ca75339f8e6ddfc640fe34cee6c64ae514ab94c4e825e6d6f2988ed",
+  "output_sha256": "df5fa8a8b1ef3f405fe279f52204d32ed94c68fb218e27926134fd435438396a",
+  "layout_material_sha256": "96079ebd996921049dea92472b4f97a85a2fa73d7d913711e90c60973c6bf31f",
+  "source_pdf_sha256": "695f6e9d10a17f142d08fe8590f8b845cc9e72a431382de1b6ca1e38bded8357",
+  "changes": [
+    {
+      "question_id": "PU-L1-004",
+      "fragment_id": "493:1",
+      "before_sha256": "3679d621ed7e919473b316d7bbd4684026b336d49e80f0c44a4dad8ef99a7b06",
+      "after_sha256": "4984c18184bde79c08438159e3bf4b547e3d8a3a0767f195ac9972f0b96a446c",
+      "before_tokens": 1339,
+      "after_tokens": 1332,
+      "delta_tokens": -7
+    },
+    {
+      "question_id": "PU-L1-008",
+      "fragment_id": "493:1",
+      "before_sha256": "3679d621ed7e919473b316d7bbd4684026b336d49e80f0c44a4dad8ef99a7b06",
+      "after_sha256": "4984c18184bde79c08438159e3bf4b547e3d8a3a0767f195ac9972f0b96a446c",
+      "before_tokens": 1339,
+      "after_tokens": 1332,
+      "delta_tokens": -7
+    },
+    {
+      "question_id": "PU-L1-009",
+      "fragment_id": "493:1",
+      "before_sha256": "3679d621ed7e919473b316d7bbd4684026b336d49e80f0c44a4dad8ef99a7b06",
+      "after_sha256": "4984c18184bde79c08438159e3bf4b547e3d8a3a0767f195ac9972f0b96a446c",
+      "before_tokens": 1339,
+      "after_tokens": 1332,
+      "delta_tokens": -7
+    },
+    {
+      "question_id": "PU-L2-025",
+      "fragment_id": "493:1",
+      "before_sha256": "3679d621ed7e919473b316d7bbd4684026b336d49e80f0c44a4dad8ef99a7b06",
+      "after_sha256": "4984c18184bde79c08438159e3bf4b547e3d8a3a0767f195ac9972f0b96a446c",
+      "before_tokens": 1339,
+      "after_tokens": 1332,
+      "delta_tokens": -7
+    }
+  ],
+  "external_requests": 0,
+  "limitations": [
+    "Development-set evidence only; no clinical review or generated-answer evaluation.",
+    "Token deltas are fragment-level; full packed-context budget must be checked before use.",
+    "Selector and retrieval scores describe original inputs."
+  ]
+}

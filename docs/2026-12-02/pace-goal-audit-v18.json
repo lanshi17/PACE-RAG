@@ -1,0 +1,130 @@
+{
+  "artifact": "pace-goal-audit-v18",
+  "status": "current_local_offline_audit",
+  "external_requests": 0,
+  "goal": "实验驱动框架,不断优化",
+  "items": [
+    {
+      "id": "architecture_boundary",
+      "status": "verified",
+      "requirement": "PACE owns retrieval/evidence verification; ReMe is QA context processing, not RAG",
+      "evidence": [
+        "state",
+        "answer_workflow",
+        "reme_qa",
+        "reme_context"
+      ]
+    },
+    {
+      "id": "fixed_rrf",
+      "status": "verified",
+      "requirement": "BM25 and vector retrieval use fixed RRF",
+      "evidence": [
+        "search",
+        "rrf"
+      ]
+    },
+    {
+      "id": "mandatory_context_processing",
+      "status": "verified",
+      "requirement": "QA paths optimize context before generation",
+      "evidence": [
+        "reme_qa",
+        "reme_context",
+        "regression"
+      ]
+    },
+    {
+      "id": "publication_fail_closed",
+      "status": "verified",
+      "requirement": "Citation/version/safety/claim binding gates are shared and fail closed",
+      "evidence": [
+        "answer_workflow",
+        "gate",
+        "verify",
+        "regression"
+      ]
+    },
+    {
+      "id": "offline_reproducibility",
+      "status": "verified",
+      "requirement": "Current-source manifest, supplement, frozen/runtime/probes and full preflight are bound",
+      "evidence": [
+        "preflight",
+        "index"
+      ]
+    },
+    {
+      "id": "fragment_experiment",
+      "status": "exploratory",
+      "requirement": "Fragment ranking candidates have reproducible paired proxy results",
+      "evidence": [
+        "index",
+        "review_packet"
+      ]
+    },
+    {
+      "id": "semantic_review",
+      "status": "blocked_pending_review",
+      "requirement": "Semantic evidence review before candidate promotion",
+      "evidence": [
+        "review_packet",
+        "review_summary"
+      ]
+    },
+    {
+      "id": "production_readiness",
+      "status": "not_ready",
+      "requirement": "Production release readiness",
+      "evidence": [
+        "preflight",
+        "state"
+      ]
+    }
+  ],
+  "evidence_sha256": {
+    "preflight": "7ca5acefd3d28d22fde2217e31b5742feb532ed6f62fcc56a720d02e3c8ee4fb",
+    "regression": "7168bf20ecc8b97bdc137f66ffadbf4c98307a3222fcf226cc34c894fbf673fa",
+    "answer_workflow": "1a3b64b2e43164357b31648e9cc7f34a7e9eda442ef5bff9441efc757f56f3fd",
+    "search": "7ddefd98d285e04e7f615b37fc5f2eac37ace2f10b496f9f1e2f289535750e27",
+    "reme_qa": "249c4a7b34e8fda9f32aaa91fa4dcd1f6efdb64848b08547ee34bacbab4d09fc",
+    "reme_context": "eb4ef1871cdb2b8843297909a004f2213149393aaa8e0f50d52329dec957ccc8",
+    "rrf": "beb76794d8497abdbce8a8a48079f37d03352add2a42635a5307e76252bdbcaa",
+    "gate": "7b7ffba67ff10b82eb676f9615832282b61194c6985ece3147bb6c941803d688",
+    "verify": "7439fa9e10cf2ad2496d152159b755c1f0f2bd5dd993124a290fb14c2e48c7b7",
+    "review_packet": "ab443075b5081514f53495273e5c720a49016a6747c8e9bef426a9e3ebd52485",
+    "review_summary": "fc62427ac7ca4ed9bba4969e6466f385df1a901e31d8a073b37e9290d76d49de",
+    "supplement": "a35572c4cb053c3328874aad3b79287c524bc4416efd9597392f401f45d3d180",
+    "fragment_policy_replay_check": "e49d73e7f8dbe290f8b15facc57393f02f207734f9e76c4cd276de38905f4abe",
+    "depth_sweep": "e27e18113b3e16e25c6edce77538d161f6ade77c40e3eb328e7560691a949694",
+    "claim_guard": "58590bef7984996f89a5065af5a0d180688d4fbac23f274d9d9c515f99bd7a0b",
+    "polarity_challenge": "80a4fe2adcd868eb33225d94228d624420a780356d8b6c9c04a3ffe0ff2da839",
+    "polarity_historical_replay": "04a6b8bf71c1c31003d0cd56794f5ebe6e421ecbfbc1c0d44bbdf2839e90ca32",
+    "polarity_integration_test": "96c258eaf57d54e1e09c7b426e8a3bff1d20e3db9e50ac05b8e9e7c4c5b9fd50",
+    "network_guard_test": "349e3d152dc4b4e946ff6b43b00214da5e1abad706a8619fcca3e2d4c9b95500",
+    "claim_guard_test": "b65eaf0301634700325c3b95a13a0bbeb73ca5cb6bf61c53d904539c3e704af4",
+    "polarity_precision_comparison": "79f4019e36829801a680247d3af0378702ca00cee105e5a134bf945b1bd677b7",
+    "temporal_variant_comparison": "03eb2e83cd2a3cbc5a370f93cee7367b5c76506ec2eb1ef75b3a2efc4a0c928a"
+  },
+  "missing": [],
+  "next_actions": [
+    "Continue offline testing on temporal and numeric boundary variants, retaining explicit precision controls.",
+    "Complete authorized semantic review or keep candidates exploratory.",
+    "Use the R6 manifest and v28 supplement for subsequent preflight; force local pricing and restrict loopback to registered fixtures.",
+    "Keep production_ready=false until independent semantic and release-identity gates pass."
+  ],
+  "limitations": [
+    "This audit proves repository state and local evidence bindings, not clinical superiority.",
+    "No external model/service or production deployment was exercised.",
+    "One preflight attempted a LiteLLM price-map fetch via an inherited proxy and failed; subsequent rerun forced the local map and removed proxy environment variables.",
+    "A v20 preflight previously attempted remote LiteLLM price-map retrieval through an inherited proxy; v22 forced local prices, removed proxy variables and rejected unregistered loopback destinations.",
+    "Claim guard polarity challenges cover synthetic boundary-only and action-level reversals; historical replay has no independent labels.",
+    "The v26 claim-guard numeric-polarity refinement removes historical heuristic flags but has no independent correctness labels; it is not evidence of higher semantic accuracy.",
+    "The v28 temporal variants are curated examples, not a comprehensive multilingual recall evaluation."
+  ],
+  "state_doc_hash_policy": "State document is intentionally excluded because it references the audit; all other evidence is hash-bound.",
+  "supersedes": {
+    "path": "docs/2026-12-02/pace-goal-audit-v17.json",
+    "sha256": "841689274837aa292c8a138fb016de4b210397d8e50c50d1016a856e5dadc89b"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "artifact": "pace-boundary-document-consistency-audit",
+  "status": "completed_static_audit",
+  "external_requests": 0,
+  "checks": {
+    "reme_mandatory_documented": true,
+    "pace_service_boundary_documented": true,
+    "reme_not_kb_documented": true,
+    "factory_documented": true,
+    "old_optional_wording_absent": true
+  },
+  "entrypoints": [
+    "reme_pace_adapter.qa.run_qa",
+    "reme_pace_adapter.qa.create_answer_workflow",
+    "prenatal_rag.application.AnswerWorkflow",
+    "prenatal_rag.service.verify.verify"
+  ],
+  "source_sha256": {
+    "README.md": "7214f7f48e6d981980f3c014c45f958aeedc2c54e10a487e98d42d6e8d868b1b",
+    "docs/architecture/pace-context-separation.md": "f5d51ebcd2b06e89a2b5c646934507628c6be38d531cb9415995968e050378d8",
+    "docs/2026-12-01/pace-experiment-iteration-status.md": "fc93141ce11b1146c7bd70ed9509e47fbf2f7236234c67af85d97fb30c87d804",
+    "docs/2026-11-30/pace-mandatory-reme-entrypoint-audit.md": "7112ba63c94be42e99d0f61b7ffc723cfb98cf1533e9bb98df07a2b3dc50a74c"
+  },
+  "limitations": [
+    "Static documentation/source audit only; no tests, imports, model calls, or deployment checks."
+  ]
+}

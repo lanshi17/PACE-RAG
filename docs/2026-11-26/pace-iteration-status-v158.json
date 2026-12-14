@@ -1,0 +1,154 @@
+{
+  "artifact": "pace-iteration-status-v158",
+  "date": "2026-11-26",
+  "objective": "gold-and-experiment-driven PACE iteration against ReMe",
+  "production_retrieval_contract": {
+    "required_channels": [
+      "bm25",
+      "vector"
+    ],
+    "fusion": "reciprocal_rank_fusion",
+    "rrf_k": 60,
+    "single_channel_fallback": false
+  },
+  "formal_runs": {
+    "v28": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v28-formal-preflight-arm-specific",
+      "status": "aborted_on_request_error",
+      "generation_requests_completed": 100,
+      "expected_generation_requests": 100,
+      "judge_rows_observed": 100,
+      "scored_answer_judges": 0,
+      "safety_rows_observed": 6,
+      "scored_safety_judges": 0,
+      "fatal_reason": "first GPT-5 Judge request PU-L1-001/ReMe returned HTTP 429 upstream saturation",
+      "promotion_status": "not_claimed"
+    },
+    "v28_judge_recovery": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery",
+      "parent_run_dir": "benchmark/results/pace_research/paired_framework/20261125-v28-formal-preflight-arm-specific",
+      "status": "aborted_on_request_error",
+      "generation_reused": 100,
+      "judge_rows_observed": 100,
+      "scored_answer_judges": 1,
+      "safety_rows_observed": 0,
+      "request_errors": 0,
+      "ledger_responses": 1,
+      "latest_judge_question": "PU-L1-001",
+      "latest_judge_system": "PACE",
+      "actual_recovery_cost_usd": 0.01964875,
+      "request_interval_seconds": 600,
+      "promotion_status": "not_claimed",
+      "fatal_reason": "second Judge response hit finish_reason=max_output_tokens at 1800 output cap"
+    },
+    "v28_judge_recovery2": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery2",
+      "parent_run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery",
+      "status": "aborted_on_request_error",
+      "judge_max_output_tokens": 3000,
+      "generation_reused": 100,
+      "scored_answer_judges": 1,
+      "fatal_reason": "first retry returned HTTP 429 rate limit; no retry sent",
+      "request_errors": 1,
+      "promotion_status": "not_claimed"
+    },
+    "v28_judge_recovery3": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery3",
+      "parent_run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery2",
+      "status": "aborted_on_request_error",
+      "judge_max_output_tokens": 3000,
+      "generation_reused": 100,
+      "request_interval_seconds": 600,
+      "promotion_status": "not_claimed",
+      "judge_rows_observed": 100,
+      "scored_answer_judges": 6,
+      "ledger_responses": 5,
+      "actual_recovery3_cost_usd": 0.12136875,
+      "latest_judge_question": "PU-L1-004",
+      "latest_judge_system": "PACE",
+      "request_errors": 1,
+      "fatal_reason": "HTTP 429 at PU-L1-004/ReMe after six valid Judge scores"
+    },
+    "v28_judge_recovery4": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery4",
+      "parent_run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery3",
+      "status": "aborted_on_request_error",
+      "judge_max_output_tokens": 3000,
+      "generation_reused": 100,
+      "scored_answer_judges_reused": 6,
+      "fatal_reason": "HTTP 429 on first new Judge request after extended relay wait",
+      "promotion_status": "not_claimed"
+    },
+    "v28_judge_recovery5": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery5",
+      "parent_run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery4",
+      "status": "aborted_on_request_error",
+      "judge_max_output_tokens": 3000,
+      "generation_reused": 100,
+      "scored_answer_judges": 14,
+      "fatal_reason": "HTTP 429 at PU-L1-008/ReMe after fourteen valid Judge scores",
+      "promotion_status": "not_claimed"
+    },
+    "v28_judge_recovery6": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery6",
+      "parent_run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery5",
+      "status": "aborted_on_request_error",
+      "judge_max_output_tokens": 3000,
+      "generation_reused": 100,
+      "scored_answer_judges_reused": 14,
+      "request_interval_seconds": 600,
+      "promotion_status": "not_claimed",
+      "wait_process_live": false,
+      "fatal_reason": "HTTP 429 upstream saturation on first Judge request after 1800-second wait",
+      "probe_status": "http_429_upstream_load_saturated",
+      "probe_model": "gpt-5",
+      "probe_route": "https://linxi.chat/v1"
+    },
+    "gpt5_route_probe_latest": {
+      "status": "probe_request_error",
+      "http_status": 429,
+      "error": "The request rate limit has been reached",
+      "request_model": "gpt-5",
+      "route": "https://linxi.chat/v1"
+    },
+    "v28_judge_recovery7": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery7",
+      "parent_run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery6",
+      "status": "aborted_before_requests_due_to_runner_hash_change",
+      "judge_max_output_tokens": 3000,
+      "generation_reused": 100,
+      "scored_answer_judges_reused": 14,
+      "request_interval_seconds": 600,
+      "promotion_status": "not_claimed"
+    },
+    "v28_judge_recovery8": {
+      "run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery8",
+      "parent_run_dir": "benchmark/results/pace_research/paired_framework/20261126-v28-judge-recovery6",
+      "status": "preflight_rebuild_pending",
+      "generation_reused": 100,
+      "scored_answer_judges_reused": 14,
+      "external_requests": 0,
+      "promotion_status": "not_claimed"
+    }
+  },
+  "offline_diagnostics": {
+    "rrf_k": 60,
+    "top8_macro_claim_overlap": 0.8866,
+    "top32_selected_gold_source_recall": 0.99
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "RRF code validation passes; GPT-5 formal Judge remains pending relay recovery and post-fix preflight rebuild."
+  },
+  "alternate_model_policy": {
+    "gpt51_status": "diagnostic_only",
+    "formal_gpt5_replacement_allowed": false,
+    "basis": "docs/2026-11-25/pace-iteration-status-v29.json"
+  },
+  "validation": {
+    "rrf_and_formal_targeted_tests": "90 passed",
+    "ruff": "passed",
+    "pyright": "0 errors, 0 warnings",
+    "git_diff_check": "passed"
+  }
+}

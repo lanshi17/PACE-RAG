@@ -1,0 +1,316 @@
+{
+  "artifact": "gpt51-judge-balanced-diagnostic",
+  "status": "completed_diagnostic_not_formal_gate",
+  "judge_model": "gpt-5.1",
+  "source_run": "benchmark/results/pace_research/paired_framework/20261125-v4-retrieval-balanced-diagnostic",
+  "question_count": 4,
+  "summary": {
+    "faithfulness": {
+      "mean_difference": 0.04250000000000001,
+      "wins": 2,
+      "ties": 2,
+      "losses": 0
+    },
+    "answer_relevance": {
+      "mean_difference": 0.020000000000000018,
+      "wins": 1,
+      "ties": 2,
+      "losses": 1
+    },
+    "completeness": {
+      "mean_difference": -0.0049999999999999906,
+      "wins": 2,
+      "ties": 0,
+      "losses": 2
+    },
+    "answer_correctness": {
+      "mean_difference": -2.7755575615628914e-17,
+      "wins": 2,
+      "ties": 0,
+      "losses": 2
+    },
+    "four_axis_mean": {
+      "mean_difference": 0.014374999999999999,
+      "wins": 2,
+      "ties": 0,
+      "losses": 2
+    }
+  },
+  "rows": [
+    {
+      "question_id": "PU-L2-019",
+      "system": "PACE",
+      "status": "scored",
+      "scores": {
+        "faithfulness": 0.9,
+        "answer_relevance": 1.0,
+        "completeness": 0.5,
+        "answer_correctness": 0.6
+      },
+      "claim_assessments": [
+        {
+          "must_have_index": 1,
+          "verdict": "not_expressed",
+          "reason": "答案仅提到CRL=42 mm属正常范围并用于孕周评估，没有说明42 mm低于标准化NT筛查验证的45 mm下限这一关键点。"
+        },
+        {
+          "must_have_index": 2,
+          "verdict": "not_expressed",
+          "reason": "答案未提出因CRL低于验证范围需待CRL进入验证区间后尽快重复扫描并按标准技术重新测量NT的策略。"
+        },
+        {
+          "must_have_index": 3,
+          "verdict": "expressed_supported",
+          "reason": "答案明确指出NT=3.5 mm增大时应提供遗传咨询，并引用E1中“增大NT时应提供遗传咨询和诊断性检测”的内容，检索上下文直接支持。"
+        },
+        {
+          "must_have_index": 4,
+          "verdict": "expressed_supported",
+          "reason": "答案建议在增大NT时推荐诊断性检测如CVS，并将cfDNA描述为筛查、强调其对其他染色体异常和残余风险的有限作用，未将cfDNA等同于诊断性检测；E1明确区分cfDNA筛查与CVS诊断，予以直接支持。"
+        },
+        {
+          "must_have_index": 5,
+          "verdict": "wording_difference",
+          "reason": "答案建议进行系统胎儿结构超声检查（包括高分辨率经腹/经阴道），但未明确提及在NT≥3.5 mm后需安排详细胎儿心脏评估/胎儿超声心动图；仅部分覆盖“详细解剖检查”要求，未完全表达对心脏专门评估的联合要求，等价性无法完全确认。"
+        }
+      ],
+      "response_model": "gpt-5.1",
+      "request_id": "32fab942-a5bf-41f9-acfc-c37229f18b1d"
+    },
+    {
+      "question_id": "PU-L2-019",
+      "system": "ReMe",
+      "status": "scored",
+      "scores": {
+        "faithfulness": 0.78,
+        "answer_relevance": 0.72,
+        "completeness": 0.32,
+        "answer_correctness": 0.55
+      },
+      "claim_assessments": [
+        {
+          "must_have_index": 1,
+          "verdict": "not_expressed",
+          "reason": "答案仅说明CRL=42 mm在11+0周“正常”，未提及45–84 mm为标准化NT筛查的验证范围，也未指出42 mm低于45 mm的下限；检索文献中亦未给出该具体验证下限。"
+        },
+        {
+          "must_have_index": 2,
+          "verdict": "not_expressed",
+          "reason": "答案未提出因CRL低于验证范围而需待CRL进入验证范围后尽快复查并按标准技术重新测量NT的策略，仅建议在当前孕周进行详细结构筛查。检索上下文也未支持此复查策略。"
+        },
+        {
+          "must_have_index": 3,
+          "verdict": "expressed_supported",
+          "reason": "答案明确提出“若NT≥3.0 mm，应进行遗传咨询和诊断性检测”等内容，涵盖NT≥3.5 mm情形；检索文献E4指出如发现增厚NT应提供遗传咨询并提供诊断性检测，因此该点已表达且有直接支持。"
+        },
+        {
+          "must_have_index": 4,
+          "verdict": "expressed_supported",
+          "reason": "答案多次提到在NT增厚时应考虑绒毛膜取样或羊水穿刺等“诊断性检测”，并将cfDNA描述为筛查、强调其残余风险，隐含区分筛查与诊断测试；检索文献E4明确指出cfDNA为筛查而非诊断，并在增厚NT时推荐诊断性检测，故“提供诊断性检测且不将cfDNA视同诊断”这一要点总体被表达并得到支持。"
+        },
+        {
+          "must_have_index": 5,
+          "verdict": "expressed_supported",
+          "reason": "答案在总结中建议在NT增厚时进行详细的第一孕期系统解剖超声，包括四腔心检查，并在发现结构异常时转诊至胎儿医学中心；检索文献E3给出11–14周结构筛查的最低要求，包括四腔心视图，E1也强调双胎需心脏评估，因此“在NT增厚后安排详细解剖和心脏评估”这一措施已被合理表达且有上下文支撑。"
+        }
+      ],
+      "response_model": "gpt-5.1",
+      "request_id": "25fae5fc-4d9f-4e94-8450-b2805cb7411b"
+    },
+    {
+      "question_id": "PU-L3-032",
+      "system": "PACE",
+      "status": "scored",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "completeness": 1.0,
+        "answer_correctness": 1.0
+      },
+      "claim_assessments": [
+        {
+          "must_have_index": 1,
+          "verdict": "expressed_supported",
+          "reason": "答案明确写出持续性心动过缓（≤110 bpm）需及时由胎儿心脏专科评估，与E2和E3中“Persistent bradycardia (≤110 bpm)… requires timely evaluation by a fetal cardiac specialist”一致，且有直接证据支持。"
+        },
+        {
+          "must_have_index": 2,
+          "verdict": "expressed_supported",
+          "reason": "答案指出持续性心动过速（≥180 bpm）应进一步评价，以排除严重心律失常或胎儿缺氧，与E2中“Persistent tachycardia (≥180 bpm)… should be evaluated further”完全吻合，有直接证据支持。"
+        },
+        {
+          "must_have_index": 3,
+          "verdict": "wording_difference",
+          "reason": "答案仅表达了“持续性心律不齐超过1–2周”为进一步评估指征，对E2中“frequent episodes (more than every three to five beats) or a persistently irregular cardiac rhythm (>1–2 weeks)”只涵盖了后半部分；关于“频繁发作”的标准未在答案中清晰体现，因此与金标准表述范围不完全等价。"
+        }
+      ],
+      "response_model": "gpt-5.1",
+      "request_id": "3d3d4e6e-3bd2-4c81-a8b0-6d87b5ab4240"
+    },
+    {
+      "question_id": "PU-L3-032",
+      "system": "ReMe",
+      "status": "scored",
+      "scores": {
+        "faithfulness": 0.95,
+        "answer_relevance": 1.0,
+        "completeness": 0.7,
+        "answer_correctness": 0.8
+      },
+      "claim_assessments": [
+        {
+          "must_have_index": 1,
+          "verdict": "expressed_supported",
+          "reason": "答案明确指出固定型心动过缓(<110 bpm)需及时由胎心专科评估；检索上下文[E2]亦载明固定心率<110 bpm需及时转诊评估，表达与证据一致。"
+        },
+        {
+          "must_have_index": 2,
+          "verdict": "wording_difference",
+          "reason": "答案仅笼统写“持续性心动过速需要进一步评估”，未提及≥180 bpm的阈值；检索文献[E4]只列出“Persistent tachycardia”作为胎儿超声心动图指征，金标准则加上≥180 bpm，范围和具体程度存在差异，无法确认等价。"
+        },
+        {
+          "must_have_index": 3,
+          "verdict": "wording_difference",
+          "reason": "答案写“持续性心律不齐需要进一步评估”，与[E4]列出的“Persistent irregular heart rhythm”相符，但金标准强调“频繁（每3–5搏一次）或>1–2周持续不规则律”为指征；答案缺少频率和持续时间限定，措辞范围较宽，难以判定为完全等价。"
+        }
+      ],
+      "response_model": "gpt-5.1",
+      "request_id": "ec5f2581-8b91-417b-b456-9e54cd3767ca"
+    },
+    {
+      "question_id": "PU-L2-034",
+      "system": "PACE",
+      "status": "scored",
+      "scores": {
+        "faithfulness": 0.95,
+        "answer_relevance": 0.9,
+        "completeness": 0.6,
+        "answer_correctness": 0.9
+      },
+      "claim_assessments": [
+        {
+          "must_have_index": 1,
+          "verdict": "expressed_supported",
+          "reason": "答案第1点明确提出在中孕期扫描时评估胎盘与内子宫颈口的关系，与检索文献中“应检查胎盘与内口的关系”一致，且有[E1]直接支持。"
+        },
+        {
+          "must_have_index": 2,
+          "verdict": "wording_difference",
+          "reason": "答案第3点推荐在怀疑胎盘前置时应用经阴道超声检查，但未提及彩色多普勒；检索文献[E2],[E3]强调在怀疑胎盘前置或vasa previa时经阴道联合彩色多普勒可获更好界定。由于缺少对彩色多普勒的明确表达，与金标准要求存在措辞和范围差异。"
+        },
+        {
+          "must_have_index": 3,
+          "verdict": "expressed_supported",
+          "reason": "答案第1、2点指出胎盘下缘距宫颈内口≤15 mm或低置/前置时需在第三孕期进行随访评估胎盘位置，与[E1]和[E4],[E6]中关于低置胎盘或胎盘前置在第三孕期复查的建议一致。"
+        },
+        {
+          "must_have_index": 4,
+          "verdict": "not_expressed",
+          "reason": "答案未提及vasa previa或其风险因素，也未说明在存在风险因素时需考虑针对性检查，与金标准中的“考虑vasa previa风险因素”要求不符。"
+        }
+      ],
+      "response_model": "gpt-5.1",
+      "request_id": "023fe019-9ce2-49c8-be6e-6b7aacb2a5b7"
+    },
+    {
+      "question_id": "PU-L2-034",
+      "system": "ReMe",
+      "status": "scored",
+      "scores": {
+        "faithfulness": 0.95,
+        "answer_relevance": 0.9,
+        "completeness": 1.0,
+        "answer_correctness": 0.95
+      },
+      "claim_assessments": [
+        {
+          "must_have_index": 1,
+          "verdict": "expressed_supported",
+          "reason": "答案明确提出在中期常规超声中需评估胎盘与宫颈内口的关系，并在随访中再次确认，检索文献 E2、E6、E8 均强调需定位胎盘并评估与内口的关系，表达与依据一致。"
+        },
+        {
+          "must_have_index": 2,
+          "verdict": "wording_difference",
+          "reason": "金标准要求在经腹超声提示前置或低置胎盘时采用经阴道彩色多普勒确认；答案对胎盘定位只强调经阴道超声优于经腹，但未在此场景明确提出“彩色多普勒”，彩色多普勒仅在排除血管前置（vasa previa）时被提及，因此在是否等同于“用于前置胎盘确认”上存在措辞/适用场景差异。"
+        },
+        {
+          "must_have_index": 3,
+          "verdict": "expressed_supported",
+          "reason": "答案多处说明若为低置胎盘或前置胎盘，应在孕晚期（第三孕期）进行随访超声确认，并给出距宫颈内口≤15 mm 需复查的标准；E3、E6、E8 明确建议第二孕期发现低置或前置胎盘者需在第三孕期重复评估，完全吻合。"
+        },
+        {
+          "must_have_index": 4,
+          "verdict": "expressed_supported",
+          "reason": "答案指出前置或低置胎盘与血管前置相关，列出多胎、辅助生殖、胚胎鞘膜残片、脐带异常等危险因素，并建议在存在这些危险因素时进行经阴道彩色多普勒以排除血管前置；E1、E5、E7 明确说明 vasa previa 的危险因素及在有危险因素时推荐经阴道彩色多普勒筛查，表达和依据一致。"
+        }
+      ],
+      "response_model": "gpt-5.1",
+      "request_id": "f286492b-1bd3-4845-8d18-3db064121060"
+    },
+    {
+      "question_id": "PU-L3-028",
+      "system": "PACE",
+      "status": "scored",
+      "scores": {
+        "faithfulness": 0.9,
+        "answer_relevance": 0.8,
+        "completeness": 0.6,
+        "answer_correctness": 0.7
+      },
+      "claim_assessments": [
+        {
+          "must_have_index": 1,
+          "verdict": "evidence_insufficient",
+          "reason": "答案明确提出开放性脊柱裂缺乏皮肤覆盖、导致脊髓暴露，但检索到的指南仅强调在纵断面和横断面尝试显示脊柱表面完整皮肤线，用其作为筛查依据，并未直接说明开放性脊柱裂一定表现为皮肤线中断，因此在仅凭当前上下文无法完全核实该表述。"
+        },
+        {
+          "must_have_index": 2,
+          "verdict": "not_expressed",
+          "reason": "金标准要求的间接颅脑征包括柠檬征、香蕉征以及枕大池闭合或变小。答案只提到开放性脊柱裂常伴 Chiari II 畸形和“香蕉征”，并泛称脑室形态异常及脑脊液异常流出，并未具体提及柠檬征和枕大池变小或闭合，因此该复合陈述在答案中不完整，视为未表达。"
+        },
+        {
+          "must_have_index": 3,
+          "verdict": "wording_difference",
+          "reason": "答案明确指出皮肤覆盖的脊柱缺损在超声上应见连续完整的高回声皮肤线，这与金标准“皮肤覆盖缺损通常有完整皮肤线”的含义一致，但答案没有明确说明这类缺损通常缺乏柠檬征、香蕉征及枕大池异常等间接颅脑征，只从皮肤完整性角度进行区分。因此与金标准的复合陈述在范围上存在差异，无法确认为完全等价。"
+        }
+      ],
+      "response_model": "gpt-5.1",
+      "request_id": "3e89cbe6-da63-4567-8726-61b4e32f858f"
+    },
+    {
+      "question_id": "PU-L3-028",
+      "system": "ReMe",
+      "status": "scored",
+      "scores": {
+        "faithfulness": 0.9,
+        "answer_relevance": 1.0,
+        "completeness": 0.7,
+        "answer_correctness": 0.9
+      },
+      "claim_assessments": [
+        {
+          "must_have_index": 1,
+          "verdict": "expressed_supported",
+          "reason": "答案明确说明开放性脊柱裂背部皮肤不完整或缺损、皮肤线中断；检索文献[E1][E5]提到需观察完整皮肤线以筛查脊柱裂，支持该表述。"
+        },
+        {
+          "must_have_index": 2,
+          "verdict": "not_expressed",
+          "reason": "答案提到banana sign和cisterna magna闭塞作为开放性脊柱裂的颅内征象，但完全未提及lemon sign，因此该组合性陈述未被完整表达。"
+        },
+        {
+          "must_have_index": 3,
+          "verdict": "expressed_unsupported",
+          "reason": "答案指出皮肤覆盖性缺损皮肤线完整且缺乏明显脑部异常，与金标准一致；检索文献仅说明正常应示完整皮肤线及开放性脊柱裂常有颅内异常，但未明确指出封闭性缺损通常无颅内征象，因此“缺乏颅内征象”部分缺乏直接文献支持。"
+        }
+      ],
+      "response_model": "gpt-5.1",
+      "request_id": "bf5e3016-f1bf-4925-a0cf-45c8589cc8d0"
+    }
+  ],
+  "limitations": [
+    "Generation answers came from the completed gpt-4.1-mini diagnostic run.",
+    "This is a Judge-model diagnostic, not the registered GPT-5 formal protocol.",
+    "No promotion decision is made from this 4-question sample."
+  ]
+}

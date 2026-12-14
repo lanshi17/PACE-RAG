@@ -1,0 +1,28 @@
+{
+  "artifact": "pace_task_release",
+  "task_id": "PACE-DIAG-02A-R2",
+  "parent_task": "PACE-DIAG-02A",
+  "released_at": "2026-10-31T12:42:35.477262+08:00",
+  "status": "released; bounded engineering completion with zero external requests",
+  "role": "reviewer publishes and independently accepts; executor implements",
+  "files": {
+    "docs/2026-10-31/pace-diag02ar1-review.md": "56caed11d16a3a473a1ac624f92901618338f1926b59c194bb7e4c3c31533780",
+    "docs/2026-10-31/pace-diag02ar1-review-evidence.json": "bbfde6497c2e06d1d487f46c7c2151a00a94a390aaba6c91940260b822232a60",
+    "docs/2026-10-31/pace-diag-02a-r2-task.md": "e15d169a60f25028deba3508729b43927beeaebfaa8d222a0f85d55dc6bd4997",
+    "docs/2026-10-31/pace-diag02ar2-inputs.json": "33679cf833c903db58ea68d928121adc99c1250104197e356f7e8d5a1e236e8e"
+  },
+  "frozen_inputs": 566,
+  "baseline_code_files": 52,
+  "limits": {
+    "external_model_requests": 0,
+    "embedding_requests": 0,
+    "paid_budget_usd": 0,
+    "production_batch_id": null,
+    "production_acceptance_or_ledger": false,
+    "local_http": "loopback only, dummy keys, new local IDs and output directories",
+    "old_batches": "sealed; no reopen, append, rerun or overwrite"
+  },
+  "production_authorization": false,
+  "parent_status": "02A and DIAG02 remain open",
+  "deferred_stage": "F4/timeline/protocol remain obligations; publish after engineering acceptance"
+}

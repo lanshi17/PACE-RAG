@@ -1,0 +1,34 @@
+{
+  "artifact": "reme-plus-validation-boundary-20261116",
+  "status": "targeted_green_full_repository_environment_bounded",
+  "external_requests": 0,
+  "reme_plus_targeted": {
+    "command": "pytest tests/test_question_clause_fragment_rrf.py tests/test_reme_plus*.py tests/test_reme_graph_repair_offline_audit.py tests/test_reme_plus_promotion_gate.py tests/test_reme_plus_current_runtime_replay.py tests/test_pace_prompt_versions.py tests/test_qa_judge_env.py tests/test_paired_framework_run.py tests/test_paired_framework_gate.py tests/test_paired_context_variant_analysis.py tests/test_answer_contract_offline_audit.py",
+    "collected": 118,
+    "passed": 118,
+    "failed": 0,
+    "error": 0,
+    "output_sha256": "3967a3470f7eac359388222b353644d0c76efe416477cf10067638da7e665570"
+  },
+  "nonbaseline_repository": {
+    "command": "pytest all tests excluding tests/baseline",
+    "exit_code": 123,
+    "historical_failure_groups": [
+      "pace_eval05_preflight freeze/fixture assertions",
+      "pace_eval_01a local three-arm fixture",
+      "pace_diag_02b reading-record fixture setup"
+    ],
+    "reproduction_output_sha256": "7fda7356ee84b2a5cc8a0764d6e20a75fef7ec42d3cf3aa1510c4e68ddb46906"
+  },
+  "full_repository_collection": {
+    "command": "pytest -q",
+    "exit_code": 2,
+    "collection_blockers": [
+      "missing igraph",
+      "missing cachetools",
+      "missing ollama"
+    ],
+    "reproduction_output_sha256": "960ad40669887f15851a2c89fb9e93e4a80628d1da9b0d164f7c808fc2a4e7d7"
+  },
+  "interpretation": "No ReMe+ targeted failure was observed. Full repository is not green because unrelated baseline dependencies and historical frozen fixtures are unavailable or drifted; this is not evidence of overall superiority."
+}

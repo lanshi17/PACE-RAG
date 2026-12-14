@@ -1,0 +1,25 @@
+{
+  "artifact": "pace-fragment-rank-only-plan",
+  "status": "frozen_before_rank_only_replay",
+  "design": "50 development questions, same cached vectors, candidate_limit=16, fragment threshold and maximum=600, k=16 and budget=8192. Assign retrieval_rank from fused fragment order only; preserve inherited anchor relevance and all other settings. Compare against frozen baseline and rank-plus-relevance candidate.",
+  "metrics": [
+    "macro lexical overlap",
+    "exact-token union",
+    "best single fragment exact",
+    "gold source recall"
+  ],
+  "input_sha256": {
+    "docs/2026-12-02/pace-fragment-rank-paired-exploration.json": "3489f4e01efc0e1d3a36dc02f01b55d8b3c81ad09aefb1a563406de4a3a8f524",
+    "docs/2026-12-02/pace-fragment-rank-dev50-baseline-context.json.gz": "6d78a494d24447ccccfd67876b46103b86eb5be8d8838118ea59422abc81bdb9",
+    "docs/2026-12-02/pace-fragment-rank-dev50-candidate-context.json.gz": "ea9cc34397f1b946517f6eab8811a76b6b5e8fd35f4748e054192a912b14ff04",
+    "benchmark/pace_research/service_facet_replay.py": "fa94e52e60919a165aeb8c28154fcb59ee52cecf140e1c349d04d9161215fe41",
+    "prenatal_rag/service/search.py": "7ddefd98d285e04e7f615b37fc5f2eac37ace2f10b496f9f1e2f289535750e27",
+    "prenatal_rag/evidence/joint_selection.py": "e5583482fe81f140fb41d3329836a6daa0326cee54d547ab6f238fcf7e3b9aa8",
+    "prenatal_rag/service/candidates.py": "ae181aa2d1d23f5dced8c1beb9913b55aa14569e62d967222f22a6e5d298f9c9"
+  },
+  "limitations": [
+    "Retrospective development ablation, not independent confirmation.",
+    "All metrics are proxies, not semantic support or clinical safety."
+  ],
+  "decision": "Do not promote based on these results."
+}

@@ -1,0 +1,19 @@
+{
+  "artifact": "pace-reme-context-binding-audit",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "preflight_sha256": "dcc64253f977cb74db0daf40f0f3d56bd89f6d1efe8aec75af395161ff9bd560",
+  "row_count": 48,
+  "checked_rows": 48,
+  "failed_rows": 0,
+  "errors": {},
+  "policy": {
+    "canonical_prompt_labels": "render_context assigns [E1..En] from ordered context text",
+    "source_package_line_labels": "retained as metadata only; never used as the canonical prompt citation map",
+    "identity_binding": "anchor_id/source_id/text_sha256 and rendered-order labels must match evidence bindings"
+  },
+  "limitations": [
+    "This is a deterministic binding audit; it does not establish semantic entailment or clinical safety.",
+    "No model, ReMe SDK, external service or answer generation was invoked."
+  ]
+}

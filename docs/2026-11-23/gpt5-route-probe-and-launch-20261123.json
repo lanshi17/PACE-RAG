@@ -1,0 +1,26 @@
+{
+  "artifact": "formal-gpt5-route-recovery-and-launch",
+  "status": "probe_invalid_response",
+  "probe_model": "gpt-5",
+  "request_interval_seconds": 600.0,
+  "previous_request_result": "benchmark/results/pace_research/alternate-span-judge/20261123-v22-page-bridge-gpt56sol-1q/results.jsonl",
+  "previous_result_mtime_utc": "2026-11-23T02:14:38.327874+00:00",
+  "route": "https://linxi.chat/v1",
+  "formal_run_dir": "benchmark/results/pace_research/paired_framework/20261123-v22-formal-preflight",
+  "formal_run_scope": "full_50",
+  "formal_request_count_upper_bound": 206,
+  "started_at_utc": "2026-11-23T02:24:38.448380+00:00",
+  "request_id": "541f344c-2ef2-44ca-922a-cdcc6385bcd0",
+  "response_model": "gpt-5",
+  "finish_reason": "max_output_tokens",
+  "usage": {
+    "prompt_tokens": 18,
+    "completion_tokens": 0,
+    "total_tokens": 18,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 0
+  },
+  "probe_text": "",
+  "probe_completed_at_utc": "2026-11-23T02:24:44.961914+00:00",
+  "formal_execution_started": false
+}

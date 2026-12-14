@@ -1,0 +1,24 @@
+{
+  "artifact": "relay-model-catalog-capacity-probe",
+  "timestamp_utc": "2026-11-20T09:56:05Z",
+  "endpoint": "RAG_API_BASE/models",
+  "credential_env": "RAG_API_KEY",
+  "catalog_models": [
+    "gpt-5",
+    "gpt-5-2025-08-07",
+    "gpt-4o-mini",
+    "gpt-4.1-mini",
+    "gpt-6.2-sol",
+    "gpt-6.1-sol",
+    "gpt-5.6-sol",
+    "claude-sonnet-4-5-20250929",
+    "qwen3.7-max"
+  ],
+  "probe": {
+    "model": "gpt-5-2025-08-07",
+    "request": "minimal responses request, max_output_tokens=8",
+    "result": "HTTP 429 Too Many Requests",
+    "mixed_into_formal_scores": false
+  },
+  "interpretation": "The relay catalog exposes candidates but does not establish capacity, pricing, or protocol comparability. The probe did not justify switching the formal Judge model. No credentials or response body were recorded."
+}

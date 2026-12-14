@@ -1,0 +1,78 @@
+{
+  "artifact": "pace-fragment-multilingual-bm25-probe",
+  "status": "completed_local_offline_probe",
+  "external_requests": 0,
+  "input_sha256": {
+    "/data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/pace_research/fragment_multilingual_probe.py": "9f3095646c5e85bb90ac4267c2c2e6fc7507556a309dd044f4b68351e35aabb6",
+    "prenatal_rag/retrieval/bm25.py": "9f00694a072487787c08ff147e5b9ccec4677d579fe8e90e7c3175cf25e4c9d1"
+  },
+  "design": "One synthetic fragment per query; test whether fragment-level BM25 returns a token-overlap hit.",
+  "rows": [
+    {
+      "case_id": "chinese_common_characters",
+      "query": "苹果是否成熟",
+      "fragment": "梨是否变质",
+      "shared_tokens": [
+        "否",
+        "是"
+      ],
+      "bm25_returned": true,
+      "bm25_score": 0.5753641449035617
+    },
+    {
+      "case_id": "chinese_negation_removed",
+      "query": "不允许使用超声",
+      "fragment": "允许使用超声",
+      "shared_tokens": [
+        "使",
+        "允",
+        "声",
+        "用",
+        "许",
+        "超"
+      ],
+      "bm25_returned": true,
+      "bm25_score": 1.726092434710685
+    },
+    {
+      "case_id": "chinese_exact_text_control",
+      "query": "不允许使用超声",
+      "fragment": "不允许使用超声",
+      "shared_tokens": [
+        "不",
+        "使",
+        "允",
+        "声",
+        "用",
+        "许",
+        "超"
+      ],
+      "bm25_returned": true,
+      "bm25_score": 2.013774507162466
+    },
+    {
+      "case_id": "english_common_word",
+      "query": "Is the apple ripe?",
+      "fragment": "Is the pear rotten?",
+      "shared_tokens": [
+        "is",
+        "the"
+      ],
+      "bm25_returned": true,
+      "bm25_score": 0.5753641449035617
+    },
+    {
+      "case_id": "no_shared_tokens_control",
+      "query": "苹果",
+      "fragment": "超声",
+      "shared_tokens": [],
+      "bm25_returned": false,
+      "bm25_score": null
+    }
+  ],
+  "limitations": [
+    "Hand-constructed examples are diagnostic, not a representative Chinese evaluation.",
+    "A lexical hit is neither evidence support nor contradiction; negation scope needs semantic evaluation.",
+    "These probes do not run vector retrieval, full RRF, generation, or publication gates."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "artifact": "pace-explicit-qa-signature",
+  "status": "completed_local_validation",
+  "external_requests": 0,
+  "change": "Expanded the default run_qa wrapper to expose the full typed real-ReMe signature instead of *args/**kwargs; dispatch behavior is unchanged.",
+  "validation": {
+    "tests_passed": 20,
+    "signature_introspection": "passed",
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "This is an API clarity improvement; it does not change the required runtime dependencies or old synchronous compatibility break."
+  ]
+}

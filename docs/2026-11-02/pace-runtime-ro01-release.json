@@ -1,0 +1,25 @@
+{
+  "artifact": "pace_task_release",
+  "task_id": "PACE-RUNTIME-RO-01",
+  "released_at": "2026-11-02T08:10:58.771101+00:00",
+  "status": "released engineering only; zero production budget",
+  "executor": "DSH existing single-task session",
+  "reviewer": "Codex independent acceptance",
+  "session_id": "session-14fbf79f-1eb6-43c9-9231-14321ae9fc4f",
+  "files": {
+    "docs/2026-11-02/pace-runtime-ro01-inputs.json": "31c3ab26560551586d12f754fe637d2cf0ecfd3de8bf7a2e98648a19f070cd1d",
+    "docs/2026-11-02/pace-runtime-ro-01-task.md": "6d0eff8efcf99956e886fcee4ccb950d2964be4b9de88b44a3c65b7ea145a222",
+    "docs/2026-11-02/pace-eval05-preflight-r3-acceptance.md": "0140aab00eeb0e0078e4b54173afac59db6ab2c1f5a6d609e98837e5f6bc714c",
+    "docs/2026-11-02/pace-eval05-preflight-r3-acceptance-evidence.json": "693dafcc1c882a9e8d3af370af63c2533fc18ea47d894fce863370bd16f2a653"
+  },
+  "frozen_input_count": 2149,
+  "immutable_runtime_count": 50,
+  "authorized_runtime_change_paths": [
+    "prenatal_rag/evidence_store/store.py",
+    "prenatal_rag/evidence/metadata.py",
+    "benchmark/pace_research/pace_eval.py",
+    "benchmark/pace_research/run_gate.py"
+  ],
+  "production_authorization": false,
+  "budget_authorized_usd": 0
+}

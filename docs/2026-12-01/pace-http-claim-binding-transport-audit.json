@@ -1,0 +1,20 @@
+{
+  "artifact": "pace-http-claim-binding-transport-audit",
+  "status": "completed_static_audit",
+  "external_requests": 0,
+  "checks": {
+    "verify_response_serializes_claim_binding": true,
+    "http_returns_verify_as_dict": true,
+    "http_client_restores_claim_binding": true,
+    "gate_requires_claim_binding": true
+  },
+  "source_sha256": {
+    "prenatal_rag/service/contracts.py": "4f8c9dfee785d00729bf5349f8699bcb5aa78063ec4f819f52636abdd0f960b8",
+    "prenatal_rag/service/http.py": "fdacc2c1ac8d9d406c49bd399e66ae2d8b4d6776c5cd55b92ad708096114b357",
+    "reme_pace_adapter/client.py": "d2d62e36841c92d73cf07bdd4bb9caeaa61e5994947f5ce045e3e90db9bb0647",
+    "reme_pace_adapter/gate.py": "5cf90fd527a473651a7b87bc20f4564c44548084b0e33740b8f9bb5bc7af1df9"
+  },
+  "limitations": [
+    "Static source audit only; no HTTP server, client, or tests were run."
+  ]
+}

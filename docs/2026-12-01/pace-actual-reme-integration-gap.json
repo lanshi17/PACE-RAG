@@ -1,0 +1,20 @@
+{
+  "artifact": "pace-actual-reme-integration-gap",
+  "status": "completed_local_static_audit",
+  "external_requests": 0,
+  "finding": "The production-facing QA composition invokes the local select_reme_plus implementation, not the ReMe SDK or runtime. The mandatory real ReMe requirement remains unmet.",
+  "local_source_snapshot": "tmp/pace-reme-baseline contains ReMe source including compact_context, but this is not wired into the QA entry point.",
+  "integration_constraint": "The inspected compact_context contract proposes recoverable tool-result previews and may call a decision model; it is not an evidence-reranking API. Preserve PACE citation and evidence truth and respect the offline-only test authorization when designing an integration.",
+  "prior_runtime_evidence": "docs/2026-11-16/reme-runtime-integration.md describes a separate historical experimental pipeline, not the present QA composition.",
+  "validation": {
+    "local_tests_passed": 21,
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "source_sha256": {
+    "reme_pace_adapter/context.py": "bf815cfcd9d88e2b1809040d41b5ad220e57ede992493f742a291ddbbac1378c",
+    "reme_pace_adapter/qa.py": "bdc21db745628ed947c1470fbf7366370fcab8c46a679c7a964967523ad09156",
+    "tmp/pace-reme-baseline/reme/steps/compaction/compact_context.py": "0e2e594cbd0f3c1a03b6723a3de04c172a83fe0ae74b3d17e3e0ee2f009b7095",
+    "tmp/pace-reme-baseline/reme/schema/compaction.py": "40858dab44a5902d717e197ef058e26a48de4563d4571bd351059752b0dd92be"
+  }
+}

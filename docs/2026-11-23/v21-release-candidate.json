@@ -1,0 +1,74 @@
+{
+  "artifact": "pace-v21-release-candidate",
+  "status": "candidate_not_promoted",
+  "prompt_version": "pace-v21-recommendation-strength-fidelity",
+  "evidence_transform": "source-bound-symmetric-adjacent-page-continuation",
+  "parent_candidate": "pace-v20-strict-gestational-boundary",
+  "prompt_changes": [
+    "Preserve strict 'after 14 weeks' boundary; do not change it to inclusive wording.",
+    "Preserve source modality: 'can be used' does not become 'preferred' or 'recommended' unless the source directly states that priority."
+  ],
+  "development_diagnostic": {
+    "question_id": "PU-L1-008",
+    "model": "gpt-5.6-sol",
+    "pace_generation": "completed_under_v20_with_source_bridge",
+    "reme_generation_attempt_1": "http_500",
+    "reme_generation_retry": "completed_and_recorded",
+    "judge_results": "PACE rejected by exact quote-v3 contract on PDF footnote wrapping; ReMe scored; zero quote-v3 pairs",
+    "valid_scored_pairs": 0,
+    "resume_manifest": "benchmark/results/pace_research/alternate-paired/20261123-v20-page-bridge-gpt56sol-1q-resume1/manifest.json",
+    "span_judge_run": "benchmark/results/pace_research/alternate-span-judge/20261123-v20-page-bridge-gpt56sol-1q",
+    "span_judge_status": "completed_exploratory_one_pair",
+    "span_report": "docs/2026-11-23/v21-page-bridge-span-paired-report.json",
+    "span_pace_minus_reme_four_axis_mean": 0.1375,
+    "valid_span_scored_pairs": 1
+  },
+  "offline_gates": {
+    "source_pdf_and_anchor_hashes_pinned": true,
+    "continuation_applied_symmetrically_and_adjacent": true,
+    "bridge_scope_limited_to_14_week_dating_questions": true,
+    "targeted_tests_passed": 94,
+    "git_diff_check_passed": true
+  },
+  "formal_preflight": {
+    "status": "preflight_passed_no_requests_sent",
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261123-v21-formal-preflight-r2",
+    "question_count": 50,
+    "generation_prompt_versions": {
+      "PACE": "pace-v21-recommendation-strength-fidelity",
+      "ReMe": "pace-v2"
+    },
+    "request_interval_seconds": 600,
+    "max_requests": 206,
+    "reserved_cost_usd_upper_bound": 13.725949,
+    "project_cost_cap_usd": 100,
+    "page_continuation_targets": [
+      "PU-L1-008"
+    ],
+    "external_requests_sent": 0,
+    "frozen_run_validation": "passed"
+  },
+  "formal_gate": {
+    "full_50_paired_generation_completed": false,
+    "gpt5_judge_completed": false,
+    "l4_safety_completed": false,
+    "independent_holdout": false,
+    "expert_adjudication": false,
+    "promotion_eligible": false
+  },
+  "limitations": [
+    "No valid v20 paired score exists yet; the alternate Judge's exact quote contract rejected a hard-wrapped PDF excerpt.",
+    "The alternate diagnostic uses gpt-5.6-sol, not the registered GPT-5 formal Judge.",
+    "Full-50 formal execution remains dependent on GPT-5 route availability."
+  ],
+  "parent_diagnostic": {
+    "report": "docs/2026-11-23/v20-page-bridge-span-paired-report.json",
+    "question_id": "PU-L1-008",
+    "pace_minus_reme_four_axis_mean": 0.135,
+    "claim_coverage": {
+      "PACE": "3/3 expressed_supported",
+      "ReMe": "1/3 expressed_supported; 1 evidence_insufficient; 1 not_expressed"
+    },
+    "interpretation": "One exploratory pair supports the cross-page retrieval repair but identifies a relevance/modality tradeoff addressed by v21."
+  }
+}

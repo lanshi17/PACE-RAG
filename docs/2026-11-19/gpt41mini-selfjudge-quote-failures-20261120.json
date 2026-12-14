@@ -1,0 +1,212 @@
+{
+  "artifact": "offline-quote-mismatch-review",
+  "input_sha256": "25926b42c65d8137862ab605f977e728d0b49199d84cb228256d2ab8eb87ef0c",
+  "cases_sha256": "a7c8cc62797457d42472a702013e9063c8f4c886256fe3cdf194725bfdd74121",
+  "generation_sha256": "764f5d9960d7e015e4eec482781c2f8ce148eb1dfe1f05075039c5dcb1c29bdf",
+  "n_rows": 8,
+  "n_nonmatching_quotes": 29,
+  "rows": [
+    {
+      "question_id": "PU-L1-001",
+      "system": "ReMe",
+      "n_nonmatching_quotes": 1,
+      "nonmatching_quotes": [
+        {
+          "claim": 2,
+          "field": "context_quote",
+          "quote": "fetal ultrasound examination at 11 + 0 to 14 + 0 weeks"
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-001",
+      "system": "PACE",
+      "n_nonmatching_quotes": 1,
+      "nonmatching_quotes": [
+        {
+          "claim": 2,
+          "field": "context_quote",
+          "quote": "performed, following standard criteria,...The fetus should be in a neutral position... Measurements that can be obtained on fetal ultrasound examination at 11 + 0 to 14 + 0 weeks."
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-002",
+      "system": "PACE",
+      "n_nonmatching_quotes": 5,
+      "nonmatching_quotes": [
+        {
+          "claim": 1,
+          "field": "context_quote",
+          "quote": "The heart is positioned in the left chest (as is the fetal stomach) if the situs is normal... The heart axis deviates by approximately 45± 20◦ (2 SD) towards the left side of the fetus"
+        },
+        {
+          "claim": 3,
+          "field": "context_quote",
+          "quote": "The key elements of the normal mid-trimester four-chamber view include... an intact cardiac ‘crux’ with normal offset of the two atrioventricular valves and intact ventricular septum."
+        },
+        {
+          "claim": 4,
+          "field": "context_quote",
+          "quote": "Two distinct atrioventricular valves (right-sided, tricuspid; left-sided, mitral) should be seen to open separately and freely. The septal leaflet of the tricuspid valve is inserted into the septum closer to the apex when compared with that of the mitral valve (i.e. normal offset)."
+        },
+        {
+          "claim": 5,
+          "field": "answer_quote",
+          "quote": "该视图取得横断面胸部扫描，通过显示心脏整体结构及功能，为心脏异常筛查提供基础。[E3][E5][E7][E8][E9] 四腔心视图结合出流道视图及三血管/气管视图以增加对先天性心脏病的检测能力"
+        },
+        {
+          "claim": 5,
+          "field": "context_quote",
+          "quote": "The cardiac screening examination should include the fetal situs and the four-chamber, outflow-tract and great-vessel views... The inclusion of outflow-tract views increases the detection rates for major cardiac malformations above those achievable by the four-chamber view alone. Additional views include LVOT, RVOT, 3V and 3VT views."
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-002",
+      "system": "ReMe",
+      "n_nonmatching_quotes": 5,
+      "nonmatching_quotes": [
+        {
+          "claim": 2,
+          "field": "answer_quote",
+          "quote": "心脏整体与胸腔的比例，正常心脏面积不超过胸腔面积的三分之一；左右心房和左右心室，左右两侧结构（腔室大小及壁厚）大致相等；"
+        },
+        {
+          "claim": 3,
+          "field": "answer_quote",
+          "quote": "心脏“十字结构”（cardiac crux），即两个房室瓣的正常断层位移；室间隔（ventricular septum）应完整无缺损；"
+        },
+        {
+          "claim": 4,
+          "field": "answer_quote",
+          "quote": "两个房室瓣独立开放且开启自由；三尖瓣瓣膜插入于室间隔更靠心尖处（正常偏移）；"
+        },
+        {
+          "claim": 5,
+          "field": "answer_quote",
+          "quote": "为了提高检测率，还应结合左右心室流出道及三血管、三血管加气管视图的检查。"
+        },
+        {
+          "claim": 5,
+          "field": "context_quote",
+          "quote": "The cardiac screening examination should include the fetal\nsitus and the four-chamber, outﬂow-tract and great-vessel\nviews30,31,41–49...The inclusion of outﬂow-tract and great-vessel views\nenables detection of anomalies such as tetralogy of\nFallot, transposition of the great arteries..."
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-003",
+      "system": "ReMe",
+      "n_nonmatching_quotes": 5,
+      "nonmatching_quotes": [
+        {
+          "claim": 1,
+          "field": "context_quote",
+          "quote": "The transventricular plane should show an intact, oval calvarium;"
+        },
+        {
+          "claim": 2,
+          "field": "context_quote",
+          "quote": "a central interhemispheric fissure/falx;"
+        },
+        {
+          "claim": 3,
+          "field": "context_quote",
+          "quote": "When measuring the lateral ventricles, measure the width of the atrium at the level of the glomus of the choroid plexus,"
+        },
+        {
+          "claim": 4,
+          "field": "context_quote",
+          "quote": "the choroid plexuses in the atria/occipital horns."
+        },
+        {
+          "claim": 5,
+          "field": "context_quote",
+          "quote": "The thalami are characteristic landmarks of the transthalamic plane, not a required landmark of the transventricular plane."
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-003",
+      "system": "PACE",
+      "n_nonmatching_quotes": 5,
+      "nonmatching_quotes": [
+        {
+          "claim": 1,
+          "field": "context_quote",
+          "quote": "The transventricular plane should show an intact, oval calvarium;"
+        },
+        {
+          "claim": 2,
+          "field": "context_quote",
+          "quote": "a central interhemispheric fissure/falx;"
+        },
+        {
+          "claim": 3,
+          "field": "context_quote",
+          "quote": "When measuring the lateral ventricles, measure the width of the atrium at the level of the glomus of the choroid plexus, perpendicular to the ventricular cavity; a value <10 mm is normal."
+        },
+        {
+          "claim": 4,
+          "field": "context_quote",
+          "quote": "the choroid plexuses in the atria/occipital horns."
+        },
+        {
+          "claim": 5,
+          "field": "context_quote",
+          "quote": "The thalami are characteristic landmarks of the transthalamic plane, not a required landmark of the transventricular plane."
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-004",
+      "system": "PACE",
+      "n_nonmatching_quotes": 5,
+      "nonmatching_quotes": [
+        {
+          "claim": 1,
+          "field": "answer_quote",
+          "quote": "双顶径（BPD，biparietal diameter）、头围（HC，head circumference）、腹围（AC，abdominal circumference）和股骨长度（FL，femur length）"
+        },
+        {
+          "claim": 1,
+          "field": "context_quote",
+          "quote": "The fetal biometric parameters measured most com-monly are biparietal diameter (BPD), head circumference (HC), abdominal circumference (AC) and femur diaphysis length (FL). These biometric measurements can be used to estimate fetal weight (EFW) using various different formulae"
+        },
+        {
+          "claim": 2,
+          "field": "answer_quote",
+          "quote": "Measurements should be performed in a standardized manner on the basis of strict quality criteria and in accordance with ISUOG Practice Guidelines. An image should be obtained to document each measurement."
+        },
+        {
+          "claim": 2,
+          "field": "context_quote",
+          "quote": "Measurements should be performed in a standardized manner on the basis of strict quality criteria and in accordance with ISUOG Practice Guidelines. An image should be obtained to document each measurement."
+        },
+        {
+          "claim": 3,
+          "field": "context_quote",
+          "quote": "If gestational age has not already been established at a dating or first-trimester scan, it should be determined at the mid-trimester scan. Although head measurements (BPD and HC) and FL have all been used in the past, recent evidence from the INTERGROWTH-21st study indicates that HC alone or HC plus FL may be"
+        }
+      ]
+    },
+    {
+      "question_id": "PU-L1-004",
+      "system": "ReMe",
+      "n_nonmatching_quotes": 2,
+      "nonmatching_quotes": [
+        {
+          "claim": 1,
+          "field": "context_quote",
+          "quote": "Recommendation\n• The biparietal diameter (BPD), head circumference (HC), abdominal circumference (AC) and femur length (FL) can be measured routinely for the assessment of fetal size (GOOD PRACTICE POINT )."
+        },
+        {
+          "claim": 2,
+          "field": "context_quote",
+          "quote": "An image should be obtained to document each measurement.\nExamples of still images appropriate for fetal biometry are demonstrated in Figure1."
+        }
+      ]
+    }
+  ],
+  "limitation": "Diagnostic only; no automatic score changes or semantic judgment."
+}

@@ -1,0 +1,28 @@
+{
+  "artifact": "pace-experiment-frontier-corrected-v2",
+  "status": "completed_local_offline_correction",
+  "external_requests": 0,
+  "historical_registry": {
+    "path": "docs/2026-12-03/pace-experiment-frontier-registry-v1.json",
+    "sha256": "c7f530067f828cdefa105f34c9cf9293b529b194544ebdaef478bb81f264b3f1"
+  },
+  "correction": {
+    "path": "docs/2026-12-03/pace-cross-framework-comparison-correction.md",
+    "sha256": "0e2e4e98c66cad34c9ba2ae06d8e97871b46c2e20c8e56539dced9dbbd56e266"
+  },
+  "default_depth_replay": {
+    "path": "docs/2026-12-03/pace-default-depth-source-recall-v1.json",
+    "sha256": "908b0c868d57ed095732b677b7c64900d17b7018188eea213346019ce3217c8a"
+  },
+  "default_depth_source_recall": 0.94,
+  "cross_framework_superiority_supported": false,
+  "prior_cross_framework_claim": "withdrawn: different candidate limits and context stages",
+  "reme_qa_evaluated": false,
+  "independent_holdout_confirmed": false,
+  "production_ready": false,
+  "retained_policy": {
+    "rrf_k": 60,
+    "candidate_limit": 8,
+    "mandatory_reme": true
+  }
+}

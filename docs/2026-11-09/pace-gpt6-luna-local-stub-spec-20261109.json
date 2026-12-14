@@ -1,0 +1,50 @@
+{
+  "batch_id": "pace-gpt6-luna-local-stub-20261109-v1",
+  "status": "offline_stub_only",
+  "model": "gpt-6-luna:stable",
+  "gen_model": "gpt-6-luna:stable",
+  "judge_model": "gpt-6-luna:stable",
+  "model_registry_status": "identified_unresolved",
+  "provider": "local_stub",
+  "api_base": "http://127.0.0.1",
+  "route_status": "loopback_test_only",
+  "credential_env": {
+    "generate": "LOCAL_STUB_KEY",
+    "judge": "LOCAL_STUB_KEY"
+  },
+  "endpoints": {
+    "generate": {
+      "method": "POST",
+      "path": "/v1/responses"
+    },
+    "judge": {
+      "method": "POST",
+      "path": "/v1/responses"
+    }
+  },
+  "gen_max_output_tokens": 4096,
+  "judge_max_output_tokens": 4096,
+  "message_schema": "Responses API input=[{role,content}], output_text/output blocks",
+  "budget": {
+    "token_budget": 8192,
+    "planned_requests": null,
+    "cost_cap_usd": null,
+    "pricing_status": "unresolved",
+    "official_price": null
+  },
+  "production_authorized": false,
+  "executed": false,
+  "external_requests": 0,
+  "blockers": [
+    "provider 未登记",
+    "production route/api_base 未登记",
+    "credential_env 未登记",
+    "官方 Standard 价格未登记，预算金额不可计算"
+  ],
+  "required_resolution": [
+    "provider",
+    "route/api_base",
+    "credential_env",
+    "official pricing source"
+  ]
+}

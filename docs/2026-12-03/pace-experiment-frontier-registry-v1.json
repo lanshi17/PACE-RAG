@@ -1,0 +1,149 @@
+{
+  "artifact": "pace-experiment-frontier-registry-v1",
+  "status": "completed_local_offline_registry",
+  "external_requests": 0,
+  "current_audit": {
+    "status": "passed_local_offline",
+    "path": "docs/2026-12-02/pace-current-experiment-audit-v124.json",
+    "sha256": "6ebde432a8f7559b64615cecba2bb2fe24a935fda0401258ac08f36aa776d963"
+  },
+  "frontier": {
+    "cross_framework_exact_source_recall": {
+      "candidate_mean": 0.99,
+      "strongest_reference": "hipporag",
+      "strongest_reference_mean": 0.9,
+      "delta_vs_strongest_reference": 0.09,
+      "ci_vs_strongest_reference": [
+        0.03,
+        0.17
+      ],
+      "proxy_superiority_supported": true,
+      "promotion_allowed": false
+    },
+    "pace_fragment_context": {
+      "source_recall_delta": 0.04,
+      "source_recall_ci": [
+        0.01,
+        0.08
+      ],
+      "lexical_delta": 0.0085,
+      "lexical_ci": [
+        -0.0119,
+        0.0281
+      ],
+      "promotion_allowed": false
+    }
+  },
+  "rejected_or_retained_variants": {
+    "candidate_depth": {
+      "default_candidate_limit": 8,
+      "depth16_delta": 0.0035,
+      "depth16_ci": [
+        -0.0073,
+        0.0149
+      ],
+      "depth32_delta": -0.0111,
+      "depth32_ci": [
+        -0.0325,
+        0.0082
+      ],
+      "promotion_allowed": false
+    },
+    "reme_endpoint_reserve": {
+      "best_proxy_variant": "head_and_tail",
+      "best_proxy_delta": 0.0097,
+      "best_proxy_ci": [
+        -0.0046,
+        0.0297
+      ],
+      "source_recall_delta": 0.0,
+      "promotion_allowed": false
+    }
+  },
+  "readiness": {
+    "ready_for_execution": false,
+    "ready_for_promotion": false,
+    "independent_question_set": {
+      "status": "blocked",
+      "required": true
+    },
+    "protocol_lock": {
+      "status": "blocked",
+      "required": true
+    },
+    "scoring_and_safety_review": {
+      "status": "required_pending",
+      "required": true
+    },
+    "blockers": [
+      "independent_candidate_not_ready",
+      "execution_gate_blocked"
+    ]
+  },
+  "reme_sdk_runtime": {
+    "status": "blocked_local_offline",
+    "installed_distribution_version": null,
+    "module_importable": false,
+    "real_reme_integration_executable": false,
+    "reason": "reme_sdk_missing_from_local_environment"
+  },
+  "holdout_candidates": {
+    "independent_candidate_available": false,
+    "candidate_count": 5,
+    "decision": "No local candidate is eligible for independent holdout registration."
+  },
+  "decisions": {
+    "retain_rrf_k": 60,
+    "retain_candidate_limit": 8,
+    "mandatory_reme": true,
+    "all_proxy_promotions_blocked": true,
+    "production_ready": false,
+    "answer_level_qa_complete": false,
+    "real_reme_sdk_verified": false,
+    "independent_holdout_candidate_available": false,
+    "next_required_experiment": "independent_semantic_holdout"
+  },
+  "provenance": {
+    "source_index": {
+      "path": "docs/2026-12-02/pace-current-experiment-index-v134.json",
+      "sha256": "f206a1da29a5f077e7c7ba06dcd496360cf53d7a770dd482df697cece4a354d2"
+    },
+    "registry_source": {
+      "path": "benchmark/pace_research/experiment_frontier_registry.py",
+      "sha256": "e5e7715839760d30d8ea082fc54219f4f6d8c2948d7c14a174178dde481d1fbb"
+    },
+    "cross_framework_proxy": {
+      "path": "docs/2026-12-03/pace-cross-framework-partial-proxy-v1.json",
+      "sha256": "559e1fd1a8f0e7920393fe1dc746990065aa70e2514f8001cc14423d40908af9"
+    },
+    "partial_metric_frontier": {
+      "path": "docs/2026-12-02/pace-partial-metric-frontier-v1.json",
+      "sha256": "ad4198a37c5e24a73eb6d7c95f33aa9d854c7e51c704dc1bb4af94fd46dfc013"
+    },
+    "candidate_depth_sweep": {
+      "path": "docs/2026-12-02/pace-service-candidate-depth-sweep-current-r6-binding.json",
+      "sha256": "e27e18113b3e16e25c6edce77538d161f6ade77c40e3eb328e7560691a949694"
+    },
+    "reme_endpoint_reserve": {
+      "path": "docs/2026-12-02/pace-reme-endpoint-reserve-posthoc-audit-v3.json",
+      "sha256": "3b34080856d07985c2ba5bb4881049a0aebc6bb4a45e95abcf5bba0a62b12a31"
+    },
+    "readiness_summary": {
+      "path": "docs/2026-12-02/pace-experiment-readiness-summary-v1.json",
+      "sha256": "22dc2d3a7ed4c8d07bb55df544f7f1533891457ad34e269d5abbd910153eff31"
+    },
+    "reme_sdk_runtime_probe": {
+      "path": "docs/2026-12-03/pace-reme-sdk-runtime-probe-v1.json",
+      "sha256": "dbfea6c678f88e6bbb93ef33d18d872a686cb47993a16885c38c0ce308ccd05f"
+    },
+    "holdout_candidate_inventory": {
+      "path": "docs/2026-12-03/pace-holdout-candidate-inventory-v1.json",
+      "sha256": "ec9d815ebe783c278de08ac32440f65c566f48d473103bc3630221b4bfb2157d"
+    }
+  },
+  "limitations": [
+    "The registry summarizes retrieval/context proxies and does not establish answer quality, safety, or clinical benefit.",
+    "The cross-framework and fragment results are development or post-hoc artifacts, not independent holdout confirmation.",
+    "No candidate is eligible for production until ReMe QA, semantic review, safety review, and independent holdout gates pass."
+  ]
+}

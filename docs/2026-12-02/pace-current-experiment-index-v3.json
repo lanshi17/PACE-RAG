@@ -1,0 +1,52 @@
+{
+  "artifact": "pace-current-experiment-index-v3",
+  "status": "current_local_offline_index",
+  "external_requests": 0,
+  "items": {
+    "current_state": "docs/2026-12-02/pace-current-experiment-state.md",
+    "manifest": "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json",
+    "supplement": "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v9.json",
+    "full_validation": "docs/2026-12-02/pace-eval05-r6-http-line-current-v9-full-validation.json",
+    "regression": "docs/2026-12-02/pace-current-source-regression-v10.json",
+    "fragment_rank_result": "docs/2026-12-02/pace-fragment-rank-paired-exploration.json",
+    "fragment_rank_ablation": "docs/2026-12-02/pace-fragment-rank-only-paired-ablation.json",
+    "review_packet": "docs/2026-12-02/pace-fragment-rank-three-arm-review-packet.json.gz",
+    "review_csv": "docs/2026-12-02/pace-fragment-rank-three-arm-review.csv",
+    "review_html": "docs/2026-12-02/pace-fragment-rank-three-arm-review.html",
+    "goal_audit": "docs/2026-12-02/pace-goal-audit-v1.json",
+    "goal_audit_validation": "docs/2026-12-02/pace-current-experiment-index-v2-validation-v3.json"
+  },
+  "sha256": {
+    "manifest": "1d55f935aac7879622848855aa8d871bccd039a8a105ae7d17b1ac42f25cb616",
+    "supplement": "7dfee37d68242b48bc50e4700e779c67f634731d045f11b0fed23443bc70ec13",
+    "full_validation": "e59f9343d68462c218ceb8305569880f252c886ed024330c2b50b5c29b99241d",
+    "regression": "bdec2547065ce88a5b96979cc36af48fec34d94f05c8c09180b037878353cc88",
+    "fragment_rank_result": "3489f4e01efc0e1d3a36dc02f01b55d8b3c81ad09aefb1a563406de4a3a8f524",
+    "fragment_rank_ablation": "4204363ba2b88b91d588ff1860dd4e5ecea3805e06e7bf412e61fecfd9b6ac1a",
+    "review_packet": "ab443075b5081514f53495273e5c720a49016a6747c8e9bef426a9e3ebd52485",
+    "review_csv": "e9bc9d227a9c316f941aeb82cc8270f998e0a973d01bffc158233a230b921ddc",
+    "review_html": "9937c13be19af0d78171585848c427318ebeeca1521bc42770f18a27ec41d061",
+    "goal_audit": "80c9a483c2d3377e07d90fcc93f459fc84e47d576e0115b132f9de11ddf5a960",
+    "goal_audit_validation": "e8754bbb4d6c7dd48c81cd2e13c557998a7c58001f4ab2126b75d0f06313518e"
+  },
+  "missing": [],
+  "constraints": [
+    "Only local offline testing authorized.",
+    "ReMe is mandatory context-window processing in QA, not the RAG framework.",
+    "PACE owns retrieval, evidence and verification; BM25/vector fixed RRF.",
+    "production_ready=false.",
+    "Historical frozen snapshots and optional baseline dependency failures are not current-source regressions."
+  ],
+  "review_status": {
+    "three_arm_packet": "pending_review",
+    "review_slots": 648,
+    "completed": 0,
+    "semantic_promotion_gate": "blocked_until_external_or_authorized_manual_review"
+  },
+  "next_experiment": "Use explicit R6 manifest plus v9 supplement; any source drift requires a higher revision. Candidate fragment policies remain exploratory and require semantic review before promotion. Do not promote from lexical/source proxies alone.",
+  "state_doc_hash_policy": "State document is intentionally excluded from content hash because it references this index; experiment artifacts remain hash-bound.",
+  "supersedes": {
+    "path": "docs/2026-12-02/pace-current-experiment-index-v2.json",
+    "sha256": "0c93d0ceb8e918a9d1269f661921bc53d6ee5dc102455a4bc36887421390bd7f"
+  }
+}

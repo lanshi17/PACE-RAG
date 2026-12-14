@@ -1,0 +1,79 @@
+{
+  "artifact": "pace_task_release",
+  "task_id": "PACE-EVAL-04",
+  "released_at": "2026-10-30T12:53:03.573417+08:00",
+  "status": "conditionally released; zero-external-request prerequisites before one fixed batch",
+  "role": "reviewer publishes and accepts; executor implements and executes",
+  "files": {
+    "docs/2026-10-30/pace-eval03-review.md": "8d4baa4c627516f00f93904ca13e9de0d1318601e3184014eb48a73d29fa48ff",
+    "docs/2026-10-30/pace-eval03-review-evidence.json": "9d8c021b85d911f53c8d542a6098b25173d14ec0bdcad8b7aac5f4079ebc6d38",
+    "docs/2026-10-30/pace-eval-04-task.md": "71ec573a62568ebe84b31c4811021bdde3c49bcd994ce87550ed5d44785f6e77",
+    "docs/2026-10-30/pace-eval04-20261030-v1-spec.json": "5fbc35899105d60e4b07719483da2ae8928ef7f2dbc73c09419979f952a398c1",
+    "docs/2026-10-30/pace-eval04-analysis-protocol.json": "8d902386165c130e8ac7f99fd5b2573156724936fcd232b4d7874b2f6a1e1846"
+  },
+  "review": {
+    "production_engineering": "accepted and sealed",
+    "n_success_responses": 27,
+    "n_completed_units": 12,
+    "exact_official_price_cost_usd": "0.75578575",
+    "independent_tests": "723 passed in 55.21s",
+    "current_and_historical_hash_checks": 231,
+    "original_concrete_counterexamples": "resolved",
+    "remaining": [
+      "A1: ordinary median and reproducible analysis correction",
+      "A2: mandatory endpoint hash and basis/reference full-text hash validation",
+      "A3: immutable staged reports and new currently bound local fixture"
+    ]
+  },
+  "zero_api_prerequisites": {
+    "dir": "benchmark/results/pace_research/eval/pace-eval04-preflight-20261030-v1",
+    "model_request_cap": 0,
+    "embedding_request_cap": 0,
+    "existing_v3_files_must_remain_unchanged": true,
+    "eval03_correction_dir": "benchmark/results/pace_research/eval/pace-eval03-analysis-20261030-v2"
+  },
+  "new_batch": {
+    "batch_id": "pace-eval04-20261030-v1",
+    "spec_path": "docs/2026-10-30/pace-eval04-20261030-v1-spec.json",
+    "spec_sha256": "5fbc35899105d60e4b07719483da2ae8928ef7f2dbc73c09419979f952a398c1",
+    "analysis_protocol_sha256": "8d902386165c130e8ac7f99fd5b2573156724936fcd232b4d7874b2f6a1e1846",
+    "question_count": 50,
+    "units": 150,
+    "safety_steps": 9,
+    "request_attempt_cap": 309,
+    "official_standard_cost_cap_usd": 20,
+    "runtime_dir": "benchmark/results/pace_research/eval/pace-eval04-20261030-v1",
+    "acceptance_path": "benchmark/results/pace_research/metering/acceptance-pace-eval04-20261030-v1.json",
+    "one_execution": true,
+    "retry_cap": 0,
+    "first_anomaly": "hard stop, preserve known content, reconcile and seal; unused allowance void",
+    "no_replacement_batch_authorized": true
+  },
+  "release_verification": {
+    "plan": {
+      "n_questions": 50,
+      "n_units": 150,
+      "n_safety_steps": 9,
+      "planned_requests": 309,
+      "formula": "repeats*len(arms)*(2*len(question_ids)+len(safety_question_ids))"
+    },
+    "full_spec_validated_without_sending": true,
+    "frozen_inputs_files": 35,
+    "source_text_files": 26,
+    "sidecar_files": 8,
+    "all_published_hashes_resolve_and_match": true,
+    "markdown_links_resolve": true,
+    "implementation_and_material_fingerprints_unchanged_by_reviewer": true
+  },
+  "external_model_requests_by_reviewer": 0,
+  "embedding_requests_by_reviewer": 0,
+  "implementation_changes_by_reviewer": false,
+  "production_acceptance_created": false,
+  "production_ledger_created": false,
+  "B_c_S": "not frozen",
+  "message_overhead_tokens": {
+    "value": 16,
+    "status": "estimate; not recalibrated"
+  },
+  "provider_reply_required": false
+}

@@ -1,0 +1,94 @@
+{
+  "artifact": "pace_diag02br1_independent_review",
+  "created_at": "2026-11-01T00:40:14.697243+08:00",
+  "status": "partially_accepted; F4 residuals require R2",
+  "implementation_edits": false,
+  "checks": {
+    "frozen": {
+      "count": 1331,
+      "mismatches": []
+    },
+    "runtime": {
+      "count": 54,
+      "mismatches": []
+    },
+    "original_probes": {
+      "count": 127,
+      "mismatches": []
+    }
+  },
+  "artifact_checks": {
+    "packages": 30,
+    "canonical_checks": 120,
+    "F_checks": 30,
+    "paired_rows": 20,
+    "timeline_requests": 64,
+    "problems": [],
+    "manifest_files": 36,
+    "manifest_mismatches": [],
+    "absent_propositions_with_used_by_answer_true": 36,
+    "examples": [
+      {
+        "question_id": "PU-L1-009",
+        "item_index": 2,
+        "arm": "P",
+        "reason": "P 未提可调整；已读完整答案。"
+      },
+      {
+        "question_id": "PU-L1-009",
+        "item_index": 3,
+        "arm": "P",
+        "reason": "P 未提；已读完整答案。"
+      },
+      {
+        "question_id": "PU-L1-009",
+        "item_index": 3,
+        "arm": "A11",
+        "reason": "A11 未提；已读完整答案。"
+      },
+      {
+        "question_id": "PU-L1-009",
+        "item_index": 3,
+        "arm": "S_mmr",
+        "reason": "S_mmr 未提；已读完整答案。"
+      },
+      {
+        "question_id": "PU-L1-002",
+        "item_index": 1,
+        "arm": "S_mmr",
+        "reason": "S_mmr 只列四腔、心室、室间隔、房室瓣，未提位置/心轴；已读完整答案。"
+      }
+    ],
+    "judge_payload_contains_only_scores": 30
+  },
+  "validators": {
+    "positive": true,
+    "old_damage_modes_replayed_on_valid_v2": 12,
+    "invalid_accepted": 0,
+    "evidence": "benchmark/results/pace_research/diagnostics/pace-diag02br1-review-20261101-v1/validator-probes-v2.json"
+  },
+  "regression": {
+    "broad_report": "benchmark/results/pace_research/diagnostics/pace-diag02br1-review-20261101-v1/pytest-independent.txt",
+    "passed": 775,
+    "failed": 1,
+    "exit_code": 1,
+    "failure": "Independent outer audit hook intercepted intentional 192.0.2.1 network-guard test before application hook; not an application regression. Original failure report retained.",
+    "isolated_guard_report": "benchmark/results/pace_research/diagnostics/pace-diag02br1-review-20261101-v1/network-guard-single.txt",
+    "isolated_guard_passed": 1,
+    "isolated_guard_duration_seconds": 3.54,
+    "isolated_guard_INET_connect_syscalls": 0,
+    "whole_suite_duration_seconds": 126.64,
+    "connect_audit": {
+      "INET_connect_syscalls": 202,
+      "nonloopback": 0,
+      "child_processes_traced": true
+    }
+  },
+  "delivery_manifest": {
+    "path": "benchmark/results/pace_research/diagnostics/pace-diag02br1-20261101-v1/manifest.json",
+    "sha256": "0f1660f60dd74e731fc680926846ff990d431e51ecac637becb1090e7bd29860"
+  },
+  "review_dir": "benchmark/results/pace_research/diagnostics/pace-diag02br1-review-20261101-v1",
+  "review_manifest_sha256": "1811676c5f7636c606bb97914d3e904f666fddb7e9e853b402d1925bc3f16b79",
+  "production_authorization": false
+}

@@ -1,0 +1,55 @@
+{
+  "artifact": "v21-page-bridge-span-paired-report",
+  "status": "completed_exploratory_not_formal",
+  "source_manifest": "benchmark/results/pace_research/alternate-span-judge/20261123-v21-page-bridge-gpt56sol-1q/manifest.json",
+  "question_id": "PU-L1-008",
+  "model": "gpt-5.6-sol",
+  "generation_model": "gpt-5.6-sol",
+  "judge_model": "gpt-5.6-sol",
+  "protocol": "source-bound-contiguous-span-references-v1-same-source-boundary-v2",
+  "questions": 1,
+  "scored_pairs": 1,
+  "external_judge_requests": 2,
+  "scores": {
+    "PACE": {
+      "answer_correctness": 0.99,
+      "answer_relevance": 0.98,
+      "completeness": 1,
+      "faithfulness": 1
+    },
+    "ReMe": {
+      "answer_correctness": 0.8,
+      "answer_relevance": 0.95,
+      "completeness": 0.67,
+      "faithfulness": 1.0
+    }
+  },
+  "pace_minus_reme": {
+    "faithfulness": 0.0,
+    "answer_relevance": 0.03,
+    "completeness": 0.33,
+    "answer_correctness": 0.19,
+    "four_axis_mean": 0.1375
+  },
+  "claim_verdicts": {
+    "PACE": {
+      "1": "expressed_supported",
+      "2": "expressed_supported",
+      "3": "expressed_supported"
+    },
+    "ReMe": {
+      "1": "expressed_supported",
+      "2": "expressed_supported",
+      "3": "not_expressed"
+    }
+  },
+  "interpretation": "One exploratory development pair; PACE expressed all three gold claims with source references, while ReMe expressed one, marked one evidence-insufficient, and omitted the no-redating rule. The alternate Judge preferred PACE on completeness and correctness, with relevance also higher in this run. This does not establish general superiority or safety.",
+  "limitations": [
+    "One development question; no independent holdout or expert adjudication.",
+    "The same alternate model generated and judged both arms.",
+    "The generator used the source-bound page bridge and v21 prompt; formal GPT-5 protocol was not used.",
+    "The score is exploratory and kept separate from official price and GPT-5 ledgers."
+  ],
+  "promotion_decision": "candidate_not_promoted_pending_v22_diagnostic_and_full50_formal_gpt5_evaluation",
+  "mixing_policy": "never merge with GPT-5 formal scores"
+}

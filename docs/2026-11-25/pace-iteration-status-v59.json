@@ -1,0 +1,55 @@
+{
+  "artifact": "pace-iteration-status-v59",
+  "date": "2026-11-25",
+  "objective": "gold-and-experiment-driven PACE iteration against ReMe",
+  "candidate": {
+    "pace_prompt_version": "pace-v29-evidence-bound-narrow-routing",
+    "reme_prompt_version": "pace-v22-verbatim-modality-boundary",
+    "changes_since_v28": [
+      "Adds CRL/NT range binding for measurement-standard questions.",
+      "Adds evidence-conditioned requirements for one documented image per biometric measurement and the HC/HC+FL dating fallback after 14 weeks.",
+      "Normalizes PDF-extracted whitespace so line-wrapped evidence predicates still trigger."
+    ]
+  },
+  "offline_preflight": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v29-formal-preflight-evidence-bound",
+    "status": "passed_no_requests_sent",
+    "external_requests": 0,
+    "question_count": 50,
+    "max_requests": 206,
+    "reserved_cost_usd_upper_bound": 7.851097,
+    "request_interval_seconds": 600,
+    "all_contexts_within_8192_tokens": true,
+    "all_generation_prompts_exclude_gold": true,
+    "paired_prompt_versions": {
+      "PACE": "pace-v29-evidence-bound-narrow-routing",
+      "ReMe": "pace-v22-verbatim-modality-boundary"
+    }
+  },
+  "current_formal_run": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v28-formal-preflight-arm-specific",
+    "status": "generation_in_progress",
+    "generation_rows_observed": 11,
+    "latest_observed": "PU-L1-006 / ReMe HTTP 200",
+    "judge_rows_observed": 0,
+    "v29_run_started": false,
+    "reason_v29_not_started": "Keep the shared relay serialized at the frozen 600-second cadence while v28 is active."
+  },
+  "validation": {
+    "tests": "tests/test_pace_prompt_versions.py tests/test_paired_framework_run.py tests/test_reme_plus.py tests/test_reme_plus_pipeline.py",
+    "result": "all passed",
+    "compileall": "passed",
+    "git_diff_check": "passed",
+    "real_frozen_case_route_check": {
+      "question_id": "PU-L1-004",
+      "per_measurement_image": true,
+      "hc_hcfl_fallback": true,
+      "after_14_weeks": true,
+      "off_topic_expansion_bounded": true
+    }
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "The current GPT-5 formal run has not started Judge scoring; v29 has only passed offline preflight."
+  }
+}

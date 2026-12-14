@@ -1,0 +1,27 @@
+{
+  "artifact": "pace-package-layout-validation",
+  "status": "completed_local_packaging_validation",
+  "external_requests": 0,
+  "build_command": "PIP_NO_INDEX=1 python -m pip wheel --no-deps --no-build-isolation --wheel-dir /tmp/pace-rag-wheel-20261201-r2 .",
+  "wheel": "16_prenatal_graphrag-0.1.0-py3-none-any.whl (r2; rebuilt after context fail-closed change)",
+  "wheel_sha256": "66629271d1d5f9c8bc140b6d3febbb2d2598ce1c099ba6f81b9f133d87938ec8",
+  "wheel_member_count": 57,
+  "included": [
+    "prenatal_rag/application/__init__.py",
+    "prenatal_rag/application/answer.py",
+    "prenatal_rag/application/ports.py",
+    "reme_pace_adapter/qa.py"
+  ],
+  "benchmark_excluded": true,
+  "install_command": "PIP_NO_INDEX=1 python -m pip install --no-deps --target /tmp/pace-rag-install-20261201-r2 <wheel>",
+  "out_of_tree_imports": [
+    "prenatal_rag.application.AnswerWorkflow",
+    "reme_pace_adapter.create_answer_workflow"
+  ],
+  "limitations": [
+    "Built and imported with system Python; the project .venv has no pip.",
+    "No dependencies were downloaded or installed.",
+    "Build-generated files remain in the workspace because cleanup was blocked by deletion guard."
+  ],
+  "context_module_sha256": "8c125e7584397fad0104a4d4344d1c4b0700147f0f3e00de5df16ae57f45f781"
+}

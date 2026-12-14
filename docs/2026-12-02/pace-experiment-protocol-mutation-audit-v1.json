@@ -1,0 +1,151 @@
+{
+  "artifact": "pace-experiment-protocol-mutation-audit-v1",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "protocol": {
+    "path": "docs/2026-12-02/pace-experiment-protocol-contract-v1.json",
+    "sha256": "585468e93c4035036be4dd56e2731d3fa435aa50e4c37a24248beb5ae9896fba"
+  },
+  "mutation_count": 18,
+  "rejected_count": 18,
+  "errors": [],
+  "rows": [
+    {
+      "mutation": "fixed_rrf_k",
+      "status": "failed_local_offline",
+      "errors": [
+        "experiments[0]_fixed_policy_rrf_k_invalid"
+      ]
+    },
+    {
+      "mutation": "fixed_candidate_limit",
+      "status": "failed_local_offline",
+      "errors": [
+        "experiments[0]_fixed_policy_candidate_limit_invalid"
+      ]
+    },
+    {
+      "mutation": "mandatory_reme",
+      "status": "failed_local_offline",
+      "errors": [
+        "experiments[0]_fixed_policy_mandatory_reme_invalid"
+      ]
+    },
+    {
+      "mutation": "production_ready",
+      "status": "failed_local_offline",
+      "errors": [
+        "experiments[0]_fixed_policy_production_ready_invalid"
+      ]
+    },
+    {
+      "mutation": "external_requests",
+      "status": "failed_local_offline",
+      "errors": [
+        "external_requests_nonzero"
+      ]
+    },
+    {
+      "mutation": "historical_promotion",
+      "status": "failed_local_offline",
+      "errors": [
+        "experiments[0]_historical_registration_misrepresented",
+        "experiments[0]_promotion_on_nonindependent_data",
+        "experiments[0]_promotion_metrics_incomplete",
+        "experiments[0]_promotion_requires_preregistration",
+        "experiments[0]_promotion_not_closed_before_review",
+        "experiments[0]_promotion_review_evidence_missing"
+      ]
+    },
+    {
+      "mutation": "draft_execution_allowed",
+      "status": "failed_local_offline",
+      "errors": [
+        "experiments[3]_draft_execution_not_closed"
+      ]
+    },
+    {
+      "mutation": "draft_result_binding",
+      "status": "failed_local_offline",
+      "errors": [
+        "experiments[3]_draft_execution_not_closed",
+        "experiments[3]_draft_result_must_be_absent"
+      ]
+    },
+    {
+      "mutation": "draft_reuse_for_tuning",
+      "status": "failed_local_offline",
+      "errors": [
+        "experiments[3]_planned_holdout_not_independent",
+        "experiments[3]_holdout_reuse_invalid"
+      ]
+    },
+    {
+      "mutation": "draft_question_count",
+      "status": "failed_local_offline",
+      "errors": [
+        "experiments[3]_planned_holdout_sample_plan_invalid"
+      ]
+    },
+    {
+      "mutation": "draft_preflight_path",
+      "status": "failed_local_offline",
+      "errors": [
+        "experiments[3]_candidate_preflight_binding_hash_drift"
+      ]
+    },
+    {
+      "mutation": "draft_preflight_binding_removed",
+      "status": "failed_local_offline",
+      "errors": [
+        "experiments[3]_candidate_preflight_binding_invalid"
+      ]
+    },
+    {
+      "mutation": "draft_results_seen",
+      "status": "failed_local_offline",
+      "errors": [
+        "experiments[3]_draft_results_state_invalid"
+      ]
+    },
+    {
+      "mutation": "draft_review_completed_without_evidence",
+      "status": "failed_local_offline",
+      "errors": [
+        "experiments[3]_semantic_review_evidence_missing"
+      ]
+    },
+    {
+      "mutation": "draft_split_missing",
+      "status": "failed_local_offline",
+      "errors": [
+        "experiments[3]_data_split_missing"
+      ]
+    },
+    {
+      "mutation": "historical_results_seen",
+      "status": "failed_local_offline",
+      "errors": [
+        "experiments[0]_historical_registration_misrepresented"
+      ]
+    },
+    {
+      "mutation": "historical_holdout_relabel",
+      "status": "failed_local_offline",
+      "errors": [
+        "experiments[0]_candidate_preflight_binding_invalid",
+        "experiments[0]_holdout_reuse_invalid",
+        "experiments[0]_holdout_source_missing",
+        "experiments[0]_holdout_dataset_binding_invalid"
+      ]
+    },
+    {
+      "mutation": "duplicate_experiment_id",
+      "status": "failed_local_offline",
+      "errors": [
+        "experiments[3]_id_duplicate"
+      ]
+    }
+  ],
+  "policy": "Mutations are audited in memory; no model, network, command, or result execution occurs."
+}

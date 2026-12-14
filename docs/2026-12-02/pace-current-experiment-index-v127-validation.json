@@ -1,0 +1,22 @@
+{
+  "artifact": "pace-current-experiment-index-v127-validation",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "index_sha256": "708a21064833f072553a3b72a8260480ca40d58de3081052df94dfdc93509933",
+  "indexed_items": 85,
+  "hash_bound_items": 82,
+  "missing": [],
+  "drift": [],
+  "blind_review_drift": [],
+  "supplement_version": "v89",
+  "blind_unblind_fail_closed": true,
+  "review_slots": 648,
+  "completed_reviews": 0,
+  "semantic_promotion_gate": "blocked_until_external_or_authorized_manual_review",
+  "unbound_items": [
+    "current_experiment_audit",
+    "current_state",
+    "goal_audit_validation"
+  ],
+  "policy": "Hash direction is acyclic: current index binds goal audit; goal audit does not hash current index."
+}

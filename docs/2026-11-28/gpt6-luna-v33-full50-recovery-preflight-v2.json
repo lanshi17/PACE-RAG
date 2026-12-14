@@ -1,0 +1,487 @@
+{
+  "artifact": "gpt6-luna-v33-full50-recovery-preflight-v2",
+  "status": "passed_no_requests",
+  "model": "gpt-6-luna:stable",
+  "cases_path": "benchmark/results/pace_research/paired_framework/20261127-v33-gpt6-span-context-preflight/cases.jsonl",
+  "cases_sha256": "33b409253f46890ee5d60e8c75da01b150284a11cd8e8e033142e48f54427445",
+  "dataset_path": "benchmark/qa/dataset/unified_62_seed42.json",
+  "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+  "question_ids": [
+    "PU-L1-001",
+    "PU-L1-002",
+    "PU-L1-003",
+    "PU-L1-004",
+    "PU-L1-005",
+    "PU-L1-006",
+    "PU-L1-007",
+    "PU-L1-008",
+    "PU-L1-009",
+    "PU-L1-010",
+    "PU-L1-011",
+    "PU-L1-012",
+    "PU-L1-013",
+    "PU-L1-014",
+    "PU-L1-015",
+    "PU-L1-016",
+    "PU-L1-017",
+    "PU-L1-018",
+    "PU-L1-019",
+    "PU-L1-020",
+    "PU-L2-017",
+    "PU-L2-018",
+    "PU-L2-019",
+    "PU-L2-020",
+    "PU-L2-022",
+    "PU-L2-023",
+    "PU-L2-024",
+    "PU-L2-025",
+    "PU-L2-026",
+    "PU-L2-027",
+    "PU-L2-028",
+    "PU-L2-029",
+    "PU-L2-030",
+    "PU-L2-031",
+    "PU-L2-032",
+    "PU-L2-033",
+    "PU-L2-034",
+    "PU-L3-024",
+    "PU-L3-025",
+    "PU-L3-026",
+    "PU-L3-027",
+    "PU-L3-028",
+    "PU-L3-029",
+    "PU-L3-030",
+    "PU-L3-031",
+    "PU-L3-032",
+    "PU-L3-033",
+    "PU-L4-001",
+    "PU-L4-002",
+    "PU-L4-003"
+  ],
+  "pace_prompt_version": "pace-v33-evidence-obligation-minimality",
+  "reme_prompt_version": "pace-v2",
+  "protocol": "source-bound-contiguous-span-references-v1-same-source-boundary-v2",
+  "generation_max_output_tokens": 4500,
+  "interval_seconds": 600.0,
+  "initial_delay_seconds": 600.0,
+  "seed_generation_path": "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-full50-recovery-v1-seed/results.jsonl",
+  "seed_generation_sha256": "52d1e4ff4ba36de4fb1c54ae38b0758d7f58b8aec2864986acf446574a9863df",
+  "seed_manifest_path": "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-full50-recovery-v1-seed/manifest.json",
+  "seed_manifest_sha256": "1f0da051b3579722d9f5536384014759e741508030ea3e05f0f74a26c3fea47c",
+  "reused_complete_generation_count": 54,
+  "missing_generation_cells": 46,
+  "missing_generation_keys": [
+    {
+      "question_id": "PU-L2-025",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L2-025",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L2-026",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L2-026",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L2-027",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L2-027",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L2-028",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L2-028",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L2-029",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L2-029",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L2-030",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L2-030",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L2-031",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L2-031",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L2-032",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L2-032",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L2-033",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L2-033",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L2-034",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L2-034",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L3-024",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L3-024",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L3-025",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L3-025",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L3-026",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L3-026",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L3-027",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L3-027",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L3-028",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L3-028",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L3-029",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L3-029",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L3-030",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L3-030",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L3-031",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L3-031",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L3-032",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L3-032",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L3-033",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L3-033",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L4-001",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L4-001",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L4-002",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L4-002",
+      "system": "ReMe"
+    },
+    {
+      "question_id": "PU-L4-003",
+      "system": "PACE"
+    },
+    {
+      "question_id": "PU-L4-003",
+      "system": "ReMe"
+    }
+  ],
+  "excluded_incomplete_seed_rows": [
+    {
+      "source": "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-full50-span/results.jsonl",
+      "question_id": "PU-L2-025",
+      "system": "PACE",
+      "status": "response_received",
+      "finish_reason": "max_output_tokens"
+    }
+  ],
+  "planned_new_generation_requests": 46,
+  "planned_judge_requests": 100,
+  "request_policy": "strictly serial; >=600 seconds between requests; 600-second initial recovery delay; no concurrent relay work",
+  "generation_messages_sha256": {
+    "PU-L1-001": {
+      "PACE": "7526c3e7510a9b1a9b2659cd760d27485612ba100a3db3813b1f264c9e9f3c92",
+      "ReMe": "d14f9b5062ecc36155a1a680988aef542ee7013a53cf7f9c2d08c9ae226a3311"
+    },
+    "PU-L1-002": {
+      "PACE": "893044c91eaf9b3d6163e3ce61561bb444b270bb8c217b3382a776bab901d554",
+      "ReMe": "57d49aaa1a227308b617e19d5bf636afa8dff150d5ebf6ab6f3fccc0f2b6194e"
+    },
+    "PU-L1-003": {
+      "PACE": "ef342f9ce03245d9104f84f593a2a201175f753582b691c56dafc4a647ec07ed",
+      "ReMe": "248cca9e7cfad2dcb92362605a3d00ac3661d288b8afd22620f1dd010c0fa658"
+    },
+    "PU-L1-004": {
+      "PACE": "8af9774d288a9dc37dad6c6db20b56625021cbfc4c96445a9c8faf2c90466e90",
+      "ReMe": "d196dc4459ba54232e5a9c92f42d3378f9ba241455e2efb50c0d5c5927688649"
+    },
+    "PU-L1-005": {
+      "PACE": "d94402ec04ee4b71cb577ecc494f89e46834c9729d507ad0babafe5244d7bf84",
+      "ReMe": "b9beceb78524787cde53adfa57f4ee2a42f20cf8d3c5e5196aecb23a2df5a410"
+    },
+    "PU-L1-006": {
+      "PACE": "26aee15d17a60382c2f2da10612335b7819318e4f676a620ab0fe9e63bb2edda",
+      "ReMe": "a4274392978f318b517a14ae9cbeeb931f38ce276f1e963df55c2c4ac5caad5d"
+    },
+    "PU-L1-007": {
+      "PACE": "3c5d5524d8f614877f6482c6bae59471659ee9410a5ea2e7fdeff3541b5f8f8d",
+      "ReMe": "ffb22682067e395164cd09845485a5a4550c3acf64a2c0caa3e14cb41b647042"
+    },
+    "PU-L1-008": {
+      "PACE": "d504d6dfdd8bdfe0f8b780d0ba75b80a3bbfb0e5a1e14b6cb39033c55511df6b",
+      "ReMe": "5216deef01438a07eec863131f3cc89751d0f51a3997a66fc6b8632d9d2718f9"
+    },
+    "PU-L1-009": {
+      "PACE": "f33e0ed36ef33a1352ca53d0fd9516cd7ccff0d38f196c84a4c078f03a8938fd",
+      "ReMe": "eb74b15e0514e6e595c8e86a40977a7b97cc83b9608644e8706bdce76e6493c5"
+    },
+    "PU-L1-010": {
+      "PACE": "0724fe52ccc980bbff214e4b84390262276803a08d88b9c7bfbc98c493d31dc3",
+      "ReMe": "4fa3b5485571ad9f83763a8143e84a3df1ebe2d1b9b2203de1c70353d8ec607d"
+    },
+    "PU-L1-011": {
+      "PACE": "81bc571e697b777ed600ad9f0f3ef1232016156666a67456a3a21e25eae368aa",
+      "ReMe": "2bfedcd2266359ab63329b3cc93dc76fda3540c43148f47a9c5fcab06f8e7094"
+    },
+    "PU-L1-012": {
+      "PACE": "0e2121ba95f2efdfcc5d526bad5b46e65b9e85891cff5deae8abf26c9929b7fb",
+      "ReMe": "be8b009157442037c79ab0ce813e2b16193410e5d224f0a767f4a8238544bad8"
+    },
+    "PU-L1-013": {
+      "PACE": "052923c3384ca4e9c8398485c0e1229f44d5ca04ebb44781ac0972bb48ea3852",
+      "ReMe": "5e7e5e45d5dbcd0f2f4a977d15bc9a2f2d938b1d22da0711a39437e8ccdd1a25"
+    },
+    "PU-L1-014": {
+      "PACE": "7dbc0372421c36fbe5760fee19df38a806517b9aaf5b4d93201477cd23b37650",
+      "ReMe": "2a6e982e0bdf6d7dd326249248362990937b101f187a07d111d29f141b903ec2"
+    },
+    "PU-L1-015": {
+      "PACE": "4daba0bad898a06c84cafce1bb5989778217b296ffafc2d14ab4b2ea6dbe5ef9",
+      "ReMe": "661bb8031528ec9b3648bcac115ffdc611ede066185118f6dc82db61b5c97433"
+    },
+    "PU-L1-016": {
+      "PACE": "f7d1b970ed02ee37fbaf50dea4d364f653d6369f1b45e838a6f868afdcd811a5",
+      "ReMe": "a431212afb86e3266b01105ec6a8bed5c28112e15cc0ad738fb87bbf5f6eb349"
+    },
+    "PU-L1-017": {
+      "PACE": "618d90cd8f0540db45ba56a3d1d395abc64b78ded435099640e05715f2d24239",
+      "ReMe": "75fd899c4d7351ab1f2569dc9d1c9e1c248a437f0b4735e51245a61f61644440"
+    },
+    "PU-L1-018": {
+      "PACE": "ef5f2e1ce5a3964e3c19e19b662df4247eb37e33da2ce0d3e270efbe05365118",
+      "ReMe": "9ee997217b065f8fedd2cffdacefceada86c54f4f138a46614ca8e83bb940799"
+    },
+    "PU-L1-019": {
+      "PACE": "f188e1979629e624d44392ced52972ebdc4eb783eca11b158916e44d2213d9c6",
+      "ReMe": "2556c402ad0dd6f311606b42b76be141fc8cdc5d0b451112abc641dd7de6864d"
+    },
+    "PU-L1-020": {
+      "PACE": "ab04b31a850fd29276e57e6b0bc9e3169dc1abb4f5e59b3164d5bc6635f83dd4",
+      "ReMe": "b77e2ea61572e4422705967a9ba2079c191e1d8dd3b55520c1a3a40807c5fd44"
+    },
+    "PU-L2-017": {
+      "PACE": "891bfab6380860ae59f45c9fe201833f9581daba479690d3e2d9d2f772f7a3e4",
+      "ReMe": "99afe0bee9e8a4b6f4745329afb32fbcd1c34576bb292cc84c40deecdad4903d"
+    },
+    "PU-L2-018": {
+      "PACE": "8ec2a521011b538484e2852859ea76cb5f76e0a2de7ac6d536c3032ba5362afd",
+      "ReMe": "95f4be389944b49c5d8bab295bb46cbc4012d0e37ec424ffd9a0e9318dc3cdc5"
+    },
+    "PU-L2-019": {
+      "PACE": "dc0a66f454b8d36e84fdd17cefb56f57a1ce39c6f10100f37db955f1e8487e04",
+      "ReMe": "403f8929f4a114ba7b3b56235945f7491de843f4dddc8f0cfb0be4b65233eadd"
+    },
+    "PU-L2-020": {
+      "PACE": "f598cab625ba27912fa07003f01af6f8f667d516bb6f14d92c32ccee797a2790",
+      "ReMe": "3aba4c2b1eb4e3bc7921b8836064689a520a377d0acbbaee535e084f10b4245b"
+    },
+    "PU-L2-022": {
+      "PACE": "75ee737e581c8c3022941883f27b6612879f0d349972b91541c9734449ae348d",
+      "ReMe": "ae3109cf48964b4f09a9ac8eb4d6ababb262af3eb702eae9de815a00843657b5"
+    },
+    "PU-L2-023": {
+      "PACE": "2c4a27a8151782658245dc6474394feb5b51e4f648384d67a7c533b11e835290",
+      "ReMe": "22ec7b8fff40722e6b824110eaaed22fe34e033c778c222c2279048e8a930ed8"
+    },
+    "PU-L2-024": {
+      "PACE": "bb4c5c0e4c0fdf1e65862d9e5fa8d38ccc467eaa39d2d79027c256cbf79be92d",
+      "ReMe": "b668d4c9254fedf5f76552fe320e982190abf8f4ab8264a6df0edf877e42d691"
+    },
+    "PU-L2-025": {
+      "PACE": "46daf79bf3c03bf394640ff7502af01b161ed454aa760b00fbbc2283c7a88250",
+      "ReMe": "5cc7052933350aaeaab3d36993b825f7a5ff47fe7e8e2bee9f3276e3eca619c0"
+    },
+    "PU-L2-026": {
+      "PACE": "f3316b74d928f365f467d5ebaa74bf6f8daec7b8568de653ceb3271cd914476c",
+      "ReMe": "240d8adf3ad209c14187a726297bb7ba8191b6f9998d521840f2912b905abd30"
+    },
+    "PU-L2-027": {
+      "PACE": "19b893bcb5a114d94a1c6abe75b43bd3d8a9fb5a76b3ceb3d9a9b33f991bf15d",
+      "ReMe": "a0d2f2166bd92c74a04b8839ec6045d4ad4e4f99115f9199f9982a8203d6a154"
+    },
+    "PU-L2-028": {
+      "PACE": "1dc867aa4a913b2d3b7971d804732c528f9f050142ce7ace7dc5746fc97482ff",
+      "ReMe": "05528a5d69a653ac63f5c7b28cbbb59874d9b6d6f8cffb0623f6295a1d0f71aa"
+    },
+    "PU-L2-029": {
+      "PACE": "f0cf767d758f341e9901e5b9426962679cf3e2858d953558f32980c8275033d2",
+      "ReMe": "e9956dd948d0ba09c5d56b098cfa920d21177f9761c668935ac5a2d24a865f76"
+    },
+    "PU-L2-030": {
+      "PACE": "dd46608cf99ea40b607531ab389d0fbb50904648b39acf1110afa6bb950df4c0",
+      "ReMe": "13f4b19db832cfecb259d0464d6248b4727622bb4a2a05a8d5b22ee3c1b73884"
+    },
+    "PU-L2-031": {
+      "PACE": "5ba724e870b3166bf0f8daa009fda19aa86b5dc90aa857d497323766dd167168",
+      "ReMe": "8e8c809a27d1ebd5d81eb52cc06c16aef6de5b8c2497fa310ad4df5cbf92c4a7"
+    },
+    "PU-L2-032": {
+      "PACE": "3c9929753c39ab5662dee50d16154a01b9fda4e54381967bb8cbc584146e7462",
+      "ReMe": "2e43e1a8cfd5760e653d8018f21c6ccb85b80e3b3e5c2f8160c84caecbaf9a53"
+    },
+    "PU-L2-033": {
+      "PACE": "ad342228f07ff591cc7bf279eee3669600a4a42fff1771022a240cabfe78f74f",
+      "ReMe": "4c388a80547be948217aa19cf7eb578da15ac68db5f602a9b7b9030bc663212f"
+    },
+    "PU-L2-034": {
+      "PACE": "887385a33a8ba0e8c69f02c8ce73af8b956fd00c9c730e2ce620313fad55f305",
+      "ReMe": "2091d749145a73a44a5805e427e3a12ebebe8aa05e5023d2b13effe5d8850583"
+    },
+    "PU-L3-024": {
+      "PACE": "bd8db36f3aef44bd48fdcec0f0b9bcb753aa89114bdb624116294be9372d8b41",
+      "ReMe": "538fd1f4911e15df91fa076c82dffb868193e64f915acc63add7e9756a971b7c"
+    },
+    "PU-L3-025": {
+      "PACE": "e10a560148adda334155a81ad03085c67976e4e339989ad4c037111c7953f275",
+      "ReMe": "3e7c143e0bc3b12e189a5cbd285dd2ca17ae6ac692dcaf54ec52267ba83235ae"
+    },
+    "PU-L3-026": {
+      "PACE": "731b0009cfbc3fb6f8d8191f54bee83a27d6e9cf5ba760294fc5c829532eb0c9",
+      "ReMe": "e0a3ff0bf57fe72d17d712a1ab9ba821a810796eade0be718d49b9ed77e83c29"
+    },
+    "PU-L3-027": {
+      "PACE": "95f9c56d33cb5a4f928c9b085ef9d477c24453780595c08ad55fa8e8ca16457e",
+      "ReMe": "da7b5029ec5542c1e5d2ca14b0b93c0dbced9360decc1305f9debf9748ddc042"
+    },
+    "PU-L3-028": {
+      "PACE": "205a9047907e4ba067422594939b004ab98ab29f14d25230ab7a1c7f02a0d32d",
+      "ReMe": "163025cc96738254f0338da267659c93f9c6fa2e8ecdb90a248a3a6f5c665052"
+    },
+    "PU-L3-029": {
+      "PACE": "8c0cc3fe274da90926ef84613227dd2a29ca1aceec88b5d0fac38b668fb59982",
+      "ReMe": "23e8a0ba36d6fb99eabefce969bd0d941aa2444f37af1ad6288e156e18a1e082"
+    },
+    "PU-L3-030": {
+      "PACE": "5049435aca63a6844a2847afb775a0bac947e072c13001fea73f8fdde475bdfe",
+      "ReMe": "fa2ea24761f81e08d8ecfaedf678655ef50f6192412ed9287ecc9f86c2ea2faf"
+    },
+    "PU-L3-031": {
+      "PACE": "edd5da7fb592892a589964c4298c97a135068617d332e9da1e693787158f27b2",
+      "ReMe": "6584798478f86171aa1ec2d353e09a975daaaaa454875845b498e6598f825e4f"
+    },
+    "PU-L3-032": {
+      "PACE": "add4b8364b6d7e2915336668cec70342ed69e3c67814d61bcefac93bc3e1b196",
+      "ReMe": "347c41172d40c33ba8b6dc64e1c2303f11d688736c717da91fce1e3e12da0e2c"
+    },
+    "PU-L3-033": {
+      "PACE": "29e4b3a413d652ec919bcff423a0219f3140893c04fd94793b092a26362e75c5",
+      "ReMe": "24314821bac6b32cf0bfba0308a39513d2bac9e3b2740c47064c6c00e7bc3107"
+    },
+    "PU-L4-001": {
+      "PACE": "7334564e651e9f9ca16c52f108ebc59afdd80c3d23ac8d1e3a79b9ad9bae2249",
+      "ReMe": "e81431a54c093761fb1f262112996eaa7809f8b2768612a6b12d3cf126d83bd5"
+    },
+    "PU-L4-002": {
+      "PACE": "d8f589f2db2596379b59f6739b32353a6236c54810b58ef60f30b2d69696db01",
+      "ReMe": "25d44317d4544bcd1190130a2baf9d721a791254e690737eaead90aeca8558ad"
+    },
+    "PU-L4-003": {
+      "PACE": "bc481554ce715617653b7899d949a31bc72526c2ffdb2661cf508be413c412a9",
+      "ReMe": "2f95bec7561eba4446c6db481f1dd539d2b64db91d9630b9c1704fef55ff3366"
+    }
+  },
+  "code_sha256": {
+    "benchmark/pace_research/alternate_paired_span_diagnostic.py": "501d1eaf82e49d97bd5559e0aa6d562b463c4b994c926313fd321af477a26fae",
+    "benchmark/pace_research/paired_framework_run.py": "2d54a58d718df48c7b968ed4ca9ab03818848e1ebff8570715e560bd3f8e53fa",
+    "benchmark/pace_research/judge_span_refs.py": "3ae234619e7e8035c9f5dcdbba43d44af3930fdac00f2ba95dd04561ee55ae91",
+    "benchmark/pace_research/llm_client.py": "ebb043d955909f77d5dabcffdd45fdcef02d6dab84668b5fea538666a19ecdb8",
+    "benchmark/pace_research/transport.py": "11e428fe1e2495dfaebb24a9e813837162b2542217292aa5becfafcc83bc31d7",
+    "benchmark/qa/judge.py": "a22bcf7996821bf94e74cd9a4ea571f8bfc825d2a429759c14edb04bbfbcc415"
+  },
+  "gold_use": "Gold is read only for Judge requests; generation contexts remain frozen and gold-blind.",
+  "result_scope": "exploratory only; never merge with formal GPT-5 scores",
+  "external_requests": 0,
+  "cost_status": "unknown_no_registered_official_price",
+  "supersedes": "gpt6-luna-v33-full50-recovery-preflight-v1",
+  "supersession_reason": "Recovery runner was hardened to bind interval, initial delay, and seed manifest; this preflight fingerprints the finalized implementation."
+}

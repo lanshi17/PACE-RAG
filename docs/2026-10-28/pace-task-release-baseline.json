@@ -1,0 +1,64 @@
+{
+  "artifact": "task_release_baseline_not_runtime_acceptance",
+  "created_at": "2026-10-28T16:22:39.552232+08:00",
+  "task_ids": [
+    "PACE-LIVE-01",
+    "PACE-CORE-01"
+  ],
+  "published_batch_id": "pace-metering-20261028-v1",
+  "scope": "仅发布任务和只读核对；不是已执行记录，不替代本地测试与 batch acceptance。",
+  "code_sha256": {
+    "benchmark/pace_research/run_three_arm_smoke.py": "fc2e4990a569bfc90df4d94f400781e3fb5dc8947f620a76ad43ae0f05b5d892",
+    "benchmark/pace_research/three_arm_runtime.py": "83206db7f3c52dfcee1b2cf43c33b829c515e41f6d9663eaa39fc324f2dc33c1",
+    "benchmark/pace_research/arm_contexts.py": "73d1d6fe65db3375fcdc691c957becb33d4b4feb5052460f38be9ae62b69df61",
+    "benchmark/pace_research/arm_selection.py": "d8116898f4d1436db0dc55efbbfdb72eb3feb54f6af8af45a671f124e17021e5",
+    "benchmark/pace_research/pool_inputs.py": "9793bc75fab062f0fb7906ddd250a4bf2eac13556f5979fd5af258d7ea5f0cd2",
+    "benchmark/pace_research/vector_policy.py": "58cfb2f22565f89631bafc0514f6b7ebc2c7bbc9242a3a0269aebd430f2b6787",
+    "benchmark/pace_research/s_variants.py": "1c13c2b415a85cda31f72949616bcb8e9ec4257628c1c9dca6e3f3d9a18e4c84",
+    "benchmark/pace_research/evidence_budget.py": "b1473c9b74fa93aa9d63aecaf69bf3d9725df409c6f239c7476c7c51dbc299cd",
+    "benchmark/pace_research/official_pricing.py": "8732599fd8d44289440eeff1a37abc815818b7b6c4a544efc2a5b7fda0454edd",
+    "benchmark/pace_research/budget_ledger.py": "f8655f9872ad956ea208fe2cf0dfa8f4ed23037858e4221417a51ac38389aed7",
+    "benchmark/pace_research/llm_client.py": "999894b76d1a2ecf793331fef558c8c4e829df7d75a218f0bb7135d74480dd77",
+    "benchmark/baseline/prenatal_rag_client/generator.py": "3660bc9e19cf6c9f629e08700020fa842ccb6428cb72ddc0aa5e32b0ce26abfd",
+    "benchmark/baseline/prenatal_rag_client/prompting.py": "9e624bc12251c93107c64b69b2b74ea8397ee44a660a12daf49d642ebf658e77",
+    "benchmark/baseline/prenatal_rag_client/evaluate.py": "9e67d8658276aebd5fa441dbfe2d80f85e8ef14736b1711c2806f8f8ba0ef98f",
+    "benchmark/qa/judge.py": "309c57c8e7778ffe6fad9a83db0676c2ec5a98371c3fc2e56e38ca764bd0d65e",
+    "benchmark/qa/scoring.py": "e89d573c0dc0faa1c7a1e0a6dae70647e027a6b26aa516da7c2b21d3c5db889d",
+    "benchmark/common/endpoints.py": "d7d139b945b49e602a68ca7c40d2975ed613a5651c87bdce53d3a72fa8e304e7",
+    "benchmark/pace_research/acceptance.py": "5757854e9acae8dbcede66d3f5449d068608e426de8251deb09e7068c5530630"
+  },
+  "core_baseline_sha256": {
+    "prenatal_rag/evidence/selection.py": "34dacbaf8c961e7e98b5641736d2bf9ff37a3fcc12565be2339daa7e8c84b47c",
+    "prenatal_rag/evidence/supersession.py": "42daea7dfc957f4c0b7a196fa8aeb1f63a730b7c95cc547d6dc288f71e4342cc",
+    "prenatal_rag/retrieval/pipeline.py": "2e81448648e3bd643a553794dbec2728445eac359e8205399359827810413da2",
+    "benchmark/pace_research/citation_contract.py": "11183cc51dd94856cf431a5f1fadc692e67771bd388e9f2e2af54db8240c54fb",
+    "benchmark/pace_research/safety_postcheck.py": "afc91d71a296e359ac9cd89e4449f0bd5b489a4041f9f0f2bc93caa8c9c1d795"
+  },
+  "material_paths": {
+    "retrieval.jsonl": "benchmark/results/pace_research/r0/snapshot/retrieval.jsonl",
+    "vdb_chunks.json": "benchmark/data/light_rag_unified62/rag_storage/light_rag_unified62/vdb_chunks.json",
+    "dataset": "benchmark/qa/dataset/unified_62_seed42.json",
+    "evidence.sqlite3": "benchmark/data/evidence_store/evidence.sqlite3"
+  },
+  "materials_fingerprint_sha256": {
+    "retrieval.jsonl": "6c737fb100e40ff1869cc8badac9f5fdd0a733def7cd5735b1ce14903352b5a9",
+    "vdb_chunks.json": "6906b1dc5699e661e7c72e97e9b86e46ee6e51633fc6f5c19947359452dc6210",
+    "dataset": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "evidence.sqlite3": "d80135bce68032793c572b265babaa678a1425e4cc4969d24d7ede16612bf581"
+  },
+  "material_reference": "source_cap_selection-20261019-v2-B{8192,24000}.json",
+  "material_reference_verified": true,
+  "question_selection_rule": "with_query_vector 按 question_id 升序取前 N",
+  "live_question_ids": [
+    "PU-L1-001"
+  ],
+  "offline_with_vector_count": 50,
+  "historical_sha256_verified": {
+    "benchmark/results/pace_research/budget/responses-adapt-20261026-v1.jsonl": "16d20b61f2e680f57bca4e2fab673f63267c1cd962e55dd1c38b859569082797",
+    "benchmark/results/pace_research/budget/responses-adapt-20261026-v1.closed.json": "efd05634e46bae8769109c35639b558cd63dd851eb257328b1bc305634cc9da4",
+    "benchmark/results/pace_research/debug/responses-adapt-20261026/reconciliation-official-pricing-v2.json": "e7a645c257869f04494782e6b12c26ffb8572d0b071c1063e4d846744e54c9cb",
+    "benchmark/results/pace_research/metering/pytest-report-20261027-mixed-summary.txt": "f6da966ef28d4820b62137f15bc1edef8caac1d877403d067ad0cddcfcfdbb55"
+  },
+  "test_execution_this_release": false,
+  "model_requests_this_release": 0
+}

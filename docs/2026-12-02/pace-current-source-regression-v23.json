@@ -1,0 +1,65 @@
+{
+  "artifact": "pace-current-source-regression-v23",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "scope": "Claim polarity precision refinement, publication-gate regressions, offline R6 preflight and current-index validation.",
+  "pytest": "19 focused claim guard and PACE publication integration tests passed; exit code 0",
+  "ruff": "passed on changed Python source and focused tests",
+  "compileall": "passed on changed Python source and focused tests",
+  "polarity_challenge": {
+    "n_cases": 18,
+    "n_polarity_challenges": 8,
+    "n_polarity_challenges_flagged": 8,
+    "n_control_cases": 10,
+    "n_control_false_positives": 0,
+    "all_expected_outcomes": true
+  },
+  "historical_replay": {
+    "question_count": 50,
+    "system_records": 100,
+    "polarity_flagged_claims": 0,
+    "polarity_flagged_questions": 0,
+    "historical_guard_summary": {
+      "PACE": {
+        "n_questions": 50,
+        "review_required": 47,
+        "uncited_claims": 212,
+        "numeric_or_boundary_gaps": 30,
+        "risky_claims": 242
+      },
+      "ReMe": {
+        "n_questions": 50,
+        "review_required": 50,
+        "uncited_claims": 297,
+        "numeric_or_boundary_gaps": 23,
+        "risky_claims": 320
+      }
+    }
+  },
+  "historical_interpretation": "The v25 rule flagged five claims across four question/system pairs; v26 narrow numeric-negation scope flags zero on the same historical set. This is a precision probe, not a correctness estimate.",
+  "preflight": "passed_local_offline: 150/150 rows equal frozen baseline; 309 steps; 70/70 historical reconstruction; 0 blocked network attempts; no writes to production evidence; production_ready=false",
+  "input_sha256": {
+    "prenatal_rag/postcheck/claim_guard.py": "39a2704639f876497bef9a7011323dc5e325e6b6722df65940f9e6f2b7fe60c1",
+    "benchmark/pace_research/claim_guard_polarity_challenge.py": "409efb9fed3d6f24e7033aba8e8f34616e8ff61025b3979c298678b9d3357245",
+    "benchmark/pace_research/claim_guard_audit.py": "115517fd88ac7af583635a3822a30406cb954951a39bfadd25b6fe246e87e2c2",
+    "tests/test_claim_guard.py": "a6bdca50a69b71c8808cba393236b472f9bc5e8a2a0befa5c95fa32be735ca87",
+    "tests/test_polarity_publication_integration.py": "dcd83518a82602f89c30bf4d91c823855cb3e5dfb021ba89e0df0c9cfb4d51f0",
+    "tests/test_eval05_current_source_manifest.py": "cff50a8986c5cf22c02baaf0bb111b77301bf87b2b4a3e23355b480693a61e44",
+    "tests/test_eval05_supplement.py": "b5ae9657f6088b864da00fcc3e4027cf91df7913839005487550496ca169ae58",
+    "tests/test_eval05_offline_network_guard.py": "7fb889e1e85be17fa9a5de085291ae77061311b586665b4197df96db2157a3fe",
+    "tests/test_current_experiment_audit.py": "4bdd9a155265f07c76ee13efb68a70099ae5de9d70fa795ca7816423fac655c9",
+    "docs/2026-12-02/pace-claim-guard-polarity-challenge-v4.json": "98fd6114166da8c2f670799d5d6a3a61eb7de3d9087d5c3bda6127c36b4057e9",
+    "docs/2026-12-02/pace-claim-guard-polarity-historical-replay-v3.json": "4df780704bffa2954b3c682a08f958f8b7e951994ff452042835664d5bfc0b47",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v26.json": "48ff04b6a598e007d9855d9953b0c05bfc3b52edc02e08c6260499c26885dbe5",
+    "docs/2026-12-02/pace-eval05-r6-restricted-loopback-v26-validation.json": "3ab6992d7dc71f05e12f8fa6b33041840294a4613ce4a7fa2e516c81a1beea37"
+  },
+  "limitations": [
+    "The deterministic polarity cue is narrow and does not establish semantic entailment.",
+    "Historical replay has no independent labels and cannot estimate correctness or clinical safety.",
+    "Semantic review remains 0/648; production_ready=false."
+  ],
+  "supersedes": {
+    "path": "docs/2026-12-02/pace-current-source-regression-v22.json",
+    "sha256": "605cce8b4b19feb04f0a25360af31a781bec6a8917d9a85d7fa3e090939d66a6"
+  }
+}

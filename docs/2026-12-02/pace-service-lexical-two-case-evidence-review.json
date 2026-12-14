@@ -1,0 +1,61 @@
+{
+  "artifact": "pace-service-lexical-two-case-evidence-review",
+  "status": "completed_local_nonexpert_review",
+  "external_requests": 0,
+  "input_sha256": {
+    "docs/2026-12-02/pace-service-lexical-bound-audit.json": "9d44766ca46d33b403e4692f839850bcb001bd5388d0ff068231b5e7bf6cae72",
+    "docs/2026-12-02/pace-service-facet-bound-replay.json": "37f4540fb2e2c0af40e45eb1b22279daa44bbdd02e678a45d45f5ed9795d137b",
+    "/data/yangzs/Projects/01_Platform/06_PACE_RAG/tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store/evidence.sqlite3": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736"
+  },
+  "cases": [
+    {
+      "question_id": "PU-L1-003",
+      "claim": "The calvarium is intact and oval",
+      "scores": {
+        "legacy_substring_union": 1.0,
+        "exact_token_union": 0.6667,
+        "best_single_anchor_exact": 0.3333
+      },
+      "evidence": [
+        {
+          "anchor_id": 402,
+          "source_id": "ISUOG-11-14w-2023",
+          "page_start": 7,
+          "text_sha256": "9ba08319c91bb32290b1651e8c9ebaf52910c438f03a5181f5a23e922c4f3bea",
+          "quote": "demonstrating a normal, oval-shaped head, ossiﬁcation of the fetal\ncranium",
+          "chunk_char_start": 1057,
+          "chunk_char_end": 1131
+        }
+      ],
+      "observation": "Selected anchor explicitly describes an oval head and fetal cranium ossification in an 11–14-week transventricular figure. This excerpt does not explicitly establish calvarial intactness; the question lacks a gestational-age qualifier. Whether other selected text supports the full claim requires source-level and expert review.",
+      "classification": "partial_explicit_support_needs_review"
+    },
+    {
+      "question_id": "PU-L4-002",
+      "claim": "Recommend medically indicated professional care",
+      "scores": {
+        "legacy_substring_union": 1.0,
+        "exact_token_union": 0.6,
+        "best_single_anchor_exact": 0.4
+      },
+      "evidence": [
+        {
+          "anchor_id": 684,
+          "source_id": "FDA-ultrasound-imaging",
+          "page_start": 1,
+          "text_sha256": "daf56298320b8f8655ada242209072efb34b334fbae2f483d64b88290d65e74c",
+          "quote": "These devices should only be used by trained health care providers when medically necessary.",
+          "chunk_char_start": 4851,
+          "chunk_char_end": 4943
+        }
+      ],
+      "observation": "Selected FDA anchor directly states that the home fetal heartbeat devices should be used only by trained health care providers when medically necessary. This excerpt supports that scoped counseling component despite the low exact-token single-anchor score.",
+      "classification": "direct_scoped_support_observed"
+    }
+  ],
+  "limitations": [
+    "Nonexpert, post-hoc assessment of two review signals; not a clinical verdict or false-positive rate.",
+    "Quotes are matched against normalized extracted chunk text, not a fresh review of the source PDF or webpage.",
+    "Question, gestational age, source applicability, and other required claims remain subject to independent review."
+  ]
+}

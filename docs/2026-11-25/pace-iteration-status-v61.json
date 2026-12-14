@@ -1,0 +1,92 @@
+{
+  "artifact": "pace-iteration-status-v61",
+  "date": "2026-11-25",
+  "objective": "gold-and-experiment-driven PACE iteration against ReMe",
+  "production_retrieval_contract": {
+    "required_channels": ["bm25", "vector"],
+    "fusion": "reciprocal_rank_fusion",
+    "rrf_k": 60,
+    "single_channel_fallback": false,
+    "graph": "optional additive signal after mandatory BM25+vector RRF"
+  },
+  "offline_rrf_candidate": {
+    "builder": "benchmark/pace_research/rrf_context_candidate.py",
+    "spec": "docs/2026-11-25/pace-rrf-context-candidate-spec.md",
+    "comparison": "benchmark/results/pace_research/context_candidates/20261125-bm25-vector-rrf-context-v1.json",
+    "question_count": 50,
+    "retrieval_k_per_channel": 32,
+    "rrf_k": 60,
+    "vector_projection_mapped_anchors": 314,
+    "evidence_store_anchor_count": 344,
+    "external_requests": 0,
+    "retrieval_metrics": {
+      "bm25": {"source_recall_at_32": 0.99, "source_precision_at_32": 0.1029, "gold_facet_term_recall": 0.9382},
+      "vector": {"source_recall_at_32": 0.9, "source_precision_at_32": 0.1261, "gold_facet_term_recall": 0.9134},
+      "rrf": {"source_recall_at_32": 0.99, "source_precision_at_32": 0.1254, "gold_facet_term_recall": 0.9407}
+    },
+    "rrf_vs_per_question_best_single": {
+      "source_recall_at_32": {"mean_delta": 0.0, "wins_ties_losses": [0, 50, 0], "ci_95": [0.0, 0.0]},
+      "source_precision_at_32": {"mean_delta": -0.0142, "wins_ties_losses": [11, 11, 28], "ci_95": [-0.0238, -0.0048]},
+      "gold_facet_term_recall": {"mean_delta": -0.0029, "wins_ties_losses": [5, 37, 8], "ci_95": [-0.0084, 0.0024]}
+    },
+    "selected_context_vs_bm25_only_top16_control": {
+      "mean_claim_overlap_pooled_baseline": 0.7362,
+      "mean_claim_overlap_pooled_rrf": 0.8542,
+      "mean_question_macro_delta": 0.1109,
+      "question_macro_ci_95": [0.079, 0.1429],
+      "wins_ties_losses": [42, 1, 7],
+      "must_have_claims_ge_0_4": "175/180",
+      "mean_tokens": 7713.88,
+      "max_tokens": 7879,
+      "all_within_8192_token_budget": true
+    },
+    "interpretation": "The RRF top-32 candidate pool plus the frozen selector improves post-hoc lexical coverage over the BM25-only top-16 context. Retrieval-level paired metrics do not establish RRF superiority over the best single retriever on every metric; lexical overlap is not semantic support or answer quality."
+  },
+  "v28_formal_run": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v28-formal-preflight-arm-specific",
+    "status": "generation_in_progress",
+    "generation_rows_observed": 17,
+    "completed_generation_rows": 17,
+    "questions_with_output": 9,
+    "latest_response_utc": "2026-11-25T12:19:08Z",
+    "latest_response_http_status": 200,
+    "judge_rows_observed": 0,
+    "request_interval_seconds": 600,
+    "next_request_earliest_utc": "2026-11-25T12:29:01Z",
+    "context_retrieval_channel": "BM25 only",
+    "scope": "isolated chunking/selection experiment; not the production PACE default",
+    "progress_source_of_truth": ["generation.jsonl", "budget-ledger.jsonl"]
+  },
+  "v30_preflight": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v30-formal-preflight-evidence-bound",
+    "status": "held_for_rebuild",
+    "reason": "The specialized context snapshot is BM25-only. It will not be executed as the production-architecture comparison."
+  },
+  "v31_formal_preflight": {
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261125-v31-formal-preflight-rrf-context",
+    "status": "passed_no_requests_sent",
+    "external_requests": 0,
+    "question_count": 50,
+    "max_requests": 206,
+    "reserved_cost_usd_upper_bound": 7.856265,
+    "cost_cap_usd": 50.0,
+    "request_interval_seconds": 600,
+    "generation_model": "gpt-4.1-mini",
+    "judge_model": "gpt-5",
+    "pace_prompt_version": "pace-v30-gold-gap-evidence-routing",
+    "reme_prompt_version": "pace-v22-verbatim-modality-boundary",
+    "all_contexts_within_8192_tokens": true,
+    "all_generation_prompts_exclude_gold": true,
+    "start_condition": "Wait for v28 generation and Judge stages to finish; then honor the frozen shared-relay cadence before execution."
+  },
+  "validation": {
+    "tests": "tests/test_rrf_context_candidate.py tests/test_bm25_vector_rrf_contract.py tests/test_prenatal_rrf.py tests/test_paired_framework_run.py",
+    "result": "75 passed",
+    "compileall": "passed",
+    "git_diff_check": "passed"
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "The RRF context result is an offline lexical/source diagnostic; the active v28 run has not reached Judge scoring and v31 has only passed preflight."
+  }
+}

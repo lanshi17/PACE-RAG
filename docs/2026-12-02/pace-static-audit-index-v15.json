@@ -1,0 +1,30 @@
+{
+  "artifact": "pace-static-audit-index-v15",
+  "parent_index": {
+    "path": "docs/2026-12-02/pace-static-audit-index-v14.json",
+    "sha256": "5f3159be6b170dcc65eeb5028f7f938e3c7ce8b12daa251575954412eb7a5c20"
+  },
+  "artifacts": [
+    {
+      "path": "benchmark/pace_research/service_facet_replay.py",
+      "sha256": "fa94e52e60919a165aeb8c28154fcb59ee52cecf140e1c349d04d9161215fe41"
+    },
+    {
+      "path": "benchmark/pace_research/service_lexical_audit.py",
+      "sha256": "92f13556894a9d517e059f7b49d5968adabe38fd716ce5be3ff126f0695be4a4"
+    },
+    {
+      "path": "tests/test_service_lexical_audit.py",
+      "sha256": "746ea6069436492e97b80b07d0bcb887ed32119c24564bda11af49bb6ded7e33"
+    },
+    {
+      "path": "docs/2026-12-02/pace-depth16-exact-fragment-paired-posthoc.json",
+      "sha256": "e8f71c79732269f32a379405ac316f8683646c472b5a4998f7529acc7de9c96b"
+    }
+  ],
+  "external_requests": 0,
+  "validation": {
+    "tests_passed": 11,
+    "ruff": "passed"
+  }
+}

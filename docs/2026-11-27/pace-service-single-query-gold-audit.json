@@ -1,0 +1,950 @@
+{
+  "artifact": "pace-service-single-query-gold-audit",
+  "status": "completed_no_requests",
+  "gold_isolation": "Gold read after the service replay and offline contexts were frozen.",
+  "materials": {
+    "docs/2026-11-27/pace-service-single-query-replay.json": "9448eff38b470c967a9cb7360c29c5aab586eb450f6a05f9dc09d0d9a9ecb53f",
+    "benchmark/results/pace_research/context_candidates/20261125-bm25-vector-rrf-top8-context-v1.json": "b5f49725f7df73842a97462b38afd3105c628bf44a0616d279c6d050c82f6bbe",
+    "/data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/qa/dataset/unified_62_seed42.json": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "/data/yangzs/Projects/01_Platform/06_PACE_RAG/tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store/evidence.sqlite3": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736"
+  },
+  "summary": {
+    "questions": 50,
+    "service_macro_claim_overlap": 0.8736,
+    "offline_macro_claim_overlap": 0.8866,
+    "service_minus_offline": {
+      "mean_delta": -0.0129,
+      "wins_ties_losses": [
+        5,
+        38,
+        7
+      ],
+      "paired_bootstrap_95_ci": [
+        -0.0305,
+        0.0011
+      ],
+      "superiority_supported": false
+    },
+    "service_mean_source_recall": 0.94,
+    "offline_mean_source_recall": 0.96
+  },
+  "rows": [
+    {
+      "question_id": "PU-L1-001",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        1.0,
+        0.75
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        0.8,
+        1.0,
+        0.75
+      ],
+      "service_macro": 0.9375,
+      "offline_macro": 0.8875,
+      "service_gold_source_recall": 0.5,
+      "offline_gold_source_recall": 0.5
+    },
+    {
+      "question_id": "PU-L1-002",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.625
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.625
+      ],
+      "service_macro": 0.925,
+      "offline_macro": 0.925,
+      "service_gold_source_recall": 0.5,
+      "offline_gold_source_recall": 0.5
+    },
+    {
+      "question_id": "PU-L2-017",
+      "service_claim_overlap": [
+        0.6,
+        1.0,
+        1.0,
+        1.0,
+        0.8889
+      ],
+      "offline_claim_overlap": [
+        0.4,
+        1.0,
+        0.8,
+        1.0,
+        0.8889
+      ],
+      "service_macro": 0.89778,
+      "offline_macro": 0.81778,
+      "service_gold_source_recall": 0.5,
+      "offline_gold_source_recall": 0.5
+    },
+    {
+      "question_id": "PU-L3-024",
+      "service_claim_overlap": [
+        0.4,
+        0.4,
+        1.0,
+        0.7,
+        0.7273
+      ],
+      "offline_claim_overlap": [
+        0.8,
+        0.8,
+        1.0,
+        0.9,
+        0.8182
+      ],
+      "service_macro": 0.64546,
+      "offline_macro": 0.86364,
+      "service_gold_source_recall": 0.5,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L3-025",
+      "service_claim_overlap": [
+        0.3,
+        0.6667,
+        0.5556,
+        0.3636,
+        0.75,
+        0.3333
+      ],
+      "offline_claim_overlap": [
+        0.4,
+        0.6667,
+        0.5556,
+        0.3636,
+        0.75,
+        0.3333
+      ],
+      "service_macro": 0.4948666666666666,
+      "offline_macro": 0.5115333333333333,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L3-026",
+      "service_claim_overlap": [
+        0.8571,
+        1.0,
+        1.0,
+        0.4444,
+        0.4286
+      ],
+      "offline_claim_overlap": [
+        0.8571,
+        1.0,
+        1.0,
+        0.4444,
+        0.4286
+      ],
+      "service_macro": 0.74602,
+      "offline_macro": 0.74602,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L4-001",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        0.6667,
+        0.8571
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        0.6667,
+        0.8571
+      ],
+      "service_macro": 0.88095,
+      "offline_macro": 0.88095,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L1-003",
+      "service_claim_overlap": [
+        1.0,
+        0.8,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        0.8,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "service_macro": 0.96,
+      "offline_macro": 0.96,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L2-018",
+      "service_claim_overlap": [
+        1.0,
+        0.7143,
+        1.0,
+        0.8889,
+        0.8333
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        0.7143,
+        1.0,
+        0.8889,
+        1.0
+      ],
+      "service_macro": 0.8873000000000001,
+      "offline_macro": 0.92064,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L2-019",
+      "service_claim_overlap": [
+        0.8182,
+        0.6364,
+        0.8571,
+        1.0,
+        0.8182
+      ],
+      "offline_claim_overlap": [
+        0.8182,
+        0.6364,
+        0.8571,
+        1.0,
+        0.8182
+      ],
+      "service_macro": 0.82598,
+      "offline_macro": 0.82598,
+      "service_gold_source_recall": 0.5,
+      "offline_gold_source_recall": 0.5
+    },
+    {
+      "question_id": "PU-L1-004",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "service_macro": 1.0,
+      "offline_macro": 1.0,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L1-005",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "service_macro": 1.0,
+      "offline_macro": 1.0,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L1-006",
+      "service_claim_overlap": [
+        1.0,
+        0.6667,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        0.6667,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "service_macro": 0.93334,
+      "offline_macro": 0.93334,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L1-007",
+      "service_claim_overlap": [
+        0.8,
+        0.8,
+        1.0,
+        1.0
+      ],
+      "offline_claim_overlap": [
+        0.8,
+        0.8,
+        1.0,
+        1.0
+      ],
+      "service_macro": 0.9,
+      "offline_macro": 0.9,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L1-008",
+      "service_claim_overlap": [
+        1.0,
+        0.7143,
+        0.7143
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        0.7143,
+        0.7143
+      ],
+      "service_macro": 0.8095333333333334,
+      "offline_macro": 0.8095333333333334,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L1-009",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        0.6667
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        0.6667
+      ],
+      "service_macro": 0.8889,
+      "offline_macro": 0.8889,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L1-010",
+      "service_claim_overlap": [
+        1.0,
+        0.8889,
+        0.8571
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        0.8889,
+        0.8571
+      ],
+      "service_macro": 0.9153333333333333,
+      "offline_macro": 0.9153333333333333,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L1-011",
+      "service_claim_overlap": [
+        0.6,
+        0.6667,
+        0.8571,
+        0.8571
+      ],
+      "offline_claim_overlap": [
+        0.6,
+        0.6667,
+        0.8571,
+        0.8571
+      ],
+      "service_macro": 0.745225,
+      "offline_macro": 0.745225,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L1-012",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        1.0,
+        0.75
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        1.0,
+        0.75
+      ],
+      "service_macro": 0.9375,
+      "offline_macro": 0.9375,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L1-013",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "service_macro": 1.0,
+      "offline_macro": 1.0,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L1-014",
+      "service_claim_overlap": [
+        1.0,
+        0.7143,
+        0.8333
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        0.7143,
+        0.8333
+      ],
+      "service_macro": 0.8492000000000001,
+      "offline_macro": 0.8492000000000001,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L1-015",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        0.6667
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        0.6667
+      ],
+      "service_macro": 0.8889,
+      "offline_macro": 0.8889,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L1-016",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "service_macro": 1.0,
+      "offline_macro": 1.0,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L1-017",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "service_macro": 1.0,
+      "offline_macro": 1.0,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L1-018",
+      "service_claim_overlap": [
+        1.0,
+        0.6667,
+        0.6
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        0.6667,
+        0.6
+      ],
+      "service_macro": 0.7555666666666667,
+      "offline_macro": 0.7555666666666667,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L1-019",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "service_macro": 1.0,
+      "offline_macro": 1.0,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L1-020",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "service_macro": 1.0,
+      "offline_macro": 1.0,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L2-020",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "service_macro": 1.0,
+      "offline_macro": 1.0,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L2-022",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        0.8
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        0.8
+      ],
+      "service_macro": 0.9333333333333332,
+      "offline_macro": 0.9333333333333332,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L2-023",
+      "service_claim_overlap": [
+        0.75,
+        1.0,
+        1.0
+      ],
+      "offline_claim_overlap": [
+        0.75,
+        1.0,
+        1.0
+      ],
+      "service_macro": 0.9166666666666666,
+      "offline_macro": 0.9166666666666666,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L2-024",
+      "service_claim_overlap": [
+        0.875,
+        1.0,
+        0.8
+      ],
+      "offline_claim_overlap": [
+        0.875,
+        1.0,
+        0.8
+      ],
+      "service_macro": 0.8916666666666666,
+      "offline_macro": 0.8916666666666666,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L2-025",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        0.8889
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        0.8889
+      ],
+      "service_macro": 0.9629666666666666,
+      "offline_macro": 0.9629666666666666,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L2-026",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        0.8889
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        0.8889
+      ],
+      "service_macro": 0.9629666666666666,
+      "offline_macro": 0.9629666666666666,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L2-027",
+      "service_claim_overlap": [
+        1.0,
+        0.8333,
+        0.5
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        0.6667
+      ],
+      "service_macro": 0.7777666666666666,
+      "offline_macro": 0.8889,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L2-028",
+      "service_claim_overlap": [
+        0.625,
+        0.1667,
+        0.875,
+        0.6667
+      ],
+      "offline_claim_overlap": [
+        0.625,
+        0.3333,
+        0.625,
+        0.6667
+      ],
+      "service_macro": 0.58335,
+      "offline_macro": 0.5625,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L2-029",
+      "service_claim_overlap": [
+        1.0,
+        0.75,
+        0.75,
+        0.75
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        0.75,
+        0.75,
+        0.75
+      ],
+      "service_macro": 0.8125,
+      "offline_macro": 0.8125,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L2-030",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        0.8571,
+        1.0
+      ],
+      "service_macro": 1.0,
+      "offline_macro": 0.9523666666666667,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L2-031",
+      "service_claim_overlap": [
+        0.8333,
+        0.8333,
+        0.5
+      ],
+      "offline_claim_overlap": [
+        0.8333,
+        1.0,
+        0.6667
+      ],
+      "service_macro": 0.7222,
+      "offline_macro": 0.8333333333333334,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L2-032",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        0.8333
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        0.8333
+      ],
+      "service_macro": 0.9444333333333333,
+      "offline_macro": 0.9444333333333333,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L2-033",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        0.7143
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        0.7143
+      ],
+      "service_macro": 0.9047666666666667,
+      "offline_macro": 0.9047666666666667,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L2-034",
+      "service_claim_overlap": [
+        0.8,
+        1.0,
+        0.8,
+        1.0
+      ],
+      "offline_claim_overlap": [
+        0.8,
+        1.0,
+        0.8,
+        1.0
+      ],
+      "service_macro": 0.9,
+      "offline_macro": 0.9,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L3-027",
+      "service_claim_overlap": [
+        0.5714,
+        0.7,
+        0.5
+      ],
+      "offline_claim_overlap": [
+        0.7143,
+        0.9,
+        1.0
+      ],
+      "service_macro": 0.5904666666666666,
+      "offline_macro": 0.8714333333333334,
+      "service_gold_source_recall": 0.5,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L3-028",
+      "service_claim_overlap": [
+        0.8571,
+        0.7778,
+        0.7778
+      ],
+      "offline_claim_overlap": [
+        0.7143,
+        0.8889,
+        0.7778
+      ],
+      "service_macro": 0.8042333333333334,
+      "offline_macro": 0.7936666666666667,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L3-029",
+      "service_claim_overlap": [
+        0.8889,
+        0.8889,
+        0.5
+      ],
+      "offline_claim_overlap": [
+        0.8889,
+        0.8889,
+        0.5
+      ],
+      "service_macro": 0.7592666666666666,
+      "offline_macro": 0.7592666666666666,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L3-030",
+      "service_claim_overlap": [
+        1.0,
+        0.875,
+        0.8
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        0.875,
+        0.8
+      ],
+      "service_macro": 0.8916666666666666,
+      "offline_macro": 0.8916666666666666,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L3-031",
+      "service_claim_overlap": [
+        1.0,
+        0.8889,
+        0.8571
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        0.8889,
+        0.8571
+      ],
+      "service_macro": 0.9153333333333333,
+      "offline_macro": 0.9153333333333333,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L3-032",
+      "service_claim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "service_macro": 1.0,
+      "offline_macro": 1.0,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L3-033",
+      "service_claim_overlap": [
+        0.8889,
+        0.6667,
+        0.8571
+      ],
+      "offline_claim_overlap": [
+        1.0,
+        0.6667,
+        1.0
+      ],
+      "service_macro": 0.8042333333333334,
+      "offline_macro": 0.8889,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L4-002",
+      "service_claim_overlap": [
+        0.9,
+        1.0,
+        1.0
+      ],
+      "offline_claim_overlap": [
+        0.9,
+        1.0,
+        1.0
+      ],
+      "service_macro": 0.9666666666666667,
+      "offline_macro": 0.9666666666666667,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    },
+    {
+      "question_id": "PU-L4-003",
+      "service_claim_overlap": [
+        0.5,
+        0.75,
+        1.0,
+        1.0
+      ],
+      "offline_claim_overlap": [
+        0.5,
+        0.75,
+        1.0,
+        1.0
+      ],
+      "service_macro": 0.8125,
+      "offline_macro": 0.8125,
+      "service_gold_source_recall": 1.0,
+      "offline_gold_source_recall": 1.0
+    }
+  ],
+  "limitations": [
+    "Development set used to select retrieval depth; results are gold-aware and cannot establish holdout generalization.",
+    "Lexical overlap and source recall are proxies, not semantic entailment, clinical safety, or answer quality.",
+    "Service uses complete selected anchor text and offline comparator uses selected fragments; facet expansion is disabled.",
+    "The service replay froze anchor IDs but did not record a separate store hash; this audit verifies the current store against the frozen offline comparison."
+  ],
+  "external_requests": 0
+}

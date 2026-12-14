@@ -1,0 +1,69 @@
+{
+  "artifact": "bm25-vector-rrf-iteration-v54",
+  "date": "2026-11-25",
+  "objective": "gold-and-experiment-driven PACE iteration against ReMe",
+  "implementation": {
+    "production_policy": "bm25_vector_rrf",
+    "rrf_constant": 60,
+    "required_channels": ["bm25", "vector"],
+    "optional_channel": "graph",
+    "missing_channel_behavior": "fail_closed",
+    "trace_fields": ["channel_counts", "channel_presence", "fusion_policy", "base_fusion_count", "rrf_k"]
+  },
+  "offline_ablation": {
+    "artifact": "benchmark/results/corpus-condition-20260915/bm25_vector_rrf_ablation.json",
+    "n_questions": 50,
+    "candidate_limit": 32,
+    "arms": {
+      "bm25_only": {
+        "recall_at_k": 0.91,
+        "source_precision_at_k": 0.0937,
+        "gold_facet_term_recall": 0.917
+      },
+      "vector_only": {
+        "recall_at_k": 0.90,
+        "source_precision_at_k": 0.1261,
+        "gold_facet_term_recall": 0.9134
+      },
+      "bm25_vector_rrf": {
+        "recall_at_k": 0.91,
+        "source_precision_at_k": 0.1131,
+        "gold_facet_term_recall": 0.9186
+      }
+    },
+    "paired_vs_per_question_best_single": {
+      "recall_at_k": {
+        "mean_delta": 0.0,
+        "wins_ties_losses": [0, 50, 0],
+        "bootstrap_95_ci": [0.0, 0.0]
+      },
+      "source_precision_at_k": {
+        "mean_delta": -0.0169,
+        "wins_ties_losses": [7, 12, 31],
+        "bootstrap_95_ci": [-0.0262, -0.0083]
+      },
+      "gold_facet_term_recall": {
+        "mean_delta": -0.0048,
+        "wins_ties_losses": [4, 37, 9],
+        "bootstrap_95_ci": [-0.0102, 0.0003]
+      }
+    }
+  },
+  "decision": {
+    "keep_fixed_rrf": true,
+    "promote_rrf_as_superior": false,
+    "reason": "The requested fixed fusion policy is implemented, but this 50-question offline comparison does not support superiority over the per-question best single retriever.",
+    "next_retrieval_focus": "Improve query-specific evidence routing and candidate selection while preserving BM25+vector RRF as the mandatory base fusion."
+  },
+  "validation": {
+    "tests": "tests/test_prenatal_pipeline.py tests/test_prenatal_rrf.py tests/test_bm25_vector_rrf_contract.py tests/test_prenatal_vectors.py tests/test_prenatal_bm25.py tests/test_service_boundary.py tests/test_reme_plus.py tests/test_reme_plus_pipeline.py",
+    "result": "all passed",
+    "git_diff_check": "passed",
+    "compileall": "passed"
+  },
+  "limitations": [
+    "Facet coverage is a lexical retrieval proxy and does not establish entailment.",
+    "The formal GPT-5 paired PACE-vs-ReMe gate remains unexecuted because the route is saturated.",
+    "Alternate Judge evidence remains diagnostic and is not a formal promotion result."
+  ]
+}

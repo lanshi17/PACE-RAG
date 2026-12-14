@@ -1,0 +1,21 @@
+{
+  "artifact": "pace-head-reserve-preflight-attribution-fix",
+  "status": "completed_local_validation",
+  "finding": "A stale _coverage(items=...) call failed against the current service signature. An initial empty attribution workaround would misrepresent experiment coverage.",
+  "fix": "Reconstruct facet-to-selected-item attribution from each query_recall fused candidate list and preserve the service coverage contract and required roles. Missing query attribution fails closed. The preflight still uses a local selector, not the ReMe SDK.",
+  "tests": {
+    "focused_passed": 24,
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "full_suite": "collection failed because igraph, cachetools and ollama are absent",
+    "non_baseline_suite": "7 failures and 13 errors; includes frozen-input drift and other unresolved failures, before this fix"
+  },
+  "limitations": [
+    "No new answer-level superiority claim.",
+    "The broader suite was not rerun after this focused fix; other failures remain unresolved."
+  ],
+  "source_sha256": {
+    "benchmark/pace_research/frontier_head_reserve_preflight.py": "f744f0598a65f5c61606e205b31e8a31adf162b23aa03e1aba3af9483f917966",
+    "tests/test_frontier_head_reserve_preflight.py": "c4ef36d5c204def6c6222e5799f0699e15f4e61fc6e61548ace7fec8c6b005c9"
+  }
+}

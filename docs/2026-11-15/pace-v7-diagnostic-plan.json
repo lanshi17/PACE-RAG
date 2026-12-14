@@ -1,0 +1,102 @@
+{
+  "artifact": "pace-v7-development-diagnostic-plan",
+  "status": "completed_development_diagnostic_not_promoted",
+  "external_requests": 0,
+  "selection": "lexicographically first two question IDs per difficulty, without scores or gold",
+  "question_ids": [
+    "PU-L1-001",
+    "PU-L1-002",
+    "PU-L2-017",
+    "PU-L2-018",
+    "PU-L3-024",
+    "PU-L3-025",
+    "PU-L4-001",
+    "PU-L4-002"
+  ],
+  "question_count": 8,
+  "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+  "cases_sha256": "fe5cbe38fb5e36287f2374b5e6708da0ca9c9712ebb0dd98d4d10b04ee8c0cca",
+  "generation_model_both_arms": "gpt-4o-mini",
+  "judge_model_both_arms": "gpt-5",
+  "prompts": {
+    "PACE": "pace-v7-evidence-detail-fidelity",
+    "ReMe": "pace-v2"
+  },
+  "generation_reuse": false,
+  "judge_reuse": false,
+  "estimate": {
+    "max_requests": 36,
+    "n_generation_requests": 16,
+    "n_answer_judge_requests": 16,
+    "n_safety_judge_requests": 4,
+    "reservation_safety_factor": 2.0,
+    "message_framing_allowance_tokens": 128,
+    "reserved_cost_usd_upper_bound": 1.629794,
+    "cost_cap_usd": 1.7,
+    "actual_cost_usd": 0.4379349
+  },
+  "scope_limits": [
+    "All eight cases come from the 50-question development set and may have influenced candidate design.",
+    "This is a small diagnostic and cannot establish generalization or superiority over ReMe.",
+    "PACE-v7 versus ReMe-v2 changes framework and prompt together; it cannot isolate the v7 prompt effect without a matched PACE-v4 arm.",
+    "The existing production runner requires 50 cases; this file does not authorize or launch requests.",
+    "Budget and prior uncertain costs must be reconciled by an executable preflight before any API call.",
+    "Both frameworks must regenerate with the same model; older gpt-4.1-mini outputs are not reusable.",
+    "Completed 8-question diagnostic is not an independent evaluation and does not establish PACE superiority over ReMe."
+  ],
+  "actual_result": {
+    "artifact": "benchmark/results/pace_research/paired_framework/20261115-pace-v7-gpt4omini-diagnostic-v1/paired-results.json",
+    "requests": 36,
+    "all_responses_succeeded": true,
+    "known_official_price_equivalent_usd": 0.4379349,
+    "four_axis_mean_difference_pace_minus_reme": 0.0278,
+    "paired_bootstrap_95_percent_ci": [
+      -0.0894,
+      0.1338
+    ],
+    "faithfulness_difference_pace_minus_reme": -0.1662,
+    "pace_unsupported_claims": 2,
+    "reme_unsupported_claims": 0,
+    "decision": "Do not promote v7; eight-question development estimate is inconclusive and faithfulness regressed."
+  },
+  "v8_followup": {
+    "status": "unscored_transport_failure",
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-v8-v4-anatomy-diagnostic-v1",
+    "question_count": 4,
+    "planned_requests": 18,
+    "reserved_cost_upper_bound_usd": 0.813261,
+    "actual_successful_responses": 0,
+    "failed_request": {
+      "question_id": "PU-L1-005",
+      "system": "PACE",
+      "send_status": "unknown",
+      "reserved_cost_upper_bound_usd": 0.0043632
+    },
+    "no_retry": true,
+    "quality_claim_authorized": false,
+    "additional_runs": [
+      {
+        "run_dir": "benchmark/results/pace_research/paired_framework/20261115-pace-v8-v4-anatomy-diagnostic-v2",
+        "status": "aborted_on_request_error",
+        "question_ids": [
+          "PU-L1-006",
+          "PU-L2-023",
+          "PU-L3-029",
+          "PU-L4-002"
+        ],
+        "successful_responses": 0,
+        "failed_request_question_id": "PU-L1-006",
+        "send_status": "unknown",
+        "unknown_cost_reserved_upper_bound_usd": 0.0042972,
+        "retried": false
+      }
+    ],
+    "transport_probe": {
+      "status": "success",
+      "endpoint": "POST /v1/responses",
+      "http_status": 200,
+      "response_model": "gpt-4o-mini",
+      "official_price_equivalent_usd": 3.6e-06
+    }
+  }
+}

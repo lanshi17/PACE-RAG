@@ -1,0 +1,48 @@
+{
+  "artifact": "pace-v17-release-candidate",
+  "status": "candidate_not_promoted",
+  "prompt_version": "pace-v17-topic-neighbor-completeness",
+  "retrieval_variant": "verified-table-column-split",
+  "alternate_paired_diagnostic": {
+    "status": "completed_exploratory",
+    "report": "docs/2026-11-23/v17-alternate-paired-report.json",
+    "model": "gpt-6.2-sol",
+    "n_pairs": 4,
+    "mean_four_axis_pace_minus_reme": 0.0481,
+    "mean_axis_differences": {
+      "faithfulness": 0.0075,
+      "answer_relevance": -0.03,
+      "completeness": 0.2325,
+      "answer_correctness": -0.0175
+    },
+    "relevance_tradeoff_observed": true,
+    "formal_promotion_eligible": false
+  },
+  "offline_gates": {
+    "paired_preflight_with_split_columns": true,
+    "request_interval_seconds": 600,
+    "layout_source_hash_pinned": true,
+    "source_pdf_hash_pinned": true,
+    "branch_omission_audit_present": true,
+    "targeted_tests_passed": true
+  },
+  "formal_gate": {
+    "full_50_paired_generation": false,
+    "gpt5_judge_available": false,
+    "independent_holdout": false,
+    "expert_adjudication": false,
+    "promotion_eligible": false
+  },
+  "limitations": [
+    "Four development questions cannot establish superiority or clinical safety.",
+    "gpt-6.2-sol is not the registered GPT-5 generation/Judge protocol.",
+    "Same-model generation and judging can share model bias.",
+    "Relay usage is recorded as unknown and is not an official dollar invoice.",
+    "Gold annotations remain provisional for most paired questions."
+  ],
+  "next_required_evidence": [
+    "Successful full-50 v17/ReMe generation under the registered protocol.",
+    "Complete same-protocol GPT-5 Judge and safety records.",
+    "Independent adjudication or a newly frozen expert-reviewed holdout set."
+  ]
+}

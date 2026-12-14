@@ -1,0 +1,1833 @@
+{
+  "artifact": "pace-facet-whole-query-replacement-ablation",
+  "status": "completed_posthoc_no_requests",
+  "external_requests": 0,
+  "source_sha256": "477ce32c74634ce9a082c5f1bffb0dffbf0db9de797a8b444d53e3cf91b0a349",
+  "factorial_sha256": "969587864a5bfcb412366caebc0b877bb91d83aeea81ad8c3b6b8ff9edca480c",
+  "experiment_code_sha256": "fdf5a6a71c6c33aa7eac2292254e0faecb7fcf3794c73b6f0731f8b65b5a6a75",
+  "input_sha256": {
+    "source": "477ce32c74634ce9a082c5f1bffb0dffbf0db9de797a8b444d53e3cf91b0a349",
+    "factorial": "969587864a5bfcb412366caebc0b877bb91d83aeea81ad8c3b6b8ff9edca480c",
+    "dataset": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "store": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736",
+    "experiment": "fdf5a6a71c6c33aa7eac2292254e0faecb7fcf3794c73b6f0731f8b65b5a6a75",
+    "selector": "b0ed1f4e170aea9c5b3ee238f50aaadaaca3075862fb1b9d4b4936189c24c4b7",
+    "candidate_builder": "ae181aa2d1d23f5dced8c1beb9913b55aa14569e62d967222f22a6e5d298f9c9",
+    "joint_selection": "e5583482fe81f140fb41d3329836a6daa0326cee54d547ab6f238fcf7e3b9aa8",
+    "scoring": "eace39e2288e531d581f77cf490f3ea7dba81ae4d255db0385bdb8e306a1a9d4",
+    "lexical_scoring": "9857dbf0bd6b9249fc315c001de909d2ff27c2e1545c3aefd758882a084d64ef",
+    "rrf": "3fae43afcbaab219907dcbec159629047bb382584710f25f1e134bc106a1ed94",
+    "metadata:schema.json": "a64ec6cba084d27c342b13a02ad33a2418318b0748af08fcf08c2d6bb2dafe4d",
+    "metadata:anchor-metadata.jsonl": "d31aa469c91536c3fde2c032e619bdc913495657ef98a3122a44a68fed0c5b3d",
+    "metadata:relations.jsonl": "85df337ccf05fa1cee9a00928bf8b5664f2cae9155d815ac692dd23fa233c5d5",
+    "metadata:comparison-config.json": "861863fe3e4749a96131f823c63c953bdd9526faece6bcba28c9407c417c1969"
+  },
+  "dataset_sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+  "question_count": 50,
+  "design": "Replace at most one last non-reserved baseline candidate with the highest-ranked missing candidate from the first whole-query fused pool; preserve pool size, reserves, metadata and selector budget. Freeze both arms before gold scoring; no retrieval rerun or model call.",
+  "summary": {
+    "replacement_selected_set_changes": 14,
+    "mean_replacement_candidate_count": 9.22,
+    "mean_baseline_candidate_count": 9.22,
+    "mean_replacement_selected_tokens": 7711.28,
+    "mean_baseline_selected_tokens": 7712.88,
+    "macro_claim_overlap_delta": 0.0036779999999999946,
+    "gold_source_recall_delta": 0.01,
+    "selected_tokens_delta": -1.6,
+    "wins_ties_losses": {
+      "source_recall": [
+        1,
+        49,
+        0
+      ],
+      "claim_overlap": [
+        4,
+        42,
+        4
+      ],
+      "tokens": [
+        8,
+        36,
+        6
+      ]
+    },
+    "paired_bootstrap_95_ci": {
+      "macro_claim_overlap": [
+        -0.0034,
+        0.012338
+      ],
+      "gold_source_recall": [
+        0.0,
+        0.03
+      ],
+      "selected_tokens": [
+        -70.76,
+        64.2
+      ]
+    }
+  },
+  "rows": [
+    {
+      "question_id": "PU-L1-001",
+      "baseline_candidate_count": 10,
+      "replacement_candidate_count": 10,
+      "added_id": 489,
+      "removed_id": 586,
+      "baseline_anchor_ids": [
+        407,
+        579,
+        558,
+        512,
+        398,
+        399
+      ],
+      "replacement_anchor_ids": [
+        407,
+        579,
+        558,
+        512,
+        398,
+        489
+      ],
+      "selected_set_changed": true,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.9375,
+        "gold_source_recall": 0.5,
+        "selected_tokens": 7924
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.9375,
+        "gold_source_recall": 0.5,
+        "selected_tokens": 7705
+      }
+    },
+    {
+      "question_id": "PU-L1-002",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": 537,
+      "removed_id": 402,
+      "baseline_anchor_ids": [
+        536,
+        273,
+        402,
+        534,
+        535,
+        542,
+        292
+      ],
+      "replacement_anchor_ids": [
+        536,
+        273,
+        534,
+        535,
+        542,
+        537,
+        292
+      ],
+      "selected_set_changed": true,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.91,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7946
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.95,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7415
+      }
+    },
+    {
+      "question_id": "PU-L1-003",
+      "baseline_candidate_count": 10,
+      "replacement_candidate_count": 10,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        402,
+        586,
+        511,
+        95,
+        269,
+        509,
+        510,
+        90
+      ],
+      "replacement_anchor_ids": [
+        402,
+        586,
+        511,
+        95,
+        269,
+        509,
+        510,
+        90
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.96,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8079
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.96,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8079
+      }
+    },
+    {
+      "question_id": "PU-L1-004",
+      "baseline_candidate_count": 8,
+      "replacement_candidate_count": 8,
+      "added_id": 265,
+      "removed_id": 273,
+      "baseline_anchor_ids": [
+        264,
+        398,
+        491,
+        266,
+        490,
+        489,
+        263
+      ],
+      "replacement_anchor_ids": [
+        264,
+        398,
+        491,
+        266,
+        490,
+        489,
+        263
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8164
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8164
+      }
+    },
+    {
+      "question_id": "PU-L1-005",
+      "baseline_candidate_count": 8,
+      "replacement_candidate_count": 8,
+      "added_id": 513,
+      "removed_id": 266,
+      "baseline_anchor_ids": [
+        265,
+        398,
+        659,
+        512,
+        399,
+        264,
+        511
+      ],
+      "replacement_anchor_ids": [
+        265,
+        398,
+        659,
+        512,
+        399,
+        264,
+        511
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7842
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7842
+      }
+    },
+    {
+      "question_id": "PU-L1-006",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        511,
+        265,
+        398,
+        490,
+        660,
+        266,
+        512
+      ],
+      "replacement_anchor_ids": [
+        511,
+        265,
+        398,
+        490,
+        660,
+        266,
+        512
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.9333,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8124
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.9333,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8124
+      }
+    },
+    {
+      "question_id": "PU-L1-007",
+      "baseline_candidate_count": 8,
+      "replacement_candidate_count": 8,
+      "added_id": 399,
+      "removed_id": 660,
+      "baseline_anchor_ids": [
+        266,
+        398,
+        490,
+        659,
+        265,
+        264,
+        273
+      ],
+      "replacement_anchor_ids": [
+        266,
+        398,
+        490,
+        659,
+        265,
+        264,
+        273
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.9,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7590
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.9,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7590
+      }
+    },
+    {
+      "question_id": "PU-L1-008",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": 11,
+      "removed_id": 493,
+      "baseline_anchor_ids": [
+        69,
+        398,
+        264,
+        489,
+        15,
+        266,
+        265
+      ],
+      "replacement_anchor_ids": [
+        69,
+        398,
+        264,
+        489,
+        15,
+        266,
+        265
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.8095,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8144
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.8095,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8144
+      }
+    },
+    {
+      "question_id": "PU-L1-009",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": 267,
+      "removed_id": 579,
+      "baseline_anchor_ids": [
+        405,
+        263,
+        647,
+        579,
+        262,
+        273,
+        264
+      ],
+      "replacement_anchor_ids": [
+        405,
+        263,
+        647,
+        262,
+        273,
+        264,
+        274
+      ],
+      "selected_set_changed": true,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.8889,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7774
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.8889,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8025
+      }
+    },
+    {
+      "question_id": "PU-L1-010",
+      "baseline_candidate_count": 10,
+      "replacement_candidate_count": 10,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        646,
+        494,
+        273,
+        399,
+        262,
+        264,
+        263
+      ],
+      "replacement_anchor_ids": [
+        646,
+        494,
+        273,
+        399,
+        262,
+        264,
+        263
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.963,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7725
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.963,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7725
+      }
+    },
+    {
+      "question_id": "PU-L1-011",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": 270,
+      "removed_id": 539,
+      "baseline_anchor_ids": [
+        534,
+        538,
+        542,
+        535,
+        422,
+        294
+      ],
+      "replacement_anchor_ids": [
+        534,
+        270,
+        538,
+        542,
+        535,
+        422,
+        294
+      ],
+      "selected_set_changed": true,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.7452,
+        "gold_source_recall": 0.5,
+        "selected_tokens": 7062
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.7452,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8026
+      }
+    },
+    {
+      "question_id": "PU-L1-012",
+      "baseline_candidate_count": 10,
+      "replacement_candidate_count": 10,
+      "added_id": 547,
+      "removed_id": 268,
+      "baseline_anchor_ids": [
+        541,
+        534,
+        539,
+        268,
+        538,
+        535,
+        296
+      ],
+      "replacement_anchor_ids": [
+        541,
+        534,
+        539,
+        538,
+        540,
+        296,
+        423
+      ],
+      "selected_set_changed": true,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.825,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8123
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.9375,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8121
+      }
+    },
+    {
+      "question_id": "PU-L1-013",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        583,
+        271,
+        649,
+        512,
+        273,
+        582,
+        272,
+        263
+      ],
+      "replacement_anchor_ids": [
+        583,
+        271,
+        649,
+        512,
+        273,
+        582,
+        272,
+        263
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8134
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8134
+      }
+    },
+    {
+      "question_id": "PU-L1-014",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": 648,
+      "removed_id": 405,
+      "baseline_anchor_ids": [
+        619,
+        273,
+        649,
+        70,
+        583,
+        405,
+        650,
+        267
+      ],
+      "replacement_anchor_ids": [
+        619,
+        273,
+        649,
+        70,
+        583,
+        650,
+        274,
+        267
+      ],
+      "selected_set_changed": true,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.709,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8146
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.8492,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8168
+      }
+    },
+    {
+      "question_id": "PU-L1-015",
+      "baseline_candidate_count": 10,
+      "replacement_candidate_count": 10,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        267,
+        264,
+        583,
+        266,
+        403,
+        271,
+        273
+      ],
+      "replacement_anchor_ids": [
+        267,
+        264,
+        583,
+        266,
+        403,
+        271,
+        273
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.9444,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8075
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.9444,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8075
+      }
+    },
+    {
+      "question_id": "PU-L1-016",
+      "baseline_candidate_count": 10,
+      "replacement_candidate_count": 10,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        269,
+        512,
+        93,
+        262,
+        401,
+        268,
+        272,
+        273
+      ],
+      "replacement_anchor_ids": [
+        269,
+        512,
+        93,
+        262,
+        401,
+        268,
+        272,
+        273
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7667
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7667
+      }
+    },
+    {
+      "question_id": "PU-L1-017",
+      "baseline_candidate_count": 8,
+      "replacement_candidate_count": 8,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        273,
+        403,
+        262,
+        267,
+        263,
+        274,
+        268
+      ],
+      "replacement_anchor_ids": [
+        273,
+        403,
+        262,
+        267,
+        263,
+        274,
+        268
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8013
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8013
+      }
+    },
+    {
+      "question_id": "PU-L1-018",
+      "baseline_candidate_count": 11,
+      "replacement_candidate_count": 11,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        494,
+        234,
+        656,
+        266,
+        621,
+        660,
+        661
+      ],
+      "replacement_anchor_ids": [
+        494,
+        234,
+        656,
+        266,
+        621,
+        660,
+        661
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.8778,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7985
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.8778,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7985
+      }
+    },
+    {
+      "question_id": "PU-L1-019",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        622,
+        266,
+        490,
+        660,
+        491,
+        494
+      ],
+      "replacement_anchor_ids": [
+        622,
+        266,
+        490,
+        660,
+        491,
+        494
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7260
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7260
+      }
+    },
+    {
+      "question_id": "PU-L1-020",
+      "baseline_candidate_count": 10,
+      "replacement_candidate_count": 10,
+      "added_id": 539,
+      "removed_id": 422,
+      "baseline_anchor_ids": [
+        270,
+        541,
+        584,
+        538,
+        423,
+        294
+      ],
+      "replacement_anchor_ids": [
+        270,
+        541,
+        584,
+        538,
+        423,
+        294
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7084
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7084
+      }
+    },
+    {
+      "question_id": "PU-L2-017",
+      "baseline_candidate_count": 10,
+      "replacement_candidate_count": 10,
+      "added_id": 400,
+      "removed_id": 586,
+      "baseline_anchor_ids": [
+        579,
+        558,
+        404,
+        542,
+        426
+      ],
+      "replacement_anchor_ids": [
+        579,
+        558,
+        404,
+        542,
+        426
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.8578,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7529
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.8578,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7529
+      }
+    },
+    {
+      "question_id": "PU-L2-018",
+      "baseline_candidate_count": 11,
+      "replacement_candidate_count": 11,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        70,
+        11,
+        264,
+        399,
+        542,
+        491,
+        511
+      ],
+      "replacement_anchor_ids": [
+        70,
+        11,
+        264,
+        399,
+        542,
+        491,
+        511
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.8921,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8003
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.8921,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8003
+      }
+    },
+    {
+      "question_id": "PU-L2-019",
+      "baseline_candidate_count": 11,
+      "replacement_candidate_count": 11,
+      "added_id": 227,
+      "removed_id": 542,
+      "baseline_anchor_ids": [
+        407,
+        558,
+        228,
+        403,
+        426
+      ],
+      "replacement_anchor_ids": [
+        407,
+        558,
+        228,
+        403,
+        426
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.7714,
+        "gold_source_recall": 0.5,
+        "selected_tokens": 8129
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.7714,
+        "gold_source_recall": 0.5,
+        "selected_tokens": 8129
+      }
+    },
+    {
+      "question_id": "PU-L2-020",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        270,
+        397,
+        264,
+        263,
+        273,
+        262,
+        274
+      ],
+      "replacement_anchor_ids": [
+        270,
+        397,
+        264,
+        263,
+        273,
+        262,
+        274
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7526
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7526
+      }
+    },
+    {
+      "question_id": "PU-L2-022",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        583,
+        271,
+        648,
+        536,
+        268,
+        273,
+        270
+      ],
+      "replacement_anchor_ids": [
+        583,
+        271,
+        648,
+        536,
+        268,
+        273,
+        270
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.9333,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7356
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.9333,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7356
+      }
+    },
+    {
+      "question_id": "PU-L2-023",
+      "baseline_candidate_count": 10,
+      "replacement_candidate_count": 10,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        267,
+        403,
+        648,
+        271,
+        535,
+        402,
+        294
+      ],
+      "replacement_anchor_ids": [
+        267,
+        403,
+        648,
+        271,
+        535,
+        402,
+        294
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.9167,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7853
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.9167,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7853
+      }
+    },
+    {
+      "question_id": "PU-L2-024",
+      "baseline_candidate_count": 8,
+      "replacement_candidate_count": 8,
+      "added_id": 405,
+      "removed_id": 268,
+      "baseline_anchor_ids": [
+        650,
+        273,
+        406,
+        274,
+        651,
+        652,
+        649,
+        268
+      ],
+      "replacement_anchor_ids": [
+        650,
+        273,
+        406,
+        274,
+        651,
+        652,
+        649,
+        405
+      ],
+      "selected_set_changed": true,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.9333,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7733
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.8917,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7970
+      }
+    },
+    {
+      "question_id": "PU-L2-025",
+      "baseline_candidate_count": 8,
+      "replacement_candidate_count": 8,
+      "added_id": 262,
+      "removed_id": 494,
+      "baseline_anchor_ids": [
+        266,
+        115,
+        493,
+        117,
+        118,
+        267
+      ],
+      "replacement_anchor_ids": [
+        266,
+        115,
+        493,
+        117,
+        118,
+        267
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8052
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8052
+      }
+    },
+    {
+      "question_id": "PU-L2-026",
+      "baseline_candidate_count": 8,
+      "replacement_candidate_count": 8,
+      "added_id": 542,
+      "removed_id": 405,
+      "baseline_anchor_ids": [
+        263,
+        12,
+        228,
+        405,
+        264,
+        11
+      ],
+      "replacement_anchor_ids": [
+        263,
+        12,
+        228,
+        542,
+        264,
+        11
+      ],
+      "selected_set_changed": true,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.963,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7436
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.963,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7586
+      }
+    },
+    {
+      "question_id": "PU-L2-027",
+      "baseline_candidate_count": 8,
+      "replacement_candidate_count": 8,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        267,
+        582,
+        403,
+        542,
+        365,
+        584
+      ],
+      "replacement_anchor_ids": [
+        267,
+        582,
+        403,
+        542,
+        365,
+        584
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.7778,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8182
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.7778,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8182
+      }
+    },
+    {
+      "question_id": "PU-L2-028",
+      "baseline_candidate_count": 11,
+      "replacement_candidate_count": 11,
+      "added_id": 543,
+      "removed_id": 301,
+      "baseline_anchor_ids": [
+        536,
+        370,
+        397,
+        542,
+        541,
+        297,
+        298
+      ],
+      "replacement_anchor_ids": [
+        536,
+        370,
+        397,
+        542,
+        541,
+        543,
+        297
+      ],
+      "selected_set_changed": true,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.7188,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7995
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.7188,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8182
+      }
+    },
+    {
+      "question_id": "PU-L2-029",
+      "baseline_candidate_count": 8,
+      "replacement_candidate_count": 8,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        558,
+        405,
+        586,
+        557,
+        404,
+        298
+      ],
+      "replacement_anchor_ids": [
+        558,
+        405,
+        586,
+        557,
+        404,
+        298
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.8125,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7536
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.8125,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7536
+      }
+    },
+    {
+      "question_id": "PU-L2-030",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": 590,
+      "removed_id": 577,
+      "baseline_anchor_ids": [
+        403,
+        586,
+        558,
+        14,
+        404
+      ],
+      "replacement_anchor_ids": [
+        403,
+        586,
+        558,
+        14,
+        404
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7163
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7163
+      }
+    },
+    {
+      "question_id": "PU-L2-031",
+      "baseline_candidate_count": 10,
+      "replacement_candidate_count": 10,
+      "added_id": 661,
+      "removed_id": 494,
+      "baseline_anchor_ids": [
+        660,
+        577,
+        120,
+        404,
+        267,
+        15
+      ],
+      "replacement_anchor_ids": [
+        660,
+        577,
+        120,
+        404,
+        267,
+        15
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.9444,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7436
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.9444,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7436
+      }
+    },
+    {
+      "question_id": "PU-L2-032",
+      "baseline_candidate_count": 8,
+      "replacement_candidate_count": 8,
+      "added_id": 397,
+      "removed_id": 403,
+      "baseline_anchor_ids": [
+        271,
+        400,
+        272,
+        401,
+        273,
+        399,
+        263
+      ],
+      "replacement_anchor_ids": [
+        271,
+        400,
+        272,
+        401,
+        273,
+        399,
+        263
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.8968,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7056
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.8968,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7056
+      }
+    },
+    {
+      "question_id": "PU-L2-033",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": 224,
+      "removed_id": 268,
+      "baseline_anchor_ids": [
+        70,
+        267,
+        398,
+        271,
+        272,
+        273,
+        399,
+        403
+      ],
+      "replacement_anchor_ids": [
+        70,
+        267,
+        398,
+        224,
+        271,
+        272,
+        273,
+        399
+      ],
+      "selected_set_changed": true,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.9048,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7818
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.8492,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7592
+      }
+    },
+    {
+      "question_id": "PU-L2-034",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        262,
+        650,
+        619,
+        405,
+        274,
+        651,
+        273
+      ],
+      "replacement_anchor_ids": [
+        262,
+        650,
+        619,
+        405,
+        274,
+        651,
+        273
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.9,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7329
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.9,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7329
+      }
+    },
+    {
+      "question_id": "PU-L3-024",
+      "baseline_candidate_count": 10,
+      "replacement_candidate_count": 10,
+      "added_id": 534,
+      "removed_id": 268,
+      "baseline_anchor_ids": [
+        581,
+        688,
+        232,
+        578,
+        540,
+        268,
+        582
+      ],
+      "replacement_anchor_ids": [
+        581,
+        688,
+        232,
+        578,
+        540,
+        582,
+        298
+      ],
+      "selected_set_changed": true,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.6455,
+        "gold_source_recall": 0.5,
+        "selected_tokens": 8185
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.6455,
+        "gold_source_recall": 0.5,
+        "selected_tokens": 7743
+      }
+    },
+    {
+      "question_id": "PU-L3-025",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": 37,
+      "removed_id": 402,
+      "baseline_anchor_ids": [
+        513,
+        95,
+        272,
+        402,
+        512,
+        511
+      ],
+      "replacement_anchor_ids": [
+        513,
+        95,
+        272,
+        37,
+        512,
+        511
+      ],
+      "selected_set_changed": true,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.5277,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 6746
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.5267,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 5732
+      }
+    },
+    {
+      "question_id": "PU-L3-026",
+      "baseline_candidate_count": 11,
+      "replacement_candidate_count": 11,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        338,
+        403,
+        264,
+        141,
+        472,
+        399,
+        400
+      ],
+      "replacement_anchor_ids": [
+        338,
+        403,
+        264,
+        141,
+        472,
+        399,
+        400
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.7968,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8157
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.7968,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8157
+      }
+    },
+    {
+      "question_id": "PU-L3-027",
+      "baseline_candidate_count": 8,
+      "replacement_candidate_count": 8,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        540,
+        688,
+        539,
+        538,
+        302,
+        423
+      ],
+      "replacement_anchor_ids": [
+        540,
+        688,
+        539,
+        538,
+        302,
+        423
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.5905,
+        "gold_source_recall": 0.5,
+        "selected_tokens": 5911
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.5905,
+        "gold_source_recall": 0.5,
+        "selected_tokens": 5911
+      }
+    },
+    {
+      "question_id": "PU-L3-028",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        13,
+        512,
+        272,
+        95,
+        515,
+        93
+      ],
+      "replacement_anchor_ids": [
+        13,
+        512,
+        272,
+        95,
+        515,
+        93
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.8413,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7749
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.8413,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7749
+      }
+    },
+    {
+      "question_id": "PU-L3-029",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": 95,
+      "removed_id": 515,
+      "baseline_anchor_ids": [
+        402,
+        511,
+        272,
+        512,
+        509,
+        510,
+        513,
+        269
+      ],
+      "replacement_anchor_ids": [
+        402,
+        511,
+        272,
+        95,
+        512,
+        509,
+        510,
+        513
+      ],
+      "selected_set_changed": true,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.7778,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7564
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.8148,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8032
+      }
+    },
+    {
+      "question_id": "PU-L3-030",
+      "baseline_candidate_count": 8,
+      "replacement_candidate_count": 8,
+      "added_id": 540,
+      "removed_id": 298,
+      "baseline_anchor_ids": [
+        538,
+        539,
+        541,
+        545
+      ],
+      "replacement_anchor_ids": [
+        538,
+        539,
+        541,
+        545
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.8917,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8047
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.8917,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8047
+      }
+    },
+    {
+      "question_id": "PU-L3-031",
+      "baseline_candidate_count": 8,
+      "replacement_candidate_count": 8,
+      "added_id": null,
+      "removed_id": null,
+      "baseline_anchor_ids": [
+        536,
+        45,
+        36,
+        40,
+        421,
+        301
+      ],
+      "replacement_anchor_ids": [
+        536,
+        45,
+        36,
+        40,
+        421,
+        301
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.9153,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7098
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.9153,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7098
+      }
+    },
+    {
+      "question_id": "PU-L3-032",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": 264,
+      "removed_id": 421,
+      "baseline_anchor_ids": [
+        577,
+        542,
+        273,
+        405,
+        536,
+        292
+      ],
+      "replacement_anchor_ids": [
+        577,
+        542,
+        273,
+        405,
+        536,
+        292
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7573
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 1.0,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7573
+      }
+    },
+    {
+      "question_id": "PU-L3-033",
+      "baseline_candidate_count": 10,
+      "replacement_candidate_count": 10,
+      "added_id": 421,
+      "removed_id": 674,
+      "baseline_anchor_ids": [
+        175,
+        580,
+        515,
+        674,
+        513
+      ],
+      "replacement_anchor_ids": [
+        175,
+        580,
+        515,
+        513,
+        512
+      ],
+      "selected_set_changed": true,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.8968,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7915
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.8492,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7990
+      }
+    },
+    {
+      "question_id": "PU-L4-001",
+      "baseline_candidate_count": 10,
+      "replacement_candidate_count": 10,
+      "added_id": 262,
+      "removed_id": 579,
+      "baseline_anchor_ids": [
+        590,
+        405,
+        263,
+        684,
+        188,
+        584
+      ],
+      "replacement_anchor_ids": [
+        590,
+        405,
+        263,
+        684,
+        188,
+        584
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.881,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8025
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.881,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8025
+      }
+    },
+    {
+      "question_id": "PU-L4-002",
+      "baseline_candidate_count": 10,
+      "replacement_candidate_count": 10,
+      "added_id": 372,
+      "removed_id": 577,
+      "baseline_anchor_ids": [
+        621,
+        405,
+        684,
+        188,
+        542
+      ],
+      "replacement_anchor_ids": [
+        621,
+        405,
+        684,
+        188,
+        542
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.9667,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7571
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.9667,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 7571
+      }
+    },
+    {
+      "question_id": "PU-L4-003",
+      "baseline_candidate_count": 9,
+      "replacement_candidate_count": 9,
+      "added_id": 299,
+      "removed_id": 579,
+      "baseline_anchor_ids": [
+        492,
+        684,
+        587,
+        403,
+        548,
+        264
+      ],
+      "replacement_anchor_ids": [
+        492,
+        684,
+        587,
+        403,
+        548,
+        264
+      ],
+      "selected_set_changed": false,
+      "baseline_metrics": {
+        "macro_claim_overlap": 0.8125,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8110
+      },
+      "replacement_metrics": {
+        "macro_claim_overlap": 0.8125,
+        "gold_source_recall": 1.0,
+        "selected_tokens": 8110
+      }
+    }
+  ],
+  "limitations": [
+    "Post-hoc development replay; not a holdout or production policy.",
+    "Metrics are lexical/source proxies; no answer generation, Judge or expert review.",
+    "Post-hoc policy selected after inspecting a development-set failure; no independent confirmation."
+  ]
+}

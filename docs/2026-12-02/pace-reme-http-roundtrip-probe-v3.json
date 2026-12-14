@@ -1,0 +1,41 @@
+{
+  "artifact": "pace-reme-http-roundtrip-probe",
+  "status": "failed_local_offline",
+  "external_requests": 0,
+  "transport": "loopback-only",
+  "schema_version": "pace-kb-v2",
+  "response_item_indices": [
+    1,
+    2
+  ],
+  "optimized_item_indices": [
+    2,
+    1
+  ],
+  "dropped_item_indices": [],
+  "optimized_text_hashes": [
+    "8e4de5880ce105be99c58b1f6e99bc8bcf90efb1bd30a0783f538cf896be7c7a",
+    "9a374d0d000f3bb05e4cfc3383705c83f72c59d9d16586bd4d76c5f39bd8efd4"
+  ],
+  "evidence_block_contains_lines": true,
+  "valid_decision": {
+    "published": false,
+    "reason": "claim_binding:numeric_or_boundary_support_gap",
+    "citation_status": "mapped"
+  },
+  "dropped_citation_decision": {
+    "index": -1,
+    "published": false,
+    "reason": "citation:no_citations",
+    "citation_status": "no_citations"
+  },
+  "errors": [
+    "optimizer_did_not_drop_to_single_sparse_item",
+    "optimized_http_evidence_did_not_publish",
+    "dropped_http_citation_not_blocked"
+  ],
+  "limitations": [
+    "Loopback HTTP and synthetic local store only; no external network or model was used.",
+    "This verifies transport/identity/gate parity, not semantic answer quality."
+  ]
+}

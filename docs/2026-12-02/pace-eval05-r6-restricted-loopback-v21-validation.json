@@ -1,0 +1,45 @@
+{
+  "artifact": "pace-eval05-r6-restricted-loopback-v21-validation",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "network_policy": "Only the registered ephemeral TCP port of the preflight-owned 127.0.0.1 fixture is allowed; unregistered loopback, Unix sockets and non-loopback destinations are rejected. LiteLLM local cost-map forced and inherited proxy variables removed.",
+  "run_summary": {
+    "artifact": "pace_eval05_run_summary",
+    "built_at": "2026-12-02T07:53:25.805984+00:00",
+    "supplement": {
+      "ok": true,
+      "sha256": "6af95701bc407f4aaae52718ffba19c843cc5f4f6740af262b3da56fbd1d40b0",
+      "checked": 40
+    },
+    "network_blocked_attempts": [],
+    "sends_anything": false,
+    "creates_ledger": false,
+    "spec_ok": true,
+    "schedule_ok": true,
+    "offline_equal": true,
+    "simulation_ok": true,
+    "production_ready": false,
+    "n_units": 150,
+    "n_steps": 309,
+    "n_offline_rows": 150,
+    "local_status": "pass",
+    "budget_sum_usd": "19.999999",
+    "history_reconstructed": 70,
+    "history_mismatch": 0,
+    "history_usage_pairs": 69,
+    "db_original_non_ro": 0,
+    "gate_compatible": true
+  },
+  "input_sha256": {
+    "run_summary": "8edcb1af737c0d87aa3d8543f7f6819dc81a3dca0d2184f946f4b33774f82aaa",
+    "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json": "1d55f935aac7879622848855aa8d871bccd039a8a105ae7d17b1ac42f25cb616",
+    "docs/2026-12-02/pace-eval05-r6-http-line-current-supplement-v21.json": "6af95701bc407f4aaae52718ffba19c843cc5f4f6740af262b3da56fbd1d40b0",
+    "benchmark/pace_research/eval05_preflight.py": "ca23de5ceecc691821a1f3ebc256aa224c713a7fbe88388b773c8b6ccc3b29cc",
+    "tests/test_eval05_offline_network_guard.py": "349e3d152dc4b4e946ff6b43b00214da5e1abad706a8619fcca3e2d4c9b95500"
+  },
+  "limitations": [
+    "This validates the guarded preflight process and its owned local fixture, not arbitrary future subprocesses outside that process.",
+    "Production readiness remains false.",
+    "No model, embedding or external HTTP request was made."
+  ]
+}

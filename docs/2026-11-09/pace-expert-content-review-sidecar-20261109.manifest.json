@@ -1,0 +1,38 @@
+{
+  "artifact": "pace_expert_content_review_sidecar",
+  "schema_version": "pace-expert-content-review-1",
+  "review_date": "2026-11-09T00:00:00Z",
+  "packet_dir": "benchmark/results/pace_research/diagnostics/pace-review-packet01r4-20261104-v1",
+  "package_manifest_sha256": "3a047e886a8ad72e2b61efd9ec780aa2428b862afdadc22676da962187f343d4",
+  "n_questions": 10,
+  "n_must_have": 40,
+  "n_slots": 120,
+  "arms": [
+    "P",
+    "A11",
+    "S_mmr"
+  ],
+  "verdicts": [
+    "expressed_supported",
+    "expressed_unsupported",
+    "not_expressed",
+    "wording_difference",
+    "evidence_insufficient",
+    "cannot_determine"
+  ],
+  "counts": {
+    "expressed_supported": 53,
+    "evidence_insufficient": 1,
+    "wording_difference": 22,
+    "not_expressed": 43,
+    "expressed_unsupported": 1
+  },
+  "records_path": "docs/2026-11-09/pace-expert-content-review-sidecar-20261109.jsonl",
+  "reviewer_id": "codex-independent-content-review",
+  "attestation_status": "provisional_untrusted_content_review",
+  "method": "逐题阅读答案与所列原文证据；二值内容判断之外保留未表达、表述差异、证据不足、无法判断；无分数、无关键词替代。",
+  "source_packet_unchanged": true,
+  "binary_field": "binary_judgment (true iff verdict=expressed_supported; all other categories=false)",
+  "sidecar_sha256": "94b55b66346bee4bdb659f9d9b889d9a5e2c72d901dc88a405d884f589bfeebf",
+  "sidecar_bytes": 975381
+}

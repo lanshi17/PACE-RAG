@@ -1,0 +1,69 @@
+{
+  "artifact": "pace-iteration-status-v188",
+  "date": "2026-11-26",
+  "objective": "gold-and-experiment-driven PACE iteration against ReMe",
+  "status": "active",
+  "iteration": {
+    "candidate": "pace-v32-evidence-obligation-ledger",
+    "basis": "v31 high-risk slice losses and repeated omission/adjacent-evidence mixing patterns",
+    "design": "deterministic gold-blind evidence-obligation ledger derived from question facets and selected evidence; lexical candidates are explicitly non-semantic hints",
+    "production_default_changed": false,
+    "v28_v31_frozen": true
+  },
+  "implementation": {
+    "core_ledger": "prenatal_rag/evidence/obligation_ledger.py",
+    "paired_renderer": "benchmark/pace_research/paired_framework_run.py",
+    "prompt_contract": "prenatal_rag/evidence/pace_package.py",
+    "reme_plus_opt_in": "reme_pace_adapter/pipeline.py",
+    "compatibility_import": "benchmark/pace_research/evidence_obligation_ledger.py",
+    "behavior": [
+      "splits question into deterministic answer facets",
+      "maps each facet to top lexical candidate E labels from selected context",
+      "adds boundary checks for plane, minimum-set, follow-up, counterfactual and numeric cases",
+      "requires explicit evidence-gap acknowledgement when a facet lacks direct support",
+      "never reads gold_answer, gold_sources or must_have_statements"
+    ]
+  },
+  "preflight": {
+    "artifact": "docs/2026-11-26/pace-v32-obligation-ledger-preflight.json",
+    "status": "passed_no_requests_sent",
+    "question_count": 50,
+    "potential_requests": 206,
+    "external_requests": 0,
+    "ledger_present": 50,
+    "ledger_missing": 0,
+    "max_prompt_tokens_cl100k_base": 10505,
+    "paired_run_dir": "benchmark/results/pace_research/paired_framework/20261126-v32-obligation-ledger-preflight",
+    "paired_preflight_status": "passed",
+    "paired_preflight_external_requests": 0,
+    "paired_reserved_cost_upper_bound_usd": 10.280221,
+    "all_generation_prompts_exclude_gold": true,
+    "all_contexts_within_8192_tokens": true
+  },
+  "validation": {
+    "targeted_tests": "all passed: evidence ledger, prompt versions, ReMe+ pipeline",
+    "ruff_new_files": "passed",
+    "pyright_new_files": "0 errors, 0 warnings",
+    "git_diff_check": "passed"
+  },
+  "active_diagnostics": {
+    "gpt6_luna": {
+      "run_dir": "benchmark/results/pace_research/alternate_judge/gpt6-luna-probe-20261126-r1",
+      "status": "running",
+      "request_model": "gpt-6-luna:stable",
+      "observed_response_model": "gpt-6-luna",
+      "external_requests_recorded_so_far": 11,
+      "scored_so_far": 7,
+      "contract_errors_so_far": 4,
+      "mixing_policy": "diagnostic_only; not comparable with or merged into GPT-5 formal scores"
+    },
+    "gpt5_formal": {
+      "status": "not_claimed",
+      "blocker": "relay remains unavailable/saturated; gpt-6-luna cannot substitute for GPT-5 formal gate"
+    }
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "v32 has only deterministic preflight evidence; model regeneration and formal paired judging remain outstanding"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "artifact": "reme-plus-slow-rate-two-question-summary",
+  "status": "completed_development_diagnostic_no_superiority",
+  "question_count": 2,
+  "questions": [
+    "PU-L2-025",
+    "PU-L3-024"
+  ],
+  "generation_model": "gpt-4o-mini",
+  "judge_model": "gpt-4o-mini",
+  "request_interval_seconds": 5.0,
+  "external_requests": 8,
+  "known_actual_cost_usd": 0.01237455,
+  "four_axis_mean": {
+    "mean_difference": 0.0,
+    "paired_wins": 0,
+    "paired_ties": 2,
+    "paired_losses": 0,
+    "bootstrap_ci": [
+      0.0,
+      0.0
+    ],
+    "sign_test_p": 1.0
+  },
+  "claim_support": "both arms 8/8 total must-have items expressed_supported across the two questions",
+  "limitations": [
+    "Two-question development diagnostic; no generalization or promotion claim.",
+    "gpt-4o-mini Judge differs from historical gpt-5 Judge results."
+  ],
+  "superiority_claim": false
+}

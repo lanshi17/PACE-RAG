@@ -1,0 +1,15 @@
+{
+  "artifact": "pace-current-index-code-drift",
+  "status": "recorded_local_offline",
+  "external_requests": 0,
+  "index": "docs/2026-12-02/pace-current-experiment-index-v142.json",
+  "drift": [
+    {
+      "path": "prenatal_rag/service/search.py",
+      "indexed_sha256": "7ddefd98d285e04e7f615b37fc5f2eac37ace2f10b496f9f1e2f289535750e27",
+      "current_sha256": "86837d9a621f7a2614ed98117180b14b933f2677614bade209895e00c4ef3cd3",
+      "reason": "BM25 and overlap-bridge source/text fingerprint fail-closed gates added after v142 binding"
+    }
+  ],
+  "decision": "retain historical v142 unchanged; do not promote or claim current-index audit passed until a deliberate rebind creates a new revision"
+}

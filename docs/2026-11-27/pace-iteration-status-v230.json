@@ -1,0 +1,62 @@
+{
+  "artifact": "pace-iteration-status-v230",
+  "date": "2026-11-27",
+  "goal_status": "active",
+  "model_preference": "gpt-6-luna:stable",
+  "current_retrieval": "Restored the v33-r5 default candidate reserve implementation; fixed BM25+vector RRF k=60 and candidate_limit=8 remain unchanged.",
+  "reserve_experiment": {
+    "status": "rejected_pending_model_evaluation",
+    "candidate_code_path": "prenatal_rag/service/search.py",
+    "candidate_policy": "Keep one top unseen candidate from each non-primary specialist facet, append it after the query-level RRF prefix.",
+    "evidence": {
+      "two_reserves_front_insert": "docs/2026-11-27/pace-service-facet-replay-v33-r6-reserve-fix.json; macro claim overlap 0.8652, source recall 0.94",
+      "one_per_all_queries": "docs/2026-11-27/pace-service-facet-replay-v33-r7-one-reserve.json; macro claim overlap 0.8798, source recall 0.95",
+      "one_per_specialist_front_insert": "docs/2026-11-27/pace-service-facet-replay-v33-r8-specialist-only-reserve.json; macro claim overlap 0.8819, source recall 0.94",
+      "one_per_specialist_tail_insert": "docs/2026-11-27/pace-service-facet-replay-v33-r9-tail-reserve.json; macro claim overlap 0.8797, source recall 0.94"
+    },
+    "reason": "No aggregate proxy improvement; some question contexts regressed, and a reference-only anchor was selected on PU-L3-032. The experimental code and regression test were removed; retrieval default restored pending same-model paired evaluation."
+  },
+  "candidate_depth_sweep": {
+    "path": "docs/2026-11-27/pace-service-facet-candidate-limit-sweep-v33.json",
+    "limit8": {
+      "mean_macro_claim_overlap": 0.8819,
+      "mean_gold_source_recall": 0.94
+    },
+    "limit12": {
+      "mean_macro_claim_overlap": 0.8834,
+      "mean_gold_source_recall": 0.92
+    },
+    "limit16": {
+      "mean_macro_claim_overlap": 0.8562,
+      "mean_gold_source_recall": 0.94
+    },
+    "decision": "Keep candidate_limit=8; widening the pool alone did not produce a stable gain."
+  },
+  "gpt6_luna_full50_diagnostic": {
+    "status": "running",
+    "run_dir": "benchmark/results/pace_research/alternate_judge/gpt6-luna-v33-full50-span",
+    "model": "gpt-6-luna:stable",
+    "question_count": 50,
+    "interval_seconds": 600,
+    "planned_external_requests": 188,
+    "requests_received": 5,
+    "scored_rows": 0,
+    "reused_generation_count": 12,
+    "frozen_context": "v33-r5; cases_sha256=33b409253f46890ee5d60e8c75da01b150284a11cd8e8e033142e48f54427445",
+    "scope": "exploratory only; separate from formal GPT-5 results"
+  },
+  "validation": {
+    "retrieval_rrf_service_tests": "passed",
+    "full50_preflight": "passed_no_requests; all PACE anchors aligned with v33-r5 replay; all 100 generation messages checked for gold isolation",
+    "ruff_pyright": "not installed in the project virtual environment"
+  },
+  "primary_source_flags": {
+    "PU-L1-001": "ISUOG text supports the CRL 45-84 mm NT/scan relation; gold 13+6 endpoint still needs separate primary-source support.",
+    "PU-L2-028": "Routine first-trimester Doppler gold wording needs expert/source adjudication."
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "The full 50-question same-model diagnostic is still running and has no Judge scores yet."
+  },
+  "next": "Allow the frozen low-rate run to complete; calculate valid paired differences, contract errors and model readback. Then test retrieval/prompt candidates on gpt-6-luna before considering a broader run."
+}

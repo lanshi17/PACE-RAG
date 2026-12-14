@@ -1,0 +1,56 @@
+{
+  "artifact": "pace-v20-release-candidate",
+  "status": "superseded_candidate_not_promoted",
+  "prompt_version": "pace-v20-strict-gestational-boundary",
+  "evidence_transform": "source-bound-symmetric-adjacent-page-continuation",
+  "parent_candidate": "pace-v19-dating-qualifier-priority",
+  "development_diagnostics": {
+    "question_id": "PU-L1-008",
+    "alternate_model": "gpt-5.6-sol",
+    "judge_protocol": "registered exact-quote contract; span-reference follow-up required for hard-wrapped PDF quote boundaries",
+    "generated_pace_answer": "received",
+    "reme_generation_attempt": "http_500_service_temporarily_unavailable",
+    "reused_successful_generation_count": 1,
+    "resume_run": "benchmark/results/pace_research/alternate-paired/20261123-v20-page-bridge-gpt56sol-1q-resume1",
+    "resume_status": "running",
+    "valid_scored_pairs": 0
+  },
+  "offline_gates": {
+    "source_pdf_and_anchor_hashes_pinned": true,
+    "continuation_text_hash_pinned": true,
+    "symmetric_arm_transform": true,
+    "adjacent_order_preserved": true,
+    "task_and_14_week_gate": true,
+    "targeted_tests_passed": 92,
+    "git_diff_check_passed": true
+  },
+  "formal_preflight": {
+    "status": "preflight_passed_no_requests_sent",
+    "run_dir": "benchmark/results/pace_research/paired_framework/20261123-v20-formal-preflight",
+    "question_count": 50,
+    "request_interval_seconds": 600,
+    "max_requests": 206,
+    "reserved_cost_usd_upper_bound": 13.720269,
+    "project_cost_cap_usd": 100,
+    "layout_table_split_columns": true,
+    "page_continuation_targets": [
+      "PU-L1-008"
+    ],
+    "external_requests_sent": 0
+  },
+  "formal_gate": {
+    "full_50_paired_generation_completed": false,
+    "gpt5_judge_completed": false,
+    "l4_safety_completed": false,
+    "independent_holdout": false,
+    "expert_adjudication": false,
+    "promotion_eligible": false
+  },
+  "limitations": [
+    "The page bridge is a verified development-time supplement; retrieval ranks are unchanged.",
+    "The active one-question gpt-5.6-sol diagnostic is incomplete because the relay returned HTTP 500 on ReMe generation.",
+    "No valid v20 paired score exists yet.",
+    "Full-50 formal execution remains dependent on GPT-5 route availability."
+  ],
+  "superseded_by": "pace-v21-recommendation-strength-fidelity"
+}

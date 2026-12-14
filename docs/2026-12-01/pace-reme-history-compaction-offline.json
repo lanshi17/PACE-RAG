@@ -1,0 +1,23 @@
+{
+  "artifact": "pace-reme-history-compaction-offline",
+  "status": "completed_local_offline_validation",
+  "external_requests": 0,
+  "result": "Actual ReMe 0.4.2.3 CompactContextStep created a recoverable preview using an in-process simulated decision model; adapter preserved current PACE evidence and verified host budget.",
+  "limitations": [
+    "The adapter is wired into the asynchronous run_qa_with_reme path; the synchronous run_qa and generic create_answer_workflow paths remain local-optimizer paths.",
+    "Caller owns source-reference persistence and recovery, and must provide a counter covering complete downstream model input.",
+    "The local decision model is a test double; no decision quality or answer quality conclusion follows."
+  ],
+  "validation": {
+    "local_tests_passed": 23,
+    "real_reme_offline_integration": "passed",
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "source_sha256": {
+    "reme_pace_adapter/history_compaction.py": "aafc0ef05f58d96d6390a2297e0b78baae18df7f63673c506ec368b2a83053e3",
+    "tests/test_reme_history_compaction.py": "b4fe1dfb103fbc57526573e8dcaadd67aa47d3611bc6a0e9d00ded26a06ff629",
+    "tests/integration_reme_compaction_offline.py": "ecdfbae3e9aa4bfa83785edb8c41a9e3aa930627acc4eaea477a351abdeb0117",
+    "tmp/pace-reme-baseline/reme/steps/compaction/compact_context.py": "0e2e594cbd0f3c1a03b6723a3de04c172a83fe0ae74b3d17e3e0ee2f009b7095"
+  }
+}

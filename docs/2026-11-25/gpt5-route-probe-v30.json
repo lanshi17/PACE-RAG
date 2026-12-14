@@ -1,0 +1,10 @@
+{
+  "artifact": "gpt5-route-availability-probe-v30",
+  "status": "probe_request_error",
+  "model": "gpt-5",
+  "route": "https://linxi.chat/v1",
+  "wait_seconds": 600,
+  "error_type": "RateLimitError",
+  "error": "Error code: 429 - {'error': {'message': 'Current group upstream load is saturated, please try again later (request id: 20261125080524681684716XsVx8pjL)', 'type': 'new_api_error'}}",
+  "http_status": 429
+}

@@ -1,0 +1,63 @@
+{
+  "artifact": "reme-plus-v37-q024-endpoint-retry-accounting",
+  "status": "closed_without_answer_pair",
+  "question_id": "PU-L3-024",
+  "generation_model": "gpt-4o-mini",
+  "judge_model": "gpt-5",
+  "route": "https://linxi.chat/v1",
+  "attempts": [
+    {
+      "run_dir": "tmp/reme-plus-paired-current-v37-q024",
+      "status": "aborted_on_request_error",
+      "external_requests": 1,
+      "combined_exposure": 0.46479955,
+      "generation_rows": [
+        {
+          "system": "ReMe",
+          "status": "response_received",
+          "http_status": 200,
+          "answer_status": "completed",
+          "request_id": "ea4a2528-deb1-44d9-8aa9-a047c397a789",
+          "origin": "reused_from_parent_run"
+        },
+        {
+          "system": "PACE",
+          "status": "request_error",
+          "http_status": 503,
+          "answer_status": "request_error",
+          "request_id": "20261116154409712400196dORyRbQb",
+          "origin": "current_run"
+        }
+      ]
+    },
+    {
+      "run_dir": "tmp/reme-plus-paired-current-v37-q024-r2",
+      "status": "aborted_on_request_error",
+      "external_requests": 1,
+      "combined_exposure": 0.46479955,
+      "generation_rows": [
+        {
+          "system": "ReMe",
+          "status": "response_received",
+          "http_status": 200,
+          "answer_status": "completed",
+          "request_id": "ea4a2528-deb1-44d9-8aa9-a047c397a789",
+          "origin": "reused_from_parent_run"
+        },
+        {
+          "system": "PACE",
+          "status": "request_error",
+          "http_status": 503,
+          "answer_status": "request_error",
+          "request_id": "20261116155016855746094txWgQF60",
+          "origin": "current_run"
+        }
+      ]
+    }
+  ],
+  "known_answer_judge_scores": 0,
+  "new_unknown_cost_reserve_usd": 0.007044,
+  "reason": "Both fresh PACE generation attempts received complete HTTP 503 responses before a candidate answer; ReMe generation was reused and no Judge request was sent.",
+  "retry_policy": "Each failed batch was sealed; no third attempt was sent after the same 503 condition repeated.",
+  "superiority_claim": false
+}

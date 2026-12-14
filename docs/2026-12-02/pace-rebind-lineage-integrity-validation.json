@@ -1,0 +1,23 @@
+{
+  "artifact": "pace-rebind-lineage-integrity-20261202",
+  "status": "passed_local_offline",
+  "external_requests": 0,
+  "finding": "Previous validator did not compare complete path sets, removed hashes, exact revision and rebound list against the superseded source.",
+  "checks": [
+    "source path sets equal retained plus explicitly removed paths",
+    "removed hashes match source and files remain unavailable",
+    "revision increments exactly one and supersedes revision matches",
+    "rebound list equals changed retained paths",
+    "unavailable retained hashes remain unchanged"
+  ],
+  "validation": {
+    "pytest": "13 passed",
+    "real_r5_source_validation": "verified; 2087 entries checked",
+    "ruff": "passed"
+  },
+  "source_sha256": {
+    "benchmark/pace_research/rebind_preflight_inputs.py": "06f07204cac14fb4788ec551c35c772cf6690426284d931c1f04fdd6ad510f78",
+    "tests/test_rebind_preflight_inputs.py": "e025c74450316be8e5ffc1a6dd8c9c340cb92c627d36d461a18b438ab522d442"
+  },
+  "limitation": "Historical reports describe their original code version; no production authorization is implied."
+}

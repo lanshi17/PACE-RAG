@@ -1,0 +1,142 @@
+{
+  "artifact": "pace-transventricular-probe-head-exploration",
+  "status": "completed_local_offline_exploration",
+  "external_requests": 0,
+  "question_id": "PU-L1-003",
+  "design": "Post-hoc single-case sweep: add a bonus to the first fragment in each probe-query ranking before the existing budgeted selector. The default is zero; production retrieval is unchanged.",
+  "anchor_513_ranks": {
+    "question_bm25": 11,
+    "transventricular_probe_bm25": 3,
+    "transventricular_probe_fragment_bm25_513_0": 1,
+    "followup_probe_bm25": 37
+  },
+  "variants": [
+    {
+      "probe_head_bonus": 0.0,
+      "selected_513_fragments": [],
+      "atrial_threshold_lexical_indicator": false,
+      "added_fragment_ids": [],
+      "removed_fragment_ids": [],
+      "estimated_context_tokens": 7775,
+      "claim_lexical_overlap": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "probe_head_bonus": 0.1,
+      "selected_513_fragments": [],
+      "atrial_threshold_lexical_indicator": false,
+      "added_fragment_ids": [],
+      "removed_fragment_ids": [],
+      "estimated_context_tokens": 7775,
+      "claim_lexical_overlap": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "probe_head_bonus": 0.25,
+      "selected_513_fragments": [
+        "513:0"
+      ],
+      "atrial_threshold_lexical_indicator": true,
+      "added_fragment_ids": [
+        "511:2",
+        "513:0",
+        "579:1",
+        "90:1"
+      ],
+      "removed_fragment_ids": [
+        "586:1",
+        "89:1",
+        "95:1"
+      ],
+      "estimated_context_tokens": 7841,
+      "claim_lexical_overlap": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "probe_head_bonus": 0.5,
+      "selected_513_fragments": [
+        "513:0"
+      ],
+      "atrial_threshold_lexical_indicator": true,
+      "added_fragment_ids": [
+        "511:2",
+        "513:0",
+        "579:1",
+        "90:1"
+      ],
+      "removed_fragment_ids": [
+        "586:1",
+        "89:1",
+        "95:1"
+      ],
+      "estimated_context_tokens": 7841,
+      "claim_lexical_overlap": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "probe_head_bonus": 1.0,
+      "selected_513_fragments": [
+        "513:0"
+      ],
+      "atrial_threshold_lexical_indicator": true,
+      "added_fragment_ids": [
+        "511:2",
+        "513:0",
+        "579:1",
+        "90:1"
+      ],
+      "removed_fragment_ids": [
+        "586:1",
+        "89:1",
+        "95:1"
+      ],
+      "estimated_context_tokens": 7841,
+      "claim_lexical_overlap": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "limitations": [
+    "Only one transventricular question in the current dataset matches this experimental route; this is not a held-out or preregistered evaluation.",
+    "Probe-head weights were swept after the gap was observed.",
+    "The specialized candidate expansion is BM25-only and does not replace the production mandatory BM25 plus vector RRF.",
+    "Atrial threshold and claim-overlap checks are lexical proxies, not semantic, clinical or answer-quality verification.",
+    "Selected evidence tradeoffs require review; do not promote a production policy on this result."
+  ],
+  "validation": {
+    "local_tests_passed": 7,
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "source_sha256": {
+    "benchmark/pace_research/transventricular_evidence_context.py": "123bc046f759893da6003ddcaae9cf770fe3de25e588cde57800561c1999af8d",
+    "tests/test_transventricular_evidence_context.py": "38590e04a223402dcee83c476cf873953b16037f9a51ddf8f0e71268a91f28ce",
+    "/data/yangzs/Projects/01_Platform/06_PACE_RAG/tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-expanded-fragmented-bm25-comparison-v3.json": "1e5ec976c501863859a5d1f521c4f1d7cb7a59f271dce1fc6492e76a131f9b58",
+    "/data/yangzs/Projects/01_Platform/06_PACE_RAG/benchmark/qa/dataset/unified_62_seed42.json": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+    "/data/yangzs/Projects/01_Platform/06_PACE_RAG/tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store/evidence.sqlite3": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736"
+  }
+}

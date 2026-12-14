@@ -1,0 +1,33 @@
+{
+  "artifact": "pace-iteration-status-v201",
+  "date": "2026-11-27",
+  "goal_status": "active",
+  "online_path": {
+    "preflight": "benchmark/results/pace_research/paired_framework/20261127-v32-online-facet-preflight-r2",
+    "status": "passed",
+    "external_requests": 0,
+    "mean_macro_claim_overlap": 0.8813,
+    "mean_gold_source_recall": 0.94
+  },
+  "active_gpt6_luna": {
+    "pid": 3248740,
+    "status": "alive_epoll",
+    "rows": 25,
+    "last_result_at": "2026-11-27T02:17:51+08:00",
+    "scored_rows": 16,
+    "contract_errors": 9,
+    "complete_pairs": 5,
+    "request_errors": 0,
+    "paired_mean_four_axis_delta": -0.0485,
+    "scope": "frozen v28 diagnostic only"
+  },
+  "validation": {
+    "ruff": "passed",
+    "pyright": "passed",
+    "diff_check": "passed"
+  },
+  "promotion": {
+    "status": "not_claimed",
+    "reason": "No complete formal online v32 generation/Judge/L4 safety run."
+  }
+}
