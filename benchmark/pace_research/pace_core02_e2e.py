@@ -293,7 +293,7 @@ def _candidates_from_snapshot(
         lowered = source.casefold()
         roles = {EvidenceRole.GUIDELINE} if any(
             hint in lowered for hint in ("isuog", "ispd", "smfm", "guideline", "screening")
-        ) else {EvidenceRole.OBSERVATION}
+        ) else {EvidenceRole.CASE_DATA}
         candidates.append(
             JointCandidate(
                 id=str(anchor_id),

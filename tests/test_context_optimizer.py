@@ -273,5 +273,6 @@ def _item(index: int, text: str, role: EvidenceRole) -> EvidencePackageItem:
         text_sha256="fixture-hash",
         line=f"[E{index}] {text}",
         line_tokens=30,
+        evidence_level="level_1" if role is EvidenceRole.GUIDELINE else None,
     )
 

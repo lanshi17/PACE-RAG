@@ -79,7 +79,17 @@ def item_from_dict(payload: Mapping[str, Any]) -> EvidencePackageItem:
             if payload.get("fragment_char_end") is not None
             else None
         ),
+        evidence_level=_payload_evidence_level(payload),
     )
+
+
+def _payload_evidence_level(payload: Mapping[str, Any]) -> str | None:
+    if "evidence_level" not in payload:
+        raise ValueError("evidence item is missing evidence_level")
+    value = payload["evidence_level"]
+    if value is not None and not isinstance(value, str):
+        raise ValueError("evidence_level must be a string or null")
+    return value
 
 
 @dataclass(frozen=True)

@@ -35,7 +35,13 @@ from functools import lru_cache
 from typing import Any
 
 from prenatal_rag.applicability import Applicability
-from prenatal_rag.evidence.selection import EvidenceBucket, EvidenceRole
+from prenatal_rag.evidence.selection import (
+    EvidenceBucket,
+    EvidenceLevel,
+    EvidenceRole,
+    evidence_level_for_roles,
+    evidence_level_rank,
+)
 
 __all__ = [
     "comparison_coverage_for",
@@ -58,6 +64,10 @@ __all__ = [
 ]
 
 CONFIG_VERSION = "pace-joint-selection-20261029-v2"
+_EVIDENCE_LEVEL_BONUS = {
+    EvidenceLevel.LEVEL_1: 0.5,
+    EvidenceLevel.LEVEL_2: 0.1,
+}
 
 
 # ── 文本 token ──────────────────────────────────────────────────────────────
@@ -190,6 +200,11 @@ class JointCandidate:
         if self.comparison_group is None or self.comparison_side is None:
             return None
         return (self.comparison_group, self.comparison_side)
+
+    @property
+    def evidence_level(self) -> EvidenceLevel | None:
+        """证据分级；由角色推导，不读取 gold 或外部状态。"""
+        return evidence_level_for_roles(self.roles)
 
 
 @dataclass(frozen=True)
@@ -392,6 +407,8 @@ _VERDICT_LABEL = {
 def render_candidate_line(candidate: JointCandidate, index: int) -> str:
     """完整渲染行：编号、来源、适用性、角色、版本、（比较用途）、正文。"""
     roles = ",".join(sorted(role.value for role in candidate.roles)) or "未标注"
+    level = candidate.evidence_level
+    level_part = f"; 证据级别:{level.label}" if level is not None else ""
     comparison = (
         f"; 比较:{candidate.comparison_group}/{candidate.comparison_side}"
         if candidate.comparison_key is not None
@@ -400,7 +417,7 @@ def render_candidate_line(candidate: JointCandidate, index: int) -> str:
     return (
         f"[E{index}] (来源:{candidate.source_id}; "
         f"适用性:{_VERDICT_LABEL[candidate.verdict]}; "
-        f"角色:{roles}; 版本:{candidate.version.label}{comparison}) "
+        f"角色:{roles}{level_part}; 版本:{candidate.version.label}{comparison}) "
         f"{candidate.text.strip()}"
     )
 
@@ -460,6 +477,10 @@ def objective_value(
     value += config.source_diversity_weight * len(source_counts)
     value -= config.source_penalty * sum(max(0, n - 1) for n in source_counts.values())
     value -= config.missing_role_penalty * len(config.required_roles - covered)
+    for candidate in chosen:
+        level = candidate.evidence_level
+        if level is not None:
+            value += _EVIDENCE_LEVEL_BONUS[level]
 
     if config.comparison_intent and comparison is not None:
         selected_keys = {c.comparison_key for c in chosen if c.comparison_key is not None}
@@ -653,7 +674,15 @@ def select_joint(
     by_id = {c.id: c for c in candidates}
     buckets = {c.id: candidate_bucket(c, required_roles=required_roles) for c in candidates}
     costs = {c.id: candidate_token_cost(c, count_tokens=count_tokens) for c in candidates}
-    ordered = sorted(candidates, key=lambda c: (-c.relevance, c.retrieval_rank, c.id))
+    ordered = sorted(
+        candidates,
+        key=lambda c: (
+            evidence_level_rank(c.roles),
+            -c.relevance,
+            c.retrieval_rank,
+            c.id,
+        ),
+    )
     selected: list[JointCandidate] = []
     selected_ids: set[str] = set()
     used = 0
@@ -709,7 +738,8 @@ def select_joint(
             }
         )
 
-    # 渲染顺序：直接支持 → 比较 → 未知 → 背景；同桶保持贪心选择顺序。
+    # 渲染顺序：直接支持 → 比较 → 未知 → 背景；同桶内一级证据先于二级，
+    # 同级保持贪心选择顺序。
     bucket_order = {
         EvidenceBucket.PRIMARY_SUPPORT: 0,
         EvidenceBucket.COMPARATIVE: 1,
@@ -717,7 +747,12 @@ def select_joint(
         EvidenceBucket.BACKGROUND: 3,
     }
     selected_sorted = sorted(
-        selected, key=lambda c: (bucket_order[buckets[c.id]], selected.index(c))
+        selected,
+        key=lambda c: (
+            bucket_order[buckets[c.id]],
+            evidence_level_rank(c.roles),
+            selected.index(c),
+        ),
     )
     items: list[SelectedItem] = []
     actual_used = 0

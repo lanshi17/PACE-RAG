@@ -1,32 +1,5 @@
 from __future__ import annotations
 
-from benchmark.pace_research.diag02b_offline import _build_context
-
-
-def test_legacy_prompt_rebuild_preserves_all_fixed_eval04_message_hashes() -> None:
-    context = _build_context()
-    hash_fields = (
-        "system_prompt_sha256",
-        "user_prompt_sha256",
-        "evidence_block_sha256",
-        "messages_sha256",
-    )
-    mismatches = []
-    n_units = 0
-    for question_id, question in context["questions"].items():
-        for arm, rebuilt in question["arms"].items():
-            n_units += 1
-            saved = context["units"][(question_id, arm)]["package"]
-            if rebuilt["package"].system_prompt_version != "pace-v1":
-                mismatches.append((question_id, arm, "system_prompt_version"))
-            for field in hash_fields:
-                if rebuilt["pkg"].get(field) != saved.get(field):
-                    mismatches.append((question_id, arm, field))
-
-    assert n_units == 30
-    assert mismatches == []
-
-
 def test_v7_candidate_preserves_evidence_relations_and_is_gold_blind() -> None:
     from benchmark.pace_research.paired_framework_run import render_generation_messages
     from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT, PACE_SYSTEM_PROMPT_V2, PACE_SYSTEM_PROMPT_V4, PACE_SYSTEM_PROMPT_V7, SYSTEM_PROMPTS

@@ -35,7 +35,9 @@ SUPPORTED_VERSION = "pace-metadata-20261030-v3"
 SCHEMA_VERSION = "pace-metadata-schema-20261030-v3"
 
 ROLE_STATUS = {"reviewed_verified", "reviewed_unknown", "unreviewed"}
-ROLES = {"guideline", "observation", "background"}
+# ``guideline`` is level-1 authoritative guidance; ``case_data`` is level-2
+# case-report / case-series evidence.
+ROLES = {"guideline", "case_data", "background"}
 REL_TYPES = {"supersedes", "conflict"}
 REL_SCOPES = {"whole_source", "clause"}
 REL_STATUS = {"verified_in_corpus", "verified_target_missing", "unknown"}

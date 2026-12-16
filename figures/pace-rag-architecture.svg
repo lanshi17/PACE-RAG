@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580">
+  <title>PACE-RAG System Architecture</title>
+  <desc>Editable scientific architecture diagram for the PACE-RAG default QA path with evidence hierarchy.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L0,8 L8,4 z" fill="#111111" />
+    </marker>
+  </defs>
+  <style>
+    text{font-family:Inter,"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;fill:#111111}
+    .panel{fill:#F4F4F4;stroke:#999999;stroke-width:1.5}
+    .panel-title{font-size:16px;font-weight:700}
+    .node{stroke:#111111;stroke-width:2}
+    .pink{fill:#F7DEDE}
+    .blue{fill:#CDEBF5}
+    .lavender{fill:#E8E4F4}
+    .yellow{fill:#F3F0C6}
+    .peach{fill:#FCE2C4;stroke-width:3}
+    .green{fill:#D5EED8}
+    .label{font-size:14px;font-weight:600}
+    .label-small{font-size:13px;font-weight:600}
+    .small{font-size:12px;fill:#555555}
+    .stem{stroke:#111111;stroke-width:2;fill:none}
+    .arrow{stroke:#111111;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    .icon{fill:none;stroke:#111111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+
+  <rect id="canvas" width="1200" height="580" fill="#ffffff" />
+
+  <g id="diagram" transform="translate(0,-31)">
+    <g id="panel-pace">
+      <rect x="176" y="118" width="488" height="284" rx="16" class="panel" />
+      <g transform="translate(190,126)" aria-hidden="true">
+        <path class="icon" d="M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3" />
+        <path class="icon" d="M4 6v6c0 1.657 3.582 3 8 3m8 -3.5v-5.5" />
+        <path class="icon" d="M4 12v6c0 1.657 3.582 3 8 3" />
+        <path class="icon" d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+        <path class="icon" d="M20.2 20.2l1.8 1.8" />
+      </g>
+      <text x="222" y="144" class="panel-title">PACE 知识库</text>
+    </g>
+    <g id="panel-context">
+      <rect x="706" y="118" width="240" height="284" rx="16" class="panel" />
+      <g transform="translate(720,126)" aria-hidden="true">
+        <path class="icon" d="M21 7l-18 0" />
+        <path class="icon" d="M18 10l3 -3l-3 -3" />
+        <path class="icon" d="M6 20l-3 -3l3 -3" />
+        <path class="icon" d="M3 17l18 0" />
+      </g>
+      <text x="752" y="144" class="panel-title">上下文优化与生成</text>
+    </g>
+    <g id="panel-verify">
+      <rect x="986" y="118" width="194" height="284" rx="16" class="panel" />
+      <g transform="translate(998,126)" aria-hidden="true">
+        <path class="icon" d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" />
+        <path class="icon" d="M15 19l2 2l4 -4" />
+      </g>
+      <text x="1030" y="144" class="panel-title">PACE 发布核验</text>
+    </g>
+
+    <g id="truth-store">
+      <rect x="176" y="438" width="1004" height="86" rx="16" class="panel" />
+      <g transform="translate(666,444)" aria-hidden="true">
+        <path class="icon" d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" />
+        <path class="icon" d="M4 6v6a8 3 0 0 0 16 0v-6" />
+        <path class="icon" d="M4 12v6a8 3 0 0 0 16 0v-6" />
+      </g>
+      <text x="678" y="485" text-anchor="middle" class="panel-title">证据真值层</text>
+      <text x="678" y="500" text-anchor="middle" class="small">source_id · PDF SHA-256 · 页/span 锚点 · chunk 文本</text>
+      <text x="678" y="516" text-anchor="middle" class="small">一级证据：权威指南 · 二级证据：病例数据</text>
+    </g>
+
+    <g id="node-input">
+      <rect x="20" y="267" width="146" height="80" rx="14" class="node pink" />
+      <g transform="translate(81,276)" aria-hidden="true">
+        <path class="icon" d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2" />
+        <path class="icon" d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2" />
+        <path class="icon" d="M9 12h6" />
+        <path class="icon" d="M9 16h6" />
+      </g>
+      <text x="93" y="322" text-anchor="middle" class="label-small">问题 + 孕周/检查条件</text>
+    </g>
+
+    <g id="node-bm25">
+      <rect x="192" y="245" width="76" height="58" rx="12" class="node blue" />
+      <g transform="translate(218,250)" aria-hidden="true">
+        <path class="icon" d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+        <path class="icon" d="M21 21l-6 -6" />
+      </g>
+      <text x="230" y="294" text-anchor="middle" class="label">BM25</text>
+    </g>
+    <g id="node-vector">
+      <rect x="192" y="311" width="76" height="58" rx="12" class="node blue" />
+      <g transform="translate(218,316)" aria-hidden="true">
+        <path class="icon" d="M3 4a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2" />
+        <path class="icon" d="M17 4a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2" />
+        <path class="icon" d="M17 18a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2" />
+        <path class="icon" d="M3 18a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2" />
+        <path class="icon" d="M5 7l0 10" />
+        <path class="icon" d="M19 7l0 10" />
+        <path class="icon" d="M7 5l10 0" />
+        <path class="icon" d="M7 19l10 0" />
+      </g>
+      <text x="230" y="360" text-anchor="middle" class="label">向量检索</text>
+    </g>
+    <g id="node-rrf">
+      <rect x="292" y="270" width="78" height="74" rx="13" class="node lavender" />
+      <g transform="translate(319,276)" aria-hidden="true">
+        <path class="icon" d="M3 7h5l3.5 5h9.5" />
+        <path class="icon" d="M3 17h5l3.495 -5" />
+        <path class="icon" d="M18 15l3 -3l-3 -3" />
+      </g>
+      <text x="331" y="320" text-anchor="middle" class="label">RRF 融合</text>
+    </g>
+    <g id="node-applicability">
+      <rect x="382" y="160" width="130" height="76" rx="14" class="node yellow" />
+      <g transform="translate(435,166)" aria-hidden="true">
+        <path class="icon" d="M7 20l10 0" />
+        <path class="icon" d="M6 6l6 -1l6 1" />
+        <path class="icon" d="M12 3l0 17" />
+        <path class="icon" d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+        <path class="icon" d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+      </g>
+      <text x="447" y="214" text-anchor="middle" class="label">适用性判断</text>
+    </g>
+    <g id="node-filter">
+      <rect x="382" y="262" width="130" height="90" rx="14" class="node peach" />
+      <g transform="translate(435,272)" aria-hidden="true">
+        <path class="icon" d="M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227" />
+      </g>
+      <text x="447" y="318" text-anchor="middle" class="label">条件过滤</text>
+      <text x="447" y="337" text-anchor="middle" class="small">丢弃明确不适用</text>
+    </g>
+    <g id="node-evidence">
+      <rect x="526" y="254" width="126" height="106" rx="14" class="node lavender" />
+      <g transform="translate(577,262)" aria-hidden="true">
+        <path class="icon" d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" />
+        <path class="icon" d="M12 12l8 -4.5" />
+        <path class="icon" d="M12 12l0 9" />
+        <path class="icon" d="M12 12l-8 -4.5" />
+        <path class="icon" d="M16 5.25l-8 4.5" />
+      </g>
+      <text x="589" y="304" text-anchor="middle" class="label">PACE 证据包</text>
+      <text x="589" y="323" text-anchor="middle" class="small">[E1..En] · 锚点</text>
+      <text x="589" y="340" text-anchor="middle" class="small">适用性 · 版本 · 缺口</text>
+    </g>
+
+    <g id="node-compress">
+      <rect x="716" y="269" width="120" height="76" rx="14" class="node yellow" />
+      <g transform="translate(764,278)" aria-hidden="true">
+        <path class="icon" d="M12 6l-8 4l8 4l8 -4l-8 -4" />
+        <path class="icon" d="M4 14l8 4l8 -4" />
+      </g>
+      <text x="776" y="326" text-anchor="middle" class="label">重排 / 压缩</text>
+    </g>
+    <g id="node-generator">
+      <rect x="850" y="269" width="86" height="76" rx="14" class="node blue" />
+      <g transform="translate(881,276)" aria-hidden="true">
+        <path class="icon" d="M6 6a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -4" />
+        <path class="icon" d="M12 2v2" />
+        <path class="icon" d="M9 12v9" />
+        <path class="icon" d="M15 12v9" />
+        <path class="icon" d="M5 16l4 -2" />
+        <path class="icon" d="M15 14l4 2" />
+        <path class="icon" d="M9 18h6" />
+        <path class="icon" d="M10 8v.01" />
+        <path class="icon" d="M14 8v.01" />
+      </g>
+      <text x="893" y="326" text-anchor="middle" class="label">生成模型</text>
+    </g>
+
+    <g id="node-verify">
+      <rect x="996" y="267" width="98" height="80" rx="14" class="node green" />
+      <g transform="translate(1033,275)" aria-hidden="true">
+        <path class="icon" d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+        <path class="icon" d="M9 12l2 2l4 -4" />
+      </g>
+      <text x="1045" y="331" text-anchor="middle" class="label-small">核验与发布门</text>
+    </g>
+    <g id="node-publish">
+      <rect x="1108" y="291" width="62" height="32" rx="16" class="node green" />
+      <text x="1139" y="312" text-anchor="middle" class="small">发布/拒绝</text>
+    </g>
+
+    <g id="connectors">
+      <path d="M166 307 H180" class="stem" />
+      <path d="M180 274 V340" class="stem" />
+      <path d="M180 274 H192" class="arrow" />
+      <path d="M180 340 H192" class="arrow" />
+
+      <path d="M268 274 H280" class="stem" />
+      <path d="M268 340 H280" class="stem" />
+      <path d="M280 274 V340" class="stem" />
+      <path d="M280 307 H292" class="arrow" />
+
+      <path d="M370 307 H382" class="arrow" />
+      <path d="M447 236 V262" class="arrow" />
+      <path d="M512 307 H526" class="arrow" />
+      <path d="M652 307 H716" class="arrow" />
+      <path d="M836 307 H850" class="arrow" />
+      <path d="M936 307 H996" class="arrow" />
+      <path d="M1094 307 H1108" class="arrow" />
+
+      <path d="M230 438 V402" class="arrow" />
+      <path d="M1045 438 V347" class="arrow" />
+    </g>
+  </g>
+</svg>

@@ -16,8 +16,10 @@ from prenatal_rag.evidence.obligation_ledger import build_obligation_ledger
 from prenatal_rag.evidence.selection import (
     EvidenceBucket,
     EvidenceCandidate,
+    EvidenceLevel,
     EvidenceRole,
     SelectedEvidence,
+    evidence_level_for_roles,
     select_evidence,
 )
 from prenatal_rag.evidence.supersession import SupersessionGraph
@@ -30,6 +32,7 @@ from prenatal_rag.evidence.version_citations import (
 __all__ = [
     "EvidenceBucket",
     "EvidenceCandidate",
+    "EvidenceLevel",
     "EvidenceRole",
     "ComparisonRequirement",
     "EvidenceVersion",
@@ -42,6 +45,7 @@ __all__ = [
     "VersionCitationStatus",
     "brute_force_best",
     "objective_value",
+    "evidence_level_for_roles",
     "select_evidence",
     "select_joint",
     "verify_version_citations",

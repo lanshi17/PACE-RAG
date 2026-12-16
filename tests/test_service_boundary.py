@@ -476,6 +476,7 @@ def test_kb_verify_blocks_mixed_version_comparison_until_semantic_review(tmp_pat
             text_sha256=chunk.text_sha256,
             line=f"[E{index}] {chunk.text.strip()}",
             line_tokens=6,
+            evidence_level="level_1",
         )
 
     items = (

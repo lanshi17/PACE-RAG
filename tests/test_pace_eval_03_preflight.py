@@ -38,7 +38,7 @@ def test_disputed_roles_are_text_grounded_or_unknown(store) -> None:
     roles_10, status_10 = index.role_for(
         "Early-Detection-of-Structural-Anomalies-in-a-Primary-Care-Setting-in-the-Netherlands", 10
     )
-    assert status_10 == "reviewed_verified" and roles_10 == ("observation",)
+    assert status_10 == "reviewed_verified" and roles_10 == ("case_data",)
     for source_id, anchor_id in (("ISPD-nipt-2023", 62), ("ISUOG_2018_intrapartum-ultrasound", 466)):
         roles, status = index.role_for(source_id, anchor_id)
         assert status == "reviewed_unknown" and roles == ()

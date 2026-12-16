@@ -17,6 +17,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from enum import Enum
 
@@ -29,8 +30,53 @@ class EvidenceRole(str, Enum):
 
     GUIDELINE = "guideline"  # 指南条款/建议，需原文支持
     REGULATORY = "regulatory"  # 监管机构安全或使用指导，需原文支持
-    OBSERVATION = "observation"  # 研究/测量观察证据，需对应原文、原图或区域支持
+    CASE_DATA = "case_data"  # 病例数据（病例报告/病例系列），二级证据
     BACKGROUND = "background"  # 补充背景，不需承担直接支持
+
+
+class EvidenceLevel(str, Enum):
+    """证据分级：一级为权威指南，二级为病例/观察数据。"""
+
+    LEVEL_1 = "level_1"
+    LEVEL_2 = "level_2"
+
+    @property
+    def rank(self) -> int:
+        return 1 if self is EvidenceLevel.LEVEL_1 else 2
+
+    @property
+    def label(self) -> str:
+        if self is EvidenceLevel.LEVEL_1:
+            return "一级(权威指南)"
+        return "二级(病例数据)"
+
+
+def evidence_level_for_roles(
+    roles: Iterable[EvidenceRole | str],
+) -> EvidenceLevel | None:
+    """从证据角色推导证据级别；权威指南为一级，病例数据为二级。
+
+    角色保持 ``guideline`` / ``case_data`` / ``regulatory`` / ``background``
+    的细粒度；证据级别是其对外的一级/二级视图。``background``、
+    ``regulatory`` 或未标注角色不强行归入两级。
+    """
+    names = {
+        role.value if isinstance(role, EvidenceRole) else str(role)
+        for role in roles
+    }
+    if EvidenceRole.GUIDELINE.value in names:
+        return EvidenceLevel.LEVEL_1
+    if EvidenceRole.CASE_DATA.value in names:
+        return EvidenceLevel.LEVEL_2
+    return None
+
+
+def evidence_level_rank(roles: Iterable[EvidenceRole | str]) -> int:
+    """排序键：一级 0，二级 1，未分级 2。"""
+    level = evidence_level_for_roles(roles)
+    if level is None:
+        return 2
+    return level.rank - 1
 
 
 class EvidenceBucket(str, Enum):
@@ -171,8 +217,11 @@ __all__ = [
     "Applicability",
     "EvidenceBucket",
     "EvidenceCandidate",
+    "EvidenceLevel",
     "EvidenceRole",
     "SelectedEvidence",
     "SupersessionGraph",
+    "evidence_level_for_roles",
+    "evidence_level_rank",
     "select_evidence",
 ]

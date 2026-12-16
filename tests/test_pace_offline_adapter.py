@@ -72,7 +72,7 @@ def test_role_template_adds_observation_only_when_question_requests_it() -> None
         "question": "What is the measurement standard for the lateral ventricle?",
         "question_type": "measurement_standard",
     }
-    expected = frozenset({EvidenceRole.GUIDELINE, EvidenceRole.OBSERVATION})
+    expected = frozenset({EvidenceRole.GUIDELINE, EvidenceRole.CASE_DATA})
     assert adapter.required_roles_for(explicit) == expected
     assert adapter.required_roles_for(measurement) == expected
 
@@ -110,10 +110,10 @@ def test_differential_diagnosis_requires_research_sources_without_reading_gold()
         }
     )
 
-    expected = frozenset({EvidenceRole.GUIDELINE, EvidenceRole.OBSERVATION})
+    expected = frozenset({EvidenceRole.GUIDELINE, EvidenceRole.CASE_DATA})
     assert adapter.required_roles_for(differential) == expected
-    assert adapter.source_roles("PMC-3410507") == frozenset({EvidenceRole.OBSERVATION})
-    assert adapter.source_roles("PubMed-24258515") == frozenset({EvidenceRole.OBSERVATION})
+    assert adapter.source_roles("PMC-3410507") == frozenset({EvidenceRole.CASE_DATA})
+    assert adapter.source_roles("PubMed-24258515") == frozenset({EvidenceRole.CASE_DATA})
 
 
 def test_adapter_selection_and_prompt_do_not_read_gold() -> None:
@@ -157,7 +157,7 @@ def test_adapter_prompt_contains_pace_labels_and_is_within_budget() -> None:
         vectors=vectors,
         sources=sources,
     )
-    assert record["required_roles"] == ["guideline", "observation"]
+    assert record["required_roles"] == ["case_data", "guideline"]
     assert record["selected"]
     assert record["render"]["labels_in_evidence_block"] is True
     assert record["render"]["within_budget"] is True

@@ -52,6 +52,7 @@ class _Client:
             text_sha256="fixture",
             line="[E1] CRL should be 45-84 mm.",
             line_tokens=8,
+            evidence_level="level_1",
         )
 
     def search(self, request: SearchRequest) -> SearchResponse:

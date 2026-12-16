@@ -472,6 +472,7 @@ class EvidencePackageItem:
     text_sha256: str
     line: str
     line_tokens: int
+    evidence_level: str | None
     fragment_id: str | None = None
     fragment_char_start: int | None = None
     fragment_char_end: int | None = None
@@ -504,6 +505,7 @@ class EvidencePackageItem:
             "fragment_id": self.fragment_id,
             "fragment_char_start": self.fragment_char_start,
             "fragment_char_end": self.fragment_char_end,
+            "evidence_level": self.evidence_level,
         }
 
 
@@ -598,6 +600,11 @@ def _item(selected: SelectedItem) -> EvidencePackageItem:
         fragment_char_end=(
             int(candidate.metadata["fragment_char_end"])
             if candidate.metadata.get("fragment_char_end") is not None
+            else None
+        ),
+        evidence_level=(
+            candidate.evidence_level.value
+            if candidate.evidence_level is not None
             else None
         ),
     )

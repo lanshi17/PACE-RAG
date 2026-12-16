@@ -224,31 +224,32 @@ def test_review_counterexample_objective_mismatch_prefers_diverse_source() -> No
         return objective_value(ids, candidates=by_id, config=config)
 
     assert f([]) == pytest.approx(-100.0 + 0.4 * 0)
-    assert f(["a"]) == pytest.approx(18.0)
-    assert f(["a", "b"]) == pytest.approx(19.4)
-    assert f(["a", "c"]) == pytest.approx(29.1)
-    assert result.objective == pytest.approx(29.1)
+    assert f(["a"]) == pytest.approx(18.5)
+    assert f(["a", "b"]) == pytest.approx(20.4)
+    assert f(["a", "c"]) == pytest.approx(30.1)
+    assert result.objective == pytest.approx(30.1)
 
     # 轨迹中的边际值必须等于同一目标的实际差值。
     first, second = result.trace
     assert first["marginal"] == pytest.approx(f(["a"]) - f([]))
     assert second["marginal"] == pytest.approx(f(["a", "c"]) - f(["a"]))
-    assert second["objective_after"] == pytest.approx(29.1)
+    assert second["objective_after"] == pytest.approx(30.1)
 
 
 def test_candidate_adding_two_roles_counts_twice() -> None:
     candidates = [
-        _c("both", source="S1", relevance=0.5, roles=frozenset({EvidenceRole.GUIDELINE, EvidenceRole.OBSERVATION}), rank=1),
+        _c("both", source="S1", relevance=0.5, roles=frozenset({EvidenceRole.GUIDELINE, EvidenceRole.CASE_DATA}), rank=1),
         _c("only-guideline", source="S2", relevance=0.6, roles=frozenset({EvidenceRole.GUIDELINE}), rank=2),
     ]
-    required = frozenset({EvidenceRole.GUIDELINE, EvidenceRole.OBSERVATION})
+    required = frozenset({EvidenceRole.GUIDELINE, EvidenceRole.CASE_DATA})
     config = JointSelectionConfig(k=2, token_budget=10_000, required_roles=required)
     by_id = {c.id: c for c in candidates}
     single = objective_value(["both"], candidates=by_id, config=config)
     only = objective_value(["only-guideline"], candidates=by_id, config=config)
     # both 覆盖 2 个角色（+12）；only-guideline 只覆盖 1 个（+6）且缺角色罚 100。
-    assert single == pytest.approx(0.5 + 1.0 + 12.0 + 0.4)
-    assert only == pytest.approx(0.6 + 1.0 + 6.0 + 0.4 - 100.0)
+    # 两条候选均含 guideline，一级证据奖励各 +0.5。
+    assert single == pytest.approx(0.5 + 1.0 + 12.0 + 0.4 + 0.5)
+    assert only == pytest.approx(0.6 + 1.0 + 6.0 + 0.4 - 100.0 + 0.5)
     assert single > only
     result = select_joint(candidates, k=2, token_budget=10_000, required_roles=required)
     assert result.selected_ids[0] == "both"
@@ -269,8 +270,8 @@ def test_missing_role_penalty_is_inside_registered_objective() -> None:
     by_id = {c.id: c for c in candidates}
     covered = objective_value(["guide"], candidates=by_id, config=config)
     uncovered = objective_value(["bg"], candidates=by_id, config=config)
-    # 差值 = 缺角色惩罚 100 + 角色权重 6 + 直接支持奖励 1。
-    assert covered - uncovered == pytest.approx(107.0)
+    # 差值 = 缺角色惩罚 100 + 角色权重 6 + 直接支持奖励 1 + 一级证据奖励 0.5。
+    assert covered - uncovered == pytest.approx(107.5)
     result = select_joint(
         candidates, k=1, token_budget=10_000, required_roles=required, config=config
     )
@@ -364,17 +365,17 @@ def test_brute_force_includes_empty_set_and_reports_gap() -> None:
 
 def test_two_small_pool_instances_report_gap() -> None:
     """至少两组小池实例：目标、可行性、gap 可报告（允许非零 gap）。"""
-    required = frozenset({EvidenceRole.GUIDELINE, EvidenceRole.OBSERVATION})
+    required = frozenset({EvidenceRole.GUIDELINE, EvidenceRole.CASE_DATA})
     instances = {
         "gap_zero": [
             _c("a", source="S1", relevance=0.9, roles=frozenset({EvidenceRole.GUIDELINE}), rank=1),
             _c("b", source="S1", relevance=0.8, roles=frozenset({EvidenceRole.GUIDELINE}), rank=2),
-            _c("c", source="S2", relevance=0.7, roles=frozenset({EvidenceRole.OBSERVATION}), rank=3),
+            _c("c", source="S2", relevance=0.7, roles=frozenset({EvidenceRole.CASE_DATA}), rank=3),
         ],
         "gap_forced": [
             _c("x", source="S1", relevance=1.0, roles=frozenset({EvidenceRole.GUIDELINE}), rank=1),
-            _c("y", source="S2", relevance=0.95, roles=frozenset({EvidenceRole.OBSERVATION}), rank=2),
-            _c("z", source="S3", relevance=0.9, roles=frozenset({EvidenceRole.OBSERVATION}), rank=3),
+            _c("y", source="S2", relevance=0.95, roles=frozenset({EvidenceRole.CASE_DATA}), rank=2),
+            _c("z", source="S3", relevance=0.9, roles=frozenset({EvidenceRole.CASE_DATA}), rank=3),
         ],
     }
     reports = {}
@@ -404,18 +405,18 @@ def test_nontrivial_redundancy_skips_earlier_duplicate_and_takes_later_complemen
     candidates = [
         _c("a", source="S1", relevance=0.95, roles=frozenset({EvidenceRole.GUIDELINE}), rank=1),
         _c("b", source="S1", relevance=0.90, roles=frozenset({EvidenceRole.GUIDELINE}), rank=2),
-        _c("c", source="S2", relevance=0.85, roles=frozenset({EvidenceRole.OBSERVATION}), rank=3),
+        _c("c", source="S2", relevance=0.85, roles=frozenset({EvidenceRole.CASE_DATA}), rank=3),
     ]
     similarity = lambda x, y: 0.95 if {x.id, y.id} == {"a", "b"} else 0.0  # noqa: E731
     result = select_joint(
         candidates,
         k=2,
         token_budget=10_000,
-        required_roles=frozenset({EvidenceRole.GUIDELINE, EvidenceRole.OBSERVATION}),
+        required_roles=frozenset({EvidenceRole.GUIDELINE, EvidenceRole.CASE_DATA}),
         similarity=similarity,
     )
     assert [item.candidate.id for item in result.selected] == ["a", "c"]
-    assert result.role_coverage == frozenset({EvidenceRole.GUIDELINE, EvidenceRole.OBSERVATION})
+    assert result.role_coverage == frozenset({EvidenceRole.GUIDELINE, EvidenceRole.CASE_DATA})
     assert {d.candidate.id for d in result.dropped} == {"b"}
 
 

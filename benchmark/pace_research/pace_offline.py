@@ -134,7 +134,7 @@ def source_roles(source_id: str) -> frozenset[EvidenceRole]:
     if any(h in text for h in _GUIDELINE_SOURCE_HINTS):
         roles.add(EvidenceRole.GUIDELINE)
     if any(h in text for h in _OBSERVATION_SOURCE_HINTS):
-        roles.add(EvidenceRole.OBSERVATION)
+        roles.add(EvidenceRole.CASE_DATA)
     if not roles:
         roles.add(EvidenceRole.BACKGROUND)
     return frozenset(roles)
@@ -161,7 +161,7 @@ def required_roles_for(question: Mapping[str, Any]) -> frozenset[EvidenceRole]:
     if qtype in {"cross_guideline", "measurement_standard", "differential_diagnosis"} or any(
         h in text for h in _OBSERVATION_QUESTION_HINTS
     ):
-        roles.add(EvidenceRole.OBSERVATION)
+        roles.add(EvidenceRole.CASE_DATA)
     return frozenset(roles)
 
 
@@ -206,7 +206,7 @@ def source_roles_frozen_v1(source_id: str) -> frozenset[EvidenceRole]:
     if any(h in text for h in _GUIDELINE_SOURCE_HINTS):
         roles.add(EvidenceRole.GUIDELINE)
     if any(h in text for h in _FROZEN_V1_OBSERVATION_SOURCE_HINTS):
-        roles.add(EvidenceRole.OBSERVATION)
+        roles.add(EvidenceRole.CASE_DATA)
     if not roles:
         roles.add(EvidenceRole.BACKGROUND)
     return frozenset(roles)
@@ -224,7 +224,7 @@ def required_roles_for_frozen_v1(question: Mapping[str, Any]) -> frozenset[Evide
     if qtype in _FROZEN_V1_OBSERVATION_QUESTION_TYPES or any(
         h in text for h in _OBSERVATION_QUESTION_HINTS
     ):
-        roles.add(EvidenceRole.OBSERVATION)
+        roles.add(EvidenceRole.CASE_DATA)
     if not roles:
         roles.add(EvidenceRole.GUIDELINE)
     return frozenset(roles)
@@ -568,7 +568,7 @@ def run(snapshot_dir: Path = DEFAULT_SNAPSHOT, out_dir: Path = DEFAULT_OUT) -> d
         "role_rules": {
             "version": ROLE_RULE_VERSION,
             "guideline": "question/type guideline hints or source guideline hints",
-            "observation": "question type in measurement/structural/plane/differential/genetic or study/accuracy hints",
+            "case_data": "question type in measurement/structural/plane/differential/genetic or study/accuracy hints",
             "dev_only": True,
         },
         "n_questions": len(per_question),
