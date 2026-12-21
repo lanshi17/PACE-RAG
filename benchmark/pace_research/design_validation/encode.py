@@ -23,7 +23,7 @@ from benchmark.pace_research.design_review.audit import (
 from benchmark.pace_research.design_review.sampling import fingerprint, text_key
 from benchmark.qa.label_studio_review import _private_write
 from prenatal_rag.evidence_store import EvidenceStore
-from reme_pace_adapter.facets import plan_search_facets
+from pace_runtime.facets import plan_search_facets
 
 PLAN = REPO / "docs/2026-12-21/v5/development-plan.md"
 CACHE = REPO / "tmp/pace-r2-vector-local"

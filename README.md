@@ -96,7 +96,7 @@ if isinstance(decision, CheckedAnswer):
 历史 ReMe/PACE 的服务边界与代码拆分方案见
 [`docs/2026-11-23/reme-pace-service-boundary.md`](docs/2026-11-23/reme-pace-service-boundary.md)；
 代码已按该边界迁移：PACE 核心位于 `prenatal_rag/` + `prenatal_rag/service/`，
-当前自研运行时框架的适配层位于 `pace_runtime/`；`prenatal_rag` 不再 import 运行时/benchmark/网络客户端。`reme_pace_adapter/` 仅保留 v1–v5 冻结复算所需的兼容模块。
+当前自研运行时框架的适配层位于 `pace_runtime/`；`prenatal_rag` 不再 import 运行时/benchmark/网络客户端。旧的 ReMe 适配目录已删除，不保留兼容路径。
 真实中转站配对评分抽查见 [`docs/archive/2026-11-17/reme-plus-judge-reliability-review.md`](docs/archive/2026-11-17/reme-plus-judge-reliability-review.md)：
 该轮实际完成 14 道双臂评分，逐条核对发现 Judge 的 claim verdict 与理由存在内部矛盾，
 因此 14 题分数不足证明优于 ReMe，需独立强评分器或领域专家盲审。

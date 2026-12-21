@@ -54,7 +54,7 @@ from prenatal_rag.retrieval import Bm25Index, OverlapBridge, VectorIndex
 from prenatal_rag.service import SearchRequest, search
 from prenatal_rag.service.candidates import build_joint_candidates
 from prenatal_rag.service.contracts import DEFAULT_REQUIRED_ROLES
-from reme_pace_adapter.facets import plan_search_facets
+from pace_runtime.facets import plan_search_facets
 
 META = REPO / "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata"
 CONFIG = JointSelectionConfig(k=16, token_budget=8192, required_roles=DEFAULT_REQUIRED_ROLES)

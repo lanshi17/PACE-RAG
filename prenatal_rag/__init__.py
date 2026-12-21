@@ -13,8 +13,7 @@
 
 本包刻意不依赖 benchmark.*、运行时适配层或模型/网络客户端：评测适配在
 benchmark/baseline/prenatal_rag_client/ 另行接入，自研运行时适配在
-pace_runtime/（历史 reme_pace_adapter/ 仅作 v1–v5 冻结复算兼容）。
-包本身保持可独立发布与复现。
+pace_runtime/。包本身保持可独立发布与复现。
 """
 
 from __future__ import annotations

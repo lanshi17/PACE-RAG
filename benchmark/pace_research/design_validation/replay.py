@@ -27,7 +27,7 @@ from prenatal_rag.evidence.joint_selection import candidate_token_cost, _encoder
 from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.service import SearchRequest, search
-from reme_pace_adapter.facets import decompose_question, plan_search_facets
+from pace_runtime.facets import decompose_question, plan_search_facets
 
 ARMS = ("P", "S", "D")
 CONTROLS = (

@@ -7,7 +7,7 @@ from prenatal_rag.retrieval import Bm25Index,OverlapBridge,VectorIndex
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.service import SearchRequest,search
-from reme_pace_adapter.facets import plan_search_facets
+from pace_runtime.facets import plan_search_facets
 plan=Path('docs/2026-12-02/pace-fragment-rank-pre-eval-plan.json'); p=json.loads(plan.read_text())
 for f,h in p['inputs_sha256'].items():
  if hashlib.sha256(Path(f).read_bytes()).hexdigest()!=h: raise ValueError(f'plan input changed: {f}')

@@ -45,7 +45,7 @@ def expected():
         REPO / "prenatal_rag/conditions/extract.py",
         REPO / "prenatal_rag/conditions/filter.py",
         REPO / "prenatal_rag/service/candidates.py",
-        REPO / "reme_pace_adapter/facets.py",
+        REPO / "pace_runtime/facets.py",
         REPO / "benchmark/pace_research/service_facet_replay.py",
     ]
     return {

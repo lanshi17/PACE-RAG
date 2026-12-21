@@ -53,7 +53,7 @@ from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.retrieval import Bm25Index, OverlapBridge, VectorIndex
 from prenatal_rag.service import SearchRequest, search
-from reme_pace_adapter.facets import plan_search_facets
+from pace_runtime.facets import plan_search_facets
 
 CONFIG = f.CONFIG
 SWITCHES = {

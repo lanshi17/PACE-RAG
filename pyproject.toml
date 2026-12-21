@@ -33,7 +33,7 @@ reme = [
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["prenatal_rag*", "pace_runtime*", "reme_pace_adapter*"]
+include = ["prenatal_rag*", "pace_runtime*"]
 namespaces = false
 
 [tool.pyright]

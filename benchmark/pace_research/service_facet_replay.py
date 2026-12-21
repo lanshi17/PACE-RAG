@@ -15,7 +15,7 @@ from benchmark.pace_research.rrf_context_candidate import (
     DEFAULT_VDB,
 )
 from benchmark.pace_research.gold_facet_evidence_coverage import lexical_coverage
-from reme_pace_adapter.facets import plan_search_facets
+from pace_runtime.facets import plan_search_facets
 from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.retrieval import Bm25Index, OverlapBridge, VectorIndex
@@ -96,7 +96,7 @@ def run(
     validate_facet_cache(cases, cache_preview)
     text_path = DEFAULT_VDB.parent / "kv_store_text_chunks.json"
     inputs = [cases_path, cache_path, DEFAULT_DATASET, DEFAULT_STORE / "evidence.sqlite3", DEFAULT_VDB,
-              Path(__file__), Path("reme_pace_adapter/facets.py"), Path("prenatal_rag/service/search.py"),
+              Path(__file__), Path("pace_runtime/facets.py"), Path("prenatal_rag/service/search.py"),
               Path("prenatal_rag/service/candidates.py"), Path("prenatal_rag/retrieval/pipeline.py"),
               Path("prenatal_rag/retrieval/vectors.py"), Path("prenatal_rag/retrieval/rrf.py"),
               Path("prenatal_rag/retrieval/bm25.py"), Path("prenatal_rag/retrieval/bridge.py"),

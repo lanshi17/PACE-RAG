@@ -8,7 +8,6 @@ PACE_ROOT = REPO / "prenatal_rag"
 
 STRUCTURAL_FORBIDDEN = (
     "pace_runtime",
-    "reme_pace_adapter",
     "benchmark",
 )
 NETWORK_FORBIDDEN = (

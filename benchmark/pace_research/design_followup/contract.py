@@ -38,7 +38,7 @@ from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.retrieval.bm25 import Bm25Index, tokenize
 from prenatal_rag.service import SearchRequest
 from prenatal_rag.service.candidates import build_joint_candidates
-from reme_pace_adapter.facets import decompose_question, plan_search_facets
+from pace_runtime.facets import decompose_question, plan_search_facets
 
 
 def answer_projection(request, facet_ids):

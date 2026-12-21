@@ -64,6 +64,7 @@ def test_archive_keeps_frozen_v6_distinct_and_all_links_resolve():
     ):
         assert (REPO / script).is_file(), f"missing verifier: {script}"
     assert re.fullmatch(r"[0-9a-f]{40}", manifest["design_freeze_commit"])
+    assert not (REPO / "reme_pace_adapter").exists()
     archive_readme = (ARCHIVE / "README.md").read_text(encoding="utf-8")
     assert "index_by_reference" in archive_readme and "v6 冻结记录" in archive_readme
     for document in (ARCHIVE / "README.md", REPO / "docs/archive/README.md"):
