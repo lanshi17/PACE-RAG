@@ -281,7 +281,8 @@ def test_rebuild_plan_is_network_free(monkeypatch) -> None:
     assert plan.state_text
 
 
-def test_validation_run_records_success_and_output_hashes(tmp_path: Path) -> None:
+def test_validation_run_records_success_and_output_hashes(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setenv("UV_CACHE_DIR", str(tmp_path / "uv-cache"))
     output = tmp_path / "validation-run.json"
     result = run_validation_commands(
         root=ROOT,
