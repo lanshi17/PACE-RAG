@@ -1,6 +1,12 @@
 """Materialize frozen service-facet contexts as a paired-run comparison input."""
 
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import copy
 import hashlib
@@ -15,7 +21,7 @@ SOURCE = (
     / "benchmark/results/pace_research/context_candidates/20261125-bm25-vector-rrf-top8-context-v1.json"
 )
 REPLAY = REPO / "docs/2026-11-27/pace-service-facet-replay.json"
-DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 STORE = (
     REPO
     / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store"

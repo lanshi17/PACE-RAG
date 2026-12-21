@@ -17,6 +17,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from benchmark.datasets import dataset_path  # noqa: E402
 from benchmark.config import load_environment
 from benchmark.qa import JudgeConfig, judge_answer, load_questions
 
@@ -86,7 +87,7 @@ def _generate(question: str, contexts: list[dict]) -> tuple[str, str]:
 
 def main() -> None:
     questions = {q.question_id: q for q in load_questions(
-        "benchmark/qa/dataset/sample_questions.json")}
+        dataset_path("prenatal-qa-dev50"))}
     judge_config = JudgeConfig()
 
     kag_rows = {json.loads(line)["question_id"]: json.loads(line)

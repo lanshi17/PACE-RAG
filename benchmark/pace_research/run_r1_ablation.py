@@ -23,6 +23,7 @@ from typing import Any
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "benchmark" / "baseline" / "libs" / "light_rag"))
+from benchmark.datasets import dataset_path  # noqa: E402
 
 from benchmark.baseline.prenatal_rag_client.evaluate import score_arm  # noqa: E402
 from benchmark.baseline.prenatal_rag_client.generator import a_generate  # noqa: E402
@@ -43,7 +44,7 @@ def _s_variant_recall(snapshot_dir: Path, per_question: list[dict[str, Any]]) ->
         row = json.loads(line)
         snap_by_q[row["question_id"]] = row
     seed_questions = json.loads(
-        (REPO / "benchmark" / "qa" / "dataset" / "unified_62_seed42.json").read_text(
+        (dataset_path("prenatal-qa-unified62-seed42", root=REPO)).read_text(
             encoding="utf-8"
         )
     )
@@ -112,7 +113,7 @@ async def run_r1(
     from benchmark.qa import load_questions
 
     questions = load_questions(
-        REPO / "benchmark" / "qa" / "dataset" / "unified_62_seed42.json"
+        dataset_path("prenatal-qa-unified62-seed42", root=REPO)
     )
     if limit is not None:
         questions = questions[:limit]

@@ -15,6 +15,7 @@ from benchmark.medical.evals.e3_multihop import build_gold_map, prepare_custom_m
 from benchmark.medical.evals.metrics import complete_evidence_recall, evidence_recall
 from benchmark.medical.infra import TOP_KS
 from benchmark.medical.runner.harness import RESULTS, GenerationRun, evaluate_system, is_quota_failure, load_results, save_results
+from benchmark.medical.evals.answer_coverage import coverage_metrics
 from benchmark.medical.stats import mean_ci, paired_bootstrap
 from benchmark.medical.stats.controlled import question_scores
 from benchmark.medical.systems.ours import build_ablations
@@ -84,7 +85,7 @@ def _run_e7_locked(raw_path: Path, index, datasets, ks, repeats, concurrency, *,
                     pending = []
                     for record in records:
                         prior = merged.get((variant, dataset, record.qid, k, repeat))
-                        if prior is None or not _valid_attempt(prior):
+                        if prior is None or (not _valid_attempt(prior) and not _provider_filtered(prior)):
                             pending.append(record)
                     if not pending:
                         continue
@@ -124,6 +125,12 @@ def _valid_attempt(row: dict) -> bool:
     return "error" not in (row.get("meta") or {}) and bool((row.get("answer_text") or "").strip())
 
 
+def _provider_filtered(row: dict) -> bool:
+    """Recognize recorded provider refusals even if the error JSON was truncated."""
+    error = str((row.get("meta") or {}).get("error") or "").casefold()
+    return any(marker in error for marker in ("content management policy", "content_filter", "pc_blocked"))
+
+
 def summarize_e7(
     rows: list[dict], *, question_ids: dict[str, set[str]], repeats: int = 3, output_dir: Path | None = None,
 ) -> dict:
@@ -150,10 +157,11 @@ def summarize_e7(
             if any(metric in row for row in attempts.values()):
                 scores[metric] = question_scores(valid, metric)
         cell = {
+            **coverage_metrics(valid),
             "ablation": variant, "dataset": dataset, "k": k,
             "n_questions": len(scores["accuracy"]), "n_valid_attempts": len(valid),
             "n_failed_attempts": len(attempts) - len(valid), "n_missing_attempts": expected - len(attempts),
-            "n_abstentions": sum(row["abstained"] for row in valid), "complete": len(valid) == expected,
+            "complete": len(valid) == expected,
         }
         for metric, values in scores.items():
             ci = mean_ci(list(values.values())) if values else None

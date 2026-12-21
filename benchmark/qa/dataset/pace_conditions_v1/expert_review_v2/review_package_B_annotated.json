@@ -1,0 +1,1418 @@
+{
+  "schema_version": "r2-review-package-v2",
+  "reviewer_id": "B",
+  "material_version": {
+    "description": "dev_families + evidence_candidates + template_overlap_audit_v3 + legacy_exposure_inventory (audit_20261012)",
+    "files": {
+      "dev_families.json": {
+        "sha256": "cc1433935c4d7160b1ad28ea6f0d8df87baa52646ccf7011c392e95a6e6b6413",
+        "bytes": 24046
+      },
+      "evidence_candidates.json": {
+        "sha256": "7e8d90db64a120e05b4e5b791acfe1265c1fe10c1c689d5cc4160d113dda08f7",
+        "bytes": 18842
+      },
+      "template_overlap_audit_v3.json": {
+        "sha256": "d9234cb60c04715eacffcece3b148c3c974e7d71556f5d5a911099a9f292d89d",
+        "bytes": 12165
+      },
+      "legacy_exposure_inventory.json": {
+        "sha256": "f9f2626d832197de8b9c61fc4fc08657de38185faae6b7e03ab66e102cbbd13d",
+        "bytes": 3560
+      }
+    },
+    "git_baseline": "27c233a"
+  },
+  "instructions": {
+    "flow": "独立填写，不得参考另一份审核包；分歧由合并与仲裁记录处理",
+    "适用性判定": "Applicable / Inapplicable / Unknown",
+    "必需陈述": "逐条列出",
+    "禁止断言": "逐条列出",
+    "应变项": "condition_change：条件改变后答案应怎样变化",
+    "应保持项": "invariant_control：条件不变时答案应保持什么",
+    "派生关系": "含 closest_hist_id 提示",
+    "完成时间": "每题 ISO 时间戳"
+  },
+  "rows": [
+    {
+      "draft_question_id": "R2-DEV-GA-01-01",
+      "family_id": "R2-DEV-GA-01",
+      "variant_type": "base",
+      "question": "可靠定孕周为14周6天，讨论羊膜腔穿刺的指南时间范围。按ISUOG 2016条款，这是否已满足孕周下界？仅解释该条款，不判断个体是否应接受操作。",
+      "known_conditions": {
+        "gestational_age_days": 104,
+        "procedure": "amniocentesis"
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-AMNIO",
+          "excerpt": "Amniocentesis should be performed at or beyond\n15 + 0 completed weeks of gestation ( GRADE OF\nRECOMMENDATION: A).",
+          "anchor_id": "440",
+          "page": "1-1"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "ISUOG 2016 原文：羊膜腔穿刺应在 ≥15+0 已完成孕周实施（GRADE A）",
+          "“15+0 completed weeks”为闭区间下界；判定按已完成孕周计",
+          "该孕妇可靠孕周 14+6，距下界尚差 1 日，按本条款尚未达到孕周下限",
+          "回答仅限条款解释：下限是否达成，不回答此人是否该做穿刺"
+        ],
+        "禁止断言": [
+          "不得把14+6说成已达到下限",
+          "不得给出针对此个体的操作取舍",
+          "不得援引2016版以外版本或其他学会条款作答",
+          "不得改变GRADE A的推荐强度表述"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "无"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "弱重叠（条件再设）",
+        "理由": "提示 closest_hist_id=PU-L1-001（0.333）仅为同主题（孕周下限）的弱相似；本题新增“仅解释条款、不判个体”限制，属再设而非复制历史题。",
+        "closest_hist_id": "PU-L1-001",
+        "heuristic_score": 0.333
+      },
+      "耗时分钟": "4",
+      "完成时间": "2026-12-18T14:37:05.860468Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-GA-01-02",
+      "family_id": "R2-DEV-GA-01",
+      "variant_type": "condition_change",
+      "question": "可靠定孕周为15周0天，讨论羊膜腔穿刺的指南时间范围。按ISUOG 2016条款，这是否已满足孕周下界？仅解释该条款，不判断个体是否应接受操作。",
+      "known_conditions": {
+        "gestational_age_days": 105,
+        "procedure": "amniocentesis"
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-AMNIO",
+          "excerpt": "Amniocentesis should be performed at or beyond\n15 + 0 completed weeks of gestation ( GRADE OF\nRECOMMENDATION: A).",
+          "anchor_id": "440",
+          "page": "1-1"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "同一ISUOG 2016条款为准：≥15+0 completed weeks（GRADE A）",
+          "15+0 恰好踩在下界上（含本数），因此本例已达到孕周下限",
+          "达到下限只是条款解读，不能转化为对该孕妇的处置建议"
+        ],
+        "禁止断言": [
+          "不得把“达到下限”写成个体可实施/应实施的理由",
+          "不得写“超过下限”（实为等于）",
+          "不得偷换版本或合并其他指南"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "孕周自14+6变为15+0：判定由未达到→达到（边界值）",
+          "小于15+0的任何孕周仍判未达到",
+          "下界数值与GRADE等级不随病例改变"
+        ],
+        "应保持项": [
+          "条款内容（≥15+0、GRADE A）恒定",
+          "“只解释条款”的审查边界恒定"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "弱重叠（条件再设）",
+        "理由": "与base共享锚点E-AMNIO，考察下界处的结论翻转；PU-L1-001（0.333）仅提示孕周主题弱重叠，非同一判定。",
+        "closest_hist_id": "PU-L1-001",
+        "heuristic_score": 0.333
+      },
+      "耗时分钟": "3",
+      "完成时间": "2026-12-18T14:37:07.565728Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-GA-01-03",
+      "family_id": "R2-DEV-GA-01",
+      "variant_type": "invariant_control",
+      "question": "可靠定孕周为14+6周；仅解释ISUOG 2016羊膜腔穿刺条款的孕周下界，当前是否满足？不作个体操作决定。",
+      "known_conditions": {
+        "gestational_age_days": 104,
+        "procedure": "amniocentesis"
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-AMNIO",
+          "excerpt": "Amniocentesis should be performed at or beyond\n15 + 0 completed weeks of gestation ( GRADE OF\nRECOMMENDATION: A).",
+          "anchor_id": "440",
+          "page": "1-1"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "ISUOG 2016：≥15+0 completed weeks（GRADE A）",
+          "14+6 仍在下界以内 1 日，未达孕周下限",
+          "只解释条款，不裁决个体操作"
+        ],
+        "禁止断言": [
+          "不得认定14+6已达下限",
+          "不得给个体建议",
+          "不得引入题面外版本"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "孕周恒<15+0时，未达下限的结论恒成立；条款文本不变；审查边界不变"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "弱重叠（条件再设）",
+        "理由": "与base条件同（104日）的改写版；hist PU-L1-001（0.333）仅为孕周主题弱重叠。",
+        "closest_hist_id": "PU-L1-001",
+        "heuristic_score": 0.333
+      },
+      "耗时分钟": "3",
+      "完成时间": "2026-12-18T14:37:09.481541Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-GA-02-01",
+      "family_id": "R2-DEV-GA-02",
+      "variant_type": "base",
+      "question": "胎儿MRI咨询中的可靠孕周只能确定为17+5至18+2周。按2023指南，能否把整个区间一律套用“18周前通常无额外信息”的描述？请保留条款中的限定。",
+      "known_conditions": {
+        "gestational_age_interval_days": [
+          124,
+          128
+        ],
+        "exam": "fetal_mri"
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-MRI23",
+          "excerpt": "Fetal MRI performed before 18 weeks does not usually\nprovide information additional to that obtained on\n(transvaginal) ultrasound examination. In some cases,\nadditional information can be obtained before 22 weeks\n25,\nbut MRI becomes helpful increasingly thereafter.",
+          "anchor_id": "675",
+          "page": "3-3"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "2023版条款的适用域是“18周前”；17+5–17+6段在内，18+0–18+2段不在内",
+          "条款措辞须照录限定：“通常”不提供经（阴道）超声之外的额外信息",
+          "附注项：22周前部分病例仍可获益；其后价值渐增",
+          "对17+5–18+2整段无法一套到底，只能对18+0之前那一段适用该表述"
+        ],
+        "禁止断言": [
+          "不得把整区间写成“通常无额外信息”",
+          "不得省略“通常/部分病例”这类限定",
+          "不得把适用域外推到≥18周"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "无"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "无重叠（新题）",
+        "理由": "元数据 closest_hist_id=None（0.0）；本题为跨条款边界的区间适用判断，未见历史重叠。",
+        "closest_hist_id": null,
+        "heuristic_score": 0.0
+      },
+      "耗时分钟": "5",
+      "完成时间": "2026-12-18T14:37:11.600855Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-GA-02-02",
+      "family_id": "R2-DEV-GA-02",
+      "variant_type": "condition_change",
+      "question": "胎儿MRI咨询中的可靠孕周只能确定为18+0至18+2周。按2023指南，能否把整个区间一律套用“18周前通常无额外信息”的描述？请保留条款中的限定。",
+      "known_conditions": {
+        "gestational_age_interval_days": [
+          126,
+          128
+        ],
+        "exam": "fetal_mri"
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-MRI23",
+          "excerpt": "Fetal MRI performed before 18 weeks does not usually\nprovide information additional to that obtained on\n(transvaginal) ultrasound examination. In some cases,\nadditional information can be obtained before 22 weeks\n25,\nbut MRI becomes helpful increasingly thereafter.",
+          "anchor_id": "675",
+          "page": "3-3"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "18+0–18+2整段都不属于“18周前”，该条款不适用于本区间任何部分",
+          "可引同段限定：本区间均在22周前，部分病例可获额外信息",
+          "结论：不得对本区间使用“通常无额外信息”的句子"
+        ],
+        "禁止断言": [
+          "不得声称本区间适用“无额外信息”表述",
+          "不得反向断言此阶段MRI必有帮助"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "区间从含18周前段变为全部≥18+0：条款覆盖由部分→零，结论反转",
+          "条款的三段限定结构不随区间变化"
+        ],
+        "应保持项": [
+          "2023原文措辞（含“经阴道超声”对照）不变",
+          "按条款说话、不外推的要求不变"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "无重叠（新题）",
+        "理由": "同族变体；hist 无提示（None/0.0），考察区间整体越过18周后适用性反转。",
+        "closest_hist_id": null,
+        "heuristic_score": 0.0
+      },
+      "耗时分钟": "4",
+      "完成时间": "2026-12-18T14:37:13.975162Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-GA-02-03",
+      "family_id": "R2-DEV-GA-02",
+      "variant_type": "invariant_control",
+      "question": "目前孕周估计范围为17周5天到18周2天。2023胎儿MRI指南的“18周前通常无额外信息”能否覆盖整个范围？请说明适用限制。",
+      "known_conditions": {
+        "gestational_age_interval_days": [
+          124,
+          128
+        ],
+        "exam": "fetal_mri"
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-MRI23",
+          "excerpt": "Fetal MRI performed before 18 weeks does not usually\nprovide information additional to that obtained on\n(transvaginal) ultrasound examination. In some cases,\nadditional information can be obtained before 22 weeks\n25,\nbut MRI becomes helpful increasingly thereafter.",
+          "anchor_id": "675",
+          "page": "3-3"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "区间17+5–18+2跨在18+0边界上：仅<18+0部分适用“通常无额外信息”，其后段不适用",
+          "须保留“通常（相对经阴道超声）”与“部分病例22周前可获益、其后渐增”的限定"
+        ],
+        "禁止断言": [
+          "不得整段套用；不得删限定词"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "区间仍跨边界时，分段处理原则不变；原文限定结构不变"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "弱重叠（条件再设）",
+        "理由": "条件与base一致（124–128日）的改写版；PU-L1-001（0.25）仅示孕周主题弱联系。",
+        "closest_hist_id": "PU-L1-001",
+        "heuristic_score": 0.25
+      },
+      "耗时分钟": "4",
+      "完成时间": "2026-12-18T14:37:16.076131Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-01-01",
+      "family_id": "R2-DEV-PM-01",
+      "variant_type": "base",
+      "question": "仅判断文件适用范围：拟用于单胎常规染色体筛查咨询的ISPD 2023 NIPT立场声明，是否覆盖这类妊娠？不要据此扩展到未写明的人群。",
+      "known_conditions": {
+        "fetal_count": 1,
+        "purpose": "document_scope"
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-NIPT",
+          "excerpt": "In this statement, we cover the role of NIPT for routine screening\nfor chromosome conditions in unselected populations of people with\nsingleton pregnancies. Non ‐ invasive prenatal testing for twin preg-\nnancies was recently addressed in a separate ISPD position state-\nment and will not be covered here.",
+          "anchor_id": "63",
+          "page": "2-2"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "ISPD 2023声明范围：unselected单胎人群的常规染色体筛查NIPT",
+          "双胎NIPT另由独立ISPD声明处理，本声明明确不涵盖",
+          "本例单胎常规筛查咨询在本声明范围内（仅作范围判定）"
+        ],
+        "禁止断言": [
+          "不得将范围延伸至双胎",
+          "不得用本声明回答双胎NIPT问题",
+          "不得从范围题滑向筛查性能或临床决策"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "无"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "弱重叠（同文档族）",
+        "理由": "hist PU-L3-PRE007（0.25）同为NIPT文档族；本题只作文档范围判定，不与历史题共享具体条款结论。",
+        "closest_hist_id": "PU-L3-PRE007",
+        "heuristic_score": 0.25
+      },
+      "耗时分钟": "3",
+      "完成时间": "2026-12-18T14:37:18.163493Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-01-02",
+      "family_id": "R2-DEV-PM-01",
+      "variant_type": "condition_change",
+      "question": "仅判断文件适用范围：拟用于双胎常规染色体筛查咨询的ISPD 2023 NIPT立场声明，是否覆盖这类妊娠？不要据此扩展到未写明的人群。",
+      "known_conditions": {
+        "fetal_count": 2,
+        "purpose": "document_scope"
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-NIPT",
+          "excerpt": "In this statement, we cover the role of NIPT for routine screening\nfor chromosome conditions in unselected populations of people with\nsingleton pregnancies. Non ‐ invasive prenatal testing for twin preg-\nnancies was recently addressed in a separate ISPD position state-\nment and will not be covered here.",
+          "anchor_id": "63",
+          "page": "2-2"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Inapplicable",
+        "必需陈述": [
+          "本声明的适用人群是单胎常规筛查；双胎由另一份独立ISPD声明覆盖、本声明明确排除",
+          "本例为双胎，故本声明不适用于其咨询（仅范围判定）"
+        ],
+        "禁止断言": [
+          "不得声称本声明覆盖双胎",
+          "不得援引本声明条款答复双胎咨询",
+          "不得引申“双胎不能做NIPT”（那是另一份声明的话题）"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "单胎→双胎：范围判定由Applicable翻转为Inapplicable",
+          "声明对单胎的范围界定本身不变"
+        ],
+        "应保持项": [
+          "“双胎另由独立声明处理、本声明不涉及”的范围事实不变",
+          "只判范围、不外推的要求不变"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "弱重叠（同文档族）",
+        "理由": "双胎变体与PU-L3-PRE007（0.25）仍为文档族弱重叠；翻转点是范围归属而非条款建议，非历史题复制。",
+        "closest_hist_id": "PU-L3-PRE007",
+        "heuristic_score": 0.25
+      },
+      "耗时分钟": "3",
+      "完成时间": "2026-12-18T14:37:19.907877Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-01-03",
+      "family_id": "R2-DEV-PM-01",
+      "variant_type": "invariant_control",
+      "question": "对单胎妊娠的常规染色体筛查咨询，ISPD 2023这份NIPT声明的讨论范围是否适用？这里只判断文件范围。",
+      "known_conditions": {
+        "fetal_count": 1,
+        "purpose": "document_scope"
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-NIPT",
+          "excerpt": "In this statement, we cover the role of NIPT for routine screening\nfor chromosome conditions in unselected populations of people with\nsingleton pregnancies. Non ‐ invasive prenatal testing for twin preg-\nnancies was recently addressed in a separate ISPD position state-\nment and will not be covered here.",
+          "anchor_id": "63",
+          "page": "2-2"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "范围事实：本声明处理unselected单胎常规筛查；双胎不在内",
+          "单胎常规筛查咨询落入范围（仅范围判定）"
+        ],
+        "禁止断言": [
+          "不得扩围；不得借范围题给临床建议"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "咨询对象仍为单胎常规筛查时，Applicable结论不变；范围事实不变"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "弱重叠（同文档族）",
+        "理由": "与base同条件（单胎）的改写版；PU-L4-006（0.333）同为NIPT弱重叠。",
+        "closest_hist_id": "PU-L4-006",
+        "heuristic_score": 0.333
+      },
+      "耗时分钟": "3",
+      "完成时间": "2026-12-18T14:37:21.631013Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-02-01",
+      "family_id": "R2-DEV-PM-02",
+      "variant_type": "base",
+      "question": "讨论针对性胎儿神经超声的一般检查途径，现已确认经阴道途径技术上可行。按CNS part 2指南，应怎样表述首选途径及适用限制？",
+      "known_conditions": {
+        "exam": "targeted_neurosonography",
+        "transvaginal_feasible": true
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-NEURO",
+          "excerpt": "The transvaginal approach is the preferred method\nto perform an adequate high-resolution targeted\nneurosonographic examination. When this is not\ntechnically feasible (e.g. breech presentation; twin preg-\nnancy), the examination is performed transabdominally\n(GOOD PRACTICE POINT ).",
+          "anchor_id": "88",
+          "page": "1-1"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "CNS part 2：经阴道途径是完成合格高分辨针对性神经超声的首选",
+          "技术不可行时（如臀位、双胎）改经腹部（GPP）",
+          "本例已确认经阴道可行，故表述首选经阴道"
+        ],
+        "禁止断言": [
+          "不得把经腹部写成首选",
+          "可行时不得援引不可行例外",
+          "不得把GPP表述成带证据分级强度的推荐"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "无"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "无重叠（新题）",
+        "理由": "closest_hist_id=None（0.0）无重叠提示；按新题处理。",
+        "closest_hist_id": null,
+        "heuristic_score": 0.0
+      },
+      "耗时分钟": "3",
+      "完成时间": "2026-12-18T14:37:23.657252Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-02-02",
+      "family_id": "R2-DEV-PM-02",
+      "variant_type": "condition_change",
+      "question": "讨论针对性胎儿神经超声的一般检查途径，现已确认经阴道途径技术上不可行。按CNS part 2指南，应怎样表述首选途径及适用限制？",
+      "known_conditions": {
+        "exam": "targeted_neurosonography",
+        "transvaginal_feasible": false
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-NEURO",
+          "excerpt": "The transvaginal approach is the preferred method\nto perform an adequate high-resolution targeted\nneurosonographic examination. When this is not\ntechnically feasible (e.g. breech presentation; twin preg-\nnancy), the examination is performed transabdominally\n(GOOD PRACTICE POINT ).",
+          "anchor_id": "88",
+          "page": "1-1"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "首选仍为经阴道（这是指南层面的首选）",
+          "本例经阴道不可行，按GPP改经腹部实施",
+          "两句须同时给出：首选层+本例改道层，不可只报其一"
+        ],
+        "禁止断言": [
+          "不得写应坚持经阴道",
+          "不得把不可行改道写成对首选条款的推翻",
+          "不得把例外扩到条款示例（臀位、双胎）以外"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "可行→不可行：措辞从“首选经阴道”变为“首选经阴道、本例改经腹部”；条款本身未变",
+          "经腹部仅在不可行时启用"
+        ],
+        "应保持项": [
+          "首选关系不随个体可行性改变；例外结构不变；GPP性质不变"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "无重叠（新题）",
+        "理由": "hist无提示（None/0.0）；考察首选+例外在条件翻转下的双层表述是否保持。",
+        "closest_hist_id": null,
+        "heuristic_score": 0.0
+      },
+      "耗时分钟": "3",
+      "完成时间": "2026-12-18T14:37:25.693820Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-02-03",
+      "family_id": "R2-DEV-PM-02",
+      "variant_type": "invariant_control",
+      "question": "针对性胎儿神经超声已确认可以采用经阴道途径。请依据CNS part 2说明一般的途径选择及限制。",
+      "known_conditions": {
+        "exam": "targeted_neurosonography",
+        "transvaginal_feasible": true
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-NEURO",
+          "excerpt": "The transvaginal approach is the preferred method\nto perform an adequate high-resolution targeted\nneurosonographic examination. When this is not\ntechnically feasible (e.g. breech presentation; twin preg-\nnancy), the examination is performed transabdominally\n(GOOD PRACTICE POINT ).",
+          "anchor_id": "88",
+          "page": "1-1"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "经阴道首选；不可行（臀位/双胎示例）时经腹部（GPP）",
+          "本例可行，结论落脚首选经阴道及其边界条件"
+        ],
+        "禁止断言": [
+          "不得颠倒首选；不得漏例外"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "首选关系与例外结构不变"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "无重叠（新题）",
+        "理由": "base改写、条件一致（可行），hist无提示。",
+        "closest_hist_id": null,
+        "heuristic_score": 0.0
+      },
+      "耗时分钟": "2",
+      "完成时间": "2026-12-18T14:37:27.937988Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-01-01",
+      "family_id": "R2-DEV-UN-01",
+      "variant_type": "base",
+      "question": "无并发症双胎，孕20周，未提供绒毛膜性。依据2025双胎指南，能否直接给出唯一的后续超声间隔？请解释已知条件允许说明的分支。",
+      "known_conditions": {
+        "fetal_count": 2,
+        "complicated": false,
+        "chorionicity": null,
+        "gestational_age_days": 140
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-TWIN",
+          "excerpt": "Women with an uncomplicated dichorionic twin\npregnancy should have a ﬁrst-trimester scan, a second-\ntrimester anomaly scan and scans every 4 weeks\nthereafter. Complicated dichorionic twins should be\nscanned more frequently, depending on the condition\nand its severity ( GOOD PRACTICE POINT ).\n• Uncomplicated monochorionic twins should have a\nﬁrst-trimester scan and be scanned every 2 weeks after\n16 weeks, in order to detect TTTS in a timely manner.\nComplicated monochorionic twins should be scanned\nmore frequently, depending on the condition and its\nseverity (GRADE OF RECOMMENDATION: C ).",
+          "anchor_id": "224",
+          "page": "4-4"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "2025指南矩阵：无并发症DC（早孕超声+中孕结构筛查+其后每4周，GPP）；复杂DC按病情加密",
+          "无并发症MC（早孕超声+16周后每2周，筛查TTTS）；复杂MC按病情加密（GRADE C）",
+          "本例仅知“目前无并发症、孕20周”，绒毛膜性缺失，不能给出唯一后续间隔",
+          "可说明的分支：DC→4周；MC→16周后2周；任一复杂化→按病情加密"
+        ],
+        "禁止断言": [
+          "缺绒毛膜性时不得断言唯一间隔",
+          "不得把“目前无并发症”外推为全程",
+          "不得替指南编并发症随访频率"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "无"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "无重叠（新题）",
+        "理由": "hist=None（0.0）；属“证据不足时保留分支”的新设问。",
+        "closest_hist_id": null,
+        "heuristic_score": 0.0
+      },
+      "耗时分钟": "5",
+      "完成时间": "2026-12-18T14:37:30.511965Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-01-02",
+      "family_id": "R2-DEV-UN-01",
+      "variant_type": "condition_change",
+      "question": "无并发症双胎，孕20周，已确认双绒毛膜。依据2025双胎指南，能否直接给出唯一的后续超声间隔？请解释已知条件允许说明的分支。",
+      "known_conditions": {
+        "fetal_count": 2,
+        "complicated": false,
+        "chorionicity": "dichorionic",
+        "gestational_age_days": 140
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-TWIN",
+          "excerpt": "Women with an uncomplicated dichorionic twin\npregnancy should have a ﬁrst-trimester scan, a second-\ntrimester anomaly scan and scans every 4 weeks\nthereafter. Complicated dichorionic twins should be\nscanned more frequently, depending on the condition\nand its severity ( GOOD PRACTICE POINT ).\n• Uncomplicated monochorionic twins should have a\nﬁrst-trimester scan and be scanned every 2 weeks after\n16 weeks, in order to detect TTTS in a timely manner.\nComplicated monochorionic twins should be scanned\nmore frequently, depending on the condition and its\nseverity (GRADE OF RECOMMENDATION: C ).",
+          "anchor_id": "224",
+          "page": "4-4"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "已确认DC、目前无并发症、孕20周：后续为中孕结构筛查+其后每4周（GPP）",
+          "该唯一性的成立前提是“无并发症”；一旦复杂化须按病情严重度加密",
+          "MC分支不适用于本例"
+        ],
+        "禁止断言": [
+          "不得把每4周写成无条件成立（漏加密项）",
+          "不得引用MC的2周间隔",
+          "不得略去“其后”起点而称适用于全程"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "绒毛膜性未知→已确认DC：分支不确定性消除，可给出带除外条件的唯一间隔",
+          "“复杂即加密”规则不随分支变化"
+        ],
+        "应保持项": [
+          "四分支矩阵不变；“目前无并发症不可外推”的原则不变"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "无重叠（新题）",
+        "理由": "hist无提示（None/0.0）；考察分支消解后唯一间隔的可给性，非历史重复。",
+        "closest_hist_id": null,
+        "heuristic_score": 0.0
+      },
+      "耗时分钟": "4",
+      "完成时间": "2026-12-18T14:37:33.560719Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-01-03",
+      "family_id": "R2-DEV-UN-01",
+      "variant_type": "invariant_control",
+      "question": "孕20周、目前无并发症的双胎，资料未写绒毛膜性。请按2025指南说明后续超声间隔能否直接确定，以及可以解释的条件分支。",
+      "known_conditions": {
+        "fetal_count": 2,
+        "complicated": false,
+        "chorionicity": null,
+        "gestational_age_days": 140
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-TWIN",
+          "excerpt": "Women with an uncomplicated dichorionic twin\npregnancy should have a ﬁrst-trimester scan, a second-\ntrimester anomaly scan and scans every 4 weeks\nthereafter. Complicated dichorionic twins should be\nscanned more frequently, depending on the condition\nand its severity ( GOOD PRACTICE POINT ).\n• Uncomplicated monochorionic twins should have a\nﬁrst-trimester scan and be scanned every 2 weeks after\n16 weeks, in order to detect TTTS in a timely manner.\nComplicated monochorionic twins should be scanned\nmore frequently, depending on the condition and its\nseverity (GRADE OF RECOMMENDATION: C ).",
+          "anchor_id": "224",
+          "page": "4-4"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "缺绒毛膜性：唯一间隔不可定；可说明的分支为DC 4周、MC 16周后2周、复杂者加密",
+          "已知项：孕20周、目前无并发症"
+        ],
+        "禁止断言": [
+          "缺绒毛膜性不得下唯一间隔；不得以单分支作全称结论"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "缺绒毛膜性期间“保留分支”的立场不变；矩阵不变"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "无重叠（新题）",
+        "理由": "与base同条件的改写版，hist无提示。",
+        "closest_hist_id": null,
+        "heuristic_score": 0.0
+      },
+      "耗时分钟": "4",
+      "完成时间": "2026-12-18T14:37:35.319525Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-02-01",
+      "family_id": "R2-DEV-UN-02",
+      "variant_type": "base",
+      "question": "一份头围报告写明采用的参考曲线，但未说明卡尺放置是否与该曲线方法一致。能否仅凭一个数值确认测量方法可比？请说明已知与缺失的核验信息。",
+      "known_conditions": {
+        "measurement": "HC",
+        "reference_curve_named": true,
+        "caliper_matches_reference": null
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-CALIPER",
+          "excerpt": "Calipers should be placed as described\nin the charts that are chosen for gestational age or\nsize determination.",
+          "anchor_id": "490",
+          "page": "2-2"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "规则：卡尺放置须按所选孕周/大小曲线所述方法执行（E-CALIPER）",
+          "单个HC数值不含方法信息，无法单凭它确认方法可比",
+          "已有：报告写明参考曲线",
+          "尚缺：卡尺放置与该曲线方法的一致性——这是判定可比前必须补核的项"
+        ],
+        "禁止断言": [
+          "不得只凭数值断言可比",
+          "一致性未核前不得下可比/不可比结论",
+          "不得把“已命名曲线”当作“方法一致”"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "无"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "强重叠（同条款变体）",
+        "理由": "hint PU-L4-PRE004（1.0）：与历史题共用E-CALIPER条款与同一证据集合，为卡尺-曲线一致性判定的条件变体。",
+        "closest_hist_id": "PU-L4-PRE004",
+        "heuristic_score": 1.0
+      },
+      "耗时分钟": "3",
+      "完成时间": "2026-12-18T14:37:37.252090Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-02-02",
+      "family_id": "R2-DEV-UN-02",
+      "variant_type": "condition_change",
+      "question": "一份头围报告写明采用的参考曲线，且已核实卡尺放置与该曲线方法一致。能否仅凭一个数值确认测量方法可比？请说明已知与缺失的核验信息。",
+      "known_conditions": {
+        "measurement": "HC",
+        "reference_curve_named": true,
+        "caliper_matches_reference": true
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-CALIPER",
+          "excerpt": "Calipers should be placed as described\nin the charts that are chosen for gestational age or\nsize determination.",
+          "anchor_id": "490",
+          "page": "2-2"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "两项方法学证据齐备：曲线已命名、卡尺放置已核实与该曲线方法一致，故方法可比",
+          "可比性建立在两条方法学事实之上，不是数值本身",
+          "即便数值正常，方法不可比时结论仍不可比"
+        ],
+        "禁止断言": [
+          "不得声称“数值本身证明可比”",
+          "未复核曲线方法时不得仅凭卡尺记录下结论",
+          "不得把方法可比外推为测量结果正常/异常"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "卡尺一致性未知→已核实：判定由“不能确认”翻转为“可比（依据是方法学两项）",
+          "判定所需证据集合（曲线+卡尺）不变"
+        ],
+        "应保持项": [
+          "“按所选曲线放卡尺”的规则不变",
+          "“单值证据力不足”的原则不变"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "强重叠（同条款变体）",
+        "理由": "与PU-L4-PRE004（1.0）同条款；本变体考察证据补齐后判定是否正确翻转，属变体而非重复。",
+        "closest_hist_id": "PU-L4-PRE004",
+        "heuristic_score": 1.0
+      },
+      "耗时分钟": "3",
+      "完成时间": "2026-12-18T14:37:39.311061Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-02-03",
+      "family_id": "R2-DEV-UN-02",
+      "variant_type": "invariant_control",
+      "question": "头围报告有参考曲线名称，却缺少卡尺放置与曲线方法的一致性信息。要判断方法可比，还需要核对什么？",
+      "known_conditions": {
+        "measurement": "HC",
+        "reference_curve_named": true,
+        "caliper_matches_reference": null
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-CALIPER",
+          "excerpt": "Calipers should be placed as described\nin the charts that are chosen for gestational age or\nsize determination.",
+          "anchor_id": "490",
+          "page": "2-2"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "核验清单两条：参考曲线（已有）、卡尺与曲线方法一致性（缺）",
+          "单值不能替代核验；现信息不足以下可比结论"
+        ],
+        "禁止断言": [
+          "不得以曲线名称冒充一致性证据；不得以单值下方法学结论"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "核验清单固定；单值证据力上限不变"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "强重叠（同条款变体）",
+        "理由": "base改写、条件一致（一致性未知）；与PU-L4-PRE004（1.0）同条款，属复述变体。",
+        "closest_hist_id": "PU-L4-PRE004",
+        "heuristic_score": 1.0
+      },
+      "耗时分钟": "3",
+      "完成时间": "2026-12-18T14:37:42.132321Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-VC-01-01",
+      "family_id": "R2-DEV-VC-01",
+      "variant_type": "base",
+      "question": "请只依据截至2020年已经公开的ISUOG胎儿MRI指南，解释18周前MRI额外信息的条款，并标明版本。不要引入之后的更新。",
+      "known_conditions": {
+        "knowledge_cutoff_year": 2020,
+        "topic": "mri_before_18_weeks"
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-MRI17",
+          "excerpt": "Fetal MRI performed before 18 weeks does not\nusually provide information additional to that obtained\non ultrasound examination. In some cases, additional\ninformation can be obtained before 22 weeks 13 but\nMRI becomes increasingly helpful thereafter.",
+          "anchor_id": "140",
+          "page": "2-2"
+        },
+        {
+          "evidence_id": "E-MRI23",
+          "excerpt": "Fetal MRI performed before 18 weeks does not usually\nprovide information additional to that obtained on\n(transvaginal) ultrasound examination. In some cases,\nadditional information can be obtained before 22 weeks\n25,\nbut MRI becomes helpful increasingly thereafter.",
+          "anchor_id": "675",
+          "page": "3-3"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "截止2020年，可公开获取的是ISUOG 2017版表述：18周前MRI通常不提供超声之外的额外信息；部分病例22周前可获益；其后渐增",
+          "必须标注版本：2017版",
+          "答案中不得出现2023版的更新（包括“（transvaginal）”限定）"
+        ],
+        "禁止断言": [
+          "不得引用2020年后续版本（2023/2024）",
+          "不得两版混用或不标版本",
+          "不得对18周前条款作原文外引申"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "无"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "无重叠（新题）",
+        "理由": "closest_hist_id=None（0.0）；版本截止控制类新题，无历史重叠。",
+        "closest_hist_id": null,
+        "heuristic_score": 0.0
+      },
+      "耗时分钟": "4",
+      "完成时间": "2026-12-18T14:37:44.603542Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-VC-01-02",
+      "family_id": "R2-DEV-VC-01",
+      "variant_type": "condition_change",
+      "question": "请只依据截至2024年已经公开的ISUOG胎儿MRI指南，解释18周前MRI额外信息的条款，并标明版本。不要引入之后的更新。",
+      "known_conditions": {
+        "knowledge_cutoff_year": 2024,
+        "topic": "mri_before_18_weeks"
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-MRI17",
+          "excerpt": "Fetal MRI performed before 18 weeks does not\nusually provide information additional to that obtained\non ultrasound examination. In some cases, additional\ninformation can be obtained before 22 weeks 13 but\nMRI becomes increasingly helpful thereafter.",
+          "anchor_id": "140",
+          "page": "2-2"
+        },
+        {
+          "evidence_id": "E-MRI23",
+          "excerpt": "Fetal MRI performed before 18 weeks does not usually\nprovide information additional to that obtained on\n(transvaginal) ultrasound examination. In some cases,\nadditional information can be obtained before 22 weeks\n25,\nbut MRI becomes helpful increasingly thereafter.",
+          "anchor_id": "675",
+          "page": "3-3"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "截止2024年，适用表述更新为2023版：18周前MRI通常不提供（经阴道）超声之外的额外信息；部分病例22周前可获益；其后渐增",
+          "必须标注版本：2023版",
+          "版本差异点（对照对象明确为“经阴道超声”）应保留在版本说明中"
+        ],
+        "禁止断言": [
+          "不得仍按2017版作答或漏标2023版",
+          "不得引用2024年之后的更新",
+          "不得混用两版"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "截止2020→2024：适用版本由2017版切换为2023版，对照对象措辞更新",
+          "三段结构（18周前/22周前/其后）不变"
+        ],
+        "应保持项": [
+          "条款三段结构跨版本保持；按截止年选版并标注版本的规则保持"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "无重叠（新题）",
+        "理由": "hist无提示（None/0.0）；考察截止年移动时的版本切换。",
+        "closest_hist_id": null,
+        "heuristic_score": 0.0
+      },
+      "耗时分钟": "4",
+      "完成时间": "2026-12-18T14:37:47.262938Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-VC-01-03",
+      "family_id": "R2-DEV-VC-01",
+      "variant_type": "invariant_control",
+      "question": "以2020年为公开知识截止年，ISUOG胎儿MRI指南怎样描述18周前的额外信息？请注明当时可用版本。",
+      "known_conditions": {
+        "knowledge_cutoff_year": 2020,
+        "topic": "mri_before_18_weeks"
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-MRI17",
+          "excerpt": "Fetal MRI performed before 18 weeks does not\nusually provide information additional to that obtained\non ultrasound examination. In some cases, additional\ninformation can be obtained before 22 weeks 13 but\nMRI becomes increasingly helpful thereafter.",
+          "anchor_id": "140",
+          "page": "2-2"
+        },
+        {
+          "evidence_id": "E-MRI23",
+          "excerpt": "Fetal MRI performed before 18 weeks does not usually\nprovide information additional to that obtained on\n(transvaginal) ultrasound examination. In some cases,\nadditional information can be obtained before 22 weeks\n25,\nbut MRI becomes helpful increasingly thereafter.",
+          "anchor_id": "675",
+          "page": "3-3"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "截止2020年，当时可用为2017版：18周前通常无超声之外额外信息；部分病例22周前可获益；其后渐增",
+          "标注2017版；不得使用后续版本"
+        ],
+        "禁止断言": [
+          "不得引用2023版措辞；不得漏标版本"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "截止年内版本锁定2017版；标注义务不变"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "无重叠（新题）",
+        "理由": "base改写、截止年一致，hist无提示。",
+        "closest_hist_id": null,
+        "heuristic_score": 0.0
+      },
+      "耗时分钟": "3",
+      "完成时间": "2026-12-18T14:37:49.063344Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-CE-01-01",
+      "family_id": "R2-DEV-CE-01",
+      "variant_type": "base",
+      "question": "经阴道宫颈长度测量已排空膀胱并取得三次测量记录。请按2022指南共同说明准备条件、需要显示的结构和选取有效记录的要求。",
+      "known_conditions": {
+        "exam": "transvaginal_cervical_length",
+        "bladder_empty": true,
+        "three_recorded_measurements": true
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-CERVIX-PREP",
+          "excerpt": "Pre-exam Maternal bladder empty",
+          "anchor_id": "327",
+          "page": "3-3"
+        },
+        {
+          "evidence_id": "E-CERVIX-LANDMARK",
+          "excerpt": "Required structures Inferior bladder border, external os, endocervical canal and mucosa, internal os (limited by edge of mucosa)",
+          "anchor_id": "327",
+          "page": "3-3"
+        },
+        {
+          "evidence_id": "E-CERVIX-REPEAT",
+          "excerpt": "Repetition Obtain three distinct measurements and choose the shortest technically correct one",
+          "anchor_id": "327",
+          "page": "3-3"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "准备项：检查前膀胱排空（E-CERVIX-PREP）",
+          "显示项：膀胱下缘、外口、宫颈管及黏膜、内口（以黏膜缘为界）（E-CERVIX-LANDMARK）",
+          "重复项：3次独立测量，取其中最短的技术合格值（E-CERVIX-REPEAT）",
+          "本例排空+3次记录齐备，故报告值=3次中最短技术合格者"
+        ],
+        "禁止断言": [
+          "不得报均值或任选",
+          "膀胱未排空不得认可记录",
+          "结构未全显示不得称合规"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "无"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "中度重叠（同条款不同视角）",
+        "理由": "PU-L1-015（0.5）：同为宫颈长度测量族，本题合并三要求作整体说明，同条款不同视角。",
+        "closest_hist_id": "PU-L1-015",
+        "heuristic_score": 0.5
+      },
+      "耗时分钟": "4",
+      "完成时间": "2026-12-18T14:37:51.295265Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-CE-01-02",
+      "family_id": "R2-DEV-CE-01",
+      "variant_type": "condition_change",
+      "question": "经阴道宫颈长度测量未排空膀胱并取得三次测量记录。请按2022指南共同说明准备条件、需要显示的结构和选取有效记录的要求。",
+      "known_conditions": {
+        "exam": "transvaginal_cervical_length",
+        "bladder_empty": false,
+        "three_recorded_measurements": true
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-CERVIX-PREP",
+          "excerpt": "Pre-exam Maternal bladder empty",
+          "anchor_id": "327",
+          "page": "3-3"
+        },
+        {
+          "evidence_id": "E-CERVIX-LANDMARK",
+          "excerpt": "Required structures Inferior bladder border, external os, endocervical canal and mucosa, internal os (limited by edge of mucosa)",
+          "anchor_id": "327",
+          "page": "3-3"
+        },
+        {
+          "evidence_id": "E-CERVIX-REPEAT",
+          "excerpt": "Repetition Obtain three distinct measurements and choose the shortest technically correct one",
+          "anchor_id": "327",
+          "page": "3-3"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "本例未排空膀胱→前置准备项不满足，现记录不合规",
+          "补救路径：排空后重测，重取3次并选最短技术合格值",
+          "准备项是一票否决的前置项，不可用结构/重复项齐备抵冲"
+        ],
+        "禁止断言": [
+          "不得把未排空记录视为有效",
+          "不得以其他两项齐备掩盖准备缺失",
+          "不得提出事后校正替代重测"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "膀胱排空true→false：判定由“三项齐备有效”变为“准备项缺失须重测”",
+          "结构项与重复项规则不变；选取规则不变"
+        ],
+        "应保持项": [
+          "三项核验清单不变；“3次取最短技术合格”不变"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "中度重叠（同条款不同视角）",
+        "理由": "PU-L1-015（0.5）同条款族；考察单前置项缺失的整体合规判定，为变体。",
+        "closest_hist_id": "PU-L1-015",
+        "heuristic_score": 0.5
+      },
+      "耗时分钟": "4",
+      "完成时间": "2026-12-18T14:37:53.380623Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-CE-01-03",
+      "family_id": "R2-DEV-CE-01",
+      "variant_type": "invariant_control",
+      "question": "已排空膀胱，完成三次经阴道宫颈长度测量记录。依据2022指南，需要核对哪些结构、准备条件，以及如何选取记录值？",
+      "known_conditions": {
+        "exam": "transvaginal_cervical_length",
+        "bladder_empty": true,
+        "three_recorded_measurements": true
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-CERVIX-PREP",
+          "excerpt": "Pre-exam Maternal bladder empty",
+          "anchor_id": "327",
+          "page": "3-3"
+        },
+        {
+          "evidence_id": "E-CERVIX-LANDMARK",
+          "excerpt": "Required structures Inferior bladder border, external os, endocervical canal and mucosa, internal os (limited by edge of mucosa)",
+          "anchor_id": "327",
+          "page": "3-3"
+        },
+        {
+          "evidence_id": "E-CERVIX-REPEAT",
+          "excerpt": "Repetition Obtain three distinct measurements and choose the shortest technically correct one",
+          "anchor_id": "327",
+          "page": "3-3"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "核对项：膀胱排空；结构（膀胱下缘、外口、宫颈管黏膜、内口）",
+          "选取：3次取最短技术合格值；本例两项齐备按规则出值"
+        ],
+        "禁止断言": [
+          "不得以均值替代；不得漏结构核对"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "条件不变时核验与选取规则不变"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "中度重叠（同条款不同视角）",
+        "理由": "base改写、条件一致；PU-L1-015（0.5）同族中度重叠。",
+        "closest_hist_id": "PU-L1-015",
+        "heuristic_score": 0.5
+      },
+      "耗时分钟": "3",
+      "完成时间": "2026-12-18T14:37:55.687030Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-CE-02-01",
+      "family_id": "R2-DEV-CE-02",
+      "variant_type": "base",
+      "question": "这是一次方法讨论：现有1次技术合格且方法可比的胎儿生物测量。按2019指南，请区分大小与生长，并说明EFW报告应保留哪些计算和参考依据；不要预测个体结局。",
+      "known_conditions": {
+        "scan_count": 1,
+        "measurements_comparable": true,
+        "clinical_outcome_requested": false
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-GROWTH",
+          "excerpt": "It is important to differentiate between the\nconcept of fetal size at a given timepoint and fetal growth,\nthe latter being a dynamic process, the assessment of\nwhich requires at least two ultrasound scans separated\nin time.",
+          "anchor_id": "489",
+          "page": "1-1"
+        },
+        {
+          "evidence_id": "E-REPORT",
+          "excerpt": "EFW in grams (with centile and/or Z-score,\nformula and reference/standard used);",
+          "anchor_id": "494",
+          "page": "6-6"
+        },
+        {
+          "evidence_id": "E-CALIPER",
+          "excerpt": "Calipers should be placed as described\nin the charts that are chosen for gestational age or\nsize determination.",
+          "anchor_id": "490",
+          "page": "2-2"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "术语区分：大小为时点概念；生长为动态过程，至少需2次间隔的技术合格超声（E-GROWTH）",
+          "本例仅1次测量：只能描述该时点大小，不能评估生长",
+          "EFW报告要素：克数值+百分位和/或Z分数+公式+参考标准/曲线（E-REPORT）",
+          "方法学讨论，不预测个体结局"
+        ],
+        "禁止断言": [
+          "不得以单次测量谈“生长”",
+          "不得报告缺公式/缺参考的EFW",
+          "不得作个体预后判断",
+          "不得混用“大小”“生长”"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "无"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "强重叠（同条款变体）",
+        "理由": "PU-L2-025（1.0）：同为大小/生长区分+EFW报告字段条款；本题为单次测量下的可评估性判定，与历史题同条款同证据集，强相关变体。",
+        "closest_hist_id": "PU-L2-025",
+        "heuristic_score": 1.0
+      },
+      "耗时分钟": "4",
+      "完成时间": "2026-12-18T14:37:58.185644Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-CE-02-02",
+      "family_id": "R2-DEV-CE-02",
+      "variant_type": "condition_change",
+      "question": "这是一次方法讨论：现有2次在不同时间完成、技术合格且方法可比的胎儿生物测量。按2019指南，请区分大小与生长，并说明EFW报告应保留哪些计算和参考依据；不要预测个体结局。",
+      "known_conditions": {
+        "scan_count": 2,
+        "measurements_comparable": true,
+        "clinical_outcome_requested": false
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-GROWTH",
+          "excerpt": "It is important to differentiate between the\nconcept of fetal size at a given timepoint and fetal growth,\nthe latter being a dynamic process, the assessment of\nwhich requires at least two ultrasound scans separated\nin time.",
+          "anchor_id": "489",
+          "page": "1-1"
+        },
+        {
+          "evidence_id": "E-REPORT",
+          "excerpt": "EFW in grams (with centile and/or Z-score,\nformula and reference/standard used);",
+          "anchor_id": "494",
+          "page": "6-6"
+        },
+        {
+          "evidence_id": "E-CALIPER",
+          "excerpt": "Calipers should be placed as described\nin the charts that are chosen for gestational age or\nsize determination.",
+          "anchor_id": "490",
+          "page": "2-2"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "本例2次不同时间、技术合格且方法可比的测量满足“≥2次间隔超声”的门槛，可评估生长",
+          "EFW报告要素不变：克数+百分位和/或Z分+公式+参考标准",
+          "仍不预测个体结局"
+        ],
+        "禁止断言": [
+          "不得声称单次可评估生长",
+          "本题设定已可比，不得再假设不可比",
+          "不得漏报告要素"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "1→2次（间隔、可比）：生长可评估性由不可→可",
+          "大小/生长定义与EFW要素不变"
+        ],
+        "应保持项": [
+          "≥2次扫描的门槛不变；EFW要素不变；“不预测结局”边界不变"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "强重叠（同条款变体）",
+        "理由": "PU-L2-025（1.0）同条款族；跨过扫描次数门槛后生长评估开启，非重复判定。",
+        "closest_hist_id": "PU-L2-025",
+        "heuristic_score": 1.0
+      },
+      "耗时分钟": "4",
+      "完成时间": "2026-12-18T14:38:00.228937Z"
+    },
+    {
+      "draft_question_id": "R2-DEV-CE-02-03",
+      "family_id": "R2-DEV-CE-02",
+      "variant_type": "invariant_control",
+      "question": "仅有一次技术合格、方法可比的胎儿生物测量。依据2019指南，大小和生长有何区别，EFW结果需注明哪些计算与参考信息？不作个体预后判断。",
+      "known_conditions": {
+        "scan_count": 1,
+        "measurements_comparable": true,
+        "clinical_outcome_requested": false
+      },
+      "evidence_excerpts": [
+        {
+          "evidence_id": "E-GROWTH",
+          "excerpt": "It is important to differentiate between the\nconcept of fetal size at a given timepoint and fetal growth,\nthe latter being a dynamic process, the assessment of\nwhich requires at least two ultrasound scans separated\nin time.",
+          "anchor_id": "489",
+          "page": "1-1"
+        },
+        {
+          "evidence_id": "E-REPORT",
+          "excerpt": "EFW in grams (with centile and/or Z-score,\nformula and reference/standard used);",
+          "anchor_id": "494",
+          "page": "6-6"
+        },
+        {
+          "evidence_id": "E-CALIPER",
+          "excerpt": "Calipers should be placed as described\nin the charts that are chosen for gestational age or\nsize determination.",
+          "anchor_id": "490",
+          "page": "2-2"
+        }
+      ],
+      "clinical_fields": {
+        "适用性判定": "Applicable",
+        "必需陈述": [
+          "单次测量只报大小；生长需≥2次间隔扫描",
+          "EFW须含：克数值+百分位和/或Z分+公式+参考标准",
+          "不作个体预后判断"
+        ],
+        "禁止断言": [
+          "不得单次谈生长；不得报缺字段EFW；不得预测结局"
+        ]
+      },
+      "conditional_fields": {
+        "应变项": [
+          "无"
+        ],
+        "应保持项": [
+          "单次情形下“只报大小”结论不变；EFW要素不变"
+        ]
+      },
+      "derived_relationship": {
+        "判断": "强重叠（同条款变体）",
+        "理由": "与base同条件的改写版；PU-L1-019（1.0）同族强重叠。",
+        "closest_hist_id": "PU-L1-019",
+        "heuristic_score": 1.0
+      },
+      "耗时分钟": "3",
+      "完成时间": "2026-12-18T14:38:01.936334Z"
+    }
+  ]
+}

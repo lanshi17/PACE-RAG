@@ -12,10 +12,11 @@ RRF 只消费顺序，故可与任选通道（甚至不同 token 预算、不同
 from __future__ import annotations
 
 from collections.abc import Hashable, Iterable, Sequence
+from fractions import Fraction
 
 RANKING_K = 60
 
-Score = int | float
+Score = int | float | Fraction
 
 
 def reciprocal_rank_fusion(
@@ -36,14 +37,16 @@ def reciprocal_rank_fusion(
     """
     if k <= 0:
         raise ValueError(f"RRF 常数 k 必须为正，实际 {k}")
-    scores: dict[Hashable, Score] = {}
+    scores: dict[Hashable, Fraction] = {}
     for channel in rankings:
         seen: set[Hashable] = set()
         for rank, item in enumerate(channel, start=1):
             if item in seen:
                 continue  # 同一通道内重复条目只计最高排名处一次。
             seen.add(item)
-            scores[item] = scores.get(item, 0.0) + 1.0 / (k + rank)
+            # Exact rational accumulation makes mathematically tied scores
+            # independent of channel permutation and IEEE-754 addition order.
+            scores[item] = scores.get(item, Fraction(0, 1)) + Fraction(1, k + rank)
     return sorted(scores, key=lambda item: (-scores[item], str(item)))
 
 

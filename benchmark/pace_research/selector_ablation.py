@@ -17,6 +17,7 @@ from typing import Any
 REPO = Path(__file__).resolve().parents[2]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
+from benchmark.datasets import dataset_path  # noqa: E402
 
 from benchmark.pace_research.pace_eval import DEFAULT_SNAPSHOT, build_candidates  # noqa: E402
 from benchmark.pace_research.pace_offline import required_roles_for  # noqa: E402
@@ -24,7 +25,7 @@ from benchmark.pace_research.pool_cache import load_pool_inputs_cached  # noqa: 
 from benchmark.pace_research.pool_inputs import eligible_pool, fuse_row  # noqa: E402
 from prenatal_rag.evidence.joint_selection import JointSelectionConfig, select_joint  # noqa: E402
 
-DEFAULT_DATASET = REPO / "benchmark" / "qa" / "dataset" / "unified_62_seed42.json"
+DEFAULT_DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 DEFAULT_V5_POOL = REPO / "tmp" / "pace-source-coordinate-v5c-20261113" / "pool.json"
 DEFAULT_OUT = REPO / "tmp" / "pace-selector-experiment-v5-20261113-v1.json"
 PROFILES = {

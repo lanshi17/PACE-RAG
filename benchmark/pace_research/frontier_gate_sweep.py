@@ -6,6 +6,12 @@ keeps policy selection auditable and prevents gold leakage into retrieval.
 """
 
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import argparse
 import hashlib
@@ -150,7 +156,7 @@ def run(*, cases_path: Path = DEFAULT_CASES, facet_cache_path: Path = DEFAULT_FA
         raise FileExistsError(f"refusing to overwrite {out_path}")
     frozen = _freeze(cases_path=cases_path, facet_cache_path=facet_cache_path)
     # Gold is read only after baseline and corrective contexts for all cases are frozen.
-    gold = {str(row["question_id"]): row for row in json.loads(Path("benchmark/qa/dataset/unified_62_seed42.json").read_text())}
+    gold = {str(row["question_id"]): row for row in json.loads(dataset_path("prenatal-qa-unified62-seed42").read_text())}
     with EvidenceStore(DEFAULT_STORE, read_only=True) as store:
         chunks = {int(chunk.anchor_id): chunk for chunk in store.iter_chunks()}
     policies = [_metrics(frozen, threshold, include_numeric_gap=include_gap, gold=gold, chunks=chunks) for include_gap in (False, True) for threshold in THRESHOLDS]

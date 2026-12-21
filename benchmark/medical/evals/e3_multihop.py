@@ -16,6 +16,7 @@ import json
 from collections.abc import Collection
 
 from benchmark.medical.data_ops.datasets import load_medhopqa
+from benchmark.medical.evals.answer_coverage import coverage_metrics
 from benchmark.medical.evals.metrics import complete_evidence_recall, evidence_recall
 from benchmark.medical.runner.harness import RESULTS, GenerationRun, _reusable, evaluate_system, is_quota_failure, save_results
 from benchmark.medical.stats import mean_ci, paired_bootstrap
@@ -149,6 +150,7 @@ def _summarize_e3(eval_name: str, rows: list[dict], question_ids: Collection[str
             for name, field in metrics.items()
         }
         cell = {
+            **coverage_metrics([r for items in by_question.values() for r in items]),
             "system": system, "k": k, "n_questions": len(by_question), "n_repeats": len(valid_repeats),
             "n_valid_attempts": valid, "n_failed_attempts": len(attempts) - valid,
             "n_missing_attempts": expected - len(attempts), "complete": valid == expected,
@@ -200,7 +202,7 @@ def run_e3_custom(
     return _run_e3_cells("e3_custom", bound, records, gold_map, ks, repeats, concurrency, run=run)
 
 
-def prepare_custom_multihop(index):
+def prepare_custom_multihop(index, *, embedder=None):
     """Return the augmented index, reference questions and two-hop gold IDs."""
     from benchmark.medical.data_ops.corpus import Chunk
     from benchmark.medical.data_ops.datasets import QARecord
@@ -226,8 +228,10 @@ def prepare_custom_multihop(index):
 
     # Re-point every system at the augmented corpus.
     aug_chunks = list(index.chunks) + hop_chunks
-    index_type = SharedAPIIndex if isinstance(index, SharedAPIIndex) else CorpusIndex
-    aug_index = index_type(aug_chunks, cache_tag="multihop-aug")
+    if isinstance(index, SharedAPIIndex):
+        aug_index = SharedAPIIndex(aug_chunks, cache_tag="multihop-aug", embedder=embedder)
+    else:
+        aug_index = CorpusIndex(aug_chunks, cache_tag="multihop-aug")
 
     records = [
         QARecord(

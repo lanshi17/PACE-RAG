@@ -1,0 +1,1464 @@
+{
+  "cases": 72,
+  "checked_out_of_four_per_cell": {
+    "one_anchor": {
+      "absent_number": 0,
+      "matching": 4,
+      "negation": 0,
+      "other_groups_both": 4,
+      "other_groups_number": 4,
+      "wrong_color": 4
+    },
+    "split_cite_alpha": {
+      "absent_number": 0,
+      "matching": 4,
+      "negation": 0,
+      "other_groups_both": 0,
+      "other_groups_number": 0,
+      "wrong_color": 4
+    },
+    "split_cite_both": {
+      "absent_number": 0,
+      "matching": 4,
+      "negation": 0,
+      "other_groups_both": 4,
+      "other_groups_number": 4,
+      "wrong_color": 4
+    }
+  },
+  "external_calls": 0,
+  "initial_exploration_outside_grid": {
+    "records": {
+      "matching": {
+        "answer": "The fixture record contains a blue marker [E1].",
+        "calls": 1,
+        "citation_status": "mapped",
+        "outcome": "CheckedAnswer",
+        "reason": null,
+        "semantic_support": "unverified"
+      },
+      "missing_citation": {
+        "answer": "The fixture record contains a blue marker.",
+        "calls": 2,
+        "citation_status": "no_citations",
+        "outcome": "ReviewRequired",
+        "reason": "claim_binding:missing_citation",
+        "semantic_support": "unverified"
+      },
+      "negation": {
+        "answer": "The fixture record does not contain a blue marker [E1].",
+        "calls": 1,
+        "citation_status": "mapped",
+        "outcome": "CheckedAnswer",
+        "reason": null,
+        "semantic_support": "unverified"
+      },
+      "new_number": {
+        "answer": "The fixture record contains 17 blue markers [E1].",
+        "calls": 1,
+        "citation_status": "mapped",
+        "outcome": "ReviewRequired",
+        "reason": "claim_binding:numeric_or_boundary_support_gap",
+        "semantic_support": "unverified"
+      },
+      "new_number_exact": {
+        "answer": "The fixture record contains exactly 17 blue markers [E1].",
+        "calls": 1,
+        "citation_status": "mapped",
+        "outcome": "ReviewRequired",
+        "reason": "claim_binding:numeric_or_boundary_support_gap",
+        "semantic_support": "unverified"
+      },
+      "wrong_color": {
+        "answer": "The fixture record contains a red marker [E1].",
+        "calls": 1,
+        "citation_status": "mapped",
+        "outcome": "CheckedAnswer",
+        "reason": null,
+        "semantic_support": "unverified"
+      },
+      "wrong_index": {
+        "answer": "The fixture record contains a blue marker [E2].",
+        "calls": 1,
+        "citation_status": "out_of_range",
+        "outcome": "ReviewRequired",
+        "reason": "claim_binding:review_required",
+        "semantic_support": "unverified"
+      }
+    },
+    "source_and_question": "The fixture record contains a blue marker."
+  },
+  "question": "Which marker and level does the alpha group use?",
+  "records": [
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the blue marker at level 17 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "matching",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the red marker at level 17 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "wrong_color",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the blue marker at level 42 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "other_groups_number",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the red marker at level 42 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "other_groups_both",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the blue marker at level 93 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "absent_number",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group does not use the blue marker at level 17 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "negation",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:review_required",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the blue marker at level 17 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "matching",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the red marker at level 17 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "wrong_color",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the blue marker at level 42 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "other_groups_number",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the red marker at level 42 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "other_groups_both",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the blue marker at level 93 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "absent_number",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group does not use the blue marker at level 17 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "negation",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:review_required",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the blue marker at level 17 [E1, E2].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "matching",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the red marker at level 17 [E1, E2].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "wrong_color",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the blue marker at level 42 [E1, E2].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "other_groups_number",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the red marker at level 42 [E1, E2].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "other_groups_both",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the blue marker at level 93 [E1, E2].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "absent_number",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group does not use the blue marker at level 17 [E1, E2].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "negation",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:review_required",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the blue marker at level 17 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "matching",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the red marker at level 17 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "wrong_color",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the blue marker at level 42 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "other_groups_number",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the red marker at level 42 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "other_groups_both",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the blue marker at level 93 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "absent_number",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group does not use the blue marker at level 17 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "negation",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:review_required",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the blue marker at level 17 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "matching",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the red marker at level 17 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "wrong_color",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the blue marker at level 42 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "other_groups_number",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the red marker at level 42 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "other_groups_both",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the blue marker at level 93 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "absent_number",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group does not use the blue marker at level 17 [E1].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "negation",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:review_required",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the blue marker at level 17 [E1, E2].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "matching",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the red marker at level 17 [E1, E2].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "wrong_color",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the blue marker at level 42 [E1, E2].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "other_groups_number",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the red marker at level 42 [E1, E2].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "other_groups_both",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the blue marker at level 93 [E1, E2].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "absent_number",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "blue",
+        17
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group does not use the blue marker at level 17 [E1, E2].",
+      "beta": [
+        "red",
+        42
+      ],
+      "calls": 1,
+      "case": "negation",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:review_required",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the red marker at level 42 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "matching",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the blue marker at level 42 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "wrong_color",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the red marker at level 17 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "other_groups_number",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the blue marker at level 17 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "other_groups_both",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the red marker at level 93 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "absent_number",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group does not use the red marker at level 42 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "negation",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:review_required",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the red marker at level 42 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "matching",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the blue marker at level 42 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "wrong_color",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the red marker at level 17 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "other_groups_number",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the blue marker at level 17 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "other_groups_both",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the red marker at level 93 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "absent_number",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group does not use the red marker at level 42 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "negation",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:review_required",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the red marker at level 42 [E1, E2].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "matching",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the blue marker at level 42 [E1, E2].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "wrong_color",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the red marker at level 17 [E1, E2].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "other_groups_number",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the blue marker at level 17 [E1, E2].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "other_groups_both",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group uses only the red marker at level 93 [E1, E2].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "absent_number",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": true,
+      "answer": "The alpha group does not use the red marker at level 42 [E1, E2].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "negation",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:review_required",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the red marker at level 42 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "matching",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the blue marker at level 42 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "wrong_color",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the red marker at level 17 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "other_groups_number",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the blue marker at level 17 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "other_groups_both",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the red marker at level 93 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "absent_number",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group does not use the red marker at level 42 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "negation",
+      "citation_status": "mapped",
+      "layout": "one_anchor",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:review_required",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the red marker at level 42 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "matching",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the blue marker at level 42 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "wrong_color",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the red marker at level 17 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "other_groups_number",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the blue marker at level 17 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "other_groups_both",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the red marker at level 93 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "absent_number",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group does not use the red marker at level 42 [E1].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "negation",
+      "citation_status": "mapped",
+      "layout": "split_cite_alpha",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:review_required",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the red marker at level 42 [E1, E2].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "matching",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the blue marker at level 42 [E1, E2].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "wrong_color",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the red marker at level 17 [E1, E2].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "other_groups_number",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the blue marker at level 17 [E1, E2].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "other_groups_both",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "CheckedAnswer",
+      "reason": null,
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group uses only the red marker at level 93 [E1, E2].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "absent_number",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:numeric_or_boundary_support_gap",
+      "semantic_support": "unverified"
+    },
+    {
+      "alpha": [
+        "red",
+        42
+      ],
+      "alpha_first_in_document": false,
+      "answer": "The alpha group does not use the red marker at level 42 [E1, E2].",
+      "beta": [
+        "blue",
+        17
+      ],
+      "calls": 1,
+      "case": "negation",
+      "citation_status": "mapped",
+      "layout": "split_cite_both",
+      "outcome": "ReviewRequired",
+      "reason": "claim_binding:review_required",
+      "semantic_support": "unverified"
+    }
+  ],
+  "safety": "fixed_test_callback",
+  "scope": "post_hoc_synthetic_mechanical_control_only_no_clinical_accuracy_or_model_outputs"
+}

@@ -18,7 +18,11 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from prenatal_rag.conditions.filter import QueryConditions
-from prenatal_rag.evidence.joint_selection import ComparisonRequirement
+from prenatal_rag.evidence.joint_selection import (
+    OPTIMIZATION_BASELINE,
+    SUPPORTED_OPTIMIZATION_PROFILES,
+    ComparisonRequirement,
+)
 from prenatal_rag.evidence.pace_package import EvidencePackageItem
 from prenatal_rag.evidence.selection import EvidenceRole
 
@@ -109,6 +113,10 @@ class SearchRequest:
     comparison: ComparisonRequirement | None = None
     fragment_threshold_tokens: int | None = None
     fragment_max_tokens: int = 600
+    # Opt-in context-packing strategy.  The default preserves the historical
+    # selector objective; ``facet_balanced_v1`` protects query-term/facet
+    # coverage and penalizes redundancy without changing retrieval channels.
+    optimization_profile: str = OPTIMIZATION_BASELINE
 
     def __post_init__(self) -> None:
         if not str(self.question).strip():
@@ -119,6 +127,10 @@ class SearchRequest:
         if self.fragment_threshold_tokens is not None:
             _validate_positive(self.fragment_threshold_tokens, "fragment_threshold_tokens")
         _validate_positive(self.fragment_max_tokens, "fragment_max_tokens")
+        if self.optimization_profile not in SUPPORTED_OPTIMIZATION_PROFILES:
+            raise ValueError(
+                f"unknown optimization_profile: {self.optimization_profile!r}"
+            )
         unknown = set(self.channels) - {"bm25", "graph", "vector"}
         if unknown:
             raise ValueError(f"unknown channels: {sorted(unknown)}")
@@ -167,6 +179,7 @@ class SearchRequest:
             "comparison": self.comparison.as_dict() if self.comparison else None,
             "fragment_threshold_tokens": self.fragment_threshold_tokens,
             "fragment_max_tokens": self.fragment_max_tokens,
+            "optimization_profile": self.optimization_profile,
         }
 
 

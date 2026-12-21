@@ -3,7 +3,9 @@
   "paper": "https://pubmed.ncbi.nlm.nih.gov/42594270/",
   "code": "https://github.com/RustT883/MedHopper",
   "release": "https://doi.org/10.5281/zenodo.18825836",
-  "artifact": "https://raw.githubusercontent.com/RustT883/MedHopper/master/MedHop_ablate.py",
+  "revision": "0f984c31a7caee77617b7a04cf51d4a2a68c1cd5",
+  "artifact": "https://raw.githubusercontent.com/RustT883/MedHopper/0f984c31a7caee77617b7a04cf51d4a2a68c1cd5/MedHop_ablate.py",
+  "source_blob": {"path": "MedHop_ablate.py", "git_blob_sha1": "8e9a8080d3166d98acf556ed9c5ddff5bceac933", "sha256": "626a281e364d3d07aff0dcadf5665278a3a95864325e0df1d6ff070899eb1b2e"},
   "checks": [
     {
       "control": "generator",
@@ -41,7 +43,23 @@
       "matches_published_default": true
     }
   ],
-  "uniform_controls_match": true,
+  "published_defaults_verified": true,
+  "matches_benchmark_uniform_controls": false,
   "integration_status": "upstream_incompatible_without_adaptation",
-  "not_run_in_medical_matrix": true
+  "not_run_in_medical_matrix": true,
+  "published_result_alignment": {
+    "matched_questions": {"path": "MedHopQA_Test_Dataset_matched.csv", "git_blob_sha1": "3c2e083fd732cb37e0965cf80da611152e7253a3", "sha256": "39510e20358c492469dafb0f0bff2232e606b8e8cc9d20c64df0efbd4678f057", "rows": 1000, "columns": ["QIDX", "Question"], "unique_normalized_stems": 1000},
+    "full_seed42": {"path": "ablations_test/MedHopQA_Test_Dataset_matched__full_pipeline__seed42.csv", "git_blob_sha1": "5124e7d8f016794c216d5005c23ae10d97b25f15", "sha256": "e58ad2045fd66597d129e7835492b03ab0aaa86d2c30d20d03a477bdf24f5014", "rows": 10000, "columns": ["QIDX", "Question", "Answer"], "unique_normalized_stems": 9991},
+    "matched_input_ids_with_same_output_stem": 1000,
+    "match_rule": "exact question stem after NFKC, case folding, and punctuation/whitespace normalization",
+    "local_overlap": {
+      "medqa": {"local_rows": 500, "matched_input": 0, "full_seed42_output": 0},
+      "medmcqa": {"local_rows": 500, "matched_input": 0, "full_seed42_output": 0},
+      "mmlu_med": {"local_rows": 1089, "matched_input": 0, "full_seed42_output": 0},
+      "pubmedqa": {"local_rows": 500, "matched_input": 0, "full_seed42_output": 0},
+      "bioasq": {"local_rows": 618, "matched_input": 0, "full_seed42_output": 0},
+      "qangaroo_medhop_validation": {"local_rows": 342, "matched_input": 0, "full_seed42_output": 0},
+      "custom_multihop": {"local_rows": 10, "matched_input": 0, "full_seed42_output": 0}
+    }
+  }
 }

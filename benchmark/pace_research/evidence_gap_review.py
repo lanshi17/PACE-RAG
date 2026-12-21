@@ -5,6 +5,12 @@ selector or answer generator. Citation extraction is a review aid, not an
 entailment check or an expert clinical assessment.
 """
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import argparse
 import hashlib
@@ -16,7 +22,7 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_RUN = REPO / 'benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1'
-DEFAULT_DATASET = REPO / 'benchmark/qa/dataset/unified_62_seed42.json'
+DEFAULT_DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 DEFAULT_OUT = REPO / 'benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1/evidence-gap-review.json'
 
 

@@ -1,0 +1,329 @@
+{
+  "A_last_to_B_first_seconds": 267.690774,
+  "applicability_by_reader": {
+    "A": {
+      "Applicable_rate_range_after_omitting_one_family": [
+        0.9583333333333334,
+        1.0
+      ],
+      "changed_from_base": {
+        "condition_change": 1,
+        "invariant_control": 0
+      },
+      "constant_Applicable_matches": 26,
+      "counts": {
+        "Applicable": 26,
+        "Inapplicable": 1
+      },
+      "family_with_any_non_Applicable": 1
+    },
+    "B": {
+      "Applicable_rate_range_after_omitting_one_family": [
+        0.9583333333333334,
+        1.0
+      ],
+      "changed_from_base": {
+        "condition_change": 1,
+        "invariant_control": 0
+      },
+      "constant_Applicable_matches": 26,
+      "counts": {
+        "Applicable": 26,
+        "Inapplicable": 1
+      },
+      "family_with_any_non_Applicable": 1
+    }
+  },
+  "applicability_joint": {
+    "Applicable/Applicable": 26,
+    "Inapplicable/Inapplicable": 1
+  },
+  "created_at_windows_seconds": {
+    "A": 56.584773,
+    "B": 56.075866
+  },
+  "displayed_overlap_cues": {
+    "by_reader": {
+      "A": {
+        "any_overlap": 16,
+        "displayed_historical_id_in_rationale": 16,
+        "hint_presence_matches_binary_decision": 27
+      },
+      "B": {
+        "any_overlap": 16,
+        "displayed_historical_id_in_rationale": 16,
+        "hint_presence_matches_binary_decision": 27
+      }
+    },
+    "causal_hint_effect_identified": false,
+    "families_with_at_least_one_id": 6,
+    "flagged_families": 5,
+    "questions_with_id": 16,
+    "questions_without_id": 11,
+    "unflagged_families_with_at_least_one_id": [
+      "R2-DEV-GA-02"
+    ]
+  },
+  "families": 9,
+  "hidden_capacity_inferred": false,
+  "independence_proven_by_timestamps": false,
+  "new_expert_decisions": 0,
+  "questions": 27,
+  "recovery_sha256": "198cf2ec6f03b9b4a7351dd446756ca500a55bd24550fe2e9d9d272e2191be4e",
+  "scope": "development_only_question_level_single_field_no_gold",
+  "sensitivity_if_shared_material_connects_families": {
+    "evidence_id": {
+      "component_count": 7,
+      "components": [
+        [
+          "R2-DEV-CE-01"
+        ],
+        [
+          "R2-DEV-CE-02",
+          "R2-DEV-UN-02"
+        ],
+        [
+          "R2-DEV-GA-01"
+        ],
+        [
+          "R2-DEV-GA-02",
+          "R2-DEV-VC-01"
+        ],
+        [
+          "R2-DEV-PM-01"
+        ],
+        [
+          "R2-DEV-PM-02"
+        ],
+        [
+          "R2-DEV-UN-01"
+        ]
+      ],
+      "distinct": 12,
+      "single_group_omissions": [
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-CE-01"
+          ],
+          "remaining_families": 8
+        },
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-CE-02",
+            "R2-DEV-UN-02"
+          ],
+          "remaining_families": 7
+        },
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-GA-01"
+          ],
+          "remaining_families": 8
+        },
+        {
+          "lost_task_types": [
+            "VC"
+          ],
+          "omitted_families": [
+            "R2-DEV-GA-02",
+            "R2-DEV-VC-01"
+          ],
+          "remaining_families": 7
+        },
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-PM-01"
+          ],
+          "remaining_families": 8
+        },
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-PM-02"
+          ],
+          "remaining_families": 8
+        },
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-UN-01"
+          ],
+          "remaining_families": 8
+        }
+      ]
+    },
+    "evidence_store_anchor_id": {
+      "component_count": 7,
+      "components": [
+        [
+          "R2-DEV-CE-01"
+        ],
+        [
+          "R2-DEV-CE-02",
+          "R2-DEV-UN-02"
+        ],
+        [
+          "R2-DEV-GA-01"
+        ],
+        [
+          "R2-DEV-GA-02",
+          "R2-DEV-VC-01"
+        ],
+        [
+          "R2-DEV-PM-01"
+        ],
+        [
+          "R2-DEV-PM-02"
+        ],
+        [
+          "R2-DEV-UN-01"
+        ]
+      ],
+      "distinct": 10,
+      "single_group_omissions": [
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-CE-01"
+          ],
+          "remaining_families": 8
+        },
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-CE-02",
+            "R2-DEV-UN-02"
+          ],
+          "remaining_families": 7
+        },
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-GA-01"
+          ],
+          "remaining_families": 8
+        },
+        {
+          "lost_task_types": [
+            "VC"
+          ],
+          "omitted_families": [
+            "R2-DEV-GA-02",
+            "R2-DEV-VC-01"
+          ],
+          "remaining_families": 7
+        },
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-PM-01"
+          ],
+          "remaining_families": 8
+        },
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-PM-02"
+          ],
+          "remaining_families": 8
+        },
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-UN-01"
+          ],
+          "remaining_families": 8
+        }
+      ]
+    },
+    "pdf_sha256": {
+      "component_count": 7,
+      "components": [
+        [
+          "R2-DEV-CE-01"
+        ],
+        [
+          "R2-DEV-CE-02",
+          "R2-DEV-UN-02"
+        ],
+        [
+          "R2-DEV-GA-01"
+        ],
+        [
+          "R2-DEV-GA-02",
+          "R2-DEV-VC-01"
+        ],
+        [
+          "R2-DEV-PM-01"
+        ],
+        [
+          "R2-DEV-PM-02"
+        ],
+        [
+          "R2-DEV-UN-01"
+        ]
+      ],
+      "distinct": 8,
+      "single_group_omissions": [
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-CE-01"
+          ],
+          "remaining_families": 8
+        },
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-CE-02",
+            "R2-DEV-UN-02"
+          ],
+          "remaining_families": 7
+        },
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-GA-01"
+          ],
+          "remaining_families": 8
+        },
+        {
+          "lost_task_types": [
+            "VC"
+          ],
+          "omitted_families": [
+            "R2-DEV-GA-02",
+            "R2-DEV-VC-01"
+          ],
+          "remaining_families": 7
+        },
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-PM-01"
+          ],
+          "remaining_families": 8
+        },
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-PM-02"
+          ],
+          "remaining_families": 8
+        },
+        {
+          "lost_task_types": [],
+          "omitted_families": [
+            "R2-DEV-UN-01"
+          ],
+          "remaining_families": 8
+        }
+      ]
+    }
+  },
+  "submission_times_estimate_work_duration": false
+}

@@ -1,6 +1,12 @@
 """Inventory local question files without promoting any to a holdout."""
 
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import argparse
 import hashlib
@@ -11,13 +17,13 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parents[2]
 CANDIDATES = (
-    REPO / "benchmark/qa/dataset/condition_pairs.json",
-    REPO / "benchmark/qa/dataset/sample_questions_l4_safety.json",
+    dataset_path("prenatal-qa-condition-pairs30", root=REPO),
+    dataset_path("prenatal-qa-l4-safety6", root=REPO),
     REPO / "benchmark/qa/dataset/preclinical_challenge_draft.json",
-    REPO / "benchmark/qa/dataset/sample_questions.json",
-    REPO / "benchmark/qa/dataset/unified_62_seed42.json",
+    dataset_path("prenatal-qa-dev50", root=REPO),
+    dataset_path("prenatal-qa-unified62-seed42", root=REPO),
 )
-HISTORICAL = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+HISTORICAL = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 
 
 def _sha(path: Path) -> str:

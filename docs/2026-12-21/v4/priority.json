@@ -1,0 +1,911 @@
+{
+  "cost_rule": "rendered_E99_plus_two_and_full_block_check",
+  "external_calls": 0,
+  "hidden_execution_allowed": false,
+  "old_store_digests_unchanged": true,
+  "panels": {
+    "R2_author_anchors_year_screen_only": {
+      "candidate_occurrences": 34,
+      "contrasts": {
+        "D_vs_D_no_cap": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 3,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 6,
+          "both_same_length_in_tokens": 3,
+          "different_ordered_ids": 3,
+          "different_sets": 3,
+          "same_eligibility": 27
+        },
+        "P_vs_D": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 3,
+          "both_different_canonical_prompts": 0,
+          "both_different_direct_only_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_route_sets": 0,
+          "both_different_direct_sets": 0,
+          "both_different_explicit_gaps": 0,
+          "both_different_only_indirect_facets": 0,
+          "both_different_other_sets": 3,
+          "both_different_response": 3,
+          "both_different_route_sets": 3,
+          "both_reached": 6,
+          "both_same_length_in_tokens": 3,
+          "both_same_other_set_different_order": 0,
+          "different_ordered_ids": 3,
+          "different_sets": 3,
+          "same_eligibility": 27
+        },
+        "P_vs_S": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 3,
+          "both_different_canonical_prompts": 0,
+          "both_different_direct_only_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_route_sets": 0,
+          "both_different_direct_sets": 0,
+          "both_different_explicit_gaps": 0,
+          "both_different_only_indirect_facets": 0,
+          "both_different_other_sets": 3,
+          "both_different_response": 3,
+          "both_different_route_sets": 3,
+          "both_reached": 6,
+          "both_same_length_in_tokens": 3,
+          "both_same_other_set_different_order": 0,
+          "different_ordered_ids": 3,
+          "different_sets": 3,
+          "same_eligibility": 27
+        },
+        "P_vs_without_both": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 6,
+          "both_same_length_in_tokens": 6,
+          "different_ordered_ids": 0,
+          "different_sets": 0,
+          "same_eligibility": 27
+        },
+        "P_vs_without_primary_bonus": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 6,
+          "both_same_length_in_tokens": 6,
+          "different_ordered_ids": 0,
+          "different_sets": 0,
+          "same_eligibility": 27
+        },
+        "P_vs_without_role_coverage": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 6,
+          "both_same_length_in_tokens": 6,
+          "different_ordered_ids": 0,
+          "different_sets": 0,
+          "same_eligibility": 27
+        },
+        "P_vs_without_similarity": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 3,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 6,
+          "both_same_length_in_tokens": 3,
+          "different_ordered_ids": 3,
+          "different_sets": 3,
+          "same_eligibility": 27
+        },
+        "S_vs_D": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 6,
+          "both_same_length_in_tokens": 6,
+          "different_ordered_ids": 0,
+          "different_sets": 0,
+          "same_eligibility": 27
+        },
+        "S_vs_S_no_cap": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 3,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 6,
+          "both_same_length_in_tokens": 3,
+          "different_ordered_ids": 3,
+          "different_sets": 3,
+          "same_eligibility": 27
+        },
+        "S_vs_S_reorder_only": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 6,
+          "both_same_length_in_tokens": 6,
+          "different_ordered_ids": 0,
+          "different_sets": 0,
+          "same_eligibility": 27
+        },
+        "without_role_coverage_vs_without_both": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 6,
+          "both_same_length_in_tokens": 6,
+          "different_ordered_ids": 0,
+          "different_sets": 0,
+          "same_eligibility": 27
+        }
+      },
+      "facets_on_reached_questions": {
+        "D": {
+          "all": 6,
+          "covered_with_direct": 6,
+          "covered_without_direct": 0,
+          "explicit_gap": 0
+        },
+        "P": {
+          "all": 6,
+          "covered_with_direct": 6,
+          "covered_without_direct": 0,
+          "explicit_gap": 0
+        },
+        "S": {
+          "all": 6,
+          "covered_with_direct": 6,
+          "covered_without_direct": 0,
+          "explicit_gap": 0
+        }
+      },
+      "feasible_direct_counts": {
+        "0": 21,
+        "1": 6
+      },
+      "first_calls": {
+        "D": 6,
+        "D_canonical": 6,
+        "D_direct_only": 6,
+        "D_no_cap": 6,
+        "P": 6,
+        "P_canonical": 6,
+        "P_direct_only": 6,
+        "S": 6,
+        "S_canonical": 6,
+        "S_direct_only": 6,
+        "S_no_cap": 6,
+        "S_reorder_only": 6,
+        "without_both": 6,
+        "without_primary_bonus": 6,
+        "without_role_coverage": 6,
+        "without_similarity": 6
+      },
+      "questions": 27,
+      "records_sha256": "81023207ea8a8a5b0a1715e839a8984922776b371611391593fa53b32a5c0089"
+    },
+    "development50": {
+      "answer_contract": {
+        "expansion_occurrences": 64,
+        "questions_with_expansion": 45,
+        "questions_with_new_digit_strings": 11,
+        "reached": {
+          "D": {
+            "changed_first_prompt": 20,
+            "different_projected_prompts_vs_P_on_joint": 22,
+            "expanded_facets_without_direct": 10,
+            "expansion_occurrences": 32,
+            "questions_with_new_digit_strings": 3
+          },
+          "P": {
+            "changed_first_prompt": 20,
+            "different_projected_prompts_vs_P_on_joint": 0,
+            "expanded_facets_without_direct": 10,
+            "expansion_occurrences": 32,
+            "questions_with_new_digit_strings": 3
+          },
+          "S": {
+            "changed_first_prompt": 10,
+            "different_projected_prompts_vs_P_on_joint": 12,
+            "expanded_facets_without_direct": 3,
+            "expansion_occurrences": 16,
+            "questions_with_new_digit_strings": 1
+          }
+        }
+      },
+      "candidate_occurrences": 461,
+      "contrasts": {
+        "D_vs_D_no_cap": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 19,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 22,
+          "both_same_length_in_tokens": 3,
+          "different_ordered_ids": 40,
+          "different_sets": 40,
+          "same_eligibility": 50
+        },
+        "P_vs_D": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 22,
+          "both_different_canonical_prompts": 0,
+          "both_different_direct_only_prompts": 1,
+          "both_different_direct_order_or_set": 1,
+          "both_different_direct_route_sets": 0,
+          "both_different_direct_sets": 0,
+          "both_different_explicit_gaps": 0,
+          "both_different_only_indirect_facets": 0,
+          "both_different_other_sets": 21,
+          "both_different_response": 22,
+          "both_different_route_sets": 21,
+          "both_reached": 22,
+          "both_same_length_in_tokens": 1,
+          "both_same_other_set_different_order": 1,
+          "different_ordered_ids": 50,
+          "different_sets": 48,
+          "same_eligibility": 50
+        },
+        "P_vs_S": {
+          "alternate_only": 0,
+          "baseline_only": 10,
+          "both_different_actual_prompts": 12,
+          "both_different_canonical_prompts": 1,
+          "both_different_direct_only_prompts": 2,
+          "both_different_direct_order_or_set": 2,
+          "both_different_direct_route_sets": 1,
+          "both_different_direct_sets": 1,
+          "both_different_explicit_gaps": 0,
+          "both_different_only_indirect_facets": 0,
+          "both_different_other_sets": 11,
+          "both_different_response": 12,
+          "both_different_route_sets": 11,
+          "both_reached": 12,
+          "both_same_length_in_tokens": 1,
+          "both_same_other_set_different_order": 1,
+          "different_ordered_ids": 50,
+          "different_sets": 48,
+          "same_eligibility": 40
+        },
+        "P_vs_without_both": {
+          "alternate_only": 0,
+          "baseline_only": 4,
+          "both_different_actual_prompts": 3,
+          "both_different_direct_order_or_set": 2,
+          "both_different_direct_sets": 2,
+          "both_reached": 18,
+          "both_same_length_in_tokens": 15,
+          "different_ordered_ids": 7,
+          "different_sets": 7,
+          "same_eligibility": 46
+        },
+        "P_vs_without_primary_bonus": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 3,
+          "both_different_direct_order_or_set": 3,
+          "both_different_direct_sets": 3,
+          "both_reached": 22,
+          "both_same_length_in_tokens": 19,
+          "different_ordered_ids": 3,
+          "different_sets": 3,
+          "same_eligibility": 50
+        },
+        "P_vs_without_role_coverage": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 22,
+          "both_same_length_in_tokens": 22,
+          "different_ordered_ids": 0,
+          "different_sets": 0,
+          "same_eligibility": 50
+        },
+        "P_vs_without_similarity": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 19,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 22,
+          "both_same_length_in_tokens": 3,
+          "different_ordered_ids": 44,
+          "different_sets": 42,
+          "same_eligibility": 50
+        },
+        "S_vs_D": {
+          "alternate_only": 10,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 11,
+          "both_different_direct_order_or_set": 1,
+          "both_different_direct_sets": 1,
+          "both_reached": 12,
+          "both_same_length_in_tokens": 11,
+          "different_ordered_ids": 21,
+          "different_sets": 11,
+          "same_eligibility": 40
+        },
+        "S_vs_S_no_cap": {
+          "alternate_only": 5,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 10,
+          "both_different_direct_order_or_set": 1,
+          "both_different_direct_sets": 1,
+          "both_reached": 12,
+          "both_same_length_in_tokens": 2,
+          "different_ordered_ids": 39,
+          "different_sets": 39,
+          "same_eligibility": 45
+        },
+        "S_vs_S_reorder_only": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 11,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 12,
+          "both_same_length_in_tokens": 12,
+          "different_ordered_ids": 11,
+          "different_sets": 0,
+          "same_eligibility": 50
+        },
+        "without_role_coverage_vs_without_both": {
+          "alternate_only": 0,
+          "baseline_only": 4,
+          "both_different_actual_prompts": 3,
+          "both_different_direct_order_or_set": 2,
+          "both_different_direct_sets": 2,
+          "both_reached": 18,
+          "both_same_length_in_tokens": 15,
+          "different_ordered_ids": 7,
+          "different_sets": 7,
+          "same_eligibility": 46
+        }
+      },
+      "facets_on_reached_questions": {
+        "D": {
+          "all": 56,
+          "covered_with_direct": 42,
+          "covered_without_direct": 14,
+          "explicit_gap": 0
+        },
+        "P": {
+          "all": 56,
+          "covered_with_direct": 42,
+          "covered_without_direct": 14,
+          "explicit_gap": 0
+        },
+        "S": {
+          "all": 28,
+          "covered_with_direct": 25,
+          "covered_without_direct": 3,
+          "explicit_gap": 0
+        }
+      },
+      "feasible_direct_counts": {
+        "0": 28,
+        "1": 19,
+        "2": 2,
+        "3": 1
+      },
+      "first_calls": {
+        "D": 22,
+        "D_canonical": 22,
+        "D_direct_only": 22,
+        "D_no_cap": 22,
+        "P": 22,
+        "P_canonical": 22,
+        "P_direct_only": 22,
+        "S": 12,
+        "S_canonical": 12,
+        "S_direct_only": 12,
+        "S_no_cap": 17,
+        "S_reorder_only": 12,
+        "without_both": 18,
+        "without_primary_bonus": 22,
+        "without_role_coverage": 22,
+        "without_similarity": 22
+      },
+      "questions": 50,
+      "questions_with_CJK": 0,
+      "records_sha256": "272a3f265bf540b6e5eedcb06003c295d474c3d492b389ba2e59370a059d16c3"
+    },
+    "exposed_PRE12": {
+      "answer_contract": {
+        "expansion_occurrences": 7,
+        "questions_with_expansion": 7,
+        "questions_with_new_digit_strings": 1,
+        "reached": {
+          "D": {
+            "changed_first_prompt": 4,
+            "different_projected_prompts_vs_P_on_joint": 7,
+            "expanded_facets_without_direct": 1,
+            "expansion_occurrences": 4,
+            "questions_with_new_digit_strings": 1
+          },
+          "P": {
+            "changed_first_prompt": 4,
+            "different_projected_prompts_vs_P_on_joint": 0,
+            "expanded_facets_without_direct": 1,
+            "expansion_occurrences": 4,
+            "questions_with_new_digit_strings": 1
+          },
+          "S": {
+            "changed_first_prompt": 2,
+            "different_projected_prompts_vs_P_on_joint": 4,
+            "expanded_facets_without_direct": 1,
+            "expansion_occurrences": 2,
+            "questions_with_new_digit_strings": 1
+          }
+        }
+      },
+      "candidate_occurrences": 108,
+      "contrasts": {
+        "D_vs_D_no_cap": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 4,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 7,
+          "both_same_length_in_tokens": 3,
+          "different_ordered_ids": 6,
+          "different_sets": 6,
+          "same_eligibility": 12
+        },
+        "P_vs_D": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 7,
+          "both_different_canonical_prompts": 0,
+          "both_different_direct_only_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_route_sets": 0,
+          "both_different_direct_sets": 0,
+          "both_different_explicit_gaps": 1,
+          "both_different_only_indirect_facets": 1,
+          "both_different_other_sets": 7,
+          "both_different_response": 7,
+          "both_different_route_sets": 7,
+          "both_reached": 7,
+          "both_same_length_in_tokens": 0,
+          "both_same_other_set_different_order": 0,
+          "different_ordered_ids": 12,
+          "different_sets": 12,
+          "same_eligibility": 12
+        },
+        "P_vs_S": {
+          "alternate_only": 0,
+          "baseline_only": 3,
+          "both_different_actual_prompts": 4,
+          "both_different_canonical_prompts": 0,
+          "both_different_direct_only_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_route_sets": 0,
+          "both_different_direct_sets": 0,
+          "both_different_explicit_gaps": 1,
+          "both_different_only_indirect_facets": 1,
+          "both_different_other_sets": 4,
+          "both_different_response": 4,
+          "both_different_route_sets": 4,
+          "both_reached": 4,
+          "both_same_length_in_tokens": 0,
+          "both_same_other_set_different_order": 0,
+          "different_ordered_ids": 12,
+          "different_sets": 12,
+          "same_eligibility": 9
+        },
+        "P_vs_without_both": {
+          "alternate_only": 0,
+          "baseline_only": 1,
+          "both_different_actual_prompts": 3,
+          "both_different_direct_order_or_set": 3,
+          "both_different_direct_sets": 3,
+          "both_reached": 6,
+          "both_same_length_in_tokens": 3,
+          "different_ordered_ids": 4,
+          "different_sets": 4,
+          "same_eligibility": 11
+        },
+        "P_vs_without_primary_bonus": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 3,
+          "both_different_direct_order_or_set": 3,
+          "both_different_direct_sets": 3,
+          "both_reached": 7,
+          "both_same_length_in_tokens": 4,
+          "different_ordered_ids": 3,
+          "different_sets": 3,
+          "same_eligibility": 12
+        },
+        "P_vs_without_role_coverage": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 7,
+          "both_same_length_in_tokens": 7,
+          "different_ordered_ids": 0,
+          "different_sets": 0,
+          "same_eligibility": 12
+        },
+        "P_vs_without_similarity": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 6,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 7,
+          "both_same_length_in_tokens": 1,
+          "different_ordered_ids": 10,
+          "different_sets": 10,
+          "same_eligibility": 12
+        },
+        "S_vs_D": {
+          "alternate_only": 3,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 4,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 4,
+          "both_same_length_in_tokens": 3,
+          "different_ordered_ids": 7,
+          "different_sets": 3,
+          "same_eligibility": 9
+        },
+        "S_vs_S_no_cap": {
+          "alternate_only": 3,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 1,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 4,
+          "both_same_length_in_tokens": 3,
+          "different_ordered_ids": 6,
+          "different_sets": 6,
+          "same_eligibility": 9
+        },
+        "S_vs_S_reorder_only": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 4,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 4,
+          "both_same_length_in_tokens": 3,
+          "different_ordered_ids": 4,
+          "different_sets": 0,
+          "same_eligibility": 12
+        },
+        "without_role_coverage_vs_without_both": {
+          "alternate_only": 0,
+          "baseline_only": 1,
+          "both_different_actual_prompts": 3,
+          "both_different_direct_order_or_set": 3,
+          "both_different_direct_sets": 3,
+          "both_reached": 6,
+          "both_same_length_in_tokens": 3,
+          "different_ordered_ids": 4,
+          "different_sets": 4,
+          "same_eligibility": 11
+        }
+      },
+      "facets_on_reached_questions": {
+        "D": {
+          "all": 13,
+          "covered_with_direct": 12,
+          "covered_without_direct": 0,
+          "explicit_gap": 1
+        },
+        "P": {
+          "all": 13,
+          "covered_with_direct": 12,
+          "covered_without_direct": 1,
+          "explicit_gap": 0
+        },
+        "S": {
+          "all": 8,
+          "covered_with_direct": 7,
+          "covered_without_direct": 0,
+          "explicit_gap": 1
+        }
+      },
+      "feasible_direct_counts": {
+        "0": 5,
+        "1": 3,
+        "2": 4
+      },
+      "first_calls": {
+        "D": 7,
+        "D_canonical": 7,
+        "D_direct_only": 7,
+        "D_no_cap": 7,
+        "P": 7,
+        "P_canonical": 7,
+        "P_direct_only": 7,
+        "S": 4,
+        "S_canonical": 4,
+        "S_direct_only": 4,
+        "S_no_cap": 7,
+        "S_reorder_only": 4,
+        "without_both": 6,
+        "without_primary_bonus": 7,
+        "without_role_coverage": 7,
+        "without_similarity": 7
+      },
+      "questions": 12,
+      "questions_with_CJK": 0,
+      "records_sha256": "3b649ffd53528a9dbae250ca1d811262643cfbc486c4abec9ea49c06f0b9b1f4"
+    },
+    "same_15_original_pools_two_GA_inputs": {
+      "answer_contract": {
+        "expansion_occurrences": 38,
+        "questions_with_expansion": 26,
+        "questions_with_new_digit_strings": 10,
+        "reached": {
+          "D": {
+            "changed_first_prompt": 1,
+            "different_projected_prompts_vs_P_on_joint": 1,
+            "expanded_facets_without_direct": 2,
+            "expansion_occurrences": 2,
+            "questions_with_new_digit_strings": 1
+          },
+          "P": {
+            "changed_first_prompt": 1,
+            "different_projected_prompts_vs_P_on_joint": 0,
+            "expanded_facets_without_direct": 2,
+            "expansion_occurrences": 2,
+            "questions_with_new_digit_strings": 1
+          },
+          "S": {
+            "changed_first_prompt": 0,
+            "different_projected_prompts_vs_P_on_joint": 0,
+            "expanded_facets_without_direct": 0,
+            "expansion_occurrences": 0,
+            "questions_with_new_digit_strings": 0
+          }
+        }
+      },
+      "candidate_occurrences": 282,
+      "contrasts": {
+        "D_vs_D_no_cap": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 1,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 1,
+          "both_same_length_in_tokens": 0,
+          "different_ordered_ids": 25,
+          "different_sets": 25,
+          "same_eligibility": 30
+        },
+        "P_vs_D": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 1,
+          "both_different_canonical_prompts": 0,
+          "both_different_direct_only_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_route_sets": 0,
+          "both_different_direct_sets": 0,
+          "both_different_explicit_gaps": 0,
+          "both_different_only_indirect_facets": 0,
+          "both_different_other_sets": 1,
+          "both_different_response": 1,
+          "both_different_route_sets": 1,
+          "both_reached": 1,
+          "both_same_length_in_tokens": 0,
+          "both_same_other_set_different_order": 0,
+          "different_ordered_ids": 30,
+          "different_sets": 30,
+          "same_eligibility": 30
+        },
+        "P_vs_S": {
+          "alternate_only": 0,
+          "baseline_only": 1,
+          "both_different_actual_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 0,
+          "both_same_length_in_tokens": 0,
+          "different_ordered_ids": 30,
+          "different_sets": 30,
+          "same_eligibility": 29
+        },
+        "P_vs_without_both": {
+          "alternate_only": 0,
+          "baseline_only": 1,
+          "both_different_actual_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 0,
+          "both_same_length_in_tokens": 0,
+          "different_ordered_ids": 1,
+          "different_sets": 1,
+          "same_eligibility": 29
+        },
+        "P_vs_without_primary_bonus": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 1,
+          "both_same_length_in_tokens": 1,
+          "different_ordered_ids": 0,
+          "different_sets": 0,
+          "same_eligibility": 30
+        },
+        "P_vs_without_role_coverage": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 1,
+          "both_same_length_in_tokens": 1,
+          "different_ordered_ids": 0,
+          "different_sets": 0,
+          "same_eligibility": 30
+        },
+        "P_vs_without_similarity": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 1,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 1,
+          "both_same_length_in_tokens": 0,
+          "different_ordered_ids": 28,
+          "different_sets": 26,
+          "same_eligibility": 30
+        },
+        "S_vs_D": {
+          "alternate_only": 1,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 0,
+          "both_same_length_in_tokens": 0,
+          "different_ordered_ids": 1,
+          "different_sets": 1,
+          "same_eligibility": 29
+        },
+        "S_vs_S_no_cap": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 0,
+          "both_same_length_in_tokens": 0,
+          "different_ordered_ids": 25,
+          "different_sets": 25,
+          "same_eligibility": 30
+        },
+        "S_vs_S_reorder_only": {
+          "alternate_only": 0,
+          "baseline_only": 0,
+          "both_different_actual_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 0,
+          "both_same_length_in_tokens": 0,
+          "different_ordered_ids": 0,
+          "different_sets": 0,
+          "same_eligibility": 30
+        },
+        "without_role_coverage_vs_without_both": {
+          "alternate_only": 0,
+          "baseline_only": 1,
+          "both_different_actual_prompts": 0,
+          "both_different_direct_order_or_set": 0,
+          "both_different_direct_sets": 0,
+          "both_reached": 0,
+          "both_same_length_in_tokens": 0,
+          "different_ordered_ids": 1,
+          "different_sets": 1,
+          "same_eligibility": 29
+        }
+      },
+      "facets_on_reached_questions": {
+        "D": {
+          "all": 5,
+          "covered_with_direct": 2,
+          "covered_without_direct": 3,
+          "explicit_gap": 0
+        },
+        "P": {
+          "all": 5,
+          "covered_with_direct": 2,
+          "covered_without_direct": 3,
+          "explicit_gap": 0
+        },
+        "S": {
+          "all": 0,
+          "covered_with_direct": 0,
+          "covered_without_direct": 0,
+          "explicit_gap": 0
+        }
+      },
+      "feasible_direct_counts": {
+        "0": 29,
+        "1": 1
+      },
+      "first_calls": {
+        "D": 1,
+        "D_canonical": 1,
+        "D_direct_only": 1,
+        "D_no_cap": 1,
+        "P": 1,
+        "P_canonical": 1,
+        "P_direct_only": 1,
+        "S": 0,
+        "S_canonical": 0,
+        "S_direct_only": 0,
+        "S_no_cap": 0,
+        "S_reorder_only": 0,
+        "without_both": 0,
+        "without_primary_bonus": 1,
+        "without_role_coverage": 1,
+        "without_similarity": 1
+      },
+      "questions": 30,
+      "records_sha256": "632d1d9724e0bb6f0be7ab4779d29e6088d34d19c131c0e2f7c223fcd38fac0e"
+    }
+  },
+  "scope": "exposed_development_only_no_answers_no_medical_judgments",
+  "selection_counterexample": {
+    "D": [
+      "1",
+      "2"
+    ],
+    "D_no_cap": [
+      "1",
+      "2",
+      "3"
+    ],
+    "P": [
+      "1",
+      "2",
+      "3"
+    ],
+    "artificial": true,
+    "costs": [
+      44,
+      44,
+      44
+    ]
+  },
+  "single_role_lower_vs_other_upper_first_gain": [
+    107.4,
+    2.9
+  ]
+}

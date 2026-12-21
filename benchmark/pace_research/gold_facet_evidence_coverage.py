@@ -17,8 +17,9 @@ from typing import Any
 REPO = Path(__file__).resolve().parents[2]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
+from benchmark.datasets import dataset_path  # noqa: E402
 DEFAULT_RUN = REPO / 'benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1'
-DEFAULT_DATASET = REPO / 'benchmark/qa/dataset/unified_62_seed42.json'
+DEFAULT_DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 DEFAULT_OUT = DEFAULT_RUN / 'gold-facet-evidence-coverage.json'
 DEFAULT_EXPANDED_POOL_COMPARISON = REPO / 'tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/expanded-common-pool-comparison-v2.json'
 DEFAULT_EXPANDED_POOL = REPO / 'tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pool.json'

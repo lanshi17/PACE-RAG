@@ -1,6 +1,12 @@
 """PACE-REVIEW-PACKET-01-R1：外部绑定、可复现的 10 题/40 项/120 槽审核包。"""
 
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import csv
 import hashlib
@@ -10,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parents[2]
-DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 EVAL03 = REPO / "benchmark/results/pace_research/eval/pace-eval03-20261030-v1/units.json"
 EVAL04 = REPO / "benchmark/results/pace_research/eval/pace-eval04-20261030-v1/units.json"
 DB = REPO / "benchmark/data/evidence_store/evidence.sqlite3"

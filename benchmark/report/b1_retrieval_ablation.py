@@ -30,6 +30,7 @@ from typing import Any
 from prenatal_rag.applicability import Applicability
 from prenatal_rag.conditions import classify_text, describe, parse_query_conditions
 
+from benchmark.datasets import dataset_path  # noqa: E402
 from benchmark.common import load_scoring_options, supported_statements
 from benchmark.qa import load_questions
 from benchmark.qa.scoring import compute_retrieval_metrics
@@ -38,7 +39,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_RESULTS = (
     REPO_ROOT / "benchmark/results/light_rag/pace-b0-evaluation-20260914.json"
 )
-DEFAULT_DATASET = REPO_ROOT / "benchmark/qa/dataset/sample_questions.json"
+DEFAULT_DATASET = dataset_path("prenatal-qa-dev50", root=REPO_ROOT)
 DEFAULT_OUT_DIR = REPO_ROOT / "benchmark/results/corpus-condition-20260915"
 K = 16
 

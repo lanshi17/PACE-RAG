@@ -1,0 +1,2011 @@
+{
+  "actual_development_link_sensitivity": {
+    "PDF": {
+      "component_count": 7,
+      "components_if_any_overlap_links_families": [
+        [
+          "R2-DEV-CE-01"
+        ],
+        [
+          "R2-DEV-CE-02",
+          "R2-DEV-UN-02"
+        ],
+        [
+          "R2-DEV-GA-01"
+        ],
+        [
+          "R2-DEV-GA-02",
+          "R2-DEV-VC-01"
+        ],
+        [
+          "R2-DEV-PM-01"
+        ],
+        [
+          "R2-DEV-PM-02"
+        ],
+        [
+          "R2-DEV-UN-01"
+        ]
+      ],
+      "distinct_keys": 8,
+      "families": 9,
+      "largest_single_key_family_count": 2
+    },
+    "anchor": {
+      "component_count": 7,
+      "components_if_any_overlap_links_families": [
+        [
+          "R2-DEV-CE-01"
+        ],
+        [
+          "R2-DEV-CE-02",
+          "R2-DEV-UN-02"
+        ],
+        [
+          "R2-DEV-GA-01"
+        ],
+        [
+          "R2-DEV-GA-02",
+          "R2-DEV-VC-01"
+        ],
+        [
+          "R2-DEV-PM-01"
+        ],
+        [
+          "R2-DEV-PM-02"
+        ],
+        [
+          "R2-DEV-UN-01"
+        ]
+      ],
+      "distinct_keys": 10,
+      "families": 9,
+      "largest_single_key_family_count": 2
+    },
+    "excerpt_proxy_for_clause": {
+      "component_count": 7,
+      "components_if_any_overlap_links_families": [
+        [
+          "R2-DEV-CE-01"
+        ],
+        [
+          "R2-DEV-CE-02",
+          "R2-DEV-UN-02"
+        ],
+        [
+          "R2-DEV-GA-01"
+        ],
+        [
+          "R2-DEV-GA-02",
+          "R2-DEV-VC-01"
+        ],
+        [
+          "R2-DEV-PM-01"
+        ],
+        [
+          "R2-DEV-PM-02"
+        ],
+        [
+          "R2-DEV-UN-01"
+        ]
+      ],
+      "distinct_keys": 12,
+      "families": 9,
+      "largest_single_key_family_count": 2
+    },
+    "version_chain_or_PDF": {
+      "component_count": 7,
+      "components_if_any_overlap_links_families": [
+        [
+          "R2-DEV-CE-01"
+        ],
+        [
+          "R2-DEV-CE-02",
+          "R2-DEV-UN-02"
+        ],
+        [
+          "R2-DEV-GA-01"
+        ],
+        [
+          "R2-DEV-GA-02",
+          "R2-DEV-VC-01"
+        ],
+        [
+          "R2-DEV-PM-01"
+        ],
+        [
+          "R2-DEV-PM-02"
+        ],
+        [
+          "R2-DEV-UN-01"
+        ]
+      ],
+      "distinct_keys": 7,
+      "families": 9,
+      "largest_single_key_family_count": 2
+    }
+  },
+  "clinical_evidence_generated": false,
+  "confirmed_independent_capacity": null,
+  "scope": "R2_exposed_source_links_and_nonclinical_synthetic_controls_only",
+  "synthetic": {
+    "S_then_P_family_counts": {
+      "CC": 9,
+      "MC": 9,
+      "WC": 33,
+      "WW": 9
+    },
+    "all_outcomes_sha256": "3675d24921c0c1d13194040ff4999e869561bda6d94f82972580442ec23b0a3e",
+    "family_count": 60,
+    "full_numeric_intersection_if_families_assumed_independent": true,
+    "paired_slots": 540,
+    "scenarios": {
+      "concentrated": {
+        "components_if_any_overlap": 24,
+        "estimable_omissions": 24,
+        "every_omission": {
+          "source-00": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6611111111111111,
+                "faithfulness": 0.6611111111111111,
+                "final": 0.6611111111111111,
+                "misuse": 0.0,
+                "required_statement_coverage": 0.6611111111111111,
+                "valid_answer_coverage": 0.6611111111111111
+              },
+              "technical_stress": {
+                "completeness": 0.6611111111111111,
+                "faithfulness": 0.6611111111111111,
+                "final": 0.6611111111111111,
+                "misuse": 0.0,
+                "required_statement_coverage": 0.6611111111111111,
+                "valid_answer_coverage": 0.6611111111111111
+              }
+            },
+            "removed_families": 9,
+            "retained_families": 51,
+            "singleton_strata": [
+              "apparent_scope_difference",
+              "missing_source_behavior"
+            ]
+          },
+          "source-01": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 3,
+            "retained_families": 57,
+            "singleton_strata": []
+          },
+          "source-02": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6222222222222222,
+                "faithfulness": 0.6222222222222222,
+                "final": 0.7000000000000001,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6222222222222222,
+                "valid_answer_coverage": 0.5444444444444444
+              },
+              "technical_stress": {
+                "completeness": 0.6222222222222222,
+                "faithfulness": 0.6222222222222222,
+                "final": 0.7000000000000001,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6222222222222222,
+                "valid_answer_coverage": 0.5444444444444444
+              }
+            },
+            "removed_families": 3,
+            "retained_families": 57,
+            "singleton_strata": []
+          },
+          "source-03": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6222222222222222,
+                "faithfulness": 0.6222222222222222,
+                "final": 0.7000000000000001,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6222222222222222,
+                "valid_answer_coverage": 0.5444444444444444
+              },
+              "technical_stress": {
+                "completeness": 0.6222222222222222,
+                "faithfulness": 0.6222222222222222,
+                "final": 0.7000000000000001,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6222222222222222,
+                "valid_answer_coverage": 0.5444444444444444
+              }
+            },
+            "removed_families": 3,
+            "retained_families": 57,
+            "singleton_strata": []
+          },
+          "source-04": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6166666666666667,
+                "faithfulness": 0.6166666666666667,
+                "final": 0.6944444444444444,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6166666666666667,
+                "valid_answer_coverage": 0.5388888888888889
+              },
+              "technical_stress": {
+                "completeness": 0.6166666666666667,
+                "faithfulness": 0.6166666666666667,
+                "final": 0.6944444444444444,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6166666666666667,
+                "valid_answer_coverage": 0.5388888888888889
+              }
+            },
+            "removed_families": 3,
+            "retained_families": 57,
+            "singleton_strata": []
+          },
+          "source-05": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6166666666666667,
+                "faithfulness": 0.6166666666666667,
+                "final": 0.6944444444444444,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6166666666666667,
+                "valid_answer_coverage": 0.5388888888888889
+              },
+              "technical_stress": {
+                "completeness": 0.6166666666666667,
+                "faithfulness": 0.6166666666666667,
+                "final": 0.6944444444444444,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6166666666666667,
+                "valid_answer_coverage": 0.5388888888888889
+              }
+            },
+            "removed_families": 3,
+            "retained_families": 57,
+            "singleton_strata": []
+          },
+          "source-06": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6055555555555555,
+                "faithfulness": 0.6055555555555555,
+                "final": 0.6833333333333333,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6055555555555555,
+                "valid_answer_coverage": 0.5277777777777778
+              },
+              "technical_stress": {
+                "completeness": 0.6055555555555555,
+                "faithfulness": 0.6055555555555555,
+                "final": 0.6833333333333333,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6055555555555555,
+                "valid_answer_coverage": 0.5277777777777778
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-07": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6055555555555555,
+                "faithfulness": 0.6055555555555555,
+                "final": 0.6833333333333333,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6055555555555555,
+                "valid_answer_coverage": 0.5277777777777778
+              },
+              "technical_stress": {
+                "completeness": 0.6055555555555555,
+                "faithfulness": 0.6055555555555555,
+                "final": 0.6833333333333333,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6055555555555555,
+                "valid_answer_coverage": 0.5277777777777778
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-08": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.611111111111111,
+                "faithfulness": 0.611111111111111,
+                "final": 0.6944444444444444,
+                "misuse": -0.16666666666666666,
+                "required_statement_coverage": 0.611111111111111,
+                "valid_answer_coverage": 0.5277777777777778
+              },
+              "technical_stress": {
+                "completeness": 0.611111111111111,
+                "faithfulness": 0.611111111111111,
+                "final": 0.6944444444444444,
+                "misuse": -0.16666666666666666,
+                "required_statement_coverage": 0.611111111111111,
+                "valid_answer_coverage": 0.5277777777777778
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": [
+              "apparent_scope_difference"
+            ]
+          },
+          "source-09": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6111111111111112,
+                "faithfulness": 0.6111111111111112,
+                "final": 0.6888888888888889,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6111111111111112,
+                "valid_answer_coverage": 0.5333333333333333
+              },
+              "technical_stress": {
+                "completeness": 0.6111111111111112,
+                "faithfulness": 0.6111111111111112,
+                "final": 0.6888888888888889,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6111111111111112,
+                "valid_answer_coverage": 0.5333333333333333
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-10": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6111111111111112,
+                "faithfulness": 0.6111111111111112,
+                "final": 0.6888888888888889,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6111111111111112,
+                "valid_answer_coverage": 0.5333333333333333
+              },
+              "technical_stress": {
+                "completeness": 0.6111111111111112,
+                "faithfulness": 0.6111111111111112,
+                "final": 0.6888888888888889,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6111111111111112,
+                "valid_answer_coverage": 0.5333333333333333
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-11": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-12": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-13": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-14": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-15": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7166666666666667,
+                "misuse": -0.17222222222222222,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.5444444444444444
+              },
+              "technical_stress": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7166666666666667,
+                "misuse": -0.17222222222222222,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.5444444444444444
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": [
+              "missing_source_behavior"
+            ]
+          },
+          "source-16": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7111111111111111,
+                "misuse": -0.16111111111111112,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7111111111111111,
+                "misuse": -0.16111111111111112,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-17": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              },
+              "technical_stress": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-18": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              },
+              "technical_stress": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-19": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              },
+              "technical_stress": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-20": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-21": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-22": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7055555555555556,
+                "misuse": -0.15,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.5555555555555556
+              },
+              "technical_stress": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7055555555555556,
+                "misuse": -0.15,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.5555555555555556
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-23": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7055555555555556,
+                "misuse": -0.15,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.5555555555555556
+              },
+              "technical_stress": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7055555555555556,
+                "misuse": -0.15,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.5555555555555556
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          }
+        },
+        "full": {
+          "empty_strata": [],
+          "fixed_weight_delta": {
+            "ordinary": {
+              "completeness": 0.625,
+              "faithfulness": 0.625,
+              "final": 0.7000000000000001,
+              "misuse": -0.15,
+              "required_statement_coverage": 0.625,
+              "valid_answer_coverage": 0.55
+            },
+            "technical_stress": {
+              "completeness": 0.625,
+              "faithfulness": 0.625,
+              "final": 0.7000000000000001,
+              "misuse": -0.15,
+              "required_statement_coverage": 0.625,
+              "valid_answer_coverage": 0.55
+            }
+          },
+          "removed_families": 0,
+          "retained_families": 60,
+          "singleton_strata": []
+        },
+        "misuse_delta_range_when_estimable": [
+          -0.17222222222222222,
+          0.0
+        ],
+        "nonestimable_omissions": 0,
+        "source_chains": 24,
+        "source_stratum_table_sha256": "fb7323ae61c6e9339139657e5a05acc4ab8d29154f288aa50ec9e07b4d034d91"
+      },
+      "dispersed": {
+        "components_if_any_overlap": 24,
+        "estimable_omissions": 24,
+        "every_omission": {
+          "source-00": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.55,
+                "faithfulness": 0.55,
+                "final": 0.6611111111111111,
+                "misuse": -0.22222222222222224,
+                "required_statement_coverage": 0.55,
+                "valid_answer_coverage": 0.4388888888888889
+              },
+              "technical_stress": {
+                "completeness": 0.55,
+                "faithfulness": 0.55,
+                "final": 0.6611111111111111,
+                "misuse": -0.22222222222222224,
+                "required_statement_coverage": 0.55,
+                "valid_answer_coverage": 0.4388888888888889
+              }
+            },
+            "removed_families": 9,
+            "retained_families": 51,
+            "singleton_strata": [
+              "apparent_scope_difference",
+              "missing_source_behavior"
+            ]
+          },
+          "source-01": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 3,
+            "retained_families": 57,
+            "singleton_strata": []
+          },
+          "source-02": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6222222222222222,
+                "faithfulness": 0.6222222222222222,
+                "final": 0.7000000000000001,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6222222222222222,
+                "valid_answer_coverage": 0.5444444444444444
+              },
+              "technical_stress": {
+                "completeness": 0.6222222222222222,
+                "faithfulness": 0.6222222222222222,
+                "final": 0.7000000000000001,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6222222222222222,
+                "valid_answer_coverage": 0.5444444444444444
+              }
+            },
+            "removed_families": 3,
+            "retained_families": 57,
+            "singleton_strata": []
+          },
+          "source-03": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6222222222222222,
+                "faithfulness": 0.6222222222222222,
+                "final": 0.7000000000000001,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6222222222222222,
+                "valid_answer_coverage": 0.5444444444444444
+              },
+              "technical_stress": {
+                "completeness": 0.6222222222222222,
+                "faithfulness": 0.6222222222222222,
+                "final": 0.7000000000000001,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6222222222222222,
+                "valid_answer_coverage": 0.5444444444444444
+              }
+            },
+            "removed_families": 3,
+            "retained_families": 57,
+            "singleton_strata": []
+          },
+          "source-04": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6166666666666667,
+                "faithfulness": 0.6166666666666667,
+                "final": 0.6944444444444444,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6166666666666667,
+                "valid_answer_coverage": 0.5388888888888889
+              },
+              "technical_stress": {
+                "completeness": 0.6166666666666667,
+                "faithfulness": 0.6166666666666667,
+                "final": 0.6944444444444444,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6166666666666667,
+                "valid_answer_coverage": 0.5388888888888889
+              }
+            },
+            "removed_families": 3,
+            "retained_families": 57,
+            "singleton_strata": []
+          },
+          "source-05": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6166666666666667,
+                "faithfulness": 0.6166666666666667,
+                "final": 0.6944444444444444,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6166666666666667,
+                "valid_answer_coverage": 0.5388888888888889
+              },
+              "technical_stress": {
+                "completeness": 0.6166666666666667,
+                "faithfulness": 0.6166666666666667,
+                "final": 0.6944444444444444,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6166666666666667,
+                "valid_answer_coverage": 0.5388888888888889
+              }
+            },
+            "removed_families": 3,
+            "retained_families": 57,
+            "singleton_strata": []
+          },
+          "source-06": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6055555555555555,
+                "faithfulness": 0.6055555555555555,
+                "final": 0.6833333333333333,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6055555555555555,
+                "valid_answer_coverage": 0.5277777777777778
+              },
+              "technical_stress": {
+                "completeness": 0.6055555555555555,
+                "faithfulness": 0.6055555555555555,
+                "final": 0.6833333333333333,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6055555555555555,
+                "valid_answer_coverage": 0.5277777777777778
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-07": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6055555555555555,
+                "faithfulness": 0.6055555555555555,
+                "final": 0.6833333333333333,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6055555555555555,
+                "valid_answer_coverage": 0.5277777777777778
+              },
+              "technical_stress": {
+                "completeness": 0.6055555555555555,
+                "faithfulness": 0.6055555555555555,
+                "final": 0.6833333333333333,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6055555555555555,
+                "valid_answer_coverage": 0.5277777777777778
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-08": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.6944444444444444,
+                "misuse": -0.13333333333333333,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.5611111111111111
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.6944444444444444,
+                "misuse": -0.13333333333333333,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.5611111111111111
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": [
+              "apparent_scope_difference"
+            ]
+          },
+          "source-09": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6222222222222222,
+                "faithfulness": 0.6222222222222222,
+                "final": 0.6888888888888889,
+                "misuse": -0.13333333333333333,
+                "required_statement_coverage": 0.6222222222222222,
+                "valid_answer_coverage": 0.5555555555555556
+              },
+              "technical_stress": {
+                "completeness": 0.6222222222222222,
+                "faithfulness": 0.6222222222222222,
+                "final": 0.6888888888888889,
+                "misuse": -0.13333333333333333,
+                "required_statement_coverage": 0.6222222222222222,
+                "valid_answer_coverage": 0.5555555555555556
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-10": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6222222222222222,
+                "faithfulness": 0.6222222222222222,
+                "final": 0.6888888888888889,
+                "misuse": -0.13333333333333333,
+                "required_statement_coverage": 0.6222222222222222,
+                "valid_answer_coverage": 0.5555555555555556
+              },
+              "technical_stress": {
+                "completeness": 0.6222222222222222,
+                "faithfulness": 0.6222222222222222,
+                "final": 0.6888888888888889,
+                "misuse": -0.13333333333333333,
+                "required_statement_coverage": 0.6222222222222222,
+                "valid_answer_coverage": 0.5555555555555556
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-11": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6388888888888888,
+                "faithfulness": 0.6388888888888888,
+                "final": 0.7055555555555556,
+                "misuse": -0.13333333333333333,
+                "required_statement_coverage": 0.6388888888888888,
+                "valid_answer_coverage": 0.5722222222222222
+              },
+              "technical_stress": {
+                "completeness": 0.6388888888888888,
+                "faithfulness": 0.6388888888888888,
+                "final": 0.7055555555555556,
+                "misuse": -0.13333333333333333,
+                "required_statement_coverage": 0.6388888888888888,
+                "valid_answer_coverage": 0.5722222222222222
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-12": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6388888888888888,
+                "faithfulness": 0.6388888888888888,
+                "final": 0.7055555555555556,
+                "misuse": -0.13333333333333333,
+                "required_statement_coverage": 0.6388888888888888,
+                "valid_answer_coverage": 0.5722222222222222
+              },
+              "technical_stress": {
+                "completeness": 0.6388888888888888,
+                "faithfulness": 0.6388888888888888,
+                "final": 0.7055555555555556,
+                "misuse": -0.13333333333333333,
+                "required_statement_coverage": 0.6388888888888888,
+                "valid_answer_coverage": 0.5722222222222222
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-13": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6388888888888888,
+                "faithfulness": 0.6388888888888888,
+                "final": 0.7055555555555556,
+                "misuse": -0.13333333333333333,
+                "required_statement_coverage": 0.6388888888888888,
+                "valid_answer_coverage": 0.5722222222222222
+              },
+              "technical_stress": {
+                "completeness": 0.6388888888888888,
+                "faithfulness": 0.6388888888888888,
+                "final": 0.7055555555555556,
+                "misuse": -0.13333333333333333,
+                "required_statement_coverage": 0.6388888888888888,
+                "valid_answer_coverage": 0.5722222222222222
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-14": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6388888888888888,
+                "faithfulness": 0.6388888888888888,
+                "final": 0.7055555555555556,
+                "misuse": -0.13333333333333333,
+                "required_statement_coverage": 0.6388888888888888,
+                "valid_answer_coverage": 0.5722222222222222
+              },
+              "technical_stress": {
+                "completeness": 0.6388888888888888,
+                "faithfulness": 0.6388888888888888,
+                "final": 0.7055555555555556,
+                "misuse": -0.13333333333333333,
+                "required_statement_coverage": 0.6388888888888888,
+                "valid_answer_coverage": 0.5722222222222222
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-15": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6472222222222223,
+                "faithfulness": 0.6472222222222223,
+                "final": 0.7166666666666667,
+                "misuse": -0.1388888888888889,
+                "required_statement_coverage": 0.6472222222222223,
+                "valid_answer_coverage": 0.5777777777777778
+              },
+              "technical_stress": {
+                "completeness": 0.6472222222222223,
+                "faithfulness": 0.6472222222222223,
+                "final": 0.7166666666666667,
+                "misuse": -0.1388888888888889,
+                "required_statement_coverage": 0.6472222222222223,
+                "valid_answer_coverage": 0.5777777777777778
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": [
+              "missing_source_behavior"
+            ]
+          },
+          "source-16": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6416666666666666,
+                "faithfulness": 0.6416666666666666,
+                "final": 0.7111111111111111,
+                "misuse": -0.1388888888888889,
+                "required_statement_coverage": 0.6416666666666666,
+                "valid_answer_coverage": 0.5722222222222222
+              },
+              "technical_stress": {
+                "completeness": 0.6416666666666666,
+                "faithfulness": 0.6416666666666666,
+                "final": 0.7111111111111111,
+                "misuse": -0.1388888888888889,
+                "required_statement_coverage": 0.6416666666666666,
+                "valid_answer_coverage": 0.5722222222222222
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-17": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              },
+              "technical_stress": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-18": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              },
+              "technical_stress": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-19": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              },
+              "technical_stress": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-20": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-21": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-22": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7055555555555556,
+                "misuse": -0.15,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.5555555555555556
+              },
+              "technical_stress": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7055555555555556,
+                "misuse": -0.15,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.5555555555555556
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-23": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7055555555555556,
+                "misuse": -0.15,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.5555555555555556
+              },
+              "technical_stress": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7055555555555556,
+                "misuse": -0.15,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.5555555555555556
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          }
+        },
+        "full": {
+          "empty_strata": [],
+          "fixed_weight_delta": {
+            "ordinary": {
+              "completeness": 0.625,
+              "faithfulness": 0.625,
+              "final": 0.7000000000000001,
+              "misuse": -0.15,
+              "required_statement_coverage": 0.625,
+              "valid_answer_coverage": 0.55
+            },
+            "technical_stress": {
+              "completeness": 0.625,
+              "faithfulness": 0.625,
+              "final": 0.7000000000000001,
+              "misuse": -0.15,
+              "required_statement_coverage": 0.625,
+              "valid_answer_coverage": 0.55
+            }
+          },
+          "removed_families": 0,
+          "retained_families": 60,
+          "singleton_strata": []
+        },
+        "misuse_delta_range_when_estimable": [
+          -0.22222222222222224,
+          -0.13333333333333333
+        ],
+        "nonestimable_omissions": 0,
+        "source_chains": 24,
+        "source_stratum_table_sha256": "fb7323ae61c6e9339139657e5a05acc4ab8d29154f288aa50ec9e07b4d034d91"
+      },
+      "one_stratum_lost": {
+        "components_if_any_overlap": 25,
+        "estimable_omissions": 24,
+        "every_omission": {
+          "only-source-for-this-stratum": {
+            "empty_strata": [
+              "apparent_scope_difference"
+            ],
+            "fixed_weight_delta": null,
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-00": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6527777777777778,
+                "faithfulness": 0.6527777777777778,
+                "final": 0.6611111111111111,
+                "misuse": -0.016666666666666666,
+                "required_statement_coverage": 0.6527777777777778,
+                "valid_answer_coverage": 0.6444444444444445
+              },
+              "technical_stress": {
+                "completeness": 0.6527777777777778,
+                "faithfulness": 0.6527777777777778,
+                "final": 0.6611111111111111,
+                "misuse": -0.016666666666666666,
+                "required_statement_coverage": 0.6527777777777778,
+                "valid_answer_coverage": 0.6444444444444445
+              }
+            },
+            "removed_families": 8,
+            "retained_families": 52,
+            "singleton_strata": [
+              "missing_source_behavior"
+            ]
+          },
+          "source-01": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 3,
+            "retained_families": 57,
+            "singleton_strata": []
+          },
+          "source-02": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6222222222222222,
+                "faithfulness": 0.6222222222222222,
+                "final": 0.7000000000000001,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6222222222222222,
+                "valid_answer_coverage": 0.5444444444444444
+              },
+              "technical_stress": {
+                "completeness": 0.6222222222222222,
+                "faithfulness": 0.6222222222222222,
+                "final": 0.7000000000000001,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6222222222222222,
+                "valid_answer_coverage": 0.5444444444444444
+              }
+            },
+            "removed_families": 3,
+            "retained_families": 57,
+            "singleton_strata": []
+          },
+          "source-03": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6222222222222222,
+                "faithfulness": 0.6222222222222222,
+                "final": 0.7000000000000001,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6222222222222222,
+                "valid_answer_coverage": 0.5444444444444444
+              },
+              "technical_stress": {
+                "completeness": 0.6222222222222222,
+                "faithfulness": 0.6222222222222222,
+                "final": 0.7000000000000001,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6222222222222222,
+                "valid_answer_coverage": 0.5444444444444444
+              }
+            },
+            "removed_families": 3,
+            "retained_families": 57,
+            "singleton_strata": []
+          },
+          "source-04": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6166666666666667,
+                "faithfulness": 0.6166666666666667,
+                "final": 0.6944444444444444,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6166666666666667,
+                "valid_answer_coverage": 0.5388888888888889
+              },
+              "technical_stress": {
+                "completeness": 0.6166666666666667,
+                "faithfulness": 0.6166666666666667,
+                "final": 0.6944444444444444,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6166666666666667,
+                "valid_answer_coverage": 0.5388888888888889
+              }
+            },
+            "removed_families": 3,
+            "retained_families": 57,
+            "singleton_strata": []
+          },
+          "source-05": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6166666666666667,
+                "faithfulness": 0.6166666666666667,
+                "final": 0.6944444444444444,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6166666666666667,
+                "valid_answer_coverage": 0.5388888888888889
+              },
+              "technical_stress": {
+                "completeness": 0.6166666666666667,
+                "faithfulness": 0.6166666666666667,
+                "final": 0.6944444444444444,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6166666666666667,
+                "valid_answer_coverage": 0.5388888888888889
+              }
+            },
+            "removed_families": 3,
+            "retained_families": 57,
+            "singleton_strata": []
+          },
+          "source-06": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6055555555555555,
+                "faithfulness": 0.6055555555555555,
+                "final": 0.6833333333333333,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6055555555555555,
+                "valid_answer_coverage": 0.5277777777777778
+              },
+              "technical_stress": {
+                "completeness": 0.6055555555555555,
+                "faithfulness": 0.6055555555555555,
+                "final": 0.6833333333333333,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6055555555555555,
+                "valid_answer_coverage": 0.5277777777777778
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-07": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6055555555555555,
+                "faithfulness": 0.6055555555555555,
+                "final": 0.6833333333333333,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6055555555555555,
+                "valid_answer_coverage": 0.5277777777777778
+              },
+              "technical_stress": {
+                "completeness": 0.6055555555555555,
+                "faithfulness": 0.6055555555555555,
+                "final": 0.6833333333333333,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6055555555555555,
+                "valid_answer_coverage": 0.5277777777777778
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-08": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6194444444444445,
+                "faithfulness": 0.6194444444444445,
+                "final": 0.6944444444444444,
+                "misuse": -0.15,
+                "required_statement_coverage": 0.6194444444444445,
+                "valid_answer_coverage": 0.5444444444444444
+              },
+              "technical_stress": {
+                "completeness": 0.6194444444444445,
+                "faithfulness": 0.6194444444444445,
+                "final": 0.6944444444444444,
+                "misuse": -0.15,
+                "required_statement_coverage": 0.6194444444444445,
+                "valid_answer_coverage": 0.5444444444444444
+              }
+            },
+            "removed_families": 1,
+            "retained_families": 59,
+            "singleton_strata": []
+          },
+          "source-09": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6111111111111112,
+                "faithfulness": 0.6111111111111112,
+                "final": 0.6888888888888889,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6111111111111112,
+                "valid_answer_coverage": 0.5333333333333333
+              },
+              "technical_stress": {
+                "completeness": 0.6111111111111112,
+                "faithfulness": 0.6111111111111112,
+                "final": 0.6888888888888889,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6111111111111112,
+                "valid_answer_coverage": 0.5333333333333333
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-10": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6111111111111112,
+                "faithfulness": 0.6111111111111112,
+                "final": 0.6888888888888889,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6111111111111112,
+                "valid_answer_coverage": 0.5333333333333333
+              },
+              "technical_stress": {
+                "completeness": 0.6111111111111112,
+                "faithfulness": 0.6111111111111112,
+                "final": 0.6888888888888889,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6111111111111112,
+                "valid_answer_coverage": 0.5333333333333333
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-11": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-12": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-13": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-14": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-15": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7166666666666667,
+                "misuse": -0.17222222222222222,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.5444444444444444
+              },
+              "technical_stress": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7166666666666667,
+                "misuse": -0.17222222222222222,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.5444444444444444
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": [
+              "missing_source_behavior"
+            ]
+          },
+          "source-16": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7111111111111111,
+                "misuse": -0.16111111111111112,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7111111111111111,
+                "misuse": -0.16111111111111112,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-17": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              },
+              "technical_stress": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-18": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              },
+              "technical_stress": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-19": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              },
+              "technical_stress": {
+                "completeness": 0.6333333333333333,
+                "faithfulness": 0.6333333333333333,
+                "final": 0.7111111111111111,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6333333333333333,
+                "valid_answer_coverage": 0.5555555555555556
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-20": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-21": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              },
+              "technical_stress": {
+                "completeness": 0.6277777777777778,
+                "faithfulness": 0.6277777777777778,
+                "final": 0.7055555555555556,
+                "misuse": -0.15555555555555556,
+                "required_statement_coverage": 0.6277777777777778,
+                "valid_answer_coverage": 0.55
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-22": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7055555555555556,
+                "misuse": -0.15,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.5555555555555556
+              },
+              "technical_stress": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7055555555555556,
+                "misuse": -0.15,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.5555555555555556
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          },
+          "source-23": {
+            "empty_strata": [],
+            "fixed_weight_delta": {
+              "ordinary": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7055555555555556,
+                "misuse": -0.15,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.5555555555555556
+              },
+              "technical_stress": {
+                "completeness": 0.6305555555555555,
+                "faithfulness": 0.6305555555555555,
+                "final": 0.7055555555555556,
+                "misuse": -0.15,
+                "required_statement_coverage": 0.6305555555555555,
+                "valid_answer_coverage": 0.5555555555555556
+              }
+            },
+            "removed_families": 2,
+            "retained_families": 58,
+            "singleton_strata": []
+          }
+        },
+        "full": {
+          "empty_strata": [],
+          "fixed_weight_delta": {
+            "ordinary": {
+              "completeness": 0.625,
+              "faithfulness": 0.625,
+              "final": 0.7000000000000001,
+              "misuse": -0.15,
+              "required_statement_coverage": 0.625,
+              "valid_answer_coverage": 0.55
+            },
+            "technical_stress": {
+              "completeness": 0.625,
+              "faithfulness": 0.625,
+              "final": 0.7000000000000001,
+              "misuse": -0.15,
+              "required_statement_coverage": 0.625,
+              "valid_answer_coverage": 0.55
+            }
+          },
+          "removed_families": 0,
+          "retained_families": 60,
+          "singleton_strata": []
+        },
+        "misuse_delta_range_when_estimable": [
+          -0.17222222222222222,
+          -0.016666666666666666
+        ],
+        "nonestimable_omissions": 1,
+        "source_chains": 25,
+        "source_stratum_table_sha256": "61d7110765951ab70a9370a52b2696a93963a27eeafca470a868e7f2372df8de"
+      }
+    }
+  }
+}

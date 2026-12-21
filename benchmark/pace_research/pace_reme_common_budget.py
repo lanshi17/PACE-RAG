@@ -22,10 +22,11 @@ from typing import Any
 REPO = Path(__file__).resolve().parents[2]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
+from benchmark.datasets import dataset_path  # noqa: E402
 
 from benchmark.pace_research.evidence_budget import EVIDENCE_TOKEN_BUDGET, evidence_cost  # noqa: E402
 
-DEFAULT_DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+DEFAULT_DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 DEFAULT_POOL = REPO / "tmp/pace-source-coordinate-v5c-20261113/pool.json"
 DEFAULT_ANCHOR_MANIFEST = REPO / "tmp/pace-reme-retrieval-v1/anchors.json"
 DEFAULT_REME_RESULTS = REPO / "tmp/pace-reme-retrieval-v1/reme-results.json"

@@ -33,6 +33,7 @@ from typing import Any
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "benchmark" / "baseline" / "libs" / "light_rag"))
+from benchmark.datasets import dataset_path  # noqa: E402
 
 from benchmark.pace_research.arm_selection import ARMS, select_arm  # noqa: E402
 from benchmark.pace_research.evidence_budget import EVIDENCE_TOKEN_BUDGET, row_cost_fn  # noqa: E402
@@ -59,7 +60,7 @@ def main() -> int:
         rows_by_q[row["question_id"]] = row
     snap = json.loads((snap_dir / "snapshot.json").read_text(encoding="utf-8"))
     questions = json.loads(
-        (REPO / "benchmark" / "qa" / "dataset" / "unified_62_seed42.json").read_text(
+        (dataset_path("prenatal-qa-unified62-seed42", root=REPO)).read_text(
             encoding="utf-8"
         )
     )

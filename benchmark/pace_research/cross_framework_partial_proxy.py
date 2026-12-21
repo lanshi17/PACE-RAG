@@ -19,10 +19,11 @@ from typing import Any
 REPO = Path(__file__).resolve().parents[2]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
+from benchmark.datasets import dataset_path  # noqa: E402
 
 from benchmark.common.unified_corpus import load_corpus_manifest  # noqa: E402
 
-DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 SCORING = REPO / "benchmark/qa/dataset/scoring_config.yaml"
 CANDIDATE = REPO / "docs/2026-12-02/pace-depth16-exact-fragment-paired-posthoc.json"
 BASELINE_DIR = REPO / "benchmark/results/unified62"

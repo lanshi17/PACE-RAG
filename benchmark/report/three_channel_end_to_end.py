@@ -37,13 +37,14 @@ from prenatal_rag.retrieval import (
     parallel_recall,
 )
 
+from benchmark.datasets import dataset_path  # noqa: E402
 from benchmark.baseline.prenatal_rag_client import a_generate, arm_score, score_arm
 from benchmark.common import load_query_vectors, load_scoring_options
 from benchmark.qa import judge_model_from_env, load_questions
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_RESULTS = REPO_ROOT / "benchmark/results/light_rag/pace-b0-evaluation-20260914.json"
-DEFAULT_DATASET = REPO_ROOT / "benchmark/qa/dataset/sample_questions.json"
+DEFAULT_DATASET = dataset_path("prenatal-qa-dev50", root=REPO_ROOT)
 DEFAULT_OUT_DIR = REPO_ROOT / "benchmark/results/corpus-condition-20260915"
 EMBEDDING_CACHE = DEFAULT_OUT_DIR / "query_embeddings.json"
 DATA_ROOT = REPO_ROOT / "benchmark/data"

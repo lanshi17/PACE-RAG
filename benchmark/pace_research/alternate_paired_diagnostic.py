@@ -6,6 +6,12 @@ strictly serial, and relay units/cost are recorded as unknown to the formal
 OpenAI-price ledger.  The output is exploratory evidence only.
 """
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import argparse
 import asyncio
@@ -24,7 +30,7 @@ from benchmark.pace_research.transport import ObservationSink
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_CASES = REPO / "benchmark/results/pace_research/paired_framework/20261122-v16-relevance-preflight/cases.jsonl"
-DEFAULT_DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+DEFAULT_DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 DEFAULT_IDS = ("PU-L1-004", "PU-L1-008", "PU-L1-009", "PU-L2-025")
 
 

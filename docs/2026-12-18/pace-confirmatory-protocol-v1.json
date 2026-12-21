@@ -1,0 +1,125 @@
+{
+  "schema_version": "pace-confirmatory-protocol-v1",
+  "created_at": "2026-12-18",
+  "status": "technical_protocol_pre_registered_pending_clinical_signoff_and_independent_hidden_set",
+  "study_scope": "产前超声/产科指南场景下的条件化证据检索、集合选择与可核验生成；公开医学数据集仅作外部泛化验证。",
+  "primary_hypothesis": "H2: PACE Full 相对冻结的强简单基线 S，在全部合格产前情境家族的主终点上降低不适用证据使用错误率，同时通过预注册质量护栏。",
+  "primary_endpoint": {
+    "name": "inappropriate_evidence_use_error_rate",
+    "unit": "scenario_family",
+    "denominator": "全部合格情境家族；每个家族等权；家族内先汇总变体与重复，再进入配对分析。",
+    "components": [
+      "context_exposure_to_inapplicable_evidence",
+      "clinical_assertion_supported_by_inapplicable_evidence"
+    ],
+    "abstention_policy": "弃答在任务准确率中计为未完成/错误；回答覆盖率与已作答准确率另行报告，不得用有效答案作主终点分母。",
+    "failure_policy": "供应商过滤、超时、空输出和运行错误单独报告并保留在完整 ITT 尝试记录中；不得静默重试、填充或改记为正常弃答。",
+    "effect_target": {
+      "absolute_error_rate_reduction_vs_S_percentage_points": 5.0,
+      "confidence_interval": "95% paired bootstrap CI; upper bound < 0",
+      "interpretation": "规划起点而非临床可接受风险标准；隐藏集打开前由临床负责人确认。"
+    }
+  },
+  "quality_guardrails": {
+    "role": "与主终点共同构成 H2 判读条件；全部护栏必须通过才支持 H2。",
+    "metrics": [
+      "final",
+      "faithfulness",
+      "completeness",
+      "required_statement_coverage",
+      "valid_answer_coverage"
+    ],
+    "constraint": "co-primary strict non-inferiority; non-inferiority margin = 0 percentage points",
+    "interpretation": "0 个百分点是保守研究阈值；更宽临床非劣界需要单独的医学签核，不能由本技术协议自动推定。"
+  },
+  "analysis_plan": {
+    "repetitions_per_question_per_arm": 3,
+    "independent_inference_unit": "scenario_family",
+    "pairing": "PACE Full 与 S 在同一语料、家族变体、生成器、prompt、预算和评分版本上配对。",
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261010,
+    "multiple_comparisons": "RQ1 主比较仅为 P−S；其余对比单列比较族并使用 Holm 校正。",
+    "missing_data_analysis": "ITT 完整分母为主；完整配对与最坏情况敏感性分析均预先报告。",
+    "stop_rule": "隐藏集结果打开后不得因中途结果追加样本、改变主终点或改变护栏判读规则。"
+  },
+  "full_implementation": {
+    "name": "PACE Full native QA",
+    "entrypoint": "prenatal_rag.application.qa:run_qa",
+    "qa_framework": "pace_native",
+    "mandatory_reme": false,
+    "search_request": {
+      "k": 16,
+      "token_budget": 8192,
+      "candidate_limit": 8,
+      "channels": ["bm25", "vector"],
+      "required_roles": ["guideline"],
+      "optimization_profile": "baseline",
+      "as_of_year": "由冻结隐藏集 manifest 指定；不得按结果调参"
+    },
+    "prompt": "prenatal_rag.application.prompt:generation_messages",
+    "decision_and_verification": "prenatal_rag.application.decision; prenatal_rag.service.verify",
+    "generation_policy": "temperature 0; 同一生成器 API; 全部失败与弃答按协议记录",
+    "code_sha256": {
+      "prenatal_rag/application/qa.py": "a39213a9fff24ed312e9153ff79693c07de65bb591b1f572d0070f71461cba71",
+      "prenatal_rag/application/decision.py": "8901acbc9bfbff48c8a73447abca511afc23f4f10a16ba8c396fb62befd66cd1",
+      "prenatal_rag/application/prompt.py": "6f4b50429aa9061efbba70dedad46122b152b85a3af7f6282a2313118aef05e2",
+      "prenatal_rag/service/contracts.py": "9a022f82d01067b45dee66400c6f07c2fc9ec5ab761639f3a138767b4e2d3c7d",
+      "prenatal_rag/service/search.py": "add9f8244567ba4792ac475a4a74efc66d5d15e9cb0cfe275b61598f92f5af57",
+      "prenatal_rag/service/verify.py": "9f11c396498dce6dd8484d4b2a73439af7eaf373271517081325ddde2c582f97",
+      "prenatal_rag/evidence/joint_selection.py": "d9331bd6652815e5f7d838e57dd5d39af4ec25f875df8f3a06eabcb504005421",
+      "prenatal_rag/evidence/metadata.py": "a5445407f28f7ce081a50771b74d834e015d4890f756c508727be5826546a566"
+    }
+  },
+  "strong_simple_baseline_S": {
+    "name": "S_metadata_version",
+    "module": "benchmark.pace_research.strong_simple_s:select_strong_simple",
+    "version": "pace-strong-s-v1",
+    "config": {
+      "k": 16,
+      "token_budget": 8192,
+      "max_per_source": 2,
+      "ranking": "retrieval_rank",
+      "exclude_inapplicable": true,
+      "exclude_version_blocked": true,
+      "use_roles": false,
+      "use_comparison": false,
+      "mmr": false,
+      "mandatory_reme": false
+    },
+    "shared_controls": [
+      "同一融合候选池与候选元数据",
+      "同一 k、token 预算与渲染/token 计费",
+      "同一生成器、temperature、prompt、引用/版本/安全后验与评分版本",
+      "同样可访问三值适用性、时间/版本和撤回元数据"
+    ],
+    "deliberately_excluded": [
+      "联合角色覆盖目标",
+      "冲突比较覆盖目标",
+      "PACE 目标函数奖励/惩罚项",
+      "MMR 或其他重排器"
+    ],
+    "code_sha256": {
+      "benchmark/pace_research/strong_simple_s.py": "a223c2f53b1d1e9cc0aa88a2dd51a22a854370679d5c5592df734fb43104ee34",
+      "benchmark/pace_research/arm_selection.py": "d8116898f4d1436db0dc55efbbfdb72eb3feb54f6af8af45a671f124e17021e5"
+    }
+  },
+  "hidden_dataset": {
+    "status": "not_created",
+    "planned_allocation_slots": 60,
+    "planned_variants_per_family": 3,
+    "actual_authored_questions": 0,
+    "gold_frozen": false,
+    "creation_owner": "独立临床出题者/保管者，仓库外受控保管；开发者不接触具体隐藏题或逐题结果。",
+    "note": "60 个名额不是功效保证；须先用开发试标估计基线事件率、家族内相关、评审一致性和样本量。"
+  },
+  "review_artifacts": {
+    "label_studio_manifest": "docs/2026-12-18/pace-label-studio-review-manifest.json",
+    "r2_clinical_review_A": "benchmark/qa/dataset/pace_conditions_v1/review_package_A.json",
+    "r2_clinical_review_B": "benchmark/qa/dataset/pace_conditions_v1/review_package_B.json",
+    "r2_review_package_sha256": {
+      "review_package_A.json": "14b65e9daac529572f4ae97fea754695d66bf57e1d303c1ca2d8979d30b0045c",
+      "review_package_B.json": "1ef4be33836075ded39defddfdafaf83d0d12b47f61bbdbade12f4b9c2cc4e0e"
+    },
+    "human_journal": "尚无真实专家判断；Label Studio 仅收集人工审核，不自动生成 gold。"
+  }
+}

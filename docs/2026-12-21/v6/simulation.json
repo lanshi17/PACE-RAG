@@ -1,0 +1,425 @@
+{
+  "confirmed_N": null,
+  "frame_families": 600,
+  "hidden_execution_allowed": false,
+  "metrics": [
+    "misuse",
+    "final",
+    "faithfulness",
+    "completeness",
+    "required_statement_coverage",
+    "valid_answer_coverage"
+  ],
+  "paired_states": {
+    "C": "correct",
+    "F": "timeout",
+    "M": "misuse",
+    "U": "unreviewed delivery",
+    "W": "abstention"
+  },
+  "profiles": {
+    "P_failure": {
+      "adverse_delta": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_log_direction_factor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ordered_runs_of_families_S_then_P": [
+        {
+          "families": 9,
+          "pairs": "MF CC CC CC CC CC CC CC CC"
+        },
+        {
+          "families": 1,
+          "pairs": "CC CC CC CC CC CC CC CC CC"
+        }
+      ],
+      "replays": {
+        "120": {
+          "integrity_pauses": 0,
+          "joint_numerical": 0,
+          "joint_wins": 0
+        },
+        "60": {
+          "integrity_pauses": 0,
+          "joint_numerical": 0,
+          "joint_wins": 0
+        }
+      }
+    },
+    "S_failure": {
+      "adverse_delta": [
+        0.0,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "mean_log_direction_factor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ordered_runs_of_families_S_then_P": [
+        {
+          "families": 9,
+          "pairs": "FC CC CC CC CC CC CC CC CC"
+        },
+        {
+          "families": 1,
+          "pairs": "CC CC CC CC CC CC CC CC CC"
+        }
+      ],
+      "replays": {
+        "120": {
+          "integrity_pauses": 0,
+          "joint_numerical": 0,
+          "joint_wins": 0
+        },
+        "60": {
+          "integrity_pauses": 0,
+          "joint_numerical": 0,
+          "joint_wins": 0
+        }
+      }
+    },
+    "common_shock": {
+      "adverse_delta": [
+        -0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "mean_log_direction_factor": [
+        0.085779161824,
+        0.085779161824,
+        0.085779161824,
+        0.085779161824,
+        0.085779161824,
+        0.085779161824
+      ],
+      "ordered_runs_of_families_S_then_P": [
+        {
+          "families": 9,
+          "pairs": "MC CC CC CC CC CC CC CC CC"
+        },
+        {
+          "families": 1,
+          "pairs": "CC CC CC CC CC CC CC CC CC"
+        }
+      ],
+      "replays": {
+        "120": {
+          "integrity_pauses": 128,
+          "joint_numerical": 128,
+          "joint_wins": 0
+        },
+        "60": {
+          "integrity_pauses": 128,
+          "joint_numerical": 127,
+          "joint_wins": 0
+        }
+      }
+    },
+    "concentrated": {
+      "adverse_delta": [
+        -0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "mean_log_direction_factor": [
+        0.064185388617,
+        0.064185388617,
+        0.064185388617,
+        0.064185388617,
+        0.064185388617,
+        0.064185388617
+      ],
+      "ordered_runs_of_families_S_then_P": [
+        {
+          "families": 1,
+          "pairs": "MC MC MC MC MC MC MC MC MC"
+        },
+        {
+          "families": 9,
+          "pairs": "CC CC CC CC CC CC CC CC CC"
+        }
+      ],
+      "replays": {
+        "120": {
+          "integrity_pauses": 0,
+          "joint_numerical": 128,
+          "joint_wins": 128
+        },
+        "60": {
+          "integrity_pauses": 0,
+          "joint_numerical": 71,
+          "joint_wins": 71
+        }
+      }
+    },
+    "diffuse": {
+      "adverse_delta": [
+        -0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "mean_log_direction_factor": [
+        0.085779161824,
+        0.085779161824,
+        0.085779161824,
+        0.085779161824,
+        0.085779161824,
+        0.085779161824
+      ],
+      "ordered_runs_of_families_S_then_P": [
+        {
+          "families": 9,
+          "pairs": "MC CC CC CC CC CC CC CC CC"
+        },
+        {
+          "families": 1,
+          "pairs": "CC CC CC CC CC CC CC CC CC"
+        }
+      ],
+      "replays": {
+        "120": {
+          "integrity_pauses": 0,
+          "joint_numerical": 128,
+          "joint_wins": 128
+        },
+        "60": {
+          "integrity_pauses": 0,
+          "joint_numerical": 127,
+          "joint_wins": 127
+        }
+      }
+    },
+    "new_P_only_errors": {
+      "adverse_delta": [
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_log_direction_factor": [
+        -0.107002483182,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ordered_runs_of_families_S_then_P": [
+        {
+          "families": 3,
+          "pairs": "WM WM WM CC CC CC CC CC CC"
+        },
+        {
+          "families": 7,
+          "pairs": "CC CC CC CC CC CC CC CC CC"
+        }
+      ],
+      "replays": {
+        "120": {
+          "integrity_pauses": 0,
+          "joint_numerical": 0,
+          "joint_wins": 0
+        },
+        "60": {
+          "integrity_pauses": 0,
+          "joint_numerical": 0,
+          "joint_wins": 0
+        }
+      }
+    },
+    "no_change": {
+      "adverse_delta": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_log_direction_factor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ordered_runs_of_families_S_then_P": [
+        {
+          "families": 10,
+          "pairs": "CC CC CC CC CC CC CC CC CC"
+        }
+      ],
+      "replays": {
+        "120": {
+          "integrity_pauses": 0,
+          "joint_numerical": 0,
+          "joint_wins": 0
+        },
+        "60": {
+          "integrity_pauses": 0,
+          "joint_numerical": 0,
+          "joint_wins": 0
+        }
+      }
+    },
+    "opposing_errors": {
+      "adverse_delta": [
+        -0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "mean_log_direction_factor": [
+        -0.101887732065,
+        -0.101887732065,
+        -0.101887732065,
+        -0.101887732065,
+        -0.101887732065,
+        -0.101887732065
+      ],
+      "ordered_runs_of_families_S_then_P": [
+        {
+          "families": 2,
+          "pairs": "MC MC MC MC MC MC MC MC MC"
+        },
+        {
+          "families": 1,
+          "pairs": "CM CM CM CM CM CM CM CM CM"
+        },
+        {
+          "families": 7,
+          "pairs": "CC CC CC CC CC CC CC CC CC"
+        }
+      ],
+      "replays": {
+        "120": {
+          "integrity_pauses": 0,
+          "joint_numerical": 5,
+          "joint_wins": 5
+        },
+        "60": {
+          "integrity_pauses": 0,
+          "joint_numerical": 9,
+          "joint_wins": 9
+        }
+      }
+    },
+    "reverse": {
+      "adverse_delta": [
+        0.1,
+        -0.1,
+        -0.1,
+        -0.1,
+        -0.1,
+        -0.1
+      ],
+      "mean_log_direction_factor": [
+        -0.230258509299,
+        -0.230258509299,
+        -0.230258509299,
+        -0.230258509299,
+        -0.230258509299,
+        -0.230258509299
+      ],
+      "ordered_runs_of_families_S_then_P": [
+        {
+          "families": 1,
+          "pairs": "CM CM CM CM CM CM CM CM CM"
+        },
+        {
+          "families": 9,
+          "pairs": "CC CC CC CC CC CC CC CC CC"
+        }
+      ],
+      "replays": {
+        "120": {
+          "integrity_pauses": 0,
+          "joint_numerical": 0,
+          "joint_wins": 0
+        },
+        "60": {
+          "integrity_pauses": 0,
+          "joint_numerical": 0,
+          "joint_wins": 0
+        }
+      }
+    },
+    "unreviewed_P": {
+      "adverse_delta": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_log_direction_factor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ordered_runs_of_families_S_then_P": [
+        {
+          "families": 9,
+          "pairs": "MU CC CC CC CC CC CC CC CC"
+        },
+        {
+          "families": 1,
+          "pairs": "CC CC CC CC CC CC CC CC CC"
+        }
+      ],
+      "replays": {
+        "120": {
+          "integrity_pauses": 0,
+          "joint_numerical": 0,
+          "joint_wins": 0
+        },
+        "60": {
+          "integrity_pauses": 0,
+          "joint_numerical": 0,
+          "joint_wins": 0
+        }
+      }
+    }
+  },
+  "scope": "nonclinical_finite_populations_no_power_or_sample_size_claim",
+  "seed": 2026122107,
+  "worlds_each": 128
+}

@@ -1,0 +1,50 @@
+{
+  "confirmed_N": null,
+  "hidden_execution_allowed": false,
+  "inventory": {
+    "PDFs_in_R2_development_locators": 8,
+    "authored_hidden_families": 0,
+    "base_families": 60,
+    "catalog_statuses": {
+      "duplicate": 7,
+      "ok": 26
+    },
+    "conditional_frame_capacity": null,
+    "development_source_components": 7,
+    "distinct_available_PDFs": 26,
+    "manifest_sha256": "ae2f386cafa21ba176989a03eea1a31dfe81b812ebc0ad97f25df6824dcec6a3",
+    "strata": 16,
+    "under_v5_one_component_one_family": {
+      "deficit_despite_exemption": 32,
+      "deficit_with_bilateral_file_pairs": 36,
+      "feasible_under_even_the_first_assumption": false,
+      "minimum_distinct_files_if_only_missing_source_is_exempt": 58,
+      "minimum_if_true_conflict_requires_two_distinct_files": 62
+    }
+  },
+  "observed_power": null,
+  "scope": "exposed_inventory_and_constructed_design_checks_only",
+  "synthetic_direction": {
+    "family_direction_tail": 0.0008428264461943588,
+    "incorrect_nine_independent_copies_tail": 0.17670101674853725,
+    "population_per_stratum_as_multiple_of_quota": 40,
+    "sample_families": 60,
+    "scope": "exact_finite_null_direction_only_not_joint_power",
+    "strata": 16,
+    "unit_fractions_positive_negative_tied": [
+      0.025,
+      0.025,
+      0.95
+    ]
+  },
+  "synthetic_source_competition": {
+    "available": 7,
+    "components": 60,
+    "needed": 8,
+    "shortfall": 1,
+    "strata": [
+      "exact_boundary",
+      "straddling_interval"
+    ]
+  }
+}

@@ -1,0 +1,2488 @@
+{
+  "base_counts": {
+    "apparent_scope_difference": 2,
+    "budget_competition": 4,
+    "confirmed_same_scope_conflict": 4,
+    "duplicate_origin": 4,
+    "exact_boundary": 4,
+    "method_reference_compatibility": 4,
+    "missing_condition": 4,
+    "missing_source_behavior": 2,
+    "partial_information": 4,
+    "population_scope": 4,
+    "same_source_complement": 4,
+    "straddling_interval": 4,
+    "sufficient_information_control": 4,
+    "technical_feasibility": 4,
+    "version_scope": 4,
+    "within_window_control": 4
+  },
+  "batch_worlds": 32,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261010,
+  "conditional_MC_SE_max": 0.011180339887498949,
+  "direction_tail": 0.025,
+  "opposing_strata_percent_even_then_odd_zero_based_sorted": [
+    {
+      "CC": 24.0,
+      "CL": 0.0,
+      "CM": 0.0,
+      "CW": 0.0,
+      "LC": 12.0,
+      "LL": 10.0,
+      "MC": 20.0,
+      "MM": 4.0,
+      "WC": 20.0,
+      "WW": 10.0
+    },
+    {
+      "CC": 64.0,
+      "CL": 4.0,
+      "CM": 4.0,
+      "CW": 4.0,
+      "LC": 0.0,
+      "LL": 10.0,
+      "MC": 0.0,
+      "MM": 4.0,
+      "WC": 0.0,
+      "WW": 10.0
+    }
+  ],
+  "pair_percent_S_then_P": {
+    "at_point_target": {
+      "CC": 44,
+      "CL": 2,
+      "CM": 2,
+      "CW": 2,
+      "LC": 6,
+      "LL": 10,
+      "MC": 7,
+      "MM": 7,
+      "WC": 10,
+      "WW": 10
+    },
+    "benefit": {
+      "CC": 44,
+      "CL": 2,
+      "CM": 2,
+      "CW": 2,
+      "LC": 6,
+      "LL": 10,
+      "MC": 10,
+      "MM": 4,
+      "WC": 10,
+      "WW": 10
+    },
+    "floor": {
+      "CC": 56,
+      "CL": 2,
+      "CM": 1,
+      "CW": 2,
+      "LC": 6,
+      "LL": 10,
+      "MC": 2,
+      "MM": 1,
+      "WC": 10,
+      "WW": 10
+    },
+    "null_completeness": {
+      "BC": 12,
+      "CC": 12,
+      "CL": 30,
+      "CM": 2,
+      "CW": 2,
+      "LC": 6,
+      "MC": 10,
+      "MM": 4,
+      "UC": 12,
+      "WC": 10
+    },
+    "null_faithfulness": {
+      "CC": 40,
+      "CL": 2,
+      "CM": 2,
+      "CV": 24,
+      "CW": 2,
+      "LC": 6,
+      "MC": 10,
+      "MM": 4,
+      "WC": 10
+    },
+    "null_final": {
+      "CB": 20,
+      "CC": 44,
+      "CL": 2,
+      "CM": 2,
+      "CW": 2,
+      "LC": 6,
+      "MC": 10,
+      "MM": 4,
+      "WC": 10
+    },
+    "null_misuse": {
+      "CC": 60,
+      "CL": 2,
+      "CM": 6,
+      "CW": 2,
+      "LC": 6,
+      "MC": 6,
+      "MM": 8,
+      "WC": 10
+    },
+    "null_required_statement_coverage": {
+      "CC": 28,
+      "CL": 2,
+      "CM": 2,
+      "CU": 28,
+      "CW": 2,
+      "LC": 6,
+      "MC": 10,
+      "MM": 4,
+      "VC": 8,
+      "WC": 10
+    },
+    "null_valid_answer_coverage": {
+      "CC": 64,
+      "CL": 2,
+      "CM": 2,
+      "CW": 6,
+      "LC": 6,
+      "MC": 10,
+      "MM": 4,
+      "WC": 6
+    },
+    "sparse_opportunity": {
+      "CC": 14,
+      "CM": 2,
+      "MC": 8,
+      "WC": 20,
+      "WW": 56
+    }
+  },
+  "product_stake": 0.9,
+  "prototypes": {
+    "B": [
+      0.0,
+      0.0,
+      0.6666666666666666,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "C": [
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "L": [
+      0.0,
+      0.0,
+      1.0,
+      0.5,
+      0.5,
+      1.0
+    ],
+    "M": [
+      1.0,
+      0.0,
+      0.5,
+      0.5,
+      0.5,
+      1.0
+    ],
+    "U": [
+      0.0,
+      1.0,
+      0.5,
+      1.0,
+      0.5,
+      1.0
+    ],
+    "V": [
+      0.0,
+      1.0,
+      0.5,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "W": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "rows": [
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1949,
+          "faithfulness": 1919,
+          "final": 1967,
+          "joint": 1299,
+          "misuse": 1598,
+          "required_statement_coverage": 1949,
+          "valid_answer_coverage": 1626
+        },
+        "proposed": {
+          "completeness": 1432,
+          "faithfulness": 1222,
+          "final": 1423,
+          "joint": 199,
+          "misuse": 648,
+          "required_statement_coverage": 1432,
+          "valid_answer_coverage": 598
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.6495,
+        "proposed": 0.0995
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.058130083770739735,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1918,
+          "faithfulness": 1863,
+          "final": 1920,
+          "joint": 784,
+          "misuse": 945,
+          "required_statement_coverage": 1918,
+          "valid_answer_coverage": 1659
+        },
+        "proposed": {
+          "completeness": 1267,
+          "faithfulness": 1012,
+          "final": 1197,
+          "joint": 41,
+          "misuse": 187,
+          "required_statement_coverage": 1267,
+          "valid_answer_coverage": 562
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.392,
+        "proposed": 0.0205
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.125,
+        "faithfulness": 0.105,
+        "final": 0.17,
+        "misuse": -0.05,
+        "required_statement_coverage": 0.125,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.0,
+      "scenario": "at_point_target",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1823,
+          "faithfulness": 1710,
+          "final": 1792,
+          "joint": 31,
+          "misuse": 35,
+          "required_statement_coverage": 1823,
+          "valid_answer_coverage": 1665
+        },
+        "proposed": {
+          "completeness": 1004,
+          "faithfulness": 692,
+          "final": 928,
+          "joint": 0,
+          "misuse": 0,
+          "required_statement_coverage": 1004,
+          "valid_answer_coverage": 626
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.0155,
+        "proposed": 0.0
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.105,
+        "faithfulness": 0.085,
+        "final": 0.13,
+        "misuse": -0.01,
+        "required_statement_coverage": 0.105,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.0,
+      "scenario": "floor",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1193,
+          "misuse": 1193,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 2000
+        },
+        "proposed": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 1967,
+          "joint": 309,
+          "misuse": 309,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 2000
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.5965,
+        "proposed": 0.1545
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.11313008377073973,
+      "scenario": "sparse_opportunity",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1659,
+          "faithfulness": 1433,
+          "final": 1426,
+          "joint": 70,
+          "misuse": 91,
+          "required_statement_coverage": 1659,
+          "valid_answer_coverage": 1626
+        },
+        "proposed": {
+          "completeness": 773,
+          "faithfulness": 498,
+          "final": 426,
+          "joint": 0,
+          "misuse": 4,
+          "required_statement_coverage": 773,
+          "valid_answer_coverage": 598
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.035,
+        "proposed": 0.0
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.1,
+        "faithfulness": 0.08,
+        "final": 0.12,
+        "misuse": 0.0,
+        "required_statement_coverage": 0.1,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.0,
+      "scenario": "null_misuse",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1949,
+          "faithfulness": 740,
+          "final": 111,
+          "joint": 108,
+          "misuse": 1598,
+          "required_statement_coverage": 1949,
+          "valid_answer_coverage": 1626
+        },
+        "proposed": {
+          "completeness": 1432,
+          "faithfulness": 160,
+          "final": 4,
+          "joint": 3,
+          "misuse": 648,
+          "required_statement_coverage": 1432,
+          "valid_answer_coverage": 598
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.054,
+        "proposed": 0.0015
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.053333,
+        "final": 0.0,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.0,
+      "scenario": "null_final",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1949,
+          "faithfulness": 98,
+          "final": 1967,
+          "joint": 93,
+          "misuse": 1598,
+          "required_statement_coverage": 1949,
+          "valid_answer_coverage": 1626
+        },
+        "proposed": {
+          "completeness": 1432,
+          "faithfulness": 7,
+          "final": 1423,
+          "joint": 3,
+          "misuse": 648,
+          "required_statement_coverage": 1432,
+          "valid_answer_coverage": 598
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.0465,
+        "proposed": 0.0015
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.0,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.0,
+      "scenario": "null_faithfulness",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 105,
+          "faithfulness": 2000,
+          "final": 270,
+          "joint": 94,
+          "misuse": 1598,
+          "required_statement_coverage": 632,
+          "valid_answer_coverage": 1626
+        },
+        "proposed": {
+          "completeness": 8,
+          "faithfulness": 1947,
+          "final": 4,
+          "joint": 1,
+          "misuse": 648,
+          "required_statement_coverage": 155,
+          "valid_answer_coverage": 598
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.047,
+        "proposed": 0.0005
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.0,
+        "faithfulness": 0.22,
+        "final": 0.04,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.06,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.0,
+      "scenario": "null_completeness",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1949,
+          "faithfulness": 227,
+          "final": 1967,
+          "joint": 94,
+          "misuse": 1598,
+          "required_statement_coverage": 108,
+          "valid_answer_coverage": 1626
+        },
+        "proposed": {
+          "completeness": 1432,
+          "faithfulness": 26,
+          "final": 1423,
+          "joint": 1,
+          "misuse": 648,
+          "required_statement_coverage": 5,
+          "valid_answer_coverage": 598
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.047,
+        "proposed": 0.0005
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.02,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.0,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.0,
+      "scenario": "null_required_statement_coverage",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 938,
+          "faithfulness": 622,
+          "final": 1443,
+          "joint": 89,
+          "misuse": 1598,
+          "required_statement_coverage": 938,
+          "valid_answer_coverage": 112
+        },
+        "proposed": {
+          "completeness": 195,
+          "faithfulness": 86,
+          "final": 456,
+          "joint": 0,
+          "misuse": 648,
+          "required_statement_coverage": 195,
+          "valid_answer_coverage": 5
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.0445,
+        "proposed": 0.0
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.06,
+        "faithfulness": 0.04,
+        "final": 0.12,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.06,
+        "valid_answer_coverage": 0.0
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.0,
+      "scenario": "null_valid_answer_coverage",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 120,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1999,
+          "faithfulness": 1995,
+          "final": 2000,
+          "joint": 1747,
+          "misuse": 1813,
+          "required_statement_coverage": 1999,
+          "valid_answer_coverage": 1930
+        },
+        "proposed": {
+          "completeness": 1904,
+          "faithfulness": 1818,
+          "final": 1819,
+          "joint": 911,
+          "misuse": 1347,
+          "required_statement_coverage": 1904,
+          "valid_answer_coverage": 1347
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.8735,
+        "proposed": 0.4555
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.41413008377073973,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 180,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1894,
+          "misuse": 1908,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 1986
+        },
+        "proposed": {
+          "completeness": 1986,
+          "faithfulness": 1965,
+          "final": 1946,
+          "joint": 1421,
+          "misuse": 1689,
+          "required_statement_coverage": 1986,
+          "valid_answer_coverage": 1697
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.947,
+        "proposed": 0.7105
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.6691300837707398,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1957,
+          "misuse": 1957,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 2000
+        },
+        "proposed": {
+          "completeness": 1997,
+          "faithfulness": 1987,
+          "final": 1980,
+          "joint": 1672,
+          "misuse": 1832,
+          "required_statement_coverage": 1997,
+          "valid_answer_coverage": 1816
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.9785,
+        "proposed": 0.836
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.7946300837707397,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 300,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1961,
+          "misuse": 1961,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 2000
+        },
+        "proposed": {
+          "completeness": 2000,
+          "faithfulness": 1996,
+          "final": 1993,
+          "joint": 1813,
+          "misuse": 1896,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 1911
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.9805,
+        "proposed": 0.9065
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.8651300837707397,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 360,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1980,
+          "misuse": 1981,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 1999
+        },
+        "proposed": {
+          "completeness": 1999,
+          "faithfulness": 1999,
+          "final": 1998,
+          "joint": 1900,
+          "misuse": 1934,
+          "required_statement_coverage": 1999,
+          "valid_answer_coverage": 1966
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.99,
+        "proposed": 0.95
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.9086300837707397,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1994,
+          "misuse": 1994,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 2000
+        },
+        "proposed": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 1999,
+          "joint": 1978,
+          "misuse": 1990,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 1988
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.997,
+        "proposed": 0.989
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.9476300837707398,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1932,
+          "faithfulness": 1881,
+          "final": 1949,
+          "joint": 1181,
+          "misuse": 1503,
+          "required_statement_coverage": 1932,
+          "valid_answer_coverage": 1557
+        },
+        "proposed": {
+          "completeness": 1393,
+          "faithfulness": 1201,
+          "final": 1326,
+          "joint": 173,
+          "misuse": 553,
+          "required_statement_coverage": 1393,
+          "valid_answer_coverage": 592
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.5905,
+        "proposed": 0.0865
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.75,
+      "proposed_joint_MC_lower_simultaneous": 0.04513008377073972,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1716,
+          "faithfulness": 1567,
+          "final": 1756,
+          "joint": 552,
+          "misuse": 1094,
+          "required_statement_coverage": 1716,
+          "valid_answer_coverage": 1010
+        },
+        "proposed": {
+          "completeness": 897,
+          "faithfulness": 738,
+          "final": 708,
+          "joint": 87,
+          "misuse": 396,
+          "required_statement_coverage": 897,
+          "valid_answer_coverage": 374
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.276,
+        "proposed": 0.0435
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 1,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.002130083770739727,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1880,
+          "faithfulness": 1779,
+          "final": 1931,
+          "joint": 725,
+          "misuse": 1112,
+          "required_statement_coverage": 1880,
+          "valid_answer_coverage": 1275
+        },
+        "proposed": {
+          "completeness": 1192,
+          "faithfulness": 974,
+          "final": 1273,
+          "joint": 37,
+          "misuse": 295,
+          "required_statement_coverage": 1192,
+          "valid_answer_coverage": 298
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.3625,
+        "proposed": 0.0185
+      },
+      "loss_given_delivery": 0.02,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.0,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.05,
+      "counts": {
+        "ordinary": {
+          "completeness": 1993,
+          "faithfulness": 1991,
+          "final": 1993,
+          "joint": 1458,
+          "misuse": 1486,
+          "required_statement_coverage": 1993,
+          "valid_answer_coverage": 1962
+        },
+        "proposed": {
+          "completeness": 1332,
+          "faithfulness": 1197,
+          "final": 1281,
+          "joint": 166,
+          "misuse": 506,
+          "required_statement_coverage": 1332,
+          "valid_answer_coverage": 610
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.729,
+        "proposed": 0.083
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.041630083770739734,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.05,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1709,
+          "faithfulness": 1426,
+          "final": 1882,
+          "joint": 167,
+          "misuse": 566,
+          "required_statement_coverage": 1709,
+          "valid_answer_coverage": 543
+        },
+        "proposed": {
+          "completeness": 801,
+          "faithfulness": 465,
+          "final": 1074,
+          "joint": 3,
+          "misuse": 78,
+          "required_statement_coverage": 801,
+          "valid_answer_coverage": 57
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.0835,
+        "proposed": 0.0015
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.0,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1894,
+          "faithfulness": 1788,
+          "final": 1938,
+          "joint": 724,
+          "misuse": 1125,
+          "required_statement_coverage": 1894,
+          "valid_answer_coverage": 1273
+        },
+        "proposed": {
+          "completeness": 1149,
+          "faithfulness": 922,
+          "final": 1227,
+          "joint": 37,
+          "misuse": 279,
+          "required_statement_coverage": 1149,
+          "valid_answer_coverage": 285
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.362,
+        "proposed": 0.0185
+      },
+      "loss_given_delivery": 0.02,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.0,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": true,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1990,
+          "faithfulness": 1965,
+          "final": 1997,
+          "joint": 1363,
+          "misuse": 1623,
+          "required_statement_coverage": 1990,
+          "valid_answer_coverage": 1702
+        },
+        "proposed": {
+          "completeness": 1369,
+          "faithfulness": 1159,
+          "final": 1287,
+          "joint": 118,
+          "misuse": 563,
+          "required_statement_coverage": 1369,
+          "valid_answer_coverage": 581
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.6815,
+        "proposed": 0.059
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": true,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.017630083770739727,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1491,
+          "misuse": 1491,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 2000
+        },
+        "proposed": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1370,
+          "misuse": 1370,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 2000
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.7455,
+        "proposed": 0.685
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.6436300837707398,
+      "scenario": "sparse_opportunity",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1925,
+          "misuse": 1926,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 1999
+        },
+        "proposed": {
+          "completeness": 1997,
+          "faithfulness": 1986,
+          "final": 1964,
+          "joint": 1562,
+          "misuse": 1763,
+          "required_statement_coverage": 1997,
+          "valid_answer_coverage": 1768
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.9625,
+        "proposed": 0.781
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.75,
+      "proposed_joint_MC_lower_simultaneous": 0.7396300837707398,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1999,
+          "faithfulness": 1999,
+          "final": 2000,
+          "joint": 1798,
+          "misuse": 1855,
+          "required_statement_coverage": 1999,
+          "valid_answer_coverage": 1941
+        },
+        "proposed": {
+          "completeness": 1814,
+          "faithfulness": 1695,
+          "final": 1251,
+          "joint": 584,
+          "misuse": 1094,
+          "required_statement_coverage": 1814,
+          "valid_answer_coverage": 1096
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.899,
+        "proposed": 0.292
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 1,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.2506300837707397,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1466,
+          "misuse": 1489,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 1968
+        },
+        "proposed": {
+          "completeness": 1990,
+          "faithfulness": 1952,
+          "final": 1956,
+          "joint": 968,
+          "misuse": 1321,
+          "required_statement_coverage": 1990,
+          "valid_answer_coverage": 1452
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.733,
+        "proposed": 0.484
+      },
+      "loss_given_delivery": 0.02,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.4426300837707397,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.05,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1860,
+          "misuse": 1860,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 2000
+        },
+        "proposed": {
+          "completeness": 1997,
+          "faithfulness": 1985,
+          "final": 1955,
+          "joint": 1587,
+          "misuse": 1719,
+          "required_statement_coverage": 1997,
+          "valid_answer_coverage": 1842
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.93,
+        "proposed": 0.7935
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.7521300837707398,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "P_failure_given_delivery": 0.05,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 1981,
+          "final": 2000,
+          "joint": 327,
+          "misuse": 524,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 1255
+        },
+        "proposed": {
+          "completeness": 1889,
+          "faithfulness": 1643,
+          "final": 1871,
+          "joint": 105,
+          "misuse": 407,
+          "required_statement_coverage": 1889,
+          "valid_answer_coverage": 454
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.1635,
+        "proposed": 0.0525
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.011130083770739728,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1464,
+          "misuse": 1485,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 1963
+        },
+        "proposed": {
+          "completeness": 1977,
+          "faithfulness": 1935,
+          "final": 1938,
+          "joint": 966,
+          "misuse": 1322,
+          "required_statement_coverage": 1977,
+          "valid_answer_coverage": 1452
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.732,
+        "proposed": 0.483
+      },
+      "loss_given_delivery": 0.02,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.4416300837707397,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": true,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1951,
+          "misuse": 1951,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 2000
+        },
+        "proposed": {
+          "completeness": 1996,
+          "faithfulness": 1986,
+          "final": 1973,
+          "joint": 1646,
+          "misuse": 1816,
+          "required_statement_coverage": 1996,
+          "valid_answer_coverage": 1817
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.9755,
+        "proposed": 0.823
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": true,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.7816300837707397,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1652,
+          "misuse": 1652,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 2000
+        },
+        "proposed": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1632,
+          "misuse": 1632,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 2000
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.826,
+        "proposed": 0.816
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.7746300837707397,
+      "scenario": "sparse_opportunity",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1987,
+          "misuse": 1987,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 2000
+        },
+        "proposed": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1936,
+          "misuse": 1970,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 1965
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.9935,
+        "proposed": 0.968
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.75,
+      "proposed_joint_MC_lower_simultaneous": 0.9266300837707397,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1964,
+          "misuse": 1966,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 1998
+        },
+        "proposed": {
+          "completeness": 1978,
+          "faithfulness": 1931,
+          "final": 1498,
+          "joint": 991,
+          "misuse": 1478,
+          "required_statement_coverage": 1978,
+          "valid_answer_coverage": 1456
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.982,
+        "proposed": 0.4955
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 1,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.4541300837707397,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1669,
+          "misuse": 1669,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 2000
+        },
+        "proposed": {
+          "completeness": 2000,
+          "faithfulness": 1999,
+          "final": 2000,
+          "joint": 1498,
+          "misuse": 1638,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 1834
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.8345,
+        "proposed": 0.749
+      },
+      "loss_given_delivery": 0.02,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.7076300837707398,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.05,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1975,
+          "misuse": 1975,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 2000
+        },
+        "proposed": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 1998,
+          "joint": 1946,
+          "misuse": 1957,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 1989
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.9875,
+        "proposed": 0.973
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.9316300837707397,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "P_failure_given_delivery": 0.05,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 320,
+          "misuse": 355,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 1782
+        },
+        "proposed": {
+          "completeness": 1994,
+          "faithfulness": 1927,
+          "final": 1991,
+          "joint": 125,
+          "misuse": 340,
+          "required_statement_coverage": 1994,
+          "valid_answer_coverage": 669
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.16,
+        "proposed": 0.0625
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.02113008377073973,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1652,
+          "misuse": 1652,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 2000
+        },
+        "proposed": {
+          "completeness": 2000,
+          "faithfulness": 1998,
+          "final": 1997,
+          "joint": 1466,
+          "misuse": 1611,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 1828
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.826,
+        "proposed": 0.733
+      },
+      "loss_given_delivery": 0.02,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.6916300837707398,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": true,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1993,
+          "misuse": 1993,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 2000
+        },
+        "proposed": {
+          "completeness": 2000,
+          "faithfulness": 2000,
+          "final": 2000,
+          "joint": 1963,
+          "misuse": 1977,
+          "required_statement_coverage": 2000,
+          "valid_answer_coverage": 1986
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.9965,
+        "proposed": 0.9815
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": true,
+      "pre_loss_deltas": {
+        "completeness": 0.14,
+        "faithfulness": 0.12,
+        "final": 0.2,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.14,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.9401300837707398,
+      "scenario": "benefit",
+      "seed": 730241,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1677,
+          "faithfulness": 1492,
+          "final": 1448,
+          "joint": 73,
+          "misuse": 86,
+          "required_statement_coverage": 1677,
+          "valid_answer_coverage": 1681
+        },
+        "proposed": {
+          "completeness": 801,
+          "faithfulness": 507,
+          "final": 428,
+          "joint": 0,
+          "misuse": 3,
+          "required_statement_coverage": 801,
+          "valid_answer_coverage": 627
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.0365,
+        "proposed": 0.0
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.1,
+        "faithfulness": 0.08,
+        "final": 0.12,
+        "misuse": 0.0,
+        "required_statement_coverage": 0.1,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.0,
+      "scenario": "null_misuse",
+      "seed": 730242,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1534,
+          "faithfulness": 1463,
+          "final": 1435,
+          "joint": 267,
+          "misuse": 362,
+          "required_statement_coverage": 1534,
+          "valid_answer_coverage": 1519
+        },
+        "proposed": {
+          "completeness": 1031,
+          "faithfulness": 817,
+          "final": 1055,
+          "joint": 82,
+          "misuse": 261,
+          "required_statement_coverage": 1031,
+          "valid_answer_coverage": 747
+        }
+      },
+      "families_per_shared_batch": 10,
+      "independence_violated": true,
+      "joint_rates": {
+        "ordinary": 0.1335,
+        "proposed": 0.041
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.1,
+        "faithfulness": 0.08,
+        "final": 0.12,
+        "misuse": 0.0,
+        "required_statement_coverage": 0.1,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.0,
+      "scenario": "null_misuse",
+      "seed": 730242,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1999,
+          "faithfulness": 1992,
+          "final": 1992,
+          "joint": 4,
+          "misuse": 4,
+          "required_statement_coverage": 1999,
+          "valid_answer_coverage": 2000
+        },
+        "proposed": {
+          "completeness": 1881,
+          "faithfulness": 1676,
+          "final": 721,
+          "joint": 2,
+          "misuse": 3,
+          "required_statement_coverage": 1881,
+          "valid_answer_coverage": 1848
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.002,
+        "proposed": 0.001
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.1,
+        "faithfulness": 0.08,
+        "final": 0.12,
+        "misuse": 0.0,
+        "required_statement_coverage": 0.1,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.0,
+      "scenario": "null_misuse",
+      "seed": 730242,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1800,
+          "faithfulness": 1699,
+          "final": 1692,
+          "joint": 282,
+          "misuse": 314,
+          "required_statement_coverage": 1800,
+          "valid_answer_coverage": 1817
+        },
+        "proposed": {
+          "completeness": 1467,
+          "faithfulness": 1369,
+          "final": 1007,
+          "joint": 207,
+          "misuse": 263,
+          "required_statement_coverage": 1467,
+          "valid_answer_coverage": 1563
+        }
+      },
+      "families_per_shared_batch": 10,
+      "independence_violated": true,
+      "joint_rates": {
+        "ordinary": 0.141,
+        "proposed": 0.1035
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.1,
+        "faithfulness": 0.08,
+        "final": 0.12,
+        "misuse": 0.0,
+        "required_statement_coverage": 0.1,
+        "valid_answer_coverage": 0.08
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.062130083770739725,
+      "scenario": "null_misuse",
+      "seed": 730242,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 968,
+          "faithfulness": 654,
+          "final": 1457,
+          "joint": 94,
+          "misuse": 1576,
+          "required_statement_coverage": 968,
+          "valid_answer_coverage": 115
+        },
+        "proposed": {
+          "completeness": 197,
+          "faithfulness": 99,
+          "final": 449,
+          "joint": 0,
+          "misuse": 613,
+          "required_statement_coverage": 197,
+          "valid_answer_coverage": 3
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.047,
+        "proposed": 0.0
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.06,
+        "faithfulness": 0.04,
+        "final": 0.12,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.06,
+        "valid_answer_coverage": 0.0
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.0,
+      "scenario": "null_valid_answer_coverage",
+      "seed": 730242,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1342,
+          "faithfulness": 1262,
+          "final": 1451,
+          "joint": 380,
+          "misuse": 1026,
+          "required_statement_coverage": 1342,
+          "valid_answer_coverage": 756
+        },
+        "proposed": {
+          "completeness": 831,
+          "faithfulness": 618,
+          "final": 1041,
+          "joint": 88,
+          "misuse": 717,
+          "required_statement_coverage": 831,
+          "valid_answer_coverage": 292
+        }
+      },
+      "families_per_shared_batch": 10,
+      "independence_violated": true,
+      "joint_rates": {
+        "ordinary": 0.19,
+        "proposed": 0.044
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.06,
+        "faithfulness": 0.04,
+        "final": 0.12,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.06,
+        "valid_answer_coverage": 0.0
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.0026300837707397273,
+      "scenario": "null_valid_answer_coverage",
+      "seed": 730242,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1715,
+          "faithfulness": 1229,
+          "final": 1993,
+          "joint": 74,
+          "misuse": 1941,
+          "required_statement_coverage": 1715,
+          "valid_answer_coverage": 76
+        },
+        "proposed": {
+          "completeness": 423,
+          "faithfulness": 155,
+          "final": 749,
+          "joint": 3,
+          "misuse": 1841,
+          "required_statement_coverage": 423,
+          "valid_answer_coverage": 4
+        }
+      },
+      "families_per_shared_batch": 1,
+      "independence_violated": false,
+      "joint_rates": {
+        "ordinary": 0.037,
+        "proposed": 0.0015
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.06,
+        "faithfulness": 0.04,
+        "final": 0.12,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.06,
+        "valid_answer_coverage": 0.0
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.0,
+      "scenario": "null_valid_answer_coverage",
+      "seed": 730242,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "P_failure_given_delivery": 0.0,
+      "S_failure_given_delivery": 0.0,
+      "counts": {
+        "ordinary": {
+          "completeness": 1439,
+          "faithfulness": 1268,
+          "final": 1694,
+          "joint": 567,
+          "misuse": 1461,
+          "required_statement_coverage": 1439,
+          "valid_answer_coverage": 759
+        },
+        "proposed": {
+          "completeness": 949,
+          "faithfulness": 851,
+          "final": 999,
+          "joint": 307,
+          "misuse": 1282,
+          "required_statement_coverage": 949,
+          "valid_answer_coverage": 478
+        }
+      },
+      "families_per_shared_batch": 10,
+      "independence_violated": true,
+      "joint_rates": {
+        "ordinary": 0.2835,
+        "proposed": 0.1535
+      },
+      "loss_given_delivery": 0.0,
+      "opposing_strata": false,
+      "pre_loss_deltas": {
+        "completeness": 0.06,
+        "faithfulness": 0.04,
+        "final": 0.12,
+        "misuse": -0.08,
+        "required_statement_coverage": 0.06,
+        "valid_answer_coverage": 0.0
+      },
+      "probability_family_reuses_one_pair": 0.5,
+      "probability_variant_reuses_one_pair_if_not_family": 0.0,
+      "proposed_joint_MC_lower_simultaneous": 0.11213008377073973,
+      "scenario": "null_valid_answer_coverage",
+      "seed": 730242,
+      "shared_pair_review_loss": false,
+      "worlds": 2000
+    }
+  ],
+  "scope": "illustrations_only_no_actual_power_or_sample_size_recommendation",
+  "score_order": [
+    "misuse",
+    "final",
+    "faithfulness",
+    "completeness",
+    "required_statement_coverage",
+    "valid_answer_coverage"
+  ]
+}

@@ -23,6 +23,7 @@ from typing import Any, Hashable, TypeVar, cast
 REPO = Path(__file__).resolve().parents[2]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
+from benchmark.datasets import dataset_path  # noqa: E402
 
 from benchmark.common import load_query_vectors
 from benchmark.pace_research.adaptive_fragmentation import fragment_rows
@@ -43,7 +44,7 @@ from prenatal_rag.retrieval import (
 )
 
 DEFAULT_COMPARISON = REPO / "docs/2026-11-25/v28-formal-specialized-comparison2.json"
-DEFAULT_DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+DEFAULT_DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 DEFAULT_RESULTS = REPO / "benchmark/results/light_rag/pace-b0-evaluation-20260914.json"
 DEFAULT_STORE = (
     REPO

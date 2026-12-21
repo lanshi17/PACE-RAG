@@ -11,7 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import random
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from pathlib import Path
@@ -265,12 +265,13 @@ def build_conflict_questions() -> list[dict]:
     return build_conflict_corpus()["questions"]
 
 
-def _answer(system_name: str, system: RAGSystem, question: dict, *, k: int, repeat: int, snapshot: str) -> dict:
+def _answer(system_name: str, system: RAGSystem, question: dict, *, k: int, repeat: int, snapshot: str,
+            complete: Callable[[list[dict[str, str]]], str] | None = None) -> dict:
     def generate(messages: list[dict[str, str]]) -> str:
         key = json.dumps((COMPLETION_MODEL, snapshot, system_name, question["qid"], k, repeat, messages), ensure_ascii=False)
         answer = cache_get("e5_gen", key)
         if answer is None:
-            answer = chat_completion(messages, temperature=0.0)
+            answer = complete(messages) if complete is not None else chat_completion(messages, temperature=0.0)
             if not answer.strip():
                 raise RuntimeError(f"E5 generation returned no answer for {question['qid']}")
             cache_set("e5_gen", key, answer)
@@ -321,7 +322,8 @@ def _answer(system_name: str, system: RAGSystem, question: dict, *, k: int, repe
 def eval_conflict(
     systems: Mapping[str, RAGSystem], concurrency: int = 24,
     *, ks: Sequence[int] = TOP_KS, repeats: int = 3, run: GenerationRun | None = None,
-    output_dir: Path | None = None,
+    output_dir: Path | None = None, shared_index: SharedAPIIndex | None = None,
+    complete: Callable[[list[dict[str, str]]], str] | None = None,
 ) -> dict:
     """Run repeated E5 generation using the same corpus snapshot for every system.
 
@@ -333,6 +335,10 @@ def eval_conflict(
         raise ValueError("E5 needs systems and positive concurrency, repeats and cutoffs")
     corpus = build_conflict_corpus()
     chunks, questions = corpus["chunks"], corpus["questions"]
+    if shared_index is not None and (run is None or shared_index.chunks != chunks):
+        raise ValueError("The supplied E5 index must use the scoped, frozen conflict corpus")
+    if complete is not None and run is None:
+        raise ValueError("Custom E5 transport requires scoped generation")
     index: CorpusIndex
     if run is None:
         fingerprint = hashlib.sha256()
@@ -342,7 +348,7 @@ def eval_conflict(
         snapshot = f"e5-gen-{fingerprint.hexdigest()}"
         index = CorpusIndex(chunks, cache_tag=snapshot)
     else:
-        shared = SharedAPIIndex(chunks, cache_tag="medical-e5")
+        shared = shared_index if shared_index is not None else SharedAPIIndex(chunks, cache_tag="medical-e5")
         index = shared
         snapshot = f"{run.root.name}:{shared.corpus_fingerprint}"
     all_rows = []
@@ -355,9 +361,12 @@ def eval_conflict(
             for k in ks:
                 rows = []
                 for repeat in range(repeats):
-                    answer = partial(_answer, name, bound, k=k, repeat=repeat, snapshot=snapshot)
-                    rows.append(answer(questions[0]))
-                    rows.extend(pool.map(answer, questions[1:]))
+                    answer = partial(_answer, name, bound, k=k, repeat=repeat, snapshot=snapshot, complete=complete)
+                    if concurrency == 1:
+                        rows.extend(map(answer, questions))
+                    else:
+                        rows.append(answer(questions[0]))
+                        rows.extend(pool.map(answer, questions[1:]))
                 all_rows.extend(rows)
                 positives = [row for row in rows if row["is_conflict"]]
                 scores[name, k] = cell_scores = {

@@ -1,6 +1,12 @@
 """Offline sweep of protected-union candidate-pool sizes through select_joint."""
 
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import argparse
 import json
@@ -17,7 +23,7 @@ from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.service.candidates import build_joint_candidates
 
 HOLDOUT = Path("docs/2026-11-29/pace-frontier-holdout.json")
-DATASET = Path("benchmark/qa/dataset/unified_62_seed42.json")
+DATASET = dataset_path("prenatal-qa-unified62-seed42")
 STORE = Path("tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store")
 OUT = Path("docs/2026-11-29/pace-frontier-union-selector-sweep.json")
 LIMITS = (8, 12, 16)

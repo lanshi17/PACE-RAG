@@ -12,6 +12,12 @@ from prenatal_rag.evidence.joint_selection import (
     objective_value,
     select_joint,
 )
+from prenatal_rag.evidence.coverage_balance import (
+    annotate_coverage_metadata,
+    apply_optimization_profile,
+    profile_from_env,
+    term_jaccard_similarity,
+)
 from prenatal_rag.evidence.obligation_ledger import build_obligation_ledger
 from prenatal_rag.evidence.selection import (
     EvidenceBucket,
@@ -45,6 +51,10 @@ __all__ = [
     "VersionCitationStatus",
     "brute_force_best",
     "objective_value",
+    "annotate_coverage_metadata",
+    "apply_optimization_profile",
+    "profile_from_env",
+    "term_jaccard_similarity",
     "evidence_level_for_roles",
     "select_evidence",
     "select_joint",

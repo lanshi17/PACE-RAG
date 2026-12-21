@@ -33,7 +33,7 @@ from benchmark.common.endpoints import (
     endpoints_match,
     require_endpoint,
 )
-from benchmark.baseline.light_rag_client.client import load_environment  # noqa: E402
+from benchmark.config import load_environment  # noqa: E402
 from benchmark.baseline.prenatal_rag_client.evaluate import score_arm  # noqa: E402
 from benchmark.baseline.prenatal_rag_client.generator import a_generate  # noqa: E402
 from benchmark.baseline.prenatal_rag_client.prompting import build_generation_messages  # noqa: E402

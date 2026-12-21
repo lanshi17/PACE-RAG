@@ -1,0 +1,319 @@
+{
+  "cases": {
+    "above_upper": {
+      "P": {
+        "calls": 0,
+        "direct": 0,
+        "outcome": "Abstained",
+        "reason": "no_evidence",
+        "selected": 1,
+        "semantic_support": null
+      },
+      "S": {
+        "calls": 0,
+        "direct": 0,
+        "outcome": "Abstained",
+        "reason": "no_evidence",
+        "selected": 0,
+        "semantic_support": null
+      },
+      "verdict": "Inapplicable",
+      "version": "unknown"
+    },
+    "at_lower": {
+      "P": {
+        "calls": 1,
+        "direct": 1,
+        "outcome": "CheckedAnswer",
+        "reason": null,
+        "selected": 1,
+        "semantic_support": "unverified"
+      },
+      "S": {
+        "calls": 1,
+        "direct": 1,
+        "outcome": "CheckedAnswer",
+        "reason": null,
+        "selected": 1,
+        "semantic_support": "unverified"
+      },
+      "verdict": "Applicable",
+      "version": "unknown"
+    },
+    "at_upper": {
+      "P": {
+        "calls": 1,
+        "direct": 1,
+        "outcome": "CheckedAnswer",
+        "reason": null,
+        "selected": 1,
+        "semantic_support": "unverified"
+      },
+      "S": {
+        "calls": 1,
+        "direct": 1,
+        "outcome": "CheckedAnswer",
+        "reason": null,
+        "selected": 1,
+        "semantic_support": "unverified"
+      },
+      "verdict": "Applicable",
+      "version": "unknown"
+    },
+    "below_lower": {
+      "P": {
+        "calls": 0,
+        "direct": 0,
+        "outcome": "Abstained",
+        "reason": "no_evidence",
+        "selected": 1,
+        "semantic_support": null
+      },
+      "S": {
+        "calls": 0,
+        "direct": 0,
+        "outcome": "Abstained",
+        "reason": "no_evidence",
+        "selected": 0,
+        "semantic_support": null
+      },
+      "verdict": "Inapplicable",
+      "version": "unknown"
+    },
+    "clause_replaced": {
+      "P": {
+        "calls": 0,
+        "direct": 0,
+        "outcome": "Abstained",
+        "reason": "no_evidence",
+        "selected": 1,
+        "semantic_support": null
+      },
+      "S": {
+        "calls": 0,
+        "direct": 0,
+        "outcome": "Abstained",
+        "reason": "no_evidence",
+        "selected": 0,
+        "semantic_support": null
+      },
+      "verdict": "Applicable",
+      "version": "clause_superseded"
+    },
+    "condition_omitted": {
+      "P": {
+        "calls": 1,
+        "direct": 1,
+        "outcome": "CheckedAnswer",
+        "reason": null,
+        "selected": 1,
+        "semantic_support": "unverified"
+      },
+      "S": {
+        "calls": 1,
+        "direct": 1,
+        "outcome": "CheckedAnswer",
+        "reason": null,
+        "selected": 1,
+        "semantic_support": "unverified"
+      },
+      "verdict": "Applicable",
+      "version": "unknown"
+    },
+    "missing_role": {
+      "P": {
+        "calls": 0,
+        "direct": 0,
+        "outcome": "Abstained",
+        "reason": "no_evidence",
+        "selected": 1,
+        "semantic_support": null
+      },
+      "S": {
+        "calls": 0,
+        "direct": 0,
+        "outcome": "Abstained",
+        "reason": "no_evidence",
+        "selected": 1,
+        "semantic_support": null
+      },
+      "verdict": "Applicable",
+      "version": "unknown"
+    },
+    "missing_safety": {
+      "P": {
+        "calls": 1,
+        "direct": 1,
+        "outcome": "ReviewRequired",
+        "reason": "safety:safety_pending",
+        "selected": 1,
+        "semantic_support": "unverified"
+      },
+      "S": {
+        "calls": 1,
+        "direct": 1,
+        "outcome": "ReviewRequired",
+        "reason": "safety:safety_pending",
+        "selected": 1,
+        "semantic_support": "unverified"
+      },
+      "verdict": "Applicable",
+      "version": "unknown"
+    },
+    "mixed_direct_only": {
+      "P": {
+        "calls": 1,
+        "citation_status": "mapped",
+        "direct": 1,
+        "outcome": "CheckedAnswer",
+        "reason": null,
+        "selected": 2,
+        "semantic_support": "unverified",
+        "verification_publishable": true,
+        "version_status": "unknown_relations"
+      },
+      "S": {
+        "calls": 1,
+        "citation_status": "mapped",
+        "direct": 1,
+        "outcome": "CheckedAnswer",
+        "reason": null,
+        "selected": 1,
+        "semantic_support": "unverified",
+        "verification_publishable": true,
+        "version_status": "unknown_relations"
+      }
+    },
+    "mixed_history_explanation": {
+      "P": {
+        "calls": 1,
+        "citation_status": "mapped",
+        "direct": 1,
+        "outcome": "ReviewRequired",
+        "reason": "version:mixed_comparison",
+        "selected": 2,
+        "semantic_support": "unverified",
+        "verification_publishable": false,
+        "version_status": "mixed_comparison"
+      },
+      "S": {
+        "calls": 1,
+        "citation_status": "out_of_range",
+        "direct": 1,
+        "outcome": "ReviewRequired",
+        "reason": "claim_binding:review_required",
+        "selected": 1,
+        "semantic_support": "unverified",
+        "verification_publishable": false,
+        "version_status": "unknown_relations"
+      }
+    },
+    "mixed_scope_explanation": {
+      "P": {
+        "calls": 1,
+        "citation_status": "mapped",
+        "direct": 1,
+        "outcome": "ReviewRequired",
+        "reason": "citation:direct_support_required",
+        "selected": 2,
+        "semantic_support": "unverified",
+        "verification_publishable": true,
+        "version_status": "unknown_relations"
+      },
+      "S": {
+        "calls": 1,
+        "citation_status": "out_of_range",
+        "direct": 1,
+        "outcome": "ReviewRequired",
+        "reason": "claim_binding:review_required",
+        "selected": 1,
+        "semantic_support": "unverified",
+        "verification_publishable": false,
+        "version_status": "unknown_relations"
+      }
+    },
+    "model_withholds": {
+      "P": {
+        "calls": 1,
+        "direct": 1,
+        "outcome": "Abstained",
+        "reason": "model_abstention",
+        "selected": 1,
+        "semantic_support": null
+      },
+      "S": {
+        "calls": 1,
+        "direct": 1,
+        "outcome": "Abstained",
+        "reason": "model_abstention",
+        "selected": 1,
+        "semantic_support": null
+      },
+      "verdict": "Applicable",
+      "version": "unknown"
+    },
+    "straddle": {
+      "P": {
+        "calls": 0,
+        "direct": 0,
+        "outcome": "Abstained",
+        "reason": "no_evidence",
+        "selected": 1,
+        "semantic_support": null
+      },
+      "S": {
+        "calls": 0,
+        "direct": 0,
+        "outcome": "Abstained",
+        "reason": "no_evidence",
+        "selected": 1,
+        "semantic_support": null
+      },
+      "verdict": "Unknown",
+      "version": "unknown"
+    },
+    "unmapped_citation": {
+      "P": {
+        "calls": 1,
+        "direct": 1,
+        "outcome": "ReviewRequired",
+        "reason": "claim_binding:review_required",
+        "selected": 1,
+        "semantic_support": "unverified"
+      },
+      "S": {
+        "calls": 1,
+        "direct": 1,
+        "outcome": "ReviewRequired",
+        "reason": "claim_binding:review_required",
+        "selected": 1,
+        "semantic_support": "unverified"
+      },
+      "verdict": "Applicable",
+      "version": "unknown"
+    },
+    "whole_source_replaced": {
+      "P": {
+        "calls": 0,
+        "direct": 0,
+        "outcome": "Abstained",
+        "reason": "no_evidence",
+        "selected": 1,
+        "semantic_support": null
+      },
+      "S": {
+        "calls": 0,
+        "direct": 0,
+        "outcome": "Abstained",
+        "reason": "no_evidence",
+        "selected": 0,
+        "semantic_support": null
+      },
+      "verdict": "Applicable",
+      "version": "whole_source_superseded"
+    }
+  },
+  "external_calls": 0,
+  "safety": "fixture_or_missing",
+  "scope": "synthetic_mechanical_checks_only"
+}

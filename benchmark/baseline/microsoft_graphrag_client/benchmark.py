@@ -16,6 +16,7 @@ from typing import Any, Sequence
 import pandas as pd
 import yaml
 
+from benchmark.datasets import dataset_path  # noqa: E402
 from benchmark.baseline.microsoft_graphrag_client.config.llm_config import (
     DEFAULT_COMPLETION_MODEL,
     DEFAULT_EMBEDDING_MODEL,
@@ -62,9 +63,7 @@ from benchmark.qa import (
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_RAW_DIR = REPOSITORY_ROOT / "benchmark" / "data" / "raw"
 DEFAULT_PROJECT_DIR = REPOSITORY_ROOT / "benchmark" / "data" / "microsoft_graphrag"
-DEFAULT_DATASET = (
-    REPOSITORY_ROOT / "benchmark" / "qa" / "dataset" / "sample_questions.json"
-)
+DEFAULT_DATASET = dataset_path("prenatal-qa-dev50", root=REPOSITORY_ROOT)
 DEFAULT_RESULTS_DIR = REPOSITORY_ROOT / "benchmark" / "results" / "microsoft_graphrag"
 
 ADAPTIVE_SEARCH_METHODS = {

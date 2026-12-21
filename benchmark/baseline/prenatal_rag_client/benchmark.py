@@ -19,13 +19,14 @@ from pathlib import Path
 from typing import Any
 
 from benchmark.baseline.prenatal_rag_client.evaluate import run_b1_evaluation
+from benchmark.datasets import dataset_path
 from benchmark.qa import judge_model_from_env, load_questions
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_RESULTS = (
     REPO_ROOT / "benchmark/results/light_rag/pace-b0-evaluation-20260914.json"
 )
-DEFAULT_DATASET = REPO_ROOT / "benchmark/qa/dataset/sample_questions.json"
+DEFAULT_DATASET = dataset_path("prenatal-qa-dev50", root=REPO_ROOT)
 DEFAULT_OUT = REPO_ROOT / "benchmark/results/corpus-condition-20260915"
 DEFAULT_EVIDENCE_STORE = REPO_ROOT / "benchmark/data/evidence_store"
 

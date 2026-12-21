@@ -19,14 +19,17 @@ shares only the `.env` credentials.
 
 ## Datasets (paper scale, seed 0)
 
-| Dataset | N | Source file |
+当前活动 E1 外部 QA 范围仅保留 **MedQA**；MedMCQA、MMLU-Med、PubMedQA 和 BioASQ QA 因基线接近饱和/范围收口已移出活动 E1，历史文件保留归档；BioASQ 检索仍属于 E2。见 `docs/2026-12-17/pace-paper-experiment-design.md`。
+
+| Dataset | N | Status / source file |
 |---|---|---|
-| MedQA (4-opt) | 500 | `benchmark/data/medical/medqa/test.parquet` |
-| MedMCQA | 500 | `benchmark/data/medical/medmcqa/validation.parquet` |
-| MMLU-Med (6 subjects) | 1089 | `benchmark/data/medical/mmlu/*/test.parquet` |
-| PubMedQA (labeled) | 500 | `benchmark/data/medical/pubmedqa/pqa_labeled.parquet` |
-| MedHopQA (multi-hop) | 342 | `benchmark/data/medical/medhopqa/validation.parquet` |
-| TREC-COVID | 50 topics | `benchmark/data/medical/trec_covid/` |
+| MedQA (4-opt) | 500 | active E1; `benchmark/data/medical/medqa/test.parquet` |
+| MedMCQA | 500 | out of active E1; `benchmark/data/medical/medmcqa/validation.parquet` |
+| MMLU-Med (6 subjects) | 1089 | out of active E1; `benchmark/data/medical/mmlu/*/test.parquet` |
+| PubMedQA (labeled) | 500 | out of active E1 (corpus source retained); `benchmark/data/medical/pubmedqa/pqa_labeled.parquet` |
+| MedHopQA (multi-hop) | 342 | active E3; `benchmark/data/medical/medhopqa/validation.parquet` |
+| TREC-COVID | 50 topics | active E2; `benchmark/data/medical/trec_covid/` |
+| BioASQ retrieval | 618 queries | active E2; `benchmark/data/medical/bioasq/` |
 
 ## Retrieval corpus
 

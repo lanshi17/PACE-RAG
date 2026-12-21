@@ -113,6 +113,11 @@ def run(*, preflight_path: Path = PREFLIGHT, results_path: Path = RESULTS, out_p
                 index = int(str(binding["label"])[1:])
                 text = str(context["text"])
                 line = f"[{binding['label']}] (来源:{context['source_id']}) {text.strip()}"
+                # Pre-hierarchy runs did not expose an evidence level. Preserve the
+                # actual frozen input instead of retroactively grading its sources.
+                level = binding.get("evidence_level")
+                if level is not None and not isinstance(level, str):
+                    raise ValueError(f"invalid evidence level: {qid}/E{rendered_index}")
                 items.append(EvidencePackageItem(
                     index=index,
                     anchor_id=str(binding["anchor_id"]),
@@ -121,6 +126,7 @@ def run(*, preflight_path: Path = PREFLIGHT, results_path: Path = RESULTS, out_p
                     role_status="unreviewed_dev_rule",
                     applicability=str(binding["applicability"]),
                     roles=tuple(str(role) for role in binding["roles"]),
+                    evidence_level=level,
                     version_status="unknown",
                     version_basis="preflight:no reviewed version relation attached",
                     comparison_group=None,

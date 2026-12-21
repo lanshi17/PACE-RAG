@@ -1,0 +1,107 @@
+{
+  "clinical_decisions_added": 0,
+  "packages": {
+    "A": {
+      "affected_questions": 27,
+      "blank_sha256": "14b65e9daac529572f4ae97fea754695d66bf57e1d303c1ca2d8979d30b0045c",
+      "legacy_exactly_reproduced_by_first_entry": true,
+      "legacy_sha256": "a8bba8d47b1e3fe199f29e39f120e7d479fc70f3955a35cbf16725b51dab8dbb",
+      "lists": {
+        "应保持项": {
+          "affected_questions": 12,
+          "explicit_none": 9,
+          "legacy": 27,
+          "recovered": 42,
+          "restored": 15
+        },
+        "应变项": {
+          "affected_questions": 9,
+          "explicit_none": 18,
+          "legacy": 27,
+          "recovered": 37,
+          "restored": 10
+        },
+        "必需陈述": {
+          "affected_questions": 27,
+          "explicit_none": 0,
+          "legacy": 27,
+          "recovered": 82,
+          "restored": 55
+        },
+        "禁止断言": {
+          "affected_questions": 27,
+          "explicit_none": 0,
+          "legacy": 27,
+          "recovered": 75,
+          "restored": 48
+        }
+      },
+      "matched_task_data_and_provenance": 27,
+      "project": 37,
+      "provenance_sha256": "f25ba776701e79cc0a7e3b529e126a55a968ebe493a27645296d2ce957d4a533",
+      "raw_sha256": "1649de2f31baf45cb35d48108e38836d5d3218ff6a00e81b1c9e9b5559350a47",
+      "recovered_sha256": "bcb262c253a50d2636758527db4e04862f7f8c9a6f4576da56063f9fd84f8548"
+    },
+    "B": {
+      "affected_questions": 27,
+      "blank_sha256": "1ef4be33836075ded39defddfdafaf83d0d12b47f61bbdbade12f4b9c2cc4e0e",
+      "legacy_exactly_reproduced_by_first_entry": true,
+      "legacy_sha256": "1ac2e3a732205e5e755135f2805a0e4466229f8e5a8953ab986fb5f3e369e6dd",
+      "lists": {
+        "应保持项": {
+          "affected_questions": 4,
+          "explicit_none": 9,
+          "legacy": 27,
+          "recovered": 31,
+          "restored": 4
+        },
+        "应变项": {
+          "affected_questions": 9,
+          "explicit_none": 18,
+          "legacy": 27,
+          "recovered": 37,
+          "restored": 10
+        },
+        "必需陈述": {
+          "affected_questions": 27,
+          "explicit_none": 0,
+          "legacy": 27,
+          "recovered": 79,
+          "restored": 52
+        },
+        "禁止断言": {
+          "affected_questions": 19,
+          "explicit_none": 0,
+          "legacy": 27,
+          "recovered": 66,
+          "restored": 39
+        }
+      },
+      "matched_task_data_and_provenance": 27,
+      "project": 39,
+      "provenance_sha256": "8bdd15d15dae9d51c3610cfe9ea77f057581302ca17f4729ffa63a8d5c21f505",
+      "raw_sha256": "2c87e123c8ee54e2ae11bee74d8f16fb5880589fc1228a76590b449782c0d7ac",
+      "recovered_sha256": "0ce394a41a8e82fb00f7ffc4251063b35be50b3c614bd3bc1bbe69a96c14380e"
+    }
+  },
+  "reproduced_reports_ignoring_timestamp": [
+    "validation_report",
+    "family_status_table",
+    "gold_draft",
+    "disagreement_log",
+    "worktime_summary"
+  ],
+  "scope": "development_export_recovery_only",
+  "summary": {
+    "records": 54,
+    "status_counts": {
+      "pending_arbitration": 27
+    }
+  },
+  "totals_including_explicit_none": {
+    "explicit_none": 54,
+    "legacy": 216,
+    "recovered": 449,
+    "restored": 233
+  }
+}

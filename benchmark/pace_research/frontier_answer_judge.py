@@ -1,6 +1,12 @@
 """Sequential independent Judge + safety review for frozen frontier answers."""
 
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import argparse
 import asyncio
@@ -26,7 +32,7 @@ from benchmark.qa.judge import (
 
 PREFLIGHT = Path("docs/2026-11-29/pace-frontier-answer-preflight-v2.json")
 GENERATION = Path("benchmark/results/pace_research/frontier_answer_generation_v1/results.jsonl")
-DATASET = Path("benchmark/qa/dataset/unified_62_seed42.json")
+DATASET = dataset_path("prenatal-qa-unified62-seed42")
 DEFAULT_OUT = Path("benchmark/results/pace_research/frontier_answer_judge_v1")
 INTERVAL_SECONDS = 1800.0
 ATTEMPT_LEDGER_POLICY = "append-only request history; explicit resume retries failed targets"

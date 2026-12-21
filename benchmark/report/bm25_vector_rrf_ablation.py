@@ -18,6 +18,7 @@ import statistics
 from pathlib import Path
 from typing import Any
 
+from benchmark.datasets import dataset_path  # noqa: E402
 from benchmark.common import load_query_vectors
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.retrieval import (
@@ -30,7 +31,7 @@ from prenatal_rag.retrieval import (
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_RESULTS = REPO_ROOT / "benchmark/results/light_rag/pace-b0-evaluation-20260914.json"
-DEFAULT_DATASET = REPO_ROOT / "benchmark/qa/dataset/sample_questions.json"
+DEFAULT_DATASET = dataset_path("prenatal-qa-dev50", root=REPO_ROOT)
 DEFAULT_OUT = REPO_ROOT / "benchmark/results/corpus-condition-20260915/bm25_vector_rrf_ablation.json"
 EVIDENCE_STORE_DIR = REPO_ROOT / "benchmark/data/evidence_store"
 INDEX_NS = REPO_ROOT / "benchmark/data/light_rag_pace_b0_20260914/rag_storage/light_rag_pace_b0_20260914"

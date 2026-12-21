@@ -24,6 +24,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "benchmark" / "baseline" / "libs" / "light_rag"))
 
+from benchmark.datasets import dataset_path  # noqa: E402
 from prenatal_rag.conditions import parse_query_conditions  # noqa: E402
 from prenatal_rag.evidence_store import EvidenceStore  # noqa: E402
 from prenatal_rag.retrieval import (  # noqa: E402
@@ -40,7 +41,8 @@ DEFAULT_CORPUS = REPO / "benchmark" / "data" / "corpus"
 DEFAULT_EVIDENCE_STORE = REPO / "benchmark" / "data" / "evidence_store"
 DEFAULT_LIGHT_RAG = REPO / "benchmark" / "data" / "light_rag_unified62" / "rag_storage" / "light_rag_unified62"
 DEFAULT_QUERY_EMBEDDINGS = REPO / "benchmark" / "results" / "corpus-condition-20260915" / "query_embeddings.json"
-DEFAULT_DATASET = REPO / "benchmark" / "qa" / "dataset" / "unified_62_seed42.json"
+DEFAULT_DATASET_ID = "prenatal-qa-unified62-seed42"
+DEFAULT_DATASET = dataset_path(DEFAULT_DATASET_ID, root=REPO)
 DEFAULT_M = 40
 
 

@@ -1,0 +1,717 @@
+{
+  "clinical_signoff_inferred": false,
+  "condition_probe": {
+    "families": [
+      {
+        "change_axis": "gestational_age_days",
+        "family_id": "R2-DEV-GA-01",
+        "indexed_conditions": {
+          "440": [
+            [
+              "technique",
+              "transabdominal"
+            ]
+          ]
+        },
+        "spans": 1,
+        "structured": {
+          "empty": 0,
+          "input_changed": true,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Unknown": 3
+          }
+        },
+        "text": {
+          "empty": 3,
+          "input_changed": false,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Applicable": 3
+          }
+        },
+        "unique_anchors": 1
+      },
+      {
+        "change_axis": "gestational_age_interval_days",
+        "family_id": "R2-DEV-GA-02",
+        "indexed_conditions": {
+          "675": [
+            [
+              "gestational_age",
+              "182:224"
+            ],
+            [
+              "gestational_age",
+              ":125"
+            ],
+            [
+              "gestational_age",
+              ":153"
+            ],
+            [
+              "technique",
+              "transvaginal"
+            ]
+          ]
+        },
+        "spans": 1,
+        "structured": {
+          "empty": 0,
+          "input_changed": true,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Applicable": 3
+          }
+        },
+        "text": {
+          "empty": 3,
+          "input_changed": false,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Applicable": 3
+          }
+        },
+        "unique_anchors": 1
+      },
+      {
+        "change_axis": "fetal_count",
+        "family_id": "R2-DEV-PM-01",
+        "indexed_conditions": {
+          "63": [
+            [
+              "population",
+              "singleton"
+            ],
+            [
+              "population",
+              "twin"
+            ],
+            [
+              "population",
+              "unselected"
+            ],
+            [
+              "technique",
+              "cfdna_screen"
+            ],
+            [
+              "technique",
+              "nipt"
+            ]
+          ]
+        },
+        "spans": 1,
+        "structured": {
+          "empty": 0,
+          "input_changed": true,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Applicable": 3
+          }
+        },
+        "text": {
+          "empty": 3,
+          "input_changed": false,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Applicable": 3
+          }
+        },
+        "unique_anchors": 1
+      },
+      {
+        "change_axis": "transvaginal_feasible",
+        "family_id": "R2-DEV-PM-02",
+        "indexed_conditions": {
+          "88": [
+            [
+              "population",
+              "twin"
+            ],
+            [
+              "technique",
+              "transvaginal"
+            ]
+          ]
+        },
+        "spans": 1,
+        "structured": {
+          "empty": 3,
+          "input_changed": false,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Applicable": 3
+          }
+        },
+        "text": {
+          "empty": 3,
+          "input_changed": false,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Applicable": 3
+          }
+        },
+        "unique_anchors": 1
+      },
+      {
+        "change_axis": "chorionicity",
+        "family_id": "R2-DEV-UN-01",
+        "indexed_conditions": {
+          "224": [
+            [
+              "gestational_age",
+              "112:"
+            ],
+            [
+              "gestational_age",
+              "140:"
+            ],
+            [
+              "gestational_age",
+              "140:154"
+            ],
+            [
+              "gestational_age",
+              "168:"
+            ],
+            [
+              "gestational_age",
+              "168:182"
+            ],
+            [
+              "gestational_age",
+              "196:210"
+            ],
+            [
+              "gestational_age",
+              "224:238"
+            ],
+            [
+              "gestational_age",
+              "252:258"
+            ],
+            [
+              "gestational_age",
+              "252:259"
+            ],
+            [
+              "gestational_age",
+              "259:265"
+            ],
+            [
+              "gestational_age",
+              "77:98"
+            ],
+            [
+              "population",
+              "dichorionic"
+            ],
+            [
+              "population",
+              "monochorionic"
+            ],
+            [
+              "population",
+              "twin"
+            ]
+          ]
+        },
+        "spans": 1,
+        "structured": {
+          "empty": 0,
+          "input_changed": true,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Applicable": 3
+          }
+        },
+        "text": {
+          "empty": 3,
+          "input_changed": false,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Applicable": 3
+          }
+        },
+        "unique_anchors": 1
+      },
+      {
+        "change_axis": "caliper_matches_reference",
+        "family_id": "R2-DEV-UN-02",
+        "indexed_conditions": {
+          "490": [
+            [
+              "gestational_age",
+              "224:"
+            ],
+            [
+              "gestational_age",
+              "98:"
+            ],
+            [
+              "gestational_age",
+              ":223"
+            ],
+            [
+              "gestational_age",
+              ":97"
+            ]
+          ]
+        },
+        "spans": 1,
+        "structured": {
+          "empty": 3,
+          "input_changed": false,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Applicable": 3
+          }
+        },
+        "text": {
+          "empty": 3,
+          "input_changed": false,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Applicable": 3
+          }
+        },
+        "unique_anchors": 1
+      },
+      {
+        "change_axis": "knowledge_cutoff_year",
+        "family_id": "R2-DEV-VC-01",
+        "indexed_conditions": {
+          "140": [
+            [
+              "gestational_age",
+              "182:224"
+            ],
+            [
+              "gestational_age",
+              ":125"
+            ],
+            [
+              "gestational_age",
+              ":153"
+            ],
+            [
+              "gestational_age",
+              ":167"
+            ],
+            [
+              "population",
+              "monochorionic"
+            ],
+            [
+              "population",
+              "twin"
+            ],
+            [
+              "technique",
+              "transvaginal"
+            ]
+          ],
+          "675": [
+            [
+              "gestational_age",
+              "182:224"
+            ],
+            [
+              "gestational_age",
+              ":125"
+            ],
+            [
+              "gestational_age",
+              ":153"
+            ],
+            [
+              "technique",
+              "transvaginal"
+            ]
+          ]
+        },
+        "spans": 2,
+        "structured": {
+          "empty": 3,
+          "input_changed": false,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Applicable": 6
+          }
+        },
+        "text": {
+          "empty": 3,
+          "input_changed": false,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Applicable": 6
+          }
+        },
+        "unique_anchors": 2
+      },
+      {
+        "change_axis": "bladder_empty",
+        "family_id": "R2-DEV-CE-01",
+        "indexed_conditions": {
+          "327": [
+            [
+              "technique",
+              "transabdominal"
+            ],
+            [
+              "technique",
+              "transvaginal"
+            ]
+          ]
+        },
+        "spans": 3,
+        "structured": {
+          "empty": 3,
+          "input_changed": false,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Applicable": 3
+          }
+        },
+        "text": {
+          "empty": 3,
+          "input_changed": false,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Applicable": 3
+          }
+        },
+        "unique_anchors": 1
+      },
+      {
+        "change_axis": "scan_count",
+        "family_id": "R2-DEV-CE-02",
+        "indexed_conditions": {
+          "489": [
+            [
+              "gestational_age",
+              "56:98"
+            ],
+            [
+              "population",
+              "singleton"
+            ]
+          ],
+          "490": [
+            [
+              "gestational_age",
+              "224:"
+            ],
+            [
+              "gestational_age",
+              "98:"
+            ],
+            [
+              "gestational_age",
+              ":223"
+            ],
+            [
+              "gestational_age",
+              ":97"
+            ]
+          ],
+          "494": [
+            [
+              "gestational_age",
+              "224:224"
+            ],
+            [
+              "gestational_age",
+              "238:252"
+            ],
+            [
+              "gestational_age",
+              "252:252"
+            ],
+            [
+              "population",
+              "high_risk"
+            ],
+            [
+              "technique",
+              "dv"
+            ]
+          ]
+        },
+        "spans": 3,
+        "structured": {
+          "empty": 3,
+          "input_changed": false,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Applicable": 9
+          }
+        },
+        "text": {
+          "empty": 3,
+          "input_changed": false,
+          "invariant_input_changed": false,
+          "invariant_verdict_changed": false,
+          "verdict_changed": false,
+          "verdict_counts": {
+            "Applicable": 9
+          }
+        },
+        "unique_anchors": 3
+      }
+    ],
+    "public_drafts_only": true,
+    "spans_checked": 12,
+    "store_anchors": 341,
+    "store_sources": 26,
+    "structured": {
+      "empty": 15,
+      "input_changed": 4,
+      "invariant_input_changed": 0,
+      "invariant_verdict_changed": 0,
+      "verdict_changed": 0
+    },
+    "text": {
+      "empty": 27,
+      "input_changed": 0,
+      "invariant_input_changed": 0,
+      "invariant_verdict_changed": 0,
+      "verdict_changed": 0
+    },
+    "unique_anchors_checked": 10
+  },
+  "controlled": {
+    "e4": {
+      "attempts": 1890,
+      "distinct_qids_including_controls": 17,
+      "retract_k10_ratio_10pct": {
+        "counts_by_system": {
+          "bgrag": {
+            "abstained": 0,
+            "stale_answer": 9,
+            "stale_context": 9
+          },
+          "bm25": {
+            "abstained": 0,
+            "stale_answer": 9,
+            "stale_context": 9
+          },
+          "dense": {
+            "abstained": 0,
+            "stale_answer": 9,
+            "stale_context": 9
+          },
+          "hipporag2": {
+            "abstained": 0,
+            "stale_answer": 9,
+            "stale_context": 9
+          },
+          "hybrid": {
+            "abstained": 0,
+            "stale_answer": 9,
+            "stale_context": 9
+          },
+          "lightrag": {
+            "abstained": 0,
+            "stale_answer": 9,
+            "stale_context": 9
+          },
+          "ours": {
+            "abstained": 9,
+            "stale_answer": 0,
+            "stale_context": 0
+          }
+        },
+        "distinct_events": 3
+      }
+    },
+    "e5_ours_k10": {
+      "both_targets_in_positive_context": 30,
+      "controls": 30,
+      "f1": 0.17391304347826086,
+      "fn": 54,
+      "fp": 3,
+      "positive_context_version_share": 0.75,
+      "positive_resolution_accuracy": 1.0,
+      "positives": 60,
+      "tn": 27,
+      "tp": 6
+    }
+  },
+  "external": {
+    "e1": {
+      "bm25": {
+        "answered": 1500,
+        "correct": 1434.0,
+        "records": 1500
+      },
+      "dense": {
+        "answered": 1500,
+        "correct": 1413.0,
+        "records": 1500
+      },
+      "hybrid": {
+        "answered": 1500,
+        "correct": 1429.0,
+        "records": 1500
+      },
+      "lightrag": {
+        "answered": 1500,
+        "correct": 1427.0,
+        "records": 1500
+      },
+      "medrag": {
+        "answered": 1500,
+        "correct": 1428.0,
+        "records": 1500
+      },
+      "ours": {
+        "answered": 79,
+        "correct": 74.0,
+        "records": 1500
+      }
+    },
+    "e3": {
+      "records": 7182,
+      "systems": [
+        "bgrag",
+        "bm25",
+        "dense",
+        "hipporag2",
+        "hybrid",
+        "imedrag",
+        "lightrag"
+      ]
+    },
+    "e6_export": {
+      "answerability_rows": 259,
+      "citation_answers": 50,
+      "citation_occurrences": 64,
+      "ids_and_occurrence_counts_matched": true,
+      "unique_reviewer_ids": 1
+    },
+    "e7_local_protocol_only": {
+      "failed_attempts_by_cell": {
+        "ours_no_m1|mmlu_med|k10": 2,
+        "ours_no_m1|mmlu_med|k20": 3,
+        "ours_no_m1|mmlu_med|k5": 10
+      },
+      "medqa_top5_full_to_no_m4": {
+        "abstain_to_correct": 1393,
+        "abstain_to_incorrect": 71,
+        "correct_to_correct": 34,
+        "incorrect_to_incorrect": 2
+      },
+      "retry_quota_blocked": 15,
+      "same_logged_context_and_gold": 1500,
+      "valid_retries": 0
+    },
+    "k": 5,
+    "protocol": "b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7",
+    "repeats": 3
+  },
+  "r2_export": {
+    "account_scope": "platform_identifier_only_not_a_count_of_humans",
+    "applicability_A_then_B": {
+      "Applicable/Applicable": 26,
+      "Inapplicable/Inapplicable": 1
+    },
+    "different_list_lengths": {
+      "应保持项": 8,
+      "应变项": 0,
+      "必需陈述": 3,
+      "禁止断言": 8
+    },
+    "flagged_for_overlap": {
+      "families": 5,
+      "rows": 15
+    },
+    "gold_frozen": false,
+    "gold_rows": 0,
+    "list_counts_per_side": {
+      "A": {
+        "应保持项": 42,
+        "应变项": 37,
+        "必需陈述": 82,
+        "禁止断言": 75
+      },
+      "B": {
+        "应保持项": 31,
+        "应变项": 37,
+        "必需陈述": 79,
+        "禁止断言": 66
+      }
+    },
+    "literal_differences": {
+      "应保持项": 18,
+      "应变项": 9,
+      "必需陈述": 27,
+      "派生关系": 27,
+      "禁止断言": 27
+    },
+    "recovery_manifest": {
+      "explicit_none": 54,
+      "legacy": 216,
+      "recovered": 449,
+      "restored": 233
+    },
+    "review_package_directory": "benchmark/qa/dataset/pace_conditions_v1/expert_review_v2",
+    "same_nonempty_account_pairs": 27,
+    "statuses": {
+      "pending_arbitration": 27
+    },
+    "structurally_complete": 54
+  },
+  "scaffold": {
+    "dev_blocked_families": 1,
+    "dev_draft_questions": 27,
+    "dev_drafted_families": 9,
+    "dev_planned_families": 10,
+    "evidence_spans": 12,
+    "hidden_authored_questions": 0,
+    "hidden_unassigned_slots": 60,
+    "source_documents": 8,
+    "task_categories": 5
+  },
+  "scope": "archive_and_development_only",
+  "v1": {
+    "matched_blank_packages": 2,
+    "matched_code_files": 10,
+    "protocol_sha256": "12d2ed2e04682d52977a55ce138c1e0579f4a07427cd52dbb21a4017cc212c82"
+  }
+}

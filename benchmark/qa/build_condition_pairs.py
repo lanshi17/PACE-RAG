@@ -23,6 +23,12 @@ Usage (repo root):
 """
 
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import argparse
 import copy
@@ -33,7 +39,7 @@ from prenatal_rag.conditions import parse_query_conditions
 from prenatal_rag.evidence_store import EvidenceStore
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_SOURCE = REPO_ROOT / "benchmark/qa/dataset/sample_questions.json"
+DEFAULT_SOURCE = dataset_path("prenatal-qa-dev50", root=REPO_ROOT)
 DEFAULT_OUT = REPO_ROOT / "benchmark/qa/dataset/condition_pairs.json"
 EVIDENCE_STORE_DIR = REPO_ROOT / "benchmark/data/evidence_store"
 

@@ -27,86 +27,48 @@ __all__ = [
     "verify_run_gate",
 ]
 
-CODE_FILES: tuple[str, ...] = (
-    # selection / messages
-    "prenatal_rag/applicability/gestational_age.py",
-    "prenatal_rag/conditions/extract.py",
-    "prenatal_rag/conditions/filter.py",
-    "prenatal_rag/conditions/query.py",
-    "prenatal_rag/conditions/schema.py",
-    "prenatal_rag/evidence/selection.py",
-    "prenatal_rag/evidence/supersession.py",
-    "prenatal_rag/evidence/joint_selection.py",
-    "prenatal_rag/evidence/pace_package.py",
-    # postcheck
-    "prenatal_rag/citations/backref.py",
-    "prenatal_rag/postcheck/version_safety.py",
-    "prenatal_rag/evidence/version_citations.py",
-    # orchestration
-    "benchmark/pace_research/qa_unit.py",
-    "prenatal_rag/evidence_store/store.py",
-    # evaluation / adapters
-    "benchmark/pace_research/pace_eval.py",
-    "benchmark/pace_research/run_gate.py",
-    "benchmark/pace_research/judge_adapter.py",
-    "benchmark/pace_research/scoring_bridge.py",
-    "benchmark/pace_research/r1_objective.py",
-    "benchmark/pace_research/pace_offline.py",
-    "benchmark/pace_research/pace_metadata_rerun.py",
-    "benchmark/pace_research/pace_paired_analysis.py",
-    "benchmark/pace_research/transport.py",
-    "benchmark/pace_research/diag02a_r1_matrix.py",
-    "benchmark/pace_research/diag02a_r2_matrix.py",
-    "benchmark/pace_research/diag02a_r3_synthetic.py",
-    "benchmark/pace_research/diagnostics_support.py",
-    "prenatal_rag/evidence/metadata.py",
-    "benchmark/pace_research/pace_core02_offline.py",
-    "benchmark/pace_research/pool_cache.py",
-    "benchmark/pace_research/pool_inputs.py",
-    "benchmark/pace_research/vector_policy.py",
-    "benchmark/pace_research/snapshot_wide_candidates.py",
-    "benchmark/pace_research/arm_selection.py",
-    "benchmark/pace_research/s_variants.py",
-    "benchmark/pace_research/evidence_budget.py",
-    "benchmark/pace_research/arm_contexts.py",
-    # scoring / judge
-    "benchmark/qa/judge.py",
-    "benchmark/qa/scoring.py",
-    "benchmark/qa/models.py",
-    "benchmark/qa/schema.py",
-    "benchmark/qa/__init__.py",
-    "benchmark/common/__init__.py",
-    "benchmark/common/answers.py",
-    "benchmark/common/scoring_options.py",
-    "benchmark/common/usage.py",
-    # metering
-    "benchmark/pace_research/llm_client.py",
-    "benchmark/pace_research/official_pricing.py",
-    "benchmark/pace_research/budget_ledger.py",
-    "benchmark/pace_research/coord_ledger.py",
-    "benchmark/pace_research/coord_coordinator.py",
-    "benchmark/pace_research/coord01_local.py",
-    "benchmark/pace_research/runtime_ro01_local.py",
-    "benchmark/pace_research/production_release.py",
-    "benchmark/pace_research/real_candidate.py",
-    "benchmark/pace_research/real_cli.py",
-    "benchmark/pace_research/bundle_validate.py",
-    "benchmark/pace_research/faults_verify.py",
-    "benchmark/pace_research/faults_driver.py",
-    "benchmark/pace_research/acceptance.py",
-    "benchmark/common/endpoints.py",
-    "benchmark/config/environment.py",
-    "benchmark/baseline/prenatal_rag_client/prompting.py",
-    "benchmark/baseline/light_rag_client/client.py",
-)
+class GateError(RuntimeError):
+    """发送前门禁失败；调用方必须零发送。"""
 
-MATERIAL_FILES = {
-    "retrieval.jsonl": "benchmark/results/pace_research/r0/snapshot/retrieval.jsonl",
-    "vdb_chunks.json": "benchmark/data/light_rag_unified62/rag_storage/light_rag_unified62/vdb_chunks.json",
-    "dataset": "benchmark/qa/dataset/unified_62_seed42.json",
-    "evidence.sqlite3": "benchmark/data/evidence_store/evidence.sqlite3",
-    "scoring_config": "benchmark/qa/dataset/scoring_config.yaml",
-}
+
+RUN_GATE_MANIFEST = REPO / "benchmark" / "config" / "run_gate_manifest.json"
+
+
+def _load_run_gate_manifest(path: Path | None = None) -> dict[str, Any]:
+    manifest_path = Path(path) if path is not None else RUN_GATE_MANIFEST
+    payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if payload.get("schema_version") != "pace-run-gate-manifest-v1":
+        raise GateError("run-gate manifest schema_version 非法")
+    return payload
+
+
+def _resolve_materials(manifest: dict[str, Any]) -> dict[str, str]:
+    from benchmark.datasets import DatasetRegistry
+
+    registry = DatasetRegistry(root=REPO)
+    resolved: dict[str, str] = {}
+    raw = manifest.get("materials")
+    if not isinstance(raw, dict) or not raw:
+        raise GateError("run-gate manifest 缺少 materials")
+    for name, spec in raw.items():
+        if not isinstance(spec, dict):
+            raise GateError(f"run-gate material 定义非法: {name}")
+        if "dataset_id" in spec:
+            dataset_spec = registry.spec(str(spec["dataset_id"]))
+            # verify immutable dataset identity at gate construction time
+            registry.load(dataset_spec.dataset_id)
+            resolved[str(name)] = dataset_spec.path
+        elif isinstance(spec.get("path"), str):
+            resolved[str(name)] = str(spec["path"])
+        else:
+            raise GateError(f"run-gate material 既无 path 也无 dataset_id: {name}")
+    return resolved
+
+
+_RUN_GATE_MANIFEST_DATA = _load_run_gate_manifest()
+CODE_FILES: tuple[str, ...] = tuple(str(item) for item in _RUN_GATE_MANIFEST_DATA["code_files"])
+MATERIAL_FILES: dict[str, str] = _resolve_materials(_RUN_GATE_MANIFEST_DATA)
+
 
 def plan_requests(
     *,
@@ -159,10 +121,6 @@ REQUIRED_SPEC_FIELDS = (
     "prices",
     "safety_judge",
 )
-
-
-class GateError(RuntimeError):
-    """发送前门禁失败；调用方必须零发送。"""
 
 
 def _sha256(path: Path) -> str:

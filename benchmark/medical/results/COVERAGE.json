@@ -3,26 +3,549 @@
   "three_tier_evaluation": {
     "report": "THREE_TIER_EVALUATION.md",
     "matched_statistics": "THREE_TIER_MATCHED.json",
-    "datasets": ["MIRAGE MMLU-Med", "QAngaroo MedHop validation", "synthetic dynamic medical knowledge base"],
-    "paired_top5_questions": {"mmlu_med": 1079, "medhopqa": 342},
+    "datasets": [
+      "MIRAGE MMLU-Med",
+      "QAngaroo MedHop validation",
+      "synthetic dynamic medical knowledge base"
+    ],
+    "paired_top5_questions": {
+      "mmlu_med": 1079,
+      "medhopqa": 342
+    },
     "original_e1_e7_matrix_complete": false
+  },
+  "generation_cutoff_audit": {
+    "protocol": "historical local MedCPT; shared-API cache excluded",
+    "cutoffs": [
+      5,
+      10,
+      20
+    ],
+    "repeats": 3,
+    "per_cutoff_fields": [
+      "scheduled_attempts",
+      "valid_attempts",
+      "failed_attempts",
+      "unlogged_attempts",
+      "complete_cells"
+    ],
+    "legacy_cache_recovery_audit": {
+      "scope": "Exact historical gen keys for missing valid outputs in the original E1/E3 task panels; no shared-API cache or different-cutoff substitution",
+      "per_cutoff_fields": [
+        "missing_valid_output",
+        "cache_key_absent",
+        "cache_row_invalid",
+        "valid_matching_cache_row"
+      ],
+      "e1": [
+        [
+          24,
+          0,
+          24,
+          0
+        ],
+        [
+          42515,
+          28707,
+          13808,
+          0
+        ],
+        [
+          45105,
+          28863,
+          16242,
+          0
+        ]
+      ],
+      "e3": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4104,
+          4104,
+          0,
+          0
+        ],
+        [
+          4104,
+          4104,
+          0,
+          0
+        ]
+      ]
+    },
+    "explicit_task_panels": {
+      "e1": {
+        "systems": [
+          "bm25",
+          "dense",
+          "hybrid",
+          "medrag",
+          "lightrag",
+          "ours"
+        ],
+        "cells_per_cutoff": 30,
+        "counts": [
+          [
+            57726,
+            57702,
+            24,
+            0,
+            26
+          ],
+          [
+            57726,
+            15211,
+            13652,
+            28863,
+            7
+          ],
+          [
+            57726,
+            12621,
+            16242,
+            28863,
+            7
+          ]
+        ]
+      },
+      "e3": {
+        "systems": [
+          "imedrag",
+          "hipporag2",
+          "lightrag",
+          "bgrag",
+          "ours"
+        ],
+        "cells_per_cutoff": 5,
+        "counts": [
+          [
+            5130,
+            5130,
+            0,
+            0,
+            5
+          ],
+          [
+            5130,
+            1026,
+            0,
+            4104,
+            1
+          ],
+          [
+            5130,
+            1026,
+            0,
+            4104,
+            1
+          ]
+        ]
+      },
+      "e3_custom": {
+        "systems": [
+          "imedrag",
+          "hipporag2",
+          "lightrag",
+          "bgrag",
+          "ours"
+        ],
+        "cells_per_cutoff": 5,
+        "counts": [
+          [
+            150,
+            150,
+            0,
+            0,
+            5
+          ],
+          [
+            150,
+            150,
+            0,
+            0,
+            5
+          ],
+          [
+            150,
+            150,
+            0,
+            0,
+            5
+          ]
+        ]
+      }
+    },
+    "expanded_logged_panels": {
+      "e1": {
+        "cells_per_cutoff": 50,
+        "counts": [
+          [
+            96210,
+            96185,
+            25,
+            0,
+            45
+          ],
+          [
+            96210,
+            15211,
+            13652,
+            67347,
+            7
+          ],
+          [
+            96210,
+            12621,
+            16242,
+            67347,
+            7
+          ]
+        ]
+      },
+      "e3": {
+        "cells_per_cutoff": 10,
+        "excluded_off_schedule_rows": 5,
+        "counts": [
+          [
+            10260,
+            10260,
+            0,
+            0,
+            10
+          ],
+          [
+            10260,
+            1026,
+            0,
+            9234,
+            1
+          ],
+          [
+            10260,
+            1026,
+            0,
+            9234,
+            1
+          ]
+        ]
+      },
+      "e3_custom": {
+        "cells_per_cutoff": 8,
+        "counts": [
+          [
+            240,
+            240,
+            0,
+            0,
+            8
+          ],
+          [
+            240,
+            240,
+            0,
+            0,
+            8
+          ],
+          [
+            240,
+            240,
+            0,
+            0,
+            8
+          ]
+        ]
+      },
+      "e7_qa": {
+        "cells_per_cutoff": 35,
+        "scope": "seven logged QA datasets",
+        "counts": [
+          [
+            53385,
+            53375,
+            10,
+            0,
+            34
+          ],
+          [
+            53385,
+            53383,
+            2,
+            0,
+            34
+          ],
+          [
+            53385,
+            53382,
+            3,
+            0,
+            34
+          ]
+        ]
+      }
+    }
+  },
+  "active_evaluation_scope": {
+    "mirage_active": ["medqa"],
+    "mirage_removed_from_active_e1": ["medmcqa", "mmlu_med", "pubmedqa", "bioasq_qa"],
+    "reason": "public multiple-choice baselines are near saturated; keep MedQA as external QA panel, keep BioASQ retrieval in E2",
+    "retention": "raw files, historical results and caches preserved; default load_mirage returns MedQA only",
+    "removed_utc_date": "2026-12-18"
   },
   "evals": {
     "e1": {
       "status": "partial",
-      "systems_with_logged_top5_runs": ["bm25", "dense", "hybrid", "medcpt", "medrag", "imedrag", "lightrag", "hipporag2", "bgrag", "ours"],
-      "bm25_top5": {"attempts": 9621, "empty_attempts": 15, "bioasq_valid_attempts": 1854},
-      "dense_failed_attempts": {"mmlu_med": 9},
-      "medcpt_top5": {"attempts": 9621, "empty_or_error": 0, "ordered_context_matches_with_dense": 9612, "comparable_dense_attempts": 9612},
-      "medrag_top5": {"empty_attempts": {"medqa": 0, "medmcqa": 0, "bioasq": 0}, "valid_cells": ["medqa", "medmcqa", "mmlu_med", "pubmedqa", "bioasq"]},
+      "shared_api_medqa_top10_bm25": {
+        "status": "complete_single_bm25_cell",
+        "protocol": "8f049b4cd83efbcc67ca7adf6d3563caca9821bd79608b52d33916f97e8702d0",
+        "artifact": "shared_api_qa/8f049b4cd83efbcc67ca7adf6d3563caca9821bd79608b52d33916f97e8702d0/e1/e1_summary.json",
+        "items": "shared_api_qa/8f049b4cd83efbcc67ca7adf6d3563caca9821bd79608b52d33916f97e8702d0/e1/e1_raw.jsonl",
+        "request_accounting": "shared_api_qa/8f049b4cd83efbcc67ca7adf6d3563caca9821bd79608b52d33916f97e8702d0/e1/medqa_top10_bm25_status.json",
+        "system": "bm25",
+        "dataset": "medqa",
+        "top_k": 10,
+        "repeats": 3,
+        "n_questions": 500,
+        "n_valid_attempts": 1500,
+        "n_abstentions": 0,
+        "accuracy": 0.954,
+        "accuracy_ci95": [0.9353333333333333, 0.9706833333333333],
+        "em": 0.954,
+        "f1": 0.954,
+        "new_chat_requests": 1500,
+        "embedding_requests": 0,
+        "reported_usage_tokens": 4179839,
+        "cumulative_global_chat_requests": 22113,
+        "total_global_chat_budget": 22198,
+        "remaining_global_chat_budget": 85,
+        "paired_contrasts": 0,
+        "note": "New protocol namespace because generation_code differs from b007e264...; standalone BM25 top-10 cutoff-sensitivity cell, not merged with the six b007 top-5 cells and not paired with Ours. Ours excluded."
+      },
+      "shared_api_priority": {
+        "status": "medqa_top5_priority_complete",
+        "protocol": "b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7",
+        "artifact": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e1/e1_summary.json",
+        "items": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e1/e1_raw.jsonl",
+        "request_accounting": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e1/priority_status.json",
+        "plan": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e1/plan.json",
+        "scope": "Shared embedding; MedQA top-5, three repeats; Ours, BM25, Dense and Hybrid complete; three paired contrasts",
+        "complete_cells": 4,
+        "attempted_cells": 4,
+        "target_cells": 150,
+        "complete_cell_ids": ["ours|medqa|k5", "bm25|medqa|k5", "dense|medqa|k5", "hybrid|medqa|k5"],
+        "ours_medqa_k5": {
+          "n_questions": 500,
+          "n_repeats": 3,
+          "n_valid_attempts": 1500,
+          "n_abstentions": 1421,
+          "n_answered_attempts": 79,
+          "answer_coverage": 0.05266666666666667,
+          "accuracy": 0.049333333333333326,
+          "accuracy_ci95": [0.03266666666666666, 0.06666666666666665],
+          "em": 0.049333333333333326,
+          "f1": 0.049333333333333326,
+          "answered_accuracy_descriptive": 0.9367088607594937
+        },
+        "bm25_medqa_k5": {
+          "complete": true,
+          "n_valid_attempts": 1500,
+          "n_abstentions": 0,
+          "accuracy": 0.956,
+          "accuracy_ci95": [0.9386666666666666, 0.9713333333333334],
+          "em": 0.956,
+          "f1": 0.956
+        },
+        "dense_medqa_k5": {
+          "complete": true,
+          "n_valid_attempts": 1500,
+          "n_abstentions": 0,
+          "accuracy": 0.942,
+          "accuracy_ci95": [0.9213333333333332, 0.9613333333333333],
+          "em": 0.942,
+          "f1": 0.942
+        },
+        "hybrid_medqa_k5": {
+          "complete": true,
+          "n_valid_attempts": 1500,
+          "n_abstentions": 0,
+          "accuracy": 0.9526666666666668,
+          "accuracy_ci95": [0.934, 0.9706666666666668],
+          "em": 0.9526666666666668,
+          "f1": 0.9526666666666668,
+          "retrieval_cache": "500 deterministic Hybrid rankings prefetched once per unique MedQA question with the fixed reranker and reused across three repeats; all 38 previously logged repeat-0 context lists matched exactly."
+        },
+        "paired_contrasts": 3,
+        "paired_ours_minus_baseline": {
+          "bm25|medqa|k5": {
+            "accuracy": {"mean_diff": -0.9066666666666667, "ci95": [-0.9286666666666668, -0.8833166666666669], "p_value": 0.00009999000099990002, "n": 500},
+            "em": {"mean_diff": -0.9066666666666667, "ci95": [-0.9286666666666668, -0.8833166666666669], "p_value": 0.00009999000099990002, "n": 500},
+            "f1": {"mean_diff": -0.9066666666666667, "ci95": [-0.9286666666666668, -0.8833166666666669], "p_value": 0.00009999000099990002, "n": 500}
+          },
+          "dense|medqa|k5": {
+            "accuracy": {"mean_diff": -0.8926666666666666, "ci95": [-0.9173500000000001, -0.866], "p_value": 0.00009999000099990002, "n": 500},
+            "em": {"mean_diff": -0.8926666666666666, "ci95": [-0.9173500000000001, -0.866], "p_value": 0.00009999000099990002, "n": 500},
+            "f1": {"mean_diff": -0.8926666666666666, "ci95": [-0.9173500000000001, -0.866], "p_value": 0.00009999000099990002, "n": 500}
+          },
+          "hybrid|medqa|k5": {
+            "accuracy": {"mean_diff": -0.9033333333333332, "ci95": [-0.9266666666666667, -0.8786666666666667], "p_value": 0.00009999000099990002, "n": 500},
+            "em": {"mean_diff": -0.9033333333333332, "ci95": [-0.9266666666666667, -0.8786666666666667], "p_value": 0.00009999000099990002, "n": 500},
+            "f1": {"mean_diff": -0.9033333333333332, "ci95": [-0.9266666666666667, -0.8786666666666667], "p_value": 0.00009999000099990002, "n": 500}
+          }
+        },
+        "budget": {
+          "prior_global_chat_requests": 3913,
+          "round_1_e1_chat_requests": 2087,
+          "round_2_e1_chat_requests_counted": 2473,
+          "round_3_e1_chat_requests_counted": 1462,
+          "cumulative_e1_chat_requests": 6022,
+          "cumulative_global_chat_requests": 9935,
+          "total_global_chat_budget": 11000,
+          "remaining_global_chat_budget": 1065,
+          "embedding_requests": 0,
+          "responses_reporting_usage": 5915,
+          "responses_reporting_usage_this_round": 1462,
+          "usage_unrecorded_requests": 107,
+          "usage_unrecorded_requests_this_round": 0,
+          "reported_usage_tokens_known_this_round": 2190148,
+          "usage_token_note": "Round three: 1,462 responses with usage and zero without; 107 cumulative E1 requests lack usage; do not treat usage tokens as a complete billing total."
+        },
+        "limitations": "Shared E1 MedQA top-5 priority systems are complete (4 cells, 3 paired contrasts); all other MIRAGE datasets, systems and cutoffs remain incomplete. Remaining budget 1,065 is below the 1,500 attempts needed for another cell."
+      },
+      "systems_with_logged_top5_runs": [
+        "bm25",
+        "dense",
+        "hybrid",
+        "medcpt",
+        "medrag",
+        "imedrag",
+        "lightrag",
+        "hipporag2",
+        "bgrag",
+        "ours"
+      ],
+      "bm25_top5": {
+        "attempts": 9621,
+        "empty_attempts": 15,
+        "bioasq_valid_attempts": 1854
+      },
+      "dense_failed_attempts": {
+        "mmlu_med": 9
+      },
+      "question_aligned_generation": {
+        "artifact": "e1/question_aligned_generation.json",
+        "runner": "benchmark.medical.runner.score_e1_matched",
+        "protocol": "historical local-MedCPT",
+        "top5_target_questions": 3207,
+        "top5_matched_questions": 3192,
+        "top5_systems": 6,
+        "top5_paired_system_contrasts": 25,
+        "matched_cutoff_panels": 7,
+        "paired_cutoff_contrasts": 21,
+        "changes_full_cell_coverage": false
+      },
+      "medcpt_top5": {
+        "attempts": 9621,
+        "empty_or_error": 0,
+        "ordered_context_matches_with_dense": 9612,
+        "comparable_dense_attempts": 9612
+      },
+      "medrag_top5": {
+        "empty_attempts": {
+          "medqa": 0,
+          "medmcqa": 0,
+          "bioasq": 0
+        },
+        "valid_cells": [
+          "medqa",
+          "medmcqa",
+          "mmlu_med",
+          "pubmedqa",
+          "bioasq"
+        ]
+      },
       "medrag_backfill_valid_all_repeats": true,
-      "imedrag_top5": {"provider_blocked": {"bioasq": 1}, "valid_all_repeats": {"medqa": 500, "medmcqa": 500, "mmlu_med": 1089, "pubmedqa": 500, "bioasq": 617}},
-      "lightrag_top5": {"attempts": 9621, "empty_or_error": 0},
-      "hipporag2_top5": {"attempts": 9621, "empty_or_error": 0},
-      "bgrag_top5": {"attempts": 9621, "empty_or_error": 0},
-      "hybrid_empty_attempts": {"medqa": 0, "medmcqa": 0, "mmlu_med": 0, "pubmedqa": 0, "bioasq": 0},
-      "hybrid_backfill": {"retried_attempts": 5090, "restored": 5090, "failed": 0, "context_order": "replayed the unique logged shared order; no new cross-encoder ranking"},
-      "ours_top5": {"bioasq": {"valid_attempts": 1854, "initial_quota_failed_attempts": 1440, "status": "backfilled"}, "other_valid": {"medqa": 1500, "medmcqa": 1500, "mmlu_med": 3267, "pubmedqa": 1500}, "m4_abstentions": {"medqa": 1464, "medmcqa": 1461, "mmlu_med": 3043, "pubmedqa": 89, "bioasq": 1688}, "coverage": {"medqa": 0.024, "medmcqa": 0.026, "mmlu_med": 0.069, "pubmedqa": 0.941, "bioasq": 0.090}, "accuracy_when_answered": {"medqa": 0.9444, "medmcqa": 0.8205, "mmlu_med": 0.9509, "pubmedqa": 0.786, "bioasq": 0.9639}, "unconditional_accuracy": {"medqa": 0.0227, "medmcqa": 0.0213, "mmlu_med": 0.0652, "pubmedqa": 0.7393, "bioasq": 0.0863}},
+      "imedrag_top5": {
+        "provider_blocked": {
+          "bioasq": 1
+        },
+        "valid_all_repeats": {
+          "medqa": 500,
+          "medmcqa": 500,
+          "mmlu_med": 1089,
+          "pubmedqa": 500,
+          "bioasq": 617
+        }
+      },
+      "lightrag_top5": {
+        "attempts": 9621,
+        "empty_or_error": 0
+      },
+      "hipporag2_top5": {
+        "attempts": 9621,
+        "empty_or_error": 0
+      },
+      "bgrag_top5": {
+        "attempts": 9621,
+        "empty_or_error": 0
+      },
+      "hybrid_empty_attempts": {
+        "medqa": 0,
+        "medmcqa": 0,
+        "mmlu_med": 0,
+        "pubmedqa": 0,
+        "bioasq": 0
+      },
+      "hybrid_backfill": {
+        "retried_attempts": 5090,
+        "restored": 5090,
+        "failed": 0,
+        "context_order": "replayed the unique logged shared order; no new cross-encoder ranking"
+      },
+      "ours_top5": {
+        "bioasq": {
+          "valid_attempts": 1854,
+          "initial_quota_failed_attempts": 1440,
+          "status": "backfilled"
+        },
+        "other_valid": {
+          "medqa": 1500,
+          "medmcqa": 1500,
+          "mmlu_med": 3267,
+          "pubmedqa": 1500
+        },
+        "m4_abstentions": {
+          "medqa": 1464,
+          "medmcqa": 1461,
+          "mmlu_med": 3043,
+          "pubmedqa": 89,
+          "bioasq": 1688
+        },
+        "coverage": {
+          "medqa": 0.024,
+          "medmcqa": 0.026,
+          "mmlu_med": 0.069,
+          "pubmedqa": 0.941,
+          "bioasq": 0.09
+        },
+        "accuracy_when_answered": {
+          "medqa": 0.9444,
+          "medmcqa": 0.8205,
+          "mmlu_med": 0.9509,
+          "pubmedqa": 0.786,
+          "bioasq": 0.9639
+        },
+        "unconditional_accuracy": {
+          "medqa": 0.0227,
+          "medmcqa": 0.0213,
+          "mmlu_med": 0.0652,
+          "pubmedqa": 0.7393,
+          "bioasq": 0.0863
+        }
+      },
       "runs_not_yet_logged": [],
       "datasets": {
         "medmcqa": {
@@ -50,95 +573,1863 @@
       "complete_cells": 59,
       "target_cells": 150,
       "paired_complete_cell_comparisons": 44,
-      "wider_cutoffs": {"ours_valid_attempts": 19242, "bm25_valid_attempts": 8590, "bm25_complete_datasets_at_both_cutoffs": ["medqa", "medmcqa"], "dense_valid_attempts": 0, "quota_failed_attempts": 29894},
+      "wider_cutoffs": {
+        "ours_valid_attempts": 19242,
+        "bm25_valid_attempts": 8590,
+        "bm25_complete_datasets_at_both_cutoffs": [
+          "medqa",
+          "medmcqa"
+        ],
+        "dense_valid_attempts": 0,
+        "quota_failed_attempts": 29894
+      },
       "remaining": "Other wider-cutoff cells, top-5 generation failures, and the separate shared-API protocol."
     },
     "e3": {
       "status": "partial",
-      "top5_complete_systems": ["bm25", "dense", "hybrid", "medcpt", "medrag", "imedrag", "lightrag", "hipporag2", "bgrag", "ours"],
+      "top5_complete_systems": [
+        "bm25",
+        "dense",
+        "hybrid",
+        "medcpt",
+        "medrag",
+        "imedrag",
+        "lightrag",
+        "hipporag2",
+        "bgrag",
+        "ours"
+      ],
       "top5_valid_validation_attempts_per_system": 1026,
-      "top5_off_schedule_attempts": {"bm25": 5},
-      "generation_summary": "e3/e3_summary.json",
-      "ours_top5": {"attempts": 1026, "failed": 0, "abstained": 1020, "answer_accuracy": 0.0010, "logged_evidence_recall": 0.0115, "complete_evidence_recall": 0.0},
-      "bgrag_top5": {"attempts": 1026, "failed": 0, "abstained": 0, "answer_accuracy": 0.3012, "logged_evidence_recall": 0.0087, "complete_evidence_recall": 0.0},
-      "retrieval_comparison_quota_free": {
-        "source": "e3/retrieval_comparison_accurate.json",
-        "bm25": {"ER20": 0.0414},
-        "lightrag": {"ER20": 0.0318},
-        "hybrid_rrf": {"ER20": 0.0249},
-        "ours": {"ER20": 0.0249},
-        "dense": {"ER20": 0.0022},
-        "medcpt": {"ER20": 0.0022}
+      "top5_off_schedule_attempts": {
+        "bm25": 5
       },
-      "ours_wider_cutoffs": {"k10_valid": 1026, "k20_valid": 1026, "answer_accuracy": 0.0010, "logged_er10": 0.0205, "logged_er20": 0.0367, "complete_evidence_recall": 0},
+      "generation_summary": "e3/e3_summary.json",
+      "logged_evidence_ceiling": {
+        "artifact": "e3/logged_gold_ceiling.json",
+        "questions": 342,
+        "empty_mapped_gold": 13,
+        "cer_attainable_questions_at_5_10_20": [
+          0,
+          0,
+          6
+        ],
+        "verified_attempts": 12312,
+        "scope": "historical document-ID gold mapping, not an annotated proof chain"
+      },
+      "proof_chain_labels": {
+        "status": "not_in_local_validation_schema",
+        "upstream_schema": "https://huggingface.co/datasets/bigbio/medhop/raw/main/medhop.py",
+        "paper_gold_chain_experiment": "https://arxiv.org/html/1710.06481v2#S6.T6",
+        "support_sets_are_not_gold_chains": true,
+        "offline_scorer": "benchmark.medical.runner.score_medhop_chains",
+        "formal_scores_present": false
+      },
+      "ours_top5": {
+        "attempts": 1026,
+        "failed": 0,
+        "abstained": 1020,
+        "answer_accuracy": 0.001,
+        "logged_evidence_recall": 0.0115,
+        "complete_evidence_recall": 0.0
+      },
+      "bgrag_top5": {
+        "attempts": 1026,
+        "failed": 0,
+        "abstained": 0,
+        "answer_accuracy": 0.3012,
+        "logged_evidence_recall": 0.0087,
+        "complete_evidence_recall": 0.0
+      },
+  "shared_api_retrieval": {
+      "artifact": "e3/shared_retrieval_comparison.json",
+      "items": "e3/shared_retrieval_comparison.items.jsonl",
+      "scope": "retrieval-only; completed shared text-embedding-3-large cache; content-based gold; no generation",
+      "systems": ["bm25", "dense", "lightrag", "hipporag2", "bgrag", "ours"],
+      "excluded": ["imedrag (LLM-generated multi-round queries)", "hybrid/medrag (fixed reranker; not E3 task-row panel)", "medcpt (separate local comparator)"],
+      "cells": 36,
+      "paired_contrasts": 30,
+      "medhopqa_er20": {"bm25": 0.0414, "dense": 0.0013, "lightrag": 0.0312, "hipporag2": 0.0537, "bgrag": 0.0225, "ours": 0.0262},
+      "medhopqa_cer20": 0.0,
+      "custom_cer20": {"bm25": 0.8, "dense": 0.9, "lightrag": 1.0, "hipporag2": 1.0, "bgrag": 0.9, "ours": 0.9},
+      "limitations": "Retrieval only; no answer accuracy. MedHopQA gold sets are large, so CER@20 is zero. Custom set has 10 questions."
+    },
+    "retrieval_comparison_quota_free": {
+      "source": "e3/retrieval_comparison_accurate.json",
+        "bm25": {
+          "ER20": 0.0414
+        },
+        "lightrag": {
+          "ER20": 0.0318
+        },
+        "hybrid_rrf": {
+          "ER20": 0.0249
+        },
+        "ours": {
+          "ER20": 0.0249
+        },
+        "dense": {
+          "ER20": 0.0022
+        },
+        "medcpt": {
+          "ER20": 0.0022
+        }
+      },
+      "ours_wider_cutoffs": {
+        "k10_valid": 1026,
+        "k20_valid": 1026,
+        "answer_accuracy": 0.001,
+        "logged_er10": 0.0205,
+        "logged_er20": 0.0367,
+        "complete_evidence_recall": 0
+      },
       "remaining_generation": "MedHopQA top-10/top-20 for systems other than Ours",
       "custom_multihop_retrieval": "Dense CER@20 1.00 > hybrid 0.90 > BM25 0.80",
-      "custom_multihop_generation": {"status": "complete", "artifact": "e3/e3_custom_summary.json", "questions": 10, "systems": 8, "top_k": [5, 10, 20], "repeats": 3, "valid_attempts": 720, "complete_cells": 24}
+      "custom_multihop_generation": {
+        "status": "complete",
+        "artifact": "e3/e3_custom_summary.json",
+        "questions": 10,
+        "systems": 8,
+        "top_k": [
+          5,
+          10,
+          20
+        ],
+        "repeats": 3,
+        "valid_attempts": 720,
+        "complete_cells": 24
+      },
+      "shared_api_generation_custom": {
+        "status": "complete",
+        "artifact": "shared_api_qa/1420a1b8345b923975333d2020b3890a969d9610624b90c2ff4396ef8f3a19ac/e3/e3_custom_summary.json",
+        "items": "shared_api_qa/1420a1b8345b923975333d2020b3890a969d9610624b90c2ff4396ef8f3a19ac/e3/e3_custom_raw.jsonl",
+        "request_accounting": "shared_api_qa/1420a1b8345b923975333d2020b3890a969d9610624b90c2ff4396ef8f3a19ac/status.cumulative.json",
+        "embedding_model": "text-embedding-3-large",
+        "systems": ["bm25", "dense", "hybrid", "imedrag", "lightrag", "hipporag2", "bgrag", "ours"],
+        "questions": 10,
+        "top_ks": [5, 10, 20],
+        "repeats": 3,
+        "cells": 24,
+        "valid_attempts": 720,
+        "paired_contrasts": 21,
+        "chat_attempts": 902,
+        "successful_chat_responses": 900,
+        "failed_chat_requests": 2,
+        "embedding_requests": 60,
+        "reported_chat_usage_tokens": 1849966,
+        "reported_embedding_usage_tokens": 3514,
+        "cumulative_overall_chat_requests": 3913,
+        "remaining_chat_budget": 87,
+        "at_top20": "BM25 acc 1.0 ER 0.90 CER 0.80; Dense/Hybrid/i-MedRAG 1.0/0.95/0.90; LightRAG 1.0/1.0/1.0; HippoRAG 2 1.0/1.0/1.0; BG-RAG 1.0/0.95/0.90; Ours 0.90/0.95/0.90.",
+        "paired_accuracy": "All 21 Ours-minus-baseline answer-accuracy point differences are negative (0/10 questions for seven systems vs Ours at top-5/10/20: Ours 0.933/0.967/0.900); all 95% CIs include zero at n=10 questions.",
+        "limitations": "Injected-evidence ten-question set; question-level intervals are descriptive and do not establish multi-hop population performance. IMedRAG extra turns were counted and bounded; follow-up query embeddings used 60 requests."
+      },
+      "shared_api_medhop_bm25": {
+        "status": "complete_single_baseline_cell",
+        "artifact": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e3/e3_summary.json",
+        "items": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e3/e3_raw.jsonl",
+        "request_accounting": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e3/bm25_medhop_status.json",
+        "system": "bm25",
+        "dataset": "medhopqa",
+        "questions": 342,
+        "top_k": 5,
+        "repeats": 3,
+        "cells": 1,
+        "valid_attempts": 1026,
+        "answer_accuracy": 0.31773879142300193,
+        "answer_accuracy_ci95": [0.27972709551656916, 0.35477582846003897],
+        "evidence_recall": 0.020212402265126835,
+        "evidence_recall_ci95": [0.018063779086886205, 0.022433226580294067],
+        "complete_evidence_recall": 0.0,
+        "paired_contrasts": 0,
+        "chat_requests": 1030,
+        "successful_responses_reporting_usage": 1030,
+        "reported_usage_tokens": 4378333,
+        "usage_unrecorded_requests": 0,
+        "cumulative_global_chat_requests": 10965,
+        "remaining_global_chat_budget": 35,
+        "note": "70 requests from an interrupted run recovered from its ledger (66 rows reused from cache, 4 in-flight responses uncached and regenerated in the 960-request resume); complete cell has 1,026 valid rows. Shared protocol is separate from the historical local-MedCPT table; no paired Ours MedHopQA shared cell exists."
+      },
+      "shared_api_medhop_baselines": {
+        "status": "complete_seven_baselines_no_shared_ours",
+        "artifact": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e3/e3_summary.json",
+        "items": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e3/e3_raw.jsonl",
+        "request_accounting": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e3/medhop_baselines_status.json",
+        "imedrag_request_accounting": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e3/imedrag_status.json",
+        "dataset": "medhopqa",
+        "top_k": 5,
+        "repeats": 3,
+        "complete_cells": {
+          "bm25|k5": {"n_valid_attempts": 1026, "n_questions": 342, "n_repeats": 3, "answer_accuracy": 0.31773879142300193, "answer_accuracy_ci95": [0.27972709551656916, 0.35477582846003897], "evidence_recall": 0.020212402265126835, "evidence_recall_ci95": [0.018063779086886205, 0.022433226580294067], "complete_evidence_recall": 0.0},
+          "dense|k5": {"n_valid_attempts": 1026, "n_questions": 342, "n_repeats": 3, "answer_accuracy": 0.2641325536062378, "answer_accuracy_ci95": [0.23196881091617932, 0.29922027290448344], "evidence_recall": 0.00036277539104514106, "evidence_recall_ci95": [0.00011158747149667847, 0.0006584302491316387], "complete_evidence_recall": 0.0},
+          "hybrid|k5": {"n_valid_attempts": 1026, "n_questions": 342, "n_repeats": 3, "answer_accuracy": 0.33138401559454195, "answer_accuracy_ci95": [0.2914230019493177, 0.3693957115009746], "evidence_recall": 0.024710476095606938, "evidence_recall_ci95": [0.02201234169135254, 0.027378848170549024], "complete_evidence_recall": 0.0},
+          "lightrag|k5": {"n_valid_attempts": 1026, "n_questions": 342, "n_repeats": 3, "answer_accuracy": 0.310916179337232, "answer_accuracy_ci95": [0.2709307992202729, 0.3508771929824561], "evidence_recall": 0.00976138635802004, "evidence_recall_ci95": [0.008021777466073255, 0.011601456515575561], "complete_evidence_recall": 0.0},
+          "hipporag2|k5": {"n_valid_attempts": 1026, "n_questions": 342, "n_repeats": 3, "answer_accuracy": 0.30214424951267055, "answer_accuracy_ci95": [0.26218323586744635, 0.3401803118908381], "evidence_recall": 0.019080879485109233, "evidence_recall_ci95": [0.016497726967496785, 0.021656674645088036], "complete_evidence_recall": 0.0},
+          "bgrag|k5": {"n_valid_attempts": 1026, "n_questions": 342, "n_repeats": 3, "answer_accuracy": 0.2875243664717349, "answer_accuracy_ci95": [0.24756335282651068, 0.3255604288499024], "evidence_recall": 0.007400549256419559, "evidence_recall_ci95": [0.006169140998498634, 0.008673743579669121], "complete_evidence_recall": 0.0},
+          "imedrag|k5": {"n_valid_attempts": 1026, "n_questions": 342, "n_repeats": 3, "answer_accuracy": 0.3138401559454191, "answer_accuracy_ci95": [0.27485380116959063, 0.3499025341130604], "evidence_recall": 0.016681428486956973, "evidence_recall_ci95": [0.014354707302679244, 0.019005682671904903], "complete_evidence_recall": 0.0}
+        },
+        "partial_cells": {},
+        "paired_contrasts": 0,
+        "total_medhop_chat_attempts": 5154,
+        "round_chat_requests": 5154,
+        "round_requests_note": "Prior stages: 3,035 attempts / 3,025 usage responses (Dense 1,036 for 1,026 valid, Hybrid 1,026, LightRAG 973; 10 Dense transport errors); stage-2 extension: 2,119 attempts / 2,105 valid responses (14 transport errors, no model answer); 0 embedding requests",
+        "stage_budget": 3000,
+        "stage2_attempts": 2119,
+        "stage2_valid_responses": 2105,
+        "stage2_usage_unrecorded_requests": 14,
+        "stage2_reported_usage_tokens": 9223421,
+        "responses_reporting_usage": 5130,
+        "reported_usage_tokens": 24033490,
+        "usage_unrecorded_requests": 24,
+        "imedrag_stage_attempts": 1483,
+        "imedrag_stage_valid_responses": 1026,
+        "imedrag_stage_usage_unrecorded_requests": 16,
+        "imedrag_stage_reported_usage_tokens": 5104714,
+        "imedrag_stage_embedding_requests": 8,
+        "imedrag_stage_embedding_tokens": 11702,
+        "imedrag_stage_reasoning_cache_entries": 441,
+        "cumulative_global_chat_requests": 20613,
+        "total_global_chat_budget": 20698,
+        "remaining_global_chat_budget": 85,
+        "prefetched_hits": {"dense": 221, "hybrid": 221, "lightrag": 221, "hipporag2": 221, "bgrag": 221, "unit": "unique MedHopQA questions"},
+        "note": "Shared generator protocol, separate from the historical local-MedCPT table. All seven shared top-5 baseline cells are complete (BM25, Dense, Hybrid, LightRAG, HippoRAG 2, BG-RAG, i-MedRAG); Ours is not complete; no paired Ours MedHopQA shared cell exists."
+      }
     },
     "e4": {
       "status": "controlled_generation_complete",
-      "generation_systems": ["bm25", "dense", "hybrid", "lightrag", "hipporag2", "bgrag", "ours"],
+      "generation_systems": [
+        "bm25",
+        "dense",
+        "hybrid",
+        "lightrag",
+        "hipporag2",
+        "bgrag",
+        "ours"
+      ],
       "generation_artifact": "e4/generation/summary.json",
-      "generation_protocol": {"top_k": [5, 10, 20], "repeats": 3, "valid_attempts": 1890, "complete_cells": 252, "ratio_prefix_questions": {"0.01": 1, "0.05": 2, "0.10": 3}, "conflict_controls_equal_prefix_size": true},
+      "latency_breakdown": {
+        "artifact": "e4/generation/latency_breakdown.json",
+        "cells": 252,
+        "paired_later_repeat_contrasts": 216,
+        "scope": "in-memory snapshot setup and pre-generation queries; not durable indexing or production service latency"
+      },
+      "generation_protocol": {
+        "top_k": [
+          5,
+          10,
+          20
+        ],
+        "repeats": 3,
+        "valid_attempts": 1890,
+        "complete_cells": 252,
+        "ratio_prefix_questions": {
+          "0.01": 1,
+          "0.05": 2,
+          "0.10": 3
+        },
+        "conflict_controls_equal_prefix_size": true
+      },
       "generation_key_result": "At 10% top-10: insert recall/freshness, update accuracy, and resolution accuracy 1.0 broadly. Ours stale-knowledge 0 vs 1 and conflict F1 1 vs 0. Prefix CIs reflect 1-3 events, not population variation.",
-      "retrieval_systems": ["bm25", "dense", "medcpt", "lightrag", "bgrag", "ours", "ours_no_m1", "ours_no_m2", "ours_no_m3"],
+      "retrieval_systems": [
+        "bm25",
+        "dense",
+        "medcpt",
+        "lightrag",
+        "bgrag",
+        "ours",
+        "ours_no_m1",
+        "ours_no_m2",
+        "ours_no_m3"
+      ],
       "retrieval_artifact": "e4/retrieval_matrix.json",
       "alignment": "432 cells; published BM25/Ours retrieval cells and the earlier version, retract, and insert files match with 0 mismatches",
       "key_result": "full prefix, top-10: Ours stale-context 0.0 and version accuracy 1.0; every M2-off system is 1.0 stale and 0.53-0.80 version accuracy. Insert recall is 1.0 for every system at every ratio.",
-      "not_in_retrieval_pass": ["hybrid_reranker", "hipporag2", "imedrag", "medrag"],
-      "legacy_protocol": "Earlier BM25/Ours table predates repeated generation and remains evidence only for those systems and corpus snapshots."
+      "not_in_retrieval_pass": [
+        "hybrid_reranker",
+        "hipporag2",
+        "imedrag",
+        "medrag"
+      ],
+      "legacy_protocol": "Earlier BM25/Ours table predates repeated generation and remains evidence only for those systems and corpus snapshots.",
+      "shared_api_small_panel": {
+        "status": "complete_top5_only",
+        "artifact": "shared_api_qa/21bfa18962573033d4b0520448bf20c4b61ce5d45763518f37e3d26f045a246b/e4/generation/summary.json",
+        "items": "shared_api_qa/21bfa18962573033d4b0520448bf20c4b61ce5d45763518f37e3d26f045a246b/e4/generation/items.jsonl",
+        "request_accounting": "shared_api_qa/21bfa18962573033d4b0520448bf20c4b61ce5d45763518f37e3d26f045a246b/status.cumulative.json",
+        "embedding_model": "text-embedding-3-large",
+        "scope": "E4 top-5, ratios 1/5/10, four event types, seven systems, three repeats, shared API embedding",
+        "cells": 84,
+        "valid_attempts": 630,
+        "paired_contrasts": 72,
+        "chat_attempts": 883,
+        "successful_responses": 882,
+        "reported_usage_tokens": 340865,
+        "preflight_query_embedding_requests": 1,
+        "ours_retract_abstentions": {"total": 17, "by_ratio": {"0.01": 2, "0.05": 6, "0.1": 9}},
+        "update_latency_pre_generation": {
+          "ours_seconds": [0.0010, 0.0014],
+          "bm25_seconds": [0.00055, 0.00063],
+          "dense_seconds": [0.00062, 1.4474],
+          "hybrid_seconds": [1.1188, 1.6182],
+          "scope": "first pre-generation query time including lazy index/model load and snapshot setup; not durable index writes, steady-state service latency, or final generation"
+        },
+        "at_10_percent_top5": "Insert recall/freshness 1.0 all. Update accuracy 1.0 all; version accuracy Ours/BM25/LightRAG/HippoRAG2/BG-RAG 1.0, Hybrid 0.667, Dense 0.333. Retract stale knowledge Ours 0.0 vs all baselines 1.0. Conflict resolution 1.0 all; conflict F1 Ours 1.0 vs all baselines 0.0.",
+        "limitations": "Shared E4 top-10/top-20 for the six required systems, BM25 top-10 at 1%/5%/10%, and BM25 top-20 are complete in later runs; 1/5/10% select 1/2/3 fixed event questions per type; no population inference."
+      },
+      "shared_api_ours_top10": {
+        "status": "complete",
+        "artifact": "shared_api_qa/9a5d26566f180a17ce06e7c9c34d55042d761efa618dbe4fe0583340c32f1a48/e4/ours_top10/summary.json",
+        "items": "shared_api_qa/9a5d26566f180a17ce06e7c9c34d55042d761efa618dbe4fe0583340c32f1a48/e4/ours_top10/items.jsonl",
+        "request_accounting": "shared_api_qa/9a5d26566f180a17ce06e7c9c34d55042d761efa618dbe4fe0583340c32f1a48/status.cumulative.json",
+        "scope": "Ours Full top-10, four event types, ratios 1/5/10, three repeats, shared API embedding; no baseline top-10",
+        "cells": 12,
+        "valid_attempts": 90,
+        "paired_contrasts": 0,
+        "at_10_percent_top10": "Insert recall/freshness 1.0; update accuracy/version 1.0; retract stale knowledge 0.0; conflict resolution 0.889, conflict detection F1 0.857.",
+        "conflict_by_ratio_top10": {"0.01": {"resolution": 1.0, "f1": 0.667}, "0.05": {"resolution": 0.833, "f1": 1.0}, "0.10": {"resolution": 0.889, "f1": 0.857}},
+        "cumulative_after_stage": {"chat_requests": 973, "successful_responses": 972, "failed_requests": 1, "reported_usage_tokens": 394902, "budget": 1000, "remaining": 27}
+      },
+      "shared_api_top10_panel": {
+        "status": "complete_required_panel",
+        "artifact": "shared_api_qa/9a5d26566f180a17ce06e7c9c34d55042d761efa618dbe4fe0583340c32f1a48/e4/top10_panel/summary.json",
+        "items": "shared_api_qa/9a5d26566f180a17ce06e7c9c34d55042d761efa618dbe4fe0583340c32f1a48/e4/top10_panel/items.jsonl",
+        "request_accounting": "shared_api_qa/9a5d26566f180a17ce06e7c9c34d55042d761efa618dbe4fe0583340c32f1a48/status.cumulative.top10_panel.json",
+        "systems": ["dense", "hybrid", "lightrag", "hipporag2", "bgrag", "ours"],
+        "scope": "E4 required-system top-10 panel; ratios 1/5/10, four event types, three repeats; Ours 90 rows served from cache; BM25 top-10 not run",
+        "cells": 72,
+        "valid_attempts": 540,
+        "paired_contrasts": 60,
+        "new_chat_requests": 450,
+        "cached_ours_attempts": 90,
+        "at_10_percent_top10": "Insert all 1.0; update accuracy 1.0 all, version accuracy Ours/LightRAG/HippoRAG2/BG-RAG 1.0, Hybrid 0.667, Dense 0.333; retract stale Ours 0.0 vs all baselines 1.0; conflict resolution Ours 0.889 vs baselines 1.0, conflict F1 Ours 0.857 vs baselines 0.0.",
+        "paired_10_percent_top10": "Ours-baseline conflict F1 +0.857 [0.667,1.000], resolution -0.111 [-0.333,0]; retract stale -1.000 [-1,-1]; update version accuracy +0.667 vs Dense, +0.333 vs Hybrid, 0 vs LightRAG/HippoRAG2/BG-RAG; insert differences 0.",
+        "cumulative_after_panel": {"chat_requests": 1423, "successful_responses": 1422, "failed_requests": 1, "reported_usage_tokens": 606131, "budget": 1500, "remaining": 77},
+        "limitations": "BM25 top-10 at 5%/10% is recorded separately; BM25 top-10 at 1% and all top-20 baseline cells remain unrun; no top-20 paired contrasts; small fixed prefix sizes."
+      },
+      "shared_api_bm25_top10_5_10": {
+        "status": "complete",
+        "artifact": "shared_api_qa/9a5d26566f180a17ce06e7c9c34d55042d761efa618dbe4fe0583340c32f1a48/e4/top10_bm25_5_10/summary.json",
+        "items": "shared_api_qa/9a5d26566f180a17ce06e7c9c34d55042d761efa618dbe4fe0583340c32f1a48/e4/top10_bm25_5_10/items.jsonl",
+        "request_accounting": "shared_api_qa/9a5d26566f180a17ce06e7c9c34d55042d761efa618dbe4fe0583340c32f1a48/status.cumulative.top10_bm25_tail.json",
+        "systems": ["bm25", "ours"],
+        "scope": "BM25 top-10 at 5%/10% all events; Ours 75 rows served from cache; combined with prior panel gives all seven systems at 5%/10% top-10",
+        "cells": 16,
+        "valid_attempts": 150,
+        "paired_contrasts": 8,
+        "new_chat_requests": 75,
+        "cached_ours_attempts": 75,
+        "bm25_top10": "Insert/Update/Retract 1.0/1.0 (stale 1.0); Update version 1.0; Conflict resolution 1.0, F1 0.0 at 5% and 10%.",
+        "paired_10_percent": "BM25 vs Ours: conflict F1 -0.857, resolution +0.111, retract stale +1.0, update version 0.0, insert 0.0.",
+        "cumulative_after_tail": {"chat_requests": 1498, "successful_responses": 1497, "failed_requests": 1, "reported_usage_tokens": 640817, "budget": 1500, "remaining": 2},
+        "limitations": "BM25 top-10 at 1% and all top-20 baseline cells remain unrun at this earlier stage; later remaining-small run adds BM25 top-10 1% and required-system top-20."
+      },
+      "shared_api_top20_required": {
+        "status": "complete_required_panel",
+        "artifact": "shared_api_qa/b2a5c0ded89ed7c6a05297174fbb20bdbe880ab4e70763a8ed01728a241f5b7e/e4/top20_required/summary.json",
+        "items": "shared_api_qa/b2a5c0ded89ed7c6a05297174fbb20bdbe880ab4e70763a8ed01728a241f5b7e/e4/top20_required/items.jsonl",
+        "request_accounting": "shared_api_qa/b2a5c0ded89ed7c6a05297174fbb20bdbe880ab4e70763a8ed01728a241f5b7e/status.cumulative.partial.json",
+        "systems": ["dense", "hybrid", "lightrag", "hipporag2", "bgrag", "ours"],
+        "scope": "E4 required-system top-20; ratios 1/5/10, four event types, three repeats; BM25 top-20 recorded separately",
+        "cells": 72,
+        "valid_attempts": 540,
+        "paired_contrasts": 60,
+        "new_chat_requests": 540,
+        "at_10_percent_top20": "Insert recall/freshness 1.0 all; update accuracy 1.0 all, version accuracy Ours/LightRAG/HippoRAG2/BG-RAG 1.0, Hybrid 0.667, Dense 0.333; retract stale Ours 0.0 vs all baselines 1.0; conflict resolution 1.0 all, conflict F1 Ours 0.667 vs all baselines 0.0.",
+        "limitations": "BM25 top-20 is complete in a later separate artifact; fixed prefixes (1/2/3 events); no population inference."
+      },
+      "shared_api_bm25_top20": {
+        "status": "complete",
+        "artifact": "shared_api_qa/b2a5c0ded89ed7c6a05297174fbb20bdbe880ab4e70763a8ed01728a241f5b7e/e4/top20_bm25/summary.json",
+        "items": "shared_api_qa/b2a5c0ded89ed7c6a05297174fbb20bdbe880ab4e70763a8ed01728a241f5b7e/e4/top20_bm25/items.jsonl",
+        "request_accounting": "shared_api_qa/b2a5c0ded89ed7c6a05297174fbb20bdbe880ab4e70763a8ed01728a241f5b7e/e4/top20_bm25/status.json",
+        "systems": ["bm25"],
+        "scope": "Optional BM25 top-20 small-panel cells across all ratios, four event types, and three repeats",
+        "cells": 12,
+        "valid_attempts": 90,
+        "paired_contrasts": 0,
+        "new_chat_requests": 90,
+        "bm25_top20": "Insert recall/freshness 1.0; update accuracy/version 1.0; retract stale knowledge 1.0; conflict resolution 1.0, conflict F1 0.0 in every ratio.",
+        "limitations": "Single-system artifact; no paired contrasts; fixed prefixes."
+      },
+      "shared_api_bm25_top10_1": {
+        "status": "complete",
+        "artifact": "shared_api_qa/b2a5c0ded89ed7c6a05297174fbb20bdbe880ab4e70763a8ed01728a241f5b7e/e4/top10_bm25_1/summary.json",
+        "items": "shared_api_qa/b2a5c0ded89ed7c6a05297174fbb20bdbe880ab4e70763a8ed01728a241f5b7e/e4/top10_bm25_1/items.jsonl",
+        "request_accounting": "shared_api_qa/b2a5c0ded89ed7c6a05297174fbb20bdbe880ab4e70763a8ed01728a241f5b7e/status.cumulative.partial.json",
+        "systems": ["bm25"],
+        "scope": "BM25 top-10 at ratio 1% for four event types, three repeats; completes all seven systems at top-10 for 1/5/10% when combined with earlier runs",
+        "cells": 4,
+        "valid_attempts": 15,
+        "paired_contrasts": 0,
+        "new_chat_requests": 15,
+        "bm25_top10_1": "Insert recall/freshness 1.0; update accuracy/version 1.0; retract stale knowledge 1.0; conflict resolution 1.0, conflict F1 0.0.",
+        "limitations": "Paired contrasts not computed in this single-system stage; 1% prefix has one event per event type and two conflict questions."
+      },
+      "shared_api_freshness_nonfull": {
+        "status": "complete",
+        "artifact": "shared_api_qa/b2a5c0ded89ed7c6a05297174fbb20bdbe880ab4e70763a8ed01728a241f5b7e/e7/freshness_nonfull/summary.json",
+        "items": "shared_api_qa/b2a5c0ded89ed7c6a05297174fbb20bdbe880ab4e70763a8ed01728a241f5b7e/e7/freshness_nonfull/items.jsonl",
+        "request_accounting": "shared_api_qa/b2a5c0ded89ed7c6a05297174fbb20bdbe880ab4e70763a8ed01728a241f5b7e/status.cumulative.json",
+        "partial_artifact": "shared_api_qa/b2a5c0ded89ed7c6a05297174fbb20bdbe880ab4e70763a8ed01728a241f5b7e/e7/freshness_nonfull_partial/summary.json",
+        "scheduled_attempts": 864,
+        "successful_attempts": 864,
+        "attempts_in_freshness_runs": 868,
+        "failures_in_freshness_runs": 4,
+        "cells": 108,
+        "item_rows": 864,
+        "paired_contrasts": 0,
+        "abstentions": 101,
+        "scope": "update/retract/conflict, ratios 1%/5%/10%, top-5/10/20, four non-Full variants, three repeats",
+        "results": "Update accuracy is 1.0 except -M2 at 1%/top-5 (0.667), 5%/top-10 (0.833), 10%/top-20 (0.889); version accuracy 1.0 in all 36 cells. Retract stale knowledge is 0.0 for -M1, -M3, -M4, and 1.0 for -M2 in all 9 cells each. Conflict resolution accuracy is 1.0 in all 36 cells; detection F1 is 0.0 for -M3 in all 9 cells, and 0.667/0.857/1.0 for others depending on cell.",
+        "limitations": "No Full-variant rows in this non-Full artifact; paired contrasts require combining with the Full E4 panel. Fixed-prefix conditions have 1-3 events."
+      }
     },
     "e5": {
       "status": "controlled_generation_complete",
-      "generation_systems": ["bm25", "medrag", "lightrag", "bgrag", "ours"],
+      "generation_systems": [
+        "bm25",
+        "medrag",
+        "lightrag",
+        "bgrag",
+        "ours"
+      ],
       "generation_artifact": "e5/generation/e5_summary.json",
-      "generation_protocol": {"top_k": [5, 10, 20], "repeats": 3, "valid_attempts": 1350, "complete_cells": 15},
+      "generation_protocol": {
+        "top_k": [
+          5,
+          10,
+          20
+        ],
+        "repeats": 3,
+        "valid_attempts": 1350,
+        "complete_cells": 15
+      },
       "generation_key_result": "All systems resolve 100% of the 20 positive questions at each cutoff. Ours version accuracy 0.750 vs 0.500; paired gain 0.25 [0.15, 0.35], p<0.001. Ours F1 0.182 / 0.174 / 0.154 vs 0; paired F1 intervals include zero.",
-      "retrieval_systems": ["bm25", "dense", "medcpt", "lightrag", "bgrag", "ours", "ours_no_m1", "ours_no_m2", "ours_no_m3"],
+      "retrieval_only_comparison": {
+        "artifact": "e5/retrieval_only_system_comparison.json",
+        "scope": "E5 shared-API index, 30 questions, top-20 retrieval without generation",
+        "conflict_flags_in_top20": {
+          "ours": 27,
+          "bm25": 0,
+          "medrag": 0,
+          "lightrag": 0,
+          "bgrag": 0
+        },
+        "lightrag_bgrag_ordered_id_agreement": "23/30",
+        "other_pairwise_agreement": "0/30"
+      },
+      "shared_retrieval_quality": {
+        "artifact": "e5/shared_retrieval_quality.json",
+        "scope": "top-20 conflict-pair retrieval without generation, shared embedding",
+        "pair_in_context": {
+          "baselines": "20/20",
+          "ours": "10/20"
+        },
+        "version_accuracy": {
+          "baselines": 0.5,
+          "ours": 0.75
+        },
+        "m3_flagged_chunks": {
+          "ours": 76,
+          "others": 0
+        }
+      },
+      "shared_generation_complete": {
+        "artifact": "shared_api_qa/3560b9845029e7911fdf32e11cf4286bc8c7607f1a421dc3764622073b24b757/e5/generation/e5_summary.json",
+        "systems": [
+          "bm25",
+          "medrag",
+          "lightrag",
+          "bgrag",
+          "ours"
+        ],
+        "questions": 30,
+        "valid_attempts": 1350,
+        "complete_cells": 15,
+        "paired_contrasts": 12,
+        "resolution_accuracy": {
+          "baselines": 1.0,
+          "ours": {
+            "k5": 0.983,
+            "k10": 1.0,
+            "k20": 1.0
+          }
+        },
+        "version_accuracy": {
+          "baselines": 0.5,
+          "ours": 0.75
+        },
+        "conflict_detection_f1": {
+          "baselines": 0.0,
+          "ours": {
+            "k5": 0.174,
+            "k10": 0.16,
+            "k20": 0.138
+          }
+        },
+        "usage_tokens": {
+          "embeddings": 2256,
+          "completions": 773076
+        },
+        "requests": {
+          "embeddings": 31,
+          "completions": 1350
+        },
+        "vs_historical_medcpt": {
+          "resolution_accuracy_difference": "0.983 shared vs 1.000 historical at k5; cross-protocol observation, not an isolated embedding effect",
+          "version_accuracy_identical": 0.75,
+          "conflict_f1_range_shared": [
+            0.138,
+            0.174
+          ],
+          "conflict_f1_range_historical": [
+            0.154,
+            0.182
+          ],
+          "abstention_evidence": "2 abstentions in each protocol, with no overlapping attempt keys; the cause is not isolated"
+        }
+      },
+      "shared_bm25_complete": {
+        "artifact": "e5/shared_bm25_partial.json",
+        "scope": "shared-API E5, BM25 only, 270 valid completions, embedding-independent",
+        "resolution_accuracy": 1.0,
+        "version_accuracy": 0.5,
+        "conflict_detection_f1": 0.0,
+        "all_cutoffs": true
+      },
+      "shared_e5_e6_mechanical": {
+        "artifact": "e6/shared_e5_mechanical.json",
+        "scope": "shared-API E5 mechanical citation/abstention metrics",
+        "ours_citation_membership": 0.9926,
+        "ours_marker_occurrences": 357,
+        "ours_in_range_occurrences": 357,
+        "ours_out_of_range": 0,
+        "ours_abstained": 2,
+        "ours_coverage": 0.993,
+        "baselines_marker_occurrences": 0,
+        "cross_protocol_stability": {
+          "paired_answered_rows": 266,
+          "same_citations": 251,
+          "same_citation_fraction": 0.944,
+          "same_predicted_answer_fraction": 1.0,
+          "citation_disagreements_with_different_ordered_context_ids": 15
+        }
+      },
+      "retrieval_systems": [
+        "bm25",
+        "dense",
+        "medcpt",
+        "lightrag",
+        "bgrag",
+        "ours",
+        "ours_no_m1",
+        "ours_no_m2",
+        "ours_no_m3"
+      ],
       "retrieval_artifact": "e5/retrieval_matrix.json",
       "key_result": "MedCPT index, top-5: Ours detection F1 0.40 and version accuracy 0.667; baselines detection 0 and version accuracy 0.500. -M3 drops detection to 0. -M2 drops version accuracy to 0.500.",
       "legacy_protocol": "Older scoring pooled the retrieved version counts and did not require tagging the specific gold pair; not directly comparable to the repeated generation matrix."
     },
     "e2": {
-      "status": "partial",
-      "bioasq_controlled": {"artifact": "e2/bioasq_controlled/summary.json", "systems": ["bm25", "dense_medcpt", "hybrid_reranked", "ours"], "questions": 618, "corpus_chunks": 9787, "top_k": [5, 10, 20], "gold_coverage": 0.999718785151856, "cutoff_unit": "chunks before PMID deduplication", "key_result": "hybrid_reranked Recall@20 0.948, Ours 0.924, BM25 0.918, Dense/MedCPT 0.848"},
+      "status": "complete",
+      "bioasq_controlled": {
+        "artifact": "e2/bioasq_controlled/summary.json",
+        "systems": [
+          "bm25",
+          "dense_medcpt",
+          "hybrid_reranked",
+          "ours"
+        ],
+        "questions": 618,
+        "corpus_chunks": 9787,
+        "top_k": [
+          5,
+          10,
+          20
+        ],
+        "gold_coverage": 0.999718785151856,
+        "cutoff_unit": "chunks before PMID deduplication",
+        "key_result": "hybrid_reranked Recall@20 0.948, Ours 0.924, BM25 0.918, Dense/MedCPT 0.848"
+      },
       "legacy_multisystem": "e2/e2_bioasq_summary.json is plain RRF means, no CIs or reranker, and uses the old nDCG discount",
       "ndcg_discount": "1 / log2(rank + 1), rank starts at 1; rescored controlled BioASQ and logged MedHopQA",
-      "bioasq_shared_api": {"status": "complete", "model": "text-embedding-3-large", "dimensions": 3072, "cached_corpus_vectors": 9787, "expected_corpus_vectors": 9787, "cached_query_vectors": 617, "expected_unique_query_vectors": 617, "artifact": "e2/bioasq_shared_api/summary.json", "questions": 618, "observations": 9270, "complete_cells": 45, "paired_contrasts": 36, "key_result": "Hybrid fixed reranker Recall@20 0.951, Ours 0.926, Dense shared API 0.886, BM25 0.918, MedCPT 0.848", "separate_medcpt": {"status": "complete", "artifact": "e2/bioasq_shared_api/subsets/medcpt/summary.json", "questions": 618, "observations": 1854, "corpus_vectors": 9787, "dimensions": 768, "recall_at_20": 0.8476801215124047}},
-      "trec_covid": {"status": "bm25_and_medcpt_complete_shared_embedding_in_progress", "bm25_artifact": "e2/trec_covid_subsets/bm25/summary.json", "medcpt_artifact": "e2/trec_covid_subsets/medcpt/summary.json", "dense_hybrid_ours": "shared_embedding_api_required", "shared_embedding_progress": {"cached_rows_at_last_check": 4864, "expected_rows": 324129, "last_check": "2026-12-14", "measured_rate_rows_per_minute": 704}},
-      "trec_covid_collection": {"name": "TREC-COVID Complete", "source": "https://ir.nist.gov/covidSubmit/data.html", "cord19_release": "2020-07-16", "topics": 50, "qrel_records": 69318, "official_cord_uids": 191175, "indexed_docs": 191132, "textless_docs": 43, "indexed_chunks": 324129, "runner": "benchmark.medical.runner.run_trec_covid", "official_metadata_url": "https://ai2-semanticscholar-cord-19.s3-us-west-2.amazonaws.com/2020-07-16/metadata.csv", "metadata_file": "benchmark/data/medical/trec_covid/metadata-2020-07-16.csv", "metadata_bytes": 269219095, "metadata_sha256": "bd93215b369d586169b119a7f51a6cf4c61485c68fa8a88ae99abe181393c16b"}
+      "bioasq_shared_api": {
+        "status": "complete",
+        "model": "text-embedding-3-large",
+        "dimensions": 3072,
+        "cached_corpus_vectors": 9787,
+        "expected_corpus_vectors": 9787,
+        "cached_query_vectors": 617,
+        "expected_unique_query_vectors": 617,
+        "artifact": "e2/bioasq_shared_api/summary.json",
+        "questions": 618,
+        "observations": 9270,
+        "complete_cells": 45,
+        "paired_contrasts": 36,
+        "key_result": "Hybrid fixed reranker Recall@20 0.951, Ours 0.926, Dense shared API 0.886, BM25 0.918, MedCPT 0.848",
+        "separate_medcpt": {
+          "status": "complete",
+          "artifact": "e2/bioasq_shared_api/subsets/medcpt/summary.json",
+          "questions": 618,
+          "observations": 1854,
+          "corpus_vectors": 9787,
+          "dimensions": 768,
+          "recall_at_20": 0.8476801215124047
+        }
+      },
+      "trec_covid": {
+        "status": "complete",
+        "artifact": "e2/trec_covid_complete/summary.json",
+        "items": "e2/trec_covid_complete/items.jsonl",
+        "topics": 50,
+        "observations": 250,
+        "complete_cells": 35,
+        "paired_contrasts": 28,
+        "bm25_artifact": "e2/trec_covid_subsets/bm25/summary.json",
+        "medcpt_artifact": "e2/trec_covid_subsets/medcpt/summary.json",
+        "shared_embedding_vectors": 324129,
+        "shared_api_embedding_model": "text-embedding-3-large",
+        "key_result": "Hybrid leads Recall@20 and nDCG@10; Ours leads MRR@20 and improves nDCG@10 versus shared Dense and BM25"
+      },
+      "trec_covid_collection": {
+        "name": "TREC-COVID Complete",
+        "source": "https://ir.nist.gov/covidSubmit/data.html",
+        "cord19_release": "2020-07-16",
+        "topics": 50,
+        "qrel_records": 69318,
+        "official_cord_uids": 191175,
+        "indexed_docs": 191132,
+        "textless_docs": 43,
+        "indexed_chunks": 324129,
+        "runner": "benchmark.medical.runner.run_trec_covid",
+        "official_metadata_url": "https://ai2-semanticscholar-cord-19.s3-us-west-2.amazonaws.com/2020-07-16/metadata.csv",
+        "metadata_file": "benchmark/data/medical/trec_covid/metadata-2020-07-16.csv",
+        "metadata_bytes": 269219095,
+        "metadata_sha256": "bd93215b369d586169b119a7f51a6cf4c61485c68fa8a88ae99abe181393c16b"
+      }
     },
     "e6": {
       "status": "llm_judged_sample_complete",
-      "mechanical": {"artifact": "e6/mechanical_summary.json", "source_attempts": {"e1": 153936, "e3": 12317}, "excluded_off_schedule_e3": 5, "failures_reported_separately": true},
-      "faithfulness_judge": {"artifact": "e6/e6_summary.json", "scope": "up to 50 shared-seeded dataset/question/cutoff groups per system; every valid non-abstained repeat in a group", "judged_attempts": 1435, "unique_inputs": 608, "status": "complete"},
-      "human_review": {"status": "inputs_prepared_no_annotations", "audit": "e6/e6_audit.jsonl", "summary": "e6/e6_audit_summary.json", "unique_inputs": 608, "selected_answered_attempts": 1435, "rating_runner": "benchmark.medical.runner.score_human_e6", "minimum_distinct_reviewers_per_input": 2},
-      "matched_human_decision_review": {"status": "awaiting_human_annotations", "manifest": "e6/paired_review/manifest.json", "runner": "benchmark.medical.runner.human_e6_decisions", "top_k": 5, "questions": 30, "systems": 10, "attempts": 900, "abstained_attempts": 40, "answerability_items": 259, "answer_items": 297, "cited_answer_items": 50, "citation_occurrences": 64},
+      "mechanical": {
+        "artifact": "e6/mechanical_summary.json",
+        "source_attempts": {
+          "e1": 153936,
+          "e3": 12317
+        },
+        "excluded_off_schedule_e3": 5,
+        "failures_reported_separately": true
+      },
+      "citation_positions_top5": {
+        "artifact": "e6/citation_positions_top5.json",
+        "runner": "benchmark.medical.runner.audit_e6_citation_positions",
+        "eligible_questions": 3207,
+        "matched_questions": 3191,
+        "systems": 10,
+        "repeats": 3,
+        "scope": "Historical top-5 MIRAGE, explicit marker positions in logged evidence; not semantic citation accuracy"
+      },
+      "cutoff_evidence_composition": {
+        "artifact": "e6/cutoff_evidence_composition.json",
+        "runner": "benchmark.medical.runner.score_e6_cutoffs",
+        "unique_audit_inputs": 608,
+        "audit_inputs_with_exactly_5_distinct_chunks": 608,
+        "paired_wider_first5_matches_top5": {
+          "bm25": [
+            5575,
+            2992
+          ],
+          "ours": [
+            1789,
+            1785
+          ]
+        },
+        "scope": "same-attempt ordered logged IDs only; no wider faithfulness result"
+      },
+      "faithfulness_judge": {
+        "artifact": "e6/e6_summary.json",
+        "scope": "up to 50 shared-seeded dataset/question/cutoff groups per system; every valid non-abstained repeat in a group",
+        "judged_attempts": 1435,
+        "unique_inputs": 608,
+        "status": "complete"
+      },
+      "human_review": {
+        "status": "single_reviewer_exported_validated_second_reviewer_missing",
+        "audit": "e6/e6_audit.jsonl",
+        "summary": "e6/e6_audit_summary.json",
+        "unique_inputs": 608,
+        "selected_answered_attempts": 1435,
+        "rating_runner": "benchmark.medical.runner.score_human_e6",
+        "minimum_distinct_reviewers_per_input": 2,
+        "exported_reviewer1": {
+          "answerability": {"file": "e6/paired_review/answerability_reviewer1.jsonl", "valid_ratings": 259, "covered_inputs": 259, "reviewer_ids": ["labelstudio:1"]},
+          "citations": {"file": "e6/paired_review/citations_reviewer1.jsonl", "valid_answers": 50, "citation_occurrences": 64, "reviewer_ids": ["labelstudio:1"]},
+          "validation": "both exports valid; one reviewer ID only, so no consensus scores"
+        }
+      },
+      "matched_human_decision_review": {
+        "status": "single_reviewer_annotations_exported_second_reviewer_missing",
+        "manifest": "e6/paired_review/manifest.json",
+        "runner": "benchmark.medical.runner.human_e6_decisions",
+        "submission_validator": "benchmark.medical.runner.validate_e6_submission",
+        "top_k": 5,
+        "questions": 30,
+        "systems": 10,
+        "attempts": 900,
+        "abstained_attempts": 40,
+        "answerability_items": 259,
+        "answer_items": 297,
+        "cited_answer_items": 50,
+        "citation_occurrences": 64,
+        "exported_reviewer_id": "labelstudio:1",
+        "second_reviewer_required": true
+      },
       "paired_limitation": "10 shared MIRAGE dataset/question/cutoff groups per baseline; no requirement for identical answer or evidence and no paired CI excludes zero"
     },
     "e7": {
       "status": "partial",
       "retrieval_ablation": "DONE quota-free. MedHopQA n=342, production RRF pool 50. ours_full ER@5/10/20 0.0073/0.0137/0.0262; ours_no_m1 0.0005/0.0011/0.0022 (exact dense row). M2/M3/M4 rank-identity on the static corpus. M3 tags 160/342 questions (mean 0.91 pairs in top-20) without reordering. Custom n=10: full CER@20 0.90, no_m1 CER@20 1.00. Live retrieve() top-20 match 24/24 strided questions, full and -M1.",
-      "bioasq_retrieval_ablation": {"artifact": "e7/bioasq_retrieval/summary.json", "embedding": "local MedCPT", "questions": 618, "observations": 9270, "complete_cells": 15, "paired_contrasts": 12, "full_er20": 0.9244380622686885, "no_m1_er20": 0.8476801215124047, "m2_m3_m4_rank_identity": true},
-      "controlled_retrieval_ablation": {"artifact": "e7/controlled_retrieval/summary.json", "embedding": "local MedCPT", "scope": "E4 Insert/Update/Retract/Conflict at 1/5/10 percent plus all E5 questions; no generator", "observations": 900, "complete_cells": 195, "paired_contrasts": 156},
-      "answer_accuracy": {"status": "partial", "artifact": "e7/e7_summary.json", "initial_sweep": {"attempt_keys": 160155, "valid_attempts": 103498, "failed_attempts": 56657, "quota_failures": 56650, "cells": 105, "complete_cells": 66, "paired_contrasts": 45}, "fully_completed_variants": ["ours_full", "ours_no_m4"]},
-      "backfill": {"status": "102 of 105 cells complete", "complete_cells": 102, "cells": 105, "paired_contrasts": 81, "fully_completed_variants": ["ours_full", "ours_no_m2", "ours_no_m3", "ours_no_m4"], "ours_no_m1_provider_filtered": {"mmlu_med": {"k5": 10, "k10": 2, "k20": 3}}},
-      "freshness_accuracy": {"status": "complete", "artifact": "e7/freshness/summary.json", "valid_attempts": 270, "complete_cells": 45, "new_knowledge_recall": 1.0, "one_deviation": "ours_no_m2 ratio 0.05 k20 freshness 0.667 from two abstentions, not population-level evidence"}
+      "bioasq_retrieval_ablation": {
+        "artifact": "e7/bioasq_retrieval/summary.json",
+        "embedding": "local MedCPT",
+        "questions": 618,
+        "observations": 9270,
+        "complete_cells": 15,
+        "paired_contrasts": 12,
+        "full_er20": 0.9244380622686885,
+        "no_m1_er20": 0.8476801215124047,
+        "m2_m3_m4_rank_identity": true
+      },
+      "shared_api_retrieval_ablations": {
+        "embedding": "text-embedding-3-large",
+        "top_k": [
+          5,
+          10,
+          20
+        ],
+        "variants": [
+          "ours_full",
+          "ours_no_m1",
+          "ours_no_m2",
+          "ours_no_m3",
+          "ours_no_m4"
+        ],
+        "bioasq": {
+          "artifact": "e7/bioasq_shared_api_retrieval/summary.json",
+          "questions": 618,
+          "observations": 9270,
+          "metric_estimates": 45,
+          "paired_metric_contrasts": 36,
+          "ranked_id_unit": "deduplicated PMID per cutoff"
+        },
+        "trec_covid": {
+          "artifact": "e7/trec_covid_retrieval/summary.json",
+          "topics": 50,
+          "observations": 250,
+          "metric_estimates": 35,
+          "paired_metric_contrasts": 28,
+          "ranked_id_unit": "CORD-UID per retrieved chunk"
+        },
+        "generator": null
+      },
+      "shared_small_freshness": {
+        "status": "complete",
+        "artifact": "shared_api_qa/21bfa18962573033d4b0520448bf20c4b61ce5d45763518f37e3d26f045a246b/e7/freshness/summary.json",
+        "items": "shared_api_qa/21bfa18962573033d4b0520448bf20c4b61ce5d45763518f37e3d26f045a246b/e7/freshness/items.jsonl",
+        "scope": "E7 Insert freshness ablation, five variants, ratios 1/5/10, top-k 5/10/20, three repeats, shared API embedding",
+        "cells": 45,
+        "valid_attempts": 270,
+        "paired_contrasts": 36,
+        "reported_usage_tokens": 340865,
+        "key_result": "New-knowledge recall 1.0 all 45 cells; freshness 1.0 in 44/45; -M2 at ratio 5%, top-20 is 0.833 (2 questions, one abstention), paired difference not significant."
+      },
+      "shared_freshness_complete": {
+        "status": "complete",
+        "artifact": "e7/shared_freshness_complete.json",
+        "scope": "Derived offline from existing shared E4 and E7 artifacts; insert/update/retract/conflict, five variants, ratios 1/5/10, top-5/10/20, three repeats",
+        "cells": 180,
+        "paired_contrasts": 144,
+        "key_results": "Retract: -M2 stale-knowledge rate 1.000 in all 9 cells vs Full 0.000; paired Full-minus-M2 difference -1.000 [-1,-1] in all 9 cells. Conflict: -M3 conflict-detection F1 0.000 in all 9 cells; paired Full-minus-M3 F1 gains 0.667-1.000 and exclude zero; resolution accuracy 1.000 in all 36 conflict cells. Update: version accuracy 1.000 in all 36 cells; -M2 update accuracy 0.667/0.833/0.889 at 1%/top-5, 5%/top-10, 10%/top-20.",
+        "limitations": "Derived artifact; no new requests. Fixed-prefix conditions have 1-3 events and do not measure variation over new topics."
+      },
+      "shared_e3_retrieval_ablation": {
+        "artifact": "e7/shared_e3_retrieval_ablation.json",
+        "items": "e7/shared_e3_retrieval_ablation.items.jsonl",
+        "embedding": "text-embedding-3-large",
+        "top_k": [5, 10, 20],
+        "variants": ["ours_full", "ours_no_m1", "ours_no_m2", "ours_no_m3", "ours_no_m4"],
+        "datasets": {"medhopqa": 342, "multihop_custom": 10},
+        "cells": 30,
+        "paired_contrasts": 24,
+        "medhopqa_full_er20": 0.0262,
+        "medhopqa_no_m1_er20": 0.0013,
+        "medhopqa_rank_differences": {"ours_no_m1": 342},
+        "custom_rank_differences": {"ours_no_m1": 10, "ours_no_m2": 3},
+        "scope": "Retrieval-only under shared embeddings; M2 reorders tied custom hits but does not change ER/CER; no generation."
+      },
+      "controlled_retrieval_ablation": {
+      "artifact": "e7/controlled_retrieval/summary.json",
+        "embedding": "local MedCPT",
+        "scope": "E4 Insert/Update/Retract/Conflict at 1/5/10 percent plus all E5 questions; no generator",
+        "observations": 900,
+        "complete_cells": 195,
+        "paired_contrasts": 156
+      },
+      "controlled_exact_prompt_replay": {
+        "artifact": "e7/controlled_prompt_replay.json",
+        "runner": "benchmark.medical.runner.replay_controlled_ablation",
+        "embedding": "historical local MedCPT",
+        "scheduled_cells": 195,
+        "complete_full_cells": 39,
+        "complete_variant_cells": 45,
+        "complete_variant_cells_outside_insert": 27,
+        "complete_e5_variant_cells": 0,
+        "exact_prompt_hits": 1152,
+        "cache_misses": 1548,
+        "new_generator_requests": 0
+      },
+      "shared_e5_retrieval_ablation": {
+        "artifact": "e7/shared_e5_retrieval_ablation.json",
+        "scope": "E5 shared embedding, top-20 retrieval, 5 variants, no generation",
+        "full_minus_no_m2_version_accuracy_points": {
+          "mean": 25,
+          "ci95": [
+            15,
+            35
+          ]
+        },
+        "any_conflict_marker_f1_full_vs_no_m3": [
+          0.851,
+          0.0
+        ],
+        "note": "Marker presence does not measure correct identification of the target conflict pair; identical aggregate metrics do not prove rank identity."
+      },
+      "shared_e5_exact_prompt_replay": {
+        "artifact": "e7/shared_e5_prompt_replay.json",
+        "runner": "benchmark.medical.runner.replay_shared_e5_ablation",
+        "full_rows_reproduced": 270,
+        "scheduled_non_full_attempts": 1080,
+        "non_full_exact_prompt_hits": 180,
+        "non_full_cache_misses": 900,
+        "complete_non_full_cells": 0,
+        "new_model_requests": 0
+      },
+      "shared_e5_target_pair_retrieval": {
+        "artifact": "e7/shared_e5_target_pair_retrieval.json",
+        "cutoffs": [
+          5,
+          10,
+          20
+        ],
+        "observations": 450,
+        "cells": 15,
+        "paired_contrasts": 12,
+        "scope": "Cache-only retrieval ablation with target-pair F1, not generation."
+      },
+      "shared_e4_live_cutoff_retrieval": {
+        "artifact": "e7/shared_e4_live_cutoff_retrieval.json",
+        "scope": "actual retrieve(k); shared embeddings; retrieval only",
+        "observations": 450,
+        "cells": 180,
+        "paired_contrasts": 144,
+        "ordered_id_differences_vs_top20_prefix": 0,
+        "conflict_signal_differences_vs_prefix": {"k5": 6, "k10": 9, "k20": 0},
+        "limitations": "one to three positive events per condition; no model generation"
+      },
+      "shared_e4_retrieval_ablation": {
+        "artifact": "e7/shared_e4_retrieval_ablation.json",
+        "runner": "benchmark.medical.runner.shared_e4_retrieval",
+        "conditions": 12,
+        "observations": 450,
+        "cells": 180,
+        "paired_contrasts": 144,
+        "scope": "Cache-only top-20 ranking prefixes; 1-3 positive events per condition. No generation; results do not establish live retrieve(k) equivalence or population generalization.",
+        "new_generator_requests": 0
+      },
+      "answer_accuracy": {
+        "status": "partial",
+        "artifact": "e7/e7_summary.json",
+        "initial_sweep": {
+          "attempt_keys": 160155,
+          "valid_attempts": 103498,
+          "failed_attempts": 56657,
+          "quota_failures": 56650,
+          "cells": 105,
+          "complete_cells": 66,
+          "paired_contrasts": 45
+        },
+        "fully_completed_variants": [
+          "ours_full",
+          "ours_no_m4"
+        ]
+      },
+      "backfill": {
+        "status": "102 of 105 cells complete",
+        "complete_cells": 102,
+        "cells": 105,
+        "paired_contrasts": 81,
+        "fully_completed_variants": [
+          "ours_full",
+          "ours_no_m2",
+          "ours_no_m3",
+          "ours_no_m4"
+        ],
+        "ours_no_m1_provider_filtered": {
+          "mmlu_med": {
+            "k5": 10,
+            "k10": 2,
+            "k20": 3
+          }
+        }
+      },
+      "m1_provider_filter_sensitivity": {
+        "artifact": "e7/m1_provider_filter_sensitivity.json",
+        "dataset": "mmlu_med",
+        "cutoffs": [
+          5,
+          10,
+          20
+        ],
+        "provider_filtered": [
+          10,
+          2,
+          3
+        ],
+        "complete_questions_for_sensitivity": [
+          1085,
+          1088,
+          1088
+        ],
+        "fills_missing_attempts": false
+      },
+      "m4_outcome_transitions": {
+        "artifact": "e7/m4_outcome_transitions.json",
+        "protocol": "historical local MedCPT",
+        "panels": 21,
+        "paired_attempts": 32031,
+        "same_ordered_logged_context_ids": 32031,
+        "scope": "Full vs no-M4; task outcomes and coverage, not faithfulness or human abstention judgments"
+      },
+      "dataset_coverage_audit": {
+        "mirage_qa": "72/75 historical QA cells; three MMLU-Med no-M1 cells have provider-filtered attempts",
+        "medhopqa_qa": "15/15 historical QA cells",
+        "custom_multihop_qa": "15/15 historical QA cells",
+        "e4_controlled": "historical retrieval and insert freshness panels; historical prompt replay is partial; shared generation not run",
+        "e5_controlled": "historical retrieval ablation and separate shared top-20 retrieval diagnostic; five shared generation arms include Full but no module removals",
+        "missing": "shared QA and controlled generation ablations; E4 and E5 each schedule 1,080 non-Full attempts before cache reuse; no run authorized"
+      },
+      "freshness_accuracy": {
+        "status": "complete",
+        "artifact": "e7/freshness/summary.json",
+        "valid_attempts": 270,
+        "complete_cells": 45,
+        "new_knowledge_recall": 1.0,
+        "one_deviation": "ours_no_m2 ratio 0.05 k20 freshness 0.667 from two abstentions, not population-level evidence"
+      }
     }
   },
   "external_blocker": {
-    "type": "relay completion quota and embedding HTTP 403",
-    "evidence": "29,894 E1 wide-cutoff quota failures; completion HTTP 403 quota; next BioASQ 64-row embedding batch requires $0.000112 while remaining quota fell from $0.000028 to $0.000010",
-    "impact": "Missing E1/E3 wide-cutoff baseline generations and no shared-API BioASQ retrieval scores",
-    "current_relay_state": "Quota failures above are historical. Paid full-matrix generation is paused; BioASQ corpus encoding finished before the scope change. No new relay probe was made."
+    "type": "provider token quota exhausted; reviewer annotations incomplete",
+    "evidence": "2026-12-19 provider HTTP 403: token remain quota $0.000188; PathRAG extraction and GraphRAG validation stopped; E7 retry attempts also returned HTTP 403 quota errors",
+    "impact": "Missing E1/E3 full shared-API generation and ablations, P1 native indexes/results, E7 R2 arbitration, and E6 second-reviewer scores",
+    "current_relay_state": "Provider account token quota exhausted; no further paid requests can complete until the account is topped up."
   },
   "p1_baselines": {
-    "microsoft_graphrag": {"status": "genuine_adapter_imports_retrieval_contract_no_medical_run"},
-    "pathrag": {"status": "native_engine_fixture_passed_embedding_blocked", "vector_storage_dependency": "nano-vectordb==0.0.4.3", "ollama_required": false, "medical_runner": "benchmark.medical.runner.run_shared_qa --stages p1_pathrag", "blocked_stage": "first corpus chunk batch shared embeddings"},
-    "medhopper": {"status": "upstream_controls_verified_no_medical_run", "source": "https://github.com/RustT883/MedHopper", "artifact": "p1_systems/medhopper_upstream.json", "blocking_controls": ["Ollama generator", "MedEmbed", "LangChain-Chroma store", "different retrieval loop"]}
+    "microsoft_graphrag": {
+      "status": "stopped_http_403_quota_before_index",
+      "artifact": "p1_systems/microsoft_graphrag_local_sources.json",
+      "installed_version": "3.1.1",
+      "medical_chunks_checked": 20037,
+      "medical_runner": "benchmark.medical.runner.run_p1_medqa_medhop --engine microsoft_graphrag",
+      "offline_verification": "native parquet loading, source order, frozen chunk identity, index reopening and E1/E3 dispatch",
+      "medical_index_built": false,
+      "formal_benchmark_results": false,
+      "attempted_build": "2026-12-19 build started at protocol namespace a1cddd0800c9ccf09568f09f865e1298014d35c5179926375a1cd367747862fe; native config validation failed on HTTP 403 provider token-quota exhaustion; no index promoted",
+      "resumable_build": "benchmark/medical/systems/graphrag_native.py keeps graphrag_build cache across retries until validation promotes it"
+    },
+    "pathrag": {
+      "status": "stopped_http_403_quota_during_extraction",
+      "vector_storage_dependency": "nano-vectordb==0.0.4.3",
+      "ollama_required": false,
+      "medical_runner": "benchmark.medical.runner.run_p1_medqa_medhop --engine pathrag",
+      "blocked_stage": "full-corpus extraction reached 5,515/20,037 chunks in the latest attempt before HTTP 403 provider token-quota exhaustion",
+      "medical_index_built": false,
+      "formal_benchmark_results": false,
+      "repeat_one_support": "runner supports --repeats 1 and --build-only; repeat=1 is a new protocol namespace and would not merge with the existing 3-repeat tables",
+      "attempted_build": {
+        "protocol_namespace": "c2ff3c51dcf757bcc8e7a80d39977c519b8db966f968ee25a80c8f110ad9ccd3",
+        "cached_chunk_embeddings": 20037,
+        "previous_quota_stop_extracted_chunks": 3634,
+        "total_chunks": 20037,
+        "recovery_probe": "HTTP 200 minimal chat completion",
+        "latest_attempt_status": "stopped_http_403_quota",
+        "latest_protocol_namespace": "a1cddd0800c9ccf09568f09f865e1298014d35c5179926375a1cd367747862fe",
+        "latest_processed_chunks": 5515,
+        "cached_chat_responses": 19713,
+        "cached_chunk_embeddings": 20037,
+        "qa_results": 0
+      }
+    },
+    "medhopper": {
+      "status": "upstream_controls_verified_no_medical_run",
+      "source": "https://github.com/RustT883/MedHopper",
+      "artifact": "p1_systems/medhopper_upstream.json",
+      "published_full_seed42_rows": 10000,
+      "matched_input_rows_in_output": 1000,
+      "local_e1_e3_questions_checked": 3559,
+      "exact_normalized_stem_overlap": 0,
+      "blocking_controls": [
+        "Ollama generator",
+        "MedEmbed",
+        "FlashRank",
+        "different corpus and question set"
+      ],
+      "adaptation_requirement": "Use the shared generator, embeddings and fixed reranker instead of the upstream defaults; no matching published question rows"
+    },
+    "native_indexing_scope": "Microsoft GraphRAG and PathRAG build separate native indexes from frozen chunks; finishing the SharedAPIIndex base cache does not build either index. PathRAG chunk embeddings are cached, and a completed-index build still needs full native entity extraction. Native indexing request counts are not yet measured."
   },
-  "shared_api_qa": {"status": "quota_blocked_before_valid_attempts", "runner": "benchmark.medical.runner.run_shared_qa", "first_live_protocol": "shared_api_qa/79202ed6141cc8b1f5f953b62bbde58219d05522d749424ba8a80d0cc92645d1/protocol.json", "quota_failures": 1, "valid_attempts": 0, "wired_scopes": ["e1", "e3", "e3_custom", "e4", "e5", "e7", "e7_controlled"], "controlled_verification": "synthetic API fixtures, not live benchmark results"},
-  "context_budget": {"configured": 8192, "historical_accounting": "character-based estimate, not tokenizer-verified", "shared_api_qa_evidence_accounting": "rendered evidence block including labels/tags, exact o200k_base count", "generator_native_tokenizer_verified": false},
+  "baseline_comparison_top20_medqa": {
+    "protocol": "085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843",
+    "status": "stopped_http_403_quota_before_generation",
+    "dataset": "medqa",
+    "questions": 500,
+    "top_k": 20,
+    "repeats": 1,
+    "systems": ["bm25", "dense", "lightrag", "hipporag2", "bgrag", "hybrid", "medrag"],
+    "prefetched_question_counts": {"bm25": 500, "dense": 500, "lightrag": 500, "hipporag2": 500, "bgrag": 500, "hybrid": 500},
+    "medrag_hits": "reuses Hybrid hit cache at runtime; hits_medrag file is empty by design",
+    "pending_final_answer_slots": 3500,
+    "generated_rows": 0,
+    "chat_attempts": 32,
+    "http_status": 403,
+    "status_file": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/baseline_panel_top20_medqa/status.json",
+    "note": "Full offline top-20 hit prefetch completed on 2026-12-20; generation failed on provider token quota with 0 rows."
+  },
+  "baseline_comparison_repeat1": {
+    "protocol": "085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843",
+    "status": "complete_baseline_only_repeat1",
+    "scope": "Retained external datasets MedQA and MedHopQA, top-5, seven baselines, Ours excluded; fresh protocol namespace not merged with 3-repeat tables",
+    "datasets": {"medqa": 500, "medhopqa": 342},
+    "systems": ["bm25", "dense", "hybrid", "medrag", "lightrag", "hipporag2", "bgrag"],
+    "repeats": 1,
+    "top_k": 5,
+    "cells": 14,
+    "paired_baseline_contrasts": 63,
+    "valid_rows": 5894,
+    "abstentions": 0,
+    "attempts": 5908,
+    "successful_responses": 5898,
+    "reported_usage_tokens": 15998806,
+    "attempts_without_successful_response": 10,
+    "successful_responses_regenerated_before_checkpoint": 4,
+    "artifact": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/baseline_panel/summary.json",
+    "items": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/baseline_panel/items.jsonl",
+    "status_file": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/baseline_panel/status.json",
+    "note": "Repeat=1 new protocol; not merged with prior 3-repeat MedQA/MedHopQA tables. TREC-COVID/BioASQ E2 and E4/E5 controlled baseline panels already complete."
+  },
+  "baseline_comparison_top20_medhopqa": {
+    "protocol": "085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843",
+    "status": "complete_eight_baselines",
+    "scope": "MedHopQA validation, top-20, repeat-1; separate output directory; Ours excluded; all eight baselines",
+    "dataset": "medhopqa",
+    "questions": 342,
+    "top_k": 20,
+    "repeats": 1,
+    "systems": ["bm25", "dense", "lightrag", "hipporag2", "bgrag", "hybrid", "medrag", "imedrag"],
+    "cells": 8,
+    "paired_baseline_contrasts": 56,
+    "significant_contrasts": 34,
+    "valid_rows": 2736,
+    "abstentions": 0,
+    "chat_attempts": 2736,
+    "successful_responses": 2736,
+    "attempts_without_successful_response": 0,
+    "reported_usage_tokens": 22938710,
+    "artifacts": {
+      "summary": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/baseline_panel_top20/summary.json",
+      "summary_eight_baselines": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/baseline_panel_top20/summary_eight_baselines.json",
+      "items": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/baseline_panel_top20/items.jsonl",
+      "status": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/baseline_panel_top20/status.json",
+      "imedrag_summary": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/imedrag_panel_top20/summary.json",
+      "imedrag_items": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/imedrag_panel_top20/items.jsonl",
+      "imedrag_status": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/imedrag_panel_top20/status.json"
+    },
+    "key_results": {
+      "bm25_accuracy": 0.30701754385964913,
+      "bm25_evidence_recall": 0.056294124437982616,
+      "dense_accuracy": 0.2309941520467836,
+      "dense_evidence_recall": 0.0015401694072143647,
+      "lightrag_accuracy": 0.32456140350877194,
+      "lightrag_evidence_recall": 0.03365609854417183,
+      "hipporag2_accuracy": 0.30116959064327486,
+      "hipporag2_evidence_recall": 0.06973745217163462,
+      "bgrag_accuracy": 0.2631578947368421,
+      "bgrag_evidence_recall": 0.037266535139510996,
+      "hybrid_accuracy": 0.34210526315789475,
+      "hybrid_evidence_recall": 0.06778579612836061,
+      "medrag_accuracy": 0.34502923976608185,
+      "medrag_evidence_recall": 0.06778579612836061,
+      "imedrag_accuracy": 0.28362573099415206,
+      "imedrag_evidence_recall": 0.046816903152164226
+    },
+    "limitations": "All eight baselines completed at top-20; Ours excluded; not merged with three-repeat tables.",
+    "top20_lightrag_hipporag2_budget_round": {
+      "additional_authorized_chat_requests": 500,
+      "prior_unused_chat_requests": 288,
+      "available_chat_requests": 788,
+      "chat_attempts_used_total": 684,
+      "chat_attempts_remaining": 104,
+      "e3_medhopqa_top20_lightrag_chat_attempts": 342,
+      "e3_medhopqa_top20_hipporag2_chat_attempts": 342,
+      "successful_responses_total": 684,
+      "reported_chat_usage_tokens": 5732003,
+      "embedding_requests": 0,
+      "result": "LightRAG and HippoRAG 2 top-20 cells completed; four-baseline top-20 subset",
+      "scope": "Ours excluded; separate repeat-1 protocol namespace"
+    },
+    "prefetched_next_lightrag_hits": {
+      "unique_questions": 221,
+      "hits_per_question": 20,
+      "chat_requests": 0,
+      "embedding_requests": 0
+    },
+    "prefetched_additional_hits": {
+      "systems": ["hipporag2", "bgrag"],
+      "completed_systems": ["lightrag", "hipporag2"],
+      "unique_questions": 221,
+      "hits_per_question": 20,
+      "chat_requests": 0,
+      "embedding_requests": 0
+    },
+    "top20_bgrag_budget_round": {
+      "additional_authorized_chat_requests": 500,
+      "prior_unused_chat_requests": 104,
+      "available_chat_requests": 604,
+      "chat_attempts_used_total": 342,
+      "chat_attempts_remaining": 262,
+      "e3_medhopqa_top20_bgrag_chat_attempts": 342,
+      "successful_responses_total": 342,
+      "reported_chat_usage_tokens": 2873534,
+      "embedding_requests": 0,
+      "result": "BG-RAG top-20 cell completed; five-baseline top-20 subset",
+      "scope": "Ours excluded; separate repeat-1 protocol namespace"
+    },
+    "prefetched_hybrid_top20_hits": {
+      "unique_questions": 221,
+      "hits_per_question": 20,
+      "completed_cache_rows": 221,
+      "chat_requests": 0,
+      "embedding_requests": 0,
+      "reranker": "fixed CPU cross-encoder; offline only"
+    },
+    "top20_hybrid_budget_round": {
+      "additional_authorized_chat_requests": 500,
+      "prior_unused_chat_requests": 262,
+      "available_chat_requests": 762,
+      "chat_attempts_used_total": 342,
+      "chat_attempts_remaining": 420,
+      "e3_medhopqa_top20_hybrid_chat_attempts": 342,
+      "successful_responses_total": 342,
+      "reported_chat_usage_tokens": 2802892,
+      "embedding_requests": 0,
+      "result": "Hybrid top-20 cell completed; six-baseline top-20 subset",
+      "scope": "Ours excluded; separate repeat-1 protocol namespace"
+    },
+    "top20_medrag_budget_round": {
+      "additional_authorized_chat_requests": 0,
+      "prior_unused_chat_requests": 420,
+      "available_chat_requests": 420,
+      "chat_attempts_used_total": 342,
+      "chat_attempts_remaining": 78,
+      "e3_medhopqa_top20_medrag_chat_attempts": 342,
+      "successful_responses_total": 342,
+      "reported_chat_usage_tokens": 2761108,
+      "embedding_requests": 0,
+      "result": "MedRAG top-20 cell completed; seven-baseline top-20 subset",
+      "scope": "Ours excluded; separate repeat-1 protocol namespace; reused Hybrid hit cache"
+    },
+    "top20_imedrag_budget_round": {
+      "additional_authorized_chat_requests": 300,
+      "prior_attempts": 78,
+      "available_chat_requests": 378,
+      "status": "complete",
+      "valid_rows": 342,
+      "expected_rows": 342,
+      "chat_attempts_used_total": 342,
+      "chat_attempts_used_this_round": 264,
+      "chat_attempts_remaining": 36,
+      "successful_responses_total": 342,
+      "reported_chat_usage_tokens": 2876438,
+      "embedding_requests": 0,
+      "cached_reasoning_paths": 221,
+      "artifact": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/imedrag_panel_top20/status.json",
+      "items": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/imedrag_panel_top20/items.jsonl",
+      "summary": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/imedrag_panel_top20/summary.json",
+      "result": "Complete i-MedRAG top-20 cell; eight-baseline top-20 panel and 56 paired baseline contrasts",
+      "scope": "Ours excluded; separate repeat-1 protocol namespace; reasoning and query-vector caches reused"
+    }
+  },
+  "top20_dense_budget_round": {
+    "additional_authorized_chat_requests": 500,
+    "prior_unused_chat_requests": 130,
+    "available_chat_requests": 630,
+    "chat_attempts_used_total": 342,
+    "chat_attempts_remaining": 288,
+    "successor_top20_imedrag_available_chat_requests": 78,
+    "successor_top20_imedrag_remaining_chat_requests": 0,
+    "e3_medhopqa_top20_dense_chat_attempts": 342,
+    "successful_responses_total": 342,
+    "reported_chat_usage_tokens": 3082583,
+    "embedding_requests": 0,
+    "result": "Dense top-20 cell completed; two-baseline top-20 subset",
+    "scope": "Ours excluded; separate repeat-1 protocol namespace"
+  },
+  "top20_bm25_budget_round": {
+    "prior_unused_chat_requests": 472,
+    "chat_attempts_used_total": 342,
+    "chat_attempts_remaining": 130,
+    "e3_medhopqa_top20_bm25_chat_attempts": 342,
+    "successful_responses_total": 342,
+    "reported_chat_usage_tokens": 2810152,
+    "embedding_requests": 0,
+    "result": "BM25 top-20 cell completed; one-baseline top-20 subset",
+    "scope": "Ours excluded; separate repeat-1 protocol namespace"
+  },
+  "baseline_comparison_top10_medhopqa": {
+    "protocol": "085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843",
+    "status": "complete_eight_baselines",
+    "scope": "MedHopQA validation, top-10, repeat-1; separate output directory; Ours excluded; eight baselines complete",
+    "dataset": "medhopqa",
+    "questions": 342,
+    "top_k": 10,
+    "repeats": 1,
+    "systems": ["bm25", "dense", "lightrag", "hipporag2", "bgrag", "hybrid", "medrag", "imedrag"],
+    "cells": 8,
+    "paired_baseline_contrasts": 56,
+    "significant_contrasts": 33,
+    "valid_rows": 2736,
+    "abstentions": 0,
+    "chat_attempts": 2768,
+    "successful_responses": 2736,
+    "attempts_without_successful_response": 32,
+    "reported_usage_tokens": 15991021,
+    "artifacts": {
+      "summary": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/baseline_panel_top10/summary.json",
+      "summary_eight_baselines": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/baseline_panel_top10/summary_eight_baselines.json",
+      "items": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/baseline_panel_top10/items.jsonl",
+      "imedrag_summary": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/imedrag_panel_top10/summary.json",
+      "imedrag_items": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/imedrag_panel_top10/items.jsonl",
+      "imedrag_status": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/imedrag_panel_top10/status.json",
+      "status": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/baseline_panel_top10/status.json"
+    },
+    "key_results": {
+      "bm25_accuracy": 0.30994152046783624,
+      "dense_accuracy": 0.23684210526315788,
+      "lightrag_accuracy": 0.3304093567251462,
+      "hipporag2_accuracy": 0.2807017543859649,
+      "bgrag_accuracy": 0.32456140350877194,
+      "hybrid_accuracy": 0.3508771929824561,
+      "medrag_accuracy": 0.3508771929824561,
+      "bm25_evidence_recall": 0.03597587874249023,
+      "dense_evidence_recall": 0.0009902548179380998,
+      "lightrag_evidence_recall": 0.021110250182257377,
+      "hipporag2_evidence_recall": 0.03776382654847523,
+      "bgrag_evidence_recall": 0.018150937482562496,
+      "hybrid_evidence_recall": 0.04239890019514322,
+      "medrag_evidence_recall": 0.04239890019514322,
+      "imedrag_accuracy": 0.3333333333333333,
+      "imedrag_evidence_recall": 0.029297197160897404
+    },
+    "limitations": "All eight baselines complete; no Ours comparison. MedRAG reproduces the Hybrid cell exactly because both use the same retrieval path here; it is not an independent algorithmic gain. The first execution stopped on a transport error after 289 rows; resumed runs completed the baseline panel. Hybrid/MedRAG hit lists were prefetched offline on CPU with the fixed reranker and did not consume chat/embedding requests. MedHopQA i-MedRAG top-10 is in a separate output directory and combined summary; not merged with three-repeat tables."
+  },
+  "top10_imedrag_budget_round": {
+    "additional_authorized_chat_requests": 500,
+    "prior_unused_chat_requests": 314,
+    "available_chat_requests": 814,
+    "chat_attempts_used_total": 342,
+    "chat_attempts_remaining": 472,
+    "e3_medhopqa_top10_imedrag_chat_attempts": 342,
+    "successful_responses_total": 342,
+    "reported_chat_usage_tokens": 1990773,
+    "embedding_requests": 0,
+    "reasoning_requests_sent": 0,
+    "result": "i-MedRAG top-10 cell completed; eight-baseline MedHopQA top-10 panel complete",
+    "scope": "Ours excluded; separate repeat-1 protocol namespace; reasoning cache reused"
+  },
+  "top10_medrag_budget_round": {
+    "additional_authorized_chat_requests": 500,
+    "prior_unused_chat_requests": 156,
+    "available_chat_requests": 656,
+    "chat_attempts_used_total": 342,
+    "chat_attempts_remaining": 314,
+    "e3_medhopqa_top10_medrag_chat_attempts": 342,
+    "successful_responses_total": 342,
+    "reported_chat_usage_tokens": 1940646,
+    "embedding_requests": 0,
+    "result": "MedRAG top-10 cell completed; seven-system MedHopQA top-10 baseline subset",
+    "scope": "Ours excluded; separate repeat-1 protocol namespace; MedRAG retrieval equals Hybrid in this implementation"
+  },
+  "top10_bgrag_budget_round": {
+    "additional_authorized_chat_requests": 500,
+    "prior_unused_chat_requests": 340,
+    "available_chat_requests": 840,
+    "chat_attempts_used_total": 684,
+    "chat_attempts_remaining": 156,
+    "e3_medhopqa_top10_bgrag_chat_attempts": 342,
+    "e3_medhopqa_top10_hybrid_chat_attempts": 342,
+    "e3_medhopqa_top10_chat_attempts_total": 684,
+    "e3_medhopqa_top10_success_responses_total": 684,
+    "reported_chat_usage_tokens": 3967111,
+    "embedding_requests": 0,
+    "result": "BG-RAG and Hybrid top-10 cells completed; six-system MedHopQA top-10 baseline subset",
+    "hybrid_hit_prefetch": "221 unique questions cached offline with fixed CPU reranker; no chat/embedding requests",
+    "scope": "Ours excluded; separate repeat-1 protocol namespace"
+  },
+  "shared_api_qa": {
+    "status": "partial_shared_generation_e1_e3_medhop_ours_pending",
+    "execution_preference": "User instruction (2026-12-17): do not run Ours generation for now; prioritize baseline panels while Ours is iterated. This is not a scientific exclusion; do not compare incomplete Ours panels. E3 MedHopQA baseline runner excludes Ours; do not launch broad run_shared_qa Ours stages until the hold is lifted.",
+    "e3_medhop_remaining_baseline_prep": {
+      "systems": ["hipporag2", "bgrag"],
+      "unique_questions": 221,
+      "prefetched_hit_lists_per_system": 221,
+      "runner_supports_systems": ["dense", "hybrid", "lightrag", "hipporag2", "bgrag"],
+      "generation_requests_sent": 0,
+      "scope": "Offline retrieval prep completed before the subsequent bounded baseline stage; final stage results are recorded under shared_api_medhop_baselines and shared_e3_medhop_baselines."
+    },
+    "e1_medqa_baseline_extension_result": {
+      "status": "complete",
+      "systems": ["medrag", "lightrag"],
+      "dataset": "medqa",
+      "top_k": 5,
+      "repeats": 3,
+      "slots": 3000,
+      "valid_responses": 3000,
+      "http_attempts": 3011,
+      "transport_failures": 11,
+      "reported_usage_tokens": 4602884,
+      "artifact": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e1/medqa_baseline_extension/e1_summary.json",
+      "request_accounting": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e1/medqa_baseline_extension/status.json",
+      "complete_e1_cells_after_merge": 6,
+      "paired_contrasts_after_merge": 5,
+      "medrag_accuracy": 0.952,
+      "medrag_accuracy_ci95": [0.9339833333333333, 0.9686666666666668],
+      "lightrag_accuracy": 0.9513333333333333,
+      "lightrag_accuracy_ci95": [0.9326666666666666, 0.968],
+      "cumulative_global_chat_attempts": 17011,
+      "scope": "MedQA top-5 six task-row systems complete; 11 transport-error attempts returned no response; Ours was not rerun."
+    },
+    "e1_medqa_top10_bm25_result": {
+      "status": "complete",
+      "protocol": "8f049b4cd83efbcc67ca7adf6d3563caca9821bd79608b52d33916f97e8702d0",
+      "artifact": "shared_api_qa/8f049b4cd83efbcc67ca7adf6d3563caca9821bd79608b52d33916f97e8702d0/e1/e1_summary.json",
+      "request_accounting": "shared_api_qa/8f049b4cd83efbcc67ca7adf6d3563caca9821bd79608b52d33916f97e8702d0/e1/medqa_top10_bm25_status.json",
+      "system": "bm25",
+      "dataset": "medqa",
+      "top_k": 10,
+      "repeats": 3,
+      "slots": 1500,
+      "valid_responses": 1500,
+      "http_attempts": 1500,
+      "transport_failures": 0,
+      "reported_usage_tokens": 4179839,
+      "accuracy": 0.954,
+      "accuracy_ci95": [0.9353333333333333, 0.9706833333333333],
+      "cumulative_global_chat_attempts": 22113,
+      "remaining_global_chat_budget": 85,
+      "scope": "Standalone BM25 MedQA top-10 cell under a new protocol namespace; Ours excluded; no paired comparison."
+    },
+    "e1_medqa_imedrag_repeat1_attempt": {
+      "status": "blocked_provider_safety_filter_no_formal_cell",
+      "protocol": "085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843",
+      "scope": "Existing repeat-1 baseline protocol, MedQA top-5, i-MedRAG baseline, Ours excluded",
+      "runner": "benchmark.medical.runner.run_bounded_e1_medqa_imedrag",
+      "artifact": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/imedrag_medqa_panel/status.json",
+      "authorized_chat_requests": 2000,
+      "chat_attempts_used": 855,
+      "chat_attempts_unused_after_this_run": 1145,
+      "budget_note": "The 2,000-request authorization was shared with the subsequent E3 MedHopQA i-MedRAG run; see repeat1_imedrag_extension_round.",
+      "usage_ledger_responses": 853,
+      "http_400_without_usage": 2,
+      "reasoning_cache_entries": 849,
+      "reported_chat_usage_tokens": 1169601,
+      "embedding_requests_used": 8,
+      "reported_embedding_usage_tokens": 95081,
+      "valid_final_rows": 0,
+      "complete_cells": 0,
+      "latest_failure": {
+        "http_status": 400,
+        "provider_code": "pc_blocked",
+        "question_qid": "medqa-437",
+        "question_sha256": "6d031d5a59a912fa69e162e5fde413b7634f8040955a6249cf93a54bc394d6ef",
+        "note": "Provider safety system flagged a reasoning prompt; execution stopped without prompt alteration or filter bypass. The earlier HTTP 400 failure did not have response-body detail captured."
+      },
+      "limitations": "No final answer rows or paired summary were produced. The i-MedRAG MedQA repeat-1 cell remains incomplete and is excluded from the 7-baseline repeat-1 summary."
+    },
+    "e1_medqa_imedrag_repeat1_partial_result": {
+      "status": "partial_provider_blocked_497_of_500_no_formal_cell",
+      "protocol": "085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843",
+      "scope": "Existing repeat-1 baseline protocol, MedQA top-5, i-MedRAG baseline after excluding recorded provider-filtered questions; Ours excluded",
+      "runner": "benchmark.medical.runner.run_bounded_e1_medqa_imedrag",
+      "artifact": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/imedrag_medqa_panel/status.json",
+      "partial_sensitivity_artifact": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/imedrag_medqa_panel/partial_provider_blocked_sensitivity.json",
+      "expected_questions": 500,
+      "valid_final_rows": 497,
+      "provider_blocked_qids": ["medqa-437", "medqa-477", "medqa-497"],
+      "observed_accuracy": 0.9517102615694165,
+      "observed_accuracy_ci95": [0.9336016096579477, 0.9698189134808853],
+      "sensitivity_bounds_full_500_accuracy": [0.946, 0.952],
+      "observed_abstentions": 0,
+      "resume_runs": {
+        "chat_attempts": 620,
+        "chat_responses_reporting_usage": 618,
+        "reported_chat_usage_tokens": 937285,
+        "embedding_requests": 12,
+        "reported_embedding_usage_tokens": 127406
+      },
+      "cumulative_runner_accounting": {
+        "chat_attempts": 1475,
+        "ledger_responses": 1471,
+        "reported_chat_usage_tokens": 2106886,
+        "embedding_requests": 20,
+        "reported_embedding_usage_tokens": 222487
+      },
+      "status_note": "three reasoning prompts were provider filtered across three resumed runs after recording each blocked qid; no prompt alteration, filter bypass, or retry of filtered questions. 497 observed rows are not a formal complete cell; paired sensitivity bounds are in partial_provider_blocked_sensitivity.json.",
+      "scope_limit": "do not merge into the 7-baseline complete panel or claim complete i-MedRAG MedQA cell"
+    },
+    "e3_medhopqa_imedrag_repeat1_result": {
+      "status": "complete",
+      "protocol": "085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843",
+      "scope": "Existing repeat-1 baseline protocol, MedHopQA validation top-5, i-MedRAG baseline, repeat=1; Ours excluded; extends the repeat-1 baseline panel with an eighth E3 baseline",
+      "runner": "benchmark.medical.runner.run_bounded_e1_medqa_imedrag --dataset medhopqa",
+      "artifact": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/imedrag_medhopqa_panel/summary.json",
+      "status_file": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/imedrag_medhopqa_panel/status.json",
+      "questions": 342,
+      "top_k": 5,
+      "repeats": 1,
+      "valid_rows": 342,
+      "attempts": 785,
+      "usage_ledger_responses": 784,
+      "reported_chat_usage_tokens": 2109018,
+      "embedding_requests": 8,
+      "reported_embedding_usage_tokens": 11754,
+      "accuracy": 0.3304093567251462,
+      "accuracy_ci95": [0.2807017543859649, 0.38011695906432746],
+      "evidence_recall": 0.01633906330461248,
+      "evidence_recall_ci95": [0.014028574466178773, 0.018670177220968188],
+      "complete_evidence_recall": 0.0,
+      "paired_contrasts": 14,
+      "paired_accuracy_significant": ["imedrag-dense +0.0702 [0.0088, 0.1316] p=0.0258"],
+      "paired_evidence_recall_note": "Seven evidence-recall differences are significant in mixed directions: i-MedRAG above LightRAG/BG-RAG/Dense, below BM25/HippoRAG 2/Hybrid/MedRAG; see summary.",
+      "note": "Baseline-only repeat-1 protocol; no Ours pairing and not merged with the 3-repeat MedHopQA seven-baseline table."
+    },
+    "repeat1_imedrag_extension_round": {
+      "authorized_chat_requests": 2000,
+      "e1_medqa_chat_attempts": 855,
+      "e3_medhopqa_chat_attempts": 785,
+      "chat_attempts_used_total": 1640,
+      "chat_attempts_unused": 360,
+      "embedding_requests_total": 16,
+      "embedding_usage_tokens_total": 106835,
+      "reported_chat_usage_tokens_total": 3278619,
+      "e1_medqa_status": "blocked_provider_safety_filter_no_formal_cell",
+      "e3_medhopqa_status": "complete"
+    },
+    "repeat1_imedrag_resume_and_top10_round": {
+      "additional_authorized_chat_requests": 2000,
+      "prior_unused_chat_requests": 360,
+      "available_chat_requests": 2360,
+      "chat_attempts_used_total": 2020,
+      "chat_attempts_remaining": 340,
+      "e1_medqa_imedrag_resume_chat_attempts": 620,
+      "e1_medqa_resumed_success_responses": 618,
+      "e3_medhopqa_top10_chat_attempts": 1400,
+      "e3_medhopqa_top10_success_responses": 1368,
+      "reported_chat_usage_tokens_total": 9029776,
+      "embedding_requests_total": 12,
+      "reported_embedding_usage_tokens_total": 127406,
+      "e1_medqa_status": "partial_provider_blocked_497_of_500_no_formal_cell",
+      "e3_medhopqa_top10_status": "complete_four_system_subset"
+    },
+    "e1_medqa_baseline_extension_prep": {
+      "systems": ["medrag", "lightrag"],
+      "dataset": "medqa",
+      "top_k": 5,
+      "repeats": 3,
+      "planned_chat_requests": 3000,
+      "prefetched_lightrag_hit_lists": 500,
+      "medrag_reuses_hybrid_retrieval_hits": true,
+      "runner": "benchmark.medical.runner.run_bounded_e1_medqa_extension",
+      "runner_offline_verified": true,
+      "mock_slots_completed": 3000,
+      "generation_requests_sent": 0,
+      "scope": "Offline retrieval/runner prep only; no new authorized dialogue budget; Ours excluded."
+    },
+    "runner": "benchmark.medical.runner.run_shared_qa",
+    "first_live_protocol": "shared_api_qa/79202ed6141cc8b1f5f953b62bbde58219d05522d749424ba8a80d0cc92645d1/protocol.json",
+    "first_live_quota_failures": 1,
+    "formal_complete_e1_e3_cells": 37,
+    "formal_complete_e1_e3_note": "24 shared-API E3 custom cells (720 valid attempts, 21 paired contrasts), 6 shared-API E1 MedQA top-5 cells (Ours, BM25, Dense, Hybrid, MedRAG, LightRAG; 5 paired contrasts), and 7 complete shared-API E3 MedHopQA top-5 baseline cells (BM25, Dense, Hybrid, LightRAG, HippoRAG 2, BG-RAG, i-MedRAG; 1,026 valid attempts each, no paired Ours cell) are complete; Ours MedHopQA and other E1 cells remain incomplete",
+    "formal_complete_e5_cells": 15,
+    "interrupted_protocol": "shared_api_qa/8ba89382e4f14bcc421d220eeb2aa7f98e3e48e77a56a262c4395844fabcd500/protocol.json",
+    "interrupted_cache": {
+      "system": "bm25",
+      "dataset": "medqa",
+      "k": 5,
+      "valid_by_repeat": [
+        500,
+        192,
+        0
+      ]
+    },
+    "wired_scopes": [
+      "e1",
+      "e3",
+      "e3_custom",
+      "e4",
+      "e5",
+      "e7",
+      "e7_controlled"
+    ],
+    "controlled_verification": "E5 live five-system panel complete; shared E4 and controlled E7 fixture-tested, not live generation panels",
+    "bm25_dialogue_pilot": {
+      "artifact": "shared_api_qa/pilot-bm25-4db485569f08a992/status.json",
+      "plan_sha256": "4db485569f08a992e02b7f9409c381185326fac4f2f9d7cfca8ca99764ccaa2a",
+      "valid_attempts": 30,
+      "chat_completion_requests": 30,
+      "embedding_requests": 0,
+      "reported_usage_tokens": {"chat/completions": 42893, "embeddings": 0},
+      "scope": "two hash-ordered questions per MIRAGE dataset, BM25 top-5, three repeats; no Ours pairing",
+      "limitation": "request-chain pilot only; not a full dataset cell, population estimate or paper ranking"
+    }
+  },
+  "shared_dialogue_schedule": {
+    "scope": "Task-row systems for E1/E3; existing controlled panels for E4/E5 including BM25. Excludes embedding requests, retries, E6 judging, and P1. No price or request estimate.",
+    "columns": [
+      "question_instances",
+      "final_answer_slots",
+      "non_full_e7_slots",
+      "max_additional_i_medrag_turns"
+    ],
+    "e1": [
+      3207,
+      173178,
+      115452,
+      0
+    ],
+    "e3": [
+      342,
+      15390,
+      12312,
+      6156
+    ],
+    "e3_custom": [
+      10,
+      450,
+      360,
+      180
+    ],
+    "e4": [
+      30,
+      1890,
+      1080,
+      0
+    ],
+    "e5": [
+      30,
+      1350,
+      1080,
+      0
+    ],
+    "completed_small_panel": {
+      "e4_top5_all_systems_slots": 630,
+      "e4_top10_required_system_slots": 540,
+      "e4_ours_top10_slots": 90,
+      "e7_freshness_non_full_insert_slots": 216,
+      "e4_bm25_top10_5_10_new_slots": 75,
+      "e4_bm25_top10_1_new_slots": 15,
+      "e4_top20_required_system_slots": 540,
+      "e7_freshness_nonfull_update_retract_conflict_slots": 864,
+      "e4_bm25_top20_slots": 90,
+      "shared_e3_custom_final_slots": 720,
+      "note": "All small-panel E4 top-5/top-10/top-20 panels, E7 Freshness ablations (insert plus update/retract/conflict), optional BM25 top-20, and shared E3 custom generation are complete."
+    },
+    "shared_e1_medqa_extension": {
+      "status": "complete",
+      "protocol": "b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7",
+      "artifact": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e1/medqa_baseline_extension/e1_summary.json",
+      "complete_e1_cells": 6,
+      "complete_systems": ["ours", "bm25", "dense", "hybrid", "medrag", "lightrag"],
+      "paired_contrasts": 5,
+      "new_slots": 3000,
+      "valid_responses": 3000,
+      "http_attempts": 3011,
+      "transport_failures": 11,
+      "reported_usage_tokens": 4602884,
+      "cumulative_global_chat_attempts": 17011,
+      "scope": "E1 MedQA top-5 six task-row systems complete; extension ran MedRAG and LightRAG only; Ours not rerun"
+    },
+    "shared_e1_priority": {
+      "status": "medqa_top5_priority_complete",
+      "protocol": "b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7",
+      "artifact": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e1/e1_summary.json",
+      "cumulative_chat_requests_used": 9935,
+      "current_budget": 11000,
+      "remaining_current_budget": 1065,
+      "new_round_chat_requests": 1462,
+      "reported_usage_tokens_known_this_round": 2190148,
+      "reported_usage_tokens_known_cumulative_e1": 9358743,
+      "usage_unrecorded_requests": 107,
+      "usage_unrecorded_requests_this_round": 0,
+      "complete_e1_cells": 4,
+      "complete_systems": ["ours", "bm25", "dense", "hybrid"],
+      "paired_contrasts": 3,
+      "hybrid_partial_attempts": 0,
+      "scope": "Ours/BM25/Dense/Hybrid MedQA top-5 complete; 3 paired contrasts; 1,065 requests remained at that milestone; other E1 cells pending"
+    },
+      "shared_e3_medhop_baselines": {
+      "status": "complete_seven_baselines_no_shared_ours",
+      "protocol": "b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7",
+      "artifact": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e3/e3_summary.json",
+      "request_accounting": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e3/medhop_baselines_status.json",
+      "imedrag_request_accounting": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e3/imedrag_status.json",
+      "complete_systems": ["bm25", "dense", "hybrid", "lightrag", "hipporag2", "bgrag", "imedrag"],
+      "partial_systems": {},
+      "dataset": "medhopqa",
+      "top_k": 5,
+      "repeats": 3,
+      "cells_complete": 7,
+      "cells_partial": 0,
+      "paired_contrasts": 0,
+      "cumulative_chat_requests_used": 20613,
+      "current_budget": 20698,
+      "remaining_current_budget": 85,
+      "new_round_chat_requests": 2119,
+      "reported_usage_tokens_known_this_round": 9223421,
+      "usage_unrecorded_requests_this_round": 14,
+      "imedrag_round_chat_requests": 1483,
+      "imedrag_round_valid_responses": 1026,
+      "imedrag_round_usage_unrecorded_requests": 16,
+      "imedrag_round_reported_usage_tokens": 5104714,
+      "imedrag_round_embedding_requests": 8,
+      "imedrag_round_embedding_tokens": 11702,
+      "scope": "Shared generator; E3 MedHopQA top-5 seven baselines complete; Ours not complete; no paired Ours MedHopQA cell; cumulative 20,613/20,698, 85 requests remain"
+    },
+    "shared_e3_medhop_bm25": {
+      "status": "complete",
+      "protocol": "b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7",
+      "artifact": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e3/e3_summary.json",
+      "request_accounting": "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7/e3/bm25_medhop_status.json",
+      "system": "bm25",
+      "dataset": "medhopqa",
+      "questions": 342,
+      "top_k": 5,
+      "repeats": 3,
+      "cells": 1,
+      "valid_attempts": 1026,
+      "paired_contrasts": 0,
+      "answer_accuracy": 0.31773879142300193,
+      "answer_accuracy_ci95": [0.27972709551656916, 0.35477582846003897],
+      "evidence_recall": 0.020212402265126835,
+      "evidence_recall_ci95": [0.018063779086886205, 0.022433226580294067],
+      "complete_evidence_recall": 0.0,
+      "cumulative_chat_requests_used": 10965,
+      "current_budget": 11000,
+      "remaining_current_budget": 35,
+      "new_round_chat_requests": 1030,
+      "reported_usage_tokens_known_this_round": 4378333,
+      "usage_unrecorded_requests_this_round": 0,
+      "scope": "Shared generator; E3 MedHopQA BM25 top-5 baseline complete; no paired Ours MedHopQA cell; 35 requests remain"
+    },
+    "shared_e1_medqa_top10_bm25": {
+      "status": "complete_single_bm25_cell",
+      "protocol": "8f049b4cd83efbcc67ca7adf6d3563caca9821bd79608b52d33916f97e8702d0",
+      "artifact": "shared_api_qa/8f049b4cd83efbcc67ca7adf6d3563caca9821bd79608b52d33916f97e8702d0/e1/e1_summary.json",
+      "request_accounting": "shared_api_qa/8f049b4cd83efbcc67ca7adf6d3563caca9821bd79608b52d33916f97e8702d0/e1/medqa_top10_bm25_status.json",
+      "complete_cells": 1,
+      "system": "bm25",
+      "dataset": "medqa",
+      "top_k": 10,
+      "repeats": 3,
+      "accuracy": 0.954,
+      "accuracy_ci95": [0.9353333333333333, 0.9706833333333333],
+      "new_chat_requests": 1500,
+      "embedding_requests": 0,
+      "reported_usage_tokens": 4179839,
+      "cumulative_global_chat_requests": 22113,
+      "current_budget": 22198,
+      "remaining_current_budget": 85,
+      "scope": "Isolated protocol namespace; BM25 top-10 only; Ours excluded; no paired contrast"
+    },
+    "remaining_small_panel_plan": {
+      "cumulative_chat_requests_used": 3913,
+      "current_budget": 4000,
+      "remaining_current_budget": 87,
+      "remaining_e4_bm25_top10_1_percent": 0,
+      "remaining_e4_top20_required_systems": 0,
+      "remaining_e4_top20_including_bm25": 0,
+      "remaining_e7_freshness_non_full_update_retract_conflict": 0,
+      "remaining_small_panel_required_total": 0,
+      "remaining_shared_e3_custom_final_slots": 0,
+      "note": "Small-panel evaluation and shared E3 custom generation completed under the 4,000-request budget; later under the 11,000-request envelope, 4 shared E1 MedQA top-5 priority cells and a single shared E3 MedHopQA BM25 top-5 baseline cell were completed; other E1 datasets/systems/cutoffs and other MedHopQA shared-generation systems remain unrun."
+    },
+    "remaining_task_slots_before_cache_and_gates_excluding_completed_e5": 190908,
+    "additional_non_full_e7_slots_before_cache_and_gates": 130284
+  },
+  "shared_api_qa_cache_preflight": {
+    "embedding_model": "text-embedding-3-large",
+    "offline_preflight_and_bounded_resume": "benchmark.medical.runner.warm_shared_base",
+    "base_corpus": {
+      "chunks": 20037,
+      "expected_batches": 314,
+      "cached_batches": 314,
+      "cached_vectors": 20037
+    },
+    "medhop_augmented_corpus": {
+      "chunks": 20057,
+      "expected_batches": 314,
+      "cached_batches": 314,
+      "cached_vectors": 20057
+    },
+    "authorized_base_run": {
+      "initial": {
+        "request_limit": 314,
+        "requests_sent": 15,
+        "successful_responses": 14,
+        "reported_embedding_tokens": 230537,
+        "stop_http_status": 429,
+        "retries": 0,
+        "generation_requests": 0
+      },
+      "paced_resume": {
+        "request_limit": 300,
+        "requests_sent": 115,
+        "successful_responses": 114,
+        "reported_embedding_tokens": 1885302,
+        "stop": "HTTP/transport error; no response status recorded",
+        "retries": 0,
+        "generation_requests": 0
+      },
+      "second_paced_resume": {
+        "request_limit": 178,
+        "requests_sent": 93,
+        "successful_responses": 92,
+        "reported_embedding_tokens": 1519129,
+        "stop_http_status": 429,
+        "min_interval_seconds": 30,
+        "retries": 0,
+        "generation_requests": 0
+      },
+      "third_paced_resume": {
+        "request_limit": 9,
+        "requests_sent": 2,
+        "successful_responses": 1,
+        "reported_embedding_tokens": 11980,
+        "stop_http_status": 429,
+        "min_interval_seconds": 60,
+        "retries": 0,
+        "generation_requests": 0
+      },
+      "latest_resume": {
+        "request_limit": 8,
+        "requests_sent": 1,
+        "successful_responses": 0,
+        "reported_embedding_tokens": 0,
+        "stop_http_status": 429,
+        "retries": 0,
+        "generation_requests": 0,
+        "custom_tail_requests": 0
+      },
+      "final_completion": {
+        "request_limit": 8,
+        "requests_sent": 8,
+        "successful_responses": 8,
+        "reported_embedding_tokens": 85741,
+        "min_interval_seconds": 60,
+        "retries": 0,
+        "generation_requests": 0,
+        "custom_tail_requests": 0,
+        "status": "complete"
+      },
+      "custom_tail_completion": {
+        "request_limit": 1,
+        "requests_sent": 1,
+        "successful_responses": 1,
+        "reported_embedding_tokens": 868,
+        "retries": 0,
+        "generation_requests": 0,
+        "status": "complete"
+      }
+    },
+    "bioasq_exact_query_reuse": {
+      "source": "e2/bioasq_shared_api/summary.json",
+      "source_batches": 10,
+      "cached_singleton_vectors": 617
+    },
+    "query_vector_preflight": {
+      "mirage_unique_queries": 3127,
+      "mirage_missing_singleton_keys": 0,
+      "medhop_unique_queries": 221,
+      "medhop_missing_singleton_keys": 0,
+      "custom_unique_queries": 10,
+      "custom_missing_singleton_keys": 0,
+      "unit": "missing singleton cache entries, not remote request count; generated follow-ups not counted",
+      "bounded_batch_runner": "benchmark.medical.runner.warm_shared_qa_queries",
+      "batch_size": 64,
+      "offline_by_default": true
+    },
+    "controlled_snapshot_preflight": {
+      "e4": {
+        "snapshot_conditions": 12,
+        "uncached_unique_snapshot_batches": 0,
+        "uncached_unique_direct_queries": 0,
+        "scheduled_generation_attempts": 1890,
+        "e7_non_full_scheduled_attempts": 1080,
+        "scope": "scheduled event prefixes and conflict controls only",
+        "retrieval_runner": "benchmark.medical.runner.shared_e4_retrieval",
+        "distinct_input_texts_before_warmup": 48,
+        "warmup_request_cap": 1
+      },
+      "e5": {
+        "snapshot_conditions": 1,
+        "uncached_unique_snapshot_batches": 0,
+        "uncached_unique_direct_queries": 0,
+        "scheduled_generation_attempts": 1350,
+        "e7_non_full_scheduled_attempts": 1080
+      }
+    },
+    "bounded_e5": {
+      "runner": "benchmark.medical.runner.run_bounded_e5",
+      "offline_by_default": true,
+      "embedding_request_limit": 31,
+      "generation_request_limit": 1350,
+      "top_k": [
+        5,
+        10,
+        20
+      ],
+      "repeats": 3,
+      "retries": 0,
+      "waits_for_authorized_base_lock": true
+    },
+    "remaining_shared_generation_costs": {
+      "base_corpus_vectors_missing": 0,
+      "base_batches_missing": 0,
+      "medhop_augmented_vectors_missing": 0,
+      "direct_query_keys_missing": {
+        "mirage": 0,
+        "medhop": 0,
+        "custom": 0
+      },
+      "followup_queries": "system-dependent; not counted by the direct-query preflight",
+      "note": "Base and augmented corpus vectors and direct query keys are complete. Shared E4 small-panel top-5, insert freshness, required top-10 panel, BM25 top-10 at 5%/10%, Ours top-20 insert rows, E3 custom generation, shared E1 MedQA top-5 cells for six systems, and seven shared E3 MedHopQA top-5 baselines exist. Remaining E1 datasets/systems/cutoffs, Ours MedHopQA, BM25 top-10 at 1%, top-20 baseline cells and remaining E7 ablations are still unrun."
+    },
+    "generation_namespace_at_audit": "b9fd44471ec7cef2d77257acfc69cc641288bc8e1f670317becbf39528dfe757",
+    "matching_generation_cache_entries_at_audit": 0
+  },
+  "context_budget": {
+    "configured": 8192,
+    "historical_accounting": "character-based estimate, not tokenizer-verified",
+    "shared_api_qa_evidence_accounting": "rendered evidence block including labels/tags, exact o200k_base count",
+    "generator_native_tokenizer_verified": false
+  },
   "framework_validations": {
     "e7_ablation_behavioral": "retrieval ablation scored: M1 removal drops MedHopQA ER@20 0.0262 -> 0.0022; M2/M3/M4 do not change ranked IDs on the static corpus. M2 causal contrast remains the E4 update branch (10.0/0.0 vs 4.90/5.10 new/old in top-10).",
     "mirage_dataset_coverage": "all 5 datasets incl BioASQ (3207 questions total)",
@@ -154,9 +2445,59 @@
   ],
   "mechanistic_validation_complete": {
     "M1_rrf_fusion": "validated - retrieval-flip across question types; ablation: removing M1 drops MedHopQA ER@20 from 0.0262 to 0.0022 and raises custom-set CER@20 from 0.90 to 1.00 (n=10)",
-    "M2_version_retraction": "causally validated - pure-v2 retrieval vs neutral ablation + stale-exposure 0.0 vs 1.0",
+    "M2_version_retraction": "validated - pure-v2 retrieval vs neutral ablation + stale-exposure 0.0 vs 1.0",
     "M3_conflict": "validated - only Ours prefers correct v2 in version conflicts (baselines 0/20 resolution)",
     "M4_citation_abstention": "behavioral difference validated; full effect needs generation",
     "note": "all four core modules validated quota-free at retrieval level + generation level where available"
+  },
+  "baseline_comparison_top10_medqa": {
+    "protocol": "085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843",
+    "status": "complete_7_of_7",
+    "scope": "Repeat-1 baseline-only MedQA top-10 panel; Ours excluded; separate output directory; not merged with 3-repeat tables",
+    "dataset": "medqa",
+    "questions": 500,
+    "top_k": 10,
+    "repeats": 1,
+    "systems": [
+      "bm25",
+      "dense",
+      "lightrag",
+      "hipporag2",
+      "bgrag",
+      "hybrid",
+      "medrag"
+    ],
+    "pending_systems": [],
+    "cells": 7,
+    "paired_baseline_contrasts": 21,
+    "valid_rows": 3500,
+    "abstentions": 0,
+    "chat_attempts": 3501,
+    "successful_responses": 3500,
+    "attempts_without_successful_response": 1,
+    "reported_usage_tokens": 9617787,
+    "embedding_requests": 0,
+    "artifact": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/baseline_panel_top10_medqa/summary.json",
+    "items": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/baseline_panel_top10_medqa/items.jsonl",
+    "status_file": "shared_api_qa/085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843/baseline_panel_top10_medqa/status.json",
+    "accuracy_by_system": {
+      "bm25": 0.95,
+      "dense": 0.952,
+      "lightrag": 0.958,
+      "hipporag2": 0.948,
+      "bgrag": 0.952,
+      "hybrid": 0.948,
+      "medrag": 0.946
+    },
+    "answer_coverage": 1.0,
+    "budget_round": {
+      "prior_unused_chat_requests": 35,
+      "additional_authorized_chat_requests": 3000,
+      "available_chat_requests": 3035,
+      "chat_attempts_used": 3000,
+      "chat_attempts_remaining": 35,
+      "note": "Two thousand requests completed dense, LightRAG, HippoRAG 2 and BG-RAG; one thousand completed Hybrid and MedRAG (500 each). All successful cells have zero abstentions and zero embedding requests."
+    },
+    "limitations": "All seven baseline cells complete in a separate top-10 repeat-1 directory; no Ours; one LightRAG-vs-MedRAG accuracy contrast excludes zero."
   }
 }

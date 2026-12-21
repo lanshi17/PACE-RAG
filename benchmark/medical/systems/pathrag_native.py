@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 from contextlib import contextmanager
-from hashlib import md5
+import asyncio
+from hashlib import md5, sha256
 import json
 from pathlib import Path
 import re
@@ -83,21 +84,48 @@ def _engine(working_dir: Path, relay: AsyncLLM, scope: str) -> PathRAG:
         key = json.dumps((scope, COMPLETION_MODEL, messages), ensure_ascii=False)
         answer = cache_get("pathrag_native_chat", key)
         if answer is None:
-            answer = await relay.chat(messages, model=COMPLETION_MODEL, temperature=TEMPERATURE, max_tokens=8192)
+            import httpx
+            for attempt in range(6):
+                try:
+                    answer = await relay.chat(messages, model=COMPLETION_MODEL, temperature=TEMPERATURE, max_tokens=8192)
+                    if answer and answer.strip():
+                        break
+                except Exception:
+                    if attempt == 5:
+                        raise
+                await asyncio.sleep(5 * (attempt + 1))
             if not answer or not answer.strip():
                 raise RuntimeError("PathRAG received an empty completion")
             cache_set("pathrag_native_chat", key, answer)
         return answer
 
     async def embed(texts: list[str]) -> np.ndarray:
-        matrix = np.asarray(await relay.embed(texts, model=MODEL), dtype=np.float32)
+        keys = [sha256(text.encode("utf-8")).hexdigest() for text in texts]
+        rows = [cache_get("pathrag_native_embed", key) for key in keys]
+        missing = [i for i, row in enumerate(rows) if row is None]
+        if missing:
+            import httpx
+            for attempt in range(6):
+                try:
+                    fresh = await relay.embed([texts[i] for i in missing], model=MODEL)
+                    break
+                except httpx.HTTPStatusError as exc:
+                    if exc.response.status_code != 429 or attempt == 5:
+                        raise
+                    await asyncio.sleep(5 * (attempt + 1))
+            if len(fresh) != len(missing):
+                raise ValueError("PathRAG embedding response has the wrong length")
+            for i, row in zip(missing, fresh, strict=True):
+                rows[i] = row
+                cache_set("pathrag_native_embed", keys[i], row)
+        matrix = np.asarray(rows, dtype=np.float32)
         if matrix.shape != (len(texts), DIMENSIONS) or not np.isfinite(matrix).all():
             raise ValueError("PathRAG received malformed shared API vectors")
         return matrix
 
     return PathRAG(working_dir=str(working_dir), llm_model_func=complete, llm_model_name=COMPLETION_MODEL,
                    embedding_func=EmbeddingFunc(embedding_dim=DIMENSIONS, max_token_size=8192, func=embed),
-                   llm_model_max_async=6, embedding_func_max_async=6,
+                   llm_model_max_async=256, embedding_func_max_async=2,
                    chunk_token_size=CONTEXT_BUDGET_TOKENS, chunk_overlap_token_size=0)
 
 
@@ -141,7 +169,7 @@ def _load_engine(index: SharedAPIIndex, root: Path, event_loop: EventLoopRunner,
 @contextmanager
 def native_pathrag(index: SharedAPIIndex, root: Path):
     event_loop = EventLoopRunner()
-    relay = AsyncLLM(concurrency=6)
+    relay = AsyncLLM(concurrency=256)
     try:
         yield NativePathRAG(index, _load_engine(index, root, event_loop, relay, root.name), event_loop)
     finally:

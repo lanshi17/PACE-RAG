@@ -31,11 +31,12 @@ from prenatal_rag.retrieval import (
     parallel_recall,
 )
 
+from benchmark.datasets import dataset_path  # noqa: E402
 from benchmark.common.versions import load_supersession_graph
 from benchmark.qa import load_questions
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_DATASET = REPO_ROOT / "benchmark/qa/dataset/sample_questions.json"
+DEFAULT_DATASET = dataset_path("prenatal-qa-dev50", root=REPO_ROOT)
 DEFAULT_OUT_DIR = REPO_ROOT / "benchmark/results/corpus-condition-20260915"
 EVIDENCE_STORE_DIR = REPO_ROOT / "benchmark/data/evidence_store"
 INDEX_NS = (

@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from benchmark.common.endpoints import RESPONSES
+from benchmark.datasets import dataset_path, load_dataset
 from benchmark.qa.judge import (
     JudgeConfig,
     build_judge_messages,
@@ -39,15 +40,35 @@ __all__ = [
     "safety_judge_callback",
     "load_gold",
     "DEFAULT_DATASET",
+    "DEFAULT_DATASET_ID",
     "message_tokens",
 ]
 
-DEFAULT_DATASET = Path("benchmark/qa/dataset/unified_62_seed42.json")
+DEFAULT_DATASET_ID = "prenatal-qa-unified62-seed42"
+DEFAULT_DATASET = dataset_path(DEFAULT_DATASET_ID)
 
 
-def load_gold(dataset: Path, question_id: str) -> dict[str, Any]:
-    payload = json.loads(Path(dataset).read_text(encoding="utf-8"))
-    for question in payload:
+def _is_dataset_id(value: Path | str | None) -> bool:
+    return value is None or (
+        isinstance(value, str) and "/" not in value and "\\" not in value
+    )
+
+
+def _dataset_records(dataset: Path | str | None) -> list[dict[str, Any]]:
+    if _is_dataset_id(dataset):
+        dataset_id = DEFAULT_DATASET_ID if dataset is None else str(dataset)
+        return list(load_dataset(dataset_id).records)
+    return json.loads(Path(dataset).read_text(encoding="utf-8"))
+
+
+def load_gold(dataset: Path | str | None, question_id: str) -> dict[str, Any]:
+    """Load only judge-visible gold fields for one question.
+
+    ``dataset`` may be an explicit path or a registered ``dataset_id``; no
+    repository path is hardcoded in this module.  Registered ids are verified
+    against the immutable dataset manifest before use.
+    """
+    for question in _dataset_records(dataset):
         if question.get("question_id") == question_id:
             return {
                 "gold_answer": str(question.get("gold_answer") or ""),
@@ -93,7 +114,7 @@ def _reserve_or_raise(
 def answer_judge_callback(
     *,
     question_id: str,
-    dataset: Path = DEFAULT_DATASET,
+    dataset: Path | str | None = None,
     model: str,
     api_base: str,
     api_key_env: str | None = None,

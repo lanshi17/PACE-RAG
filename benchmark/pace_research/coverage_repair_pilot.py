@@ -21,6 +21,7 @@ from typing import Any, Mapping
 REPO = Path(__file__).resolve().parents[2]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
+from benchmark.datasets import dataset_path  # noqa: E402
 
 from benchmark.config import load_environment
 from benchmark.pace_research.budget_ledger import BudgetLedger
@@ -80,7 +81,7 @@ DEFAULT_JUDGE_CONTINUATION_DIR = (
     / "benchmark/results/pace_research/paired_framework/"
     / "20261115-pace-coverage-repair-pilot-v1-judge-v1"
 )
-DEFAULT_DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+DEFAULT_DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 
 REPAIR_INSTRUCTIONS = (
     "\n\n第二轮最小修改、最小修补规则：保留草案中正确且有引用支持的内容与结构。先检查问题中的独立要求，"

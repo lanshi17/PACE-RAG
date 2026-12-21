@@ -46,6 +46,17 @@ SAMPLE_SIZES = {
 }
 SEED = 0
 
+# Active E1 external-QA scope. The four saturated/unused MIRAGE subsets remain
+# readable for historical analysis and E2 BioASQ retrieval, but are excluded
+# from default MIRAGE loading and new E1 runs.
+ACTIVE_MIRAGE_DATASETS = ("medqa",)
+OUT_OF_SCOPE_MIRAGE_DATASETS = {
+    "medmcqa": "almost-saturated multiple-choice scope; removed from active E1",
+    "mmlu_med": "historical baseline panel rounds to ~0.95; removed from active E1",
+    "pubmedqa": "almost-saturated MIRAGE subset; corpus source retained, E1 scope removed",
+    "bioasq": "BioASQ retrieval remains active in E2; BioASQ QA removed from active E1",
+}
+
 
 def _sample(df: pd.DataFrame, n: int, seed: int = SEED) -> pd.DataFrame:
     if n < 0 or len(df) <= n:
@@ -187,10 +198,18 @@ def load_medhopqa(split: str = "validation") -> list[QARecord]:
 
 
 
-def load_mirage(split_sizes: dict[str, int] | None = None) -> dict[str, list[QARecord]]:
+def load_mirage(
+    split_sizes: dict[str, int] | None = None, *, include_historical: bool = False,
+) -> dict[str, list[QARecord]]:
+    """Load the active external-QA panel, or the archival five-subset MIRAGE panel."""
     sizes = split_sizes or SAMPLE_SIZES
-    return {
+    active = {
         "medqa": load_medqa(sizes.get("medqa", SAMPLE_SIZES["medqa"])),
+    }
+    if not include_historical:
+        return active
+    return {
+        **active,
         "medmcqa": load_medmcqa(sizes.get("medmcqa", SAMPLE_SIZES["medmcqa"])),
         "mmlu_med": load_mmlu_med(sizes.get("mmlu_med", SAMPLE_SIZES["mmlu_med"])),
         "pubmedqa": load_pubmedqa(sizes.get("pubmedqa", SAMPLE_SIZES["pubmedqa"])),

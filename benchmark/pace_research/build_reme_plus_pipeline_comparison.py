@@ -6,6 +6,12 @@ result can be consumed by ``paired_framework_run`` without rebuilding context.
 """
 
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import argparse
 import hashlib
@@ -25,7 +31,7 @@ REPO = Path(__file__).resolve().parents[2]
 BASE_COMPARISON = REPO / "tmp/pace-reme-plus-comparison-20261116-current.json"
 REME_RESULTS = REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/reme-results.json"
 ANCHORS = REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/anchors.json"
-DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 EVIDENCE_STORE = REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store"
 DEFAULT_OUT = REPO / "tmp/pace-reme-plus-pipeline-comparison-20261116-v1.json"
 

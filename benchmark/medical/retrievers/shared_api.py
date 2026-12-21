@@ -1,5 +1,6 @@
 """Strict, provenance-keyed dense index for shared-API comparisons."""
 
+from collections.abc import Callable
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -22,7 +23,8 @@ def _digest(value) -> str:
 class SharedAPIIndex(CorpusIndex):
     """Encode ordered corpus texts and queries with the same pinned API model."""
 
-    def __init__(self, chunks, *, cache_tag: str):
+    def __init__(self, chunks, *, cache_tag: str, embedder: Callable[[list[str]], list[list[float]]] | None = None):
+        self._embedder = embedder
         fingerprint = sha256()
         for chunk in chunks:
             fingerprint.update(bytes.fromhex(_digest((chunk.chunk_id, chunk.text))))
@@ -36,7 +38,8 @@ class SharedAPIIndex(CorpusIndex):
         if path.exists():
             result = np.load(path, allow_pickle=False)
         else:
-            result = np.asarray(embed_texts(texts, model=MODEL, retries=1), dtype=np.float32)
+            vectors = self._embedder(texts) if self._embedder is not None else embed_texts(texts, model=MODEL, retries=1)
+            result = np.asarray(vectors, dtype=np.float32)
         if result.shape != (len(texts), DIMENSIONS) or result.dtype != np.float32:
             raise ValueError(f"{MODEL} embedding batch has unexpected shape or dtype: {result.shape} {result.dtype}")
         norms = np.linalg.norm(result, axis=1)

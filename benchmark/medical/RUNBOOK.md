@@ -8,8 +8,7 @@ Credentials in `benchmark/.env` (OPENAI_API_KEY/BASE, RAG_COMPLETION_MODEL, RAG_
 
 ## Data
 Already under `benchmark/data/medical/` (gitignored): MedQA, MedMCQA, MMLU-Med
-(6 subjects), PubMedQA, MedHopQA, TREC-COVID topics/qrels. MedRAG textbooks
-optional (broadens exam-QA corpus; download flakiness documented in session).
+(6 subjects), PubMedQA, MedHopQA, TREC-COVID topics/qrels. MedRAG textbooks are enabled only for the isolated expanded QA protocol.
 
 ## Corpus + embeddings
 ```
@@ -43,3 +42,17 @@ CI, repeats. `report.py` regenerates consolidated tables. Generation cache in
 - E4/E5 controlled: Ours beats BM25 on staleness (0.0 vs 1.0), version, conflict
 - E2 retrieval, E6 mechanical reliability verified
 - Dense retrieval mechanics + MedCPT verified end-to-end
+
+
+## Native QA
+
+Run `python -m benchmark.medical.runner.replay_native_qa` for the offline local-MedCPT E7 replay.
+It requires the original `results/e7/e7_raw.jsonl` and rejects missing repeats, failed responses and changed context order.
+For a local CPU pilot, use `HF_HUB_OFFLINE=1 python -m benchmark.medical.runner.local_native_pilot --model-dir /path/to/qwen2.5-1.5b --n 3`.
+This needs local MedCPT weights and the complete MedRAG parquet at `benchmark/data/medical/textbooks/textbooks.parquet`.
+
+The separate shared-API entry point is `python -m benchmark.medical.runner.run_shared_qa --stages native_qa --concurrency 2`.
+Append `--textbooks` to use 145,884 passages with a separate corpus fingerprint. Both commands in this paragraph
+use the configured remote API and incur costs. At top-5 each of the 10,647 attempts can require up to three generations
+before transport retries. They do not resume or alter the historical Full cells.
+See the [native QA evaluation](../../docs/2026-12-17/native-qa.md) for definitions and limitations.

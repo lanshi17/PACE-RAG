@@ -14,6 +14,15 @@
   "bootstrap_unit": "question",
   "cells": {
     "ours_full|bioasq|k5": {
+      "n_abstentions": 1688,
+      "abstention_rate": 0.9104638619201726,
+      "n_answered": 166,
+      "n_unparsed": 0,
+      "answer_coverage": 0.0895361380798274,
+      "answered_accuracy": 0.963855421686747,
+      "abstention_reasons": {
+        "unknown": 1688
+      },
       "ablation": "ours_full",
       "dataset": "bioasq",
       "k": 5,
@@ -21,7 +30,6 @@
       "n_valid_attempts": 1854,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1688,
       "complete": true,
       "accuracy": {
         "mean": 0.08629989212513484,
@@ -31,6 +39,15 @@
       }
     },
     "ours_full|bioasq|k10": {
+      "n_abstentions": 1663,
+      "abstention_rate": 0.8969795037756203,
+      "n_answered": 191,
+      "n_unparsed": 0,
+      "answer_coverage": 0.10302049622437973,
+      "answered_accuracy": 0.9633507853403142,
+      "abstention_reasons": {
+        "unknown": 1663
+      },
       "ablation": "ours_full",
       "dataset": "bioasq",
       "k": 10,
@@ -38,7 +55,6 @@
       "n_valid_attempts": 1854,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1663,
       "complete": true,
       "accuracy": {
         "mean": 0.09924487594390506,
@@ -48,6 +64,15 @@
       }
     },
     "ours_full|bioasq|k20": {
+      "n_abstentions": 1650,
+      "abstention_rate": 0.889967637540453,
+      "n_answered": 204,
+      "n_unparsed": 0,
+      "answer_coverage": 0.11003236245954692,
+      "answered_accuracy": 0.9656862745098039,
+      "abstention_reasons": {
+        "unknown": 1650
+      },
       "ablation": "ours_full",
       "dataset": "bioasq",
       "k": 20,
@@ -55,7 +80,6 @@
       "n_valid_attempts": 1854,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1650,
       "complete": true,
       "accuracy": {
         "mean": 0.10625674217907226,
@@ -65,6 +89,15 @@
       }
     },
     "ours_full|medhopqa|k5": {
+      "n_abstentions": 1020,
+      "abstention_rate": 0.9941520467836257,
+      "n_answered": 6,
+      "n_unparsed": 0,
+      "answer_coverage": 0.005847953216374269,
+      "answered_accuracy": 0.16666666666666666,
+      "abstention_reasons": {
+        "unknown": 1020
+      },
       "ablation": "ours_full",
       "dataset": "medhopqa",
       "k": 5,
@@ -72,7 +105,6 @@
       "n_valid_attempts": 1026,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1020,
       "complete": true,
       "accuracy": {
         "mean": 0.0009746588693957114,
@@ -94,6 +126,15 @@
       }
     },
     "ours_full|medhopqa|k10": {
+      "n_abstentions": 1020,
+      "abstention_rate": 0.9941520467836257,
+      "n_answered": 6,
+      "n_unparsed": 0,
+      "answer_coverage": 0.005847953216374269,
+      "answered_accuracy": 0.16666666666666666,
+      "abstention_reasons": {
+        "unknown": 1020
+      },
       "ablation": "ours_full",
       "dataset": "medhopqa",
       "k": 10,
@@ -101,7 +142,6 @@
       "n_valid_attempts": 1026,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1020,
       "complete": true,
       "accuracy": {
         "mean": 0.0009746588693957114,
@@ -123,6 +163,15 @@
       }
     },
     "ours_full|medhopqa|k20": {
+      "n_abstentions": 1016,
+      "abstention_rate": 0.9902534113060428,
+      "n_answered": 10,
+      "n_unparsed": 0,
+      "answer_coverage": 0.009746588693957114,
+      "answered_accuracy": 0.1,
+      "abstention_reasons": {
+        "unknown": 1016
+      },
       "ablation": "ours_full",
       "dataset": "medhopqa",
       "k": 20,
@@ -130,7 +179,6 @@
       "n_valid_attempts": 1026,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1016,
       "complete": true,
       "accuracy": {
         "mean": 0.0009746588693957114,
@@ -152,6 +200,15 @@
       }
     },
     "ours_full|medmcqa|k5": {
+      "n_abstentions": 1461,
+      "abstention_rate": 0.974,
+      "n_answered": 39,
+      "n_unparsed": 0,
+      "answer_coverage": 0.026,
+      "answered_accuracy": 0.8205128205128205,
+      "abstention_reasons": {
+        "unknown": 1461
+      },
       "ablation": "ours_full",
       "dataset": "medmcqa",
       "k": 5,
@@ -159,7 +216,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1461,
       "complete": true,
       "accuracy": {
         "mean": 0.021333333333333336,
@@ -169,6 +225,15 @@
       }
     },
     "ours_full|medmcqa|k10": {
+      "n_abstentions": 1447,
+      "abstention_rate": 0.9646666666666667,
+      "n_answered": 53,
+      "n_unparsed": 0,
+      "answer_coverage": 0.035333333333333335,
+      "answered_accuracy": 0.8867924528301887,
+      "abstention_reasons": {
+        "unknown": 1447
+      },
       "ablation": "ours_full",
       "dataset": "medmcqa",
       "k": 10,
@@ -176,7 +241,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1447,
       "complete": true,
       "accuracy": {
         "mean": 0.03133333333333333,
@@ -186,6 +250,15 @@
       }
     },
     "ours_full|medmcqa|k20": {
+      "n_abstentions": 1443,
+      "abstention_rate": 0.962,
+      "n_answered": 57,
+      "n_unparsed": 0,
+      "answer_coverage": 0.038,
+      "answered_accuracy": 0.8596491228070176,
+      "abstention_reasons": {
+        "unknown": 1443
+      },
       "ablation": "ours_full",
       "dataset": "medmcqa",
       "k": 20,
@@ -193,7 +266,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1443,
       "complete": true,
       "accuracy": {
         "mean": 0.03266666666666666,
@@ -203,6 +275,15 @@
       }
     },
     "ours_full|medqa|k5": {
+      "n_abstentions": 1464,
+      "abstention_rate": 0.976,
+      "n_answered": 36,
+      "n_unparsed": 0,
+      "answer_coverage": 0.024,
+      "answered_accuracy": 0.9444444444444444,
+      "abstention_reasons": {
+        "unknown": 1464
+      },
       "ablation": "ours_full",
       "dataset": "medqa",
       "k": 5,
@@ -210,7 +291,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1464,
       "complete": true,
       "accuracy": {
         "mean": 0.02266666666666667,
@@ -220,6 +300,15 @@
       }
     },
     "ours_full|medqa|k10": {
+      "n_abstentions": 1448,
+      "abstention_rate": 0.9653333333333334,
+      "n_answered": 52,
+      "n_unparsed": 0,
+      "answer_coverage": 0.034666666666666665,
+      "answered_accuracy": 0.9615384615384616,
+      "abstention_reasons": {
+        "unknown": 1448
+      },
       "ablation": "ours_full",
       "dataset": "medqa",
       "k": 10,
@@ -227,7 +316,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1448,
       "complete": true,
       "accuracy": {
         "mean": 0.033333333333333326,
@@ -237,6 +325,15 @@
       }
     },
     "ours_full|medqa|k20": {
+      "n_abstentions": 1433,
+      "abstention_rate": 0.9553333333333334,
+      "n_answered": 67,
+      "n_unparsed": 0,
+      "answer_coverage": 0.04466666666666667,
+      "answered_accuracy": 0.9552238805970149,
+      "abstention_reasons": {
+        "unknown": 1433
+      },
       "ablation": "ours_full",
       "dataset": "medqa",
       "k": 20,
@@ -244,7 +341,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1433,
       "complete": true,
       "accuracy": {
         "mean": 0.042666666666666665,
@@ -254,6 +350,15 @@
       }
     },
     "ours_full|mmlu_med|k5": {
+      "n_abstentions": 3043,
+      "abstention_rate": 0.9314355677992041,
+      "n_answered": 224,
+      "n_unparsed": 0,
+      "answer_coverage": 0.06856443220079583,
+      "answered_accuracy": 0.9508928571428571,
+      "abstention_reasons": {
+        "unknown": 3043
+      },
       "ablation": "ours_full",
       "dataset": "mmlu_med",
       "k": 5,
@@ -261,7 +366,6 @@
       "n_valid_attempts": 3267,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 3043,
       "complete": true,
       "accuracy": {
         "mean": 0.06519742883379247,
@@ -271,6 +375,15 @@
       }
     },
     "ours_full|mmlu_med|k10": {
+      "n_abstentions": 3010,
+      "abstention_rate": 0.9213345576981941,
+      "n_answered": 257,
+      "n_unparsed": 0,
+      "answer_coverage": 0.07866544230180594,
+      "answered_accuracy": 0.9455252918287937,
+      "abstention_reasons": {
+        "unknown": 3010
+      },
       "ablation": "ours_full",
       "dataset": "mmlu_med",
       "k": 10,
@@ -278,7 +391,6 @@
       "n_valid_attempts": 3267,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 3010,
       "complete": true,
       "accuracy": {
         "mean": 0.0743801652892562,
@@ -288,6 +400,15 @@
       }
     },
     "ours_full|mmlu_med|k20": {
+      "n_abstentions": 2972,
+      "abstention_rate": 0.9097030915212734,
+      "n_answered": 295,
+      "n_unparsed": 0,
+      "answer_coverage": 0.09029690847872666,
+      "answered_accuracy": 0.9559322033898305,
+      "abstention_reasons": {
+        "unknown": 2972
+      },
       "ablation": "ours_full",
       "dataset": "mmlu_med",
       "k": 20,
@@ -295,7 +416,6 @@
       "n_valid_attempts": 3267,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 2972,
       "complete": true,
       "accuracy": {
         "mean": 0.08631772268135904,
@@ -305,6 +425,13 @@
       }
     },
     "ours_full|multihop_custom|k5": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 30,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 1.0,
+      "abstention_reasons": {},
       "ablation": "ours_full",
       "dataset": "multihop_custom",
       "k": 5,
@@ -312,7 +439,6 @@
       "n_valid_attempts": 30,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 1.0,
@@ -334,6 +460,15 @@
       }
     },
     "ours_full|multihop_custom|k10": {
+      "n_abstentions": 1,
+      "abstention_rate": 0.03333333333333333,
+      "n_answered": 29,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9666666666666667,
+      "answered_accuracy": 1.0,
+      "abstention_reasons": {
+        "unknown": 1
+      },
       "ablation": "ours_full",
       "dataset": "multihop_custom",
       "k": 10,
@@ -341,7 +476,6 @@
       "n_valid_attempts": 30,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1,
       "complete": true,
       "accuracy": {
         "mean": 0.9666666666666666,
@@ -363,6 +497,15 @@
       }
     },
     "ours_full|multihop_custom|k20": {
+      "n_abstentions": 1,
+      "abstention_rate": 0.03333333333333333,
+      "n_answered": 29,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9666666666666667,
+      "answered_accuracy": 1.0,
+      "abstention_reasons": {
+        "unknown": 1
+      },
       "ablation": "ours_full",
       "dataset": "multihop_custom",
       "k": 20,
@@ -370,7 +513,6 @@
       "n_valid_attempts": 30,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1,
       "complete": true,
       "accuracy": {
         "mean": 0.9666666666666666,
@@ -392,6 +534,15 @@
       }
     },
     "ours_full|pubmedqa|k5": {
+      "n_abstentions": 89,
+      "abstention_rate": 0.059333333333333335,
+      "n_answered": 1411,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9406666666666667,
+      "answered_accuracy": 0.7859673990077959,
+      "abstention_reasons": {
+        "unknown": 89
+      },
       "ablation": "ours_full",
       "dataset": "pubmedqa",
       "k": 5,
@@ -399,7 +550,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 89,
       "complete": true,
       "accuracy": {
         "mean": 0.7393333333333334,
@@ -409,6 +559,15 @@
       }
     },
     "ours_full|pubmedqa|k10": {
+      "n_abstentions": 68,
+      "abstention_rate": 0.04533333333333334,
+      "n_answered": 1432,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9546666666666667,
+      "answered_accuracy": 0.7912011173184358,
+      "abstention_reasons": {
+        "unknown": 68
+      },
       "ablation": "ours_full",
       "dataset": "pubmedqa",
       "k": 10,
@@ -416,7 +575,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 68,
       "complete": true,
       "accuracy": {
         "mean": 0.7553333333333333,
@@ -426,6 +584,15 @@
       }
     },
     "ours_full|pubmedqa|k20": {
+      "n_abstentions": 71,
+      "abstention_rate": 0.04733333333333333,
+      "n_answered": 1429,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9526666666666667,
+      "answered_accuracy": 0.7788663400979706,
+      "abstention_reasons": {
+        "unknown": 71
+      },
       "ablation": "ours_full",
       "dataset": "pubmedqa",
       "k": 20,
@@ -433,7 +600,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 71,
       "complete": true,
       "accuracy": {
         "mean": 0.742,
@@ -443,6 +609,15 @@
       }
     },
     "ours_no_m1|bioasq|k5": {
+      "n_abstentions": 1705,
+      "abstention_rate": 0.9196332254584682,
+      "n_answered": 149,
+      "n_unparsed": 0,
+      "answer_coverage": 0.08036677454153182,
+      "answered_accuracy": 0.9530201342281879,
+      "abstention_reasons": {
+        "unknown": 1705
+      },
       "ablation": "ours_no_m1",
       "dataset": "bioasq",
       "k": 5,
@@ -450,7 +625,6 @@
       "n_valid_attempts": 1854,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1705,
       "complete": true,
       "accuracy": {
         "mean": 0.07659115426105717,
@@ -460,6 +634,15 @@
       }
     },
     "ours_no_m1|bioasq|k10": {
+      "n_abstentions": 1685,
+      "abstention_rate": 0.9088457389428263,
+      "n_answered": 169,
+      "n_unparsed": 0,
+      "answer_coverage": 0.09115426105717368,
+      "answered_accuracy": 0.9644970414201184,
+      "abstention_reasons": {
+        "unknown": 1685
+      },
       "ablation": "ours_no_m1",
       "dataset": "bioasq",
       "k": 10,
@@ -467,7 +650,6 @@
       "n_valid_attempts": 1854,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1685,
       "complete": true,
       "accuracy": {
         "mean": 0.08791801510248111,
@@ -477,6 +659,15 @@
       }
     },
     "ours_no_m1|bioasq|k20": {
+      "n_abstentions": 1661,
+      "abstention_rate": 0.8959007551240561,
+      "n_answered": 193,
+      "n_unparsed": 0,
+      "answer_coverage": 0.10409924487594391,
+      "answered_accuracy": 0.9481865284974094,
+      "abstention_reasons": {
+        "unknown": 1661
+      },
       "ablation": "ours_no_m1",
       "dataset": "bioasq",
       "k": 20,
@@ -484,7 +675,6 @@
       "n_valid_attempts": 1854,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1661,
       "complete": true,
       "accuracy": {
         "mean": 0.09870550161812297,
@@ -494,6 +684,15 @@
       }
     },
     "ours_no_m1|medhopqa|k5": {
+      "n_abstentions": 1026,
+      "abstention_rate": 1.0,
+      "n_answered": 0,
+      "n_unparsed": 0,
+      "answer_coverage": 0.0,
+      "answered_accuracy": null,
+      "abstention_reasons": {
+        "unknown": 1026
+      },
       "ablation": "ours_no_m1",
       "dataset": "medhopqa",
       "k": 5,
@@ -501,7 +700,6 @@
       "n_valid_attempts": 1026,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1026,
       "complete": true,
       "accuracy": {
         "mean": 0.0,
@@ -523,6 +721,15 @@
       }
     },
     "ours_no_m1|medhopqa|k10": {
+      "n_abstentions": 1024,
+      "abstention_rate": 0.9980506822612085,
+      "n_answered": 2,
+      "n_unparsed": 0,
+      "answer_coverage": 0.001949317738791423,
+      "answered_accuracy": 0.0,
+      "abstention_reasons": {
+        "unknown": 1024
+      },
       "ablation": "ours_no_m1",
       "dataset": "medhopqa",
       "k": 10,
@@ -530,7 +737,6 @@
       "n_valid_attempts": 1026,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1024,
       "complete": true,
       "accuracy": {
         "mean": 0.0,
@@ -552,6 +758,15 @@
       }
     },
     "ours_no_m1|medhopqa|k20": {
+      "n_abstentions": 1026,
+      "abstention_rate": 1.0,
+      "n_answered": 0,
+      "n_unparsed": 0,
+      "answer_coverage": 0.0,
+      "answered_accuracy": null,
+      "abstention_reasons": {
+        "unknown": 1026
+      },
       "ablation": "ours_no_m1",
       "dataset": "medhopqa",
       "k": 20,
@@ -559,7 +774,6 @@
       "n_valid_attempts": 1026,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1026,
       "complete": true,
       "accuracy": {
         "mean": 0.0,
@@ -581,6 +795,15 @@
       }
     },
     "ours_no_m1|medmcqa|k5": {
+      "n_abstentions": 1463,
+      "abstention_rate": 0.9753333333333334,
+      "n_answered": 37,
+      "n_unparsed": 0,
+      "answer_coverage": 0.024666666666666667,
+      "answered_accuracy": 0.8108108108108109,
+      "abstention_reasons": {
+        "unknown": 1463
+      },
       "ablation": "ours_no_m1",
       "dataset": "medmcqa",
       "k": 5,
@@ -588,7 +811,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1463,
       "complete": true,
       "accuracy": {
         "mean": 0.02,
@@ -598,6 +820,15 @@
       }
     },
     "ours_no_m1|medmcqa|k10": {
+      "n_abstentions": 1449,
+      "abstention_rate": 0.966,
+      "n_answered": 51,
+      "n_unparsed": 0,
+      "answer_coverage": 0.034,
+      "answered_accuracy": 0.8627450980392157,
+      "abstention_reasons": {
+        "unknown": 1449
+      },
       "ablation": "ours_no_m1",
       "dataset": "medmcqa",
       "k": 10,
@@ -605,7 +836,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1449,
       "complete": true,
       "accuracy": {
         "mean": 0.029333333333333333,
@@ -615,6 +845,15 @@
       }
     },
     "ours_no_m1|medmcqa|k20": {
+      "n_abstentions": 1443,
+      "abstention_rate": 0.962,
+      "n_answered": 57,
+      "n_unparsed": 0,
+      "answer_coverage": 0.038,
+      "answered_accuracy": 0.8596491228070176,
+      "abstention_reasons": {
+        "unknown": 1443
+      },
       "ablation": "ours_no_m1",
       "dataset": "medmcqa",
       "k": 20,
@@ -622,7 +861,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1443,
       "complete": true,
       "accuracy": {
         "mean": 0.03266666666666666,
@@ -632,6 +870,15 @@
       }
     },
     "ours_no_m1|medqa|k5": {
+      "n_abstentions": 1476,
+      "abstention_rate": 0.984,
+      "n_answered": 24,
+      "n_unparsed": 0,
+      "answer_coverage": 0.016,
+      "answered_accuracy": 0.875,
+      "abstention_reasons": {
+        "unknown": 1476
+      },
       "ablation": "ours_no_m1",
       "dataset": "medqa",
       "k": 5,
@@ -639,7 +886,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1476,
       "complete": true,
       "accuracy": {
         "mean": 0.014,
@@ -649,6 +895,15 @@
       }
     },
     "ours_no_m1|medqa|k10": {
+      "n_abstentions": 1467,
+      "abstention_rate": 0.978,
+      "n_answered": 33,
+      "n_unparsed": 0,
+      "answer_coverage": 0.022,
+      "answered_accuracy": 0.9090909090909091,
+      "abstention_reasons": {
+        "unknown": 1467
+      },
       "ablation": "ours_no_m1",
       "dataset": "medqa",
       "k": 10,
@@ -656,7 +911,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1467,
       "complete": true,
       "accuracy": {
         "mean": 0.02,
@@ -666,6 +920,15 @@
       }
     },
     "ours_no_m1|medqa|k20": {
+      "n_abstentions": 1454,
+      "abstention_rate": 0.9693333333333334,
+      "n_answered": 46,
+      "n_unparsed": 0,
+      "answer_coverage": 0.030666666666666665,
+      "answered_accuracy": 0.9347826086956522,
+      "abstention_reasons": {
+        "unknown": 1454
+      },
       "ablation": "ours_no_m1",
       "dataset": "medqa",
       "k": 20,
@@ -673,7 +936,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1454,
       "complete": true,
       "accuracy": {
         "mean": 0.028666666666666663,
@@ -683,6 +945,15 @@
       }
     },
     "ours_no_m1|mmlu_med|k5": {
+      "n_abstentions": 3088,
+      "abstention_rate": 0.9481117592876881,
+      "n_answered": 169,
+      "n_unparsed": 0,
+      "answer_coverage": 0.05188824071231194,
+      "answered_accuracy": 0.9822485207100592,
+      "abstention_reasons": {
+        "unknown": 3088
+      },
       "ablation": "ours_no_m1",
       "dataset": "mmlu_med",
       "k": 5,
@@ -690,7 +961,6 @@
       "n_valid_attempts": 3257,
       "n_failed_attempts": 10,
       "n_missing_attempts": 0,
-      "n_abstentions": 3088,
       "complete": false,
       "accuracy": {
         "mean": 0.0509046304814474,
@@ -700,6 +970,15 @@
       }
     },
     "ours_no_m1|mmlu_med|k10": {
+      "n_abstentions": 3048,
+      "abstention_rate": 0.9335375191424196,
+      "n_answered": 217,
+      "n_unparsed": 0,
+      "answer_coverage": 0.0664624808575804,
+      "answered_accuracy": 0.9400921658986175,
+      "abstention_reasons": {
+        "unknown": 3048
+      },
       "ablation": "ours_no_m1",
       "dataset": "mmlu_med",
       "k": 10,
@@ -707,7 +986,6 @@
       "n_valid_attempts": 3265,
       "n_failed_attempts": 2,
       "n_missing_attempts": 0,
-      "n_abstentions": 3048,
       "complete": false,
       "accuracy": {
         "mean": 0.06244260789715335,
@@ -717,6 +995,15 @@
       }
     },
     "ours_no_m1|mmlu_med|k20": {
+      "n_abstentions": 2977,
+      "abstention_rate": 0.9120710784313726,
+      "n_answered": 287,
+      "n_unparsed": 0,
+      "answer_coverage": 0.08792892156862746,
+      "answered_accuracy": 0.9581881533101045,
+      "abstention_reasons": {
+        "unknown": 2977
+      },
       "ablation": "ours_no_m1",
       "dataset": "mmlu_med",
       "k": 20,
@@ -724,7 +1011,6 @@
       "n_valid_attempts": 3264,
       "n_failed_attempts": 3,
       "n_missing_attempts": 0,
-      "n_abstentions": 2977,
       "complete": false,
       "accuracy": {
         "mean": 0.08425245098039215,
@@ -734,6 +1020,15 @@
       }
     },
     "ours_no_m1|multihop_custom|k5": {
+      "n_abstentions": 1,
+      "abstention_rate": 0.03333333333333333,
+      "n_answered": 29,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9666666666666667,
+      "answered_accuracy": 1.0,
+      "abstention_reasons": {
+        "unknown": 1
+      },
       "ablation": "ours_no_m1",
       "dataset": "multihop_custom",
       "k": 5,
@@ -741,7 +1036,6 @@
       "n_valid_attempts": 30,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1,
       "complete": true,
       "accuracy": {
         "mean": 0.9666666666666666,
@@ -763,6 +1057,15 @@
       }
     },
     "ours_no_m1|multihop_custom|k10": {
+      "n_abstentions": 1,
+      "abstention_rate": 0.03333333333333333,
+      "n_answered": 29,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9666666666666667,
+      "answered_accuracy": 1.0,
+      "abstention_reasons": {
+        "unknown": 1
+      },
       "ablation": "ours_no_m1",
       "dataset": "multihop_custom",
       "k": 10,
@@ -770,7 +1073,6 @@
       "n_valid_attempts": 30,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1,
       "complete": true,
       "accuracy": {
         "mean": 0.9666666666666666,
@@ -792,6 +1094,15 @@
       }
     },
     "ours_no_m1|multihop_custom|k20": {
+      "n_abstentions": 1,
+      "abstention_rate": 0.03333333333333333,
+      "n_answered": 29,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9666666666666667,
+      "answered_accuracy": 1.0,
+      "abstention_reasons": {
+        "unknown": 1
+      },
       "ablation": "ours_no_m1",
       "dataset": "multihop_custom",
       "k": 20,
@@ -799,7 +1110,6 @@
       "n_valid_attempts": 30,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1,
       "complete": true,
       "accuracy": {
         "mean": 0.9666666666666666,
@@ -821,6 +1131,15 @@
       }
     },
     "ours_no_m1|pubmedqa|k5": {
+      "n_abstentions": 140,
+      "abstention_rate": 0.09333333333333334,
+      "n_answered": 1360,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9066666666666666,
+      "answered_accuracy": 0.7654411764705882,
+      "abstention_reasons": {
+        "unknown": 140
+      },
       "ablation": "ours_no_m1",
       "dataset": "pubmedqa",
       "k": 5,
@@ -828,7 +1147,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 140,
       "complete": true,
       "accuracy": {
         "mean": 0.694,
@@ -838,6 +1156,15 @@
       }
     },
     "ours_no_m1|pubmedqa|k10": {
+      "n_abstentions": 75,
+      "abstention_rate": 0.05,
+      "n_answered": 1425,
+      "n_unparsed": 0,
+      "answer_coverage": 0.95,
+      "answered_accuracy": 0.7747368421052632,
+      "abstention_reasons": {
+        "unknown": 75
+      },
       "ablation": "ours_no_m1",
       "dataset": "pubmedqa",
       "k": 10,
@@ -845,7 +1172,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 75,
       "complete": true,
       "accuracy": {
         "mean": 0.736,
@@ -855,6 +1181,15 @@
       }
     },
     "ours_no_m1|pubmedqa|k20": {
+      "n_abstentions": 80,
+      "abstention_rate": 0.05333333333333334,
+      "n_answered": 1420,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9466666666666667,
+      "answered_accuracy": 0.778169014084507,
+      "abstention_reasons": {
+        "unknown": 80
+      },
       "ablation": "ours_no_m1",
       "dataset": "pubmedqa",
       "k": 20,
@@ -862,7 +1197,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 80,
       "complete": true,
       "accuracy": {
         "mean": 0.7366666666666666,
@@ -872,6 +1206,15 @@
       }
     },
     "ours_no_m2|bioasq|k5": {
+      "n_abstentions": 1689,
+      "abstention_rate": 0.9110032362459547,
+      "n_answered": 165,
+      "n_unparsed": 0,
+      "answer_coverage": 0.0889967637540453,
+      "answered_accuracy": 0.9636363636363636,
+      "abstention_reasons": {
+        "unknown": 1689
+      },
       "ablation": "ours_no_m2",
       "dataset": "bioasq",
       "k": 5,
@@ -879,7 +1222,6 @@
       "n_valid_attempts": 1854,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1689,
       "complete": true,
       "accuracy": {
         "mean": 0.08576051779935275,
@@ -889,6 +1231,15 @@
       }
     },
     "ours_no_m2|bioasq|k10": {
+      "n_abstentions": 1675,
+      "abstention_rate": 0.9034519956850054,
+      "n_answered": 179,
+      "n_unparsed": 0,
+      "answer_coverage": 0.0965480043149946,
+      "answered_accuracy": 0.9664804469273743,
+      "abstention_reasons": {
+        "unknown": 1675
+      },
       "ablation": "ours_no_m2",
       "dataset": "bioasq",
       "k": 10,
@@ -896,7 +1247,6 @@
       "n_valid_attempts": 1854,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1675,
       "complete": true,
       "accuracy": {
         "mean": 0.09331175836030206,
@@ -906,6 +1256,15 @@
       }
     },
     "ours_no_m2|bioasq|k20": {
+      "n_abstentions": 1648,
+      "abstention_rate": 0.8888888888888888,
+      "n_answered": 206,
+      "n_unparsed": 0,
+      "answer_coverage": 0.1111111111111111,
+      "answered_accuracy": 0.970873786407767,
+      "abstention_reasons": {
+        "unknown": 1648
+      },
       "ablation": "ours_no_m2",
       "dataset": "bioasq",
       "k": 20,
@@ -913,7 +1272,6 @@
       "n_valid_attempts": 1854,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1648,
       "complete": true,
       "accuracy": {
         "mean": 0.10787486515641855,
@@ -923,6 +1281,15 @@
       }
     },
     "ours_no_m2|medhopqa|k5": {
+      "n_abstentions": 1021,
+      "abstention_rate": 0.9951267056530214,
+      "n_answered": 5,
+      "n_unparsed": 0,
+      "answer_coverage": 0.004873294346978557,
+      "answered_accuracy": 0.2,
+      "abstention_reasons": {
+        "unknown": 1021
+      },
       "ablation": "ours_no_m2",
       "dataset": "medhopqa",
       "k": 5,
@@ -930,7 +1297,6 @@
       "n_valid_attempts": 1026,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1021,
       "complete": true,
       "accuracy": {
         "mean": 0.0009746588693957114,
@@ -952,6 +1318,15 @@
       }
     },
     "ours_no_m2|medhopqa|k10": {
+      "n_abstentions": 1021,
+      "abstention_rate": 0.9951267056530214,
+      "n_answered": 5,
+      "n_unparsed": 0,
+      "answer_coverage": 0.004873294346978557,
+      "answered_accuracy": 0.2,
+      "abstention_reasons": {
+        "unknown": 1021
+      },
       "ablation": "ours_no_m2",
       "dataset": "medhopqa",
       "k": 10,
@@ -959,7 +1334,6 @@
       "n_valid_attempts": 1026,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1021,
       "complete": true,
       "accuracy": {
         "mean": 0.0009746588693957114,
@@ -981,6 +1355,15 @@
       }
     },
     "ours_no_m2|medhopqa|k20": {
+      "n_abstentions": 1015,
+      "abstention_rate": 0.9892787524366472,
+      "n_answered": 11,
+      "n_unparsed": 0,
+      "answer_coverage": 0.010721247563352826,
+      "answered_accuracy": 0.36363636363636365,
+      "abstention_reasons": {
+        "unknown": 1015
+      },
       "ablation": "ours_no_m2",
       "dataset": "medhopqa",
       "k": 20,
@@ -988,7 +1371,6 @@
       "n_valid_attempts": 1026,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1015,
       "complete": true,
       "accuracy": {
         "mean": 0.003898635477582846,
@@ -1010,6 +1392,15 @@
       }
     },
     "ours_no_m2|medmcqa|k5": {
+      "n_abstentions": 1464,
+      "abstention_rate": 0.976,
+      "n_answered": 36,
+      "n_unparsed": 0,
+      "answer_coverage": 0.024,
+      "answered_accuracy": 0.8333333333333334,
+      "abstention_reasons": {
+        "unknown": 1464
+      },
       "ablation": "ours_no_m2",
       "dataset": "medmcqa",
       "k": 5,
@@ -1017,7 +1408,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1464,
       "complete": true,
       "accuracy": {
         "mean": 0.02,
@@ -1027,6 +1417,15 @@
       }
     },
     "ours_no_m2|medmcqa|k10": {
+      "n_abstentions": 1448,
+      "abstention_rate": 0.9653333333333334,
+      "n_answered": 52,
+      "n_unparsed": 0,
+      "answer_coverage": 0.034666666666666665,
+      "answered_accuracy": 0.8461538461538461,
+      "abstention_reasons": {
+        "unknown": 1448
+      },
       "ablation": "ours_no_m2",
       "dataset": "medmcqa",
       "k": 10,
@@ -1034,7 +1433,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1448,
       "complete": true,
       "accuracy": {
         "mean": 0.029333333333333333,
@@ -1044,6 +1442,15 @@
       }
     },
     "ours_no_m2|medmcqa|k20": {
+      "n_abstentions": 1443,
+      "abstention_rate": 0.962,
+      "n_answered": 57,
+      "n_unparsed": 0,
+      "answer_coverage": 0.038,
+      "answered_accuracy": 0.8070175438596491,
+      "abstention_reasons": {
+        "unknown": 1443
+      },
       "ablation": "ours_no_m2",
       "dataset": "medmcqa",
       "k": 20,
@@ -1051,7 +1458,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1443,
       "complete": true,
       "accuracy": {
         "mean": 0.030666666666666665,
@@ -1061,6 +1467,15 @@
       }
     },
     "ours_no_m2|medqa|k5": {
+      "n_abstentions": 1460,
+      "abstention_rate": 0.9733333333333334,
+      "n_answered": 40,
+      "n_unparsed": 0,
+      "answer_coverage": 0.02666666666666667,
+      "answered_accuracy": 0.925,
+      "abstention_reasons": {
+        "unknown": 1460
+      },
       "ablation": "ours_no_m2",
       "dataset": "medqa",
       "k": 5,
@@ -1068,7 +1483,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1460,
       "complete": true,
       "accuracy": {
         "mean": 0.024666666666666663,
@@ -1078,6 +1492,15 @@
       }
     },
     "ours_no_m2|medqa|k10": {
+      "n_abstentions": 1451,
+      "abstention_rate": 0.9673333333333334,
+      "n_answered": 49,
+      "n_unparsed": 0,
+      "answer_coverage": 0.03266666666666666,
+      "answered_accuracy": 0.9591836734693877,
+      "abstention_reasons": {
+        "unknown": 1451
+      },
       "ablation": "ours_no_m2",
       "dataset": "medqa",
       "k": 10,
@@ -1085,7 +1508,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1451,
       "complete": true,
       "accuracy": {
         "mean": 0.03133333333333333,
@@ -1095,6 +1517,15 @@
       }
     },
     "ours_no_m2|medqa|k20": {
+      "n_abstentions": 1429,
+      "abstention_rate": 0.9526666666666667,
+      "n_answered": 71,
+      "n_unparsed": 0,
+      "answer_coverage": 0.04733333333333333,
+      "answered_accuracy": 0.9577464788732394,
+      "abstention_reasons": {
+        "unknown": 1429
+      },
       "ablation": "ours_no_m2",
       "dataset": "medqa",
       "k": 20,
@@ -1102,7 +1533,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1429,
       "complete": true,
       "accuracy": {
         "mean": 0.04533333333333333,
@@ -1112,6 +1542,15 @@
       }
     },
     "ours_no_m2|mmlu_med|k5": {
+      "n_abstentions": 3052,
+      "abstention_rate": 0.9341903887358433,
+      "n_answered": 215,
+      "n_unparsed": 0,
+      "answer_coverage": 0.06580961126415671,
+      "answered_accuracy": 0.9534883720930233,
+      "abstention_reasons": {
+        "unknown": 3052
+      },
       "ablation": "ours_no_m2",
       "dataset": "mmlu_med",
       "k": 5,
@@ -1119,7 +1558,6 @@
       "n_valid_attempts": 3267,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 3052,
       "complete": true,
       "accuracy": {
         "mean": 0.06274869911233547,
@@ -1129,6 +1567,15 @@
       }
     },
     "ours_no_m2|mmlu_med|k10": {
+      "n_abstentions": 3015,
+      "abstention_rate": 0.9228650137741047,
+      "n_answered": 252,
+      "n_unparsed": 0,
+      "answer_coverage": 0.07713498622589532,
+      "answered_accuracy": 0.9603174603174603,
+      "abstention_reasons": {
+        "unknown": 3015
+      },
       "ablation": "ours_no_m2",
       "dataset": "mmlu_med",
       "k": 10,
@@ -1136,7 +1583,6 @@
       "n_valid_attempts": 3267,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 3015,
       "complete": true,
       "accuracy": {
         "mean": 0.07407407407407407,
@@ -1146,6 +1592,15 @@
       }
     },
     "ours_no_m2|mmlu_med|k20": {
+      "n_abstentions": 2967,
+      "abstention_rate": 0.9081726354453628,
+      "n_answered": 300,
+      "n_unparsed": 0,
+      "answer_coverage": 0.09182736455463728,
+      "answered_accuracy": 0.97,
+      "abstention_reasons": {
+        "unknown": 2967
+      },
       "ablation": "ours_no_m2",
       "dataset": "mmlu_med",
       "k": 20,
@@ -1153,7 +1608,6 @@
       "n_valid_attempts": 3267,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 2967,
       "complete": true,
       "accuracy": {
         "mean": 0.08907254361799816,
@@ -1163,6 +1617,15 @@
       }
     },
     "ours_no_m2|multihop_custom|k5": {
+      "n_abstentions": 1,
+      "abstention_rate": 0.03333333333333333,
+      "n_answered": 29,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9666666666666667,
+      "answered_accuracy": 1.0,
+      "abstention_reasons": {
+        "unknown": 1
+      },
       "ablation": "ours_no_m2",
       "dataset": "multihop_custom",
       "k": 5,
@@ -1170,7 +1633,6 @@
       "n_valid_attempts": 30,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1,
       "complete": true,
       "accuracy": {
         "mean": 0.9666666666666666,
@@ -1192,6 +1654,15 @@
       }
     },
     "ours_no_m2|multihop_custom|k10": {
+      "n_abstentions": 1,
+      "abstention_rate": 0.03333333333333333,
+      "n_answered": 29,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9666666666666667,
+      "answered_accuracy": 1.0,
+      "abstention_reasons": {
+        "unknown": 1
+      },
       "ablation": "ours_no_m2",
       "dataset": "multihop_custom",
       "k": 10,
@@ -1199,7 +1670,6 @@
       "n_valid_attempts": 30,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1,
       "complete": true,
       "accuracy": {
         "mean": 0.9666666666666666,
@@ -1221,6 +1691,15 @@
       }
     },
     "ours_no_m2|multihop_custom|k20": {
+      "n_abstentions": 2,
+      "abstention_rate": 0.06666666666666667,
+      "n_answered": 28,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9333333333333333,
+      "answered_accuracy": 1.0,
+      "abstention_reasons": {
+        "unknown": 2
+      },
       "ablation": "ours_no_m2",
       "dataset": "multihop_custom",
       "k": 20,
@@ -1228,7 +1707,6 @@
       "n_valid_attempts": 30,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 2,
       "complete": true,
       "accuracy": {
         "mean": 0.9333333333333332,
@@ -1250,6 +1728,15 @@
       }
     },
     "ours_no_m2|pubmedqa|k5": {
+      "n_abstentions": 89,
+      "abstention_rate": 0.059333333333333335,
+      "n_answered": 1411,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9406666666666667,
+      "answered_accuracy": 0.7810063784549964,
+      "abstention_reasons": {
+        "unknown": 89
+      },
       "ablation": "ours_no_m2",
       "dataset": "pubmedqa",
       "k": 5,
@@ -1257,7 +1744,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 89,
       "complete": true,
       "accuracy": {
         "mean": 0.7346666666666667,
@@ -1267,6 +1753,15 @@
       }
     },
     "ours_no_m2|pubmedqa|k10": {
+      "n_abstentions": 58,
+      "abstention_rate": 0.03866666666666667,
+      "n_answered": 1442,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9613333333333334,
+      "answered_accuracy": 0.7891816920943134,
+      "abstention_reasons": {
+        "unknown": 58
+      },
       "ablation": "ours_no_m2",
       "dataset": "pubmedqa",
       "k": 10,
@@ -1274,7 +1769,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 58,
       "complete": true,
       "accuracy": {
         "mean": 0.7586666666666667,
@@ -1284,6 +1778,15 @@
       }
     },
     "ours_no_m2|pubmedqa|k20": {
+      "n_abstentions": 58,
+      "abstention_rate": 0.03866666666666667,
+      "n_answered": 1442,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9613333333333334,
+      "answered_accuracy": 0.7884882108183079,
+      "abstention_reasons": {
+        "unknown": 58
+      },
       "ablation": "ours_no_m2",
       "dataset": "pubmedqa",
       "k": 20,
@@ -1291,7 +1794,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 58,
       "complete": true,
       "accuracy": {
         "mean": 0.758,
@@ -1301,6 +1803,15 @@
       }
     },
     "ours_no_m3|bioasq|k5": {
+      "n_abstentions": 1685,
+      "abstention_rate": 0.9088457389428263,
+      "n_answered": 169,
+      "n_unparsed": 0,
+      "answer_coverage": 0.09115426105717368,
+      "answered_accuracy": 0.9585798816568047,
+      "abstention_reasons": {
+        "unknown": 1685
+      },
       "ablation": "ours_no_m3",
       "dataset": "bioasq",
       "k": 5,
@@ -1308,7 +1819,6 @@
       "n_valid_attempts": 1854,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1685,
       "complete": true,
       "accuracy": {
         "mean": 0.08737864077669902,
@@ -1318,6 +1828,15 @@
       }
     },
     "ours_no_m3|bioasq|k10": {
+      "n_abstentions": 1661,
+      "abstention_rate": 0.8959007551240561,
+      "n_answered": 193,
+      "n_unparsed": 0,
+      "answer_coverage": 0.10409924487594391,
+      "answered_accuracy": 0.9637305699481865,
+      "abstention_reasons": {
+        "unknown": 1661
+      },
       "ablation": "ours_no_m3",
       "dataset": "bioasq",
       "k": 10,
@@ -1325,7 +1844,6 @@
       "n_valid_attempts": 1854,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1661,
       "complete": true,
       "accuracy": {
         "mean": 0.10032362459546926,
@@ -1335,6 +1853,15 @@
       }
     },
     "ours_no_m3|bioasq|k20": {
+      "n_abstentions": 1643,
+      "abstention_rate": 0.8861920172599784,
+      "n_answered": 211,
+      "n_unparsed": 0,
+      "answer_coverage": 0.11380798274002157,
+      "answered_accuracy": 0.9620853080568721,
+      "abstention_reasons": {
+        "unknown": 1643
+      },
       "ablation": "ours_no_m3",
       "dataset": "bioasq",
       "k": 20,
@@ -1342,7 +1869,6 @@
       "n_valid_attempts": 1854,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1643,
       "complete": true,
       "accuracy": {
         "mean": 0.10949298813376482,
@@ -1352,6 +1878,15 @@
       }
     },
     "ours_no_m3|medhopqa|k5": {
+      "n_abstentions": 1020,
+      "abstention_rate": 0.9941520467836257,
+      "n_answered": 6,
+      "n_unparsed": 0,
+      "answer_coverage": 0.005847953216374269,
+      "answered_accuracy": 0.5,
+      "abstention_reasons": {
+        "unknown": 1020
+      },
       "ablation": "ours_no_m3",
       "dataset": "medhopqa",
       "k": 5,
@@ -1359,7 +1894,6 @@
       "n_valid_attempts": 1026,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1020,
       "complete": true,
       "accuracy": {
         "mean": 0.0029239766081871343,
@@ -1381,6 +1915,15 @@
       }
     },
     "ours_no_m3|medhopqa|k10": {
+      "n_abstentions": 1018,
+      "abstention_rate": 0.9922027290448343,
+      "n_answered": 8,
+      "n_unparsed": 0,
+      "answer_coverage": 0.007797270955165692,
+      "answered_accuracy": 0.375,
+      "abstention_reasons": {
+        "unknown": 1018
+      },
       "ablation": "ours_no_m3",
       "dataset": "medhopqa",
       "k": 10,
@@ -1388,7 +1931,6 @@
       "n_valid_attempts": 1026,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1018,
       "complete": true,
       "accuracy": {
         "mean": 0.0029239766081871343,
@@ -1410,6 +1952,15 @@
       }
     },
     "ours_no_m3|medhopqa|k20": {
+      "n_abstentions": 1017,
+      "abstention_rate": 0.9912280701754386,
+      "n_answered": 9,
+      "n_unparsed": 0,
+      "answer_coverage": 0.008771929824561403,
+      "answered_accuracy": 0.3333333333333333,
+      "abstention_reasons": {
+        "unknown": 1017
+      },
       "ablation": "ours_no_m3",
       "dataset": "medhopqa",
       "k": 20,
@@ -1417,7 +1968,6 @@
       "n_valid_attempts": 1026,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1017,
       "complete": true,
       "accuracy": {
         "mean": 0.0029239766081871343,
@@ -1439,6 +1989,15 @@
       }
     },
     "ours_no_m3|medmcqa|k5": {
+      "n_abstentions": 1458,
+      "abstention_rate": 0.972,
+      "n_answered": 42,
+      "n_unparsed": 0,
+      "answer_coverage": 0.028,
+      "answered_accuracy": 0.7619047619047619,
+      "abstention_reasons": {
+        "unknown": 1458
+      },
       "ablation": "ours_no_m3",
       "dataset": "medmcqa",
       "k": 5,
@@ -1446,7 +2005,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1458,
       "complete": true,
       "accuracy": {
         "mean": 0.021333333333333333,
@@ -1456,6 +2014,15 @@
       }
     },
     "ours_no_m3|medmcqa|k10": {
+      "n_abstentions": 1452,
+      "abstention_rate": 0.968,
+      "n_answered": 48,
+      "n_unparsed": 0,
+      "answer_coverage": 0.032,
+      "answered_accuracy": 0.8541666666666666,
+      "abstention_reasons": {
+        "unknown": 1452
+      },
       "ablation": "ours_no_m3",
       "dataset": "medmcqa",
       "k": 10,
@@ -1463,7 +2030,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1452,
       "complete": true,
       "accuracy": {
         "mean": 0.027333333333333328,
@@ -1473,6 +2039,15 @@
       }
     },
     "ours_no_m3|medmcqa|k20": {
+      "n_abstentions": 1438,
+      "abstention_rate": 0.9586666666666667,
+      "n_answered": 62,
+      "n_unparsed": 0,
+      "answer_coverage": 0.04133333333333333,
+      "answered_accuracy": 0.8064516129032258,
+      "abstention_reasons": {
+        "unknown": 1438
+      },
       "ablation": "ours_no_m3",
       "dataset": "medmcqa",
       "k": 20,
@@ -1480,7 +2055,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1438,
       "complete": true,
       "accuracy": {
         "mean": 0.033333333333333326,
@@ -1490,6 +2064,15 @@
       }
     },
     "ours_no_m3|medqa|k5": {
+      "n_abstentions": 1462,
+      "abstention_rate": 0.9746666666666667,
+      "n_answered": 38,
+      "n_unparsed": 0,
+      "answer_coverage": 0.025333333333333333,
+      "answered_accuracy": 0.9210526315789473,
+      "abstention_reasons": {
+        "unknown": 1462
+      },
       "ablation": "ours_no_m3",
       "dataset": "medqa",
       "k": 5,
@@ -1497,7 +2080,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1462,
       "complete": true,
       "accuracy": {
         "mean": 0.023333333333333327,
@@ -1507,6 +2089,15 @@
       }
     },
     "ours_no_m3|medqa|k10": {
+      "n_abstentions": 1448,
+      "abstention_rate": 0.9653333333333334,
+      "n_answered": 52,
+      "n_unparsed": 0,
+      "answer_coverage": 0.034666666666666665,
+      "answered_accuracy": 0.9423076923076923,
+      "abstention_reasons": {
+        "unknown": 1448
+      },
       "ablation": "ours_no_m3",
       "dataset": "medqa",
       "k": 10,
@@ -1514,7 +2105,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1448,
       "complete": true,
       "accuracy": {
         "mean": 0.03266666666666666,
@@ -1524,6 +2114,15 @@
       }
     },
     "ours_no_m3|medqa|k20": {
+      "n_abstentions": 1438,
+      "abstention_rate": 0.9586666666666667,
+      "n_answered": 62,
+      "n_unparsed": 0,
+      "answer_coverage": 0.04133333333333333,
+      "answered_accuracy": 0.967741935483871,
+      "abstention_reasons": {
+        "unknown": 1438
+      },
       "ablation": "ours_no_m3",
       "dataset": "medqa",
       "k": 20,
@@ -1531,7 +2130,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1438,
       "complete": true,
       "accuracy": {
         "mean": 0.04,
@@ -1541,6 +2139,15 @@
       }
     },
     "ours_no_m3|mmlu_med|k5": {
+      "n_abstentions": 3043,
+      "abstention_rate": 0.9314355677992041,
+      "n_answered": 224,
+      "n_unparsed": 0,
+      "answer_coverage": 0.06856443220079583,
+      "answered_accuracy": 0.9642857142857143,
+      "abstention_reasons": {
+        "unknown": 3043
+      },
       "ablation": "ours_no_m3",
       "dataset": "mmlu_med",
       "k": 5,
@@ -1548,7 +2155,6 @@
       "n_valid_attempts": 3267,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 3043,
       "complete": true,
       "accuracy": {
         "mean": 0.06611570247933884,
@@ -1558,6 +2164,15 @@
       }
     },
     "ours_no_m3|mmlu_med|k10": {
+      "n_abstentions": 3012,
+      "abstention_rate": 0.9219467401285583,
+      "n_answered": 255,
+      "n_unparsed": 0,
+      "answer_coverage": 0.0780532598714417,
+      "answered_accuracy": 0.9725490196078431,
+      "abstention_reasons": {
+        "unknown": 3012
+      },
       "ablation": "ours_no_m3",
       "dataset": "mmlu_med",
       "k": 10,
@@ -1565,7 +2180,6 @@
       "n_valid_attempts": 3267,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 3012,
       "complete": true,
       "accuracy": {
         "mean": 0.07591062136516681,
@@ -1575,6 +2189,15 @@
       }
     },
     "ours_no_m3|mmlu_med|k20": {
+      "n_abstentions": 2960,
+      "abstention_rate": 0.9060299969390878,
+      "n_answered": 307,
+      "n_unparsed": 0,
+      "answer_coverage": 0.09397000306091215,
+      "answered_accuracy": 0.9446254071661238,
+      "abstention_reasons": {
+        "unknown": 2960
+      },
       "ablation": "ours_no_m3",
       "dataset": "mmlu_med",
       "k": 20,
@@ -1582,7 +2205,6 @@
       "n_valid_attempts": 3267,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 2960,
       "complete": true,
       "accuracy": {
         "mean": 0.08876645240281603,
@@ -1592,6 +2214,13 @@
       }
     },
     "ours_no_m3|multihop_custom|k5": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 30,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 1.0,
+      "abstention_reasons": {},
       "ablation": "ours_no_m3",
       "dataset": "multihop_custom",
       "k": 5,
@@ -1599,7 +2228,6 @@
       "n_valid_attempts": 30,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 1.0,
@@ -1621,6 +2249,15 @@
       }
     },
     "ours_no_m3|multihop_custom|k10": {
+      "n_abstentions": 2,
+      "abstention_rate": 0.06666666666666667,
+      "n_answered": 28,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9333333333333333,
+      "answered_accuracy": 1.0,
+      "abstention_reasons": {
+        "unknown": 2
+      },
       "ablation": "ours_no_m3",
       "dataset": "multihop_custom",
       "k": 10,
@@ -1628,7 +2265,6 @@
       "n_valid_attempts": 30,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 2,
       "complete": true,
       "accuracy": {
         "mean": 0.9333333333333332,
@@ -1650,6 +2286,15 @@
       }
     },
     "ours_no_m3|multihop_custom|k20": {
+      "n_abstentions": 1,
+      "abstention_rate": 0.03333333333333333,
+      "n_answered": 29,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9666666666666667,
+      "answered_accuracy": 1.0,
+      "abstention_reasons": {
+        "unknown": 1
+      },
       "ablation": "ours_no_m3",
       "dataset": "multihop_custom",
       "k": 20,
@@ -1657,7 +2302,6 @@
       "n_valid_attempts": 30,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 1,
       "complete": true,
       "accuracy": {
         "mean": 0.9666666666666666,
@@ -1679,6 +2323,15 @@
       }
     },
     "ours_no_m3|pubmedqa|k5": {
+      "n_abstentions": 76,
+      "abstention_rate": 0.050666666666666665,
+      "n_answered": 1424,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9493333333333334,
+      "answered_accuracy": 0.7907303370786517,
+      "abstention_reasons": {
+        "unknown": 76
+      },
       "ablation": "ours_no_m3",
       "dataset": "pubmedqa",
       "k": 5,
@@ -1686,7 +2339,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 76,
       "complete": true,
       "accuracy": {
         "mean": 0.7506666666666667,
@@ -1696,6 +2348,15 @@
       }
     },
     "ours_no_m3|pubmedqa|k10": {
+      "n_abstentions": 60,
+      "abstention_rate": 0.04,
+      "n_answered": 1440,
+      "n_unparsed": 0,
+      "answer_coverage": 0.96,
+      "answered_accuracy": 0.7930555555555555,
+      "abstention_reasons": {
+        "unknown": 60
+      },
       "ablation": "ours_no_m3",
       "dataset": "pubmedqa",
       "k": 10,
@@ -1703,7 +2364,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 60,
       "complete": true,
       "accuracy": {
         "mean": 0.7613333333333333,
@@ -1713,6 +2373,15 @@
       }
     },
     "ours_no_m3|pubmedqa|k20": {
+      "n_abstentions": 53,
+      "abstention_rate": 0.035333333333333335,
+      "n_answered": 1447,
+      "n_unparsed": 0,
+      "answer_coverage": 0.9646666666666667,
+      "answered_accuracy": 0.7954388389771941,
+      "abstention_reasons": {
+        "unknown": 53
+      },
       "ablation": "ours_no_m3",
       "dataset": "pubmedqa",
       "k": 20,
@@ -1720,7 +2389,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 53,
       "complete": true,
       "accuracy": {
         "mean": 0.7673333333333334,
@@ -1730,6 +2398,13 @@
       }
     },
     "ours_no_m4|bioasq|k5": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 1854,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.8522114347357066,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "bioasq",
       "k": 5,
@@ -1737,7 +2412,6 @@
       "n_valid_attempts": 1854,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.8522114347357065,
@@ -1747,6 +2421,13 @@
       }
     },
     "ours_no_m4|bioasq|k10": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 1854,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.8392664509169363,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "bioasq",
       "k": 10,
@@ -1754,7 +2435,6 @@
       "n_valid_attempts": 1854,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.8392664509169363,
@@ -1764,6 +2444,13 @@
       }
     },
     "ours_no_m4|bioasq|k20": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 1854,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.8317152103559871,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "bioasq",
       "k": 20,
@@ -1771,7 +2458,6 @@
       "n_valid_attempts": 1854,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.8317152103559871,
@@ -1781,6 +2467,13 @@
       }
     },
     "ours_no_m4|medhopqa|k5": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 1026,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.29142300194931775,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "medhopqa",
       "k": 5,
@@ -1788,7 +2481,6 @@
       "n_valid_attempts": 1026,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.2914230019493177,
@@ -1810,6 +2502,13 @@
       }
     },
     "ours_no_m4|medhopqa|k10": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 1026,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.26900584795321636,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "medhopqa",
       "k": 10,
@@ -1817,7 +2516,6 @@
       "n_valid_attempts": 1026,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.26900584795321636,
@@ -1839,6 +2537,13 @@
       }
     },
     "ours_no_m4|medhopqa|k20": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 1026,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.2777777777777778,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "medhopqa",
       "k": 20,
@@ -1846,7 +2551,6 @@
       "n_valid_attempts": 1026,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.2777777777777778,
@@ -1868,6 +2572,13 @@
       }
     },
     "ours_no_m4|medmcqa|k5": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 1500,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.8126666666666666,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "medmcqa",
       "k": 5,
@@ -1875,7 +2586,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.8126666666666668,
@@ -1885,6 +2595,13 @@
       }
     },
     "ours_no_m4|medmcqa|k10": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 1500,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.8286666666666667,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "medmcqa",
       "k": 10,
@@ -1892,7 +2609,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.8286666666666667,
@@ -1902,6 +2618,13 @@
       }
     },
     "ours_no_m4|medmcqa|k20": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 1500,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.812,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "medmcqa",
       "k": 20,
@@ -1909,7 +2632,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.812,
@@ -1919,6 +2641,13 @@
       }
     },
     "ours_no_m4|medqa|k5": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 1500,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.9513333333333334,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "medqa",
       "k": 5,
@@ -1926,7 +2655,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.9513333333333334,
@@ -1936,6 +2664,13 @@
       }
     },
     "ours_no_m4|medqa|k10": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 1500,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.9553333333333334,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "medqa",
       "k": 10,
@@ -1943,7 +2678,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.9553333333333334,
@@ -1953,6 +2687,13 @@
       }
     },
     "ours_no_m4|medqa|k20": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 1500,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.9533333333333334,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "medqa",
       "k": 20,
@@ -1960,7 +2701,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.9533333333333333,
@@ -1970,6 +2710,13 @@
       }
     },
     "ours_no_m4|mmlu_med|k5": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 3267,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.9528619528619529,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "mmlu_med",
       "k": 5,
@@ -1977,7 +2724,6 @@
       "n_valid_attempts": 3267,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.9528619528619527,
@@ -1987,6 +2733,13 @@
       }
     },
     "ours_no_m4|mmlu_med|k10": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 3267,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.9519436792164064,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "mmlu_med",
       "k": 10,
@@ -1994,7 +2747,6 @@
       "n_valid_attempts": 3267,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.9519436792164063,
@@ -2004,6 +2756,13 @@
       }
     },
     "ours_no_m4|mmlu_med|k20": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 3267,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.9528619528619529,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "mmlu_med",
       "k": 20,
@@ -2011,7 +2770,6 @@
       "n_valid_attempts": 3267,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.952861952861953,
@@ -2021,6 +2779,13 @@
       }
     },
     "ours_no_m4|multihop_custom|k5": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 30,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 1.0,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "multihop_custom",
       "k": 5,
@@ -2028,7 +2793,6 @@
       "n_valid_attempts": 30,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 1.0,
@@ -2050,6 +2814,13 @@
       }
     },
     "ours_no_m4|multihop_custom|k10": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 30,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 1.0,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "multihop_custom",
       "k": 10,
@@ -2057,7 +2828,6 @@
       "n_valid_attempts": 30,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 1.0,
@@ -2079,6 +2849,13 @@
       }
     },
     "ours_no_m4|multihop_custom|k20": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 30,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 1.0,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "multihop_custom",
       "k": 20,
@@ -2086,7 +2863,6 @@
       "n_valid_attempts": 30,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 1.0,
@@ -2108,6 +2884,13 @@
       }
     },
     "ours_no_m4|pubmedqa|k5": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 1500,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.7933333333333333,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "pubmedqa",
       "k": 5,
@@ -2115,7 +2898,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.7933333333333332,
@@ -2125,6 +2907,13 @@
       }
     },
     "ours_no_m4|pubmedqa|k10": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 1500,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.7993333333333333,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "pubmedqa",
       "k": 10,
@@ -2132,7 +2921,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.7993333333333332,
@@ -2142,6 +2930,13 @@
       }
     },
     "ours_no_m4|pubmedqa|k20": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 1500,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.8026666666666666,
+      "abstention_reasons": {},
       "ablation": "ours_no_m4",
       "dataset": "pubmedqa",
       "k": 20,
@@ -2149,7 +2944,6 @@
       "n_valid_attempts": 1500,
       "n_failed_attempts": 0,
       "n_missing_attempts": 0,
-      "n_abstentions": 0,
       "complete": true,
       "accuracy": {
         "mean": 0.8026666666666668,

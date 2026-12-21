@@ -9,7 +9,8 @@ from prenatal_rag.service import SearchResponse, VerifyRequest, VerifyResponse
 from prenatal_rag.application.answer import verification_block_reason
 
 from reme_pace_adapter.client import PaceKbClient
-from reme_pace_adapter.coverage_ack import (
+from prenatal_rag.application.coverage_ack import (
+    coverage_publication_block_reason,
     unacknowledged_coverage_gaps,
     unrouted_covered_facets,
     unrouted_facet_lines,
@@ -44,30 +45,6 @@ class PublicationDecision:
             "unrouted_covered_facets": list(self.unrouted_covered_facets),
             "verify": self.verdict.as_dict(),
         }
-
-
-def coverage_publication_block_reason(
-    answer: str, response: SearchResponse
-) -> str | None:
-    if unacknowledged_coverage_gaps(answer, response.coverage):
-        return "coverage:unacknowledged_gaps"
-    # A comparison can have both sides selected while its relation metadata is
-    # still unverified.  This is distinct from a missing side (which can be
-    # acknowledged in the answer) and must remain review-blocked.
-    if any(
-        str(reason).startswith("comparison_")
-        and str(reason) not in {"comparison_not_requested"}
-        for reason in response.coverage.incomplete_reasons
-    ):
-        return "coverage:comparison_incomplete"
-    unrouted = unrouted_covered_facets(response, answer)
-    if unrouted:
-        if unrouted[0].startswith("coverage:"):
-            return unrouted[0]
-        return "coverage:facet_not_cited"
-    if unrouted_facet_lines(response, answer):
-        return "coverage:facet_line_not_routed"
-    return None
 
 
 def verify_and_decide(

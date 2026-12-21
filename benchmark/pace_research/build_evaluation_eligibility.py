@@ -1,5 +1,11 @@
 """Build an offline eligibility manifest for fair PACE/ReMe evaluation."""
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import argparse
 import hashlib
@@ -9,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parents[2]
-DEFAULT_DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+DEFAULT_DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 DEFAULT_ANCHORS = REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/anchors.json"
 DEFAULT_SOURCE_CHECK = REPO / "benchmark/results/pace_research/data/pace-data03-20261109-v1/china-source-check.json"
 DEFAULT_OUT = REPO / "tmp/pace-evaluation-eligibility-20261115.json"

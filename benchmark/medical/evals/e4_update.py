@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import math
 import random
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, replace
 from datetime import date, timedelta
@@ -22,7 +22,7 @@ from time import perf_counter
 
 import numpy as np
 
-from benchmark.medical.data_ops.corpus import Chunk, _chunk_text
+from benchmark.medical.data_ops.corpus import Chunk, build_base_corpus, _chunk_text
 from benchmark.medical.data_ops.datasets import QARecord
 from benchmark.medical.infra import COMPLETION_MODEL, EMBEDDING_MODEL, TOP_KS, cache_get, cache_set, chat_completion
 from benchmark.medical.retrievers.base import CorpusIndex
@@ -195,7 +195,8 @@ def _conflict_detected(out: SystemOutput, old_doc: str, new_doc: str) -> float |
     return None
 
 
-def _evaluate_question(system: RAGSystem, question: dict, *, k: int, repeat: int, cache_scope: tuple) -> dict:
+def _evaluate_question(system: RAGSystem, question: dict, *, k: int, repeat: int, cache_scope: tuple,
+                       complete: Callable[[list[dict[str, str]]], str] | None = None) -> dict:
     choices = question["choices"]
     answer = next(key for key, value in choices.items() if value == question["gold_after"])
     record = QARecord(
@@ -211,7 +212,7 @@ def _evaluate_question(system: RAGSystem, question: dict, *, k: int, repeat: int
         cache_key = json.dumps((COMPLETION_MODEL, cache_scope, record.qid, k, repeat, messages), ensure_ascii=False)
         answer_text = cache_get("e4_gen", cache_key)
         if answer_text is None:
-            answer_text = chat_completion(messages, temperature=0.0)
+            answer_text = complete(messages) if complete is not None else chat_completion(messages, temperature=0.0)
             if not answer_text.strip():
                 raise RuntimeError(f"empty completion for {record.qid}")
             cache_set("e4_gen", cache_key, answer_text)
@@ -270,6 +271,8 @@ def eval_update(
     systems: Mapping[str, RAGSystem], ratios: Sequence[float] = (0.01, 0.05, 0.10), concurrency: int = 8,
     *, ks: Sequence[int] = TOP_KS, repeats: int = 3, event_types: Sequence[str] = _EVENT_TYPES,
     output_dir: Path | None = None, run: GenerationRun | None = None,
+    index_factory: Callable[[list[Chunk]], SharedAPIIndex] | None = None,
+    complete: Callable[[list[dict[str, str]]], str] | None = None,
 ) -> dict:
     """Score each system on the same type-specific snapshot and repeat schedule.
 
@@ -284,6 +287,8 @@ def eval_update(
         raise ValueError("E4 requires positive repeats, concurrency, and cutoffs")
     if not event_types or any(kind not in _EVENT_TYPES for kind in event_types):
         raise ValueError("E4 requires valid update event types")
+    if (index_factory is not None or complete is not None) and run is None:
+        raise ValueError("Custom E4 transport requires scoped generation")
 
     corpus = build_dynamic_corpus()
     questions = {q["qid"]: q for q in build_update_questions()}
@@ -317,7 +322,7 @@ def eval_update(
                         index = CorpusIndex(chunks, cache_tag=tag)
                         cache_scope = (tag, ratio)
                     else:
-                        shared = SharedAPIIndex(chunks, cache_tag="medical-e4")
+                        shared = index_factory(chunks) if index_factory is not None else SharedAPIIndex(chunks, cache_tag="medical-e4")
                         index = shared
                         cache_scope = (run.root.name, name, shared.corpus_fingerprint, ratio)
                     bound = system.with_index(index)
@@ -327,10 +332,14 @@ def eval_update(
                                   "events_applied": count, "snapshot_timestamp": snapshot}
                         items = []
                         for repeat in range(repeats):
-                            evaluate = partial(_evaluate_question, bound, k=k, repeat=repeat, cache_scope=cache_scope)
-                            # Establish the lazy index before sending the remaining questions in parallel.
-                            items.append(evaluate(selected[0]))
-                            items.extend(pool.map(evaluate, selected[1:]))
+                            evaluate = partial(_evaluate_question, bound, k=k, repeat=repeat, cache_scope=cache_scope,
+                                               complete=complete)
+                            if concurrency == 1:
+                                items.extend(map(evaluate, selected))
+                            else:
+                                # Establish the lazy index before sending the remaining questions in parallel.
+                                items.append(evaluate(selected[0]))
+                                items.extend(pool.map(evaluate, selected[1:]))
                         rows.extend({**item, **labels} for item in items)
                         cell = {**labels, "effective_ratio": count / len(events),
                                 "n_questions": len(selected), "n_repeats": repeats,

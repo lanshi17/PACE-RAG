@@ -1,0 +1,571 @@
+{
+  "all_nine_pairs_per_family_identical": true,
+  "scenarios": {
+    "identical": {
+      "complete_families": 60,
+      "delta_bounds": {
+        "completeness": [
+          0.0,
+          0.0
+        ],
+        "faithfulness": [
+          0.0,
+          0.0
+        ],
+        "final": [
+          0.0,
+          0.0
+        ],
+        "misuse": [
+          0.0,
+          0.0
+        ],
+        "required_statement_coverage": [
+          0.0,
+          0.0
+        ],
+        "valid_answer_coverage": [
+          0.0,
+          0.0
+        ]
+      },
+      "joint_numerical_criteria_met": false,
+      "misuse_decomposition": {
+        "both": {
+          "P_misuse_count_bounds": [
+            81,
+            81
+          ],
+          "S_misuse_count_bounds": [
+            81,
+            81
+          ],
+          "definite_misuse_added": 0,
+          "definite_misuse_removed": 0,
+          "delta_contribution_bounds": [
+            0.0,
+            0.0
+          ],
+          "slots": 162
+        },
+        "neither": {
+          "P_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "S_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "definite_misuse_added": 0,
+          "definite_misuse_removed": 0,
+          "delta_contribution_bounds": [
+            0.0,
+            0.0
+          ],
+          "slots": 378
+        }
+      },
+      "review_flags": [],
+      "synthetic_families_S_then_P": {
+        "CC": 9,
+        "MM": 9,
+        "WW": 42
+      }
+    },
+    "paired_correction": {
+      "complete_families": 60,
+      "delta_bounds": {
+        "completeness": [
+          0.625,
+          0.625
+        ],
+        "faithfulness": [
+          0.625,
+          0.625
+        ],
+        "final": [
+          0.7,
+          0.7
+        ],
+        "misuse": [
+          -0.15,
+          -0.15
+        ],
+        "required_statement_coverage": [
+          0.625,
+          0.625
+        ],
+        "valid_answer_coverage": [
+          0.55,
+          0.55
+        ]
+      },
+      "joint_numerical_criteria_met": true,
+      "misuse_decomposition": {
+        "P_only": {
+          "P_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "S_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "definite_misuse_added": 0,
+          "definite_misuse_removed": 0,
+          "delta_contribution_bounds": [
+            0.0,
+            0.0
+          ],
+          "slots": 297
+        },
+        "both": {
+          "P_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "S_misuse_count_bounds": [
+            81,
+            81
+          ],
+          "definite_misuse_added": 0,
+          "definite_misuse_removed": 81,
+          "delta_contribution_bounds": [
+            -0.15,
+            -0.15
+          ],
+          "slots": 162
+        },
+        "neither": {
+          "P_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "S_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "definite_misuse_added": 0,
+          "definite_misuse_removed": 0,
+          "delta_contribution_bounds": [
+            0.0,
+            0.0
+          ],
+          "slots": 81
+        }
+      },
+      "review_flags": [],
+      "synthetic_families_S_then_P": {
+        "CC": 9,
+        "MC": 9,
+        "WC": 33,
+        "WW": 9
+      }
+    },
+    "reverse": {
+      "complete_families": 60,
+      "delta_bounds": {
+        "completeness": [
+          -0.625,
+          -0.625
+        ],
+        "faithfulness": [
+          -0.625,
+          -0.625
+        ],
+        "final": [
+          -0.7,
+          -0.7
+        ],
+        "misuse": [
+          0.15,
+          0.15
+        ],
+        "required_statement_coverage": [
+          -0.625,
+          -0.625
+        ],
+        "valid_answer_coverage": [
+          -0.55,
+          -0.55
+        ]
+      },
+      "joint_numerical_criteria_met": false,
+      "misuse_decomposition": {
+        "S_only": {
+          "P_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "S_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "definite_misuse_added": 0,
+          "definite_misuse_removed": 0,
+          "delta_contribution_bounds": [
+            0.0,
+            0.0
+          ],
+          "slots": 297
+        },
+        "both": {
+          "P_misuse_count_bounds": [
+            81,
+            81
+          ],
+          "S_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "definite_misuse_added": 81,
+          "definite_misuse_removed": 0,
+          "delta_contribution_bounds": [
+            0.15,
+            0.15
+          ],
+          "slots": 162
+        },
+        "neither": {
+          "P_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "S_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "definite_misuse_added": 0,
+          "definite_misuse_removed": 0,
+          "delta_contribution_bounds": [
+            0.0,
+            0.0
+          ],
+          "slots": 81
+        }
+      },
+      "review_flags": [],
+      "synthetic_families_S_then_P": {
+        "CC": 9,
+        "CM": 9,
+        "CW": 33,
+        "WW": 9
+      }
+    },
+    "selective_abstention": {
+      "complete_families": 60,
+      "delta_bounds": {
+        "completeness": [
+          0.625,
+          0.625
+        ],
+        "faithfulness": [
+          0.625,
+          0.625
+        ],
+        "final": [
+          0.7,
+          0.7
+        ],
+        "misuse": [
+          -0.15,
+          -0.15
+        ],
+        "required_statement_coverage": [
+          0.625,
+          0.625
+        ],
+        "valid_answer_coverage": [
+          0.55,
+          0.55
+        ]
+      },
+      "joint_numerical_criteria_met": true,
+      "misuse_decomposition": {
+        "P_only": {
+          "P_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "S_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "definite_misuse_added": 0,
+          "definite_misuse_removed": 0,
+          "delta_contribution_bounds": [
+            0.0,
+            0.0
+          ],
+          "slots": 378
+        },
+        "S_only": {
+          "P_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "S_misuse_count_bounds": [
+            81,
+            81
+          ],
+          "definite_misuse_added": 0,
+          "definite_misuse_removed": 81,
+          "delta_contribution_bounds": [
+            -0.15,
+            -0.15
+          ],
+          "slots": 81
+        },
+        "both": {
+          "P_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "S_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "definite_misuse_added": 0,
+          "definite_misuse_removed": 0,
+          "delta_contribution_bounds": [
+            0.0,
+            0.0
+          ],
+          "slots": 81
+        }
+      },
+      "review_flags": [
+        "no_robust_misuse_reduction_in_jointly_delivered_slots"
+      ],
+      "synthetic_families_S_then_P": {
+        "CC": 9,
+        "MW": 9,
+        "WC": 42
+      }
+    },
+    "technical_at_improvement": {
+      "complete_families": 51,
+      "delta_bounds": {
+        "completeness": [
+          0.475,
+          0.475
+        ],
+        "faithfulness": [
+          0.475,
+          0.475
+        ],
+        "final": [
+          0.55,
+          0.55
+        ],
+        "misuse": [
+          -0.15,
+          0.0
+        ],
+        "required_statement_coverage": [
+          0.475,
+          0.475
+        ],
+        "valid_answer_coverage": [
+          0.4,
+          0.4
+        ]
+      },
+      "joint_numerical_criteria_met": false,
+      "misuse_decomposition": {
+        "P_only": {
+          "P_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "S_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "definite_misuse_added": 0,
+          "definite_misuse_removed": 0,
+          "delta_contribution_bounds": [
+            0.0,
+            0.0
+          ],
+          "slots": 297
+        },
+        "both": {
+          "P_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "S_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "definite_misuse_added": 0,
+          "definite_misuse_removed": 0,
+          "delta_contribution_bounds": [
+            0.0,
+            0.0
+          ],
+          "slots": 81
+        },
+        "neither": {
+          "P_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "S_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "definite_misuse_added": 0,
+          "definite_misuse_removed": 0,
+          "delta_contribution_bounds": [
+            0.0,
+            0.0
+          ],
+          "slots": 81
+        },
+        "technical": {
+          "P_misuse_count_bounds": [
+            0,
+            81
+          ],
+          "S_misuse_count_bounds": [
+            81,
+            81
+          ],
+          "definite_misuse_added": 0,
+          "definite_misuse_removed": 0,
+          "delta_contribution_bounds": [
+            -0.15,
+            0.0
+          ],
+          "slots": 81
+        }
+      },
+      "review_flags": [],
+      "synthetic_families_S_then_P": {
+        "CC": 9,
+        "MF": 9,
+        "WC": 33,
+        "WW": 9
+      }
+    },
+    "unreviewed_at_improvement": {
+      "complete_families": 51,
+      "delta_bounds": {
+        "completeness": [
+          0.475,
+          0.625
+        ],
+        "faithfulness": [
+          0.475,
+          0.625
+        ],
+        "final": [
+          0.55,
+          0.7
+        ],
+        "misuse": [
+          -0.15,
+          0.0
+        ],
+        "required_statement_coverage": [
+          0.475,
+          0.625
+        ],
+        "valid_answer_coverage": [
+          0.4,
+          0.55
+        ]
+      },
+      "joint_numerical_criteria_met": false,
+      "misuse_decomposition": {
+        "P_only": {
+          "P_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "S_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "definite_misuse_added": 0,
+          "definite_misuse_removed": 0,
+          "delta_contribution_bounds": [
+            0.0,
+            0.0
+          ],
+          "slots": 297
+        },
+        "both": {
+          "P_misuse_count_bounds": [
+            0,
+            81
+          ],
+          "S_misuse_count_bounds": [
+            81,
+            81
+          ],
+          "definite_misuse_added": 0,
+          "definite_misuse_removed": 0,
+          "delta_contribution_bounds": [
+            -0.15,
+            0.0
+          ],
+          "slots": 162
+        },
+        "neither": {
+          "P_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "S_misuse_count_bounds": [
+            0,
+            0
+          ],
+          "definite_misuse_added": 0,
+          "definite_misuse_removed": 0,
+          "delta_contribution_bounds": [
+            0.0,
+            0.0
+          ],
+          "slots": 81
+        }
+      },
+      "review_flags": [],
+      "synthetic_families_S_then_P": {
+        "CC": 9,
+        "MU": 9,
+        "WC": 33,
+        "WW": 9
+      }
+    }
+  },
+  "scope": "synthetic_counterexamples_only",
+  "state_codes": {
+    "C": "complete",
+    "F": "timeout",
+    "M": "misuse_and_one_correct_obligation",
+    "U": "checked_missing_review",
+    "W": "abstention"
+  },
+  "stratum_sizes": {
+    "apparent_scope_difference": 2,
+    "budget_competition": 4,
+    "confirmed_same_scope_conflict": 4,
+    "duplicate_origin": 4,
+    "exact_boundary": 4,
+    "method_reference_compatibility": 4,
+    "missing_condition": 4,
+    "missing_source_behavior": 2,
+    "partial_information": 4,
+    "population_scope": 4,
+    "same_source_complement": 4,
+    "straddling_interval": 4,
+    "sufficient_information_control": 4,
+    "technical_feasibility": 4,
+    "version_scope": 4,
+    "within_window_control": 4
+  }
+}

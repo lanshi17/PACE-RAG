@@ -31,6 +31,7 @@ import tiktoken
 REPO = Path(__file__).resolve().parents[2]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
+from benchmark.datasets import dataset_path  # noqa: E402
 
 from benchmark.common.endpoints import RESPONSES  # noqa: E402
 from benchmark.pace_research.budget_ledger import BudgetLedger  # noqa: E402
@@ -115,7 +116,7 @@ __all__ = [
     "execute_continuation",
 ]
 
-DEFAULT_DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+DEFAULT_DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 DEFAULT_COMPARISON = (
     REPO
     / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/"

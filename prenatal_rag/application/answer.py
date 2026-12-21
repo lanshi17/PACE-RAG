@@ -102,8 +102,7 @@ class AnswerWorkflow:
     """Deep application module hiding the complete answer lifecycle.
 
     The host supplies context optimization, prompt rendering, and a publication
-    check separately. Production hosts must provide the ReMe optimizer and its
-    coverage acknowledgement policy.
+    check separately. The native run_qa entry point enforces coverage and safety.
     """
 
     def __init__(

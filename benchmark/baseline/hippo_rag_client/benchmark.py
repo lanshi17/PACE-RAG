@@ -22,6 +22,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Sequence
 
+from benchmark.datasets import dataset_path  # noqa: E402
 from benchmark.baseline.hippo_rag_client import HippoRAGClient, load_corpus_chunks
 from benchmark.common import (
     aggregate_usage,
@@ -57,9 +58,7 @@ from benchmark.qa import (
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_SAVE_DIR = REPOSITORY_ROOT / "benchmark" / "data" / "hipporag"
-DEFAULT_DATASET = (
-    REPOSITORY_ROOT / "benchmark" / "qa" / "dataset" / "sample_questions.json"
-)
+DEFAULT_DATASET = dataset_path("prenatal-qa-dev50", root=REPOSITORY_ROOT)
 DEFAULT_RESULTS_DIR = REPOSITORY_ROOT / "benchmark" / "results" / "hippo_rag"
 
 METHODO = "hipporag"

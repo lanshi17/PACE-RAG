@@ -13,6 +13,12 @@
 """
 
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import argparse
 import hashlib
@@ -39,7 +45,7 @@ FROZEN_OFFLINE = Path("benchmark/results/pace_research/eval/pace-eval04-prefligh
 METADATA_DIR = Path("benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata")
 POOL_CACHE = Path("benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json")
 RETRIEVAL = Path("benchmark/results/pace_research/r0/snapshot/retrieval.jsonl")
-DATASET = Path("benchmark/qa/dataset/unified_62_seed42.json")
+DATASET = dataset_path("prenatal-qa-unified62-seed42")
 BASELINE = Path("benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/offline-plan.jsonl")
 EVIDENCE_DB = Path("benchmark/data/evidence_store/evidence.sqlite3")
 EVIDENCE_TEXTS = Path("benchmark/data/evidence_store/texts")

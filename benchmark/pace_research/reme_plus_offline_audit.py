@@ -1,5 +1,11 @@
 """Zero-request audit of ReMe+ selection on the frozen ReMe result pool."""
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import argparse
 import json
@@ -11,7 +17,7 @@ from reme_pace_adapter.facets import RemePlusConfig, fragments_from_reme_hits, s
 from prenatal_rag.evidence.selection import EvidenceRole
 
 REPO = Path(__file__).resolve().parents[2]
-DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 REME_RESULTS = REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/reme-results.json"
 ANCHORS = REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/anchors.json"
 COMPARISON = REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-expanded-fragmented-bm25-comparison-v3.json"

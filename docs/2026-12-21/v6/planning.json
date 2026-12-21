@@ -1,0 +1,83 @@
+{
+  "actual_limits": null,
+  "confirmed_N": null,
+  "example_workload_by_family_count": {
+    "120": {
+      "answer_arbitrations_max": 2160,
+      "answer_slots": 2160,
+      "generation_calls_max": 4320,
+      "initial_answer_reads_max": 4320,
+      "minimum_S_eligible_questions_if_P_perfect": 18,
+      "minimum_definite_S_errors_if_P_perfect": 54,
+      "necessary_mean_benefit_for_product_alone": 0.034686705893446766,
+      "pairs": 1080,
+      "questions": 360
+    },
+    "180": {
+      "answer_arbitrations_max": 3240,
+      "answer_slots": 3240,
+      "generation_calls_max": 6480,
+      "initial_answer_reads_max": 6480,
+      "minimum_S_eligible_questions_if_P_perfect": 27,
+      "minimum_definite_S_errors_if_P_perfect": 81,
+      "necessary_mean_benefit_for_product_alone": 0.02300579341472999,
+      "pairs": 1620,
+      "questions": 540
+    },
+    "240": {
+      "answer_arbitrations_max": 4320,
+      "answer_slots": 4320,
+      "generation_calls_max": 8640,
+      "initial_answer_reads_max": 8640,
+      "minimum_S_eligible_questions_if_P_perfect": 36,
+      "minimum_definite_S_errors_if_P_perfect": 108,
+      "necessary_mean_benefit_for_product_alone": 0.0172100690324772,
+      "pairs": 2160,
+      "questions": 720
+    },
+    "60": {
+      "answer_arbitrations_max": 1080,
+      "answer_slots": 1080,
+      "generation_calls_max": 2160,
+      "initial_answer_reads_max": 2160,
+      "minimum_S_eligible_questions_if_P_perfect": 15,
+      "minimum_definite_S_errors_if_P_perfect": 39,
+      "necessary_mean_benefit_for_product_alone": 0.07045626259605815,
+      "pairs": 540,
+      "questions": 180
+    }
+  },
+  "pilot_joint_records": null,
+  "scope": "workload_bounds_and_artificial_win_counts_only_no_power_claim",
+  "synthetic_logic_controls": {
+    "every_level_fails_one_law": {
+      "cells": 6,
+      "hidden_execution_allowed": false,
+      "proposed_N_only": null,
+      "worlds_per_cell": 23938,
+      "worst_MC_lower_by_N": {
+        "120": 0.0,
+        "180": 0.0,
+        "60": 0.0
+      }
+    },
+    "first_level_fails_one_law": {
+      "cells": 6,
+      "hidden_execution_allowed": false,
+      "proposed_N_only": 120,
+      "worlds_per_cell": 23938,
+      "worst_MC_lower_by_N": {
+        "120": 0.9900001130606462,
+        "180": 0.9900001130606462,
+        "60": 0.0
+      }
+    },
+    "one_stratum_too_small": {
+      "cells": 0,
+      "hidden_execution_allowed": false,
+      "proposed_N_only": null,
+      "worlds_per_cell": 0,
+      "worst_MC_lower_by_N": {}
+    }
+  }
+}

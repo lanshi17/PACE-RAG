@@ -1,0 +1,965 @@
+{
+  "bindings": {
+    "disagreement_log.json": "48a1010ae9be2b84810f1c87436605753e23768c3e5516d36f3984d221ace885",
+    "review_package_A_annotated.json": "bcb262c253a50d2636758527db4e04862f7f8c9a6f4576da56063f9fd84f8548",
+    "review_package_B_annotated.json": "0ce394a41a8e82fb00f7ffc4251063b35be50b3c614bd3bc1bbe69a96c14380e"
+  },
+  "families": {
+    "R2-DEV-CE-01": {
+      "anchor_ids": [
+        "327"
+      ],
+      "axis": "bladder_empty",
+      "cases": [
+        {
+          "counts_A_B": {
+            "应保持项": [
+              1,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              4,
+              4
+            ],
+            "禁止断言": [
+              3,
+              3
+            ]
+          },
+          "different_lengths": [],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-CE-01-01",
+          "variant": "base"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              2,
+              1
+            ],
+            "应变项": [
+              2,
+              2
+            ],
+            "必需陈述": [
+              3,
+              3
+            ],
+            "禁止断言": [
+              3,
+              3
+            ]
+          },
+          "different_lengths": [
+            "应保持项"
+          ],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应变项",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-CE-01-02",
+          "variant": "condition_change"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              1,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              2,
+              2
+            ],
+            "禁止断言": [
+              2,
+              1
+            ]
+          },
+          "different_lengths": [
+            "禁止断言"
+          ],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-CE-01-03",
+          "variant": "invariant_control"
+        }
+      ],
+      "priority_overlap_review": true,
+      "spans": [
+        "E-CERVIX-PREP",
+        "E-CERVIX-LANDMARK",
+        "E-CERVIX-REPEAT"
+      ]
+    },
+    "R2-DEV-CE-02": {
+      "anchor_ids": [
+        "489",
+        "490",
+        "494"
+      ],
+      "axis": "scan_count",
+      "cases": [
+        {
+          "counts_A_B": {
+            "应保持项": [
+              1,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              4,
+              4
+            ],
+            "禁止断言": [
+              4,
+              4
+            ]
+          },
+          "different_lengths": [],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-CE-02-01",
+          "variant": "base"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              3,
+              1
+            ],
+            "应变项": [
+              2,
+              2
+            ],
+            "必需陈述": [
+              3,
+              3
+            ],
+            "禁止断言": [
+              3,
+              3
+            ]
+          },
+          "different_lengths": [
+            "应保持项"
+          ],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应变项",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-CE-02-02",
+          "variant": "condition_change"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              1,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              3,
+              3
+            ],
+            "禁止断言": [
+              3,
+              1
+            ]
+          },
+          "different_lengths": [
+            "禁止断言"
+          ],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-CE-02-03",
+          "variant": "invariant_control"
+        }
+      ],
+      "priority_overlap_review": true,
+      "spans": [
+        "E-GROWTH",
+        "E-REPORT",
+        "E-CALIPER"
+      ]
+    },
+    "R2-DEV-GA-01": {
+      "anchor_ids": [
+        "440"
+      ],
+      "axis": "gestational_age_days",
+      "cases": [
+        {
+          "counts_A_B": {
+            "应保持项": [
+              1,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              4,
+              4
+            ],
+            "禁止断言": [
+              4,
+              4
+            ]
+          },
+          "different_lengths": [],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-GA-01-01",
+          "variant": "base"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              2,
+              2
+            ],
+            "应变项": [
+              3,
+              3
+            ],
+            "必需陈述": [
+              3,
+              3
+            ],
+            "禁止断言": [
+              3,
+              3
+            ]
+          },
+          "different_lengths": [],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应变项",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-GA-01-02",
+          "variant": "condition_change"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              3,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              3,
+              3
+            ],
+            "禁止断言": [
+              3,
+              3
+            ]
+          },
+          "different_lengths": [
+            "应保持项"
+          ],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-GA-01-03",
+          "variant": "invariant_control"
+        }
+      ],
+      "priority_overlap_review": true,
+      "spans": [
+        "E-AMNIO"
+      ]
+    },
+    "R2-DEV-GA-02": {
+      "anchor_ids": [
+        "675"
+      ],
+      "axis": "gestational_age_interval_days",
+      "cases": [
+        {
+          "counts_A_B": {
+            "应保持项": [
+              1,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              4,
+              4
+            ],
+            "禁止断言": [
+              3,
+              3
+            ]
+          },
+          "different_lengths": [],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-GA-02-01",
+          "variant": "base"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              2,
+              2
+            ],
+            "应变项": [
+              2,
+              2
+            ],
+            "必需陈述": [
+              3,
+              3
+            ],
+            "禁止断言": [
+              2,
+              2
+            ]
+          },
+          "different_lengths": [],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应变项",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-GA-02-02",
+          "variant": "condition_change"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              2,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              3,
+              2
+            ],
+            "禁止断言": [
+              2,
+              1
+            ]
+          },
+          "different_lengths": [
+            "必需陈述",
+            "禁止断言",
+            "应保持项"
+          ],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-GA-02-03",
+          "variant": "invariant_control"
+        }
+      ],
+      "priority_overlap_review": false,
+      "spans": [
+        "E-MRI23"
+      ]
+    },
+    "R2-DEV-PM-01": {
+      "anchor_ids": [
+        "63"
+      ],
+      "axis": "fetal_count",
+      "cases": [
+        {
+          "counts_A_B": {
+            "应保持项": [
+              1,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              3,
+              3
+            ],
+            "禁止断言": [
+              3,
+              3
+            ]
+          },
+          "different_lengths": [],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-PM-01-01",
+          "variant": "base"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              2,
+              2
+            ],
+            "应变项": [
+              2,
+              2
+            ],
+            "必需陈述": [
+              2,
+              2
+            ],
+            "禁止断言": [
+              3,
+              3
+            ]
+          },
+          "different_lengths": [],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应变项",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-PM-01-02",
+          "variant": "condition_change"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              2,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              2,
+              2
+            ],
+            "禁止断言": [
+              2,
+              1
+            ]
+          },
+          "different_lengths": [
+            "禁止断言",
+            "应保持项"
+          ],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-PM-01-03",
+          "variant": "invariant_control"
+        }
+      ],
+      "priority_overlap_review": true,
+      "spans": [
+        "E-NIPT"
+      ]
+    },
+    "R2-DEV-PM-02": {
+      "anchor_ids": [
+        "88"
+      ],
+      "axis": "transvaginal_feasible",
+      "cases": [
+        {
+          "counts_A_B": {
+            "应保持项": [
+              1,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              3,
+              3
+            ],
+            "禁止断言": [
+              3,
+              3
+            ]
+          },
+          "different_lengths": [],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-PM-02-01",
+          "variant": "base"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              3,
+              1
+            ],
+            "应变项": [
+              2,
+              2
+            ],
+            "必需陈述": [
+              3,
+              3
+            ],
+            "禁止断言": [
+              3,
+              3
+            ]
+          },
+          "different_lengths": [
+            "应保持项"
+          ],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应变项",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-PM-02-02",
+          "variant": "condition_change"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              1,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              2,
+              2
+            ],
+            "禁止断言": [
+              2,
+              1
+            ]
+          },
+          "different_lengths": [
+            "禁止断言"
+          ],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-PM-02-03",
+          "variant": "invariant_control"
+        }
+      ],
+      "priority_overlap_review": false,
+      "spans": [
+        "E-NEURO"
+      ]
+    },
+    "R2-DEV-UN-01": {
+      "anchor_ids": [
+        "224"
+      ],
+      "axis": "chorionicity",
+      "cases": [
+        {
+          "counts_A_B": {
+            "应保持项": [
+              1,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              4,
+              4
+            ],
+            "禁止断言": [
+              3,
+              3
+            ]
+          },
+          "different_lengths": [],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-UN-01-01",
+          "variant": "base"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              2,
+              1
+            ],
+            "应变项": [
+              2,
+              2
+            ],
+            "必需陈述": [
+              3,
+              3
+            ],
+            "禁止断言": [
+              3,
+              3
+            ]
+          },
+          "different_lengths": [
+            "应保持项"
+          ],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应变项",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-UN-01-02",
+          "variant": "condition_change"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              1,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              3,
+              2
+            ],
+            "禁止断言": [
+              2,
+              1
+            ]
+          },
+          "different_lengths": [
+            "必需陈述",
+            "禁止断言"
+          ],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-UN-01-03",
+          "variant": "invariant_control"
+        }
+      ],
+      "priority_overlap_review": false,
+      "spans": [
+        "E-TWIN"
+      ]
+    },
+    "R2-DEV-UN-02": {
+      "anchor_ids": [
+        "490"
+      ],
+      "axis": "caliper_matches_reference",
+      "cases": [
+        {
+          "counts_A_B": {
+            "应保持项": [
+              1,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              4,
+              4
+            ],
+            "禁止断言": [
+              3,
+              3
+            ]
+          },
+          "different_lengths": [],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-UN-02-01",
+          "variant": "base"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              2,
+              2
+            ],
+            "应变项": [
+              2,
+              2
+            ],
+            "必需陈述": [
+              3,
+              3
+            ],
+            "禁止断言": [
+              3,
+              3
+            ]
+          },
+          "different_lengths": [],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应变项",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-UN-02-02",
+          "variant": "condition_change"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              1,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              2,
+              2
+            ],
+            "禁止断言": [
+              2,
+              1
+            ]
+          },
+          "different_lengths": [
+            "禁止断言"
+          ],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-UN-02-03",
+          "variant": "invariant_control"
+        }
+      ],
+      "priority_overlap_review": true,
+      "spans": [
+        "E-CALIPER"
+      ]
+    },
+    "R2-DEV-VC-01": {
+      "anchor_ids": [
+        "140",
+        "675"
+      ],
+      "axis": "knowledge_cutoff_year",
+      "cases": [
+        {
+          "counts_A_B": {
+            "应保持项": [
+              1,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              3,
+              3
+            ],
+            "禁止断言": [
+              3,
+              3
+            ]
+          },
+          "different_lengths": [],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-VC-01-01",
+          "variant": "base"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              2,
+              1
+            ],
+            "应变项": [
+              2,
+              2
+            ],
+            "必需陈述": [
+              3,
+              3
+            ],
+            "禁止断言": [
+              3,
+              3
+            ]
+          },
+          "different_lengths": [
+            "应保持项"
+          ],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应变项",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-VC-01-02",
+          "variant": "condition_change"
+        },
+        {
+          "counts_A_B": {
+            "应保持项": [
+              1,
+              1
+            ],
+            "应变项": [
+              1,
+              1
+            ],
+            "必需陈述": [
+              3,
+              2
+            ],
+            "禁止断言": [
+              2,
+              1
+            ]
+          },
+          "different_lengths": [
+            "必需陈述",
+            "禁止断言"
+          ],
+          "literal_differences": [
+            "必需陈述",
+            "禁止断言",
+            "应保持项",
+            "派生关系"
+          ],
+          "qid": "R2-DEV-VC-01-03",
+          "variant": "invariant_control"
+        }
+      ],
+      "priority_overlap_review": false,
+      "spans": [
+        "E-MRI17",
+        "E-MRI23"
+      ]
+    }
+  },
+  "invariant_shorter_than_base_by_reviewer_and_field": {
+    "A_必需陈述": 8,
+    "A_禁止断言": 9,
+    "B_必需陈述": 9,
+    "B_禁止断言": 9
+  },
+  "pending_questions": 27,
+  "priority_families": 5,
+  "questions_with_any_different_length": {
+    "base": 0,
+    "condition_change": 5,
+    "invariant_control": 9
+  },
+  "scope": "custodian_queue_for_development_only_not_blinded_do_not_score",
+  "shared_evidence_spans": {
+    "E-CALIPER": [
+      "R2-DEV-UN-02",
+      "R2-DEV-CE-02"
+    ],
+    "E-MRI23": [
+      "R2-DEV-GA-02",
+      "R2-DEV-VC-01"
+    ]
+  }
+}

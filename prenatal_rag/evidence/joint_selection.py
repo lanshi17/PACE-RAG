@@ -61,6 +61,9 @@ __all__ = [
     "brute_force_best",
     "count_text_tokens",
     "CONFIG_VERSION",
+    "OPTIMIZATION_BASELINE",
+    "OPTIMIZATION_FACET_BALANCED_V1",
+    "SUPPORTED_OPTIMIZATION_PROFILES",
 ]
 
 CONFIG_VERSION = "pace-joint-selection-20261029-v2"
@@ -68,6 +71,16 @@ _EVIDENCE_LEVEL_BONUS = {
     EvidenceLevel.LEVEL_1: 0.5,
     EvidenceLevel.LEVEL_2: 0.1,
 }
+
+# Context-packing profiles.  ``baseline`` keeps the historical objective and
+# is the default; ``facet_balanced_v1`` adds gold-blind query-term/facet
+# coverage, redundancy and token-cost awareness without touching applicability,
+# role, version or citation gates.
+OPTIMIZATION_BASELINE = "baseline"
+OPTIMIZATION_FACET_BALANCED_V1 = "facet_balanced_v1"
+SUPPORTED_OPTIMIZATION_PROFILES = frozenset(
+    {OPTIMIZATION_BASELINE, OPTIMIZATION_FACET_BALANCED_V1}
+)
 
 
 # ── 文本 token ──────────────────────────────────────────────────────────────
@@ -227,6 +240,14 @@ class JointSelectionConfig:
     exact_limit: int = 16
     stop_on_nonpositive: bool = True
     version: str = CONFIG_VERSION
+    # Opt-in context-packing terms.  Coverage/cost weights default to zero and
+    # relevance weight stays 1.0 so the baseline objective and every
+    # historical replay remain byte-for-byte compatible.
+    optimization_profile: str = OPTIMIZATION_BASELINE
+    coverage_weight: float = 0.0
+    facet_coverage_weight: float = 0.0
+    token_cost_weight: float = 0.0
+    relevance_weight: float = 1.0
 
     def __post_init__(self) -> None:
         if self.k <= 0:
@@ -235,6 +256,19 @@ class JointSelectionConfig:
             raise ValueError(f"token_budget 必须为正数，得到 {self.token_budget}")
         if self.exact_limit < 0:
             raise ValueError("exact_limit 不得为负")
+        if self.optimization_profile not in SUPPORTED_OPTIMIZATION_PROFILES:
+            raise ValueError(
+                "unknown optimization_profile: "
+                f"{self.optimization_profile!r}; expected one of "
+                f"{sorted(SUPPORTED_OPTIMIZATION_PROFILES)}"
+            )
+        for name in (
+            "coverage_weight", "facet_coverage_weight", "token_cost_weight",
+            "relevance_weight",
+        ):
+            value = getattr(self, name)
+            if not math.isfinite(value) or value < 0:
+                raise ValueError(f"{name} 必须为有限非负数，得到 {value!r}")
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -246,7 +280,7 @@ class JointSelectionConfig:
             "role_weight": self.role_weight,
             "primary_bonus": self.primary_bonus,
             "source_diversity_weight": self.source_diversity_weight,
-        "facet_reserve_bonus": self.facet_reserve_bonus,
+            "facet_reserve_bonus": self.facet_reserve_bonus,
             "source_penalty": self.source_penalty,
             "similarity_penalty": self.similarity_penalty,
             "comparison_bonus": self.comparison_bonus,
@@ -254,6 +288,11 @@ class JointSelectionConfig:
             "missing_comparison_penalty": self.missing_comparison_penalty,
             "exact_limit": self.exact_limit,
             "stop_on_nonpositive": self.stop_on_nonpositive,
+            "optimization_profile": self.optimization_profile,
+            "coverage_weight": self.coverage_weight,
+            "facet_coverage_weight": self.facet_coverage_weight,
+            "token_cost_weight": self.token_cost_weight,
+            "relevance_weight": self.relevance_weight,
         }
 
 
@@ -445,6 +484,33 @@ def _buckets_of(
     }
 
 
+def _weighted_coverage_value(chosen: Sequence[JointCandidate], key: str) -> float:
+    """Union of per-candidate coverage labels, counting each label once.
+
+    Metadata may encode either ``{label: weight}`` or a plain sequence of
+    labels.  Taking the maximum weight per label prevents a term/facet from
+    being rewarded repeatedly by redundant passages.
+    """
+    weights: dict[str, float] = {}
+    for candidate in chosen:
+        raw = candidate.metadata.get(key)
+        if isinstance(raw, Mapping):
+            for label, weight in raw.items():
+                try:
+                    numeric = float(weight)
+                except (TypeError, ValueError):
+                    numeric = 1.0
+                if not math.isfinite(numeric) or numeric < 0:
+                    continue
+                label_text = str(label)
+                weights[label_text] = max(weights.get(label_text, 0.0), numeric)
+        elif isinstance(raw, (tuple, list, set, frozenset)):
+            for label in raw:
+                label_text = str(label)
+                weights[label_text] = max(weights.get(label_text, 0.0), 1.0)
+    return math.fsum(weights.values())
+
+
 def objective_value(
     ids: Sequence[str],
     *,
@@ -452,13 +518,19 @@ def objective_value(
     config: JointSelectionConfig,
     similarity: Callable[[JointCandidate, JointCandidate], float] | None = None,
     comparison: ComparisonRequirement | None = None,
+    token_costs: Mapping[str, int] | None = None,
 ) -> float:
     """登记目标 ``F(S)``——贪心、轨迹、最终报告与穷举的唯一实现。
 
     ``F(S) = Σ relevance + primary_bonus·|direct| + role_weight·|covered_roles|
     + source_diversity_weight·|sources| − source_penalty·重复数
+    + coverage_weight·|new query terms| + facet_coverage_weight·|new facets|
+    − token_cost_weight·Σ(tokens/1000)
     + comparison_bonus·|covered group-sides| − similarity_penalty·相似对之和
     − missing_role_penalty·|缺角色| − missing_comparison_penalty·|缺预期比较方|``
+
+    The coverage and token-cost terms default to zero, preserving the original
+    objective for every historical caller.
     """
     chosen = [candidates[id_] for id_ in ids]
     buckets = _buckets_of(ids, candidates, config.required_roles)
@@ -468,7 +540,7 @@ def objective_value(
     for candidate in chosen:
         source_counts[candidate.source_id] = source_counts.get(candidate.source_id, 0) + 1
 
-    value = math.fsum(c.relevance for c in chosen)
+    value = config.relevance_weight * math.fsum(c.relevance for c in chosen)
     value += config.primary_bonus * len(primary)
     value += config.facet_reserve_bonus * sum(
         bool(candidate.metadata.get("facet_reserve")) for candidate in chosen
@@ -481,6 +553,20 @@ def objective_value(
         level = candidate.evidence_level
         if level is not None:
             value += _EVIDENCE_LEVEL_BONUS[level]
+    if config.coverage_weight:
+        value += config.coverage_weight * _weighted_coverage_value(
+            chosen, "coverage_terms"
+        )
+    if config.facet_coverage_weight:
+        value += config.facet_coverage_weight * _weighted_coverage_value(
+            chosen, "facet_ids"
+        )
+    if config.token_cost_weight:
+        if token_costs is None:
+            token_sum = sum(candidate_token_cost(candidate) for candidate in chosen)
+        else:
+            token_sum = sum(int(token_costs.get(candidate.id, 0)) for candidate in chosen)
+        value -= config.token_cost_weight * (token_sum / 1000.0)
 
     if config.comparison_intent and comparison is not None:
         selected_keys = {c.comparison_key for c in chosen if c.comparison_key is not None}
@@ -504,6 +590,7 @@ def _marginal(
     config: JointSelectionConfig,
     similarity: Callable[[JointCandidate, JointCandidate], float] | None,
     comparison: ComparisonRequirement | None,
+    token_costs: Mapping[str, int] | None = None,
 ) -> float:
     """``F(S∪{x}) − F(S)``：与 ``objective_value`` 同一实现，不另写近似。"""
     before_ids = [c.id for c in selected]
@@ -514,6 +601,7 @@ def _marginal(
         config=config,
         similarity=similarity,
         comparison=comparison,
+        token_costs=token_costs,
     )
     after = objective_value(
         after_ids,
@@ -521,6 +609,7 @@ def _marginal(
         config=config,
         similarity=similarity,
         comparison=comparison,
+        token_costs=token_costs,
     )
     return round(after - before, 9)
 
@@ -673,7 +762,10 @@ def select_joint(
 
     by_id = {c.id: c for c in candidates}
     buckets = {c.id: candidate_bucket(c, required_roles=required_roles) for c in candidates}
-    costs = {c.id: candidate_token_cost(c, count_tokens=count_tokens) for c in candidates}
+    costs = {
+        c.id: candidate_token_cost(c, count_tokens=count_tokens)
+        for c in candidates
+    }
     ordered = sorted(
         candidates,
         key=lambda c: (
@@ -704,6 +796,7 @@ def select_joint(
                 config=cfg,
                 similarity=similarity,
                 comparison=comparison,
+                token_costs=costs,
             )
             if gain > best_gain:
                 best = candidate
@@ -731,6 +824,7 @@ def select_joint(
                     config=cfg,
                     similarity=similarity,
                     comparison=comparison,
+                    token_costs=costs,
                 ),
                 "tokens": costs[best.id],
                 "used_tokens": used,
@@ -836,6 +930,7 @@ def select_joint(
         config=cfg,
         similarity=similarity,
         comparison=comparison,
+        token_costs=costs,
     )
     by_bucket = {
         bucket: tuple(i for i in items if i.bucket is bucket)
@@ -906,7 +1001,10 @@ def brute_force_best(
         comparison_intent=comparison_intent,
     )
     by_id = {c.id: c for c in candidates}
-    costs = [candidate_token_cost(c, count_tokens=count_tokens) for c in candidates]
+    costs = [
+        candidate_token_cost(c, count_tokens=count_tokens) for c in candidates
+    ]
+    cost_by_id = {candidate.id: cost for candidate, cost in zip(candidates, costs, strict=True)}
     n = len(candidates)
 
     def value(ids: Sequence[str]) -> float:
@@ -916,6 +1014,7 @@ def brute_force_best(
             config=cfg,
             similarity=similarity,
             comparison=comparison,
+            token_costs=cost_by_id,
         )
 
     empty_value = value(())

@@ -92,8 +92,10 @@ class JudgeConfig:
 
     def resolve_api_base(self) -> str | None:
         """解析 OpenAI-compatible base URL（不含 key）。"""
-        if self.api_base:
-            return self.api_base
+        if self.api_base is not None:
+            # An explicitly bound empty route disables ambient endpoint fallback;
+            # otherwise a later environment mutation could redirect a judge.
+            return self.api_base.strip() or None
         value = os.getenv(JUDGE_ENVIRONMENT["api_base"], "").strip()
         if value:
             return value
@@ -306,7 +308,7 @@ def claim_assessment_summary(assessments: list[dict[str, Any]]) -> dict[str, Any
 
 def _classify_exception(exc: BaseException, *, observation: dict | None = None) -> str:
     """发送状态三态：交给共享 transport 判定（识别 SDK 合成状态码）。"""
-    from benchmark.pace_research.transport import classify_send_state
+    from benchmark.evaluation.transport import classify_send_state
 
     state, _ = classify_send_state(exc, observation=observation)
     return state
@@ -314,7 +316,7 @@ def _classify_exception(exc: BaseException, *, observation: dict | None = None) 
 
 def _exception_evidence(exc: BaseException, *, observation: dict | None = None) -> dict:
     """发送状态证据：真实响应头观测优先；候选对象/合成码分列，不冒充已观察值。"""
-    from benchmark.pace_research.transport import classify_send_state
+    from benchmark.evaluation.transport import classify_send_state
 
     _, evidence = classify_send_state(exc, observation=observation)
     return evidence
@@ -528,7 +530,7 @@ def judge_answer(
         config=config,
     )
 
-    from benchmark.pace_research.transport import ObservationSink
+    from benchmark.evaluation.transport import ObservationSink
 
     sink = ObservationSink()
     handler = None
@@ -773,7 +775,7 @@ def judge_safety(
     usage: dict[str, Any] | None = None
     request_id: str | None = None
     response_model: str | None = None
-    from benchmark.pace_research.transport import ObservationSink
+    from benchmark.evaluation.transport import ObservationSink
 
     sink = ObservationSink()
     handler = None

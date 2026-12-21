@@ -12,10 +12,19 @@
 B1 四臂因子消融、联合证据选择、独立挑战集与确认性验证；当前四框架结果见
 [统一受控终局报告](benchmark/report/unified62-final-4fw-20261009.md)。
 
+产前主实验见[论文实验范围](docs/2026-12-17/pace-paper-experiment-design.md)、
+[修订方案 v5（未签署）](docs/2026-12-21/pace-confirmatory-protocol-v5.md)、
+[第八至十八轮复审](docs/2026-12-21/pace-experiment-design-review-v5.md)及[复现与审计](docs/2026-12-21/v5/README.md)。
+[修订方案 v4（待签核）](docs/2026-12-21/pace-confirmatory-protocol-v4.md)、
+[第八至十一轮复审](docs/2026-12-21/pace-experiment-design-review-v4.md)及[核查与复现](docs/2026-12-21/v4/README.md)。
+保留[方案 v3](docs/2026-12-20/pace-confirmatory-protocol-v3.md)、[第五至七轮记录](docs/2026-12-20/pace-experiment-design-review-v3.md)、
+[方案 v2](docs/2026-12-20/pace-confirmatory-protocol-v2.md)及[前四轮记录](docs/2026-12-20/pace-experiment-design-review.md)。
+P 与强简单对照 S 按家族配对。项目 59 的第三人初读已锁定，[项目 60](docs/2026-12-21/pace-confirmatory-protocol-v5.md) 负责九组仲裁。截至 2026-12-21 08:03:40 UTC，项目 60 为 9 题、0 提交、0 草稿。答案级独立双评尚未开始，确认样本量未定。
+
 R2 构建入口：[先例矩阵](docs/2026-10-13/r2-prior-art-matrix.md)、
 [挑战集与审核框架](docs/2026-10-13/r2-challenge-framework.md)、
 [结构化材料](benchmark/qa/dataset/pace_conditions_v1/README.md)。当前有 27 道公开开发草案，
-真实冲突家族缺源待补；60 个隐藏家族配额尚未出题，gold 和专家审核均未完成。
+两位专家的初评与第三人初读均已封存，27 题仍待临床仲裁。真实冲突仍缺双侧原文，60 个隐藏家族配额尚未出题。
 
 ## 框架：四层
 
@@ -32,49 +41,49 @@ R2 构建入口：[先例矩阵](docs/2026-10-13/r2-prior-art-matrix.md)、
    chunk 级条件抽取后，按题目查询条件丢弃明确 Inapplicable 的上下文（B1 显式过滤）；
    生成器使用 `[E1..En]` 编号证据与来源标识，并对版本引用做零 token 的一致性核验。
 
-默认问答入口 `run_qa` 必经真实 ReMe 的工具历史压缩步骤；PACE 是知识库服务，负责检索与证据核验。ReMe 不承担知识库、索引或真值层职责。适配层在
-[`reme_pace_adapter/`](reme_pace_adapter/)，通过 `search` / `verify` / `read`
-调用 [`prenatal_rag/service/`](prenatal_rag/service/)；PACE 核心不 import ReMe、
-不调用模型，也不读取 ReMe workspace。适配层只负责上下文窗口重排/压缩、
-生成提示与发布决策；PACE 只返回带锚点、适用性、版本和覆盖缺口的证据包。
+## 自研 QA 与类型安全决策
 
-`run_qa` 是异步接口，`run_qa_with_reme` 是同一接口的兼容名称。旧同步签名已改为显式的 `run_qa_local_experiment`；旧 `create_answer_workflow` 会报错，实验调用可使用 `create_local_experiment_workflow`。通用 `prenatal_rag.application.AnswerWorkflow` 仍是可注入任意优化器的底层组件，调用方须自行保证装配策略。发布检查要求答案逐项确认检索覆盖缺口。详见[入口审计](docs/2026-11-30/pace-mandatory-reme-entrypoint-audit.md)。
+默认问答入口为 [`prenatal_rag.application.run_qa`](prenatal_rag/application/qa.py)。
+宿主注入生成函数和针对实际答案的安全审核函数，入口同步执行检索、生成、核验与决策，不依赖 ReMe。
+只有 `CheckedAnswer` 携带通过门禁的正文。其余结果分别为 `ReviewRequired`、`Abstained`、`Failed`。
+模型无法支持整题时可逐项回答有依据的部分并明示缺口。系统至多纠正一次引用或缺口格式，每次都重新检查安全与证据。
+通过机械核验仍需独立的医学语义评估。
 
-真实 ReMe 的工具历史压缩适配器位于
-[`reme_pace_adapter/history_compaction.py`](reme_pace_adapter/history_compaction.py)：
-它保护当前 PACE 证据，验证可恢复预览并重新检查宿主预算。`run_qa_with_reme` 已将该
-适配器接入异步问答路径；调用方必须提供历史引用、恢复函数和包含完整下游输入的 token 计数器。压缩结果被采用前会实际恢复原文并逐字校验；调用方仍负责长期保存归档。生成回调不得原地修改消息，检测到修改时不会执行发布核验。
-项目的 `reme` 安装额外项声明了本地验证使用的 `reme-ai[decision]==0.4.2.3`；离线验证使用的是本机源码快照，尚未验证该版本的公开发行包或全新环境依赖解析。
+```python
+from prenatal_rag.application import CheckedAnswer, InProcessPaceKbClient, run_qa
+from prenatal_rag.service import SearchRequest
+
+kb = InProcessPaceKbClient(store, bridge=bridge, vectors=vectors,
+                           embed_query=embed_query, source_roles=source_roles)
+decision = run_qa(kb, SearchRequest(question=question),
+                  generate=generate, check_safety=check_safety)
+if isinstance(decision, CheckedAnswer):
+    answer = decision.answer
+```
+
+公开考试评测通过 [NativeQA](benchmark/medical/systems/ours.py) 使用独立决策类型。
+`CitedChoice` 记录可定位引用，`ExamChoice` 仅用于选择题计分，二者均无临床发布权限。
+见 [覆盖率、准确率与引用权衡](docs/2026-12-17/native-qa.md)。
+
+上下文装包默认使用 `optimization_profile="baseline"`，保持历史选择目标。需要启用 gold-blind 的查询词项/分面覆盖与排名权重优化时，可设置
+`SearchRequest(..., optimization_profile="facet_balanced_v1")`。
+历史对照可设置 `RemePlusConfig(..., optimization_profile="facet_balanced_v1")` 或
+`PACE_CONTEXT_OPTIMIZATION_PROFILE=facet_balanced_v1`。该开关不改变 BM25 + 向量 RRF、
+适用性/版本门控、`[E#]` 编号、claim guard 或 `verify` 发布门禁。离线 A/B 复现：
+`python benchmark/pace_research/eval_rag_qa_optimization.py`。
+
+### 历史实验兼容
+
+以下 ReMe 适配器、旧协议与对照结果仅供复现。新入口无需安装 `reme` 可选依赖，也不执行工具历史压缩。
+
 离线 benchmark 直接依赖的 `httpx`、`litellm`、`openai`、`python-dotenv` 与 `tiktoken` 已在 `benchmark` 可选依赖组中显式声明，避免依赖 GraphRAG 的传递安装；本机 `.venv` 已验证这些版本。完整 `uv lock --check --offline` 仍需要缓存中的 GraphRAG 包，当前环境缺少该缓存，未联网补齐。
 历史 preflight 输入发生源码漂移时，使用 [`benchmark/pace_research/rebind_preflight_inputs.py`](benchmark/pace_research/rebind_preflight_inputs.py) 生成新的 task/revision；工具保留 `supersedes` 与源哈希、拒绝覆盖已有输出，不改写 R3/R4 历史清单。
 生成后可用同一入口的 `--validate-source` 对新清单做只读验收：
 `python -m benchmark.pace_research.rebind_preflight_inputs <new-manifest.json> --validate-source <superseded-manifest.json>`；验证器会报告当前可见文件、不可用外部快照和 lineage 状态，不会自动切换评测入口。
-可选的 `SQLiteHistoryArchive` 提供本地内容哈希寻址存储：先以 `archive.store(text)` 保存原始工具结果，再将返回值放入 `source_refs` 并传入 `archive.recover`。恢复时会复核内容哈希。数据库位置、访问权限、隔离、备份与保留期限由宿主负责。
-
-```python
-from prenatal_rag.service import SearchRequest
-from reme_pace_adapter import InProcessPaceKbClient, run_qa
-
-client = InProcessPaceKbClient(store)
-result = await run_qa(
-    client,
-    SearchRequest(question=question, k=16, token_budget=8192),
-    history=history,
-    source_refs=recoverable_source_refs,
-    recover_source=read_original_tool_result,
-    eligible_tool_names=["read_file"],
-    decision_model=reme_decision_model,
-    token_counter=count_complete_model_input,
-    max_input_tokens=model_input_limit,
-    generate=generate_messages_async,
-)
-published = result.published
-compaction_audit = result.compaction  # ReMe 决策、预算和用量摘要
-```
 旧的 ReMe+ 原生上下文编排仍保留作兼容与实验用途，可用 `PaceKbSearchBackend` 把 PACE
 证据接入 `ReMePlusPipeline`；`finalize_with_fallback()` 可处理生成失败或截断时的
 抽取式引用降级。该旧管线的 `finalize_answer()` 只做本地引用/分面审计，不调用 PACE
-`verify`，结果会标记 `publication_ready=false`；需要发布授权时使用 `run_qa`。
+`verify`，结果会标记 `publication_ready=false`；当前使用 `prenatal_rag.application.run_qa`。
 分面缺口时还可对已命中文档执行有界 `traverse/read` 邻域补证，并对补充长片段自适应分片；
 长原生片段按句段切分，在预算内保留每个原生锚点的可回指片段，并给定向查询预留候选名额。配对评测晋升门禁位于
 [`benchmark/pace_research/reme_plus_promotion_gate.py`](benchmark/pace_research/reme_plus_promotion_gate.py)。
@@ -84,7 +93,7 @@ compaction_audit = result.compaction  # ReMe 决策、预算和用量摘要
 实现迭代与预算封存见 [`docs/2026-11-16/reme-plus-iteration.md`](docs/2026-11-16/reme-plus-iteration.md)，
 查询规划、局部主题上下文、数值阈值分片与预算装包的分片上限扫掠和通用探针记录见
 [`docs/2026-11-16/reme-plus-topic-context-iteration-20261116.md`](docs/2026-11-16/reme-plus-topic-context-iteration-20261116.md)。
-ReMe/PACE 的服务边界（ReMe 为问答框架、PACE 为知识库服务）与代码拆分方案见
+历史 ReMe/PACE 的服务边界与代码拆分方案见
 [`docs/2026-11-23/reme-pace-service-boundary.md`](docs/2026-11-23/reme-pace-service-boundary.md)；
 代码已按该边界迁移：PACE 核心位于 `prenatal_rag/` + `prenatal_rag/service/`，
 ReMe 适配层位于 `reme_pace_adapter/`，`prenatal_rag` 不再 import ReMe/benchmark/网络客户端。
@@ -115,22 +124,21 @@ flowchart LR
     VEC --> RRF
     RRF --> FILTER[条件过滤：丢弃明确不适用]
     FILTER --> PACE[PACE 证据包与引用/版本核验]
-    PACE --> REME[ReMe 必经上下文重排/压缩]
-    REME --> GEN[生成 [E1..En] 编号答案]
+    PACE --> GEN[生成 [E1..En] 编号答案]
     GEN --> VERIFY[发布前 claim/引用/安全核验]
+    VERIFY --> QA[类型安全决策]
 ```
 
 ## 实验驱动流程
 
-所有候选策略都经过同一条离线、可追溯流程。协议先锁定固定策略和评分口径，再检查题集是否是真正的独立 holdout；执行门只生成计划，不在门禁阶段调用模型或网络。候选执行后，PACE 负责固定 BM25+向量 RRF 检索和证据核验，问答路径强制经过 ReMe 上下文重排/压缩，最后才进入答案、引用和安全评测。
+所有候选策略都经过同一条离线、可追溯流程。协议先锁定固定策略和评分口径，再检查题集是否是真正的独立 holdout；执行门只生成计划，不在门禁阶段调用模型或网络。候选执行后，PACE 负责固定 BM25+向量 RRF 检索和证据核验，自研 QA 负责类型安全决策，最后才进入答案、引用和安全评测。
 
 ```mermaid
 flowchart LR
     SPEC[预注册协议] --> HOLDOUT[独立题集预检]
     HOLDOUT --> GATE[执行门]
     GATE --> RETRIEVE[PACE：BM25 + 向量 RRF(k=60)]
-    RETRIEVE --> REME2[ReMe 必经重排/压缩]
-    REME2 --> QA[答案与安全评测]
+    RETRIEVE --> QA[答案与安全评测]
     QA --> FRONTIER[前沿注册器]
     FRONTIER --> DECIDE{代理指标是否稳定}
     DECIDE -->|否| RETAIN[保留当前默认]
@@ -138,9 +146,9 @@ flowchart LR
     REVIEW --> PROMOTE[仍需通过生产门]
 ```
 
-当前门禁产物如下：
+新协议固定 `qa_framework=pace_native`、`mandatory_reme=false` 和 `production_ready=false`。下列 v1 材料保留原先的冻结约束。
 
-- [实验协议](docs/2026-12-02/pace-experiment-protocol-contract-v1.json)：固定 `RRF(k=60)`、`candidate_limit=8`、ReMe 必选和 `production_ready=false`。
+- [历史实验协议](docs/2026-12-02/pace-experiment-protocol-contract-v1.json)：固定 `RRF(k=60)`、`candidate_limit=8`、ReMe 必选和 `production_ready=false`。
 - [holdout 预检](docs/2026-12-02/pace-independent-holdout-preflight-sample-v1.json)：拒绝历史题目、题干 NFKC 复用和非独立 split；当前本地 50 题不能冒充独立集。
 - [执行门](docs/2026-12-02/pace-experiment-execution-gate-independent-semantic-holdout-v1.json)：当前只允许规划，不允许执行。
 - [当前索引只读审计](benchmark/pace_research/current_experiment_audit.py)：校验哈希链、证据来源、验证账本和生产门状态。

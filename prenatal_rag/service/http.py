@@ -16,7 +16,11 @@ from urllib.parse import parse_qs, urlparse
 
 from prenatal_rag.conditions.filter import QueryConditions
 from prenatal_rag.conditions.schema import GaWindow
-from prenatal_rag.evidence.joint_selection import ComparisonRequirement, count_text_tokens
+from prenatal_rag.evidence.joint_selection import (
+    OPTIMIZATION_BASELINE,
+    ComparisonRequirement,
+    count_text_tokens,
+)
 from prenatal_rag.evidence.metadata import MetadataIndex
 from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.evidence_store.store import EvidenceStore
@@ -85,6 +89,9 @@ def _search_request(payload: Mapping[str, Any]) -> SearchRequest:
             else None
         ),
         fragment_max_tokens=int(payload.get("fragment_max_tokens") or 600),
+        optimization_profile=str(
+            payload.get("optimization_profile") or OPTIMIZATION_BASELINE
+        ),
     )
 
 

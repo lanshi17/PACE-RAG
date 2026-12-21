@@ -19,6 +19,7 @@ from typing import Any
 REPO = Path(__file__).resolve().parents[2]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
+from benchmark.datasets import dataset_path  # noqa: E402
 
 from benchmark.config.environment import load_environment
 from benchmark.pace_research.llm_client import build_client, complete_once
@@ -29,7 +30,7 @@ from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.retrieval.bm25 import Bm25Index
 from prenatal_rag.evidence.pace_package import SYSTEM_PROMPTS
 
-DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 STORE = REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store"
 QIDS = ("PU-L4-PRE001", "PU-L3-PRE007", "PU-L3-PRE010", "PU-L4-PRE003", "PU-L4-PRE005", "PU-L3-PRE012")
 PROMPTS = ("pace-v22-verbatim-modality-boundary", "pace-v25-conflict-transparent-numeric-binding")

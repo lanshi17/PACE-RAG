@@ -20,6 +20,12 @@
 """
 
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import argparse
 import hashlib
@@ -36,7 +42,7 @@ REPO = Path(__file__).resolve().parents[2]
 EVAL04_UNITS = Path("benchmark/results/pace_research/eval/pace-eval04-20261030-v1/units.json")
 EVAL04_LEDGER = Path("benchmark/results/pace_research/eval/pace-eval04-20261030-v1/ledger.jsonl")
 EVAL04_SPEC = Path("docs/2026-10-30/pace-eval04-20261030-v1-spec.json")
-DATASET = Path("benchmark/qa/dataset/unified_62_seed42.json")
+DATASET = dataset_path("prenatal-qa-unified62-seed42")
 RETRIEVAL = Path("benchmark/results/pace_research/r0/snapshot/retrieval.jsonl")
 POOL_CACHE = Path("benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json")
 METADATA_DIR = Path("benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata")

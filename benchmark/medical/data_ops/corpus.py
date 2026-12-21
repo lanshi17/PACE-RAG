@@ -4,7 +4,8 @@ Builds a chunked passage corpus used by every retrieval baseline and by
 E4 (incremental update) / E5 (conflict). Sources:
   - MedHopQA evidence contexts (real biomedical abstracts, disease/protein/drug)
   - PubMedQA labeled abstracts (real PubMed abstracts with version metadata)
-  - StatPearls-style medical reference text derived from MIRAGE questions' domains
+  - Short medical reference entries
+  - Optional MedRAG textbooks in the explicitly expanded protocol
 
 Each chunk carries provenance: doc_id, source, text, and an optional
 version/timestamp so E4/E5 can model updates, retractions, and conflicts.
@@ -108,11 +109,7 @@ def build_base_corpus(force: bool = False) -> list[Chunk]:
             full = text + " " + label
             chunks.extend(_chunk_text(full, f"pubmedqa-{i}", "pubmedqa", 1, "2019-06-01"))
 
-    # MedQA/MedMCQA/MMLU exam questions test. This is the PRIMARY reference source
-    # for exam-style E1 questions. Loaded when the parquet download completes.
-    chunks.extend(_textbook_chunks())
-
-    # Source 4: concise fallback reference passages (kept small; supplements textbooks).
+    # The historical protocol is independent of optional downloads.
     chunks.extend(_reference_passages())
 
     # Deduplicate by chunk text head.
@@ -132,41 +129,34 @@ def build_base_corpus(force: bool = False) -> list[Chunk]:
     return deduped
 
 
-def _textbook_chunks(max_chunks: int | None = None) -> list[Chunk]:
-    """Load MedRAG medical textbook snippets as corpus chunks.
-
-    The MedRAG/textbooks corpus is the canonical MIRAGE retrieval corpus:
-    125,847 pre-chunked snippets from 18 medical textbooks. These supply the
-    broad clinical knowledge that MedQA/MedMCQA/MMLU exam questions require.
-    Snippets are already retrieval-sized, so we index them directly without
-    re-chunking. Returns [] if the parquet has not finished downloading.
-    """
-    path = DATA_ROOT / "textbooks" / "textbooks.parquet"
-    if not path.exists():
-        return []
-    try:
-        df = pd.read_parquet(path)
-    except Exception:
-        return []  # partial download; treat as unavailable
-    cols = list(df.columns)
-    # MedRAG schema: id, title, content (some versions use 'contents').
-    text_col = "content" if "content" in cols else ("contents" if "contents" in cols else cols[-1])
-    title_col = "title" if "title" in cols else None
-    if max_chunks and len(df) > max_chunks:
-        df = df.sample(n=max_chunks, random_state=0).reset_index(drop=True)
-    chunks: list[Chunk] = []
-    for i, r in df.iterrows():
-        body = str(r[text_col]).strip()
-        if len(body) < 40:
-            continue
-        title = str(r[title_col]) if title_col else f"tb{i}"
-        cid = hashlib.sha1(f"tb|{i}|{body[:40]}".encode()).hexdigest()[:16]
-        chunks.append(Chunk(
-            chunk_id=cid, doc_id=f"textbook-{i}", text=body,
-            source="textbook", version=1, timestamp="2020-01-01",
-        ))
+def _textbook_chunks(path: Path, *, expected: int = 125_847) -> list[Chunk]:
+    """Require a complete MedRAG snapshot and preserve its original passage IDs."""
+    frame = pd.read_parquet(path)
+    if len(frame) != expected or not {"id", "content"}.issubset(frame.columns):
+        raise ValueError("Missing or incomplete MedRAG textbooks")
+    chunks = []
+    seen: set[str] = set()
+    for key, body in zip(frame["id"], frame["content"], strict=True):
+        if not isinstance(key, str) or not key.strip() or key in seen:
+            raise ValueError("Missing or duplicate MedRAG ID")
+        if not isinstance(body, str) or not body.strip():
+            raise ValueError(f"Empty MedRAG content: {key}")
+        seen.add(key)
+        chunks.append(Chunk(chunk_id=f"medrag:{key}", doc_id=f"textbook-{key}",
+                            text=body.strip(), source="textbook", timestamp=""))
     return chunks
 
+
+def qa_corpus(*, textbooks: bool) -> list[Chunk]:
+    """Extend the historical corpus in memory, never overwrite its cache or vectors."""
+    chunks = build_base_corpus()
+    if any(c.source == "textbook" for c in chunks):
+        raise ValueError("Expected the historical base corpus without textbooks")
+    if textbooks:
+        chunks.extend(_textbook_chunks(DATA_ROOT / "textbooks" / "textbooks.parquet"))
+    if len({c.chunk_id for c in chunks}) != len(chunks):
+        raise ValueError("Duplicate QA chunk IDs")
+    return chunks
 
 
 def _reference_passages() -> list[Chunk]:

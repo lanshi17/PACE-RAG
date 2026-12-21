@@ -7,6 +7,12 @@ caller-configured delay between request starts.  Usage is recorded; cost is
 explicitly marked unknown.
 """
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import argparse
 import asyncio
@@ -28,7 +34,7 @@ from benchmark.qa.judge import JudgeConfig, build_judge_messages
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_CASES = REPO / "benchmark/results/pace_research/paired_framework/20261122-layout-table2-diagnostic-retry2/cases.jsonl"
 DEFAULT_GENERATION = REPO / "benchmark/results/pace_research/paired_framework/20261122-layout-table2-diagnostic-retry2/generation.jsonl"
-DEFAULT_DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+DEFAULT_DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 
 
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:

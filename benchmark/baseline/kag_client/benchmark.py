@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any, Sequence
 from urllib.parse import unquote
 
+from benchmark.datasets import dataset_path  # noqa: E402
 from benchmark.baseline.kag_client import KAGClient
 from benchmark.baseline.kag_client import client as kag_client_module
 from benchmark.baseline.kag_client.client import (
@@ -75,9 +76,7 @@ from benchmark.qa import (
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_RAW_DIR = REPOSITORY_ROOT / "benchmark" / "data" / "raw"
 DEFAULT_PROJECT_DIR = REPOSITORY_ROOT / "benchmark" / "data" / "kag"
-DEFAULT_DATASET = (
-    REPOSITORY_ROOT / "benchmark" / "qa" / "dataset" / "sample_questions.json"
-)
+DEFAULT_DATASET = dataset_path("prenatal-qa-dev50", root=REPOSITORY_ROOT)
 DEFAULT_SCORING_CONFIG = (
     REPOSITORY_ROOT / "benchmark" / "qa" / "dataset" / "scoring_config.yaml"
 )

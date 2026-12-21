@@ -14,6 +14,7 @@ from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any, Sequence
 
+from benchmark.datasets import dataset_path  # noqa: E402
 from benchmark.baseline.light_rag_client import LightRAGClient
 from benchmark.baseline.light_rag_client.config.llm_config import (
     LLMConfigOverrides,
@@ -58,9 +59,7 @@ from benchmark.qa import (
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_RAW_DIR = REPOSITORY_ROOT / "benchmark" / "data" / "raw"
 DEFAULT_PROJECT_DIR = REPOSITORY_ROOT / "benchmark" / "data" / "light_rag"
-DEFAULT_DATASET = (
-    REPOSITORY_ROOT / "benchmark" / "qa" / "dataset" / "sample_questions.json"
-)
+DEFAULT_DATASET = dataset_path("prenatal-qa-dev50", root=REPOSITORY_ROOT)
 DEFAULT_RESULTS_DIR = REPOSITORY_ROOT / "benchmark" / "results" / "light_rag"
 
 ADAPTIVE_SEARCH_METHODS = {

@@ -1,6 +1,12 @@
 """PACE-COORD-01 本地 loopback 协调驱动（仅假 key；不发送生产请求）。"""
 
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import argparse
 import hashlib
@@ -436,7 +442,7 @@ def main(argv: list[str] | None = None) -> int:
     def _messages_check() -> dict[str, Any]:
         from benchmark.qa.judge import JudgeConfig, build_judge_messages, build_safety_messages
 
-        qfile = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+        qfile = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
         questions = {x["question_id"]: x for x in json.loads(qfile.read_text(encoding="utf-8"))}
         led = [json.loads(x) for x in (root / "full" / "coordination" / "global-ledger.jsonl").read_text().splitlines() if x.strip()]
         gres = {e["handle"]: e for e in led if e.get("event") == "reserve"}

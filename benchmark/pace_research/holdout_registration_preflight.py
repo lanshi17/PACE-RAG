@@ -11,10 +11,14 @@ from __future__ import annotations
 import hashlib
 import argparse
 import json
-import unicodedata
 from pathlib import Path
 from typing import Any, Iterable
 
+from benchmark.datasets import (
+    normalize_question_text as _normalize_question,
+    question_id_digest as _question_id_digest,
+    question_text_digest as _question_text_digest,
+)
 
 MIN_SAMPLE_SIZE = 50
 ALLOWED_STATUSES = {"passed_local_offline", "blocked_local_offline"}
@@ -26,20 +30,6 @@ def _sha(path: Path) -> str:
 
 def _relative(root: Path, path: Path) -> str:
     return path.resolve().relative_to(root.resolve()).as_posix()
-
-
-def _question_id_digest(question_ids: Iterable[str]) -> str:
-    canonical = "\n".join(question_ids) + "\n"
-    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
-
-
-def _normalize_question(value: str) -> str:
-    return " ".join(unicodedata.normalize("NFKC", value).casefold().split())
-
-
-def _question_text_digest(questions: Iterable[str]) -> str:
-    canonical = "\n".join(_normalize_question(question) for question in questions) + "\n"
-    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 def _collect_strings(value: Any) -> set[str]:

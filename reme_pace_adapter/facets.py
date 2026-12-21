@@ -21,13 +21,21 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 from dataclasses import dataclass, field
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 from prenatal_rag.applicability import Applicability
+from prenatal_rag.evidence.coverage_balance import (
+    annotate_coverage_metadata,
+    apply_optimization_profile,
+    term_jaccard_similarity,
+)
 from prenatal_rag.evidence.joint_selection import (
+    OPTIMIZATION_BASELINE,
+    SUPPORTED_OPTIMIZATION_PROFILES,
     JointCandidate,
     JointSelection,
     JointSelectionConfig,
+    count_text_tokens,
     select_joint,
 )
 from prenatal_rag.evidence.selection import EvidenceRole
@@ -110,6 +118,8 @@ class RemePlusConfig:
     # Added at the end to preserve positional compatibility for the original
     # ReMe+ configuration fields.
     whole_question_weight: float = 0.5
+    # Opt-in packing objective.  Baseline preserves the historical selection.
+    optimization_profile: str = OPTIMIZATION_BASELINE
 
     def __post_init__(self) -> None:
         if self.k <= 0 or self.token_budget <= 0:
@@ -124,6 +134,10 @@ class RemePlusConfig:
             raise ValueError("max_fragments_per_source must be positive")
         if self.protected_retrieval_prefix < 0 or self.protected_prefix_bonus < 0:
             raise ValueError("protected prefix settings must be non-negative")
+        if self.optimization_profile not in SUPPORTED_OPTIMIZATION_PROFILES:
+            raise ValueError(
+                f"unknown optimization_profile: {self.optimization_profile!r}"
+            )
 
 
 @dataclass(frozen=True)
@@ -697,6 +711,7 @@ def select_reme_plus(
     *,
     config: RemePlusConfig | None = None,
     protected_ids: frozenset[str] | None = None,
+    count_tokens: Callable[[str], int] = count_text_tokens,
 ) -> RemePlusResult:
     """Select an auditable ReMe+ context from ReMe search results."""
     cfg = config or RemePlusConfig()
@@ -774,6 +789,12 @@ def select_reme_plus(
             )
             for candidate in candidates
         ]
+    if cfg.optimization_profile != OPTIMIZATION_BASELINE:
+        coverage_queries = plan_search_facets(question) or facets
+        candidates = annotate_coverage_metadata(
+            candidates,
+            coverage_queries,
+        )
     selection_config = JointSelectionConfig(
         k=cfg.k,
         token_budget=cfg.token_budget,
@@ -783,6 +804,14 @@ def select_reme_plus(
         source_penalty=cfg.source_penalty,
         stop_on_nonpositive=cfg.stop_on_nonpositive,
     )
+    selection_config = apply_optimization_profile(
+        selection_config, cfg.optimization_profile
+    )
+    selection_similarity = (
+        term_jaccard_similarity
+        if selection_config.similarity_penalty > 0
+        else None
+    )
     selection = select_joint(
         candidates,
         k=cfg.k,
@@ -790,6 +819,8 @@ def select_reme_plus(
         required_roles=cfg.required_roles,
         comparison_intent=False,
         config=selection_config,
+        similarity=selection_similarity,
+        count_tokens=count_tokens,
     )
     # Preserve the complete ReMe context when it already fits the budget.
     # ReMe+ should add gates and coverage accounting without silently dropping
@@ -828,6 +859,8 @@ def select_reme_plus(
                 required_roles=cfg.required_roles,
                 comparison_intent=False,
                 config=selection_config,
+                similarity=selection_similarity,
+                count_tokens=count_tokens,
             )
     by_id = {fragment.id: fragment for fragment in fragments}
     selected = tuple(by_id[item.candidate.id] for item in selection.selected)

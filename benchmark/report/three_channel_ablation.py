@@ -37,6 +37,7 @@ from prenatal_rag.retrieval import (
     parallel_recall,
 )
 
+from benchmark.datasets import dataset_path  # noqa: E402
 from benchmark.common import load_query_vectors, load_scoring_options, supported_statements
 from benchmark.qa import load_questions
 from benchmark.qa.scoring import compute_retrieval_metrics
@@ -47,7 +48,7 @@ EMBEDDING_CACHE = (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_DATASET = REPO_ROOT / "benchmark/qa/dataset/sample_questions.json"
+DEFAULT_DATASET = dataset_path("prenatal-qa-dev50", root=REPO_ROOT)
 DEFAULT_OUT_DIR = REPO_ROOT / "benchmark/results/corpus-condition-20260915"
 ARMS = ("b0_frozen", "bm25_graph", "bm25_graph_embedding")
 

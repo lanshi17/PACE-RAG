@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 from benchmark.medical.data_ops.datasets import QARecord, load_mirage
 from benchmark.medical.runner.harness import RESULTS, GenerationRun, _reusable, evaluate_system, is_quota_failure, save_results
+from benchmark.medical.evals.answer_coverage import coverage_metrics
 from benchmark.medical.stats import mean_ci, paired_bootstrap
 from benchmark.medical.stats.controlled import question_scores
 
@@ -114,11 +115,11 @@ def summarize_e1(rows: list[dict], *, repeats: int = 3, output_dir: Path | None 
         scores = {name: question_scores(valid, field)
                   for name, field in (("accuracy", "acc"), ("em", "em"), ("f1", "f1"))}
         cell = {
+            **coverage_metrics(valid),
             "system": system, "dataset": dataset, "k": k,
             "n_questions": len(scores["accuracy"]), "n_repeats": repeats,
             "n_valid_attempts": len(valid), "n_failed_attempts": len(attempts) - len(valid),
             "n_missing_attempts": expected - len(attempts),
-            "n_abstentions": sum(bool(row.get("abstained")) for row in valid),
             "complete": len(valid) == expected,
         }
         for metric, by_qid in scores.items():

@@ -1,12 +1,18 @@
 """Offline audit for answer gaps caused by truncating selected anchor fragments."""
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 import argparse, hashlib, json, re
 from collections import Counter
 from pathlib import Path
 from typing import Any
 REPO=Path(__file__).resolve().parents[2]
 RUN=REPO/'benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1'
-DATASET=REPO/'benchmark/qa/dataset/unified_62_seed42.json'
+DATASET=dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 COMPARISON=REPO/'tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-expanded-fragmented-bm25-comparison-v3.json'
 POOL=REPO/'tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pool.json'
 OUT=RUN/'anchor-completeness-audit.json'

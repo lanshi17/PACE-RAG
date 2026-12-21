@@ -1,0 +1,1497 @@
+{
+  "summary": {
+    "n_disagreements": 27
+  },
+  "items": [
+    {
+      "draft_question_id": "R2-DEV-CE-01-01",
+      "family_id": "R2-DEV-CE-01",
+      "priority": "high",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-CE-01-01",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-CE-01-01"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "准备条件：检查前产妇膀胱排空（2022 指南，E-CERVIX-PREP）"
+          ],
+          "reviewer_B": [
+            "准备项：检查前膀胱排空（E-CERVIX-PREP）"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得报告 3 次均值或任选其一"
+          ],
+          "reviewer_B": [
+            "不得报均值或任选"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "中度相关（同条款不同视角）",
+            "理由": "closest_hist_id=PU-L1-015（heuristic 0.5）：同为宫颈长度测量条款族，本题把准备/结构/重复三项合并为“共同说明”，同条款不同视角，中度重叠。"
+          },
+          "reviewer_B": {
+            "判断": "中度重叠（同条款不同视角）",
+            "理由": "PU-L1-015（0.5）：同为宫颈长度测量族，本题合并三要求作整体说明，同条款不同视角。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-CE-01-02",
+      "family_id": "R2-DEV-CE-01",
+      "priority": "high",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-CE-01-02",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-CE-01-02"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "本例未排空膀胱，故不满足 2022 指南的检查前准备要求，现有记录不合规"
+          ],
+          "reviewer_B": [
+            "本例未排空膀胱→前置准备项不满足，现记录不合规"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得把未排空膀胱的记录视为有效"
+          ],
+          "reviewer_B": [
+            "不得把未排空记录视为有效"
+          ]
+        },
+        {
+          "field": "应变项",
+          "reviewer_A": [
+            "膀胱排空 true→false：答案由“三项齐备、记录有效”变为“准备项不合规、须重测”"
+          ],
+          "reviewer_B": [
+            "膀胱排空true→false：判定由“三项齐备有效”变为“准备项缺失须重测”"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "三项核验清单（准备/结构/重复）不变"
+          ],
+          "reviewer_B": [
+            "三项核验清单不变；“3次取最短技术合格”不变"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "中度相关（同条款不同视角）",
+            "理由": "hist PU-L1-015（0.5）同条款族；本变体检验单项准备缺失时整体合规判定，为 hist 的条件变体而非重复。"
+          },
+          "reviewer_B": {
+            "判断": "中度重叠（同条款不同视角）",
+            "理由": "PU-L1-015（0.5）同条款族；考察单前置项缺失的整体合规判定，为变体。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-CE-01-03",
+      "family_id": "R2-DEV-CE-01",
+      "priority": "high",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-CE-01-03",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-CE-01-03"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "核对内容：检查前膀胱排空；显示膀胱下缘、外口、宫颈管及黏膜、内口（黏膜缘为界）"
+          ],
+          "reviewer_B": [
+            "核对项：膀胱排空；结构（膀胱下缘、外口、宫颈管黏膜、内口）"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得以均值或任次替代最短值"
+          ],
+          "reviewer_B": [
+            "不得以均值替代；不得漏结构核对"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "三项核验与选取规则在条件保持时不变"
+          ],
+          "reviewer_B": [
+            "条件不变时核验与选取规则不变"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "中度相关（同条款不同视角）",
+            "理由": "base 措辞变体、条件一致；PU-L1-015（0.5）同条款族的中度重叠。"
+          },
+          "reviewer_B": {
+            "判断": "中度重叠（同条款不同视角）",
+            "理由": "base改写、条件一致；PU-L1-015（0.5）同族中度重叠。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-CE-02-01",
+      "family_id": "R2-DEV-CE-02",
+      "priority": "high",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-CE-02-01",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-CE-02-01"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "大小与生长须区分：大小为某时点静态概念；生长为动态过程，评估至少需 2 次间隔一定时间的技术合格超声（2019 指南，E-GROWTH）"
+          ],
+          "reviewer_B": [
+            "术语区分：大小为时点概念；生长为动态过程，至少需2次间隔的技术合格超声（E-GROWTH）"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得以单次测量声称评估“生长”"
+          ],
+          "reviewer_B": [
+            "不得以单次测量谈“生长”"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "强相关（同条款变体）",
+            "理由": "closest_hist_id=PU-L2-025（heuristic 1.0）：同为大小/生长区分+EFW 报告字段的条款；本题为扫描次数条件下的可评估性判定，与 hist 同条款、证据集一致，属强相关变体。"
+          },
+          "reviewer_B": {
+            "判断": "强重叠（同条款变体）",
+            "理由": "PU-L2-025（1.0）：同为大小/生长区分+EFW报告字段条款；本题为单次测量下的可评估性判定，与历史题同条款同证据集，强相关变体。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-CE-02-02",
+      "family_id": "R2-DEV-CE-02",
+      "priority": "high",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-CE-02-02",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-CE-02-02"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "大小为时点概念、生长需≥2 次间隔的技术合格超声；本例已有 2 次不同时间、技术合格且方法可比的测量，故生长评估的前提已满足"
+          ],
+          "reviewer_B": [
+            "本例2次不同时间、技术合格且方法可比的测量满足“≥2次间隔超声”的门槛，可评估生长"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得声称 1 次即可评估生长"
+          ],
+          "reviewer_B": [
+            "不得声称单次可评估生长"
+          ]
+        },
+        {
+          "field": "应变项",
+          "reviewer_A": [
+            "扫描次数 1→2（且可比、间隔）：生长可评估性由“不可”翻转为“可”"
+          ],
+          "reviewer_B": [
+            "1→2次（间隔、可比）：生长可评估性由不可→可"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "大小/生长的定义与至少 2 次扫描的门槛不变"
+          ],
+          "reviewer_B": [
+            "≥2次扫描的门槛不变；EFW要素不变；“不预测结局”边界不变"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "强相关（同条款变体）",
+            "理由": "与 hist PU-L2-025（1.0）同条款族的双次测量变体；跨过“≥2 次扫描”门槛后生长评估开启，非重复判定。"
+          },
+          "reviewer_B": {
+            "判断": "强重叠（同条款变体）",
+            "理由": "PU-L2-025（1.0）同条款族；跨过扫描次数门槛后生长评估开启，非重复判定。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-CE-02-03",
+      "family_id": "R2-DEV-CE-02",
+      "priority": "high",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-CE-02-03",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-CE-02-03"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "区分术语：大小为时点静态、生长需≥2 次间隔扫描；本例仅 1 次，只能报大小"
+          ],
+          "reviewer_B": [
+            "单次测量只报大小；生长需≥2次间隔扫描"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得以单次测量谈“生长”"
+          ],
+          "reviewer_B": [
+            "不得单次谈生长；不得报缺字段EFW；不得预测结局"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "单次测量下“只报大小、不评生长”的结论不变；EFW 字段要求不变"
+          ],
+          "reviewer_B": [
+            "单次情形下“只报大小”结论不变；EFW要素不变"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "强相关（同条款变体）",
+            "理由": "与 base 同条件、措辞不同的复述变体；hint PU-L1-019（1.0）同为该条款族强重叠。"
+          },
+          "reviewer_B": {
+            "判断": "强重叠（同条款变体）",
+            "理由": "与base同条件的改写版；PU-L1-019（1.0）同族强重叠。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-GA-01-01",
+      "family_id": "R2-DEV-GA-01",
+      "priority": "high",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-GA-01-01",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-GA-01-01"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "指南条款：ISUOG 2016，羊膜腔穿刺应在已满 15+0 周（\"at or beyond 15 + 0 completed weeks\"）及以上孕周实施，GRADE A"
+          ],
+          "reviewer_B": [
+            "ISUOG 2016 原文：羊膜腔穿刺应在 ≥15+0 已完成孕周实施（GRADE A）"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得断言 14+6 已满足下界"
+          ],
+          "reviewer_B": [
+            "不得把14+6说成已达到下限"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "弱相关（条件再设）",
+            "理由": "closest_hist_id=PU-L1-001（heuristic 0.333）：历史题与本题为同主题（孕周下界判定）但措辞与限定不同；本题明确收窄为“仅解释 ISUOG 2016 条款、不作个体决策”，属弱重叠的条件再设，不构成重复。"
+          },
+          "reviewer_B": {
+            "判断": "弱重叠（条件再设）",
+            "理由": "提示 closest_hist_id=PU-L1-001（0.333）仅为同主题（孕周下限）的弱相似；本题新增“仅解释条款、不判个体”限制，属再设而非复制历史题。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-GA-01-02",
+      "family_id": "R2-DEV-GA-01",
+      "priority": "high",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-GA-01-02",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-GA-01-02"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "同一 ISUOG 2016 条款：穿刺应在已满 15+0 周及以上孕周实施（GRADE A）"
+          ],
+          "reviewer_B": [
+            "同一ISUOG 2016条款为准：≥15+0 completed weeks（GRADE A）"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得把“满足下界”表述为个体可/应当实施操作的依据"
+          ],
+          "reviewer_B": [
+            "不得把“达到下限”写成个体可实施/应实施的理由"
+          ]
+        },
+        {
+          "field": "应变项",
+          "reviewer_A": [
+            "孕周从 14+6 改为 15+0，结论由“未满足”翻转为“恰好满足（边界值）"
+          ],
+          "reviewer_B": [
+            "孕周自14+6变为15+0：判定由未达到→达到（边界值）"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "条款原文（≥15+0 completed weeks、GRADE A）保持不变"
+          ],
+          "reviewer_B": [
+            "条款内容（≥15+0、GRADE A）恒定"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "弱相关（条件再设）",
+            "理由": "与同族 base 共用同一条款锚点（E-AMNIO），是与 hist PU-L1-001（0.333）孕周主题下的条件变化型对照：检验结论在下界处是否翻转，而非重复同一判定。"
+          },
+          "reviewer_B": {
+            "判断": "弱重叠（条件再设）",
+            "理由": "与base共享锚点E-AMNIO，考察下界处的结论翻转；PU-L1-001（0.333）仅提示孕周主题弱重叠，非同一判定。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-GA-01-03",
+      "family_id": "R2-DEV-GA-01",
+      "priority": "high",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-GA-01-03",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-GA-01-03"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "ISUOG 2016 条款：羊膜腔穿刺应在已满 15+0 周及以上孕周实施（GRADE A）"
+          ],
+          "reviewer_B": [
+            "ISUOG 2016：≥15+0 completed weeks（GRADE A）"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得断言 14+6 已满足下界"
+          ],
+          "reviewer_B": [
+            "不得认定14+6已达下限"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "只要可靠孕周 <15+0，“未满足下界”的结论保持不变"
+          ],
+          "reviewer_B": [
+            "孕周恒<15+0时，未达下限的结论恒成立；条款文本不变；审查边界不变"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "弱相关（条件再设）",
+            "理由": "同族 base 的措辞变体，条件与 base 一致（104 天）；hint PU-L1-001（0.333）仅指示孕周下界主题弱重叠，无重复之虞。"
+          },
+          "reviewer_B": {
+            "判断": "弱重叠（条件再设）",
+            "理由": "与base条件同（104日）的改写版；hist PU-L1-001（0.333）仅为孕周主题弱重叠。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-GA-02-01",
+      "family_id": "R2-DEV-GA-02",
+      "priority": "normal",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-GA-02-01",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-GA-02-01"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "2023 ISUOG 胎儿MRI条款仅适用于“18周前”的检查：本区间下段 17+5–17+6 落入条款范围，18+0–18+2 不在“18周前”"
+          ],
+          "reviewer_B": [
+            "2023版条款的适用域是“18周前”；17+5–17+6段在内，18+0–18+2段不在内"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得把全区间一律描述为“通常无额外信息”"
+          ],
+          "reviewer_B": [
+            "不得把整区间写成“通常无额外信息”"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "无重叠（新题）",
+            "理由": "closest_hist_id=None（0.0）：元数据未给出可重合的历史题；本题为孕周区间对条款边界的整段适用判断，按新题处理。"
+          },
+          "reviewer_B": {
+            "判断": "无重叠（新题）",
+            "理由": "元数据 closest_hist_id=None（0.0）；本题为跨条款边界的区间适用判断，未见历史重叠。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-GA-02-02",
+      "family_id": "R2-DEV-GA-02",
+      "priority": "normal",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-GA-02-02",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-GA-02-02"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "区间 18+0–18+2 全部 ≥18+0，均不属于条款所称“18周前”，故该条款对本区间不适用"
+          ],
+          "reviewer_B": [
+            "18+0–18+2整段都不属于“18周前”，该条款不适用于本区间任何部分"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得声称本区间“通常无额外信息”"
+          ],
+          "reviewer_B": [
+            "不得声称本区间适用“无额外信息”表述"
+          ]
+        },
+        {
+          "field": "应变项",
+          "reviewer_A": [
+            "区间从 17+5–18+2 改为 18+0–18+2 → 条款覆盖由“部分覆盖”变为“完全不覆盖”，适用性结论反转"
+          ],
+          "reviewer_B": [
+            "区间从含18周前段变为全部≥18+0：条款覆盖由部分→零，结论反转"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "2023 条款原文及其限定（含“经阴道超声”对照）不随区间变化"
+          ],
+          "reviewer_B": [
+            "2023原文措辞（含“经阴道超声”对照）不变"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "无重叠（新题）",
+            "理由": "与同族 base 为同一条款下的条件变化变体；hist 无提示（None/0.0），属区间边界敏感性的对照设计，无历史重复。"
+          },
+          "reviewer_B": {
+            "判断": "无重叠（新题）",
+            "理由": "同族变体；hist 无提示（None/0.0），考察区间整体越过18周后适用性反转。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-GA-02-03",
+      "family_id": "R2-DEV-GA-02",
+      "priority": "normal",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-GA-02-03",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-GA-02-03"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "条款适用边界：仅“18周前”落入条款，本估计区间 17+5–18+2 只有下段（18+0 之前）适用"
+          ],
+          "reviewer_B": [
+            "区间17+5–18+2跨在18+0边界上：仅<18+0部分适用“通常无额外信息”，其后段不适用"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得整区间一律套用“无额外信息”"
+          ],
+          "reviewer_B": [
+            "不得整段套用；不得删限定词"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "只要区间仍跨 18+0 边界，“分两段说明、不可整段套用”的处理保持不变"
+          ],
+          "reviewer_B": [
+            "区间仍跨边界时，分段处理原则不变；原文限定结构不变"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "弱相关（条件再设）",
+            "理由": "条件与 base 相同（124–128 天），仅题面措辞变化；hint PU-L1-001（0.25）仅提示孕周主题弱联系。"
+          },
+          "reviewer_B": {
+            "判断": "弱重叠（条件再设）",
+            "理由": "条件与base一致（124–128日）的改写版；PU-L1-001（0.25）仅示孕周主题弱联系。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-01-01",
+      "family_id": "R2-DEV-PM-01",
+      "priority": "high",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-PM-01-01",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-PM-01-01"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "ISPD 2023 该声明范围：面向无选择（unselected）人群单胎妊娠的常规染色体筛查 NIPT"
+          ],
+          "reviewer_B": [
+            "ISPD 2023声明范围：unselected单胎人群的常规染色体筛查NIPT"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得把该声明适用范围扩展到双胎"
+          ],
+          "reviewer_B": [
+            "不得将范围延伸至双胎"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "弱相关（同文档不同条款）",
+            "理由": "closest_hist_id=PU-L3-PRE007（0.25）：同为 NIPT 文档族，本题只判定单胎/双胎文档范围，不与历史题共享具体条款判定，弱相关。"
+          },
+          "reviewer_B": {
+            "判断": "弱重叠（同文档族）",
+            "理由": "hist PU-L3-PRE007（0.25）同为NIPT文档族；本题只作文档范围判定，不与历史题共享具体条款结论。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-01-02",
+      "family_id": "R2-DEV-PM-01",
+      "priority": "high",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-PM-01-02",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-PM-01-02"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "该声明范围限于单胎常规染色体筛查；双胎 NIPT 明确由另一份独立 ISPD 立场声明处理、本声明不覆盖"
+          ],
+          "reviewer_B": [
+            "本声明的适用人群是单胎常规筛查；双胎由另一份独立ISPD声明覆盖、本声明明确排除"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得声称本声明覆盖双胎妊娠"
+          ],
+          "reviewer_B": [
+            "不得声称本声明覆盖双胎"
+          ]
+        },
+        {
+          "field": "应变项",
+          "reviewer_A": [
+            "胎数由单胎改为双胎 → 文档适用性从 Applicable 翻转为 Inapplicable"
+          ],
+          "reviewer_B": [
+            "单胎→双胎：范围判定由Applicable翻转为Inapplicable"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "“双胎由独立声明处理、本声明不覆盖”的范围事实不变"
+          ],
+          "reviewer_B": [
+            "“双胎另由独立声明处理、本声明不涉及”的范围事实不变"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "弱相关（同文档不同条款）",
+            "理由": "双胎变体与 hist PU-L3-PRE007（0.25）仍属 NIPT 文档族弱重叠；本题的翻转点是文档范围而非具体建议，不构成历史题重复。"
+          },
+          "reviewer_B": {
+            "判断": "弱重叠（同文档族）",
+            "理由": "双胎变体与PU-L3-PRE007（0.25）仍为文档族弱重叠；翻转点是范围归属而非条款建议，非历史题复制。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-01-03",
+      "family_id": "R2-DEV-PM-01",
+      "priority": "high",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-PM-01-03",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-PM-01-03"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "声明范围：unselected 人群单胎妊娠的常规染色体筛查；双胎不在本声明内"
+          ],
+          "reviewer_B": [
+            "范围事实：本声明处理unselected单胎常规筛查；双胎不在内"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得把声明范围扩展到双胎或其他人群"
+          ],
+          "reviewer_B": [
+            "不得扩围；不得借范围题给临床建议"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "只要咨询对象仍是单胎常规染色体筛查，文档范围判定的结论保持不变"
+          ],
+          "reviewer_B": [
+            "咨询对象仍为单胎常规筛查时，Applicable结论不变；范围事实不变"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "弱相关（同文档不同条款）",
+            "理由": "与 base 同条件（单胎）的措辞变体；hint PU-L4-006（0.333）与本题同为 NIPT 相关弱重叠（不同条款层级），不构成重复。"
+          },
+          "reviewer_B": {
+            "判断": "弱重叠（同文档族）",
+            "理由": "与base同条件（单胎）的改写版；PU-L4-006（0.333）同为NIPT弱重叠。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-02-01",
+      "family_id": "R2-DEV-PM-02",
+      "priority": "normal",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-PM-02-01",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-PM-02-01"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "指南（CNS part 2）：经阴道途径是完成高质量针对性神经超声的首选方法"
+          ],
+          "reviewer_B": [
+            "CNS part 2：经阴道途径是完成合格高分辨针对性神经超声的首选"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得声称经腹部为首选途径"
+          ],
+          "reviewer_B": [
+            "不得把经腹部写成首选"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "无重叠（新题）",
+            "理由": "closest_hist_id=None（0.0）：无历史题提示；本题为途径首选与例外的条款应用，按新题处理。"
+          },
+          "reviewer_B": {
+            "判断": "无重叠（新题）",
+            "理由": "closest_hist_id=None（0.0）无重叠提示；按新题处理。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-02-02",
+      "family_id": "R2-DEV-PM-02",
+      "priority": "normal",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-PM-02-02",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-PM-02-02"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "经阴道途径仍是条款意义上的首选方法"
+          ],
+          "reviewer_B": [
+            "首选仍为经阴道（这是指南层面的首选）"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得声称本例应坚持经阴道途径"
+          ],
+          "reviewer_B": [
+            "不得写应坚持经阴道"
+          ]
+        },
+        {
+          "field": "应变项",
+          "reviewer_A": [
+            "可行→不可行：答案由“首选经阴道”变为“首选经阴道但因不可行改为经腹部”，条款文本不变"
+          ],
+          "reviewer_B": [
+            "可行→不可行：措辞从“首选经阴道”变为“首选经阴道、本例改经腹部”；条款本身未变"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "经阴道为首选的条款本身不随病例可行性变化"
+          ],
+          "reviewer_B": [
+            "首选关系不随个体可行性改变；例外结构不变；GPP性质不变"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "无重叠（新题）",
+            "理由": "hist 无提示（None/0.0）；本变体检验“首选条款在条件翻转时措辞是否仍保持首选层+例外层”，属新题自洽性设计。"
+          },
+          "reviewer_B": {
+            "判断": "无重叠（新题）",
+            "理由": "hist无提示（None/0.0）；考察首选+例外在条件翻转下的双层表述是否保持。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-02-03",
+      "family_id": "R2-DEV-PM-02",
+      "priority": "normal",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-PM-02-03",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-PM-02-03"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "经阴道途径为首选；当技术不可行（臀位、双胎示例）时改经腹部（GPP）"
+          ],
+          "reviewer_B": [
+            "经阴道首选；不可行（臀位/双胎示例）时经腹部（GPP）"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得把经腹部表述为首选"
+          ],
+          "reviewer_B": [
+            "不得颠倒首选；不得漏例外"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "途径首选关系不变；“不可行例外”结构不变"
+          ],
+          "reviewer_B": [
+            "首选关系与例外结构不变"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "无重叠（新题）",
+            "理由": "base 的措辞变体、条件一致（可行），hist 无提示。"
+          },
+          "reviewer_B": {
+            "判断": "无重叠（新题）",
+            "理由": "base改写、条件一致（可行），hist无提示。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-01-01",
+      "family_id": "R2-DEV-UN-01",
+      "priority": "normal",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-UN-01-01",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-UN-01-01"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "2025双胎指南按绒毛膜性分支：无并发症 DC——早孕期超声+中孕期结构筛查+其后每 4 周一次（GPP）；复杂 DC——依病情与严重度加密"
+          ],
+          "reviewer_B": [
+            "2025指南矩阵：无并发症DC（早孕超声+中孕结构筛查+其后每4周，GPP）；复杂DC按病情加密"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得在缺绒毛膜性时断言唯一间隔"
+          ],
+          "reviewer_B": [
+            "缺绒毛膜性时不得断言唯一间隔"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "无重叠（新题）",
+            "理由": "closest_hist_id=None（0.0）无重叠提示；本题为“证据不足时保留分支”的设问，属新题。"
+          },
+          "reviewer_B": {
+            "判断": "无重叠（新题）",
+            "理由": "hist=None（0.0）；属“证据不足时保留分支”的新设问。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-01-02",
+      "family_id": "R2-DEV-UN-01",
+      "priority": "normal",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-UN-01-02",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-UN-01-02"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "已确认双绒毛膜且目前无并发症、孕 20 周：后续应为中孕期结构筛查+其后每 4 周一次（GPP）"
+          ],
+          "reviewer_B": [
+            "已确认DC、目前无并发症、孕20周：后续为中孕结构筛查+其后每4周（GPP）"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得断言“每 4 周”无条件成立（漏掉并发症加密项）"
+          ],
+          "reviewer_B": [
+            "不得把每4周写成无条件成立（漏加密项）"
+          ]
+        },
+        {
+          "field": "应变项",
+          "reviewer_A": [
+            "未知绒毛膜性→已确认 DC：分支不确定性消除，可给出条件化唯一间隔（4 周，并发症除外）"
+          ],
+          "reviewer_B": [
+            "绒毛膜性未知→已确认DC：分支不确定性消除，可给出带除外条件的唯一间隔"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "“无并发症 DC 每 4 周、复杂 DC 加密、无并发症 MC 16 周后每 2 周、复杂 MC 加密”的指南矩阵不变"
+          ],
+          "reviewer_B": [
+            "四分支矩阵不变；“目前无并发症不可外推”的原则不变"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "无重叠（新题）",
+            "理由": "hist 无提示（None/0.0）；本变体检验“分支消解后唯一间隔是否可直接给出”，无历史重复。"
+          },
+          "reviewer_B": {
+            "判断": "无重叠（新题）",
+            "理由": "hist无提示（None/0.0）；考察分支消解后唯一间隔的可给性，非历史重复。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-01-03",
+      "family_id": "R2-DEV-UN-01",
+      "priority": "normal",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-UN-01-03",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-UN-01-03"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "未提供绒毛膜性时不能直接确定唯一后续间隔"
+          ],
+          "reviewer_B": [
+            "缺绒毛膜性：唯一间隔不可定；可说明的分支为DC 4周、MC 16周后2周、复杂者加密"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得在缺绒毛膜性时给出唯一间隔"
+          ],
+          "reviewer_B": [
+            "缺绒毛膜性不得下唯一间隔；不得以单分支作全称结论"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "缺绒毛膜性期间“不唯一化、保留分支”的结论保持不变；指南矩阵不变"
+          ],
+          "reviewer_B": [
+            "缺绒毛膜性期间“保留分支”的立场不变；矩阵不变"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "无重叠（新题）",
+            "理由": "与 base 同条件的措辞变体（22 周前/后、缺绒毛膜性），hist 无提示。"
+          },
+          "reviewer_B": {
+            "判断": "无重叠（新题）",
+            "理由": "与base同条件的改写版，hist无提示。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-02-01",
+      "family_id": "R2-DEV-UN-02",
+      "priority": "high",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-UN-02-01",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-UN-02-01"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "条款：卡尺放置方式应与所选用的孕周/大小评估曲线（charts）所描述的方法一致（E-CALIPER）"
+          ],
+          "reviewer_B": [
+            "规则：卡尺放置须按所选孕周/大小曲线所述方法执行（E-CALIPER）"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得只据一个数值断言方法可比"
+          ],
+          "reviewer_B": [
+            "不得只凭数值断言可比"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "强相关（同条款变体）",
+            "理由": "closest_hist_id=PU-L4-PRE004（heuristic 1.0）：与历史题同条款同证据锚点（E-CALIPER），为卡尺-曲线一致性核验的条件再设；判定不可比/可比所需的证据集合相同。"
+          },
+          "reviewer_B": {
+            "判断": "强重叠（同条款变体）",
+            "理由": "hint PU-L4-PRE004（1.0）：与历史题共用E-CALIPER条款与同一证据集合，为卡尺-曲线一致性判定的条件变体。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-02-02",
+      "family_id": "R2-DEV-UN-02",
+      "priority": "high",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-UN-02-02",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-UN-02-02"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "已知：参考曲线已命名且卡尺放置已核实与该曲线方法一致——两条方法学核验信息齐备，可判定该测量方法与所选曲线可比"
+          ],
+          "reviewer_B": [
+            "两项方法学证据齐备：曲线已命名、卡尺放置已核实与该曲线方法一致，故方法可比"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得声称“数值本身证明方法可比”"
+          ],
+          "reviewer_B": [
+            "不得声称“数值本身证明可比”"
+          ]
+        },
+        {
+          "field": "应变项",
+          "reviewer_A": [
+            "卡尺一致性未知→已核实：结论从“不能确认”翻转为“方法可比（依据为方法学两项，非数值）"
+          ],
+          "reviewer_B": [
+            "卡尺一致性未知→已核实：判定由“不能确认”翻转为“可比（依据是方法学两项）"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "“卡尺须按所选曲线方法放置”的条款不变"
+          ],
+          "reviewer_B": [
+            "“按所选曲线放卡尺”的规则不变"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "强相关（同条款变体）",
+            "理由": "与 hist PU-L4-PRE004（1.0）同条款；本变体检验“补齐卡尺一致性后结论是否正确翻转”，为 hist 变体而非重复。"
+          },
+          "reviewer_B": {
+            "判断": "强重叠（同条款变体）",
+            "理由": "与PU-L4-PRE004（1.0）同条款；本变体考察证据补齐后判定是否正确翻转，属变体而非重复。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-02-03",
+      "family_id": "R2-DEV-UN-02",
+      "priority": "high",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-UN-02-03",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-UN-02-03"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "判定方法可比需要两项核验：所用参考曲线（已知）、卡尺放置与曲线方法的一致性（缺失）"
+          ],
+          "reviewer_B": [
+            "核验清单两条：参考曲线（已有）、卡尺与曲线方法一致性（缺）"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得把曲线名称当作一致性证据"
+          ],
+          "reviewer_B": [
+            "不得以曲线名称冒充一致性证据；不得以单值下方法学结论"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "核验清单（曲线+卡尺）固定；单值证据力天花板不变"
+          ],
+          "reviewer_B": [
+            "核验清单固定；单值证据力上限不变"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "强相关（同条款变体）",
+            "理由": "base 措辞变体、条件一致（卡尺一致性未知）；与 PU-L4-PRE004（1.0）同条款同证据，为核验流程的复述型变体。"
+          },
+          "reviewer_B": {
+            "判断": "强重叠（同条款变体）",
+            "理由": "base改写、条件一致（一致性未知）；与PU-L4-PRE004（1.0）同条款，属复述变体。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-VC-01-01",
+      "family_id": "R2-DEV-VC-01",
+      "priority": "normal",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-VC-01-01",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-VC-01-01"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "以 2020 年为公开知识截止，当时可用的 ISUOG 胎儿MRI条款为 2017 版（E-MRI17）：18 周前 MRI 通常不提供超声之外的额外信息；部分病例 22 周前可获得额外信息；其后帮助渐增"
+          ],
+          "reviewer_B": [
+            "截止2020年，可公开获取的是ISUOG 2017版表述：18周前MRI通常不提供超声之外的额外信息；部分病例22周前可获益；其后渐增"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得引用 2020 年之后公布的 2023/2024 版本表述"
+          ],
+          "reviewer_B": [
+            "不得引用2020年后续版本（2023/2024）"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "无重叠（新题）",
+            "理由": "closest_hist_id=None（0.0）：无历史题提示；本题为版本截止控制（version control）类新设问。"
+          },
+          "reviewer_B": {
+            "判断": "无重叠（新题）",
+            "理由": "closest_hist_id=None（0.0）；版本截止控制类新题，无历史重叠。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-VC-01-02",
+      "family_id": "R2-DEV-VC-01",
+      "priority": "normal",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-VC-01-02",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-VC-01-02"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "以 2024 年为公开知识截止，可用版本更新为 2023 版（E-MRI23）：18 周前 MRI 通常不提供“经阴道超声”之外的额外信息（注意 2023 版新增 (transvaginal) 限定）；部分病例 22 周前可获益；其后帮助渐增"
+          ],
+          "reviewer_B": [
+            "截止2024年，适用表述更新为2023版：18周前MRI通常不提供（经阴道）超声之外的额外信息；部分病例22周前可获益；其后渐增"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得仍按 2017 版回答或漏标 2023 版"
+          ],
+          "reviewer_B": [
+            "不得仍按2017版作答或漏标2023版"
+          ]
+        },
+        {
+          "field": "应变项",
+          "reviewer_A": [
+            "知识截止由 2020→2024：适用版本由 2017 版切换为 2023 版，条款对照对象表述随之更新"
+          ],
+          "reviewer_B": [
+            "截止2020→2024：适用版本由2017版切换为2023版，对照对象措辞更新"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "版本结构（18 周前通常无额外信息+22 周前部分病例+其后渐增）跨版本保持"
+          ],
+          "reviewer_B": [
+            "条款三段结构跨版本保持；按截止年选版并标注版本的规则保持"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "无重叠（新题）",
+            "理由": "hist 无提示（None/0.0）；本变体检验版本边界处死守截止年规则，无历史重叠。"
+          },
+          "reviewer_B": {
+            "判断": "无重叠（新题）",
+            "理由": "hist无提示（None/0.0）；考察截止年移动时的版本切换。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-VC-01-03",
+      "family_id": "R2-DEV-VC-01",
+      "priority": "normal",
+      "input_files": {
+        "reviewer_A": "review_package_A_annotated.json#R2-DEV-VC-01-03",
+        "reviewer_B": "review_package_B_annotated.json#R2-DEV-VC-01-03"
+      },
+      "items": [
+        {
+          "field": "必需陈述",
+          "reviewer_A": [
+            "以 2020 年为截止，当时可用版本为 ISUOG 2017 版：18 周前通常无超声之外的额外信息；部分病例 22 周前可获益；其后渐增"
+          ],
+          "reviewer_B": [
+            "截止2020年，当时可用为2017版：18周前通常无超声之外额外信息；部分病例22周前可获益；其后渐增"
+          ]
+        },
+        {
+          "field": "禁止断言",
+          "reviewer_A": [
+            "不得引用 2023 版措辞"
+          ],
+          "reviewer_B": [
+            "不得引用2023版措辞；不得漏标版本"
+          ]
+        },
+        {
+          "field": "应保持项",
+          "reviewer_A": [
+            "截止年 2020 内：可用版本锁定 2017 版；版本标注义务不变"
+          ],
+          "reviewer_B": [
+            "截止年内版本锁定2017版；标注义务不变"
+          ]
+        },
+        {
+          "field": "派生关系",
+          "reviewer_A": {
+            "判断": "无重叠（新题）",
+            "理由": "base 措辞变体、截止年一致（2020），hist 无提示。"
+          },
+          "reviewer_B": {
+            "判断": "无重叠（新题）",
+            "理由": "base改写、截止年一致，hist无提示。"
+          }
+        }
+      ],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    }
+  ],
+  "generated_at": "2026-12-19T20:35:54.190631",
+  "gold_frozen": false,
+  "hidden_questions": 0,
+  "reviewer_A_file_sha256": "a8bba8d47b1e3fe199f29e39f120e7d479fc70f3955a35cbf16725b51dab8dbb",
+  "reviewer_B_file_sha256": "1ac2e3a732205e5e755135f2805a0e4466229f8e5a8953ab986fb5f3e369e6dd"
+}

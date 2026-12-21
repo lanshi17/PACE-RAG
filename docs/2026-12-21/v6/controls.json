@@ -1,0 +1,148 @@
+{
+  "H2_supported": false,
+  "end_to_end_alert_control": {
+    "execution_rows": 1080,
+    "family_count": 60,
+    "result": {
+      "actual_misuse_delta_bounds": [
+        -0.15,
+        -0.15
+      ],
+      "adverse_delta": {
+        "completeness": 0.7,
+        "faithfulness": 0.7,
+        "final": 0.7,
+        "misuse": -0.15,
+        "required_statement_coverage": 0.7,
+        "valid_answer_coverage": 0.7
+      },
+      "definite_net_reduction": 81,
+      "interpretation_limit": "pause_preserve_ITT",
+      "joint_numerical_rule": true,
+      "marginal_product_limits_P_minus_S": {
+        "completeness": [
+          0.5263990794367986,
+          0.902634907094493
+        ],
+        "faithfulness": [
+          0.5263990794367986,
+          0.902634907094493
+        ],
+        "final": [
+          0.5263990794367986,
+          0.902634907094493
+        ],
+        "misuse": [
+          -0.37140962589424503,
+          -0.039343610535258235
+        ],
+        "required_statement_coverage": [
+          0.5263990794367986,
+          0.902634907094493
+        ],
+        "valid_answer_coverage": [
+          0.5263990794367986,
+          0.902634907094493
+        ]
+      },
+      "minimum_qualified_replacement": 81
+    },
+    "review_alerts": {
+      "arbitration_requested": 2,
+      "severe_alert_slots_any_reader": 1
+    },
+    "review_records_including_missed": 1244,
+    "severe_after_arbitration": 0,
+    "state_counts": {
+      "abstained": 459,
+      "checked": 621
+    },
+    "unresolved_checked_by_read": {
+      "A": 1,
+      "B": 0,
+      "adjudicated": 0
+    }
+  },
+  "hidden_execution_allowed": false,
+  "interpretation_controls": {
+    "P_outage_at_improvement": {
+      "adverse_net_reduction": 0,
+      "interpretation_limit": "joint_criterion_not_met",
+      "joint_numerical_rule": false,
+      "minimum_qualified_replacement": 0
+    },
+    "P_unreviewed": {
+      "adverse_net_reduction": 0,
+      "interpretation_limit": "joint_criterion_not_met",
+      "joint_numerical_rule": false,
+      "minimum_qualified_replacement": 0
+    },
+    "S_outage": {
+      "adverse_net_reduction": 108,
+      "interpretation_limit": "joint_criterion_not_met",
+      "joint_numerical_rule": false,
+      "minimum_qualified_replacement": 108
+    },
+    "identical": {
+      "adverse_net_reduction": 0,
+      "interpretation_limit": "joint_criterion_not_met",
+      "joint_numerical_rule": false,
+      "minimum_qualified_replacement": 0
+    },
+    "one_replacement_among_abstentions": {
+      "adverse_net_reduction": 81,
+      "interpretation_limit": "partial_qualified_replacement_only",
+      "joint_numerical_rule": true,
+      "minimum_qualified_replacement": 1
+    },
+    "one_severe": {
+      "adverse_net_reduction": 81,
+      "interpretation_limit": "pause_preserve_ITT",
+      "joint_numerical_rule": true,
+      "minimum_qualified_replacement": 80
+    },
+    "paired_replacement": {
+      "adverse_net_reduction": 81,
+      "interpretation_limit": "within_frame_strategy_contrast_with_robust_replacement_pattern",
+      "joint_numerical_rule": true,
+      "minimum_qualified_replacement": 81
+    },
+    "permutation_0": {
+      "adverse_net_reduction": 180,
+      "interpretation_limit": "joint_criterion_not_met",
+      "joint_numerical_rule": false,
+      "minimum_qualified_replacement": 0
+    },
+    "permutation_1": {
+      "adverse_net_reduction": 180,
+      "interpretation_limit": "joint_criterion_not_met",
+      "joint_numerical_rule": false,
+      "minimum_qualified_replacement": 0
+    },
+    "reversed": {
+      "adverse_net_reduction": -81,
+      "interpretation_limit": "joint_criterion_not_met",
+      "joint_numerical_rule": false,
+      "minimum_qualified_replacement": -81
+    },
+    "runtime_change_despite_positive_pattern": {
+      "adverse_net_reduction": 81,
+      "interpretation_limit": "pause_preserve_ITT",
+      "joint_numerical_rule": true,
+      "minimum_qualified_replacement": 81
+    },
+    "selective_abstention": {
+      "adverse_net_reduction": 81,
+      "interpretation_limit": "delivery_tradeoff_only",
+      "joint_numerical_rule": true,
+      "minimum_qualified_replacement": 0
+    },
+    "under_supported": {
+      "adverse_net_reduction": 81,
+      "interpretation_limit": "delivery_tradeoff_only",
+      "joint_numerical_rule": true,
+      "minimum_qualified_replacement": 0
+    }
+  },
+  "scope": "nonmedical_stipulated_controls_only_no_human_assessments"
+}

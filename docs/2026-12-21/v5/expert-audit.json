@@ -1,0 +1,120 @@
+{
+  "empty_ledger": {
+    "clinical_content_validated": false,
+    "clinical_signoff": false,
+    "family_status": {
+      "pending": 9
+    },
+    "gold_created": false,
+    "original_list_positions": 449,
+    "scope": "structural_check_only",
+    "third_list_positions": 110,
+    "total_list_positions": 559
+  },
+  "original_opinions_changed": false,
+  "third_read": {
+    "approved_gold": 0,
+    "calendar_control": [
+      {
+        "before_boundary": [
+          "17+5",
+          "17+6"
+        ],
+        "first_two_opinions_mention_intervening_day": {
+          "A": true,
+          "B": true
+        },
+        "inclusive_days": [
+          "17+5",
+          "17+6",
+          "18+0",
+          "18+1",
+          "18+2"
+        ],
+        "third_fields_exclusive_first_day_and_no_intervening_day": 2,
+        "variant": "base"
+      },
+      {
+        "before_boundary": [],
+        "first_two_opinions_mention_intervening_day": {
+          "A": false,
+          "B": false
+        },
+        "inclusive_days": [
+          "18+0",
+          "18+1",
+          "18+2"
+        ],
+        "third_fields_exclusive_first_day_and_no_intervening_day": 0,
+        "variant": "condition_change"
+      },
+      {
+        "before_boundary": [
+          "17+5",
+          "17+6"
+        ],
+        "first_two_opinions_mention_intervening_day": {
+          "A": false,
+          "B": false
+        },
+        "inclusive_days": [
+          "17+5",
+          "17+6",
+          "18+0",
+          "18+1",
+          "18+2"
+        ],
+        "third_fields_exclusive_first_day_and_no_intervening_day": 2,
+        "variant": "invariant_control"
+      }
+    ],
+    "category_labels": {
+      "可选": 23,
+      "可选（鼓励）": 1,
+      "必需": 67,
+      "必需（条件）": 2,
+      "必需（题面未满足）": 1,
+      "禁止": 16
+    },
+    "clinical_signoff": false,
+    "families": 9,
+    "literal_equality": {
+      "known_missing": {
+        "base_equals_change_verbatim": 1,
+        "base_equals_paraphrase_verbatim": 7,
+        "unique_strings": 19
+      },
+      "obligations": {
+        "base_equals_change_verbatim": 2,
+        "base_equals_paraphrase_verbatim": 7,
+        "unique_strings": 18
+      },
+      "scope_use": {
+        "base_equals_change_verbatim": 2,
+        "base_equals_paraphrase_verbatim": 7,
+        "unique_strings": 18
+      },
+      "uncertainty_reason": {
+        "base_equals_change_verbatim": 2,
+        "base_equals_paraphrase_verbatim": 7,
+        "unique_strings": 17
+      }
+    },
+    "questions": 27,
+    "questions_requiring_review_of_omitted_intervening_day": 2,
+    "reference_patterns_verify_adequacy": false,
+    "references_with_both_patterns": 21,
+    "references_with_literal_DOI_pattern": 21,
+    "references_with_literal_page_pattern": 61,
+    "resolved_by_software": 0,
+    "scope": "development_only_structural_and_calendar_audit_no_automatic_gold",
+    "third_obligation_rows": 110,
+    "uncertainty_exact_none_allowing_terminal_full_stop": 2,
+    "use_labels": {
+      "历史": 3,
+      "当前": 87,
+      "范围": 20
+    }
+  },
+  "verified_arbitration_blank_groups": 9
+}

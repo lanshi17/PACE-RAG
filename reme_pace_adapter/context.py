@@ -11,10 +11,16 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
-from typing import Protocol
+from typing import Any, Protocol
 
+from prenatal_rag.evidence.coverage_balance import profile_from_env
+from prenatal_rag.evidence.joint_selection import (
+    OPTIMIZATION_BASELINE,
+    SUPPORTED_OPTIMIZATION_PROFILES,
+    count_text_tokens,
+)
 from reme_pace_adapter.facets import (
     RemePlusConfig,
     RemePlusFragment,
@@ -36,6 +42,7 @@ class ContextWindowRequest:
     fragments: tuple[RemePlusFragment, ...]
     config: RemePlusConfig | None = None
     protected_ids: frozenset[str] = frozenset()
+    count_tokens: Callable[[str], int] | None = None
 
     def __post_init__(self) -> None:
         if not self.question.strip():
@@ -50,20 +57,46 @@ class ContextWindowOptimizer(Protocol):
 
 
 class ReMeContextOptimizer:
-    """Local ReMe+-inspired optimizer; no ReMe runtime integration."""
+    """Local ReMe+-inspired optimizer; no ReMe runtime integration.
+
+    ``optimization_profile`` defaults to ``PACE_CONTEXT_OPTIMIZATION_PROFILE``
+    (or ``baseline`` when unset).  Explicit request configs still take
+    precedence when supplied to :meth:`optimize`.
+    """
+
+    def __init__(
+        self,
+        optimization_profile: str | None = None,
+        *,
+        count_tokens: Callable[[str], int] | None = None,
+    ) -> None:
+        if optimization_profile is None:
+            optimization_profile = profile_from_env()
+        if optimization_profile not in SUPPORTED_OPTIMIZATION_PROFILES:
+            raise ValueError(
+                f"unknown optimization_profile: {optimization_profile!r}"
+            )
+        self.optimization_profile = optimization_profile
+        self.count_tokens = count_tokens or count_text_tokens
 
     def optimize(self, request: ContextWindowRequest) -> RemePlusResult:
+        config = request.config
+        if config is None:
+            config = RemePlusConfig(optimization_profile=self.optimization_profile)
         return select_reme_plus(
             request.question,
             request.fragments,
-            config=request.config,
+            config=config,
             protected_ids=request.protected_ids,
+            count_tokens=request.count_tokens or self.count_tokens,
         )
 
     def optimize_response(self, response: SearchResponse) -> SearchResponse:
         """Reorder a PACE response before prompt construction."""
         if not response.items:
-            default_config = RemePlusConfig()
+            default_config = RemePlusConfig(
+                optimization_profile=self.optimization_profile
+            )
             coverage, coverage_changes = _coverage_after_optimization(response, ())
             budget = dict(response.budget)
             budget["reme_context"] = {
@@ -74,12 +107,14 @@ class ReMeContextOptimizer:
                     response.budget.get("token_budget", default_config.token_budget)
                 ),
                 "within_budget": True,
+                "optimization_profile": self.optimization_profile,
             }
             trace = (
                 *response.trace,
                 {
                     "stage": "context_optimization",
                     "optimizer": "ReMeContextOptimizer",
+                    "optimization_profile": self.optimization_profile,
                     "evidence_label_policy": "preserve_package_indices",
                     "input_indices": [],
                     "selected_indices": [],
@@ -99,7 +134,9 @@ class ReMeContextOptimizer:
                 optimized,
                 fingerprint=_context_fingerprint(optimized, ()),
             )
-        default_config = RemePlusConfig()
+        default_config = RemePlusConfig(
+            optimization_profile=self.optimization_profile
+        )
         requested_k = int(response.budget.get("k", default_config.k))
         token_budget = int(
             response.budget.get("token_budget", default_config.token_budget)
@@ -135,11 +172,55 @@ class ReMeContextOptimizer:
         )
         if any(not item.line.strip() for item in response.items):
             raise ValueError("evidence item is missing its rendered line")
-        result = self.optimize(
-            ContextWindowRequest(response.question, fragments, config=config)
-        )
         by_id = {f"{item.anchor_id}:{item.index}": item for item in response.items}
-        ordered = tuple(by_id[fragment.id] for fragment in result.selected)
+        rendered_tokens = sum(
+            max(
+                max(0, int(item.line_tokens)),
+                self.count_tokens(item.line) + 2,
+            )
+            for item in response.items
+        )
+        # PACE has already applied role/applicability/version gates and its
+        # own token-budgeted selection.  When the complete package fits both
+        # k and B, ReMe must not silently drop complementary evidence merely
+        # because its own greedy tie-breaking differs.  Reordering/packing is
+        # still allowed, but the set is preserved.  If the package does not
+        # fit (or k is smaller), run the full ReMe selector and fail closed on
+        # facets that the dropped items used to cover.
+        preserve_fitting_set = (
+            self.optimization_profile != OPTIMIZATION_BASELINE
+            and requested_k >= len(response.items)
+            and rendered_tokens <= token_budget
+        )
+        if preserve_fitting_set:
+            ordered = tuple(response.items)
+            selection_budget: dict[str, Any] = {
+                "k": requested_k,
+                "token_budget": token_budget,
+                "used_tokens": rendered_tokens,
+                "packing_cost_tokens": rendered_tokens,
+                "packing_covers_rendered": True,
+                "n_selected": len(ordered),
+                "within_budget": True,
+                "within_k": len(ordered) <= requested_k,
+                "n_dropped_token_budget": 0,
+                "n_dropped_over_k": 0,
+                "budget_binding": False,
+                "preserved_fitting_item_set": True,
+                "optimization_profile": self.optimization_profile,
+            }
+        else:
+            result = self.optimize(
+                ContextWindowRequest(
+                    response.question,
+                    fragments,
+                    config=config,
+                    count_tokens=self.count_tokens,
+                )
+            )
+            ordered = tuple(by_id[fragment.id] for fragment in result.selected)
+            selection_budget = dict(result.selection.budget)
+            selection_budget["preserved_fitting_item_set"] = False
         evidence_block = (
             "\n\n".join(item.line for item in ordered)
             if ordered
@@ -147,12 +228,13 @@ class ReMeContextOptimizer:
         )
         coverage, coverage_changes = _coverage_after_optimization(response, ordered)
         budget = dict(response.budget)
-        budget["reme_context"] = dict(result.selection.budget)
+        budget["reme_context"] = selection_budget
         trace = (
             *response.trace,
             {
                 "stage": "context_optimization",
                 "optimizer": "ReMeContextOptimizer",
+                "optimization_profile": self.optimization_profile,
                 # Citation numbers remain the PACE package indices after
                 # ReMe reorders items; the evidence block must use the same
                 # numbers that PACE verify maps back to anchors.

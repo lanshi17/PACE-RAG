@@ -8,6 +8,12 @@ after selection to report post-hoc lexical/source metrics.
 """
 
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import argparse
 import copy
@@ -31,7 +37,7 @@ from reme_pace_adapter.facets import plan_search_facets
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_COMPARISON = REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-expanded-fragmented-bm25-comparison-v3.json"
-DEFAULT_DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+DEFAULT_DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 DEFAULT_STORE = REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store"
 DEFAULT_OUT = REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-transventricular-evidence-context-v1.json"
 RRF_K = 60

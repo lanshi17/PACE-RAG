@@ -1,0 +1,114 @@
+{
+  "confirmed_N": null,
+  "decision_rule_changed": false,
+  "fractional_power_for_probability_bound": 0.25,
+  "metrics": [
+    "misuse",
+    "final",
+    "faithfulness",
+    "completeness",
+    "required_statement_coverage",
+    "valid_answer_coverage"
+  ],
+  "scenarios": {
+    "disjoint_misuse": {
+      "P_minus_S": [
+        -0.06,
+        0.26,
+        0.23,
+        0.23,
+        0.23,
+        0.2
+      ],
+      "all_positive_N_upper_bound": 0.3976353643835253,
+      "expected_log_misuse_factor": -0.06113263923895537,
+      "family_percent_S_then_P": {
+        "CC": 6,
+        "CM": 6,
+        "MC": 12,
+        "WC": 20,
+        "WW": 56
+      },
+      "joint_upper_bounds": {
+        "240": 0.1091316055094287,
+        "480": 0.02995132824649488,
+        "60": 0.28780702330238384
+      },
+      "means": {
+        "P": [
+          0.06,
+          0.38,
+          0.41,
+          0.41,
+          0.41,
+          0.44
+        ],
+        "S": [
+          0.12,
+          0.12,
+          0.18,
+          0.18,
+          0.18,
+          0.24
+        ]
+      },
+      "moment": 0.9946270658247032,
+      "probability_misuse_point_and_product_only": {
+        "240": 0.019073355077069195,
+        "480": 0.004236719190493772,
+        "60": 0.04474023482857128
+      }
+    },
+    "shared_misuse": {
+      "P_minus_S": [
+        -0.06,
+        0.26,
+        0.23,
+        0.23,
+        0.23,
+        0.2
+      ],
+      "all_positive_N_upper_bound": 1.0,
+      "expected_log_misuse_factor": 0.03851123317034369,
+      "family_percent_S_then_P": {
+        "CC": 12,
+        "MC": 6,
+        "MM": 6,
+        "WC": 20,
+        "WW": 56
+      },
+      "joint_upper_bounds": {
+        "240": 1.0,
+        "480": 1.0,
+        "60": 0.7416546741815625
+      },
+      "means": {
+        "P": [
+          0.06,
+          0.38,
+          0.41,
+          0.41,
+          0.41,
+          0.44
+        ],
+        "S": [
+          0.12,
+          0.12,
+          0.18,
+          0.18,
+          0.18,
+          0.24
+        ]
+      },
+      "moment": 1.0104432931566412,
+      "probability_misuse_point_and_product_only": {
+        "240": 0.7803546320994997,
+        "480": 0.8463740084857388,
+        "60": 0.14980385060362372
+      }
+    }
+  },
+  "scope": "artificial_independent_family_laws_only_identical_nine_positions_within_family",
+  "stake": 0.9,
+  "threshold": 40.0
+}

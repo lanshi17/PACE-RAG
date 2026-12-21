@@ -1,5 +1,11 @@
 """Build a frozen, zero-request PACE fragment-rerank comparison input."""
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import copy
 import json
@@ -13,7 +19,7 @@ from benchmark.pace_research.gold_facet_evidence_coverage import (
 
 REPO = Path(__file__).resolve().parents[2]
 SOURCE = REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-expanded-fragmented-bm25-comparison-v3.json"
-DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 OUT = REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-fragment-reranked-comparison-v1.json"
 
 

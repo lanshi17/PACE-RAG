@@ -15,7 +15,13 @@ import json
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any
 
+from prenatal_rag.evidence.coverage_balance import (
+    annotate_coverage_metadata,
+    apply_optimization_profile,
+    term_jaccard_similarity,
+)
 from prenatal_rag.evidence.joint_selection import (
+    OPTIMIZATION_BASELINE,
     JointSelectionConfig,
     count_text_tokens,
     select_joint,
@@ -365,12 +371,27 @@ def search(
                 "rrf_k": RANKING_K,
             }
         )
+    optimization_profile = request.optimization_profile
+    if optimization_profile != OPTIMIZATION_BASELINE:
+        # ``facet_candidate_ids`` maps each planned query to the fused anchor
+        # or fragment IDs that survived retrieval.  It is gold-blind and is
+        # used only to protect multi-facet coverage during packing.
+        facet_membership = {
+            index: facet_candidate_ids.get(query, frozenset())
+            for index, query in enumerate(queries)
+        }
+        candidates = annotate_coverage_metadata(
+            candidates,
+            queries,
+            facet_membership=facet_membership,
+        )
     config = JointSelectionConfig(
         k=request.k,
         token_budget=request.token_budget,
         required_roles=request.required_roles,
         comparison_intent=request.comparison_intent,
     )
+    config = apply_optimization_profile(config, optimization_profile)
     selection = select_joint(
         candidates,
         k=request.k,
@@ -380,6 +401,11 @@ def search(
         comparison=request.comparison,
         count_tokens=count_tokens,
         config=config,
+        similarity=(
+            term_jaccard_similarity
+            if config.similarity_penalty > 0
+            else None
+        ),
     )
     package = build_package_from_selection(
         question=request.question,
@@ -410,10 +436,23 @@ def search(
             "facet_evidence_indices": facet_evidence_indices,
         }
     )
+    retrieval_trace.append(
+        {
+            "stage": "context_optimization_policy",
+            "profile": optimization_profile,
+            "coverage_weight": config.coverage_weight,
+            "facet_coverage_weight": config.facet_coverage_weight,
+            "token_cost_weight": config.token_cost_weight,
+            "relevance_weight": config.relevance_weight,
+            "similarity_penalty": config.similarity_penalty,
+            "gold_isolation": "query text and candidate text only",
+        }
+    )
     trace = tuple(retrieval_trace + [dict(step) for step in package.trace])
     budget = {
         **package.budget,
         "required_roles": sorted(role.value for role in request.required_roles),
+        "optimization_profile": optimization_profile,
     }
     payload = {
         "schema_version": SCHEMA_VERSION,

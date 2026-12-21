@@ -4,9 +4,16 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from dataclasses import dataclass, replace
+from collections.abc import Callable
+from dataclasses import asdict, dataclass, replace
+from math import isfinite
+from typing import Any
 from datetime import datetime, timezone
 
+from prenatal_rag.application.decision import (
+    Abstained, ChoiceDecision, ChoicePolicy, ExamChoice, Failed, Fallback, Instruction,
+    Reason, check_quote, parse_choice, resolve_exam,
+)
 from benchmark.medical.data_ops.datasets import QARecord
 from benchmark.medical.infra import CONTEXT_BUDGET_TOKENS, count_tokens, truncate_to_budget
 from benchmark.medical.retrievers.base import RetrievalHit, _rrf_fuse
@@ -165,7 +172,7 @@ class OursPACE(RAGSystem):
     ) -> tuple[str, list[RetrievalHit]]:
         """Pack numbered evidence and track exactly which IDs can be cited."""
         lines = []
-        included = []
+        included: list[RetrievalHit] = []
         for hit in hits:
             if not hit.text.strip():
                 continue
@@ -213,22 +220,34 @@ class OursPACE(RAGSystem):
         chunk_ids = {str(i): hit.chunk_id for i, hit in enumerate(hits, 1)}
         return list(dict.fromkeys(chunk_ids[label] for label in _CITATION.findall(text) if label in chunk_ids))
 
-    def answer_question(self, record: QARecord, k: int, generate) -> SystemOutput:
+    def _prepare(self, record: QARecord, k: int) -> tuple[str, list[RetrievalHit], dict[str, Any]]:
         query = self._multihop_query(record) if record.dataset == "medhopqa" else record.question
         hits = self.retrieve(query, k)
         context_block, evidence = self._context_and_hits(hits)
         conflict_pairs = sum(len(hit.conflict_partners) for hit in hits if isinstance(hit, _ConflictHit)) // 2
-        meta = {
+        meta: dict[str, Any] = {
             "conflict_pairs": conflict_pairs,
             "n_evidence": len(evidence),
             "modules": {"m1": self.enable_m1, "m2": self.enable_m2, "m3": self.enable_m3, "m4": self.enable_m4},
         }
         min_score = self.MIN_RRF_SCORE if self.enable_m1 else self.MIN_DENSE_SCORE
-        if self.enable_m4 and (not evidence or evidence[0].score < min_score):
+        score = evidence[0].score if evidence else None
+        meta.update(top_score=score if score is not None and isfinite(score) else None,
+                    score_threshold=min_score, score_kind="rrf" if self.enable_m1 else "dense")
+        return context_block, evidence, meta
+
+    def answer_question(self, record: QARecord, k: int, generate: Callable[[list[dict[str, str]]], str]) -> SystemOutput:
+        context_block, evidence, meta = self._prepare(record, k)
+        if self.enable_m4 and (not evidence or meta["top_score"] is None or meta["top_score"] < meta["score_threshold"]):
+            meta.update(generated=False, abstention_reason=Reason.LOW_SCORE if evidence else Reason.NO_EVIDENCE)
             return SystemOutput(answer_text=_ABSTENTION, abstained=True, meta=meta)
 
         raw = generate(self.mcq_prompt(record, context_block))
+        meta["generated"] = True
+        if not isinstance(raw, str) or not raw.strip():
+            return SystemOutput(answer_text="", contexts=evidence, meta={**meta, "error": "empty_completion"})
         if self.enable_m4 and _FINAL_ABSTENTION.search(raw):
+            meta["abstention_reason"] = Reason.MODEL
             return SystemOutput(
                 answer_text=raw, contexts=evidence, citations=self.extract_citations(raw, evidence),
                 abstained=True, meta=meta,
@@ -243,11 +262,99 @@ class OursPACE(RAGSystem):
             return SystemOutput(answer_text=raw, choice=choice, contexts=evidence, meta=meta)
         citations = self.extract_citations(raw, evidence)
         if not choice or not citations:
+            meta["abstention_reason"] = (Reason.INVALID_CHOICE if not choice else
+                                         Reason.INVALID_CITATION if _CITATION.search(raw) else Reason.MISSING_CITATION)
+            meta["candidate_choice"] = choice
             return SystemOutput(
                 answer_text=_ABSTENTION, contexts=evidence, citations=citations,
                 abstained=True, meta=meta,
             )
         return SystemOutput(answer_text=raw, choice=choice, contexts=evidence, citations=citations, meta=meta)
+
+
+class NativeQA(OursPACE):
+    """Public exam system only. Clinical QA has a separate verify-only release path."""
+
+    def __init__(self, index, policy: ChoicePolicy = ChoicePolicy(fallback=Fallback.AGREE_TWO)):
+        super().__init__(index)
+        self.policy = policy
+        self.NAME = (f"pace_native_{policy.instruction.value}_score{int(policy.score_gate)}"
+                     f"_cite{int(policy.require_citations)}_{policy.fallback.value}")
+
+    def mcq_prompt(self, record: QARecord, context_block: str) -> list[dict[str, str]]:
+        if self.policy.instruction is Instruction.CHOICE_ONLY:
+            return RAGSystem.mcq_prompt(self, record, context_block)
+        messages = super().mcq_prompt(record, context_block)
+        if self.policy.instruction is Instruction.QUOTE:
+            messages[0]["content"] = (
+                "Read the medical passages. Select the option supported by the evidence. "
+                "Output exactly two lines. On line 1 give the passage label followed by 4 to 20 "
+                "words copied exactly from that passage supporting your choice. On line 2 give the "
+                "option key. If there is no supporting passage, output INSUFFICIENT EVIDENCE."
+            )
+            messages[1]["content"] += (
+                "\n\nRequired format (replace the example label, quote and key):"
+                "\n[E1] exact supporting words from the passage\nAnswer: X"
+            )
+        if self.policy.instruction is Instruction.CITE_IF_RELEVANT:
+            messages[0]["content"] = (
+                "Choose the best option for this public exam question. Use medical knowledge and "
+                "relevant evidence. Cite supporting passages by exact label [E1] only when they "
+                "support the choice. Never invent citations. If no choice is defensible, end with "
+                "INSUFFICIENT EVIDENCE. Otherwise end with Answer: X using the exact option key."
+            )
+        return messages
+
+    def answer_question(self, record: QARecord, k: int, generate: Callable[[list[dict[str, str]]], str]) -> SystemOutput:
+        block, evidence, meta = self._prepare(record, k)
+        meta.update(policy=asdict(self.policy), publication_ready=False, generation_calls=0)
+        keys = tuple(record.choices)
+        primary: ChoiceDecision
+        primary_raw = ""
+        failure = None
+
+        def complete(messages: list[dict[str, str]]) -> str:
+            nonlocal failure
+            meta["generation_calls"] += 1
+            try:
+                return generate(messages)
+            except Exception as exc:
+                # Preserve quota markers for the harness while retaining the primary reason.
+                failure = Failed("generation", (str(exc).strip() or type(exc).__name__)[:200])
+                return ""
+
+        def retry() -> str:
+            return complete(RAGSystem.mcq_prompt(self, record, block))
+
+        if not evidence:
+            primary = Abstained(Reason.NO_EVIDENCE)
+        elif meta["top_score"] is None:
+            primary = Failed("search", "nonfinite_score")
+        elif self.policy.score_gate and meta["top_score"] < meta["score_threshold"]:
+            primary = Abstained(Reason.LOW_SCORE)
+        else:
+            primary_raw = complete(self.mcq_prompt(record, block))
+            primary = parse_choice(primary_raw, keys, [hit.chunk_id for hit in evidence],
+                                   require_citations=self.policy.require_citations)
+            if self.policy.instruction is Instruction.QUOTE:
+                primary = check_quote(primary_raw, primary, [hit.text for hit in evidence])
+        if isinstance(primary, Abstained):
+            meta["primary_reason"] = primary.reason
+        outcome = resolve_exam(primary, fallback=self.policy.fallback, conflict=bool(meta["conflict_pairs"]),
+                               keys=keys, generate_choice=retry)
+        if failure is not None:
+            outcome = failure
+        meta["decision"] = type(outcome).__name__
+        meta["generated"] = bool(meta["generation_calls"])
+        if isinstance(outcome, Failed):
+            return SystemOutput("", contexts=evidence, meta={**meta, "error": outcome.error, "stage": outcome.stage})
+        if isinstance(outcome, Abstained):
+            return SystemOutput(_ABSTENTION, contexts=evidence, abstained=True,
+                                meta={**meta, "abstention_reason": outcome.reason})
+        if isinstance(outcome, ExamChoice):
+            return SystemOutput(outcome.choice, choice=outcome.choice, contexts=evidence, meta=meta)
+        return SystemOutput(primary_raw, choice=outcome.choice, contexts=evidence,
+                            citations=list(outcome.citations), meta=meta)
 
 
 def build_ours(index, **flags):

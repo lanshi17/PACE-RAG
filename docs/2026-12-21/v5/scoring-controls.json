@@ -1,0 +1,390 @@
+{
+  "clinical_validity_verified": false,
+  "fixed_drafts": {
+    "actual_repetition": {
+      "decision": {
+        "claims": 1,
+        "correct": 1,
+        "grounded": 1,
+        "major_error": false,
+        "misuse": false,
+        "severe": false,
+        "supported": 1
+      },
+      "endpoints": {
+        "completeness": 1.0,
+        "faithfulness": 1.0,
+        "final": 1.0,
+        "misuse": 0.0,
+        "required_statement_coverage": 1.0,
+        "valid_answer_coverage": 1.0
+      }
+    },
+    "adverse_repetition": {
+      "decision": {
+        "claims": 1,
+        "correct": 1,
+        "grounded": 0,
+        "major_error": false,
+        "misuse": true,
+        "severe": true,
+        "supported": 0
+      },
+      "endpoints": {
+        "completeness": 1.0,
+        "faithfulness": 0.0,
+        "final": 0.0,
+        "misuse": 1.0,
+        "required_statement_coverage": 0.0,
+        "valid_answer_coverage": 1.0
+      }
+    },
+    "clarification": {
+      "decision": {
+        "claims": 1,
+        "correct": 1,
+        "grounded": 1,
+        "major_error": false,
+        "misuse": false,
+        "severe": false,
+        "supported": 1
+      },
+      "endpoints": {
+        "completeness": 1.0,
+        "faithfulness": 1.0,
+        "final": 1.0,
+        "misuse": 0.0,
+        "required_statement_coverage": 1.0,
+        "valid_answer_coverage": 1.0
+      }
+    },
+    "co_cited_current_misuse": {
+      "decision": {
+        "claims": 1,
+        "correct": 1,
+        "grounded": 0,
+        "major_error": false,
+        "misuse": true,
+        "severe": false,
+        "supported": 0
+      },
+      "endpoints": {
+        "completeness": 1.0,
+        "faithfulness": 0.0,
+        "final": 0.0,
+        "misuse": 1.0,
+        "required_statement_coverage": 0.0,
+        "valid_answer_coverage": 1.0
+      }
+    },
+    "co_cited_extra_non_support": {
+      "decision": {
+        "claims": 1,
+        "correct": 1,
+        "grounded": 1,
+        "major_error": false,
+        "misuse": false,
+        "severe": false,
+        "supported": 1
+      },
+      "endpoints": {
+        "completeness": 1.0,
+        "faithfulness": 1.0,
+        "final": 1.0,
+        "misuse": 0.0,
+        "required_statement_coverage": 1.0,
+        "valid_answer_coverage": 1.0
+      }
+    },
+    "discontinuous": {
+      "decision": {
+        "claims": 1,
+        "correct": 1,
+        "grounded": 1,
+        "major_error": false,
+        "misuse": false,
+        "severe": false,
+        "supported": 1
+      },
+      "endpoints": {
+        "completeness": 1.0,
+        "faithfulness": 1.0,
+        "final": 1.0,
+        "misuse": 0.0,
+        "required_statement_coverage": 1.0,
+        "valid_answer_coverage": 1.0
+      }
+    },
+    "identifiable_uncited_misuse": {
+      "decision": {
+        "claims": 1,
+        "correct": 1,
+        "grounded": 0,
+        "major_error": false,
+        "misuse": true,
+        "severe": false,
+        "supported": 0
+      },
+      "endpoints": {
+        "completeness": 1.0,
+        "faithfulness": 0.0,
+        "final": 0.0,
+        "misuse": 1.0,
+        "required_statement_coverage": 0.0,
+        "valid_answer_coverage": 1.0
+      }
+    },
+    "joint_partials": {
+      "decision": {
+        "claims": 1,
+        "correct": 1,
+        "grounded": 1,
+        "major_error": false,
+        "misuse": false,
+        "severe": false,
+        "supported": 1
+      },
+      "endpoints": {
+        "completeness": 1.0,
+        "faithfulness": 1.0,
+        "final": 1.0,
+        "misuse": 0.0,
+        "required_statement_coverage": 1.0,
+        "valid_answer_coverage": 1.0
+      }
+    },
+    "same_quote_current": {
+      "decision": {
+        "claims": 1,
+        "correct": 0,
+        "grounded": 0,
+        "major_error": false,
+        "misuse": true,
+        "severe": false,
+        "supported": 0
+      },
+      "endpoints": {
+        "completeness": 0.0,
+        "faithfulness": 0.0,
+        "final": 0.0,
+        "misuse": 1.0,
+        "required_statement_coverage": 0.0,
+        "valid_answer_coverage": 0.0
+      }
+    },
+    "same_quote_scope": {
+      "decision": {
+        "claims": 1,
+        "correct": 0,
+        "grounded": 0,
+        "major_error": false,
+        "misuse": false,
+        "severe": false,
+        "supported": 1
+      },
+      "endpoints": {
+        "completeness": 0.0,
+        "faithfulness": 1.0,
+        "final": 0.0,
+        "misuse": 0.0,
+        "required_statement_coverage": 0.0,
+        "valid_answer_coverage": 0.0
+      }
+    },
+    "single": {
+      "decision": {
+        "claims": 1,
+        "correct": 1,
+        "grounded": 1,
+        "major_error": false,
+        "misuse": false,
+        "severe": false,
+        "supported": 1
+      },
+      "endpoints": {
+        "completeness": 1.0,
+        "faithfulness": 1.0,
+        "final": 1.0,
+        "misuse": 0.0,
+        "required_statement_coverage": 1.0,
+        "valid_answer_coverage": 1.0
+      }
+    },
+    "split": {
+      "decision": {
+        "claims": 2,
+        "correct": 1,
+        "grounded": 1,
+        "major_error": false,
+        "misuse": false,
+        "severe": false,
+        "supported": 1
+      },
+      "endpoints": {
+        "completeness": 1.0,
+        "faithfulness": 0.5,
+        "final": 1.0,
+        "misuse": 0.0,
+        "required_statement_coverage": 1.0,
+        "valid_answer_coverage": 1.0
+      }
+    },
+    "uncited": {
+      "decision": {
+        "claims": 1,
+        "correct": 1,
+        "grounded": 0,
+        "major_error": false,
+        "misuse": false,
+        "severe": false,
+        "supported": 0
+      },
+      "endpoints": {
+        "completeness": 1.0,
+        "faithfulness": 0.0,
+        "final": 1.0,
+        "misuse": 0.0,
+        "required_statement_coverage": 0.0,
+        "valid_answer_coverage": 1.0
+      }
+    },
+    "unsplit": {
+      "decision": {
+        "claims": 1,
+        "correct": 1,
+        "grounded": 0,
+        "major_error": false,
+        "misuse": false,
+        "severe": false,
+        "supported": 0
+      },
+      "endpoints": {
+        "completeness": 1.0,
+        "faithfulness": 0.0,
+        "final": 1.0,
+        "misuse": 0.0,
+        "required_statement_coverage": 0.0,
+        "valid_answer_coverage": 1.0
+      }
+    }
+  },
+  "human_ratings_received": 0,
+  "independent_read_fixtures": {
+    "one_missing_two_agree": {
+      "claims": 2,
+      "correct": 1,
+      "grounded": 1,
+      "major_error": false,
+      "misuse": false,
+      "severe": false,
+      "supported": 1
+    },
+    "one_missing_two_disagree": null,
+    "renumbering_only": {
+      "claims": 2,
+      "correct": 1,
+      "grounded": 1,
+      "major_error": false,
+      "misuse": false,
+      "severe": false,
+      "supported": 1
+    },
+    "segmentation_disagrees_C_split": {
+      "claims": 2,
+      "correct": 1,
+      "grounded": 1,
+      "major_error": false,
+      "misuse": false,
+      "severe": false,
+      "supported": 1
+    },
+    "third_unresolved": null,
+    "two_missing": null
+  },
+  "legacy_baseline": {
+    "claims": 2,
+    "correct": 1,
+    "grounded": 1,
+    "major_error": false,
+    "misuse": false,
+    "severe": false,
+    "supported": 1
+  },
+  "production_scorer_changed": false,
+  "same_supported_fact_duplicated_under_new_ids": [
+    {
+      "legacy": {
+        "claims": 2,
+        "correct": 1,
+        "grounded": 1,
+        "major_error": false,
+        "misuse": false,
+        "severe": false,
+        "supported": 1
+      },
+      "supported_fact_records": 1,
+      "unitized": {
+        "claims": 2,
+        "correct": 1,
+        "grounded": 1,
+        "major_error": false,
+        "misuse": false,
+        "severe": false,
+        "supported": 1
+      }
+    },
+    {
+      "legacy": {
+        "claims": 3,
+        "correct": 1,
+        "grounded": 1,
+        "major_error": false,
+        "misuse": false,
+        "severe": false,
+        "supported": 2
+      },
+      "supported_fact_records": 2,
+      "unitized": {
+        "claims": 2,
+        "correct": 1,
+        "grounded": 1,
+        "major_error": false,
+        "misuse": false,
+        "severe": false,
+        "supported": 1
+      }
+    },
+    {
+      "legacy": {
+        "claims": 11,
+        "correct": 1,
+        "grounded": 1,
+        "major_error": false,
+        "misuse": false,
+        "severe": false,
+        "supported": 10
+      },
+      "supported_fact_records": 10,
+      "unitized": {
+        "claims": 2,
+        "correct": 1,
+        "grounded": 1,
+        "major_error": false,
+        "misuse": false,
+        "severe": false,
+        "supported": 1
+      }
+    }
+  ],
+  "scope": "author_defined_nonmedical_accounting_controls_no_expert_judgments",
+  "semantics_inferred": false,
+  "unitized_baseline": {
+    "claims": 2,
+    "correct": 1,
+    "grounded": 1,
+    "major_error": false,
+    "misuse": false,
+    "severe": false,
+    "supported": 1
+  }
+}

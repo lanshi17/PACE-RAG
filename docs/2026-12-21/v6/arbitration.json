@@ -1,0 +1,60 @@
+{
+  "approved_gold": 0,
+  "calendar_literal_check": {
+    "clinical_interpretation_verified": false,
+    "concept_field_contains_all_five_literal_dates": true,
+    "intervening_day_in_change_field": true,
+    "scope_contains_all_five_literal_dates": true
+  },
+  "clinical_signoff": false,
+  "groups": 9,
+  "initial_header_patterns": {
+    "explicit_initial_position_tokens_in_mapping": 0,
+    "groups_with_only_diagonal_headers": 9,
+    "scope_question_headers": 27
+  },
+  "overlapping_AB_flags": {
+    "ambiguous_target": 3,
+    "different_question": 1,
+    "different_side": 1,
+    "multiple_arrows": 8,
+    "placeholder_mismatch": 3,
+    "repeated_position": 2
+  },
+  "positions": 559,
+  "provenance": {
+    "cancelled": 0,
+    "completed_export_verified_against_second_channel": false,
+    "drafts": 0,
+    "inferred_review_minutes": null,
+    "insert_span_seconds": 12.932139,
+    "matched_submissions": 9,
+    "predictions": 0,
+    "project": 60,
+    "raw_sql_sha256": "731b06ad619749bf340dd16b2ec3a43787437c94a631446dbf08aad4dd28fdf9",
+    "recommendation_aliases_only": {
+      "resolved": 9
+    },
+    "result_fields_without_origin": 54,
+    "snapshot_filename_utc": "2026-12-21T08:38:05Z",
+    "sql_lock_sha256": "426145460402c98ac3f9409393cbf393a3d48cbc428b2c2819e06dbc23c842eb",
+    "submissions_without_lead_time": 9
+  },
+  "questions": 27,
+  "scope": "development_recommendations_only_no_automatic_adjudication",
+  "software_decisions": 0,
+  "structural_counts": {
+    "AB_flagged": 13,
+    "AB_mapping_mentions": 451,
+    "AB_original_none": 54,
+    "AB_positions": 449,
+    "AB_seen": 449,
+    "AB_unique_mentions": 447,
+    "AB_unique_unflagged": 436,
+    "C_positions_for_review": 110,
+    "concept_declarations": 82,
+    "groups_with_AB_flags": 7,
+    "out_of_roster_numbers": 0,
+    "unparsed_fragments": 0
+  }
+}

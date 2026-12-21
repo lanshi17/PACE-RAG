@@ -9,6 +9,12 @@
 """
 
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import json
 from pathlib import Path
@@ -57,7 +63,7 @@ def main() -> None:
     seed_order = [
         q["question_id"]
         for q in json.loads(
-            Path("benchmark/qa/dataset/unified_62_seed42.json").read_text(encoding="utf-8")
+            dataset_path("prenatal-qa-unified62-seed42").read_text(encoding="utf-8")
         )
     ]
     rows.sort(key=lambda r: seed_order.index(r["question_id"]))

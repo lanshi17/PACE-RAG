@@ -1,0 +1,2316 @@
+{
+  "batch_worlds": 32,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261010,
+  "conditional_both_weights_S_then_P": {
+    "CC": 14,
+    "CM": 2,
+    "MC": 8
+  },
+  "confirmed_N": null,
+  "gate_percent": {
+    "P_only": 20,
+    "both": 24,
+    "neither": 56
+  },
+  "hidden_execution_allowed": false,
+  "max_MC_SE": 0.011180339887498949,
+  "rows": [
+    {
+      "N": 60,
+      "joint_rate": 0.1295,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1244,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "fixed",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 71654,
+        "both": 86710,
+        "neither": 201636
+      },
+      "simultaneous_MC_lower": 0.0882616841901724,
+      "v2_joint_passed": 1152,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 1959,
+        "misuse": 259,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 1999
+      },
+      "v3_joint_passed": 259,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "joint_rate": 0.145,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1539,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "independent_questions",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 71845,
+        "both": 86848,
+        "neither": 201307
+      },
+      "simultaneous_MC_lower": 0.10376168419017238,
+      "v2_joint_passed": 1539,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 290,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 290,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "joint_rate": 0.127,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0.75,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1223,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "repeat_same_75",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 71654,
+        "both": 86710,
+        "neither": 201636
+      },
+      "simultaneous_MC_lower": 0.0857616841901724,
+      "v2_joint_passed": 1117,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 1949,
+        "misuse": 254,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 1999
+      },
+      "v3_joint_passed": 254,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "joint_rate": 0.1305,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 1,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1261,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "repeat_same_100",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 71654,
+        "both": 86710,
+        "neither": 201636
+      },
+      "simultaneous_MC_lower": 0.0892616841901724,
+      "v2_joint_passed": 1080,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 1942,
+        "misuse": 261,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 1999
+      },
+      "v3_joint_passed": 261,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "joint_rate": 0.1165,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 1,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1319,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "family_identical",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 71736,
+        "both": 86766,
+        "neither": 201498
+      },
+      "simultaneous_MC_lower": 0.0752616841901724,
+      "v2_joint_passed": 742,
+      "v3_each_passed": {
+        "completeness": 1981,
+        "faithfulness": 1981,
+        "final": 1773,
+        "misuse": 235,
+        "required_statement_coverage": 1981,
+        "valid_answer_coverage": 1984
+      },
+      "v3_joint_passed": 233,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "joint_rate": 0.075,
+      "parameters": {
+        "added_risk": 0.05,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1004,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.225,
+        "faithfulness": 0.225,
+        "final": 0.25,
+        "misuse": -0.05,
+        "required_statement_coverage": 0.225,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.19,
+        "WM": 0.01,
+        "WW": 0.56
+      },
+      "scenario": "P_only_error_05",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 71654,
+        "both": 86710,
+        "neither": 201636
+      },
+      "simultaneous_MC_lower": 0.03376168419017239,
+      "v2_joint_passed": 848,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 1948,
+        "misuse": 150,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 1999
+      },
+      "v3_joint_passed": 150,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "joint_rate": 0.0465,
+      "parameters": {
+        "added_risk": 0.1,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 738,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.22,
+        "faithfulness": 0.22,
+        "final": 0.24,
+        "misuse": -0.04,
+        "required_statement_coverage": 0.22,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.18,
+        "WM": 0.02,
+        "WW": 0.56
+      },
+      "scenario": "P_only_error_10",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 71654,
+        "both": 86710,
+        "neither": 201636
+      },
+      "simultaneous_MC_lower": 0.005261684190172394,
+      "v2_joint_passed": 572,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 1937,
+        "misuse": 93,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 1999
+      },
+      "v3_joint_passed": 93,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "joint_rate": 0.0035,
+      "parameters": {
+        "added_risk": 0.3,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 237,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.2,
+        "faithfulness": 0.2,
+        "final": 0.2,
+        "misuse": -0.0,
+        "required_statement_coverage": 0.2,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.14,
+        "WM": 0.06,
+        "WW": 0.56
+      },
+      "scenario": "P_only_error_30_null",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 71654,
+        "both": 86710,
+        "neither": 201636
+      },
+      "simultaneous_MC_lower": 0.0,
+      "v2_joint_passed": 110,
+      "v3_each_passed": {
+        "completeness": 1998,
+        "faithfulness": 1998,
+        "final": 1830,
+        "misuse": 7,
+        "required_statement_coverage": 1998,
+        "valid_answer_coverage": 1999
+      },
+      "v3_joint_passed": 7,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "joint_rate": 0.0065,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0.5
+      },
+      "point_target_passed": 370,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.215,
+        "faithfulness": 0.215,
+        "final": 0.23,
+        "misuse": -0.03,
+        "required_statement_coverage": 0.215,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.15,
+        "CM": 0.01,
+        "MC": 0.04,
+        "MM": 0.04,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "half_both_same",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 71654,
+        "both": 86710,
+        "neither": 201636
+      },
+      "simultaneous_MC_lower": 0.0,
+      "v2_joint_passed": 348,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 1977,
+        "misuse": 13,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 1999
+      },
+      "v3_joint_passed": 13,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "joint_rate": 0.0,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 1
+      },
+      "point_target_passed": 0,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.2,
+        "faithfulness": 0.2,
+        "final": 0.2,
+        "misuse": 0.0,
+        "required_statement_coverage": 0.2,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.16,
+        "CM": 0.0,
+        "MC": 0.0,
+        "MM": 0.08,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "no_effect_on_both",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 71654,
+        "both": 86710,
+        "neither": 201636
+      },
+      "simultaneous_MC_lower": 0.0,
+      "v2_joint_passed": 0,
+      "v3_each_passed": {
+        "completeness": 1999,
+        "faithfulness": 1999,
+        "final": 1999,
+        "misuse": 0,
+        "required_statement_coverage": 1999,
+        "valid_answer_coverage": 1999
+      },
+      "v3_joint_passed": 0,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "joint_rate": 0.0715,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0.02,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 988,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "review_loss",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 71654,
+        "both": 86710,
+        "neither": 201636
+      },
+      "simultaneous_MC_lower": 0.03026168419017239,
+      "v2_joint_passed": 896,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 1948,
+        "misuse": 143,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 1996
+      },
+      "v3_joint_passed": 143,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "joint_rate": 0.076,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0.02,
+        "p_outage": 0,
+        "question_loss": true,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 971,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "review_loss_question",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 71775,
+        "both": 86884,
+        "neither": 201341
+      },
+      "simultaneous_MC_lower": 0.03476168419017239,
+      "v2_joint_passed": 862,
+      "v3_each_passed": {
+        "completeness": 1997,
+        "faithfulness": 1997,
+        "final": 1948,
+        "misuse": 152,
+        "required_statement_coverage": 1997,
+        "valid_answer_coverage": 1991
+      },
+      "v3_joint_passed": 152,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "joint_rate": 0.1095,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0.05,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1161,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "S_failure",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 71654,
+        "both": 86710,
+        "neither": 201636
+      },
+      "simultaneous_MC_lower": 0.0682616841901724,
+      "v2_joint_passed": 1066,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 1957,
+        "misuse": 219,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 1999
+      },
+      "v3_joint_passed": 219,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "joint_rate": 0.0335,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0.05,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 710,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "P_failure",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 71654,
+        "both": 86710,
+        "neither": 201636
+      },
+      "simultaneous_MC_lower": 0.0,
+      "v2_joint_passed": 596,
+      "v3_each_passed": {
+        "completeness": 1998,
+        "faithfulness": 1998,
+        "final": 1932,
+        "misuse": 70,
+        "required_statement_coverage": 1998,
+        "valid_answer_coverage": 1978
+      },
+      "v3_joint_passed": 67,
+      "worlds": 2000
+    },
+    {
+      "N": 60,
+      "joint_rate": 0.0065,
+      "parameters": {
+        "added_risk": 0.05,
+        "family_share": 0.5,
+        "missing": 0.02,
+        "p_outage": 0.05,
+        "question_loss": false,
+        "repeat_share": 0.75,
+        "s_outage": 0.05,
+        "same_inputs": 0
+      },
+      "point_target_passed": 302,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.225,
+        "faithfulness": 0.225,
+        "final": 0.25,
+        "misuse": -0.05,
+        "required_statement_coverage": 0.225,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.19,
+        "WM": 0.01,
+        "WW": 0.56
+      },
+      "scenario": "joint_stress",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 71654,
+        "both": 86710,
+        "neither": 201636
+      },
+      "simultaneous_MC_lower": 0.0,
+      "v2_joint_passed": 217,
+      "v3_each_passed": {
+        "completeness": 1981,
+        "faithfulness": 1981,
+        "final": 1866,
+        "misuse": 14,
+        "required_statement_coverage": 1981,
+        "valid_answer_coverage": 1960
+      },
+      "v3_joint_passed": 13,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "joint_rate": 0.6925,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1515,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "fixed",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 289231,
+        "both": 345079,
+        "neither": 805690
+      },
+      "simultaneous_MC_lower": 0.6512616841901724,
+      "v2_joint_passed": 1515,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 1385,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 1385,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "joint_rate": 0.917,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1834,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "independent_questions",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 288609,
+        "both": 345524,
+        "neither": 805867
+      },
+      "simultaneous_MC_lower": 0.8757616841901724,
+      "v2_joint_passed": 1834,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 1834,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 1834,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "joint_rate": 0.6365,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0.75,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1472,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "repeat_same_75",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 289231,
+        "both": 345079,
+        "neither": 805690
+      },
+      "simultaneous_MC_lower": 0.5952616841901723,
+      "v2_joint_passed": 1472,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 1273,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 1273,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "joint_rate": 0.6285,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 1,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1482,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "repeat_same_100",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 289231,
+        "both": 345079,
+        "neither": 805690
+      },
+      "simultaneous_MC_lower": 0.5872616841901723,
+      "v2_joint_passed": 1482,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 1257,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 1257,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "joint_rate": 0.3725,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 1,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1456,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "family_identical",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 289299,
+        "both": 345057,
+        "neither": 805644
+      },
+      "simultaneous_MC_lower": 0.3312616841901724,
+      "v2_joint_passed": 1456,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 745,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 745,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "joint_rate": 0.37,
+      "parameters": {
+        "added_risk": 0.05,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1004,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.225,
+        "faithfulness": 0.225,
+        "final": 0.25,
+        "misuse": -0.05,
+        "required_statement_coverage": 0.225,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.19,
+        "WM": 0.01,
+        "WW": 0.56
+      },
+      "scenario": "P_only_error_05",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 289231,
+        "both": 345079,
+        "neither": 805690
+      },
+      "simultaneous_MC_lower": 0.3287616841901724,
+      "v2_joint_passed": 1004,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 740,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 740,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "joint_rate": 0.1695,
+      "parameters": {
+        "added_risk": 0.1,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 563,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.22,
+        "faithfulness": 0.22,
+        "final": 0.24,
+        "misuse": -0.04,
+        "required_statement_coverage": 0.22,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.18,
+        "WM": 0.02,
+        "WW": 0.56
+      },
+      "scenario": "P_only_error_10",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 289231,
+        "both": 345079,
+        "neither": 805690
+      },
+      "simultaneous_MC_lower": 0.12826168419017242,
+      "v2_joint_passed": 563,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 339,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 339,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "joint_rate": 0.001,
+      "parameters": {
+        "added_risk": 0.3,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 16,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.2,
+        "faithfulness": 0.2,
+        "final": 0.2,
+        "misuse": -0.0,
+        "required_statement_coverage": 0.2,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.14,
+        "WM": 0.06,
+        "WW": 0.56
+      },
+      "scenario": "P_only_error_30_null",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 289231,
+        "both": 345079,
+        "neither": 805690
+      },
+      "simultaneous_MC_lower": 0.0,
+      "v2_joint_passed": 16,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 2,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 2,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "joint_rate": 0.041,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0.5
+      },
+      "point_target_passed": 82,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.215,
+        "faithfulness": 0.215,
+        "final": 0.23,
+        "misuse": -0.03,
+        "required_statement_coverage": 0.215,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.15,
+        "CM": 0.01,
+        "MC": 0.04,
+        "MM": 0.04,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "half_both_same",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 289231,
+        "both": 345079,
+        "neither": 805690
+      },
+      "simultaneous_MC_lower": 0.0,
+      "v2_joint_passed": 82,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 82,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 82,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "joint_rate": 0.0,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 1
+      },
+      "point_target_passed": 0,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.2,
+        "faithfulness": 0.2,
+        "final": 0.2,
+        "misuse": 0.0,
+        "required_statement_coverage": 0.2,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.16,
+        "CM": 0.0,
+        "MC": 0.0,
+        "MM": 0.08,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "no_effect_on_both",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 289231,
+        "both": 345079,
+        "neither": 805690
+      },
+      "simultaneous_MC_lower": 0.0,
+      "v2_joint_passed": 0,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 0,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 0,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "joint_rate": 0.4535,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0.02,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1023,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "review_loss",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 289231,
+        "both": 345079,
+        "neither": 805690
+      },
+      "simultaneous_MC_lower": 0.4122616841901724,
+      "v2_joint_passed": 1023,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 907,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 907,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "joint_rate": 0.4495,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0.02,
+        "p_outage": 0,
+        "question_loss": true,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1013,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "review_loss_question",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 289243,
+        "both": 345574,
+        "neither": 805183
+      },
+      "simultaneous_MC_lower": 0.4082616841901724,
+      "v2_joint_passed": 1013,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 899,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 899,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "joint_rate": 0.608,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0.05,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1327,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "S_failure",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 289231,
+        "both": 345079,
+        "neither": 805690
+      },
+      "simultaneous_MC_lower": 0.5667616841901724,
+      "v2_joint_passed": 1327,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 1216,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 1216,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "joint_rate": 0.2205,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0.05,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 490,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "P_failure",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 289231,
+        "both": 345079,
+        "neither": 805690
+      },
+      "simultaneous_MC_lower": 0.1792616841901724,
+      "v2_joint_passed": 490,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 441,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 441,
+      "worlds": 2000
+    },
+    {
+      "N": 240,
+      "joint_rate": 0.014,
+      "parameters": {
+        "added_risk": 0.05,
+        "family_share": 0.5,
+        "missing": 0.02,
+        "p_outage": 0.05,
+        "question_loss": false,
+        "repeat_share": 0.75,
+        "s_outage": 0.05,
+        "same_inputs": 0
+      },
+      "point_target_passed": 38,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.225,
+        "faithfulness": 0.225,
+        "final": 0.25,
+        "misuse": -0.05,
+        "required_statement_coverage": 0.225,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.19,
+        "WM": 0.01,
+        "WW": 0.56
+      },
+      "scenario": "joint_stress",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 289231,
+        "both": 345079,
+        "neither": 805690
+      },
+      "simultaneous_MC_lower": 0.0,
+      "v2_joint_passed": 38,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 28,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 28,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "joint_rate": 0.805,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1635,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "fixed",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 577253,
+        "both": 689276,
+        "neither": 1613471
+      },
+      "simultaneous_MC_lower": 0.7637616841901724,
+      "v2_joint_passed": 1635,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 1610,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 1610,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "joint_rate": 0.9725,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1945,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "independent_questions",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 575287,
+        "both": 690727,
+        "neither": 1613986
+      },
+      "simultaneous_MC_lower": 0.9312616841901724,
+      "v2_joint_passed": 1945,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 1945,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 1945,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "joint_rate": 0.788,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0.75,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1615,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "repeat_same_75",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 577253,
+        "both": 689276,
+        "neither": 1613471
+      },
+      "simultaneous_MC_lower": 0.7467616841901724,
+      "v2_joint_passed": 1615,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 1576,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 1576,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "joint_rate": 0.787,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 1,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1613,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "repeat_same_100",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 577253,
+        "both": 689276,
+        "neither": 1613471
+      },
+      "simultaneous_MC_lower": 0.7457616841901724,
+      "v2_joint_passed": 1613,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 1574,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 1574,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "joint_rate": 0.462,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 1,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1556,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "family_identical",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 577605,
+        "both": 690141,
+        "neither": 1612254
+      },
+      "simultaneous_MC_lower": 0.4207616841901724,
+      "v2_joint_passed": 1556,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 924,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 924,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "joint_rate": 0.444,
+      "parameters": {
+        "added_risk": 0.05,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 977,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.225,
+        "faithfulness": 0.225,
+        "final": 0.25,
+        "misuse": -0.05,
+        "required_statement_coverage": 0.225,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.19,
+        "WM": 0.01,
+        "WW": 0.56
+      },
+      "scenario": "P_only_error_05",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 577253,
+        "both": 689276,
+        "neither": 1613471
+      },
+      "simultaneous_MC_lower": 0.4027616841901724,
+      "v2_joint_passed": 977,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 888,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 888,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "joint_rate": 0.14,
+      "parameters": {
+        "added_risk": 0.1,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 392,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.22,
+        "faithfulness": 0.22,
+        "final": 0.24,
+        "misuse": -0.04,
+        "required_statement_coverage": 0.22,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.18,
+        "WM": 0.02,
+        "WW": 0.56
+      },
+      "scenario": "P_only_error_10",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 577253,
+        "both": 689276,
+        "neither": 1613471
+      },
+      "simultaneous_MC_lower": 0.09876168419017241,
+      "v2_joint_passed": 392,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 280,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 280,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "joint_rate": 0.0,
+      "parameters": {
+        "added_risk": 0.3,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.2,
+        "faithfulness": 0.2,
+        "final": 0.2,
+        "misuse": -0.0,
+        "required_statement_coverage": 0.2,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.14,
+        "WM": 0.06,
+        "WW": 0.56
+      },
+      "scenario": "P_only_error_30_null",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 577253,
+        "both": 689276,
+        "neither": 1613471
+      },
+      "simultaneous_MC_lower": 0.0,
+      "v2_joint_passed": 1,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 0,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 0,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "joint_rate": 0.003,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0.5
+      },
+      "point_target_passed": 6,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.215,
+        "faithfulness": 0.215,
+        "final": 0.23,
+        "misuse": -0.03,
+        "required_statement_coverage": 0.215,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.15,
+        "CM": 0.01,
+        "MC": 0.04,
+        "MM": 0.04,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "half_both_same",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 577253,
+        "both": 689276,
+        "neither": 1613471
+      },
+      "simultaneous_MC_lower": 0.0,
+      "v2_joint_passed": 6,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 6,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 6,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "joint_rate": 0.0,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 1
+      },
+      "point_target_passed": 0,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.2,
+        "faithfulness": 0.2,
+        "final": 0.2,
+        "misuse": 0.0,
+        "required_statement_coverage": 0.2,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.16,
+        "CM": 0.0,
+        "MC": 0.0,
+        "MM": 0.08,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "no_effect_on_both",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 577253,
+        "both": 689276,
+        "neither": 1613471
+      },
+      "simultaneous_MC_lower": 0.0,
+      "v2_joint_passed": 0,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 0,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 0,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "joint_rate": 0.4805,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0.02,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 971,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "review_loss",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 577253,
+        "both": 689276,
+        "neither": 1613471
+      },
+      "simultaneous_MC_lower": 0.43926168419017236,
+      "v2_joint_passed": 971,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 961,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 961,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "joint_rate": 0.4895,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0.02,
+        "p_outage": 0,
+        "question_loss": true,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 994,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "review_loss_question",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 576310,
+        "both": 689790,
+        "neither": 1613900
+      },
+      "simultaneous_MC_lower": 0.44826168419017237,
+      "v2_joint_passed": 994,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 979,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 979,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "joint_rate": 0.708,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0.05,
+        "same_inputs": 0
+      },
+      "point_target_passed": 1424,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "S_failure",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 577253,
+        "both": 689276,
+        "neither": 1613471
+      },
+      "simultaneous_MC_lower": 0.6667616841901723,
+      "v2_joint_passed": 1424,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 1416,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 1416,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "joint_rate": 0.146,
+      "parameters": {
+        "added_risk": 0,
+        "family_share": 0.5,
+        "missing": 0,
+        "p_outage": 0.05,
+        "question_loss": false,
+        "repeat_share": 0,
+        "s_outage": 0,
+        "same_inputs": 0
+      },
+      "point_target_passed": 295,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.23,
+        "faithfulness": 0.23,
+        "final": 0.26,
+        "misuse": -0.06,
+        "required_statement_coverage": 0.23,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.2,
+        "WM": 0.0,
+        "WW": 0.56
+      },
+      "scenario": "P_failure",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 577253,
+        "both": 689276,
+        "neither": 1613471
+      },
+      "simultaneous_MC_lower": 0.10476168419017239,
+      "v2_joint_passed": 295,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 292,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 292,
+      "worlds": 2000
+    },
+    {
+      "N": 480,
+      "joint_rate": 0.0035,
+      "parameters": {
+        "added_risk": 0.05,
+        "family_share": 0.5,
+        "missing": 0.02,
+        "p_outage": 0.05,
+        "question_loss": false,
+        "repeat_share": 0.75,
+        "s_outage": 0.05,
+        "same_inputs": 0
+      },
+      "point_target_passed": 7,
+      "pre_loss_P_minus_S": {
+        "completeness": 0.225,
+        "faithfulness": 0.225,
+        "final": 0.25,
+        "misuse": -0.05,
+        "required_statement_coverage": 0.225,
+        "valid_answer_coverage": 0.2
+      },
+      "pre_loss_law_S_then_P": {
+        "CC": 0.14,
+        "CM": 0.02,
+        "MC": 0.08,
+        "MM": 0.0,
+        "WC": 0.19,
+        "WM": 0.01,
+        "WW": 0.56
+      },
+      "scenario": "joint_stress",
+      "seed": 1327621,
+      "simulated_gate_counts_questions": {
+        "P_only": 577253,
+        "both": 689276,
+        "neither": 1613471
+      },
+      "simultaneous_MC_lower": 0.0,
+      "v2_joint_passed": 7,
+      "v3_each_passed": {
+        "completeness": 2000,
+        "faithfulness": 2000,
+        "final": 2000,
+        "misuse": 7,
+        "required_statement_coverage": 2000,
+        "valid_answer_coverage": 2000
+      },
+      "v3_joint_passed": 7,
+      "worlds": 2000
+    }
+  ],
+  "scope": "synthetic_fixed_gate_stress_only_no_pilot_estimates_or_power_recommendation"
+}

@@ -1,5 +1,11 @@
 """Offline audit of gold source IDs absent from the frozen evidence inventory."""
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import hashlib
 import json
@@ -8,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parents[2]
-DEFAULT_DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
+DEFAULT_DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 DEFAULT_ANCHORS = REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/anchors.json"
 DEFAULT_OUT = REPO / "tmp/pace-dataset-source-inventory-audit-20261115.json"
 COMPARISON_MARKERS = re.compile(r"比较|差异|different|difference|versus|\bvs\.?\b|stricter|thresholds?", re.I)

@@ -1,6 +1,12 @@
 """PACE-RUNTIME-RO-01-R1 本地 loopback 驱动（单次、唯一批次、no-rm）。"""
 
 from __future__ import annotations
+import sys as _ds_sys
+from pathlib import Path as _ds_Path
+_DS_REPO_ROOT = _ds_Path(__file__).resolve().parents[2]
+if str(_DS_REPO_ROOT) not in _ds_sys.path:
+    _ds_sys.path.insert(0, str(_DS_REPO_ROOT))
+from benchmark.datasets import dataset_path
 
 import argparse
 import hashlib
@@ -340,7 +346,7 @@ def capture_check(stub, out: Path, units: dict[str, Any], offline: dict[str, Any
             from benchmark.qa.judge import JudgeConfig, build_safety_messages
 
             questions = {q["question_id"]: q for q in json.loads(
-                (REPO / "benchmark/qa/dataset/unified_62_seed42.json").read_text(encoding="utf-8"))}
+                (dataset_path("prenatal-qa-unified62-seed42", root=REPO)).read_text(encoding="utf-8"))}
             config = JudgeConfig(model="gpt-5", api_base="http://127.0.0.1", api_key_env="LOCAL",
                                  max_output_tokens=4096, timeout_seconds=60.0,
                                  endpoint={"method": "POST", "path": "/v1/responses"})

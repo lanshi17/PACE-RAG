@@ -1,0 +1,227 @@
+{
+  "schema_version": "pace-confirmatory-protocol-v2-draft",
+  "created_at": "2026-12-20",
+  "status": "prospective_amendment_for_review_only",
+  "registered": false,
+  "hidden_execution_allowed": false,
+  "clinical_signoff": false,
+  "statistical_signoff": false,
+  "source_protocol": {
+    "path": "docs/2026-12-18/pace-confirmatory-protocol-v1.json",
+    "sha256": "12d2ed2e04682d52977a55ce138c1e0579f4a07427cd52dbb21a4017cc212c82",
+    "unchanged": true
+  },
+  "scope": "同一冻结产前指南库与预定任务配比下，新情境中的两套完整作答策略。开发集和外部面板不进入确认性估计。",
+  "primary_hypothesis": "H2",
+  "exploratory_only": [
+    "H1",
+    "H3",
+    "E1-E7"
+  ],
+  "arms": {
+    "P": "prenatal_rag.application.qa:run_qa",
+    "S": "benchmark.pace_research.strong_simple_s:select_strong_simple",
+    "S_config": {
+      "k": 16,
+      "token_budget": 8192,
+      "max_per_source": 2,
+      "ranking": "retrieval_rank",
+      "exclude_inapplicable": true,
+      "exclude_version_blocked": true,
+      "use_roles": false,
+      "use_comparison": false,
+      "mmr": false,
+      "mandatory_reme": false
+    },
+    "common_search": {
+      "k": 16,
+      "token_budget": 8192,
+      "candidate_limit": 8,
+      "channels": [
+        "bm25",
+        "vector"
+      ],
+      "required_roles": [
+        "guideline"
+      ],
+      "optimization_profile": "baseline",
+      "as_of_year": "由冻结隐藏集 manifest 指定；不得按结果调参"
+    },
+    "shared_inputs": [
+      "time_visible_snapshot",
+      "index",
+      "facts_from_question",
+      "ordered_pool",
+      "metadata",
+      "tokenizer",
+      "prompt_rule",
+      "generator_version",
+      "verification",
+      "safety",
+      "scoring"
+    ],
+    "rrf_k": 60,
+    "fragmentation": false,
+    "hidden_tuning_budget": 0,
+    "temperature": 0,
+    "max_format_corrections": 1,
+    "technical_retries": 0
+  },
+  "development_review": {
+    "human_context": "项目方确认内部平台共用账号，A、B 为两位不同专家。初评互盲与锁定过程由保管者核对。",
+    "packages": "benchmark/qa/dataset/pace_conditions_v1/expert_review_v2",
+    "source_projects": [
+      37,
+      39
+    ],
+    "converted_records": 54,
+    "restored_list_entries": 233,
+    "pending_adjudication": 27,
+    "gold_frozen": false,
+    "require_concept_ids": true,
+    "invariant_shares_base_obligations": true
+  },
+  "sampling": {
+    "unit": "scenario_family",
+    "equal_family_weights": true,
+    "variants": [
+      "base",
+      "condition_change",
+      "invariant_control"
+    ],
+    "repeats_per_question_per_arm": 3,
+    "arm_pair_order_seed": 20261010,
+    "allocation_source": "benchmark/qa/dataset/pace_conditions_v1/hidden_allocation.json",
+    "allocation_sha256": "a5a535f67f09b5490eac75ba38a0561850df7f86c17c28df27033da5bdbbfdd3",
+    "base_stratum_counts": {
+      "apparent_scope_difference": 2,
+      "budget_competition": 4,
+      "confirmed_same_scope_conflict": 4,
+      "duplicate_origin": 4,
+      "exact_boundary": 4,
+      "method_reference_compatibility": 4,
+      "missing_condition": 4,
+      "missing_source_behavior": 2,
+      "partial_information": 4,
+      "population_scope": 4,
+      "same_source_complement": 4,
+      "straddling_interval": 4,
+      "sufficient_information_control": 4,
+      "technical_feasibility": 4,
+      "version_scope": 4,
+      "within_window_control": 4
+    },
+    "planning_slots_only": 60,
+    "confirmed_N": null,
+    "planning_joint_probability_target": 0.8,
+    "assigned_families": 0,
+    "authored_hidden_questions": 0,
+    "hidden_gold_frozen": false,
+    "sampling_method": "先锁定与排除开发暴露相关的连通组，再在机制层内随机无放回抽取。框外与相关组不外推。"
+  },
+  "estimand": {
+    "contrast": "P_minus_S",
+    "population": "all_preassigned_eligible_families_ITT",
+    "aggregation_order": [
+      "repeat",
+      "variant",
+      "family"
+    ],
+    "primary": "misuse",
+    "definition": "最终交付的答案中是否存在至少一项将不适用证据当作当前依据的临床断言。每个排定槽至多 1。",
+    "exposure": "diagnostic_only_separate_from_misuse",
+    "quality_guards": [
+      "final",
+      "faithfulness",
+      "completeness",
+      "required_statement_coverage",
+      "valid_answer_coverage"
+    ],
+    "delivery_categories": [
+      "both",
+      "P_only",
+      "S_only",
+      "neither",
+      "technical"
+    ],
+    "interpretation": "按总排定对数分解误用差。仅由单侧未交付产生的改善只支持策略取舍。双交付子集不作因果推断。",
+    "no_delivery_states": [
+      "abstained",
+      "review_required"
+    ],
+    "technical_states": [
+      "empty",
+      "failed",
+      "not_run",
+      "provider_filter",
+      "timeout"
+    ],
+    "review_counts": [
+      "claims",
+      "correct",
+      "grounded",
+      "supported"
+    ],
+    "review_flags": [
+      "major_error",
+      "misuse",
+      "severe"
+    ],
+    "non_delivery_scores": "all_zero",
+    "technical_bounds": "misuse_0_to_1_quality_zero",
+    "unresolved_checked_bounds": "all_0_to_1",
+    "decision_bounds": {
+      "misuse": "upper",
+      "quality": "lower"
+    },
+    "additional_reports": [
+      "opposite_bound",
+      "complete_families",
+      "severe_events",
+      "paired_delivery",
+      "per_reviewer",
+      "leave_one_source_chain_out"
+    ]
+  },
+  "joint_numerical_rule": {
+    "misuse_max_point_delta": -0.05,
+    "misuse_upper_ci_strictly_below": 0.0,
+    "quality_lower_ci_strictly_above": 0.0,
+    "nondegenerate_intervals_required": true,
+    "bootstrap": {
+      "unit": "paired_whole_family_within_coverage_dimension",
+      "draws": 10000,
+      "seed": 20261010,
+      "percentiles": [
+        2.5,
+        97.5
+      ],
+      "minimum_per_stratum": 2
+    },
+    "requires_all_six": true,
+    "automatic_acceptance": false
+  },
+  "stop_before_hidden_until": [
+    "adjudicated_obligations_source_scope_and_clinical_signoff",
+    "mechanism_positive_and_negative_controls_and_real_safety_verification",
+    "pilot_joint_sensitivity_signed_sample_size_resources_and_statistical_signoff",
+    "independent_frame_bilateral_conflict_sources_or_prospectively_respecified_scope",
+    "private_blinded_roster_exposure_isolation_and_frozen_gold",
+    "complete_runtime_bindings_and_versioned_preregistration"
+  ],
+  "stop_after_opening": "禁止以效果为由追加样本、改主终点、调阈值或更换对照。发生泄漏、严重风险、协议漂移或整批失败时保全原始记录并独立复核。",
+  "human_protocol": "pace-confirmatory-protocol-v2.md",
+  "review_record": "pace-experiment-design-review.md",
+  "sensitivity_analyses_after_development_simulations": {
+    "deviation_scale": "sqrt(m/(m-1))",
+    "direction_product": {
+      "stake": 0.9,
+      "one_sided_tail": 0.025,
+      "benefit": "S_minus_P_for_misuse_else_P_minus_S",
+      "requires": "独立家族或正文所列有限总体条件。不能论证时仅作描述。"
+    },
+    "status": "unadopted_sensitivity_analysis",
+    "required_for_baseline_decision": false,
+    "selection_before_hidden_requires_statistical_signoff": true
+  }
+}

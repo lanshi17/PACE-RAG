@@ -349,7 +349,7 @@ def test_helper_drift_isolated_copy_positive_then_rejected(tmp_path) -> None:
     """同份当前验收先正向通过；仅改隔离 transport 副本后由实际门禁明确拒绝。"""
     root = tmp_path / "isolated-repo"
     root.mkdir()
-    for name in ("pace_research", "qa", "common", "config"):
+    for name in ("pace_research", "qa", "common", "config", "datasets", "evaluation", "experiment"):
         shutil.copytree(
             REPO / "benchmark" / name,
             root / "benchmark" / name,

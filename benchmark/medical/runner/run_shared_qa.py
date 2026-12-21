@@ -9,7 +9,7 @@ import json
 import os
 from pathlib import Path
 
-from benchmark.medical.data_ops.corpus import build_base_corpus
+from benchmark.medical.data_ops.corpus import build_base_corpus, qa_corpus
 from benchmark.medical.data_ops.datasets import load_medhopqa, load_mirage
 from benchmark.medical.data_ops.multihop_dataset import load_multihop_custom
 from benchmark.medical.evals.e1_qa import run_e1
@@ -23,10 +23,11 @@ from benchmark.medical.retrievers.shared_api import DIMENSIONS, MODEL, SharedAPI
 from benchmark.medical.runner.harness import RESULTS, GenerationRun
 from benchmark.medical.runner.run_full import build_all_systems
 from benchmark.medical.systems.context import EVIDENCE_ENCODING, evidence_encoder
-from benchmark.medical.systems.ours import build_ablations
+from benchmark.medical.systems.ours import NativeQA, build_ablations
+from prenatal_rag.application import decision
 
 STAGES = ("e1", "e3", "e3_custom", "e4", "e5", "e7", "e7_controlled")
-OPTIONAL_STAGES = ("p1_pathrag",)
+OPTIONAL_STAGES = ("p1_pathrag", "p1_microsoft_graphrag", "native_qa")
 _E4_SYSTEMS = ("bm25", "dense", "hybrid", "lightrag", "hipporag2", "bgrag", "ours")
 _E5_SYSTEMS = ("bm25", "medrag", "lightrag", "bgrag", "ours")
 REPEATS = 3
@@ -58,14 +59,23 @@ def _settings(index, questions) -> dict:
             "temperature": TEMPERATURE, "top_k": TOP_KS, "repeats": REPEATS}
 
 
-def run(stages: tuple[str, ...] = STAGES, *, concurrency: int = 6) -> None:
+def run(stages: tuple[str, ...] = STAGES, *, concurrency: int = 6, textbooks: bool = False) -> None:
     if not stages or set(stages) - set(STAGES + OPTIONAL_STAGES) or concurrency < 1:
         raise ValueError("Select valid QA stages and positive concurrency")
+    native = "native_qa" in stages
+    if (native or textbooks) and stages != ("native_qa",):
+        raise ValueError("Use the isolated native_qa stage for the expanded QA corpus")
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
     evidence_encoder()
-    index = SharedAPIIndex(build_base_corpus(), cache_tag="medical-base")
+    chunks = qa_corpus(textbooks=textbooks) if native else build_base_corpus()
+    index = SharedAPIIndex(chunks, cache_tag="medical-base")
     questions = load_mirage()
     protocol = _settings(index, {**questions, "medhopqa": load_medhopqa()})
+    if native:
+        system = NativeQA(index)
+        protocol.update(qa_framework="pace_native", policy=system.NAME, textbooks=textbooks,
+                        decision_sha256=sha256(Path(decision.__file__).read_bytes()).hexdigest(),
+                        top_k=(5,), max_generations_per_attempt=1 + system.policy.fallback.samples)
     root = RESULTS / "shared_api_qa" / _hash(protocol)
     root.mkdir(parents=True, exist_ok=True)
     with (root / ".generation.lock").open("a") as lock:
@@ -76,6 +86,14 @@ def run(stages: tuple[str, ...] = STAGES, *, concurrency: int = 6) -> None:
         tmp.replace(manifest)
         generation = GenerationRun(root)
         print(f"[shared-qa] {root}", flush=True)
+        if native:
+            # Build shared caches once before concurrent workers start retrieval.
+            index.embeddings()
+            index.bm25()
+            panel = {system.NAME: system}
+            run_e1(panel, datasets=questions, ks=(5,), repeats=REPEATS, concurrency=concurrency, run=generation)
+            run_e3(panel, index, ks=(5,), repeats=REPEATS, concurrency=concurrency, run=generation)
+            return
         qa = {"e1", "e3", "e3_custom"}.intersection(stages)
         if qa or "e4" in stages or "e5" in stages:
             systems = build_all_systems(index)
@@ -106,6 +124,13 @@ def run(stages: tuple[str, ...] = STAGES, *, concurrency: int = 6) -> None:
                         output_dir=root / "e7" / "controlled_e4")
             eval_conflict(variants, ks=TOP_KS, repeats=REPEATS, concurrency=concurrency, run=generation,
                           output_dir=root / "e7" / "controlled_e5")
+        if "p1_microsoft_graphrag" in stages:
+            from benchmark.medical.systems.graphrag_native import native_graphrag
+
+            graphrag = native_graphrag(index, root)
+            panel = {graphrag.NAME: graphrag}
+            run_e1(panel, datasets=questions, ks=TOP_KS, repeats=REPEATS, concurrency=1, run=generation)
+            run_e3(panel, index, ks=TOP_KS, repeats=REPEATS, concurrency=1, run=generation)
         if "p1_pathrag" in stages:
             from benchmark.medical.systems.pathrag_native import native_pathrag
 
@@ -119,5 +144,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stages", nargs="+", choices=STAGES + OPTIONAL_STAGES, default=STAGES)
     parser.add_argument("--concurrency", type=int, default=6)
+    parser.add_argument("--textbooks", action="store_true", help="Expand the isolated native_qa corpus with MedRAG")
     args = parser.parse_args()
-    run(tuple(args.stages), concurrency=args.concurrency)
+    run(tuple(args.stages), concurrency=args.concurrency, textbooks=args.textbooks)
