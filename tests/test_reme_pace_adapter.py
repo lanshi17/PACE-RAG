@@ -19,16 +19,16 @@ from prenatal_rag.service import (
     VerifyResponse,
 )
 from prenatal_rag.service.http import PaceKbHttpService, serve
-from reme_pace_adapter import (
+from pace_runtime import (
     ReMePlusPipeline,
     ReMePlusPipelineConfig,
     create_local_experiment_workflow as create_answer_workflow,
     run_qa_local_experiment as run_qa,
 )
-from reme_pace_adapter.client import HttpPaceKbClient, InProcessPaceKbClient
-from reme_pace_adapter.facets import fragments_from_reme_hits
-from reme_pace_adapter.gate import verify_and_decide
-from reme_pace_adapter.retrieval import PaceKbSearchBackend
+from pace_runtime.client import HttpPaceKbClient, InProcessPaceKbClient
+from pace_runtime.facets import fragments_from_reme_hits
+from pace_runtime.gate import verify_and_decide
+from pace_runtime.retrieval import PaceKbSearchBackend
 
 
 def _client(tmp_path: Path) -> InProcessPaceKbClient:
@@ -371,7 +371,7 @@ def test_run_qa_generates_then_verifies_through_pace(tmp_path: Path) -> None:
 def test_run_qa_always_optimizes_context_before_generation(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    import reme_pace_adapter.qa as qa_module
+    import pace_runtime.qa as qa_module
 
     events: list[str] = []
 
@@ -405,7 +405,7 @@ def test_run_qa_always_optimizes_context_before_generation(
 def test_run_qa_blocks_publication_until_coverage_gap_is_acknowledged(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    import reme_pace_adapter.qa as qa_module
+    import pace_runtime.qa as qa_module
 
     class GapOptimizer:
         def optimize_response(self, response):
@@ -447,7 +447,7 @@ def test_answer_workflow_factory_injects_reme_and_verifies_optimized_items(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    import reme_pace_adapter.qa as qa_module
+    import pace_runtime.qa as qa_module
 
     events: list[str] = []
 
@@ -500,7 +500,7 @@ def test_answer_workflow_factory_injects_reme_and_verifies_optimized_items(
 def test_answer_workflow_factory_applies_coverage_acknowledgement_gate(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    import reme_pace_adapter.qa as qa_module
+    import pace_runtime.qa as qa_module
 
     class GapOptimizer:
         def optimize_response(self, response):
@@ -533,7 +533,7 @@ def test_answer_workflow_factory_applies_coverage_acknowledgement_gate(
 def test_both_qa_entrypoints_reject_uncited_covered_facet(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    import reme_pace_adapter.qa as qa_module
+    import pace_runtime.qa as qa_module
 
     class FacetOptimizer:
         def optimize_response(self, response):

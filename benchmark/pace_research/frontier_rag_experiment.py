@@ -31,7 +31,7 @@ from benchmark.pace_research.rrf_context_candidate import (
     DEFAULT_VDB,
 )
 from benchmark.report.bm25_vector_rrf_ablation import _paired_bootstrap
-from reme_pace_adapter.facets import plan_search_facets
+from pace_runtime.facets import plan_search_facets
 from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.retrieval import Bm25Index, OverlapBridge, VectorIndex

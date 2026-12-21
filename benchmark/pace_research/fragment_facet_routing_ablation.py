@@ -12,7 +12,7 @@ from typing import Any
 from benchmark.pace_research.gold_facet_evidence_coverage import STOP
 from prenatal_rag.retrieval.bm25 import tokenize
 from prenatal_rag.service.contracts import Coverage, SearchResponse, item_from_dict
-from reme_pace_adapter.gate import coverage_publication_block_reason
+from pace_runtime.gate import coverage_publication_block_reason
 
 ROOT = Path('docs/2026-12-02')
 ARCHIVE = ROOT / 'pace-fragment-rank-dev50-baseline-context.json.gz'
@@ -79,7 +79,7 @@ def run(out: Path) -> dict[str, Any]:
                                     'before': before, 'after': after})
     sources = [ARCHIVE, REPORT, Path(__file__), Path('prenatal_rag/retrieval/bm25.py'),
                Path('benchmark/pace_research/gold_facet_evidence_coverage.py'),
-               Path('reme_pace_adapter/coverage_ack.py'), Path('reme_pace_adapter/gate.py'),
+               Path('pace_runtime/coverage_ack.py'), Path('pace_runtime/gate.py'),
                Path('prenatal_rag/service/contracts.py')]
     result = {'artifact': 'pace-fragment-facet-routing-ablation', 'status': 'completed_local_offline_simulation',
               'external_requests': 0, 'input_sha256': {str(p): _sha(p.read_bytes()) for p in sources},

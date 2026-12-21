@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 
 from prenatal_rag.applicability import Applicability
-from reme_pace_adapter.facets import (
+from pace_runtime.facets import (
     RemePlusConfig,
     RemePlusFragment,
     build_answer_contract,

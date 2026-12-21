@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from reme_pace_adapter.history_compaction import (
+from pace_runtime.history_compaction import (
     ReMeCompactionError,
     _preview,
     compact_history,

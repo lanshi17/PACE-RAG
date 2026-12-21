@@ -209,9 +209,9 @@ E4/E5 的定位是**受控机制实验**，不是独立临床数据集，也不�
 ## 9. 现有产物与证据入口
 
 - [产前方案 v3](../2026-12-20/pace-confirmatory-protocol-v3.md) · [增量复审](../2026-12-20/pace-experiment-design-review-v3.md) · [保管手册与复算](../2026-12-20/v3/README.md)
-- 研究主计划：[PACE 后续研究计划](../2026-10-10/pace-research-plan.md)
-- 框架与四层设计：[PACE 产前适用性框架](../2026-09-12/prenatal-ace-framework.md)
-- R2 挑战集框架：[R2 挑战集](../2026-10-13/r2-challenge-framework.md)、[先例矩阵](../2026-10-13/r2-prior-art-matrix.md)、[送审包审计](../2026-10-13/r2-pilot-audit.md)
+- 研究主计划：[PACE 后续研究计划](../archive/2026-10-10/pace-research-plan.md)
+- 框架与四层设计：[PACE 产前适用性框架](../archive/2026-09-12/prenatal-ace-framework.md)
+- R2 挑战集框架：[R2 挑战集](../archive/2026-10-13/r2-challenge-framework.md)、[先例矩阵](../archive/2026-10-13/r2-prior-art-matrix.md)、[送审包审计](../archive/2026-10-13/r2-pilot-audit.md)
 - 数据与审核材料：[R2 结构化材料](../../benchmark/qa/dataset/pace_conditions_v1/README.md)、[题集 manifest](../../benchmark/qa/dataset/manifest.json)、[语料 manifest](../../benchmark/data/corpus/corpus_manifest.json)、[专家审核方案](../../benchmark/qa/dataset/PRECLINICAL_REVIEW.md)
 - 当前产前实验状态：[PACE 当前实验状态](../2026-12-02/pace-current-experiment-state.md)、[holdout 候选盘点](../2026-12-03/pace-holdout-candidate-inventory-v1.json)、[效果分析报告](./pace-effect-analysis/REPORT.md)
 - 公共矩阵与受控结果：[BENCHMARK_REPORT](../../benchmark/medical/results/BENCHMARK_REPORT.md)、[COVERAGE](../../benchmark/medical/results/COVERAGE.json)、[三层评估](../../benchmark/medical/results/THREE_TIER_EVALUATION.md)

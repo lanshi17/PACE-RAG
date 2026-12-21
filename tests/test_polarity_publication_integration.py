@@ -8,8 +8,8 @@ from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.retrieval import OverlapBridge, VectorIndex
 from prenatal_rag.service import SearchRequest
-from reme_pace_adapter.client import InProcessPaceKbClient
-from reme_pace_adapter.gate import verify_and_decide
+from pace_runtime.client import InProcessPaceKbClient
+from pace_runtime.gate import verify_and_decide
 
 
 @pytest.mark.parametrize(

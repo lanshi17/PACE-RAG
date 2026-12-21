@@ -13,7 +13,7 @@ from prenatal_rag.applicability import Applicability
 from prenatal_rag.evidence.pace_package import EvidencePackageItem
 from prenatal_rag.evidence.selection import EvidenceBucket, EvidenceRole
 from prenatal_rag.service.contracts import Coverage, SearchRequest, SearchResponse, VerifyResponse
-from reme_pace_adapter import qa
+from pace_runtime import qa
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_OUT = REPO / "docs/2026-12-02/pace-reme-compaction-fail-closed-probe-v1.json"

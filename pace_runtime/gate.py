@@ -8,7 +8,7 @@ from typing import Any, Mapping
 from prenatal_rag.service import SearchResponse, VerifyRequest, VerifyResponse
 from prenatal_rag.application.answer import verification_block_reason
 
-from reme_pace_adapter.client import PaceKbClient
+from pace_runtime.client import PaceKbClient
 from prenatal_rag.application.coverage_ack import (
     coverage_publication_block_reason,
     unacknowledged_coverage_gaps,

@@ -1,12 +1,12 @@
 from types import SimpleNamespace
 
 from prenatal_rag.service.contracts import Coverage, SearchResponse, VerifyResponse
-from reme_pace_adapter.gate import (
+from pace_runtime.gate import (
     coverage_publication_block_reason,
     unacknowledged_coverage_gaps,
     verify_and_decide,
 )
-from reme_pace_adapter.prompt import generation_messages
+from pace_runtime.prompt import generation_messages
 
 
 def test_each_coverage_gap_requires_its_own_explicit_acknowledgement() -> None:

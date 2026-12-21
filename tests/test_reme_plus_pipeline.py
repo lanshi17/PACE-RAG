@@ -6,13 +6,13 @@ from unittest.mock import patch
 
 import pytest
 
-from reme_pace_adapter.facets import (
+from pace_runtime.facets import (
     RemePlusFragment,
     decompose_question,
     plan_search_facets,
     rerank_reme_context,
 )
-from reme_pace_adapter.pipeline import (
+from pace_runtime.pipeline import (
     EvidenceStoreBackend,
     HttpReMeBackend,
     ReMeSdkBackend,
@@ -1042,7 +1042,7 @@ def test_finalize_with_fallback_replaces_numeric_claim_not_present_in_evidence()
 
 def test_fallback_returns_citations_from_its_own_context() -> None:
     from dataclasses import replace
-    from reme_pace_adapter.facets import rerank_reme_context
+    from pace_runtime.facets import rerank_reme_context
 
     question = "What does minimum examination include?"
     result = ReMePlusPipeline(
@@ -1451,7 +1451,7 @@ def test_default_generation_messages_bind_fgr_urgent_referral_boundary() -> None
 
 
 def test_specialized_retrieval_probes_are_gold_blind_and_do_not_add_answer_facets() -> None:
-    from reme_pace_adapter.facets import decompose_question, plan_search_facets
+    from pace_runtime.facets import decompose_question, plan_search_facets
 
     cases = (
         (

@@ -1,5 +1,7 @@
 # ReMe / PACE 服务边界拆分方案
 
+> **2026-12-21 更名说明**　当前运行时采用自研框架，原 `reme_pace_adapter/` 适配实现已迁至 `pace_runtime/`；旧路径仅保留 v1–v5 冻结复算所需的兼容模块。下文保留当时迁移记录。
+
 > 状态：已实施（代码迁移完成，测试见第 11 节）。  
 > 日期：2026-11-23。  
 > 目标分工：**ReMe 是问答系统框架；PACE 是知识库服务。**
@@ -303,7 +305,7 @@ benchmark/                         # 评测层，继续 import 两边
 - `reme_pace_adapter/qa.py`
 - `benchmark/pace_research/qa_unit.py`
 - `benchmark/pace_research/run_gate.py`
-- `docs/2026-11-16/reme-plus-architecture.md`
+- `docs/archive/2026-11-16/reme-plus-architecture.md`
 
 ## 11. 实施记录
 

@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from benchmark.pace_research.reme_plus_pipeline_offline_audit import FrozenReMeBackend
-from reme_pace_adapter import (
+from pace_runtime import (
     EvidenceStoreBackend,
     ReMePlusPipeline,
     ReMePlusPipelineConfig,

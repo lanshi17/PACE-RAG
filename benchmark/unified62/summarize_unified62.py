@@ -288,7 +288,7 @@ def main() -> int:
     draft_ids = sorted(set(all_ids) & draft)
 
     summary: dict = {
-        "preregistration": "docs/2026-09-29/unified62-preregistration.md",
+        "preregistration": "docs/archive/2026-09-29/unified62-preregistration.md",
         "gate": gate,
         "n_questions_total": len(all_ids),
         "n_mature": len(mature_ids),

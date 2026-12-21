@@ -22,8 +22,8 @@ from benchmark.pace_research.paired_framework_run import (
 REPO = Path(__file__).resolve().parents[2]
 RUN = REPO / 'benchmark/results/pace_research/paired_framework/20261115-pacev6-atomic-evidence-coverage-gpt41-v3-r1'
 DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
-OUT = REPO / 'docs/2026-11-15/pace-v7-diagnostic-plan.json'
-PROMPT_ABLATION_OUT = REPO / 'docs/2026-11-15/pace-v7-v4-prompt-ablation-plan.json'
+OUT = REPO / 'docs/archive/2026-11-15/pace-v7-diagnostic-plan.json'
+PROMPT_ABLATION_OUT = REPO / 'docs/archive/2026-11-15/pace-v7-v4-prompt-ablation-plan.json'
 
 
 def select_development_cases(cases: list[dict[str, Any]]) -> list[dict[str, Any]]:

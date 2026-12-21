@@ -1,6 +1,6 @@
 """CORE-02 契约测试：F1 比较覆盖与 F2 目标一致性。
 
-前两组用例直接复刻评审记录中的反例（`docs/2026-10-29/
+前两组用例直接复刻评审记录中的反例（`docs/archive/2026-10-29/
 pace-live01-core01-review.md` §3/§4 与 review-evidence.json），用于证明修复。
 """
 

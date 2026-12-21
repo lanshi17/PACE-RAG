@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from benchmark.pace_research.gold_facet_evidence_coverage import lexical_coverage
-from reme_pace_adapter import (
+from pace_runtime import (
     ReMePlusPipeline,
     ReMePlusPipelineConfig,
     ReMeSearchResponse,

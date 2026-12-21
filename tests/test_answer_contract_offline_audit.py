@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from benchmark.pace_research.answer_contract_offline_audit import audit, _synthetic_result
-from reme_pace_adapter.pipeline import audit_reme_plus_answer
+from pace_runtime.pipeline import audit_reme_plus_answer
 
 
 def test_audit_retains_the_original_evidence_numbering_after_routing(monkeypatch) -> None:

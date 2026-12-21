@@ -27,7 +27,7 @@ from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.retrieval import Bm25Index, OverlapBridge, VectorIndex
 from prenatal_rag.retrieval.rrf import RANKING_K
 from prenatal_rag.service import SearchRequest, search
-from reme_pace_adapter.facets import plan_search_facets
+from pace_runtime.facets import plan_search_facets
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_CASES = (
@@ -437,7 +437,7 @@ def _capture_input_hashes(
         "cases_sha256": _sha256(cases_path),
         "facet_cache_sha256": _sha256(cache_path),
         "dataset_sha256": _sha256(dataset_path),
-        "planner_code_sha256": _sha256(REPO / "reme_pace_adapter/facets.py"),
+        "planner_code_sha256": _sha256(REPO / "pace_runtime/facets.py"),
         "experiment_code_sha256": _sha256(REPO / "benchmark/pace_research/incomplete_view_retrieval_experiment.py"),
         "evidence_store_sha256": _sha256(DEFAULT_STORE / "evidence.sqlite3"),
         "vector_projection_sha256": _sha256(DEFAULT_VDB),
@@ -454,7 +454,7 @@ def _capture_preflight_hashes(
     return {
         "cases_sha256": _sha256(cases_path),
         "facet_cache_sha256": _sha256(cache_path),
-        "planner_code_sha256": _sha256(REPO / "reme_pace_adapter/facets.py"),
+        "planner_code_sha256": _sha256(REPO / "pace_runtime/facets.py"),
         "experiment_code_sha256": _sha256(REPO / "benchmark/pace_research/incomplete_view_retrieval_experiment.py"),
         "evidence_store_sha256": _sha256(DEFAULT_STORE / "evidence.sqlite3"),
         "vector_projection_sha256": _sha256(DEFAULT_VDB),

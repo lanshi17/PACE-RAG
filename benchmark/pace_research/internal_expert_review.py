@@ -14,7 +14,7 @@ from pathlib import Path
 from benchmark.pace_research import expert_sidecar as es
 
 REPO = Path(__file__).resolve().parents[2]
-ROSTER_PATH = REPO / "docs/2026-11-13/pace-reviewer-roster-20261113.json"
+ROSTER_PATH = REPO / "docs/archive/2026-11-13/pace-reviewer-roster-20261113.json"
 ROSTER_SHA256 = "99ccd0a860323b8db424dcef34bc9f1c27f05bf3b6a3a98ae33d515c2445004f"
 
 

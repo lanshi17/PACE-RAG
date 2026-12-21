@@ -41,17 +41,17 @@ REPO = Path(__file__).resolve().parents[2]
 
 EVAL04_UNITS = Path("benchmark/results/pace_research/eval/pace-eval04-20261030-v1/units.json")
 EVAL04_LEDGER = Path("benchmark/results/pace_research/eval/pace-eval04-20261030-v1/ledger.jsonl")
-EVAL04_SPEC = Path("docs/2026-10-30/pace-eval04-20261030-v1-spec.json")
+EVAL04_SPEC = Path("docs/archive/2026-10-30/pace-eval04-20261030-v1-spec.json")
 DATASET = dataset_path("prenatal-qa-unified62-seed42")
 RETRIEVAL = Path("benchmark/results/pace_research/r0/snapshot/retrieval.jsonl")
 POOL_CACHE = Path("benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json")
 METADATA_DIR = Path("benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata")
 EVIDENCE_DB = Path("benchmark/data/evidence_store/evidence.sqlite3")
 EVIDENCE_TEXTS = Path("benchmark/data/evidence_store/texts")
-P3 = Path("docs/2026-10-30/pace-eval03-analysis-protocol.json")
-P4 = Path("docs/2026-10-30/pace-eval04-analysis-protocol.json")
+P3 = Path("docs/archive/2026-10-30/pace-eval03-analysis-protocol.json")
+P4 = Path("docs/archive/2026-10-30/pace-eval04-analysis-protocol.json")
 DIAG01 = Path("benchmark/results/pace_research/diagnostics/pace-diag01-20261030-v1")
-INPUTS = Path("docs/2026-11-08/pace-diag02br4r2-inputs.json")
+INPUTS = Path("docs/archive/2026-11-08/pace-diag02br4r2-inputs.json")
 SPEC_IDS_REQUIRED = True
 
 F4_QUESTIONS = tuple(f"PU-L1-{i:03d}" for i in range(1, 11))

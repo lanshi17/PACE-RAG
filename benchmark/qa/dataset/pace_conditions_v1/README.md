@@ -36,6 +36,6 @@ python -m benchmark.pace_research.validate_r2_scaffold --check-corpus
 更新任务配额和文档；测试规模须经功效论证另行冻结，不能靠增加改写实现。
 
 出题、审核、隔离、指标与预算详见
-[R2 挑战集框架](../../../../docs/2026-10-13/r2-challenge-framework.md)；
+[R2 挑战集框架](../../../../docs/archive/2026-10-13/r2-challenge-framework.md)；
 比较对象与贡献边界见
-[R2 先例矩阵](../../../../docs/2026-10-13/r2-prior-art-matrix.md)。
+[R2 先例矩阵](../../../../docs/archive/2026-10-13/r2-prior-art-matrix.md)。

@@ -6,6 +6,8 @@
 
 **归档状态**　v1–v5 全部标记为 `archived_superseded_by_v6`。它们保留各自当时的“未签署、未进入确认执行”状态；归档不赋予签核、注册或许可。当前唯一冻结方案为 v6（`design_frozen_unsigned_pending_signoff`）。
 
+**元数据刷新记录**　2026-12-21 的 30 天目录归档更新了根 README 及数据材料 README 的链接；`pace-confirmatory-protocol-v5.draft.json` 仅因此刷新 `diagnostic_snapshot_sha256` 中的文件摘要，设计正文、状态和门槛未改。v1–v4 机器稿未改动。
+
 ## 版本索引
 
 | 版本 | 日期 | 原状态 | 方案 | 复审记录 | 机器稿 | 支持材料 |

@@ -17,9 +17,9 @@ from prenatal_rag.conditions.filter import QueryConditions
 from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.service import DEFAULT_CANDIDATE_LIMIT, SearchRequest
 
-from reme_pace_adapter.client import PaceKbClient
-from reme_pace_adapter.facets import plan_search_facets
-from reme_pace_adapter.pipeline import ReMeSearchResponse
+from pace_runtime.client import PaceKbClient
+from pace_runtime.facets import plan_search_facets
+from pace_runtime.pipeline import ReMeSearchResponse
 
 __all__ = ["PaceKbSearchBackend"]
 

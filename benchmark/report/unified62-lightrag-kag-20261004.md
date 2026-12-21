@@ -1,6 +1,6 @@
 # 统一受控实验首批结果：LightRAG vs KAG（62 题，2026-10-04）
 
-> 预注册：`docs/2026-09-29/unified62-preregistration.md`。本报告是**两框架中间报告**，
+> 预注册：`docs/archive/2026-09-29/unified62-preregistration.md`。本报告是**两框架中间报告**，
 > 非五框架终局；排序推断以 50 题成熟子集为准，12 草案题只作描述。
 
 ## 1. 门禁

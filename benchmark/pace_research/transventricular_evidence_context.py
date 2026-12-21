@@ -33,7 +33,7 @@ from prenatal_rag.evidence.joint_selection import JointCandidate, JointSelection
 from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.retrieval import Bm25Index, reciprocal_rank_fusion
-from reme_pace_adapter.facets import plan_search_facets
+from pace_runtime.facets import plan_search_facets
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_COMPARISON = REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-expanded-fragmented-bm25-comparison-v3.json"

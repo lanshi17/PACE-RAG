@@ -2,7 +2,7 @@ import sqlite3
 
 import pytest
 
-from reme_pace_adapter.history_archive import HistoryArchiveError, SQLiteHistoryArchive
+from pace_runtime.history_archive import HistoryArchiveError, SQLiteHistoryArchive
 
 
 def test_archive_reopens_and_recovers_exact_text(tmp_path):

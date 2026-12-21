@@ -21,7 +21,7 @@ from prenatal_rag.evidence.joint_selection import (
     SUPPORTED_OPTIMIZATION_PROFILES,
     count_text_tokens,
 )
-from reme_pace_adapter.facets import (
+from pace_runtime.facets import (
     RemePlusConfig,
     RemePlusFragment,
     RemePlusResult,

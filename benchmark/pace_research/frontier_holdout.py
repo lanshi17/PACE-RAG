@@ -24,7 +24,7 @@ from typing import Any
 
 from benchmark.pace_research.frontier_gate_sweep import _agreement
 from benchmark.pace_research.gold_facet_evidence_coverage import lexical_coverage
-from reme_pace_adapter.facets import plan_search_facets
+from pace_runtime.facets import plan_search_facets
 from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.retrieval import Bm25Index, OverlapBridge, VectorIndex

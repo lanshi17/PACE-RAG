@@ -49,8 +49,8 @@ from prenatal_rag.service import (
 )
 from prenatal_rag.service.candidates import build_joint_candidates
 from prenatal_rag.service.search import _coverage
-from reme_pace_adapter.context import ReMeContextOptimizer
-from reme_pace_adapter.facets import plan_search_facets
+from pace_runtime.context import ReMeContextOptimizer
+from pace_runtime.facets import plan_search_facets
 
 CASES = REPO / "benchmark/results/pace_research/holdout/pre_cases.jsonl"
 CACHE = REPO / "benchmark/results/pace_research/holdout/pre_facet_embeddings.json"
@@ -121,9 +121,9 @@ def _input_hashes() -> dict[str, str]:
         "evidence_package_sha256": _sha256(
             REPO / "prenatal_rag/evidence/pace_package.py"
         ),
-        "reme_context_sha256": _sha256(REPO / "reme_pace_adapter/context.py"),
-        "reme_facets_sha256": _sha256(REPO / "reme_pace_adapter/facets.py"),
-        "reme_prompt_sha256": _sha256(REPO / "reme_pace_adapter/prompt.py"),
+        "reme_context_sha256": _sha256(REPO / "pace_runtime/context.py"),
+        "reme_facets_sha256": _sha256(REPO / "pace_runtime/facets.py"),
+        "reme_prompt_sha256": _sha256(REPO / "pace_runtime/prompt.py"),
         "answer_prompt_renderer_sha256": _sha256(
             REPO / "benchmark/pace_research/paired_framework_run.py"
         ),

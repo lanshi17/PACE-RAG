@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from prenatal_rag.service.contracts import SearchRequest
-from reme_pace_adapter import qa
+from pace_runtime import qa
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_OUT = REPO / "docs/2026-12-02/pace-reme-fail-closed-probe-v1.json"

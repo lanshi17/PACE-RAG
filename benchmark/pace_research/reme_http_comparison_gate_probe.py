@@ -16,9 +16,9 @@ from prenatal_rag.evidence.selection import EvidenceBucket, EvidenceRole
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.service import Coverage, SearchRequest, SearchResponse
 from prenatal_rag.service.http import PaceKbHttpService, serve
-from reme_pace_adapter.client import HttpPaceKbClient
-from reme_pace_adapter.context import ReMeContextOptimizer
-from reme_pace_adapter.gate import verify_and_decide
+from pace_runtime.client import HttpPaceKbClient
+from pace_runtime.context import ReMeContextOptimizer
+from pace_runtime.gate import verify_and_decide
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_OUT = REPO / "docs/2026-12-02/pace-reme-http-comparison-gate-probe-v1.json"

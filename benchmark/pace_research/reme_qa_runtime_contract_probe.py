@@ -12,8 +12,8 @@ from prenatal_rag.applicability import Applicability
 from prenatal_rag.evidence.pace_package import EvidencePackageItem
 from prenatal_rag.evidence.selection import EvidenceBucket, EvidenceRole
 from prenatal_rag.service.contracts import Coverage, SearchRequest, SearchResponse, VerifyResponse
-from reme_pace_adapter import qa
-from reme_pace_adapter.context import ReMeContextOptimizer
+from pace_runtime import qa
+from pace_runtime.context import ReMeContextOptimizer
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_OUT = REPO / "docs/2026-12-02/pace-reme-qa-runtime-contract-probe-v1.json"

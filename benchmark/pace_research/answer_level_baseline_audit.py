@@ -14,9 +14,9 @@ DEFAULT_INPUTS = (
     REPO / "benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/answers.json",
     REPO / "benchmark/results/pace_research/diagnostics/pace-diag02br4r1-20261108-v1/answers.json",
 )
-DEFAULT_OUT = REPO / "docs/2026-11-14/pace-answer-level-baseline-audit.json"
-SIDECAR = REPO / "docs/2026-11-09/pace-expert-content-review-sidecar-20261109.jsonl"
-SIDECAR_MANIFEST = REPO / "docs/2026-11-09/pace-expert-content-review-sidecar-20261109.manifest.json"
+DEFAULT_OUT = REPO / "docs/archive/2026-11-14/pace-answer-level-baseline-audit.json"
+SIDECAR = REPO / "docs/archive/2026-11-09/pace-expert-content-review-sidecar-20261109.jsonl"
+SIDECAR_MANIFEST = REPO / "docs/archive/2026-11-09/pace-expert-content-review-sidecar-20261109.manifest.json"
 
 
 def _sha(path: Path) -> str:

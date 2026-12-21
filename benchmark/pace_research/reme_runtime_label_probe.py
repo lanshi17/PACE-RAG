@@ -14,8 +14,8 @@ from prenatal_rag.applicability import Applicability
 from prenatal_rag.evidence.pace_package import EvidencePackageItem
 from prenatal_rag.evidence.selection import EvidenceBucket, EvidenceRole
 from prenatal_rag.service.contracts import Coverage, SearchResponse
-from reme_pace_adapter.context import ReMeContextOptimizer
-from reme_pace_adapter.prompt import generation_messages
+from pace_runtime.context import ReMeContextOptimizer
+from pace_runtime.prompt import generation_messages
 from prenatal_rag.citation_syntax import extract_citations
 
 REPO = Path(__file__).resolve().parents[2]

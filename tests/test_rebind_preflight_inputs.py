@@ -57,7 +57,7 @@ def test_rebind_refuses_overwrite(tmp_path: Path) -> None:
 
 
 def test_real_r4_rebind_is_a_new_manifest_with_immutable_lineage(tmp_path: Path) -> None:
-    source = Path("docs/2026-11-07/pace-eval05-preflight-r4-inputs.json")
+    source = Path("docs/archive/2026-11-07/pace-eval05-preflight-r4-inputs.json")
     output = tmp_path / "r5-candidate.json"
     result = rebind_inputs(
         source,

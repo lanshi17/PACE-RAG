@@ -1,6 +1,6 @@
 # 统一受控实验终局：四框架（62 题，2026-10-09）
 
-> 预注册：`docs/2026-09-29/unified62-preregistration.md`。**PathRAG 未入榜**：
+> 预注册：`docs/archive/2026-09-29/unified62-preregistration.md`。**PathRAG 未入榜**：
 > 其索引在当前网关下不可建库（单 chunk `APIConnectionError` 即整文档回滚，2/26，
 > §9），按预注册"缺框架不阻塞其余"处理。五框架口径见 §5。
 
@@ -104,5 +104,5 @@ A10=0.9123**，不能将 A11 标为“同管线最优 0.9122”。MMR/metadata f
 不代表已证明因子无效或没有交互。
 
 实现证据、原始产物和后续隔离条件见
-[C1/C2 核验记录](../../docs/2026-10-12/c1-c2-results.md)；
+[C1/C2 核验记录](../../docs/archive/2026-10-12/c1-c2-results.md)；
 [R1 报告](pace-research-r1-ablation-20261011.md)同步上述边界。

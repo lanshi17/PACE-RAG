@@ -15,12 +15,12 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from reme_pace_adapter.facets import (
+from pace_runtime.facets import (
     RemePlusContext,
     RemePlusFragment,
     rerank_reme_context,
 )
-from reme_pace_adapter.pipeline import (
+from pace_runtime.pipeline import (
     ReMePlusPipelineResult,
     audit_reme_plus_answer,
 )

@@ -84,7 +84,7 @@ from prenatal_rag.postcheck.version_safety import (
 from prenatal_rag.retrieval.rrf import RANKING_K
 from prenatal_rag.service.contracts import Coverage, SearchResponse, VerifyRequest
 from prenatal_rag.service.verify import verify
-from reme_pace_adapter.context import ReMeContextOptimizer
+from pace_runtime.context import ReMeContextOptimizer
 
 DEFAULT_DATASET = dataset_path("prenatal-qa-dev50", root=REPO)
 DEFAULT_L4_DATASET = dataset_path("prenatal-qa-l4-safety6", root=REPO)
@@ -409,7 +409,7 @@ def make_candidates(
     if not queries:
         # Imported lazily because the facet planner is only needed when the
         # frozen replay did not preserve its query trace.
-        from reme_pace_adapter.facets import plan_search_facets
+        from pace_runtime.facets import plan_search_facets
 
         queries = list(plan_search_facets(qdata.get("question") or ""))
     facet_anchor_ids = qdata.get("facet_anchor_ids") or []

@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from benchmark.config.environment import load_environment
-from reme_pace_adapter.facets import plan_search_facets
+from pace_runtime.facets import plan_search_facets
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_CASES = REPO / "benchmark/results/pace_research/paired_framework/20261127-v32-obligation-rrf8-preflight-r2/cases.jsonl"

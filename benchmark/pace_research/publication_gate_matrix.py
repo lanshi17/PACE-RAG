@@ -15,7 +15,7 @@ from typing import Any
 
 from prenatal_rag.application.answer import AnswerWorkflow, verification_block_reason
 from prenatal_rag.service.contracts import Coverage, SearchRequest, SearchResponse, VerifyResponse
-from reme_pace_adapter.gate import verify_and_decide
+from pace_runtime.gate import verify_and_decide
 
 VERSIONS = ("no_superseded_citations", "unknown_relations", "mixed_comparison", "stale_only", "current_unavailable")
 SAFETY = (

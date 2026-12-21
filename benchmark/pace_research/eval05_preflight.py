@@ -40,7 +40,7 @@ REPO = Path(__file__).resolve().parents[2]
 
 PROTOCOL = Path("benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/candidate-protocol.json")
 PROTOCOL_SHA256 = "4f54c76a5d917d44c3f4559715b45fd58724c4176427dc984d877dc995e05921"
-INPUTS = Path("docs/2026-11-07/pace-eval05-preflight-r4-inputs.json")
+INPUTS = Path("docs/archive/2026-11-07/pace-eval05-preflight-r4-inputs.json")
 FROZEN_OFFLINE = Path("benchmark/results/pace_research/eval/pace-eval04-preflight-20261030-v1/offline")
 METADATA_DIR = Path("benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata")
 POOL_CACHE = Path("benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json")
@@ -239,7 +239,7 @@ def load_protocol(path: Path = PROTOCOL) -> dict[str, Any]:
 
 # ── 1. 规格草案 ────────────────────────────────────────────────────────────
 def _eval04_reference() -> dict[str, Any]:
-    return json.loads((REPO / "docs/2026-10-30/pace-eval04-20261030-v1-spec.json").read_text(encoding="utf-8"))
+    return json.loads((REPO / "docs/archive/2026-10-30/pace-eval04-20261030-v1-spec.json").read_text(encoding="utf-8"))
 
 
 def _protocol_digest(protocol: Mapping[str, Any]) -> str:
@@ -746,10 +746,10 @@ def build_fingerprints() -> dict[str, Any]:
     code = {rel: _sha(REPO / rel) for rel in CODE_FILES}
     materials = {name: _sha(REPO / rel) for name, rel in MATERIAL_FILES.items()}
     docs = {str(p): _sha(p) for p in (
-        Path("docs/2026-11-02/pace-eval-05-preflight-task.md"),
-        Path("docs/2026-11-02/pace-eval05-preflight-inputs.json"),
-        Path("docs/2026-11-02/pace-eval05-preflight-release.json"),
-        Path("docs/2026-11-02/pace-diag02-closure.json"),
+        Path("docs/archive/2026-11-02/pace-eval-05-preflight-task.md"),
+        Path("docs/archive/2026-11-02/pace-eval05-preflight-inputs.json"),
+        Path("docs/archive/2026-11-02/pace-eval05-preflight-release.json"),
+        Path("docs/archive/2026-11-02/pace-diag02-closure.json"),
     ) if p.is_file()}
     cache = {"tiktoken": _sha(Path("benchmark/results/pace_research/diagnostics/pace-diag02ar2-20261031-v1/runtime/tiktoken-cache/fb374d419588a4632f3f557e76b4b70aebbca790"))}
     policy = {

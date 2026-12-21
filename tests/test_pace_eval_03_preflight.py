@@ -181,7 +181,7 @@ def test_analysis_entry_reproduces_eval03_medians(tmp_path) -> None:
             "--units",
             "benchmark/results/pace_research/eval/pace-eval03-20261030-v1/units.json",
             "--protocol",
-            "docs/2026-10-30/pace-eval03-analysis-protocol.json",
+            "docs/archive/2026-10-30/pace-eval03-analysis-protocol.json",
             "--out",
             str(out),
         ],

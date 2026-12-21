@@ -2,7 +2,7 @@
 
 - Tier: **3** — this layer feeds B1 applicability filtering; a wrong condition silently drops or
   keeps clinical evidence (main doc §8.3 "减少错误适用" is a primary risk).
-- Date: 2026-09-15. Roadmap: `docs/2026-09-14/pace-foundation-batch.md` §5.4 (条件抽取 → B1 过滤器).
+- Date: 2026-09-15. Roadmap: `docs/archive/2026-09-14/pace-foundation-batch.md` §5.4 (条件抽取 → B1 过滤器).
 
 ## Failure model (Tier 3)
 

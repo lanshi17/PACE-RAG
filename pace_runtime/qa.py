@@ -16,19 +16,19 @@ from prenatal_rag.application import AnswerWorkflow
 from prenatal_rag.application.answer import extract_generated_answer
 from prenatal_rag.service import SearchRequest, SearchResponse
 
-from reme_pace_adapter.client import PaceKbClient
-from reme_pace_adapter.context import ReMeContextOptimizer
-from reme_pace_adapter.gate import (
+from pace_runtime.client import PaceKbClient
+from pace_runtime.context import ReMeContextOptimizer
+from pace_runtime.gate import (
     PublicationDecision,
     coverage_publication_block_reason,
     verify_and_decide,
 )
-from reme_pace_adapter.history_compaction import (
+from pace_runtime.history_compaction import (
     compact_history,
     create_reme_compaction_step,
     protected_user_message,
 )
-from reme_pace_adapter.prompt import generation_messages
+from pace_runtime.prompt import generation_messages
 
 __all__ = [
     "QaResult", "HistoryQaResult", "create_answer_workflow", "create_local_experiment_workflow",

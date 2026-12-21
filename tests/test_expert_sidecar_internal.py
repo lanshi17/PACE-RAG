@@ -118,7 +118,7 @@ def test_missing_build_time_still_strict_by_default(tmp_path):
 
 
 def test_published_internal_artifact_fully_accepted():
-    side = Path("docs/2026-11-13/pace-expert-format-sidecar-20261113.jsonl").resolve()
+    side = Path("docs/archive/2026-11-13/pace-expert-format-sidecar-20261113.jsonl").resolve()
     if not side.exists():
         return
     out = ier.validate(PACKET, side)

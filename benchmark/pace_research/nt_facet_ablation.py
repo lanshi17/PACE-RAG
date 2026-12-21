@@ -24,7 +24,7 @@ from benchmark.pace_research.incomplete_view_retrieval_experiment import (
     _score_arm,
 )
 from prenatal_rag.evidence_store import EvidenceStore
-from reme_pace_adapter.facets import plan_search_facets
+from pace_runtime.facets import plan_search_facets
 
 NT_FACET = "increased nuchal translucency 3.5 mm fetal echocardiography indication cardiac evaluation referral"
 TARGET_IDS = ("PU-L2-017", "PU-L2-019")

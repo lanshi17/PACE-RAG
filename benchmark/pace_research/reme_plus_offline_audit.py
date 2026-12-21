@@ -13,7 +13,7 @@ import statistics
 from pathlib import Path
 
 from benchmark.pace_research.gold_facet_evidence_coverage import lexical_coverage
-from reme_pace_adapter.facets import RemePlusConfig, fragments_from_reme_hits, select_reme_plus
+from pace_runtime.facets import RemePlusConfig, fragments_from_reme_hits, select_reme_plus
 from prenatal_rag.evidence.selection import EvidenceRole
 
 REPO = Path(__file__).resolve().parents[2]

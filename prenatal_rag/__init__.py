@@ -1,6 +1,6 @@
 """PACE：产前超声条件化证据检索与可核验生成（研究包）。
 
-设计文档：docs/2026-09-12/prenatal-ace-framework.md（主文档）及同日续记。
+设计文档：docs/archive/2026-09-12/prenatal-ace-framework.md（主文档）及同日续记。
 
 子包：
 - evidence_store: 证据真值层（SQLite 原型：来源身份、页/span 锚点、chunk 文本）。
@@ -11,9 +11,10 @@
   （主文档 §4.1/§4.2/§5.1；batch 文档 §5.4 的条件抽取项）。
 - service: 知识库服务契约与 search/verify/read 实现；可选 HTTP 传输适配器。
 
-本包刻意不依赖 benchmark.*、ReMe 或模型/网络客户端：评测适配在
-benchmark/baseline/prenatal_rag_client/ 另行接入，ReMe 侧适配在
-reme_pace_adapter/。包本身保持可独立发布与复现。
+本包刻意不依赖 benchmark.*、运行时适配层或模型/网络客户端：评测适配在
+benchmark/baseline/prenatal_rag_client/ 另行接入，自研运行时适配在
+pace_runtime/（历史 reme_pace_adapter/ 仅作 v1–v5 冻结复算兼容）。
+包本身保持可独立发布与复现。
 """
 
 from __future__ import annotations

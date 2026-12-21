@@ -5,8 +5,8 @@ from pathlib import Path
 from benchmark.pace_research import eval05_preflight as m
 
 ROOT = Path(__file__).resolve().parents[1]
-R3 = ROOT / 'docs/2026-11-02/pace-eval05-preflight-r3-inputs.json'
-R4 = ROOT / 'docs/2026-11-07/pace-eval05-preflight-r4-inputs.json'
+R3 = ROOT / 'docs/archive/2026-11-02/pace-eval05-preflight-r3-inputs.json'
+R4 = ROOT / 'docs/archive/2026-11-07/pace-eval05-preflight-r4-inputs.json'
 DRIFT = {
     'benchmark/pace_research/pace_eval.py',
     'benchmark/pace_research/run_gate.py',
@@ -41,4 +41,4 @@ def test_r4_freeze_check_passes_without_writes():
     assert check['database']['opened_via'] == 'sqlite uri mode=ro'
 
 def test_module_binds_r4_inputs():
-    assert m.INPUTS == Path('docs/2026-11-07/pace-eval05-preflight-r4-inputs.json')
+    assert m.INPUTS == Path('docs/archive/2026-11-07/pace-eval05-preflight-r4-inputs.json')

@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from benchmark.pace_research.gold_facet_evidence_coverage import lexical_coverage
-from reme_pace_adapter.facets import plan_search_facets
+from pace_runtime.facets import plan_search_facets
 from prenatal_rag.conditions.filter import QueryConditions
 from prenatal_rag.evidence.joint_selection import JointSelectionConfig, select_joint
 from prenatal_rag.evidence.selection import EvidenceRole

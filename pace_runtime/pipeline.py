@@ -28,7 +28,7 @@ from prenatal_rag.evidence.joint_selection import count_text_tokens
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.retrieval.bm25 import Bm25Index
 from prenatal_rag.service import Coverage
-from reme_pace_adapter.facets import (
+from pace_runtime.facets import (
     RemePlusContext,
     RemePlusFragment,
     _facet_has_direct_signal,
@@ -39,7 +39,7 @@ from reme_pace_adapter.facets import (
     plan_search_facets,
     rerank_reme_context,
 )
-from reme_pace_adapter.coverage_ack import (
+from pace_runtime.coverage_ack import (
     facet_gap_acknowledgement,
     unacknowledged_coverage_gaps,
 )

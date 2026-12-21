@@ -32,7 +32,7 @@ from benchmark.pace_research.frontier_rag_experiment import (
 )
 from benchmark.pace_research.gold_facet_evidence_coverage import lexical_coverage
 from benchmark.report.bm25_vector_rrf_ablation import _paired_bootstrap
-from reme_pace_adapter.facets import plan_search_facets
+from pace_runtime.facets import plan_search_facets
 from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.retrieval import Bm25Index, OverlapBridge, VectorIndex

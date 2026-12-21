@@ -11,10 +11,10 @@ from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.evidence_store.store import EvidenceStore
 from prenatal_rag.retrieval import OverlapBridge, VectorIndex
 from prenatal_rag.service import SearchRequest
-from reme_pace_adapter.client import InProcessPaceKbClient
-from reme_pace_adapter.history_archive import SQLiteHistoryArchive
-from reme_pace_adapter.history_compaction import ReMeCompactionError, compact_history, create_reme_compaction_step
-from reme_pace_adapter.qa import run_qa
+from pace_runtime.client import InProcessPaceKbClient
+from pace_runtime.history_archive import SQLiteHistoryArchive
+from pace_runtime.history_compaction import ReMeCompactionError, compact_history, create_reme_compaction_step
+from pace_runtime.qa import run_qa
 
 
 class LocalDecisionModel(BaseAsDecisionModel):

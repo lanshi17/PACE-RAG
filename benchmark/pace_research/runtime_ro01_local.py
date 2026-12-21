@@ -400,7 +400,7 @@ def main(argv: list[str] | None = None) -> int:
     record: dict[str, Any] = {"artifact": "pace_runtime_ro01_r1_local", "run_id": run_id, "started_at": now()}
     install_guards(record)
     record["guard_counterexamples"] = guard_counterexamples()
-    inputs_path = REPO / "docs/2026-11-02/pace-runtime-ro01-inputs.json"
+    inputs_path = REPO / "docs/archive/2026-11-02/pace-runtime-ro01-inputs.json"
     inputs = json.loads(inputs_path.read_text(encoding="utf-8"))
     code = dict(inputs["immutable_runtime_sha256"])
     for rel in inputs["authorized_runtime_changes"]:

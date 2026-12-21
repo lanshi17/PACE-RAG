@@ -7,8 +7,8 @@ from prenatal_rag.applicability import Applicability
 from prenatal_rag.evidence.pace_package import EvidencePackageItem
 from prenatal_rag.evidence.selection import EvidenceBucket, EvidenceRole
 from prenatal_rag.service.contracts import Coverage, SearchResponse
-from reme_pace_adapter.context import ContextWindowRequest, ReMeContextOptimizer
-from reme_pace_adapter.facets import RemePlusFragment
+from pace_runtime.context import ContextWindowRequest, ReMeContextOptimizer
+from pace_runtime.facets import RemePlusFragment
 
 
 def test_reme_optimizer_preserves_selected_fragment_identity() -> None:

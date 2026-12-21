@@ -4,11 +4,11 @@
 在孕周与检查条件约束下做证据集合检索与可核验生成——不只找语义相关片段，
 而是找一组共同支持回答、条件适用、来源可定位、保留真实分歧的证据。
 
-研究设计见 [docs/2026-09-12/prenatal-ace-framework.md](docs/2026-09-12/prenatal-ace-framework.md)
-（主文档）及同日续记；实现进度见 [docs/2026-09-14/](docs/2026-09-14/) 与
-[docs/2026-09-15/](docs/2026-09-15/) 的基础批次记录。
+研究设计见 [docs/archive/2026-09-12/prenatal-ace-framework.md](docs/archive/2026-09-12/prenatal-ace-framework.md)
+（主文档）及同日续记；实现进度见 [docs/archive/2026-09-14/](docs/archive/2026-09-14/) 与
+[docs/archive/2026-09-15/](docs/archive/2026-09-15/) 的基础批次记录。
 
-后续执行见 [PACE-RAG 研究计划（2026-10-10）](docs/2026-10-10/pace-research-plan.md)：
+后续执行见 [PACE-RAG 研究计划（2026-10-10）](docs/archive/2026-10-10/pace-research-plan.md)：
 B1 四臂因子消融、联合证据选择、独立挑战集与确认性验证；当前四框架结果见
 [统一受控终局报告](benchmark/report/unified62-final-4fw-20261009.md)。
 
@@ -21,8 +21,8 @@ B1 四臂因子消融、联合证据选择、独立挑战集与确认性验证�
 [方案 v2](docs/2026-12-20/pace-confirmatory-protocol-v2.md)及[前四轮记录](docs/2026-12-20/pace-experiment-design-review.md)。
 P 与强简单对照 S 按家族配对。项目 59 的第三人初读已锁定，[项目 60](docs/2026-12-21/pace-confirmatory-protocol-v5.md) 负责九组仲裁。截至 2026-12-21 08:03:40 UTC，项目 60 为 9 题、0 提交、0 草稿。答案级独立双评尚未开始，确认样本量未定。
 
-R2 构建入口：[先例矩阵](docs/2026-10-13/r2-prior-art-matrix.md)、
-[挑战集与审核框架](docs/2026-10-13/r2-challenge-framework.md)、
+R2 构建入口：[先例矩阵](docs/archive/2026-10-13/r2-prior-art-matrix.md)、
+[挑战集与审核框架](docs/archive/2026-10-13/r2-challenge-framework.md)、
 [结构化材料](benchmark/qa/dataset/pace_conditions_v1/README.md)。当前有 27 道公开开发草案，
 两位专家的初评与第三人初读均已封存，27 题仍待临床仲裁。真实冲突仍缺双侧原文，60 个隐藏家族配额尚未出题。
 
@@ -89,20 +89,20 @@ if isinstance(decision, CheckedAnswer):
 [`benchmark/pace_research/reme_plus_promotion_gate.py`](benchmark/pace_research/reme_plus_promotion_gate.py)。
 晋升门需要通过 `--question-ids` 和 `--l4-question-ids` 提供独立冻结的题目 ID JSON 数组，并通过 `--generation-model` 和 `--judge-model` 提供预期响应模型 ID；缺少参考、题目归类或逐题模型不一致、逐题记录不完整或重算汇总不一致时拒绝晋升。调用方须独立保护并核实参考题集和模型协议，门禁不会认证其来源。
 配对结果保留既有的 `judge_input_sha256` payload 摘要，并新增 `judge_input_binding_sha256`：该绑定摘要可在不保存完整上下文原文的情况下独立重算，覆盖题目、答案、上下文摘要、实际 Judge system/user prompt 摘要、`messages_sha256` 与渲染版本。L4 safety Judge 使用同一绑定协议（`safety-v1`），不能只凭答案摘要通过安全门。门禁会核对绑定字段、题目归属、答案摘要和消息摘要；缺少新绑定的历史批次不能直接用于正式晋升。重点离线回归与冻结快照漂移记录见 [`docs/2026-12-02/pace-judge-input-binding-contract-validation.json`](docs/2026-12-02/pace-judge-input-binding-contract-validation.json) 和 [`docs/2026-12-02/pace-nonbaseline-regression-venv.json`](docs/2026-12-02/pace-nonbaseline-regression-venv.json)。
-架构说明与当前评测边界见 [`docs/2026-11-16/reme-plus-architecture.md`](docs/2026-11-16/reme-plus-architecture.md)，
-实现迭代与预算封存见 [`docs/2026-11-16/reme-plus-iteration.md`](docs/2026-11-16/reme-plus-iteration.md)，
+架构说明与当前评测边界见 [`docs/archive/2026-11-16/reme-plus-architecture.md`](docs/archive/2026-11-16/reme-plus-architecture.md)，
+实现迭代与预算封存见 [`docs/archive/2026-11-16/reme-plus-iteration.md`](docs/archive/2026-11-16/reme-plus-iteration.md)，
 查询规划、局部主题上下文、数值阈值分片与预算装包的分片上限扫掠和通用探针记录见
-[`docs/2026-11-16/reme-plus-topic-context-iteration-20261116.md`](docs/2026-11-16/reme-plus-topic-context-iteration-20261116.md)。
+[`docs/archive/2026-11-16/reme-plus-topic-context-iteration-20261116.md`](docs/archive/2026-11-16/reme-plus-topic-context-iteration-20261116.md)。
 历史 ReMe/PACE 的服务边界与代码拆分方案见
 [`docs/2026-11-23/reme-pace-service-boundary.md`](docs/2026-11-23/reme-pace-service-boundary.md)；
 代码已按该边界迁移：PACE 核心位于 `prenatal_rag/` + `prenatal_rag/service/`，
-ReMe 适配层位于 `reme_pace_adapter/`，`prenatal_rag` 不再 import ReMe/benchmark/网络客户端。
-真实中转站配对评分抽查见 [`docs/2026-11-17/reme-plus-judge-reliability-review.md`](docs/2026-11-17/reme-plus-judge-reliability-review.md)：
+当前自研运行时框架的适配层位于 `pace_runtime/`；`prenatal_rag` 不再 import 运行时/benchmark/网络客户端。`reme_pace_adapter/` 仅保留 v1–v5 冻结复算所需的兼容模块。
+真实中转站配对评分抽查见 [`docs/archive/2026-11-17/reme-plus-judge-reliability-review.md`](docs/archive/2026-11-17/reme-plus-judge-reliability-review.md)：
 该轮实际完成 14 道双臂评分，逐条核对发现 Judge 的 claim verdict 与理由存在内部矛盾，
 因此 14 题分数不足证明优于 ReMe，需独立强评分器或领域专家盲审。
 逐条证据 JSON、审计输入和请求日志属于本地评测产物，按仓库约定只在本地保留（仓库只跟踪报告与 Markdown 摘要）。
 
-最新配对评测状态见 [v11 检查点（2026-11-19）](docs/2026-11-19/pace-v11-evaluation-checkpoint.md)：
+最新配对评测状态见 [v11 检查点（2026-11-19）](docs/archive/2026-11-19/pace-v11-evaluation-checkpoint.md)：
 v11 完成一次带门禁的离线核验，40/50 完整配对，PACE−ReMe 四轴均值 +0.0044，95% CI [−0.0224, 0.0356]，
 符号检验 p=0.864166，相关性 −0.0120、完整性 −0.0023，安全违规两臂均为 0，晋升门槛拒绝；
 v12 的多次续跑均在中转站 EOF/429 处按 fail-closed 封存，未形成可评分的完整生成集。
@@ -158,7 +158,7 @@ flowchart LR
 
 关键实验设计：**B0 冻结上下文 + B1 单变量对照**——B1 复用 B0 检索上下文，
 只隔离"是否条件过滤"一个变量；任何检索侧改动都必须走运行时重检索臂才能被观测到
-（见[批次十二](docs/2026-09-15/pace-foundation-batch-12.md) §1）。
+（见[批次十二](docs/archive/2026-09-15/pace-foundation-batch-12.md) §1）。
 
 ## 评估结果
 
@@ -181,12 +181,12 @@ baseline；两者保留，不替代 L3/L4 医学专家复核。
 - B1 只动"是否过滤"：final +0.0020，correctness +0.0084，faithfulness/completeness 基本持平。
 - 检索层消融（离线、零 LLM）：三通道相对两通道 recall **+0.04**（2 题改善 / 0 题变差），
   coverage +0.0057，precision +0.045；向量通道独有锚点均值 6.9/题（50/50 题均 > 0），
-  对冻结 B0 上下文的源级覆盖 0.6607 → 0.7208。见[批次十一](docs/2026-09-15/pace-foundation-batch-11.md)。
+  对冻结 B0 上下文的源级覆盖 0.6607 → 0.7208。见[批次十一](docs/archive/2026-09-15/pace-foundation-batch-11.md)。
 - 端到端配对 Δ（三通道 − 两通道，答案 50/50 全不同）：final **+0.0011**
   （25 改善 / 21 变差，噪声级）；correctness +0.0156，faithfulness −0.016，
   completeness −0.0134。recall +0.04 集中在 2 题（`PU-L3-024` R 0→1、final +0.1239；
   `PU-L4-001` R 0→1 但 final 不变，地板效应），其余 48 题 recall 完全相同、
-  final Δ 均值 −0.0014。见[批次十二](docs/2026-09-15/pace-foundation-batch-12.md)。
+  final Δ 均值 −0.0014。见[批次十二](docs/archive/2026-09-15/pace-foundation-batch-12.md)。
 - **结论**：层 N 的指标改善不自动抬高层 N+1；当 recall 已近天花板时，
   下一步是候选池对齐与上下文取舍，而非继续堆通道。
 
@@ -195,7 +195,7 @@ baseline；两者保留，不替代 L3/L4 医学专家复核。
 同语料（26 文件统一语料）/ 同生成（`gpt-5-mini`）/ 同 Judge（`gpt-5` required）/ 同 k=16 /
 同题序（seed=42）；`source_match_mode=hybrid` 指来源匹配口径，不是检索模式。门禁通过。
 详见[终局报告](benchmark/report/unified62-final-4fw-20261009.md)与预注册
-（`docs/2026-09-29/unified62-preregistration.md`）。PathRAG 因网关断连无法建库，未入榜，属基础设施依赖。
+（`docs/archive/2026-09-29/unified62-preregistration.md`）。PathRAG 因网关断连无法建库，未入榜，属基础设施依赖。
 
 | 框架（50 题） | final | R@16 | coverage | P@16 | faithfulness | completeness | correctness |
 |---|---:|---:|---:|---:|---:|---:|---:|

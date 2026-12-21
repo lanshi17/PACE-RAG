@@ -6,7 +6,7 @@ from prenatal_rag.applicability import Applicability
 from prenatal_rag.evidence.pace_package import EvidencePackageItem
 from prenatal_rag.evidence.selection import EvidenceBucket
 from prenatal_rag.service.contracts import Coverage, SearchRequest, SearchResponse, VerifyResponse
-from reme_pace_adapter import qa
+from pace_runtime import qa
 
 
 def test_default_entrypoint_requires_reme_and_legacy_factory_fails_closed(monkeypatch) -> None:

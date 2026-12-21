@@ -75,7 +75,7 @@ SCAN_TAG = "20261019-v2"
 # 消息框架开销(role 标记、分隔符、请求级框架)的预留余量。当前沿用 M3 的 16:
 # 该值当时按 chat.completions 两条消息形态、以 o200k_base 标定;Responses 形态
 # 尚未重新标定,运行时以实际 usage 校验,超出预留即停机。换接口须重新标定并留依据
-# (见 docs/2026-10-19/metering-overhead.md)。
+# (见 docs/archive/2026-10-19/metering-overhead.md)。
 DEFAULT_MESSAGE_OVERHEAD_TOKENS = 16
 
 

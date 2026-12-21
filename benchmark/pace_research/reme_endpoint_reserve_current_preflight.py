@@ -37,7 +37,7 @@ from benchmark.pace_research.selector_reserve_ablation import (
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.service import DEFAULT_CANDIDATE_LIMIT, DEFAULT_REQUIRED_ROLES, SearchRequest, SearchResponse, search
-from reme_pace_adapter.facets import plan_search_facets
+from pace_runtime.facets import plan_search_facets
 
 OUTPUT = REPO / "docs/2026-12-02/pace-reme-endpoint-reserve-current-preflight-v1.json"
 ARMS = {

@@ -16,7 +16,7 @@ import tiktoken
 
 TOKENIZER = "o200k_base"
 
-# R0 初始候选（docs/2026-10-10/pace-research-plan.md §4.1 第 3 条）；开发阶段可行性检查后冻结。
+# R0 初始候选（docs/archive/2026-10-10/pace-research-plan.md §4.1 第 3 条）；开发阶段可行性检查后冻结。
 EVIDENCE_TOKEN_BUDGET = 8192
 
 _SEPARATOR_TOKENS = 2

@@ -450,7 +450,7 @@ def test_offline_readonly_store_subprocess() -> None:
 
 
 def test_inputs_bind_r2_count() -> None:
-    inputs = json.loads((REPO / "docs/2026-11-02/pace-eval05-preflight-r3-inputs.json").read_text(encoding="utf-8"))
+    inputs = json.loads((REPO / "docs/archive/2026-11-02/pace-eval05-preflight-r3-inputs.json").read_text(encoding="utf-8"))
     assert inputs["frozen_input_count"] == len(inputs["frozen_inputs"]) == 2034
     assert inputs["task_id"] == "PACE-EVAL-05-PREFLIGHT-R3"
 

@@ -25,7 +25,7 @@ from benchmark.pace_research.reme_plus_pipeline_offline_audit import (
     FrozenReMeBackend,
     _load,
 )
-from reme_pace_adapter import (
+from pace_runtime import (
     AnswerGateError,
     EvidenceStoreBackend,
     ReMePlusPipeline,

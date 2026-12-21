@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 五框架 62 题统一受控实验运行入口（见 docs/2026-09-29/unified62-preregistration.md）。
+# 五框架 62 题统一受控实验运行入口（见 docs/archive/2026-09-29/unified62-preregistration.md）。
 # 冻结条件：数据集 unified_62.json / 生成 gpt-5-mini / 向量 text-embedding-3-large /
 # Judge gpt-5 required / top-k 16 / hybrid / 题序 seed=42。
 # 用法：

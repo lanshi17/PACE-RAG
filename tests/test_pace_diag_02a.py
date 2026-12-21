@@ -13,8 +13,8 @@ from benchmark.pace_research.qa_unit import JudgeResult
 
 E3 = Path("benchmark/results/pace_research/eval/pace-eval03-20261030-v1/units.json")
 E4 = Path("benchmark/results/pace_research/eval/pace-eval04-20261030-v1/units.json")
-P3 = Path("docs/2026-10-30/pace-eval03-analysis-protocol.json")
-P4 = Path("docs/2026-10-30/pace-eval04-analysis-protocol.json")
+P3 = Path("docs/archive/2026-10-30/pace-eval03-analysis-protocol.json")
+P4 = Path("docs/archive/2026-10-30/pace-eval04-analysis-protocol.json")
 
 
 def _proto(test_text: str, **extra):
@@ -161,7 +161,7 @@ def test_old_49_acceptance_rejected_before_dir(tmp_path) -> None:
     from benchmark.pace_research.run_gate import GateError, verify_run_gate
 
     record = Path("benchmark/results/pace_research/metering/acceptance-pace-eval04-20261030-v1.json")
-    spec = json.loads(Path("docs/2026-10-30/pace-eval04-20261030-v1-spec.json").read_text())
+    spec = json.loads(Path("docs/archive/2026-10-30/pace-eval04-20261030-v1-spec.json").read_text())
     out = tmp_path / "must-not-exist"
     with pytest.raises(GateError):
         verify_run_gate(
@@ -182,7 +182,7 @@ def test_helper_drift_rejected(tmp_path) -> None:
     record["code_sha256"]["benchmark/pace_research/transport.py"] = "0" * 64
     path = tmp_path / "drift.json"
     path.write_text(json.dumps(record), encoding="utf-8")
-    spec = json.loads(Path("docs/2026-10-30/pace-eval04-20261030-v1-spec.json").read_text())
+    spec = json.loads(Path("docs/archive/2026-10-30/pace-eval04-20261030-v1-spec.json").read_text())
     with pytest.raises(GateError):
         verify_run_gate(
             acceptance_path=path,

@@ -35,7 +35,7 @@ def test_eval05_freeze_report_separates_missing_and_mismatched() -> None:
     from benchmark.pace_research.eval05_preflight import freeze_check
 
     inputs = json.loads(
-        Path("docs/2026-11-07/pace-eval05-preflight-r4-inputs.json").read_text(
+        Path("docs/archive/2026-11-07/pace-eval05-preflight-r4-inputs.json").read_text(
             encoding="utf-8"
         )
     )

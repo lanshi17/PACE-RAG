@@ -7,6 +7,7 @@ REPO = Path(__file__).resolve().parents[1]
 PACE_ROOT = REPO / "prenatal_rag"
 
 STRUCTURAL_FORBIDDEN = (
+    "pace_runtime",
     "reme_pace_adapter",
     "benchmark",
 )
