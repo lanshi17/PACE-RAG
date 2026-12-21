@@ -8,17 +8,17 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parents[2]
 SOURCES = {
-    "current_index": REPO / "docs/2026-12-02/pace-current-experiment-index-v144.json",
-    "current_audit": REPO / "docs/2026-12-02/pace-current-experiment-audit-v134.json",
-    "readiness": REPO / "docs/2026-12-03/pace-experiment-readiness-summary-v3.json",
-    "depth_sweep": REPO / "docs/2026-12-03/pace-rrf-depth-sweep-v2.json",
-    "facet_reserve": REPO / "docs/2026-12-03/pace-facet-endpoint-reserve-factorial-current-v1.json",
-    "facet_reserve_decision": REPO / "docs/2026-12-03/pace-facet-endpoint-reserve-frontier-note-v1.json",
-    "holdout_inventory": REPO / "docs/2026-12-03/pace-holdout-candidate-inventory-v1.json",
-    "reme_probe": REPO / "docs/2026-12-03/pace-reme-sdk-runtime-probe-v1.json",
-    "corrected_frontier": REPO / "docs/2026-12-03/pace-experiment-frontier-corrected-v2.json",
-    "retrieval_binding": REPO / "docs/2026-12-03/pace-retrieval-implementation-binding-v1.json",
-    "service_facet_replay": REPO / "docs/2026-12-03/pace-service-facet-replay-current-v4.json",
+    "current_index": REPO / "docs/archive/2026-12-02/pace-current-experiment-index-v144.json",
+    "current_audit": REPO / "docs/archive/2026-12-02/pace-current-experiment-audit-v134.json",
+    "readiness": REPO / "docs/archive/2026-12-03/pace-experiment-readiness-summary-v3.json",
+    "depth_sweep": REPO / "docs/archive/2026-12-03/pace-rrf-depth-sweep-v2.json",
+    "facet_reserve": REPO / "docs/archive/2026-12-03/pace-facet-endpoint-reserve-factorial-current-v1.json",
+    "facet_reserve_decision": REPO / "docs/archive/2026-12-03/pace-facet-endpoint-reserve-frontier-note-v1.json",
+    "holdout_inventory": REPO / "docs/archive/2026-12-03/pace-holdout-candidate-inventory-v1.json",
+    "reme_probe": REPO / "docs/archive/2026-12-03/pace-reme-sdk-runtime-probe-v1.json",
+    "corrected_frontier": REPO / "docs/archive/2026-12-03/pace-experiment-frontier-corrected-v2.json",
+    "retrieval_binding": REPO / "docs/archive/2026-12-03/pace-retrieval-implementation-binding-v1.json",
+    "service_facet_replay": REPO / "docs/archive/2026-12-03/pace-service-facet-replay-current-v4.json",
 }
 
 

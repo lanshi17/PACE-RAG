@@ -16,7 +16,7 @@ from prenatal_rag.service.contracts import Coverage, SearchRequest, SearchRespon
 from pace_runtime import qa
 
 REPO = Path(__file__).resolve().parents[2]
-DEFAULT_OUT = REPO / "docs/2026-12-02/pace-reme-compaction-fail-closed-probe-v1.json"
+DEFAULT_OUT = REPO / "docs/archive/2026-12-02/pace-reme-compaction-fail-closed-probe-v1.json"
 
 
 def _item() -> EvidencePackageItem:

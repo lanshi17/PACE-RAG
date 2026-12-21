@@ -13,7 +13,7 @@ from benchmark.pace_research.rebuild_current_experiment import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCS = ROOT / "docs/2026-12-02"
+DOCS = ROOT / "docs/archive/2026-12-02"
 STATE = DOCS / "pace-current-experiment-state.md"
 CURRENT_MATCH = re.search(r"pace-current-experiment-index-v(\d+)\.json", STATE.read_text(encoding="utf-8"))
 assert CURRENT_MATCH is not None
@@ -35,9 +35,9 @@ def test_rebuild_plan_is_explicit_hash_bound_and_acyclic() -> None:
 
     assert goal["artifact"] == f"pace-goal-audit-v{CURRENT_VERSION + 1}"
     assert index["artifact"] == f"pace-current-experiment-index-v{CURRENT_VERSION + 1}"
-    assert index["items"]["goal_audit"] == f"docs/2026-12-02/pace-goal-audit-v{CURRENT_VERSION + 1}.json"
+    assert index["items"]["goal_audit"] == f"docs/archive/2026-12-02/pace-goal-audit-v{CURRENT_VERSION + 1}.json"
     assert index["items"]["current_experiment_audit"] == (
-        f"docs/2026-12-02/pace-current-experiment-audit-v{CURRENT_VERSION - 9}.json"
+        f"docs/archive/2026-12-02/pace-current-experiment-audit-v{CURRENT_VERSION - 9}.json"
     )
     assert f"pace-current-experiment-index-v{CURRENT_VERSION + 1}.json" not in goal["evidence_sha256"]
     assert "rebuild_tool" in goal["evidence_paths"]
@@ -77,10 +77,10 @@ def test_rebuild_plan_binds_experiment_protocol_contract() -> None:
         index_version=CURRENT_VERSION + 1,
         audit_version=CURRENT_VERSION - 9,
         root=ROOT,
-        experiment_protocol_path=ROOT / "docs/2026-12-02/pace-experiment-protocol-contract-v1.json",
+        experiment_protocol_path=ROOT / "docs/archive/2026-12-02/pace-experiment-protocol-contract-v1.json",
     )
     index = json.loads(plan.index_bytes)
-    assert index["items"]["experiment_protocol"] == "docs/2026-12-02/pace-experiment-protocol-contract-v1.json"
+    assert index["items"]["experiment_protocol"] == "docs/archive/2026-12-02/pace-experiment-protocol-contract-v1.json"
     assert index["provenance"]["experiment_protocol"]["audit"]["status"] == "passed_local_offline"
 
 
@@ -103,11 +103,11 @@ def test_rebuild_plan_binds_holdout_candidate_preflight() -> None:
         index_version=CURRENT_VERSION + 1,
         audit_version=CURRENT_VERSION - 9,
         root=ROOT,
-        holdout_preflight_path=ROOT / "docs/2026-12-02/pace-independent-holdout-preflight-sample-v1.json",
+        holdout_preflight_path=ROOT / "docs/archive/2026-12-02/pace-independent-holdout-preflight-sample-v1.json",
     )
     index = json.loads(plan.index_bytes)
     goal = json.loads(plan.goal_bytes)
-    item_path = "docs/2026-12-02/pace-independent-holdout-preflight-sample-v1.json"
+    item_path = "docs/archive/2026-12-02/pace-independent-holdout-preflight-sample-v1.json"
     item_hash = hashlib.sha256((ROOT / item_path).read_bytes()).hexdigest()
     assert index["items"]["holdout_registration_preflight"] == item_path
     assert index["provenance"]["experiment_inputs"]["holdout_registration_preflight"] == {
@@ -125,11 +125,11 @@ def test_rebuild_plan_binds_execution_gate() -> None:
         index_version=CURRENT_VERSION + 1,
         audit_version=CURRENT_VERSION - 9,
         root=ROOT,
-        experiment_protocol_path=ROOT / "docs/2026-12-02/pace-experiment-protocol-contract-v1.json",
-        execution_gate_path=ROOT / "docs/2026-12-02/pace-experiment-execution-gate-independent-semantic-holdout-v1.json",
+        experiment_protocol_path=ROOT / "docs/archive/2026-12-02/pace-experiment-protocol-contract-v1.json",
+        execution_gate_path=ROOT / "docs/archive/2026-12-02/pace-experiment-execution-gate-independent-semantic-holdout-v1.json",
     )
     index = json.loads(plan.index_bytes)
-    gate = "docs/2026-12-02/pace-experiment-execution-gate-independent-semantic-holdout-v1.json"
+    gate = "docs/archive/2026-12-02/pace-experiment-execution-gate-independent-semantic-holdout-v1.json"
     assert index["items"]["experiment_execution_gate"] == gate
     assert index["provenance"]["experiment_execution_gate"]["sha256"] == hashlib.sha256((ROOT / gate).read_bytes()).hexdigest()
 
@@ -141,11 +141,11 @@ def test_rebuild_plan_binds_protocol_mutation_audit() -> None:
         index_version=CURRENT_VERSION + 1,
         audit_version=CURRENT_VERSION - 9,
         root=ROOT,
-        experiment_protocol_path=ROOT / "docs/2026-12-02/pace-experiment-protocol-contract-v1.json",
-        protocol_mutation_audit_path=ROOT / "docs/2026-12-02/pace-experiment-protocol-mutation-audit-v1.json",
+        experiment_protocol_path=ROOT / "docs/archive/2026-12-02/pace-experiment-protocol-contract-v1.json",
+        protocol_mutation_audit_path=ROOT / "docs/archive/2026-12-02/pace-experiment-protocol-mutation-audit-v1.json",
     )
     index = json.loads(plan.index_bytes)
-    path = "docs/2026-12-02/pace-experiment-protocol-mutation-audit-v1.json"
+    path = "docs/archive/2026-12-02/pace-experiment-protocol-mutation-audit-v1.json"
     assert index["items"]["experiment_protocol_mutation_audit"] == path
     assert index["provenance"]["experiment_protocol_mutation_audit"]["sha256"] == hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
 
@@ -157,10 +157,10 @@ def test_rebuild_plan_binds_readiness_summary() -> None:
         index_version=CURRENT_VERSION + 1,
         audit_version=CURRENT_VERSION - 9,
         root=ROOT,
-        readiness_summary_path=ROOT / "docs/2026-12-02/pace-experiment-readiness-summary-v1.json",
+        readiness_summary_path=ROOT / "docs/archive/2026-12-02/pace-experiment-readiness-summary-v1.json",
     )
     index = json.loads(plan.index_bytes)
-    path = "docs/2026-12-02/pace-experiment-readiness-summary-v1.json"
+    path = "docs/archive/2026-12-02/pace-experiment-readiness-summary-v1.json"
     assert index["items"]["experiment_readiness_summary"] == path
     assert index["provenance"]["experiment_readiness_summary"]["sha256"] == hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
 
@@ -172,10 +172,10 @@ def test_rebuild_plan_binds_partial_metric_frontier() -> None:
         index_version=CURRENT_VERSION + 1,
         audit_version=CURRENT_VERSION - 9,
         root=ROOT,
-        partial_metric_frontier_path=ROOT / "docs/2026-12-02/pace-partial-metric-frontier-v1.json",
+        partial_metric_frontier_path=ROOT / "docs/archive/2026-12-02/pace-partial-metric-frontier-v1.json",
     )
     index = json.loads(plan.index_bytes)
-    path = "docs/2026-12-02/pace-partial-metric-frontier-v1.json"
+    path = "docs/archive/2026-12-02/pace-partial-metric-frontier-v1.json"
     assert index["items"]["partial_metric_frontier"] == path
     assert index["provenance"]["partial_metric_frontier"]["sha256"] == hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
 
@@ -187,11 +187,11 @@ def test_rebuild_plan_binds_experiment_frontier_registry() -> None:
         index_version=CURRENT_VERSION + 1,
         audit_version=CURRENT_VERSION - 9,
         root=ROOT,
-        experiment_frontier_registry_path=ROOT / "docs/2026-12-03/pace-experiment-frontier-registry-v1.json",
+        experiment_frontier_registry_path=ROOT / "docs/archive/2026-12-03/pace-experiment-frontier-registry-v1.json",
     )
     index = json.loads(plan.index_bytes)
     goal = json.loads(plan.goal_bytes)
-    path = "docs/2026-12-03/pace-experiment-frontier-registry-v1.json"
+    path = "docs/archive/2026-12-03/pace-experiment-frontier-registry-v1.json"
     digest = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
     assert index["items"]["experiment_frontier_registry"] == path
     assert index["provenance"]["experiment_frontier_registry"] == {"path": path, "sha256": digest}
@@ -200,7 +200,7 @@ def test_rebuild_plan_binds_experiment_frontier_registry() -> None:
 
 
 def test_rebuild_plan_is_read_only_and_updates_only_current_state_references() -> None:
-    before = (ROOT / "docs/2026-12-02/pace-current-experiment-state.md").read_bytes()
+    before = (ROOT / "docs/archive/2026-12-02/pace-current-experiment-state.md").read_bytes()
     plan = build_plan(
         CURRENT,
         goal_version=CURRENT_VERSION + 1,
@@ -208,7 +208,7 @@ def test_rebuild_plan_is_read_only_and_updates_only_current_state_references() -
         audit_version=CURRENT_VERSION - 9,
         root=ROOT,
     )
-    after = (ROOT / "docs/2026-12-02/pace-current-experiment-state.md").read_bytes()
+    after = (ROOT / "docs/archive/2026-12-02/pace-current-experiment-state.md").read_bytes()
     assert before == after
     assert f"pace-current-experiment-index-v{CURRENT_VERSION + 1}.json" in plan.state_text
     assert f"pace-current-experiment-index-v{CURRENT_VERSION + 1}-validation.json" in plan.state_text

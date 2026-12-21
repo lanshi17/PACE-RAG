@@ -14,7 +14,7 @@ from typing import Any
 from benchmark.pace_research import service_facet_replay as replay
 from benchmark.pace_research.fragment_rank_policy import apply_fragment_policy
 
-ROOT = Path('docs/2026-12-02')
+ROOT = Path('docs/archive/2026-12-02')
 CACHE = Path('benchmark/results/pace_research/facet_embeddings/20261128-v33-planned-facets-r2.json')
 POLICIES = {
     'baseline': ('pace-fragment-rank-dev50-baseline-context.json.gz', 'pace-fragment-rank-paired-exploration.json', 'baseline_replay_sha256'),

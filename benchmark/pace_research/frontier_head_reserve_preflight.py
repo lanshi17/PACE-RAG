@@ -58,7 +58,7 @@ EVIDENCE_STORE = (
     REPO
     / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store"
 )
-OUTPUT = REPO / "docs/2026-11-30/pace-head-reserve-reme-answer-preflight-v1.json"
+OUTPUT = REPO / "docs/archive/2026-11-30/pace-head-reserve-reme-answer-preflight-v1.json"
 PROMPT_VERSION = "pace-v34-hypothetical-procedure-response"
 TOKEN_BUDGET = 8192
 BASELINE_ARM = "baseline"

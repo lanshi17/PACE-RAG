@@ -213,7 +213,7 @@ E4/E5 的定位是**受控机制实验**，不是独立临床数据集，也不�
 - 框架与四层设计：[PACE 产前适用性框架](../archive/2026-09-12/prenatal-ace-framework.md)
 - R2 挑战集框架：[R2 挑战集](../archive/2026-10-13/r2-challenge-framework.md)、[先例矩阵](../archive/2026-10-13/r2-prior-art-matrix.md)、[送审包审计](../archive/2026-10-13/r2-pilot-audit.md)
 - 数据与审核材料：[R2 结构化材料](../../benchmark/qa/dataset/pace_conditions_v1/README.md)、[题集 manifest](../../benchmark/qa/dataset/manifest.json)、[语料 manifest](../../benchmark/data/corpus/corpus_manifest.json)、[专家审核方案](../../benchmark/qa/dataset/PRECLINICAL_REVIEW.md)
-- 当前产前实验状态：[PACE 当前实验状态](../2026-12-02/pace-current-experiment-state.md)、[holdout 候选盘点](../2026-12-03/pace-holdout-candidate-inventory-v1.json)、[效果分析报告](./pace-effect-analysis/REPORT.md)
+- 当前产前实验状态：[PACE 当前实验状态](../archive/2026-12-02/pace-current-experiment-state.md)、[holdout 候选盘点](../archive/2026-12-03/pace-holdout-candidate-inventory-v1.json)、[效果分析报告](./pace-effect-analysis/REPORT.md)
 - 公共矩阵与受控结果：[BENCHMARK_REPORT](../../benchmark/medical/results/BENCHMARK_REPORT.md)、[COVERAGE](../../benchmark/medical/results/COVERAGE.json)、[三层评估](../../benchmark/medical/results/THREE_TIER_EVALUATION.md)
 - 技术预注册与人工审核交接：[技术预注册协议 v1](../2026-12-18/pace-confirmatory-protocol-v1.json)、[Label Studio 审核清单](../2026-12-18/pace-label-studio-review-manifest.json)、[Label Studio 任务/导出工具](../../benchmark/qa/label_studio_review.py)
 

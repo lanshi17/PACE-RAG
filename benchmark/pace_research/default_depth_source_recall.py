@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "docs/2026-12-02/pace-service-candidate-depth-sweep-current-r6.json"
+SOURCE = ROOT / "docs/archive/2026-12-02/pace-service-candidate-depth-sweep-current-r6.json"
 
 
 def build_report(source: Path = SOURCE) -> dict[str, Any]:

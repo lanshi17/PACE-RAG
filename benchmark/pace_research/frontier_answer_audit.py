@@ -10,9 +10,9 @@ from typing import Any
 
 from prenatal_rag.postcheck.claim_guard import audit_answer_claim_binding
 
-PREFLIGHT = Path("docs/2026-11-29/pace-frontier-answer-preflight-v2.json")
+PREFLIGHT = Path("docs/archive/2026-11-29/pace-frontier-answer-preflight-v2.json")
 RESULTS = Path("benchmark/results/pace_research/frontier_answer_generation_v1/results.jsonl")
-OUT = Path("docs/2026-11-29/pace-frontier-answer-audit.json")
+OUT = Path("docs/archive/2026-11-29/pace-frontier-answer-audit.json")
 
 
 def run(*, preflight_path: Path = PREFLIGHT, results_path: Path = RESULTS, out_path: Path = OUT) -> dict[str, Any]:

@@ -23,7 +23,7 @@ from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.retrieval import Bm25Index, OverlapBridge, VectorIndex
 from prenatal_rag.service import SearchRequest, search
 
-DEFAULT_OUT = Path("docs/2026-11-27/pace-service-candidate-depth-sweep.json")
+DEFAULT_OUT = Path("docs/archive/2026-11-27/pace-service-candidate-depth-sweep.json")
 DEPTHS = (8, 16, 32)
 
 

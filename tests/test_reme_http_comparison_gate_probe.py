@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACT = ROOT / "docs/2026-12-02/pace-reme-http-comparison-gate-probe-v2.json"
+ARTIFACT = ROOT / "docs/archive/2026-12-02/pace-reme-http-comparison-gate-probe-v2.json"
 
 
 def test_http_comparison_metadata_survives_reme_and_remains_blocked() -> None:

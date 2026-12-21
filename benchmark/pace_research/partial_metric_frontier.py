@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 
-SOURCE = Path("docs/2026-12-02/pace-depth16-exact-fragment-paired-posthoc.json")
+SOURCE = Path("docs/archive/2026-12-02/pace-depth16-exact-fragment-paired-posthoc.json")
 
 
 def _sha(path: Path) -> str:

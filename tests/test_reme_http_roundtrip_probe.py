@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACT = ROOT / "docs/2026-12-02/pace-reme-http-roundtrip-probe-v5.json"
+ARTIFACT = ROOT / "docs/archive/2026-12-02/pace-reme-http-roundtrip-probe-v5.json"
 
 
 def test_loopback_http_roundtrip_preserves_reme_identity_and_gate() -> None:

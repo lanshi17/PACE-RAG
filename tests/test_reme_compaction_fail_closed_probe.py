@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACT = ROOT / "docs/2026-12-02/pace-reme-compaction-fail-closed-probe-v1.json"
+ARTIFACT = ROOT / "docs/archive/2026-12-02/pace-reme-compaction-fail-closed-probe-v1.json"
 
 
 def test_compaction_failure_stops_both_async_entrypoints_before_verify() -> None:

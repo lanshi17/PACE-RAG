@@ -2,8 +2,8 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SERVICE_REPLAY = ROOT / "docs/2026-12-03/pace-service-facet-replay-current-v4.json"
-CHANNEL_REPORT = ROOT / "docs/2026-12-03/pace-service-facet-channel-comparison-v2.json"
+SERVICE_REPLAY = ROOT / "docs/archive/2026-12-03/pace-service-facet-replay-current-v4.json"
+CHANNEL_REPORT = ROOT / "docs/archive/2026-12-03/pace-service-facet-channel-comparison-v2.json"
 
 
 def test_rrf_arm_matches_frozen_real_service_replay_for_all_questions():

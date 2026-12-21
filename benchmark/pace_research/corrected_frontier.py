@@ -7,9 +7,9 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-HISTORICAL = ROOT / "docs/2026-12-03/pace-experiment-frontier-registry-v1.json"
-DEFAULT_RECALL = ROOT / "docs/2026-12-03/pace-default-depth-source-recall-v1.json"
-CORRECTION = ROOT / "docs/2026-12-03/pace-cross-framework-comparison-correction.md"
+HISTORICAL = ROOT / "docs/archive/2026-12-03/pace-experiment-frontier-registry-v1.json"
+DEFAULT_RECALL = ROOT / "docs/archive/2026-12-03/pace-default-depth-source-recall-v1.json"
+CORRECTION = ROOT / "docs/archive/2026-12-03/pace-cross-framework-comparison-correction.md"
 
 
 def _binding(path: Path) -> dict[str, str]:

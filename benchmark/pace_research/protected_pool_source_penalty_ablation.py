@@ -32,8 +32,8 @@ from prenatal_rag.service import DEFAULT_REQUIRED_ROLES  # noqa: E402
 from prenatal_rag.service.candidates import build_joint_candidates  # noqa: E402
 from benchmark.pace_research.selector_reserve_ablation import K, TOKEN_BUDGET  # noqa: E402
 
-SOURCE = REPO / "docs/2026-12-01/pace-incomplete-view-retrieval-replay-v5-metadata.json"
-FACTORIAL = REPO / "docs/2026-12-01/pace-facet-endpoint-reserve-factorial-metadata-aware-v2.json"
+SOURCE = REPO / "docs/archive/2026-12-01/pace-incomplete-view-retrieval-replay-v5-metadata.json"
+FACTORIAL = REPO / "docs/archive/2026-12-01/pace-facet-endpoint-reserve-factorial-metadata-aware-v2.json"
 METADATA_NAMES = ("schema.json", "anchor-metadata.jsonl", "relations.jsonl", "comparison-config.json")
 
 

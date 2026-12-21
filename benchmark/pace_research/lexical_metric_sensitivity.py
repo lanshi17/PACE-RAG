@@ -12,8 +12,8 @@ from typing import Any
 
 from benchmark.report.bm25_vector_rrf_ablation import _paired_bootstrap
 
-SOURCE = Path('docs/2026-12-01/pace-lexical-metric-audit.json')
-OUTPUT = Path('docs/2026-12-01/pace-lexical-metric-sensitivity.json')
+SOURCE = Path('docs/archive/2026-12-01/pace-lexical-metric-audit.json')
+OUTPUT = Path('docs/archive/2026-12-01/pace-lexical-metric-sensitivity.json')
 ARMS = ('baseline', 'successor_reserve_only', 'superseded_omission_only', 'successor_reserve_plus_omission')
 METRICS = ('legacy_substring_union', 'exact_token_union', 'best_single_anchor_exact')
 

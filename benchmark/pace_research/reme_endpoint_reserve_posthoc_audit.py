@@ -13,9 +13,9 @@ from benchmark.pace_research.gold_facet_evidence_coverage import lexical_coverag
 from benchmark.report.bm25_vector_rrf_ablation import _paired_bootstrap
 
 REPO = Path(__file__).resolve().parents[2]
-DEFAULT_PREFLIGHT = REPO / "docs/2026-12-02/pace-reme-endpoint-reserve-current-preflight-v1.json"
+DEFAULT_PREFLIGHT = REPO / "docs/archive/2026-12-02/pace-reme-endpoint-reserve-current-preflight-v1.json"
 DEFAULT_DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
-DEFAULT_OUT = REPO / "docs/2026-12-02/pace-reme-endpoint-reserve-posthoc-audit-v2.json"
+DEFAULT_OUT = REPO / "docs/archive/2026-12-02/pace-reme-endpoint-reserve-posthoc-audit-v2.json"
 ARMS = ("baseline", "head_only", "tail_only", "head_and_tail")
 
 

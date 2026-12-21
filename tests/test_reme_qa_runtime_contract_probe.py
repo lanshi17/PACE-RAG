@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACT = ROOT / "docs/2026-12-02/pace-reme-qa-runtime-contract-probe-v1.json"
+ARTIFACT = ROOT / "docs/archive/2026-12-02/pace-reme-qa-runtime-contract-probe-v1.json"
 
 
 def test_qa_runtime_probe_passes_reordered_items_to_generation_and_verify() -> None:

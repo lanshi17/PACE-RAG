@@ -22,10 +22,10 @@ from typing import Any
 from benchmark.pace_research.gold_facet_evidence_coverage import lexical_coverage
 from prenatal_rag.evidence_store import EvidenceStore
 
-HOLDOUT = Path("docs/2026-11-29/pace-frontier-holdout.json")
+HOLDOUT = Path("docs/archive/2026-11-29/pace-frontier-holdout.json")
 DATASET = dataset_path("prenatal-qa-unified62-seed42")
 STORE = Path("tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store")
-OUT = Path("docs/2026-11-29/pace-frontier-union-candidate.json")
+OUT = Path("docs/archive/2026-11-29/pace-frontier-union-candidate.json")
 
 
 def run(*, out_path: Path = OUT, limits: tuple[int, ...] = (8, 12)) -> dict[str, Any]:

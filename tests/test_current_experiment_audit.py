@@ -9,12 +9,12 @@ from benchmark.pace_research.current_experiment_audit import audit, _binding_con
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STATE = ROOT / "docs/2026-12-02/pace-current-experiment-state.md"
+STATE = ROOT / "docs/archive/2026-12-02/pace-current-experiment-state.md"
 INDEX_VERSION = re.search(
     r"pace-current-experiment-index-v(\d+)\.json", STATE.read_text(encoding="utf-8")
 )
 assert INDEX_VERSION is not None
-INDEX = ROOT / f"docs/2026-12-02/pace-current-experiment-index-v{INDEX_VERSION.group(1)}.json"
+INDEX = ROOT / f"docs/archive/2026-12-02/pace-current-experiment-index-v{INDEX_VERSION.group(1)}.json"
 INDEX_VALIDATION = INDEX.with_name(f"{INDEX.stem}-validation.json")
 
 
@@ -160,7 +160,7 @@ def test_current_index_audit_rejects_execution_gate_target_mismatch(tmp_path: Pa
 
 def test_current_index_audit_rejects_incomplete_protocol_mutation_audit(tmp_path: Path) -> None:
     index = json.loads(INDEX.read_text(encoding="utf-8"))
-    mutation_path = ROOT / index["items"]["experiment_protocol_mutation_audit"] if "experiment_protocol_mutation_audit" in index["items"] else ROOT / "docs/2026-12-02/pace-experiment-protocol-mutation-audit-v1.json"
+    mutation_path = ROOT / index["items"]["experiment_protocol_mutation_audit"] if "experiment_protocol_mutation_audit" in index["items"] else ROOT / "docs/archive/2026-12-02/pace-experiment-protocol-mutation-audit-v1.json"
     mutation = json.loads(mutation_path.read_text(encoding="utf-8"))
     mutation["rejected_count"] = 0
     replacement = ROOT / "tmp" / "test-incomplete-protocol-mutation-audit.json"
@@ -208,7 +208,7 @@ def test_current_index_audit_rejects_stale_execution_gate_protocol_summary(tmp_p
 
 def test_current_index_audit_rejects_open_readiness_summary(tmp_path: Path) -> None:
     index = json.loads(INDEX.read_text(encoding="utf-8"))
-    summary_path = ROOT / "docs/2026-12-02/pace-experiment-readiness-summary-v1.json"
+    summary_path = ROOT / "docs/archive/2026-12-02/pace-experiment-readiness-summary-v1.json"
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     summary["ready_for_execution"] = True
     replacement = ROOT / "tmp" / "test-open-readiness-summary.json"

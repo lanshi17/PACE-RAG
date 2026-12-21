@@ -43,7 +43,7 @@ from prenatal_rag.retrieval import (
     bm25_vector_rrf,
 )
 
-DEFAULT_COMPARISON = REPO / "docs/2026-11-25/v28-formal-specialized-comparison2.json"
+DEFAULT_COMPARISON = REPO / "docs/archive/2026-11-25/v28-formal-specialized-comparison2.json"
 DEFAULT_DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 DEFAULT_RESULTS = REPO / "benchmark/results/light_rag/pace-b0-evaluation-20260914.json"
 DEFAULT_STORE = (

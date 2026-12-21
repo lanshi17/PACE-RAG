@@ -42,7 +42,7 @@ DEFAULT_METADATA = (
     REPO
     / "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata"
 )
-DEFAULT_OUT = REPO / "docs/2026-11-30/pace-incomplete-view-retrieval-replay-v1.json"
+DEFAULT_OUT = REPO / "docs/archive/2026-11-30/pace-incomplete-view-retrieval-replay-v1.json"
 CHANNEL_K = 8
 RESULT_K = 16
 RRF_K = RANKING_K

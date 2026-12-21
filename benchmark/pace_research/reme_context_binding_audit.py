@@ -19,8 +19,8 @@ from benchmark.pace_research.frontier_head_reserve_preflight import _canonical_s
 from benchmark.pace_research.paired_framework_run import render_context
 
 REPO = Path(__file__).resolve().parents[2]
-DEFAULT_PREFLIGHT = REPO / "docs/2026-12-02/pace-reme-endpoint-reserve-current-preflight-v1.json"
-DEFAULT_OUT = REPO / "docs/2026-12-02/pace-reme-context-binding-audit-v1.json"
+DEFAULT_PREFLIGHT = REPO / "docs/archive/2026-12-02/pace-reme-endpoint-reserve-current-preflight-v1.json"
+DEFAULT_OUT = REPO / "docs/archive/2026-12-02/pace-reme-context-binding-audit-v1.json"
 _LABEL = re.compile(r"\[E(\d+)\]")
 
 

@@ -75,21 +75,18 @@ def test_archive_keeps_frozen_v6_distinct_and_all_links_resolve():
             assert (document.parent / target).resolve().is_file(), f"broken archive link: {document}: {target}"
 
 
-def test_docs_top_level_only_shows_last_thirty_days():
-    cutoff = "2026-11-21"
+def test_docs_top_level_only_shows_last_fourteen_days():
+    cutoff = "2026-12-08"
     docs = REPO / "docs"
     top_dates = sorted(p.name for p in docs.iterdir() if p.is_dir() and re.fullmatch(r"2026-\d\d-\d\d", p.name))
-    assert len(top_dates) == 16
+    assert len(top_dates) == 4
     assert all(name >= cutoff for name in top_dates)
     archived = sorted(
         p.name for p in (docs / "archive").iterdir()
         if p.is_dir() and re.fullmatch(r"2026-\d\d-\d\d", p.name)
     )
-    assert len(archived) == 40
+    assert len(archived) == 52
     assert all(name < cutoff for name in archived)
     assert top_dates == [
-        "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26",
-        "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01",
-        "2026-12-02", "2026-12-03", "2026-12-17", "2026-12-18", "2026-12-20",
-        "2026-12-21",
+        "2026-12-17", "2026-12-18", "2026-12-20", "2026-12-21",
     ]

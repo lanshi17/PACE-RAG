@@ -30,7 +30,7 @@ from prenatal_rag.evidence.metadata import MetadataIndex, load_metadata
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.service import DEFAULT_CANDIDATE_LIMIT
 
-OUTPUT = REPO / "docs/2026-11-30/pace-facet-endpoint-reserve-factorial-v1.json"
+OUTPUT = REPO / "docs/archive/2026-11-30/pace-facet-endpoint-reserve-factorial-v1.json"
 POLICIES: dict[str, tuple[bool, bool]] = {
     "baseline": (False, False),
     "head_only": (True, False),

@@ -9,8 +9,8 @@ from typing import Any
 from benchmark.pace_research.experiment_frontier_registry_v3 import build_registry as build_v3
 
 REPO = Path(__file__).resolve().parents[2]
-CURRENT_INDEX = REPO / "docs/2026-12-02/pace-current-experiment-index-v146.json"
-CURRENT_AUDIT = REPO / "docs/2026-12-02/pace-current-experiment-audit-v136.json"
+CURRENT_INDEX = REPO / "docs/archive/2026-12-02/pace-current-experiment-index-v146.json"
+CURRENT_AUDIT = REPO / "docs/archive/2026-12-02/pace-current-experiment-audit-v136.json"
 
 
 def _sha(path: Path) -> str:

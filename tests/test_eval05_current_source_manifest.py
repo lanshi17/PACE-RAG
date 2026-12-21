@@ -8,13 +8,13 @@ from pathlib import Path
 from benchmark.pace_research import eval05_preflight as preflight
 
 ROOT = Path(__file__).resolve().parents[1]
-R5 = ROOT / 'docs/2026-12-02/pace-eval05-preflight-r5-safety-contract-inputs.json'
-STATE = ROOT / 'docs/2026-12-02/pace-current-experiment-state.md'
+R5 = ROOT / 'docs/archive/2026-12-02/pace-eval05-preflight-r5-safety-contract-inputs.json'
+STATE = ROOT / 'docs/archive/2026-12-02/pace-current-experiment-state.md'
 INDEX_VERSION = re.search(
     r'pace-current-experiment-index-v(\d+)\.json', STATE.read_text(encoding='utf-8')
 )
 assert INDEX_VERSION is not None
-CURRENT_INDEX = ROOT / f'docs/2026-12-02/pace-current-experiment-index-v{INDEX_VERSION.group(1)}.json'
+CURRENT_INDEX = ROOT / f'docs/archive/2026-12-02/pace-current-experiment-index-v{INDEX_VERSION.group(1)}.json'
 CURRENT_INDEX_PAYLOAD = json.loads(CURRENT_INDEX.read_text(encoding='utf-8'))
 MANIFEST = ROOT / CURRENT_INDEX_PAYLOAD['items']['manifest']
 SUPPLEMENT = ROOT / CURRENT_INDEX_PAYLOAD['items']['supplement']

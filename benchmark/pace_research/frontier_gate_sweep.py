@@ -38,7 +38,7 @@ from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.retrieval import Bm25Index, OverlapBridge, VectorIndex
 from prenatal_rag.service import SearchRequest, search
 
-DEFAULT_OUT = Path("docs/2026-11-29/pace-frontier-gate-sweep.json")
+DEFAULT_OUT = Path("docs/archive/2026-11-29/pace-frontier-gate-sweep.json")
 THRESHOLDS = (0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35)
 _NUMERIC = re.compile(r"\d|mm|毫米|周|week|threshold|range", re.IGNORECASE)
 

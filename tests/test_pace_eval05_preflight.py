@@ -458,7 +458,7 @@ def test_inputs_bind_r2_count() -> None:
 def test_freeze_readonly(protocol) -> None:
     from benchmark.pace_research.eval05_preflight import freeze_check
 
-    inputs = json.loads((REPO / "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json").read_text(encoding="utf-8"))
+    inputs = json.loads((REPO / "docs/archive/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json").read_text(encoding="utf-8"))
     check = freeze_check(inputs)
     assert check["frozen"]["declared"] == 2033
     assert check["frozen"]["ok"] is True
@@ -497,7 +497,7 @@ def _run_final(tmp_path, monkeypatch, offline_data, failure: str) -> int:
     out = tmp_path / f"out-{failure}"
     rc = m.run(protocol_path=Path("benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/candidate-protocol.json"),
                out=out,
-               inputs_path=REPO / "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json")
+               inputs_path=REPO / "docs/archive/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json")
     return rc, out
 
 
@@ -529,7 +529,7 @@ def test_final_freeze_drift_prevents_output(tmp_path, monkeypatch, offline_data,
     monkeypatch.setattr(m, "local_validation_status", lambda: {"status": "pass", "reason": "fixture"})
     out = tmp_path / "drift"
     rc = m.run(protocol_path=PROTOCOL, out=out,
-               inputs_path=REPO / "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json")
+               inputs_path=REPO / "docs/archive/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json")
     result = json.loads(capsys.readouterr().out)
     assert rc == 1 and not out.exists() and calls == 2
     assert result["final_freeze"]["runtime"]["mismatched"] == ["injected-change.py"]
@@ -540,7 +540,7 @@ def test_final_supplement_drift_prevents_output(tmp_path, monkeypatch, offline_d
 
     from benchmark.pace_research import eval05_preflight as m
 
-    manifest = REPO / "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json"
+    manifest = REPO / "docs/archive/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json"
     supplement = tmp_path / "supplement.json"
     supplement.write_text(json.dumps({
         "artifact": "pace-eval05-safety-contract-supplement",
@@ -579,7 +579,7 @@ def test_run_normal_writes_package(tmp_path, monkeypatch, offline_data) -> None:
     out = tmp_path / "normal"
     rc = m.run(protocol_path=Path("benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/candidate-protocol.json"),
                out=out,
-               inputs_path=REPO / "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json")
+               inputs_path=REPO / "docs/archive/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json")
     assert rc == 0
     readiness = json.loads((out / "release-readiness.json").read_text(encoding="utf-8"))
     status = {i["id"]: i["status"] for i in readiness["items"]}
@@ -600,7 +600,7 @@ def test_cli_collision_refused(tmp_path) -> None:
 def test_run_accepts_explicit_rebound_inputs_without_changing_default(monkeypatch, tmp_path) -> None:
     from benchmark.pace_research import eval05_preflight as m
 
-    selected = REPO / "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json"
+    selected = REPO / "docs/archive/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json"
     observed = {}
 
     def fake_freeze(inputs):
@@ -622,7 +622,7 @@ def test_run_accepts_explicit_rebound_inputs_without_changing_default(monkeypatc
 def test_explicit_inputs_rejects_omitted_source_entries_before_freeze(monkeypatch, tmp_path, capsys) -> None:
     from benchmark.pace_research import eval05_preflight as m
 
-    source = REPO / "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json"
+    source = REPO / "docs/archive/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json"
     payload = json.loads(source.read_text(encoding="utf-8"))
     path = next(iter(payload["frozen_inputs"]))
     del payload["frozen_inputs"][path]
@@ -651,7 +651,7 @@ def test_explicit_input_snapshot_is_used_after_file_changes(monkeypatch, tmp_pat
     from benchmark.pace_research import rebind_preflight_inputs as rebind
 
     candidate = tmp_path / "candidate.json"
-    candidate.write_bytes((REPO / "docs/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json").read_bytes())
+    candidate.write_bytes((REPO / "docs/archive/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json").read_bytes())
     real_validate = rebind.validate_rebound_manifest
     observed = {}
 

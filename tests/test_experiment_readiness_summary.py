@@ -10,9 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_readiness_summary_reports_fail_closed_next_action() -> None:
-    state = (ROOT / "docs/2026-12-02/pace-current-experiment-state.md").read_text(encoding="utf-8")
+    state = (ROOT / "docs/archive/2026-12-02/pace-current-experiment-state.md").read_text(encoding="utf-8")
     version = re.search(r"pace-current-experiment-index-v(\d+)\.json", state).group(1)
-    result = summarize(ROOT / f"docs/2026-12-02/pace-current-experiment-index-v{version}.json", root=ROOT)
+    result = summarize(ROOT / f"docs/archive/2026-12-02/pace-current-experiment-index-v{version}.json", root=ROOT)
     assert result["status"] == "passed_local_offline"
     assert result["ready_for_execution"] is False
     assert result["ready_for_promotion"] is False

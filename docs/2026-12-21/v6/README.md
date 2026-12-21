@@ -47,7 +47,7 @@ export TIKTOKEN_CACHE_DIR="$PWD/benchmark/results/pace_research/diagnostics/pace
 
 ## 单列的历史回放
 
-[边界保留](../../../tests/test_facet_boundary_reserve_ablation.py)和[首尾保留](../../../tests/test_facet_endpoint_reserve_factorial.py)是两个旧的 50 题选择器实验，独立于上述复算。当前工作区运行共 4 项通过、3 项因历史基线不匹配失败，第一处分歧为 PU-L1-004，末项锚点从 263 变为 273。检查了[旧无元数据面板](../../2026-11-30/pace-incomplete-view-retrieval-replay-v1.json)及[带元数据面板](../../2026-12-01/pace-incomplete-view-retrieval-replay-v4-metadata.json)。固定各自池序与现用元数据，在隔离解释器中交叉切换选择器逻辑和 `render_candidate_line`，包括用于预算计量的渲染。下表是入包 ID 与顺序均等于存档的题数。
+[边界保留](../../../tests/test_facet_boundary_reserve_ablation.py)和[首尾保留](../../../tests/test_facet_endpoint_reserve_factorial.py)是两个旧的 50 题选择器实验，独立于上述复算。当前工作区运行共 4 项通过、3 项因历史基线不匹配失败，第一处分歧为 PU-L1-004，末项锚点从 263 变为 273。检查了[旧无元数据面板](../../archive/2026-11-30/pace-incomplete-view-retrieval-replay-v1.json)及[带元数据面板](../../archive/2026-12-01/pace-incomplete-view-retrieval-replay-v4-metadata.json)。固定各自池序与现用元数据，在隔离解释器中交叉切换选择器逻辑和 `render_candidate_line`，包括用于预算计量的渲染。下表是入包 ID 与顺序均等于存档的题数。
 
 | 选择逻辑 | 标签渲染 | 无元数据 | 带元数据 |
 | --- | --- | ---: | ---: |
@@ -56,4 +56,4 @@ export TIKTOKEN_CACHE_DIR="$PWD/benchmark/results/pace_research/diagnostics/pace
 | 历史 | 当前 | 39/50 | 41/50 |
 | 当前 | 当前 | 39/50 | 40/50 |
 
-历史选择器摘要以[存档结果](../../2026-11-30/pace-facet-endpoint-reserve-factorial-v1.json)为准。独立复验时用 `git archive` 从提交 `b01815ec80d7b736422c189ac7d6f9681828d361` 提取当时的 Python 源码与两份原测试，复用本地旧输入。元数据须与[带元数据结果](../../2026-12-01/pace-facet-endpoint-reserve-factorial-metadata-aware-v2.json)中记录的文件摘要一致。旧角色名为 observation，现用表有 3 行的 6 处已更新为 case_data。只在隔离目录使用旧表。历史环境 7 项通过。这个复验不修订旧基线，也不将旧池用于 v6。
+历史选择器摘要以[存档结果](../../archive/2026-11-30/pace-facet-endpoint-reserve-factorial-v1.json)为准。独立复验时用 `git archive` 从提交 `b01815ec80d7b736422c189ac7d6f9681828d361` 提取当时的 Python 源码与两份原测试，复用本地旧输入。元数据须与[带元数据结果](../../archive/2026-12-01/pace-facet-endpoint-reserve-factorial-metadata-aware-v2.json)中记录的文件摘要一致。旧角色名为 observation，现用表有 3 行的 6 处已更新为 case_data。只在隔离目录使用旧表。历史环境 7 项通过。这个复验不修订旧基线，也不将旧池用于 v6。

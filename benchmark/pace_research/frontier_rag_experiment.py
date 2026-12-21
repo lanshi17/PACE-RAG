@@ -43,7 +43,7 @@ DEFAULT_CASES = Path(
 DEFAULT_FACET_CACHE = Path(
     "benchmark/results/pace_research/facet_embeddings/20261127-v33-planned-facets.json"
 )
-DEFAULT_OUT = Path("docs/2026-11-29/pace-frontier-rag-experiment.json")
+DEFAULT_OUT = Path("docs/archive/2026-11-29/pace-frontier-rag-experiment.json")
 _NUMBER_SIGNAL = re.compile(r"\d|mm|毫米|周|week|threshold|range|crl|nt", re.IGNORECASE)
 
 

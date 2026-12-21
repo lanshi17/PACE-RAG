@@ -28,8 +28,8 @@ from prenatal_rag.evidence.metadata import MetadataIndex, load_metadata
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.service import DEFAULT_CANDIDATE_LIMIT
 
-SOURCE = REPO / "docs/2026-11-30/pace-nt-facet-ablation-v1.json"
-OUTPUT = REPO / "docs/2026-11-30/pace-nt-selector-factorial-ablation-v1.json"
+SOURCE = REPO / "docs/archive/2026-11-30/pace-nt-facet-ablation-v1.json"
+OUTPUT = REPO / "docs/archive/2026-11-30/pace-nt-selector-factorial-ablation-v1.json"
 EVIDENCE_STORE = (
     REPO
     / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store"

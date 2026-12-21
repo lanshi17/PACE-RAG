@@ -26,8 +26,8 @@ from prenatal_rag.evidence.metadata import load_metadata  # noqa: E402
 from prenatal_rag.service import DEFAULT_CANDIDATE_LIMIT  # noqa: E402
 from prenatal_rag.evidence_store import EvidenceStore  # noqa: E402
 
-SOURCE = REPO / "docs/2026-12-01/pace-incomplete-view-retrieval-replay-v5-metadata.json"
-FACTORIAL = REPO / "docs/2026-12-01/pace-facet-endpoint-reserve-factorial-metadata-aware-v2.json"
+SOURCE = REPO / "docs/archive/2026-12-01/pace-incomplete-view-retrieval-replay-v5-metadata.json"
+FACTORIAL = REPO / "docs/archive/2026-12-01/pace-facet-endpoint-reserve-factorial-metadata-aware-v2.json"
 METADATA_NAMES = ("schema.json", "anchor-metadata.jsonl", "relations.jsonl", "comparison-config.json")
 
 

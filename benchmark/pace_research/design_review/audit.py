@@ -24,7 +24,7 @@ V1 = REPO / "docs/2026-12-18/pace-confirmatory-protocol-v1.json"
 MED = REPO / "benchmark/medical/results"
 SHARED = MED / "shared_api_qa/b007e26413214ae5b4d728ccd76d43dd1dc28824c3d7398b05794a6dcf3a78d7"
 BASE = REPO / "benchmark/data/evidence_store"
-REPLAY = REPO / "docs/2026-12-03/pace-service-facet-replay-current-v4.json"
+REPLAY = REPO / "docs/archive/2026-12-03/pace-service-facet-replay-current-v4.json"
 OVERLAY = REPO / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store"
 
 

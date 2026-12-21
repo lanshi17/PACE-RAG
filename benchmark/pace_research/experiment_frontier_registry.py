@@ -13,17 +13,17 @@ from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parents[2]
-CURRENT_INDEX = REPO / "docs/2026-12-02/pace-current-experiment-index-v134.json"
-CURRENT_AUDIT = REPO / "docs/2026-12-02/pace-current-experiment-audit-v124.json"
-READINESS = REPO / "docs/2026-12-02/pace-experiment-readiness-summary-v1.json"
+CURRENT_INDEX = REPO / "docs/archive/2026-12-02/pace-current-experiment-index-v134.json"
+CURRENT_AUDIT = REPO / "docs/archive/2026-12-02/pace-current-experiment-audit-v124.json"
+READINESS = REPO / "docs/archive/2026-12-02/pace-experiment-readiness-summary-v1.json"
 SOURCES = {
-    "cross_framework_proxy": REPO / "docs/2026-12-03/pace-cross-framework-partial-proxy-v1.json",
-    "partial_metric_frontier": REPO / "docs/2026-12-02/pace-partial-metric-frontier-v1.json",
-    "candidate_depth_sweep": REPO / "docs/2026-12-02/pace-service-candidate-depth-sweep-current-r6-binding.json",
-    "reme_endpoint_reserve": REPO / "docs/2026-12-02/pace-reme-endpoint-reserve-posthoc-audit-v3.json",
+    "cross_framework_proxy": REPO / "docs/archive/2026-12-03/pace-cross-framework-partial-proxy-v1.json",
+    "partial_metric_frontier": REPO / "docs/archive/2026-12-02/pace-partial-metric-frontier-v1.json",
+    "candidate_depth_sweep": REPO / "docs/archive/2026-12-02/pace-service-candidate-depth-sweep-current-r6-binding.json",
+    "reme_endpoint_reserve": REPO / "docs/archive/2026-12-02/pace-reme-endpoint-reserve-posthoc-audit-v3.json",
     "readiness_summary": READINESS,
-    "reme_sdk_runtime_probe": REPO / "docs/2026-12-03/pace-reme-sdk-runtime-probe-v1.json",
-    "holdout_candidate_inventory": REPO / "docs/2026-12-03/pace-holdout-candidate-inventory-v1.json",
+    "reme_sdk_runtime_probe": REPO / "docs/archive/2026-12-03/pace-reme-sdk-runtime-probe-v1.json",
+    "holdout_candidate_inventory": REPO / "docs/archive/2026-12-03/pace-holdout-candidate-inventory-v1.json",
 }
 
 

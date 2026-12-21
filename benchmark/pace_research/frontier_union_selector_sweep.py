@@ -22,10 +22,10 @@ from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.service.candidates import build_joint_candidates
 
-HOLDOUT = Path("docs/2026-11-29/pace-frontier-holdout.json")
+HOLDOUT = Path("docs/archive/2026-11-29/pace-frontier-holdout.json")
 DATASET = dataset_path("prenatal-qa-unified62-seed42")
 STORE = Path("tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store")
-OUT = Path("docs/2026-11-29/pace-frontier-union-selector-sweep.json")
+OUT = Path("docs/archive/2026-11-29/pace-frontier-union-selector-sweep.json")
 LIMITS = (8, 12, 16)
 
 

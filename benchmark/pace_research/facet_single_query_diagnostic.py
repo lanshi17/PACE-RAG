@@ -9,8 +9,8 @@ import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SINGLE = ROOT / "docs/2026-12-02/pace-service-candidate-depth-sweep-current-r6.json"
-FACET = ROOT / "docs/2026-12-02/pace-service-facet-bound-replay.json"
+SINGLE = ROOT / "docs/archive/2026-12-02/pace-service-candidate-depth-sweep-current-r6.json"
+FACET = ROOT / "docs/archive/2026-12-02/pace-service-facet-bound-replay.json"
 
 
 def build_report() -> dict:

@@ -12,7 +12,7 @@ from benchmark.pace_research.frontier_holdout import STORE
 from benchmark.pace_research.service_facet_replay import selected_evidence
 from prenatal_rag.evidence_store import EvidenceStore
 
-ROOT = Path('docs/2026-12-02')
+ROOT = Path('docs/archive/2026-12-02')
 ORIGINAL_SHA = 'b4edd000d9281d47ba0dbebe4c1ec684fed7ccb0e60774fdc3fcf214e0535be3'
 
 

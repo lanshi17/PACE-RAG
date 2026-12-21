@@ -21,7 +21,7 @@ from pace_runtime.context import ReMeContextOptimizer
 from pace_runtime.gate import verify_and_decide
 
 REPO = Path(__file__).resolve().parents[2]
-DEFAULT_OUT = REPO / "docs/2026-12-02/pace-reme-http-roundtrip-probe-v1.json"
+DEFAULT_OUT = REPO / "docs/archive/2026-12-02/pace-reme-http-roundtrip-probe-v1.json"
 
 
 class _ReverseOptimizer(ReMeContextOptimizer):

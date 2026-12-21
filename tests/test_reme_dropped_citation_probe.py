@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACT = ROOT / "docs/2026-12-02/pace-reme-dropped-citation-probe-v1.json"
+ARTIFACT = ROOT / "docs/archive/2026-12-02/pace-reme-dropped-citation-probe-v1.json"
 
 
 def test_dropped_evidence_citation_is_blocked_but_kept_citation_maps() -> None:

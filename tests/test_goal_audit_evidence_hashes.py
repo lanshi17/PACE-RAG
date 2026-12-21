@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STATE = ROOT / "docs/2026-12-02/pace-current-experiment-state.md"
+STATE = ROOT / "docs/archive/2026-12-02/pace-current-experiment-state.md"
 
 
 def test_current_goal_audit_evidence_hashes_recompute_from_declared_paths() -> None:
@@ -15,7 +15,7 @@ def test_current_goal_audit_evidence_hashes_recompute_from_declared_paths() -> N
     text = STATE.read_text(encoding="utf-8")
     match = re.search(r"pace-current-experiment-index-v\d+\.json", text)
     assert match is not None
-    index = json.loads((ROOT / "docs/2026-12-02" / match.group(0)).read_text(encoding="utf-8"))
+    index = json.loads((ROOT / "docs/archive/2026-12-02" / match.group(0)).read_text(encoding="utf-8"))
     goal = json.loads((ROOT / index["items"]["goal_audit"]).read_text(encoding="utf-8"))
     paths = goal.get("evidence_paths")
     assert isinstance(paths, dict), "goal audit must declare evidence_paths"

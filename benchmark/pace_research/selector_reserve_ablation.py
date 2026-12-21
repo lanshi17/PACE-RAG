@@ -28,8 +28,8 @@ from prenatal_rag.retrieval.rrf import RANKING_K, reciprocal_rank_fusion, top_k
 from prenatal_rag.service import DEFAULT_CANDIDATE_LIMIT, DEFAULT_REQUIRED_ROLES
 from prenatal_rag.service.candidates import build_joint_candidates
 
-SOURCE = REPO / "docs/2026-11-30/pace-nt-facet-ablation-v1.json"
-OUTPUT = REPO / "docs/2026-11-30/pace-nt-selector-reserve-ablation-v1.json"
+SOURCE = REPO / "docs/archive/2026-11-30/pace-nt-facet-ablation-v1.json"
+OUTPUT = REPO / "docs/archive/2026-11-30/pace-nt-selector-reserve-ablation-v1.json"
 TARGET_ID = "PU-L2-019"
 TARGET_ANCHOR = 542
 K = 16

@@ -30,7 +30,7 @@ from benchmark.qa.judge import (
     validate_claim_assessments,
 )
 
-PREFLIGHT = Path("docs/2026-11-29/pace-frontier-answer-preflight-v2.json")
+PREFLIGHT = Path("docs/archive/2026-11-29/pace-frontier-answer-preflight-v2.json")
 GENERATION = Path("benchmark/results/pace_research/frontier_answer_generation_v1/results.jsonl")
 DATASET = dataset_path("prenatal-qa-unified62-seed42")
 DEFAULT_OUT = Path("benchmark/results/pace_research/frontier_answer_judge_v1")

@@ -18,7 +18,7 @@ from prenatal_rag.service import SearchRequest, search
 
 
 def main() -> None:
-    out = Path("docs/2026-11-27/pace-service-single-query-replay.json")
+    out = Path("docs/archive/2026-11-27/pace-service-single-query-replay.json")
     cache = json.loads(DEFAULT_QUERY_VECTORS.read_text())
     questions = json.loads(DEFAULT_RESULTS.read_text())["results"]
     comparison = json.loads(

@@ -46,7 +46,7 @@ def test_explicit_version_comparison_preserves_both_sides() -> None:
 
 
 @pytest.mark.skipif(
-    not Path("docs/2026-12-01/pace-incomplete-view-retrieval-replay-v5-metadata.json").is_file(),
+    not Path("docs/archive/2026-12-01/pace-incomplete-view-retrieval-replay-v5-metadata.json").is_file(),
     reason="version-aware frozen replay is unavailable",
 )
 def test_fifty_question_version_successor_factorial_reproduces_baseline(

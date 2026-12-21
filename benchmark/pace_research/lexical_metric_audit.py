@@ -13,8 +13,8 @@ from benchmark.pace_research.gold_facet_evidence_coverage import content_terms, 
 from benchmark.pace_research.rrf_context_candidate import DEFAULT_DATASET, DEFAULT_STORE
 from prenatal_rag.evidence_store import EvidenceStore
 
-SOURCE = Path('docs/2026-12-01/pace-version-successor-selector-ablation-v1.json')
-OUTPUT = Path('docs/2026-12-01/pace-lexical-metric-audit.json')
+SOURCE = Path('docs/archive/2026-12-01/pace-version-successor-selector-ablation-v1.json')
+OUTPUT = Path('docs/archive/2026-12-01/pace-lexical-metric-audit.json')
 
 
 def compare_claim(claim: str, evidence: list[dict[str, Any]]) -> dict[str, Any]:

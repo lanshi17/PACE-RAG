@@ -35,7 +35,7 @@ CACHE = Path("benchmark/results/pace_research/holdout/pre_facet_embeddings.json"
 DATASET = dataset_path("prenatal-qa-unified62-seed42")
 STORE = Path("tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store")
 VDB = Path("benchmark/data/light_rag_pace_b0_20260914/rag_storage/light_rag_pace_b0_20260914/vdb_chunks.json")
-OUT = Path("docs/2026-11-29/pace-frontier-holdout.json")
+OUT = Path("docs/archive/2026-11-29/pace-frontier-holdout.json")
 THRESHOLD = 0.15
 
 

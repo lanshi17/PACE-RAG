@@ -25,8 +25,8 @@ from benchmark.report.bm25_vector_rrf_ablation import _paired_bootstrap
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.service import DEFAULT_CANDIDATE_LIMIT
 
-SOURCE = REPO / "docs/2026-11-30/pace-incomplete-view-retrieval-replay-v1.json"
-OUTPUT = REPO / "docs/2026-11-30/pace-facet-boundary-reserve-ablation-v1.json"
+SOURCE = REPO / "docs/archive/2026-11-30/pace-incomplete-view-retrieval-replay-v1.json"
+OUTPUT = REPO / "docs/archive/2026-11-30/pace-facet-boundary-reserve-ablation-v1.json"
 EVIDENCE_STORE = (
     REPO
     / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store"

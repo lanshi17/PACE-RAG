@@ -47,7 +47,7 @@ def _mutations(payload: dict[str, Any]) -> list[tuple[str, Callable[[dict[str, A
         ("draft_result_binding", mutate(("experiments", draft_index, "result"), {})),
         ("draft_reuse_for_tuning", mutate(("experiments", draft_index, "data", "reused_for_tuning"), True)),
         ("draft_question_count", mutate(("experiments", draft_index, "data", "question_count"), 50)),
-        ("draft_preflight_path", mutate(("experiments", draft_index, "candidate_preflight", "path"), "docs/2026-12-02/pace-experiment-protocol-contract-v1.json")),
+        ("draft_preflight_path", mutate(("experiments", draft_index, "candidate_preflight", "path"), "docs/archive/2026-12-02/pace-experiment-protocol-contract-v1.json")),
         ("draft_preflight_binding_removed", mutate(("experiments", draft_index, "candidate_preflight"), {})),
         ("draft_results_seen", mutate(("experiments", draft_index, "registration", "results_not_collected"), False)),
         ("draft_review_completed_without_evidence", mutate(("experiments", draft_index, "semantic_review", "state"), "completed")),

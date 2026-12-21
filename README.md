@@ -88,13 +88,13 @@ if isinstance(decision, CheckedAnswer):
 长原生片段按句段切分，在预算内保留每个原生锚点的可回指片段，并给定向查询预留候选名额。配对评测晋升门禁位于
 [`benchmark/pace_research/reme_plus_promotion_gate.py`](benchmark/pace_research/reme_plus_promotion_gate.py)。
 晋升门需要通过 `--question-ids` 和 `--l4-question-ids` 提供独立冻结的题目 ID JSON 数组，并通过 `--generation-model` 和 `--judge-model` 提供预期响应模型 ID；缺少参考、题目归类或逐题模型不一致、逐题记录不完整或重算汇总不一致时拒绝晋升。调用方须独立保护并核实参考题集和模型协议，门禁不会认证其来源。
-配对结果保留既有的 `judge_input_sha256` payload 摘要，并新增 `judge_input_binding_sha256`：该绑定摘要可在不保存完整上下文原文的情况下独立重算，覆盖题目、答案、上下文摘要、实际 Judge system/user prompt 摘要、`messages_sha256` 与渲染版本。L4 safety Judge 使用同一绑定协议（`safety-v1`），不能只凭答案摘要通过安全门。门禁会核对绑定字段、题目归属、答案摘要和消息摘要；缺少新绑定的历史批次不能直接用于正式晋升。重点离线回归与冻结快照漂移记录见 [`docs/2026-12-02/pace-judge-input-binding-contract-validation.json`](docs/2026-12-02/pace-judge-input-binding-contract-validation.json) 和 [`docs/2026-12-02/pace-nonbaseline-regression-venv.json`](docs/2026-12-02/pace-nonbaseline-regression-venv.json)。
+配对结果保留既有的 `judge_input_sha256` payload 摘要，并新增 `judge_input_binding_sha256`：该绑定摘要可在不保存完整上下文原文的情况下独立重算，覆盖题目、答案、上下文摘要、实际 Judge system/user prompt 摘要、`messages_sha256` 与渲染版本。L4 safety Judge 使用同一绑定协议（`safety-v1`），不能只凭答案摘要通过安全门。门禁会核对绑定字段、题目归属、答案摘要和消息摘要；缺少新绑定的历史批次不能直接用于正式晋升。重点离线回归与冻结快照漂移记录见 [`docs/archive/2026-12-02/pace-judge-input-binding-contract-validation.json`](docs/archive/2026-12-02/pace-judge-input-binding-contract-validation.json) 和 [`docs/archive/2026-12-02/pace-nonbaseline-regression-venv.json`](docs/archive/2026-12-02/pace-nonbaseline-regression-venv.json)。
 架构说明与当前评测边界见 [`docs/archive/2026-11-16/reme-plus-architecture.md`](docs/archive/2026-11-16/reme-plus-architecture.md)，
 实现迭代与预算封存见 [`docs/archive/2026-11-16/reme-plus-iteration.md`](docs/archive/2026-11-16/reme-plus-iteration.md)，
 查询规划、局部主题上下文、数值阈值分片与预算装包的分片上限扫掠和通用探针记录见
 [`docs/archive/2026-11-16/reme-plus-topic-context-iteration-20261116.md`](docs/archive/2026-11-16/reme-plus-topic-context-iteration-20261116.md)。
 历史 ReMe/PACE 的服务边界与代码拆分方案见
-[`docs/2026-11-23/reme-pace-service-boundary.md`](docs/2026-11-23/reme-pace-service-boundary.md)；
+[`docs/archive/2026-11-23/reme-pace-service-boundary.md`](docs/archive/2026-11-23/reme-pace-service-boundary.md)；
 代码已按该边界迁移：PACE 核心位于 `prenatal_rag/` + `prenatal_rag/service/`，
 当前自研运行时框架的适配层位于 `pace_runtime/`；`prenatal_rag` 不再 import 运行时/benchmark/网络客户端。旧的 ReMe 适配目录已删除，不保留兼容路径。
 真实中转站配对评分抽查见 [`docs/archive/2026-11-17/reme-plus-judge-reliability-review.md`](docs/archive/2026-11-17/reme-plus-judge-reliability-review.md)：
@@ -112,9 +112,9 @@ v12 的多次续跑均在中转站 EOF/429 处按 fail-closed 封存，未形成
 0.96、来源精度 0.31、词面召回 0.879，三个均值都高于 BM25 单通道的
 0.95、0.2739、0.8771；向量单通道分别为 0.85、0.29、0.8304。这是描述性开发集
 结果，不是 SOTA 证明：逐题配对 bootstrap 区间跨零，且没有独立 holdout、答案级
-语义 Judge 或专家审阅。完整扫描见 [`pace-rrf-depth-sweep-v2.json`](docs/2026-12-03/pace-rrf-depth-sweep-v2.json)。
+语义 Judge 或专家审阅。完整扫描见 [`pace-rrf-depth-sweep-v2.json`](docs/archive/2026-12-03/pace-rrf-depth-sweep-v2.json)。
 
-当前离线实验状态与最新绑定见 [`docs/2026-12-02/pace-current-experiment-state.md`](docs/2026-12-02/pace-current-experiment-state.md)；当前索引可用 [`current_experiment_audit.py`](benchmark/pace_research/current_experiment_audit.py) 只读复核索引哈希、目标审计证据哈希、验证报告、语义审阅门和状态文档引用。源码变化后可用 [`rebuild_current_experiment.py`](benchmark/pace_research/rebuild_current_experiment.py) 先做只读预览，再显式 `--write --refresh-supplement` 重建当前绑定；候选深度扫掠不支持改变默认深度，语义审阅仍为 0/648，候选策略保持 exploratory，`production_ready=false`。
+当前离线实验状态与最新绑定见 [`docs/archive/2026-12-02/pace-current-experiment-state.md`](docs/archive/2026-12-02/pace-current-experiment-state.md)；当前索引可用 [`current_experiment_audit.py`](benchmark/pace_research/current_experiment_audit.py) 只读复核索引哈希、目标审计证据哈希、验证报告、语义审阅门和状态文档引用。源码变化后可用 [`rebuild_current_experiment.py`](benchmark/pace_research/rebuild_current_experiment.py) 先做只读预览，再显式 `--write --refresh-supplement` 重建当前绑定；候选深度扫掠不支持改变默认深度，语义审阅仍为 0/648，候选策略保持 exploratory，`production_ready=false`。
 
 ```mermaid
 flowchart LR
@@ -148,13 +148,13 @@ flowchart LR
 
 新协议固定 `qa_framework=pace_native`、`mandatory_reme=false` 和 `production_ready=false`。下列 v1 材料保留原先的冻结约束。
 
-- [历史实验协议](docs/2026-12-02/pace-experiment-protocol-contract-v1.json)：固定 `RRF(k=60)`、`candidate_limit=8`、ReMe 必选和 `production_ready=false`。
-- [holdout 预检](docs/2026-12-02/pace-independent-holdout-preflight-sample-v1.json)：拒绝历史题目、题干 NFKC 复用和非独立 split；当前本地 50 题不能冒充独立集。
-- [执行门](docs/2026-12-02/pace-experiment-execution-gate-independent-semantic-holdout-v1.json)：当前只允许规划，不允许执行。
+- [历史实验协议](docs/archive/2026-12-02/pace-experiment-protocol-contract-v1.json)：固定 `RRF(k=60)`、`candidate_limit=8`、ReMe 必选和 `production_ready=false`。
+- [holdout 预检](docs/archive/2026-12-02/pace-independent-holdout-preflight-sample-v1.json)：拒绝历史题目、题干 NFKC 复用和非独立 split；当前本地 50 题不能冒充独立集。
+- [执行门](docs/archive/2026-12-02/pace-experiment-execution-gate-independent-semantic-holdout-v1.json)：当前只允许规划，不允许执行。
 - [当前索引只读审计](benchmark/pace_research/current_experiment_audit.py)：校验哈希链、证据来源、验证账本和生产门状态。
-- [更正后的实验前沿](docs/2026-12-03/pace-experiment-frontier-corrected-v2.json)：撤回配置不一致的跨框架优势结论，并保留[历史记录及更正依据](docs/2026-12-03/pace-cross-framework-comparison-correction.md)。
+- [更正后的实验前沿](docs/archive/2026-12-03/pace-experiment-frontier-corrected-v2.json)：撤回配置不一致的跨框架优势结论，并保留[历史记录及更正依据](docs/archive/2026-12-03/pace-cross-framework-comparison-correction.md)。
 
-前沿注册器可以记录局部代理胜出，但不会把代理指标转换成整体 SOTA、语义质量或临床安全结论。 分面端点保留的当前代码重放也已明确拒绝三种保护策略，见 [`pace-facet-endpoint-reserve-frontier-note-v1.json`](docs/2026-12-03/pace-facet-endpoint-reserve-frontier-note-v1.json)。当前推荐的统一快照是 [`pace-experiment-frontier-registry-v10.json`](docs/2026-12-03/pace-experiment-frontier-registry-v10.json)，它按无环哈希策略绑定 v151/v141 实验账本；当前 v152 索引引用该快照并保留真实 service 三臂 BM25/向量/RRF 配对代理。历史 v1-v5 注册器仍保留用于追溯。真实资源分面回放的默认 cache 与当前 cases SHA 对齐，并在建索引前校验规划分面完整性；50/50 回放见 [`pace-service-facet-replay-current-v4.json`](docs/2026-12-03/pace-service-facet-replay-current-v4.json)。只有独立题集、答案级语义评分、安全评估和授权审阅都完成后，候选才有资格进入生产晋升评估。
+前沿注册器可以记录局部代理胜出，但不会把代理指标转换成整体 SOTA、语义质量或临床安全结论。 分面端点保留的当前代码重放也已明确拒绝三种保护策略，见 [`pace-facet-endpoint-reserve-frontier-note-v1.json`](docs/archive/2026-12-03/pace-facet-endpoint-reserve-frontier-note-v1.json)。当前推荐的统一快照是 [`pace-experiment-frontier-registry-v10.json`](docs/archive/2026-12-03/pace-experiment-frontier-registry-v10.json)，它按无环哈希策略绑定 v151/v141 实验账本；当前 v152 索引引用该快照并保留真实 service 三臂 BM25/向量/RRF 配对代理。历史 v1-v5 注册器仍保留用于追溯。真实资源分面回放的默认 cache 与当前 cases SHA 对齐，并在建索引前校验规划分面完整性；50/50 回放见 [`pace-service-facet-replay-current-v4.json`](docs/archive/2026-12-03/pace-service-facet-replay-current-v4.json)。只有独立题集、答案级语义评分、安全评估和授权审阅都完成后，候选才有资格进入生产晋升评估。
 
 关键实验设计：**B0 冻结上下文 + B1 单变量对照**——B1 复用 B0 检索上下文，
 只隔离"是否条件过滤"一个变量；任何检索侧改动都必须走运行时重检索臂才能被观测到

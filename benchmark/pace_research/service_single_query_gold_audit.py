@@ -11,7 +11,7 @@ from prenatal_rag.evidence_store import EvidenceStore
 
 
 def main() -> None:
-    replay = Path("docs/2026-11-27/pace-service-single-query-replay.json")
+    replay = Path("docs/archive/2026-11-27/pace-service-single-query-replay.json")
     comparison = Path(
         "benchmark/results/pace_research/context_candidates/20261125-bm25-vector-rrf-top8-context-v1.json"
     )
@@ -113,7 +113,7 @@ def main() -> None:
         ],
         "external_requests": 0,
     }
-    Path("docs/2026-11-27/pace-service-single-query-gold-audit.json").write_text(
+    Path("docs/archive/2026-11-27/pace-service-single-query-gold-audit.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=2) + "\n"
     )
     print(json.dumps(summary, ensure_ascii=False))

@@ -95,10 +95,10 @@ DEFAULT_OUT_JSON = REPO / "benchmark/report/rag_qa_optimization_eval.json"
 DEFAULT_OUT_MD = REPO / "benchmark/report/rag_qa_optimization_eval.md"
 
 REPLAY_ARTIFACTS = (
-    REPO / "docs/2026-11-25/v28-formal-specialized-comparison2.json",
-    REPO / "docs/2026-11-27/pace-service-fragment-context-probe-v1.json",
-    REPO / "docs/2026-11-27/pace-service-fragment-integrated-replay-v2.json",
-    REPO / "docs/2026-12-03/pace-service-facet-replay-current-v4.json",
+    REPO / "docs/archive/2026-11-25/v28-formal-specialized-comparison2.json",
+    REPO / "docs/archive/2026-11-27/pace-service-fragment-context-probe-v1.json",
+    REPO / "docs/archive/2026-11-27/pace-service-fragment-integrated-replay-v2.json",
+    REPO / "docs/archive/2026-12-03/pace-service-facet-replay-current-v4.json",
 )
 
 SUPPORT_THRESHOLD = 0.4

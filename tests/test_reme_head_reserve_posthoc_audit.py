@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACT = ROOT / "docs/2026-12-02/pace-reme-head-reserve-posthoc-audit-v1.json"
+ARTIFACT = ROOT / "docs/archive/2026-12-02/pace-reme-head-reserve-posthoc-audit-v1.json"
 
 
 def test_head_reserve_posthoc_audit_is_gold_after_freeze_and_nonpromoting() -> None:

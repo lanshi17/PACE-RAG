@@ -28,7 +28,7 @@ from pace_runtime.facets import plan_search_facets
 
 NT_FACET = "increased nuchal translucency 3.5 mm fetal echocardiography indication cardiac evaluation referral"
 TARGET_IDS = ("PU-L2-017", "PU-L2-019")
-OUTPUT = REPO / "docs/2026-11-30/pace-nt-facet-ablation-v1.json"
+OUTPUT = REPO / "docs/archive/2026-11-30/pace-nt-facet-ablation-v1.json"
 DEFAULT_CACHE = (
     REPO
     / "benchmark/results/pace_research/facet_embeddings/20261128-v33-planned-facets-r2.json"

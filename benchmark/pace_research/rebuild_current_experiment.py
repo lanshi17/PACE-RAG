@@ -385,9 +385,9 @@ def build_plan(
 
     index = json.loads(json.dumps(source_index, ensure_ascii=False))
     index["artifact"] = f"pace-current-experiment-index-v{index_version}"
-    index["items"]["goal_audit"] = f"docs/2026-12-02/pace-goal-audit-v{goal_version}.json"
-    index["items"]["goal_audit_validation"] = f"docs/2026-12-02/pace-current-experiment-index-v{index_version}-validation.json"
-    index["items"]["current_experiment_audit"] = f"docs/2026-12-02/pace-current-experiment-audit-v{audit_version}.json"
+    index["items"]["goal_audit"] = f"docs/archive/2026-12-02/pace-goal-audit-v{goal_version}.json"
+    index["items"]["goal_audit_validation"] = f"docs/archive/2026-12-02/pace-current-experiment-index-v{index_version}-validation.json"
+    index["items"]["current_experiment_audit"] = f"docs/archive/2026-12-02/pace-current-experiment-audit-v{audit_version}.json"
     index["items"]["rebuild_tool"] = "benchmark/pace_research/rebuild_current_experiment.py"
     index["items"]["rebuild_tool_test"] = "tests/test_rebuild_current_experiment.py"
     index["items"]["experiment_execution_gate_source"] = "benchmark/pace_research/experiment_execution_gate.py"
@@ -710,8 +710,8 @@ def build_plan(
         "mandatory ReMe and production_ready=false."
     )
     index_bytes = _dump(index)
-    index_rel = f"docs/2026-12-02/pace-current-experiment-index-v{index_version}.json"
-    validation_rel = f"docs/2026-12-02/pace-current-experiment-index-v{index_version}-validation.json"
+    index_rel = f"docs/archive/2026-12-02/pace-current-experiment-index-v{index_version}.json"
+    validation_rel = f"docs/archive/2026-12-02/pace-current-experiment-index-v{index_version}-validation.json"
     validation = {
         "artifact": f"pace-current-experiment-index-v{index_version}-validation",
         "status": "passed_local_offline",
@@ -860,16 +860,16 @@ def main() -> int:
                 "tests/test_eval05_current_source_manifest.py",
                 "tests/test_goal_audit_evidence_hashes.py",
                 "tests/test_current_goal_binding.py",
-                "docs/2026-12-02/pace-experiment-protocol-contract-v1.json",
+                "docs/archive/2026-12-02/pace-experiment-protocol-contract-v1.json",
                 "benchmark/pace_research/experiment_frontier_registry.py",
                 "tests/test_experiment_frontier_registry.py",
-                "docs/2026-12-03/pace-experiment-frontier-registry-v1.json",
+                "docs/archive/2026-12-03/pace-experiment-frontier-registry-v1.json",
                 "benchmark/pace_research/reme_sdk_runtime_probe.py",
                 "tests/test_reme_sdk_runtime_probe.py",
-                "docs/2026-12-03/pace-reme-sdk-runtime-probe-v1.json",
+                "docs/archive/2026-12-03/pace-reme-sdk-runtime-probe-v1.json",
                 "benchmark/pace_research/holdout_candidate_inventory.py",
                 "tests/test_holdout_candidate_inventory.py",
-                "docs/2026-12-03/pace-holdout-candidate-inventory-v1.json",
+                "docs/archive/2026-12-03/pace-holdout-candidate-inventory-v1.json",
             ),
             root=root,
         )

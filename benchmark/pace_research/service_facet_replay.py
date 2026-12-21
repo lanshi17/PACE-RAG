@@ -27,7 +27,7 @@ DEFAULT_CASES = Path(
 DEFAULT_CACHE = Path(
     "benchmark/results/pace_research/facet_embeddings/20261128-v33-planned-facets-r2.json"
 )
-DEFAULT_OUT = Path("docs/2026-11-27/pace-service-facet-replay.json")
+DEFAULT_OUT = Path("docs/archive/2026-11-27/pace-service-facet-replay.json")
 
 
 def _load_cases(path: Path) -> list[dict[str, Any]]:

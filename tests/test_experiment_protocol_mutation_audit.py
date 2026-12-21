@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_protocol_mutations_fail_closed() -> None:
     result = audit_mutations(
-        ROOT / "docs/2026-12-02/pace-experiment-protocol-contract-v1.json",
+        ROOT / "docs/archive/2026-12-02/pace-experiment-protocol-contract-v1.json",
         root=ROOT,
     )
     assert result["status"] == "passed_local_offline"

@@ -6,7 +6,7 @@
 
 **归档状态**　v1–v5 全部标记为 `archived_superseded_by_v6`。它们保留各自当时的“未签署、未进入确认执行”状态；归档不赋予签核、注册或许可。当前唯一冻结方案为 v6（`design_frozen_unsigned_pending_signoff`）。
 
-**元数据刷新记录**　2026-12-21 的 30 天目录归档与 `pace_runtime` 更名刷新了 v3–v5 机器稿的 `diagnostic_snapshot_sha256` 文件摘要；v4/v5 方案正文仅更新 `facets.py` 路径链接。设计目标、状态和门槛未改。
+**元数据刷新记录**　2026-12-21 的 14 天目录归档与 `pace_runtime` 更名刷新了 v3–v6 机器稿的 `diagnostic_snapshot_sha256` 文件摘要；v4/v5 方案正文仅更新 `facets.py` 路径链接，相关复核/复算文件中的文档路径改指向 `docs/archive/`。设计目标、状态和门槛未改。
 
 ## 版本索引
 

@@ -17,9 +17,9 @@ from typing import Any
 from benchmark.pace_research.gold_facet_evidence_coverage import lexical_coverage
 
 REPO = Path(__file__).resolve().parents[2]
-DEFAULT_PREFLIGHT = REPO / "docs/2026-12-02/pace-reme-head-reserve-preflight-current-v1.json"
+DEFAULT_PREFLIGHT = REPO / "docs/archive/2026-12-02/pace-reme-head-reserve-preflight-current-v1.json"
 DEFAULT_DATASET = REPO / "benchmark/qa/dataset/unified_62_seed42.json"
-DEFAULT_OUT = REPO / "docs/2026-12-02/pace-reme-head-reserve-posthoc-audit-v1.json"
+DEFAULT_OUT = REPO / "docs/archive/2026-12-02/pace-reme-head-reserve-posthoc-audit-v1.json"
 
 
 def _sha256(path: Path) -> str:

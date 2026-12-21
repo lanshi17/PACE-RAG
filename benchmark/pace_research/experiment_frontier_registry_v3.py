@@ -9,7 +9,7 @@ from typing import Any
 from benchmark.pace_research.experiment_frontier_registry_v2 import build_registry as build_v2
 
 REPO = Path(__file__).resolve().parents[2]
-CHANNEL_COMPARISON = REPO / "docs/2026-12-03/pace-service-facet-channel-comparison-v2.json"
+CHANNEL_COMPARISON = REPO / "docs/archive/2026-12-03/pace-service-facet-channel-comparison-v2.json"
 CHANNEL_RUNNER = REPO / "benchmark/pace_research/service_facet_channel_comparison.py"
 
 

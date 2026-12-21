@@ -14,7 +14,7 @@ from prenatal_rag.retrieval.bm25 import tokenize
 from prenatal_rag.service.contracts import Coverage, SearchResponse, item_from_dict
 from pace_runtime.gate import coverage_publication_block_reason
 
-ROOT = Path('docs/2026-12-02')
+ROOT = Path('docs/archive/2026-12-02')
 ARCHIVE = ROOT / 'pace-fragment-rank-dev50-baseline-context.json.gz'
 REPORT = ROOT / 'pace-fragment-rank-paired-exploration.json'
 

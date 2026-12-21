@@ -11,8 +11,8 @@ from typing import Any
 from benchmark.pace_research.paired_framework_run import render_generation_messages
 from prenatal_rag.evidence.pace_package import PACE_SYSTEM_PROMPT_V33
 
-SOURCE_PREFLIGHT = Path("docs/2026-11-29/pace-frontier-answer-preflight-v2.json")
-OUT = Path("docs/2026-11-30/pace-frontier-answer-preflight-v34.json")
+SOURCE_PREFLIGHT = Path("docs/archive/2026-11-29/pace-frontier-answer-preflight-v2.json")
+OUT = Path("docs/archive/2026-11-30/pace-frontier-answer-preflight-v34.json")
 SOURCE_PROMPT_VERSION = "pace-v33-evidence-obligation-minimality"
 PROMPT_VERSION = "pace-v34-hypothetical-procedure-response"
 

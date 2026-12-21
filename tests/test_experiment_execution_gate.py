@@ -8,7 +8,7 @@ from benchmark.pace_research.experiment_execution_gate import plan_execution
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL = ROOT / "docs/2026-12-02/pace-experiment-protocol-contract-v1.json"
+PROTOCOL = ROOT / "docs/archive/2026-12-02/pace-experiment-protocol-contract-v1.json"
 
 
 def test_execution_gate_blocks_current_draft_without_writing_or_running() -> None:

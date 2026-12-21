@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACT = ROOT / "docs/2026-12-02/pace-reme-endpoint-reserve-posthoc-audit-v3.json"
+ARTIFACT = ROOT / "docs/archive/2026-12-02/pace-reme-endpoint-reserve-posthoc-audit-v3.json"
 
 
 def test_endpoint_posthoc_audit_is_nonpromoting_and_four_arm() -> None:

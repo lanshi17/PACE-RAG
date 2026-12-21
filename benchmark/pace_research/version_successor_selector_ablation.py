@@ -39,8 +39,8 @@ from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.service import DEFAULT_CANDIDATE_LIMIT, DEFAULT_REQUIRED_ROLES
 from prenatal_rag.service.candidates import build_joint_candidates
 
-SOURCE = REPO / "docs/2026-12-01/pace-incomplete-view-retrieval-replay-v5-metadata.json"
-OUTPUT = REPO / "docs/2026-12-01/pace-version-successor-selector-ablation-v1.json"
+SOURCE = REPO / "docs/archive/2026-12-01/pace-incomplete-view-retrieval-replay-v5-metadata.json"
+OUTPUT = REPO / "docs/archive/2026-12-01/pace-version-successor-selector-ablation-v1.json"
 EVIDENCE_STORE = (
     REPO
     / "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store"

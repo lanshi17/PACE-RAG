@@ -19,8 +19,8 @@ def _experiment(result_path: str) -> dict:
         "data": {"status": "development_reuse", "question_count": 12, "split": "PRE development replay", "reused_for_tuning": True},
         "registration": {"state": "historical_posthoc", "results_seen_before_registration": True},
         "candidate_preflight": {
-            "path": "docs/2026-12-02/pace-independent-holdout-preflight-sample-v1.json",
-            "sha256": hashlib.sha256((ROOT / "docs/2026-12-02/pace-independent-holdout-preflight-sample-v1.json").read_bytes()).hexdigest(),
+            "path": "docs/archive/2026-12-02/pace-independent-holdout-preflight-sample-v1.json",
+            "sha256": hashlib.sha256((ROOT / "docs/archive/2026-12-02/pace-independent-holdout-preflight-sample-v1.json").read_bytes()).hexdigest(),
         },
         "fixed_policy": {"rrf_k": 60, "candidate_limit": 8, "mandatory_reme": True, "production_ready": False},
         "metrics": [{"name": "claim_lexical_coverage", "class": "proxy", "limitation": "Not entailment or answer quality."}],
@@ -37,7 +37,7 @@ def test_protocol_contract_accepts_explicit_experiment_design() -> None:
         "artifact": "pace-experiment-protocol-contract-v1",
         "status": "protocol_contract_local_offline",
         "external_requests": 0,
-        "experiments": [_experiment("docs/2026-12-02/pace-reme-endpoint-reserve-posthoc-audit-v3.json")],
+        "experiments": [_experiment("docs/archive/2026-12-02/pace-reme-endpoint-reserve-posthoc-audit-v3.json")],
     }
     result = audit_protocol(payload, root=ROOT)
     assert result["status"] == "passed_local_offline"
@@ -57,7 +57,7 @@ def test_protocol_contract_rejects_proxy_without_limitation_or_open_promotion(tm
         "artifact": "pace-experiment-protocol-contract-v1",
         "status": "protocol_contract_local_offline",
         "external_requests": 0,
-        "experiments": [_experiment("docs/2026-12-02/pace-reme-endpoint-reserve-posthoc-audit-v3.json")],
+        "experiments": [_experiment("docs/archive/2026-12-02/pace-reme-endpoint-reserve-posthoc-audit-v3.json")],
     }
     payload["experiments"][0]["metrics"][0].pop("limitation")
     payload["experiments"][0]["promotion_allowed"] = True
@@ -72,7 +72,7 @@ def test_protocol_contract_rejects_completed_review_without_evidence() -> None:
         "artifact": "pace-experiment-protocol-contract-v1",
         "status": "protocol_contract_local_offline",
         "external_requests": 0,
-        "experiments": [_experiment("docs/2026-12-02/pace-reme-endpoint-reserve-posthoc-audit-v3.json")],
+        "experiments": [_experiment("docs/archive/2026-12-02/pace-reme-endpoint-reserve-posthoc-audit-v3.json")],
     }
     experiment = payload["experiments"][0]
     experiment["semantic_review"] = {"state": "completed", "completed": 1, "required": True}
@@ -93,11 +93,11 @@ def test_protocol_contract_rejects_promotion_on_development_reuse() -> None:
         "artifact": "pace-experiment-protocol-contract-v1",
         "status": "protocol_contract_local_offline",
         "external_requests": 0,
-        "experiments": [_experiment("docs/2026-12-02/pace-reme-endpoint-reserve-posthoc-audit-v3.json")],
+        "experiments": [_experiment("docs/archive/2026-12-02/pace-reme-endpoint-reserve-posthoc-audit-v3.json")],
     }
     experiment = payload["experiments"][0]
     experiment["promotion_allowed"] = True
-    experiment["semantic_review"] = {"state": "completed", "completed": 1, "required": True, "evidence": {"path": "docs/2026-12-02/pace-experiment-protocol-contract-v1.json", "sha256": hashlib.sha256((ROOT / "docs/2026-12-02/pace-experiment-protocol-contract-v1.json").read_bytes()).hexdigest()}}
+    experiment["semantic_review"] = {"state": "completed", "completed": 1, "required": True, "evidence": {"path": "docs/archive/2026-12-02/pace-experiment-protocol-contract-v1.json", "sha256": hashlib.sha256((ROOT / "docs/archive/2026-12-02/pace-experiment-protocol-contract-v1.json").read_bytes()).hexdigest()}}
     experiment["metrics"].extend([{"name": "semantic", "class": "semantic"}, {"name": "safety", "class": "safety"}])
     result = audit_protocol(payload, root=ROOT)
     assert result["status"] == "failed_local_offline"
@@ -123,8 +123,8 @@ def _draft_holdout() -> dict:
             "results_not_collected": True,
         },
         "candidate_preflight": {
-            "path": "docs/2026-12-02/pace-independent-holdout-preflight-sample-v1.json",
-            "sha256": hashlib.sha256((ROOT / "docs/2026-12-02/pace-independent-holdout-preflight-sample-v1.json").read_bytes()).hexdigest(),
+            "path": "docs/archive/2026-12-02/pace-independent-holdout-preflight-sample-v1.json",
+            "sha256": hashlib.sha256((ROOT / "docs/archive/2026-12-02/pace-independent-holdout-preflight-sample-v1.json").read_bytes()).hexdigest(),
         },
         "execution_allowed": False,
         "execution_blockers": [
@@ -166,7 +166,7 @@ def test_draft_preregistration_rejects_result_or_execution() -> None:
     }
     experiment = payload["experiments"][0]
     experiment["execution_allowed"] = True
-    experiment["result"] = {"path": "docs/2026-12-02/pace-experiment-protocol-contract-v1.json", "sha256": hashlib.sha256((ROOT / "docs/2026-12-02/pace-experiment-protocol-contract-v1.json").read_bytes()).hexdigest()}
+    experiment["result"] = {"path": "docs/archive/2026-12-02/pace-experiment-protocol-contract-v1.json", "sha256": hashlib.sha256((ROOT / "docs/archive/2026-12-02/pace-experiment-protocol-contract-v1.json").read_bytes()).hexdigest()}
     result = audit_protocol(payload, root=ROOT)
     assert result["status"] == "failed_local_offline"
     assert any("draft_execution_not_closed" in error for error in result["errors"])
@@ -205,7 +205,7 @@ def test_pre_registered_requires_protocol_lock() -> None:
 def test_protocol_rejects_absolute_or_traversal_bound_paths() -> None:
     experiment = _draft_holdout()
     experiment["candidate_preflight"]["path"] = str(
-        (ROOT / "docs/2026-12-02/pace-independent-holdout-preflight-sample-v1.json").resolve()
+        (ROOT / "docs/archive/2026-12-02/pace-independent-holdout-preflight-sample-v1.json").resolve()
     )
     payload = {
         "artifact": "pace-experiment-protocol-contract-v1",
@@ -218,7 +218,7 @@ def test_protocol_rejects_absolute_or_traversal_bound_paths() -> None:
     assert any("candidate_preflight_binding_unavailable" in error for error in result["errors"])
 
     experiment = _draft_holdout()
-    experiment["candidate_preflight"]["path"] = "../docs/2026-12-02/pace-independent-holdout-preflight-sample-v1.json"
+    experiment["candidate_preflight"]["path"] = "../docs/archive/2026-12-02/pace-independent-holdout-preflight-sample-v1.json"
     result = audit_protocol({**payload, "experiments": [experiment]}, root=ROOT)
     assert result["status"] == "failed_local_offline"
     assert any("candidate_preflight_binding_unavailable" in error for error in result["errors"])
@@ -233,7 +233,7 @@ def test_pre_registered_holdout_requires_dataset_and_rubric_bindings(tmp_path: P
         "reused_for_tuning": False,
         "independent_source": "independent question repository",
         "dataset_binding": {
-            "path": "docs/2026-12-02/missing-independent-holdout.json",
+            "path": "docs/archive/2026-12-02/missing-independent-holdout.json",
             "sha256": "0" * 64,
         },
     }
@@ -241,7 +241,7 @@ def test_pre_registered_holdout_requires_dataset_and_rubric_bindings(tmp_path: P
         "state": "pre_registered",
         "results_seen_before_registration": False,
         "protocol_lock": {
-            "path": "docs/2026-12-02/missing-protocol-lock.json",
+            "path": "docs/archive/2026-12-02/missing-protocol-lock.json",
             "sha256": "0" * 64,
         },
     }
@@ -252,7 +252,7 @@ def test_pre_registered_holdout_requires_dataset_and_rubric_bindings(tmp_path: P
             "class": "semantic",
             "scoring": {
                 "method": "frozen rubric",
-                "rubric": {"path": "docs/2026-12-02/missing-rubric.json", "sha256": "0" * 64},
+                "rubric": {"path": "docs/archive/2026-12-02/missing-rubric.json", "sha256": "0" * 64},
             },
         },
         {
@@ -260,11 +260,11 @@ def test_pre_registered_holdout_requires_dataset_and_rubric_bindings(tmp_path: P
             "class": "safety",
             "scoring": {
                 "method": "frozen safety rubric",
-                "rubric": {"path": "docs/2026-12-02/missing-rubric.json", "sha256": "0" * 64},
+                "rubric": {"path": "docs/archive/2026-12-02/missing-rubric.json", "sha256": "0" * 64},
             },
         },
     ]
-    experiment["result"] = {"path": "docs/2026-12-02/missing-independent-holdout.json", "sha256": "0" * 64}
+    experiment["result"] = {"path": "docs/archive/2026-12-02/missing-independent-holdout.json", "sha256": "0" * 64}
     payload = {
         "artifact": "pace-experiment-protocol-contract-v1",
         "status": "protocol_contract_local_offline",

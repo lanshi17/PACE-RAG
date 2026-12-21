@@ -16,7 +16,7 @@ from pace_runtime import qa
 from pace_runtime.context import ReMeContextOptimizer
 
 REPO = Path(__file__).resolve().parents[2]
-DEFAULT_OUT = REPO / "docs/2026-12-02/pace-reme-qa-runtime-contract-probe-v1.json"
+DEFAULT_OUT = REPO / "docs/archive/2026-12-02/pace-reme-qa-runtime-contract-probe-v1.json"
 
 
 def _item(index: int, anchor_id: int, text: str) -> EvidencePackageItem:

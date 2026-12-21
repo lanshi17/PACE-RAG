@@ -11,7 +11,7 @@ from benchmark.pace_research.frontier_holdout import DATASET, STORE
 from benchmark.pace_research.service_facet_replay import selected_evidence
 from prenatal_rag.evidence_store import EvidenceStore
 
-ROOT = Path('docs/2026-12-02')
+ROOT = Path('docs/archive/2026-12-02')
 
 
 def _sha(data: bytes) -> str:

@@ -25,7 +25,7 @@ from benchmark.common.unified_corpus import load_corpus_manifest  # noqa: E402
 
 DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 SCORING = REPO / "benchmark/qa/dataset/scoring_config.yaml"
-CANDIDATE = REPO / "docs/2026-12-02/pace-depth16-exact-fragment-paired-posthoc.json"
+CANDIDATE = REPO / "docs/archive/2026-12-02/pace-depth16-exact-fragment-paired-posthoc.json"
 BASELINE_DIR = REPO / "benchmark/results/unified62"
 CORPUS_DIR = REPO / "benchmark/data/corpus"
 UNIFIED_TEXT = REPO / "benchmark/data/light_rag_unified62/rag_storage/light_rag_unified62/kv_store_text_chunks.json"
@@ -193,7 +193,7 @@ def build_report(*, root: Path = REPO) -> dict[str, Any]:
     raise ValueError(
         "Cross-framework comparison disabled: the candidate replay used "
         "candidate_limit=16, and the reference and candidate contexts were "
-        "measured at different stages. See docs/2026-12-03/"
+        "measured at different stages. See docs/archive/2026-12-03/"
         "pace-cross-framework-comparison-correction.md."
     )
 

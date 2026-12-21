@@ -6,14 +6,14 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STATE = ROOT / "docs/2026-12-02/pace-current-experiment-state.md"
+STATE = ROOT / "docs/archive/2026-12-02/pace-current-experiment-state.md"
 
 
 def test_current_state_references_current_index_validation_and_audit() -> None:
     text = STATE.read_text(encoding="utf-8")
     match = re.search(r"pace-current-experiment-index-v(\d+)\.json", text)
     assert match is not None
-    index = ROOT / f"docs/2026-12-02/pace-current-experiment-index-v{match.group(1)}.json"
+    index = ROOT / f"docs/archive/2026-12-02/pace-current-experiment-index-v{match.group(1)}.json"
     payload = json.loads(index.read_text(encoding="utf-8"))
     validation = ROOT / payload["items"]["goal_audit_validation"]
     audit = ROOT / payload["items"]["current_experiment_audit"]

@@ -68,13 +68,13 @@ def test_fifty_question_factorial_replays_baseline_before_scoring(tmp_path) -> N
 
 
 @pytest.mark.skipif(
-    not Path("docs/2026-12-01/pace-incomplete-view-retrieval-replay-v4-metadata.json").is_file()
+    not Path("docs/archive/2026-12-01/pace-incomplete-view-retrieval-replay-v4-metadata.json").is_file()
     or not DEFAULT_DATASET.is_file()
     or not (EVIDENCE_STORE / "evidence.sqlite3").is_file(),
     reason="version-aware frozen replay inputs are unavailable",
 )
 def test_metadata_aware_factorial_uses_current_version_gates(tmp_path) -> None:
-    source = Path("docs/2026-12-01/pace-incomplete-view-retrieval-replay-v4-metadata.json")
+    source = Path("docs/archive/2026-12-01/pace-incomplete-view-retrieval-replay-v4-metadata.json")
     metadata = Path(
         "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata"
     )

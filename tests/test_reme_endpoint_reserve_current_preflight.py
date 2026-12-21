@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACT = ROOT / "docs/2026-12-02/pace-reme-endpoint-reserve-current-preflight-v2.json"
+ARTIFACT = ROOT / "docs/archive/2026-12-02/pace-reme-endpoint-reserve-current-preflight-v2.json"
 
 
 def test_endpoint_factorial_preflight_is_four_arm_and_no_request() -> None:

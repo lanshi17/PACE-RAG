@@ -20,7 +20,7 @@ SOURCE = (
     REPO
     / "benchmark/results/pace_research/context_candidates/20261125-bm25-vector-rrf-top8-context-v1.json"
 )
-REPLAY = REPO / "docs/2026-11-27/pace-service-facet-replay.json"
+REPLAY = REPO / "docs/archive/2026-11-27/pace-service-facet-replay.json"
 DATASET = dataset_path("prenatal-qa-unified62-seed42", root=REPO)
 STORE = (
     REPO

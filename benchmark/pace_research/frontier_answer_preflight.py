@@ -26,7 +26,7 @@ from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.service.candidates import build_joint_candidates
 from pace_runtime.facets import plan_search_facets
 
-OUT = Path("docs/2026-11-29/pace-frontier-answer-preflight.json")
+OUT = Path("docs/archive/2026-11-29/pace-frontier-answer-preflight.json")
 PROMPT_VERSION = "pace-v33-evidence-obligation-minimality"
 UNION_LIMIT = 12
 TOKEN_BUDGET = 8192

@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACT = ROOT / "docs/2026-12-02/pace-reme-fail-closed-probe-v2.json"
+ARTIFACT = ROOT / "docs/archive/2026-12-02/pace-reme-fail-closed-probe-v2.json"
 
 
 def test_reme_failure_stops_sync_and_async_qa_before_verify() -> None:

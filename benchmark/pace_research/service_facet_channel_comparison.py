@@ -28,7 +28,7 @@ from prenatal_rag.retrieval.rrf import RANKING_K
 from prenatal_rag.service import DEFAULT_CANDIDATE_LIMIT
 
 REPO = Path(__file__).resolve().parents[2]
-REPLAY = REPO / "docs/2026-12-03/pace-service-facet-replay-current-v4.json"
+REPLAY = REPO / "docs/archive/2026-12-03/pace-service-facet-replay-current-v4.json"
 ARMS = ("bm25", "vector", "rrf")
 
 

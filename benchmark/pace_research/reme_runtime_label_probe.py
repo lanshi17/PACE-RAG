@@ -19,7 +19,7 @@ from pace_runtime.prompt import generation_messages
 from prenatal_rag.citation_syntax import extract_citations
 
 REPO = Path(__file__).resolve().parents[2]
-DEFAULT_OUT = REPO / "docs/2026-12-02/pace-reme-runtime-label-probe-v1.json"
+DEFAULT_OUT = REPO / "docs/archive/2026-12-02/pace-reme-runtime-label-probe-v1.json"
 
 
 def _item(index: int, anchor_id: int, text: str) -> EvidencePackageItem:
