@@ -7,10 +7,14 @@ from pathlib import Path
 
 import pytest
 
-# 仓库根目录加入 sys.path，使 `benchmark.*` 在未安装为包时可导入。
+# 仓库根目录加入 sys.path，使 `benchmark.*` 在未安装为包时可导入；
+# src 加入 sys.path，使 src-layout 下的 `prenatal_rag` / `pace_runtime` 可导入。
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
+SOURCE_ROOT = REPOSITORY_ROOT / "src"
+if str(SOURCE_ROOT) not in sys.path:
+    sys.path.insert(0, str(SOURCE_ROOT))
 
 # vendored LightRAG 需要在导入 benchmark.baseline.light_rag_client 前就位。
 _LIGHTRAG_ROOT = REPOSITORY_ROOT / "benchmark" / "baseline" / "libs" / "light_rag"

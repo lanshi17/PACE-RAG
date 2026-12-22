@@ -14,6 +14,10 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from pathlib import Path
+import sys
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from prenatal_rag.conditions import ConditionType, GaWindow, QueryConditions
 from prenatal_rag.conditions.filter import classify
@@ -21,7 +25,6 @@ from prenatal_rag.conditions.schema import ChunkCondition
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.evidence_store.ingest import DEFAULT_EVIDENCE_STORE_DIR
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = REPO_ROOT / "benchmark" / "results" / "corpus-condition-20260915"
 
 

@@ -237,7 +237,7 @@ def run(
             "pace_eval_sha256": _sha256(REPO / "benchmark/pace_research/pace_eval.py"),
             "pace_offline_sha256": _sha256(REPO / "benchmark/pace_research/pace_offline.py"),
             "pool_inputs_sha256": _sha256(REPO / "benchmark/pace_research/pool_inputs.py"),
-            "joint_selection_sha256": _sha256(REPO / "prenatal_rag/evidence/joint_selection.py"),
+            "joint_selection_sha256": _sha256(REPO / "src/prenatal_rag/evidence/joint_selection.py"),
             "anchor_quality_sha256": _sha256(REPO / "benchmark/pace_research/anchor_quality.py"),
             "experiment_script_sha256": _sha256(Path(__file__)),
         },

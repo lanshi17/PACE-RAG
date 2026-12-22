@@ -15,7 +15,7 @@ from prenatal_rag.conditions import (
     extract_conditions,
 )
 
-PACKAGE_DIR = Path(__file__).resolve().parents[1] / "prenatal_rag"
+PACKAGE_DIR = Path(__file__).resolve().parents[1] / "src" / "prenatal_rag"
 
 
 def conds(text: str, base_offset: int = 0) -> list:

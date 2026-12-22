@@ -4,8 +4,8 @@
 
 ## 决策边界
 
-- [自研临床入口](../../prenatal_rag/application/qa.py)直接使用 PACE 的知识库契约。只允许适用且可直接支持的材料承担事实引用。支持逐分面回答并明确缺口，允许一次引用或缺口格式纠正。每次对实际文本重新执行安全检查与 verify。只有 CheckedAnswer 携带核验后的正文。ReviewRequired、Abstained、Failed 分别表示需复核、弃答和运行异常。
-- [选择题决策](../../prenatal_rag/application/decision.py)和[评测适配器](../../benchmark/medical/systems/ours.py)把指令、分数门槛、引用要求和补答策略分开。CitedChoice 表示引用定位成功，ExamChoice 只给出考试选项。两者均无发布权限。决策只接收合法选项键、已装包证据和生成结果，评分阶段才读取标准答案。
+- [自研临床入口](../../src/prenatal_rag/application/qa.py)直接使用 PACE 的知识库契约。只允许适用且可直接支持的材料承担事实引用。支持逐分面回答并明确缺口，允许一次引用或缺口格式纠正。每次对实际文本重新执行安全检查与 verify。只有 CheckedAnswer 携带核验后的正文。ReviewRequired、Abstained、Failed 分别表示需复核、弃答和运行异常。
+- [选择题决策](../../src/prenatal_rag/application/decision.py)和[评测适配器](../../benchmark/medical/systems/ours.py)把指令、分数门槛、引用要求和补答策略分开。CitedChoice 表示引用定位成功，ExamChoice 只给出考试选项。两者均无发布权限。决策只接收合法选项键、已装包证据和生成结果，评分阶段才读取标准答案。
 - 公开题默认先沿用 Full 提示和阈值。若模型主动弃答、没有可解析选项或缺少引用，可用同一上下文和旧 no-M4 提示补答。默认要求两次有效选项一致。空证据、低分、越界引用、检测到的冲突均阻止补答。空输出、截断和供应商异常单列为失败。补答不会继承被拒草稿的引用。
 - 新协议固定 `qa_framework=pace_native`、`mandatory_reme=false`。历史 v1 继续使用原约束，旧适配器仅供复现。试验没有改动产前知识库的检索、版本、适用性与 claim guard 规则。
 

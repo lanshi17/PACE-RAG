@@ -54,7 +54,7 @@ MARGIN_LEDGERS = {
     "LIVE02": Path("benchmark/results/pace_research/live/pace-live02-20261029-v1/ledger.jsonl"),
 }
 CODE_FOR_AUDIT = {
-    "store": Path("prenatal_rag/evidence_store/store.py"),
+    "store": Path("src/prenatal_rag/evidence_store/store.py"),
     "run_gated": Path("benchmark/pace_research/pace_eval.py"),
     "ledger": Path("benchmark/pace_research/budget_ledger.py"),
     "run_gate": Path("benchmark/pace_research/run_gate.py"),

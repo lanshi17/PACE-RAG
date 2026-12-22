@@ -419,7 +419,7 @@ def run(
             "common_budget_result_sha256": _sha256(common_result_path),
             "pace_eval_sha256": _sha256(REPO / "benchmark/pace_research/pace_eval.py"),
             "pace_offline_sha256": _sha256(REPO / "benchmark/pace_research/pace_offline.py"),
-            "joint_selection_sha256": _sha256(REPO / "prenatal_rag/evidence/joint_selection.py"),
+            "joint_selection_sha256": _sha256(REPO / "src/prenatal_rag/evidence/joint_selection.py"),
             "evidence_budget_sha256": _sha256(REPO / "benchmark/pace_research/evidence_budget.py"),
             "comparison_script_sha256": _sha256(Path(__file__)),
         },

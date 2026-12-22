@@ -147,7 +147,7 @@ def replay(
             "comparison_sha256": _sha(comparison_path),
             "reme_results_sha256": _sha(reme_path),
             "anchor_manifest_sha256": _sha(anchors_path),
-            "pipeline_source_sha256": _sha(REPO / "pace_runtime/pipeline.py"),
+            "pipeline_source_sha256": _sha(REPO / "src/pace_runtime/pipeline.py"),
         },
         "question_count": len(rows),
         "native_preservation_failure_count": len(native_preservation_failures),

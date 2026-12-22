@@ -96,11 +96,11 @@ def run(
     validate_facet_cache(cases, cache_preview)
     text_path = DEFAULT_VDB.parent / "kv_store_text_chunks.json"
     inputs = [cases_path, cache_path, DEFAULT_DATASET, DEFAULT_STORE / "evidence.sqlite3", DEFAULT_VDB,
-              Path(__file__), Path("pace_runtime/facets.py"), Path("prenatal_rag/service/search.py"),
-              Path("prenatal_rag/service/candidates.py"), Path("prenatal_rag/retrieval/pipeline.py"),
-              Path("prenatal_rag/retrieval/vectors.py"), Path("prenatal_rag/retrieval/rrf.py"),
-              Path("prenatal_rag/retrieval/bm25.py"), Path("prenatal_rag/retrieval/bridge.py"),
-              Path("prenatal_rag/evidence/joint_selection.py"),
+              Path(__file__), Path("src/pace_runtime/facets.py"), Path("src/prenatal_rag/service/search.py"),
+              Path("src/prenatal_rag/service/candidates.py"), Path("src/prenatal_rag/retrieval/pipeline.py"),
+              Path("src/prenatal_rag/retrieval/vectors.py"), Path("src/prenatal_rag/retrieval/rrf.py"),
+              Path("src/prenatal_rag/retrieval/bm25.py"), Path("src/prenatal_rag/retrieval/bridge.py"),
+              Path("src/prenatal_rag/evidence/joint_selection.py"),
               Path("benchmark/pace_research/gold_facet_evidence_coverage.py")]
     if text_path.is_file():
         inputs.append(text_path)

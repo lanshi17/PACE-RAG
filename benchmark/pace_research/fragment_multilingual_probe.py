@@ -4,7 +4,11 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from prenatal_rag.retrieval.bm25 import Bm25Index, tokenize
 
@@ -26,7 +30,7 @@ def run(out: Path) -> dict:
         rows.append({'case_id': case_id, 'query': query, 'fragment': text,
                      'shared_tokens': sorted(set(tokenize(query)) & set(tokenize(text))),
                      'bm25_returned': bool(hits), 'bm25_score': hits[0].score if hits else None})
-    sources = [Path(__file__), Path('prenatal_rag/retrieval/bm25.py')]
+    sources = [Path(__file__), Path('src/prenatal_rag/retrieval/bm25.py')]
     result = {'artifact': 'pace-fragment-multilingual-bm25-probe',
               'status': 'completed_local_offline_probe', 'external_requests': 0,
               'input_sha256': {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},

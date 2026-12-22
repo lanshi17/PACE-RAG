@@ -50,7 +50,7 @@ def _env() -> dict[str, str]:
     env.pop("NODE_USE_ENV_PROXY", None)
     env["TIKTOKEN_CACHE_DIR"] = str(_tiktoken_cache())
     env["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
-    env["PYTHONPATH"] = str(REPO)
+    env["PYTHONPATH"] = str(REPO) + os.pathsep + str(REPO / "src")
     return env
 
 

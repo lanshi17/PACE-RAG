@@ -26,12 +26,12 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-EXTRACT = REPO_ROOT / "prenatal_rag" / "conditions" / "extract.py"
-SCHEMA = REPO_ROOT / "prenatal_rag" / "conditions" / "schema.py"
-GEST_AGE = REPO_ROOT / "prenatal_rag" / "applicability" / "gestational_age.py"
+EXTRACT = REPO_ROOT / "src" / "prenatal_rag" / "conditions" / "extract.py"
+SCHEMA = REPO_ROOT / "src" / "prenatal_rag" / "conditions" / "schema.py"
+GEST_AGE = REPO_ROOT / "src" / "prenatal_rag" / "applicability" / "gestational_age.py"
 PYCACHE_DIRS = [
-    REPO_ROOT / "prenatal_rag" / "conditions" / "__pycache__",
-    REPO_ROOT / "prenatal_rag" / "applicability" / "__pycache__",
+    REPO_ROOT / "src" / "prenatal_rag" / "conditions" / "__pycache__",
+    REPO_ROOT / "src" / "prenatal_rag" / "applicability" / "__pycache__",
 ]
 TEST_ARGS = [
     "uv",

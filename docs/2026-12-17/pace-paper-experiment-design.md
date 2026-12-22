@@ -1,6 +1,8 @@
 # PACE-RAG 论文实验设计：以产前超声为主战场
 
-> **2026-12-21 当前设计（已冻结）**　[方案 v6](../2026-12-21/pace-confirmatory-protocol-v6.md) · [冻结记录](../2026-12-21/v6/freeze.json) · [第十九至二十一轮复审](../2026-12-21/pace-experiment-design-review-v6.md) · [执行与判读](../2026-12-21/v6/field-guide.md)。固定指南库内的情境比较通过设计复审。冻结不含签核、预注册或隐藏执行许可，H2 效果尚未检验。下文保留各阶段的历史状态，包含 [v5 的原来源互斥方案](../2026-12-21/pace-confirmatory-protocol-v5.md)之前的设计。
+> **2026-12-22 当前设计已冻结**　[方案 v7](../2026-12-22/pace-confirmatory-protocol-v7.md) · [冻结清单](../2026-12-22/v7/freeze.json) · [第二十二至二十四轮复审](../2026-12-22/pace-experiment-design-review-v7.md)。第三人初读已交 27/27 题，仲裁建议已交 9/9 组，覆盖同一批开发题。样本量模拟须区分靠少答减少误用与在同题给出合格替代。确认性 N 未定，H2 仍待独立检验。
+>
+> **2026-12-21 历史冻结版**　[方案 v6](../2026-12-21/pace-confirmatory-protocol-v6.md) · [冻结记录](../2026-12-21/v6/freeze.json) · [第十九至二十一轮复审](../2026-12-21/pace-experiment-design-review-v6.md) · [执行与判读](../2026-12-21/v6/field-guide.md)。固定指南库内的情境比较通过设计复审。冻结不含签核、预注册或隐藏执行许可，H2 效果尚未检验。下文保留各阶段的历史状态，包含 [v5 的原来源互斥方案](../2026-12-21/pace-confirmatory-protocol-v5.md)之前的设计。
 >
 > **2026-12-21 早期复审**　[v4 送审稿](../2026-12-21/pace-confirmatory-protocol-v4.md)保留 P/S 和六项联合判读，分开检索扩展与作答要求，按题固定生成资格。[第八至十一轮](../2026-12-21/pace-experiment-design-review-v4.md)列出旧池、固定稿和配对分布的反例。[第三人初读](../2026-12-21/pace-r2-third-reader-platform-preflight.md)已上传项目 59，尚无整批锁件及独立答案证据。
 >

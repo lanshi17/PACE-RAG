@@ -39,11 +39,11 @@ def _input_hashes() -> dict[str, str]:
         "store": EVIDENCE_STORE / "evidence.sqlite3",
         "experiment": Path(__file__),
         "selector": REPO / "benchmark/pace_research/selector_reserve_ablation.py",
-        "candidate_builder": REPO / "prenatal_rag/service/candidates.py",
-        "joint_selection": REPO / "prenatal_rag/evidence/joint_selection.py",
+        "candidate_builder": REPO / "src/prenatal_rag/service/candidates.py",
+        "joint_selection": REPO / "src/prenatal_rag/evidence/joint_selection.py",
         "scoring": REPO / "benchmark/pace_research/incomplete_view_retrieval_experiment.py",
         "lexical_scoring": REPO / "benchmark/pace_research/gold_facet_evidence_coverage.py",
-        "rrf": REPO / "prenatal_rag/retrieval/rrf.py",
+        "rrf": REPO / "src/prenatal_rag/retrieval/rrf.py",
         **{f"metadata:{name}": DEFAULT_METADATA / name for name in METADATA_NAMES},
     }
     return {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in files.items()}

@@ -626,7 +626,7 @@ def run(snapshot_dir: Path = DEFAULT_SNAPSHOT, out_dir: Path = DEFAULT_OUT) -> d
             "evidence.sqlite3": _sha256(DEFAULT_EVIDENCE_STORE / "evidence.sqlite3"),
             "vdb_chunks.json": _sha256(DEFAULT_LIGHT_RAG / "vdb_chunks.json"),
             "pace_offline.py": _sha256(Path(__file__)),
-            "joint_selection.py": _sha256(REPO / "prenatal_rag/evidence/joint_selection.py"),
+            "joint_selection.py": _sha256(REPO / "src/prenatal_rag/evidence/joint_selection.py"),
         },
         "outputs": {
             "per_question.jsonl": _sha256(out_dir / "per_question.jsonl"),

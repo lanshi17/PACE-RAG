@@ -261,7 +261,7 @@ def run_challenge() -> dict[str, Any]:
     controls = [row for row in rows if not row["challenge"]]
     passed = all(row["pass"] for row in rows)
     source_paths = (
-        Path("prenatal_rag/postcheck/claim_guard.py"),
+        Path("src/prenatal_rag/postcheck/claim_guard.py"),
         Path("benchmark/pace_research/claim_guard_polarity_challenge.py"),
     )
     return {

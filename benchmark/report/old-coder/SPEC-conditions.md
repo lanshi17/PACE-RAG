@@ -1,4 +1,4 @@
-# SPEC — Chunk-level condition extraction (`prenatal_rag/conditions/`)
+# SPEC — Chunk-level condition extraction (`src/prenatal_rag/conditions/`)
 
 - Tier: **3** — this layer feeds B1 applicability filtering; a wrong condition silently drops or
   keeps clinical evidence (main doc §8.3 "减少错误适用" is a primary risk).
@@ -26,7 +26,7 @@ chunk applies to the chunk, not to one sentence in it).
   (pytest, pytest-cov, mypy, hypothesis, pytest-randomly) — identical to the corpus-identity
   gauntlet already in this repo. `ruff` 0.15.17 already present in `.venv`.
 - Files the gauntlet will add, **by path**:
-  - `prenatal_rag/conditions/__init__.py`, `schema.py`, `extract.py`, `materialize.py` (implementation)
+  - `src/prenatal_rag/conditions/__init__.py`, `schema.py`, `extract.py`, `materialize.py` (implementation)
   - `tests/test_prenatal_conditions_extract.py` — extractor behaviors
   - `tests/test_prenatal_conditions_groups.py` — 15-group acceptance (real quotes embedded) + negative controls
   - `tests/test_prenatal_conditions_materialize.py` — store materialization
@@ -37,7 +37,7 @@ chunk applies to the chunk, not to one sentence in it).
     `property_conditions.py`, `check_changed_coverage_conditions.py`,
     `real_execution_conditions.py`, `source_state_conditions.sh`
 - Git: **no checkpoint commits** (confirmed by user 2026-09-15). Reason: the working tree carries
-  the user's uncommitted PACE foundation batch (`prenatal_rag/`, `tests/test_prenatal_*.py`,
+  the user's uncommitted PACE foundation batch (`src/prenatal_rag/`, `tests/test_prenatal_*.py`,
   modified `benchmark/*` are all untracked/unstaged); committing task files would commit
   prior-session work under my cadence. Mutant restore therefore relies on the mutation runner's
   hash-verified snapshot/restore (weaker than `git diff`, recorded as such in EVIDENCE); source
@@ -49,10 +49,10 @@ chunk applies to the chunk, not to one sentence in it).
   before execution; findings graded by the user; cap 2 rounds. EVIDENCE records the state each
   round saw.
 - Files modified (existing):
-  - `prenatal_rag/applicability/gestational_age.py` — GestationalAgeInterval gains one-sided
+  - `src/prenatal_rag/applicability/gestational_age.py` — GestationalAgeInterval gains one-sided
     (unbounded) intervals; two-sided behavior and public signatures unchanged
-  - `prenatal_rag/evidence_store/store.py` — additive only: `chunk_conditions` table + writer/reader
-  - `prenatal_rag/__init__.py` — docstring line for the new subpackage
+  - `src/prenatal_rag/evidence_store/store.py` — additive only: `chunk_conditions` table + writer/reader
+  - `src/prenatal_rag/__init__.py` — docstring line for the new subpackage
 - Existing test files NOT touched (assertions frozen):
   `tests/test_prenatal_gestational_age.py`, `tests/test_prenatal_evidence_store.py`,
   `tests/test_prenatal_bm25.py`, `tests/test_qa_*`, `tests/test_common_*`.
@@ -63,7 +63,7 @@ chunk applies to the chunk, not to one sentence in it).
 
 ## Design (pinned)
 
-New subpackage `prenatal_rag/conditions/`, deterministic, no LLM, no network, no dependency on
+New subpackage `src/prenatal_rag/conditions/`, deterministic, no LLM, no network, no dependency on
 `benchmark.*`. Three condition axes, matching main doc §4.1 `Applicability` and the batch doc
 §5.4 ("每 chunk 的 GA/人群/检查条件"):
 
@@ -313,11 +313,11 @@ Scenario: two-sided behavior unchanged
 
 ```gherkin
 Scenario: no benchmark imports
-  Then  no file under prenatal_rag/ contains "import benchmark" or "from benchmark"
+  Then  no file under src/prenatal_rag/ contains "import benchmark" or "from benchmark"
         (source-text gate; known narrowness: catches direct imports only — recorded in EVIDENCE)
 
 Scenario: no network / no LLM
-  Then  no urllib/requests/httpx/socket/openai/anthropic imports in prenatal_rag/conditions/
+  Then  no urllib/requests/httpx/socket/openai/anthropic imports in src/prenatal_rag/conditions/
 ```
 
 ## Must NOT
@@ -325,7 +325,7 @@ Scenario: no network / no LLM
 - No changes to `benchmark/**` (the user's uncommitted evaluation work is off-limits).
 - No modification of existing test files' assertions (frozen: `test_prenatal_gestational_age.py`,
   `test_prenatal_evidence_store.py`, `test_prenatal_bm25.py`, all `test_qa_*`/`test_common_*`).
-- No LLM calls, no network access, no subprocess, no new runtime dependencies in `prenatal_rag/`.
+- No LLM calls, no network access, no subprocess, no new runtime dependencies in `src/prenatal_rag/`.
 - No extrapolation beyond text: hedged/garbled/malformed forms never become conditions; week
   windows never extend to M+6 unless the text says so; thresholds (e.g. `STV < 2.6 ms`) are
   values, not conditions.
@@ -367,7 +367,7 @@ Scenario: no network / no LLM
   ≥42 days) added on top of fail-closed; row-per-match records replace the `ChunkConditions`
   aggregate/signature/JSON; span `matched_text` = full match (unit word included), not the
   unit-less core. The approved one-sided `GestationalAgeInterval` extension remains in
-  `prenatal_rag/applicability/` (tested, additive). My two scenario test files were rewritten
+  `src/prenatal_rag/applicability/` (tested, additive). My two scenario test files were rewritten
   onto the row API; their assertions are the approved scenarios, re-expressed.
 - 2026-09-17 (verification round 1 + human-approved fixes): fresh-context verifier returned
   "PASS WITH FINDINGS" — all gauntlet numbers reproduced, 21 self-invented mutants (11 killed,

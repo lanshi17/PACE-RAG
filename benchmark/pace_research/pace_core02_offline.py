@@ -390,17 +390,17 @@ def run(
             ),
         },
         "code_sha256": {
-            "prenatal_rag/evidence/joint_selection.py": _sha256(
-                REPO / "prenatal_rag/evidence/joint_selection.py"
+            "src/prenatal_rag/evidence/joint_selection.py": _sha256(
+                REPO / "src/prenatal_rag/evidence/joint_selection.py"
             ),
-            "prenatal_rag/evidence/pace_package.py": _sha256(
-                REPO / "prenatal_rag/evidence/pace_package.py"
+            "src/prenatal_rag/evidence/pace_package.py": _sha256(
+                REPO / "src/prenatal_rag/evidence/pace_package.py"
             ),
-            "prenatal_rag/citations/backref.py": _sha256(
-                REPO / "prenatal_rag/citations/backref.py"
+            "src/prenatal_rag/citations/backref.py": _sha256(
+                REPO / "src/prenatal_rag/citations/backref.py"
             ),
-            "prenatal_rag/postcheck/version_safety.py": _sha256(
-                REPO / "prenatal_rag/postcheck/version_safety.py"
+            "src/prenatal_rag/postcheck/version_safety.py": _sha256(
+                REPO / "src/prenatal_rag/postcheck/version_safety.py"
             ),
             "benchmark/pace_research/qa_unit.py": _sha256(
                 REPO / "benchmark/pace_research/qa_unit.py"

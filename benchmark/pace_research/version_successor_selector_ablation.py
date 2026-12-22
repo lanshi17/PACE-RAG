@@ -137,19 +137,19 @@ def _input_hashes(
             REPO / "benchmark/pace_research/incomplete_view_retrieval_experiment.py"
         ),
         "selector_code_sha256": _sha256(
-            REPO / "prenatal_rag/evidence/joint_selection.py"
+            REPO / "src/prenatal_rag/evidence/joint_selection.py"
         ),
         "candidate_builder_sha256": _sha256(
-            REPO / "prenatal_rag/service/candidates.py"
+            REPO / "src/prenatal_rag/service/candidates.py"
         ),
         "retrieval_rrf_code_sha256": _sha256(
-            REPO / "prenatal_rag/retrieval/rrf.py"
+            REPO / "src/prenatal_rag/retrieval/rrf.py"
         ),
         "selector_reconstruction_code_sha256": _sha256(
             REPO / "benchmark/pace_research/selector_reserve_ablation.py"
         ),
         "metadata_loader_code_sha256": _sha256(
-            REPO / "prenatal_rag/evidence/metadata.py"
+            REPO / "src/prenatal_rag/evidence/metadata.py"
         ),
         "comparison_detection_code_sha256": _sha256(
             REPO / "benchmark/pace_research/pace_offline.py"

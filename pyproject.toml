@@ -32,10 +32,11 @@ reme = [
 ]
 
 [tool.setuptools.packages.find]
-where = ["."]
+where = ["src"]
 include = ["prenatal_rag*", "pace_runtime*"]
 namespaces = false
 
 [tool.pyright]
 venvPath = "."
 venv = ".venv"
+extraPaths = ["src"]

@@ -1,4 +1,4 @@
-# EVIDENCE — Chunk-level condition extraction (`prenatal_rag/conditions/`)
+# EVIDENCE — Chunk-level condition extraction (`src/prenatal_rag/conditions/`)
 
 - Tier: 3. Final fresh run: 2026-09-21.
 - Spec approval: **obtained from user** ("Approve — start implementation", 2026-09-15, after the

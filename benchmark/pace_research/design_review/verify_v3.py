@@ -7,7 +7,15 @@ import json
 from pathlib import Path
 
 from benchmark.pace_research.design_review import analysis, calibration, pilot_materials, sampling, stress
-from benchmark.pace_research.design_review.audit import R2, REPO, V1, digest, read, require
+from benchmark.pace_research.design_review.audit import (
+    R2,
+    REPO,
+    V1,
+    digest,
+    read,
+    require,
+    source_path,
+)
 from benchmark.pace_research.design_review.verify import DRAFT as V2, OUTPUT, verify as check_v2
 
 DRAFT = OUTPUT / "pace-confirmatory-protocol-v3.draft.json"
@@ -126,7 +134,10 @@ def expected():
             "scenario_grid_approved": False,
         },
         "unmet_before_confirmation": parent["stop_before_hidden_until"],
-        "diagnostic_snapshot_sha256": {str(p.relative_to(REPO)): digest(p) for p in files},
+        "diagnostic_snapshot_sha256": {
+            str(p.relative_to(REPO)): digest(source_path(str(p.relative_to(REPO))))
+            for p in files
+        },
     }
 
 

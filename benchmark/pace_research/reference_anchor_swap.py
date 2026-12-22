@@ -323,7 +323,7 @@ def run(
                 REPO / "benchmark/pace_research/pace_offline.py",
                 REPO / "benchmark/pace_research/pool_inputs.py",
                 REPO / "benchmark/pace_research/anchor_quality.py",
-                REPO / "prenatal_rag/evidence/joint_selection.py",
+                REPO / "src/prenatal_rag/evidence/joint_selection.py",
             )
         },
         "selection": {

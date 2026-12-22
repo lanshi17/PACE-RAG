@@ -1404,7 +1404,7 @@ def prepare_run(
         "paired_gate_sha256": _sha256_file(Path(__file__).with_name("paired_framework_gate.py")),
         "llm_client_sha256": _sha256_file(Path(__file__).with_name("llm_client.py")),
         "judge_prompts_sha256": _sha256_file(REPO / "benchmark/qa/judge.py"),
-        "pace_prompt_sha256": _sha256_file(REPO / "prenatal_rag/evidence/pace_package.py"),
+        "pace_prompt_sha256": _sha256_file(REPO / "src/prenatal_rag/evidence/pace_package.py"),
         "token_budget_sha256": _sha256_file(REPO / "benchmark/pace_research/evidence_budget.py"),
         "official_pricing_sha256": _sha256_file(REPO / "benchmark/pace_research/official_pricing.py"),
         "layout_transform_sha256": _sha256_file(REPO / "benchmark/pace_research/layout_table_transform.py"),
@@ -1416,7 +1416,7 @@ def prepare_run(
         "pace-v34-hypothetical-procedure-response",
     } & set(pace_spec["generation_prompt_versions"].values()):
         code_materials["obligation_ledger_sha256"] = _sha256_file(
-            REPO / "prenatal_rag/evidence/obligation_ledger.py"
+            REPO / "src/prenatal_rag/evidence/obligation_ledger.py"
         )
     run_dir.mkdir(parents=True)
     _dump_json(run_dir / "protocol.json", {
@@ -2119,7 +2119,7 @@ def _validate_frozen_run(run_dir: Path) -> tuple[dict[str, Any], list[dict[str, 
         "paired_gate_sha256": _sha256_file(Path(__file__).with_name("paired_framework_gate.py")),
         "llm_client_sha256": _sha256_file(Path(__file__).with_name("llm_client.py")),
         "judge_prompts_sha256": _sha256_file(REPO / "benchmark/qa/judge.py"),
-        "pace_prompt_sha256": _sha256_file(REPO / "prenatal_rag/evidence/pace_package.py"),
+        "pace_prompt_sha256": _sha256_file(REPO / "src/prenatal_rag/evidence/pace_package.py"),
         "token_budget_sha256": _sha256_file(REPO / "benchmark/pace_research/evidence_budget.py"),
         "official_pricing_sha256": _sha256_file(REPO / "benchmark/pace_research/official_pricing.py"),
         "layout_transform_sha256": _sha256_file(REPO / "benchmark/pace_research/layout_table_transform.py"),
@@ -2131,7 +2131,7 @@ def _validate_frozen_run(run_dir: Path) -> tuple[dict[str, Any], list[dict[str, 
         "pace-v34-hypothetical-procedure-response",
     } & set(spec["generation_prompt_versions"].values()):
         current_code["obligation_ledger_sha256"] = _sha256_file(
-            REPO / "prenatal_rag/evidence/obligation_ledger.py"
+            REPO / "src/prenatal_rag/evidence/obligation_ledger.py"
         )
     if current_code != code_materials:
         raise ValueError("prompt, runner, tokenizer-budget, pricing, or gate code changed after preflight")

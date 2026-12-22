@@ -20,7 +20,14 @@ from benchmark.pace_research.design_followup import (
 from benchmark.pace_research.design_review import analysis as a
 from benchmark.pace_research.design_review import calibration as c
 from benchmark.pace_research.design_review import verify_v3
-from benchmark.pace_research.design_review.audit import R2, REPO, digest, read, require
+from benchmark.pace_research.design_review.audit import (
+    R2,
+    REPO,
+    digest,
+    read,
+    require,
+    source_path,
+)
 from benchmark.pace_research.design_review.sampling import fingerprint
 from benchmark.qa import label_studio_review as ls
 
@@ -159,7 +166,8 @@ def expected():
             "parameter_grid_is_an_illustration_only": True,
         },
         "diagnostic_snapshot_sha256": {
-            str(p.relative_to(REPO)): digest(p) for p in files
+            str(p.relative_to(REPO)): digest(source_path(str(p.relative_to(REPO))))
+            for p in files
         },
     }
 

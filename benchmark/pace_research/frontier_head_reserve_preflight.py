@@ -113,17 +113,17 @@ def _input_hashes() -> dict[str, str]:
         "selector_reconstruction_code_sha256": _sha256(
             REPO / "benchmark/pace_research/selector_reserve_ablation.py"
         ),
-        "service_search_sha256": _sha256(REPO / "prenatal_rag/service/search.py"),
+        "service_search_sha256": _sha256(REPO / "src/prenatal_rag/service/search.py"),
         "candidate_builder_sha256": _sha256(
-            REPO / "prenatal_rag/service/candidates.py"
+            REPO / "src/prenatal_rag/service/candidates.py"
         ),
-        "selector_sha256": _sha256(REPO / "prenatal_rag/evidence/joint_selection.py"),
+        "selector_sha256": _sha256(REPO / "src/prenatal_rag/evidence/joint_selection.py"),
         "evidence_package_sha256": _sha256(
-            REPO / "prenatal_rag/evidence/pace_package.py"
+            REPO / "src/prenatal_rag/evidence/pace_package.py"
         ),
-        "reme_context_sha256": _sha256(REPO / "pace_runtime/context.py"),
-        "reme_facets_sha256": _sha256(REPO / "pace_runtime/facets.py"),
-        "reme_prompt_sha256": _sha256(REPO / "pace_runtime/prompt.py"),
+        "reme_context_sha256": _sha256(REPO / "src/pace_runtime/context.py"),
+        "reme_facets_sha256": _sha256(REPO / "src/pace_runtime/facets.py"),
+        "reme_prompt_sha256": _sha256(REPO / "src/pace_runtime/prompt.py"),
         "answer_prompt_renderer_sha256": _sha256(
             REPO / "benchmark/pace_research/paired_framework_run.py"
         ),

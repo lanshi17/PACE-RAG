@@ -4,7 +4,7 @@ import ast
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-PACE_ROOT = REPO / "prenatal_rag"
+PACE_ROOT = REPO / "src" / "prenatal_rag"
 
 STRUCTURAL_FORBIDDEN = (
     "pace_runtime",

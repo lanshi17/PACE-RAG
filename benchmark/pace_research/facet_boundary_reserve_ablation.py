@@ -50,14 +50,14 @@ def _input_hashes() -> dict[str, str]:
         "bootstrap_code_sha256": _sha256(
             REPO / "benchmark/report/bm25_vector_rrf_ablation.py"
         ),
-        "service_search_code_sha256": _sha256(REPO / "prenatal_rag/service/search.py"),
+        "service_search_code_sha256": _sha256(REPO / "src/prenatal_rag/service/search.py"),
         "candidate_builder_sha256": _sha256(
-            REPO / "prenatal_rag/service/candidates.py"
+            REPO / "src/prenatal_rag/service/candidates.py"
         ),
         "selector_code_sha256": _sha256(
-            REPO / "prenatal_rag/evidence/joint_selection.py"
+            REPO / "src/prenatal_rag/evidence/joint_selection.py"
         ),
-        "rrf_code_sha256": _sha256(REPO / "prenatal_rag/retrieval/rrf.py"),
+        "rrf_code_sha256": _sha256(REPO / "src/prenatal_rag/retrieval/rrf.py"),
         "replay_artifact_sha256": _sha256(SOURCE),
         "dataset_sha256": _sha256(DEFAULT_DATASET),
         "evidence_store_sha256": _sha256(EVIDENCE_STORE / "evidence.sqlite3"),

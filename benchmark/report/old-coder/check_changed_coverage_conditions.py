@@ -20,6 +20,7 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from prenatal_rag.conditions.filter import (  # noqa: E402
     _classify_ga,
@@ -54,34 +55,34 @@ from prenatal_rag.conditions.extract import (  # noqa: E402
 from prenatal_rag.conditions.schema import GaWindow  # noqa: E402
 
 TARGETS: list[tuple[str, Any]] = [
-    ("prenatal_rag/conditions/extract.py", _fold),
-    ("prenatal_rag/conditions/extract.py", _build_closed),
-    ("prenatal_rag/conditions/extract.py", _plausible),
-    ("prenatal_rag/conditions/extract.py", extract_conditions),
-    ("prenatal_rag/conditions/extract.py", index_conditions),
-    ("prenatal_rag/conditions/extract.py", ConditionExtractor.extract),
-    ("prenatal_rag/conditions/extract.py", ConditionExtractor._merge_condition),
-    ("prenatal_rag/conditions/extract.py", ConditionExtractor._extract_ga),
-    ("prenatal_rag/conditions/extract.py", ConditionExtractor._extract_tokens),
-    ("prenatal_rag/conditions/schema.py", GaWindow.serialize),
-    ("prenatal_rag/conditions/schema.py", GaWindow.parse),
-    ("prenatal_rag/conditions/schema.py", GaWindow.overlaps),
-    ("prenatal_rag/conditions/schema.py", GaWindow.covers),
-    ("prenatal_rag/applicability/gestational_age.py", _lower_le),
-    ("prenatal_rag/applicability/gestational_age.py", _upper_ge),
-    ("prenatal_rag/applicability/gestational_age.py", _le),
-    ("prenatal_rag/applicability/gestational_age.py", apply_ga_point),
-    ("prenatal_rag/applicability/gestational_age.py", apply_ga_interval),
-    ("prenatal_rag/conditions/filter.py", _window_direction),
-    ("prenatal_rag/conditions/filter.py", _same),
-    ("prenatal_rag/conditions/filter.py", _classify_ga),
-    ("prenatal_rag/conditions/filter.py", _classify_token),
-    ("prenatal_rag/conditions/filter.py", classify),
-    ("prenatal_rag/conditions/filter.py", classify_text),
-    ("prenatal_rag/conditions/filter.py", filter_chunks),
-    ("prenatal_rag/conditions/query.py", _ga_windows),
-    ("prenatal_rag/conditions/query.py", _cond_values),
-    ("prenatal_rag/conditions/query.py", parse_query_conditions),
+    ("src/prenatal_rag/conditions/extract.py", _fold),
+    ("src/prenatal_rag/conditions/extract.py", _build_closed),
+    ("src/prenatal_rag/conditions/extract.py", _plausible),
+    ("src/prenatal_rag/conditions/extract.py", extract_conditions),
+    ("src/prenatal_rag/conditions/extract.py", index_conditions),
+    ("src/prenatal_rag/conditions/extract.py", ConditionExtractor.extract),
+    ("src/prenatal_rag/conditions/extract.py", ConditionExtractor._merge_condition),
+    ("src/prenatal_rag/conditions/extract.py", ConditionExtractor._extract_ga),
+    ("src/prenatal_rag/conditions/extract.py", ConditionExtractor._extract_tokens),
+    ("src/prenatal_rag/conditions/schema.py", GaWindow.serialize),
+    ("src/prenatal_rag/conditions/schema.py", GaWindow.parse),
+    ("src/prenatal_rag/conditions/schema.py", GaWindow.overlaps),
+    ("src/prenatal_rag/conditions/schema.py", GaWindow.covers),
+    ("src/prenatal_rag/applicability/gestational_age.py", _lower_le),
+    ("src/prenatal_rag/applicability/gestational_age.py", _upper_ge),
+    ("src/prenatal_rag/applicability/gestational_age.py", _le),
+    ("src/prenatal_rag/applicability/gestational_age.py", apply_ga_point),
+    ("src/prenatal_rag/applicability/gestational_age.py", apply_ga_interval),
+    ("src/prenatal_rag/conditions/filter.py", _window_direction),
+    ("src/prenatal_rag/conditions/filter.py", _same),
+    ("src/prenatal_rag/conditions/filter.py", _classify_ga),
+    ("src/prenatal_rag/conditions/filter.py", _classify_token),
+    ("src/prenatal_rag/conditions/filter.py", classify),
+    ("src/prenatal_rag/conditions/filter.py", classify_text),
+    ("src/prenatal_rag/conditions/filter.py", filter_chunks),
+    ("src/prenatal_rag/conditions/query.py", _ga_windows),
+    ("src/prenatal_rag/conditions/query.py", _cond_values),
+    ("src/prenatal_rag/conditions/query.py", parse_query_conditions),
 ]
 
 
@@ -95,7 +96,7 @@ def _interval_methods() -> list[tuple[str, Any]]:
         "parse_weeks",
     ]
     return [
-        ("prenatal_rag/applicability/gestational_age.py", getattr(GestationalAgeInterval, name))
+        ("src/prenatal_rag/applicability/gestational_age.py", getattr(GestationalAgeInterval, name))
         for name in names
     ]
 

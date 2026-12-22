@@ -43,8 +43,8 @@ CODE_INPUTS = {
     "evidence_budget": REPO / "benchmark/pace_research/evidence_budget.py",
     "gold_coverage": REPO / "benchmark/pace_research/gold_facet_evidence_coverage.py",
     "rrf_ablation_metrics": REPO / "benchmark/report/bm25_vector_rrf_ablation.py",
-    "retrieval_pipeline": REPO / "prenatal_rag/retrieval/pipeline.py",
-    "rrf_implementation": REPO / "prenatal_rag/retrieval/rrf.py",
+    "retrieval_pipeline": REPO / "src/prenatal_rag/retrieval/pipeline.py",
+    "rrf_implementation": REPO / "src/prenatal_rag/retrieval/rrf.py",
 }
 
 

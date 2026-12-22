@@ -28,22 +28,22 @@ R2 构建入口：[先例矩阵](docs/archive/2026-10-13/r2-prior-art-matrix.md)
 
 ## 框架：四层
 
-1. **证据真值层**（`prenatal_rag/evidence_store/`）：来源身份（manifest `source_id`、
+1. **证据真值层**（`src/prenatal_rag/evidence_store/`）：来源身份（manifest `source_id`、
    PDF SHA-256）、页/span 锚点与 chunk 文本只有一份真值；图与向量库是可重建投影，
    span 级引用只能由本层承担。
-2. **适用性判断**（`prenatal_rag/applicability/`）：孕周以天存储（`22+3 = 157` 天，
+2. **适用性判断**（`src/prenatal_rag/applicability/`）：孕周以天存储（`22+3 = 157` 天，
    不是 22.3 周），对证据输出 Applicable / Inapplicable / Unknown 三值判断，
    不做隐式区间模糊。
-3. **双通道检索**（`prenatal_rag/retrieval/`）：生产路径必须同时执行 BM25 与向量检索，
+3. **双通道检索**（`src/prenatal_rag/retrieval/`）：生产路径必须同时执行 BM25 与向量检索，
    由 `rrf.py` 以固定 `k=60` 做倒数排序融合；图通道只保留为兼容/诊断附加信号，不能替代任一必需通道。
    缺少任一必需通道时 fail-closed，不返回单通道结果。BM25 注入索引和由证据库构建的 overlap bridge 在每次服务检索前都会核对锚点来源与正文 SHA-256；无指纹 bridge 返回 `overlap_bridge_unbound`，发现漂移时分别返回 `bm25_index_stale` 或 `overlap_bridge_stale`。默认每通道取 top-8，调用方可显式扩大候选池。
-4. **条件过滤与受控生成**（`prenatal_rag/conditions/` + `prenatal_rag/application/`）：
+4. **条件过滤与受控生成**（`src/prenatal_rag/conditions/` + `src/prenatal_rag/application/`）：
    chunk 级条件抽取后，按题目查询条件丢弃明确 Inapplicable 的上下文（B1 显式过滤）；
    生成器使用 `[E1..En]` 编号证据与来源标识，并对版本引用做零 token 的一致性核验。
 
 ## 自研 QA 与类型安全决策
 
-默认问答入口为 [`prenatal_rag.application.run_qa`](prenatal_rag/application/qa.py)。
+默认问答入口为 [`prenatal_rag.application.run_qa`](src/prenatal_rag/application/qa.py)。
 宿主注入生成函数和针对实际答案的安全审核函数，入口同步执行检索、生成、核验与决策，不依赖 ReMe。
 只有 `CheckedAnswer` 携带通过门禁的正文。其余结果分别为 `ReviewRequired`、`Abstained`、`Failed`。
 模型无法支持整题时可逐项回答有依据的部分并明示缺口。系统至多纠正一次引用或缺口格式，每次都重新检查安全与证据。
@@ -95,8 +95,8 @@ if isinstance(decision, CheckedAnswer):
 [`docs/archive/2026-11-16/reme-plus-topic-context-iteration-20261116.md`](docs/archive/2026-11-16/reme-plus-topic-context-iteration-20261116.md)。
 历史 ReMe/PACE 的服务边界与代码拆分方案见
 [`docs/archive/2026-11-23/reme-pace-service-boundary.md`](docs/archive/2026-11-23/reme-pace-service-boundary.md)；
-代码已按该边界迁移：PACE 核心位于 `prenatal_rag/` + `prenatal_rag/service/`，
-当前自研运行时框架的适配层位于 `pace_runtime/`；`prenatal_rag` 不再 import 运行时/benchmark/网络客户端。旧的 ReMe 适配目录已删除，不保留兼容路径。
+代码已按该边界迁移：PACE 核心位于 `src/prenatal_rag/` + `src/prenatal_rag/service/`，
+当前自研运行时框架的适配层位于 `src/pace_runtime/`；`prenatal_rag` 不再 import 运行时/benchmark/网络客户端。旧的 ReMe 适配目录已删除，不保留兼容路径。
 真实中转站配对评分抽查见 [`docs/archive/2026-11-17/reme-plus-judge-reliability-review.md`](docs/archive/2026-11-17/reme-plus-judge-reliability-review.md)：
 该轮实际完成 14 道双臂评分，逐条核对发现 Judge 的 claim verdict 与理由存在内部矛盾，
 因此 14 题分数不足证明优于 ReMe，需独立强评分器或领域专家盲审。
@@ -274,7 +274,7 @@ KAG precision 全场最高，但 solver 多步生成的 faithfulness 偏低、to
 ## 代码架构
 
 ```
-prenatal_rag/             # PACE 研究包（不依赖 benchmark.*）
+src/prenatal_rag/             # PACE 研究包（不依赖 benchmark.*）
 ├── evidence_store/       # 证据真值层：来源身份、页/span 锚点、chunk 文本（SQLite）
 ├── applicability/        # 孕周以天解析与三值适用性判断
 ├── retrieval/            # BM25/向量固定 RRF（图通道仅兼容/诊断附加）

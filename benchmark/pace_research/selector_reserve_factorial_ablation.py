@@ -66,12 +66,12 @@ def _input_hashes(
             REPO / "benchmark/pace_research/incomplete_view_retrieval_experiment.py"
         ),
         "candidate_builder_sha256": _sha256(
-            REPO / "prenatal_rag/service/candidates.py"
+            REPO / "src/prenatal_rag/service/candidates.py"
         ),
         "selector_code_sha256": _sha256(
-            REPO / "prenatal_rag/evidence/joint_selection.py"
+            REPO / "src/prenatal_rag/evidence/joint_selection.py"
         ),
-        "rrf_code_sha256": _sha256(REPO / "prenatal_rag/retrieval/rrf.py"),
+        "rrf_code_sha256": _sha256(REPO / "src/prenatal_rag/retrieval/rrf.py"),
         "source_ablation_sha256": _sha256(source_path),
         "dataset_sha256": _sha256(DEFAULT_DATASET),
         "evidence_store_sha256": _sha256(EVIDENCE_STORE / "evidence.sqlite3"),

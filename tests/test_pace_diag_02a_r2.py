@@ -59,7 +59,7 @@ def _local_env() -> dict[str, str]:
     env.pop("NODE_USE_ENV_PROXY", None)
     env["TIKTOKEN_CACHE_DIR"] = str(_tiktoken_cache())
     env["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
-    env["PYTHONPATH"] = str(REPO)
+    env["PYTHONPATH"] = str(REPO) + os.pathsep + str(REPO / "src")
     return env
 
 
@@ -363,8 +363,8 @@ def test_helper_drift_isolated_copy_positive_then_rejected(tmp_path) -> None:
             ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
         )
     shutil.copytree(
-        REPO / "prenatal_rag",
-        root / "prenatal_rag",
+        REPO / "src" / "prenatal_rag",
+        root / "src" / "prenatal_rag",
         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
     )
     (root / "benchmark" / "data").symlink_to(REPO / "benchmark" / "data")
@@ -410,7 +410,7 @@ print("LEDGER_EXISTS", (out / "ledger.jsonl").exists())
 """
     )
     env = _local_env()
-    env["PYTHONPATH"] = str(root)
+    env["PYTHONPATH"] = str(root) + os.pathsep + str(root / "src")
     proc = subprocess.run(
         [sys.executable, str(driver)],
         cwd=root,

@@ -40,6 +40,19 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def source_path(relative: str) -> Path:
+    """Resolve a historical repository-relative path to its current location.
+
+    Frozen design manifests predate the src layout and keep the original path
+    labels in their hashes; packaged files now live under src/.
+    """
+    path = REPO / relative
+    if path.is_file():
+        return path
+    relocated = REPO / "src" / relative
+    return relocated if relocated.is_file() else path
+
+
 def require(valid: bool, reason: str) -> None:
     if not valid:
         raise ValueError(reason)
@@ -49,7 +62,7 @@ def bindings() -> dict:
     v1 = read(V1)
     code = {**v1["full_implementation"]["code_sha256"], **v1["strong_simple_baseline_S"]["code_sha256"]}
     for name, value in code.items():
-        require(digest(REPO / name) == value, f"v1 code drift: {name}")
+        require(digest(source_path(name)) == value, f"v1 code drift: {name}")
     packs = v1["review_artifacts"]["r2_review_package_sha256"]
     for name, value in packs.items():
         require(digest(R2 / name) == value, f"v1 review package drift: {name}")

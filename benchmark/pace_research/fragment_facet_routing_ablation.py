@@ -77,10 +77,10 @@ def run(out: Path) -> dict[str, Any]:
                 transitions.append({'question_id': qid, 'evidence_index': index,
                                     'anchor_id': item['anchor_id'], 'fragment_id': item['fragment_id'],
                                     'before': before, 'after': after})
-    sources = [ARCHIVE, REPORT, Path(__file__), Path('prenatal_rag/retrieval/bm25.py'),
+    sources = [ARCHIVE, REPORT, Path(__file__), Path('src/prenatal_rag/retrieval/bm25.py'),
                Path('benchmark/pace_research/gold_facet_evidence_coverage.py'),
-               Path('pace_runtime/coverage_ack.py'), Path('pace_runtime/gate.py'),
-               Path('prenatal_rag/service/contracts.py')]
+               Path('src/pace_runtime/coverage_ack.py'), Path('src/pace_runtime/gate.py'),
+               Path('src/prenatal_rag/service/contracts.py')]
     result = {'artifact': 'pace-fragment-facet-routing-ablation', 'status': 'completed_local_offline_simulation',
               'external_requests': 0, 'input_sha256': {str(p): _sha(p.read_bytes()) for p in sources},
               **counts, 'previously_passed_now_blocked': len(transitions),
