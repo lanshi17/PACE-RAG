@@ -49,6 +49,8 @@ def _normalize(text: str) -> str:
 
 
 def _local_path(repo: Path, value: str, prefix: str) -> Path:
+    if value.startswith("benchmark/"):
+        value = "eval/" + value
     path = (repo / value).resolve()
     path.relative_to((repo / prefix).resolve())
     return path

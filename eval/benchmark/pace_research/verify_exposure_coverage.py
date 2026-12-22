@@ -22,7 +22,10 @@ def verify_exposure_coverage(
     failures = []
     total = 0
     for r in inv.get("records", []):
-        path = REPO / r["path"]
+        rel = r["path"]
+        if rel.startswith("benchmark/"):
+            rel = "eval/" + rel
+        path = REPO / rel
         entry: dict = {"path": r["path"]}
         if not path.is_file():
             entry["verdict"] = "fail"

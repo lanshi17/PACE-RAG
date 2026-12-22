@@ -69,7 +69,8 @@ def test_legacy_rewording_still_needs_semantic_review_and_exact_reuse_fails(bund
     from benchmark.pace_research.validate_r2_scaffold import REPO
     import json
 
-    legacy = json.loads((REPO / bundle["legacy"]["records"][0]["path"]).read_text())
+    rel = bundle["legacy"]["records"][0]["path"]
+    legacy = json.loads((REPO / ("eval/" + rel if rel.startswith("benchmark/") else rel)).read_text())
     bundle["dev"]["records"][0]["variants"][0]["question"] = "  " + legacy[0]["question"]
     report = validate_bundle(bundle)
     assert not report["scaffold_valid"]
@@ -366,7 +367,8 @@ def test_exposure_gate_failure_paths() -> None:
 
         # 场景 2：仅内容改变、记录数不变 → count_match=True, sha_match=False
         def mutate_sha(records, tmp):
-            src = repo / records[0]["path"]
+            rel = records[0]["path"]
+            src = repo / ("eval/" + rel if rel.startswith("benchmark/") else rel)
             tampered = tmp / "tampered.json"
             data = json.loads(src.read_text(encoding="utf-8"))
             # 修改第一条记录内容，记录数保持不变
@@ -385,7 +387,8 @@ def test_exposure_gate_failure_paths() -> None:
 
         inv_sha = {**inv, "records": [dict(r) for r in inv["records"]]}
         tampered_path = Path(tmp2) / "tampered.json"
-        original = json.loads((repo / inv["records"][0]["path"]).read_text(encoding="utf-8"))
+        rel0 = inv["records"][0]["path"]
+        original = json.loads((repo / ("eval/" + rel0 if rel0.startswith("benchmark/") else rel0)).read_text(encoding="utf-8"))
         tampered_path.write_text(
             json.dumps([{**original[0], "_tampered": True}] + original[1:], ensure_ascii=False),
             encoding="utf-8",

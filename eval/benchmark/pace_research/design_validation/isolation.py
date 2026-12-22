@@ -14,7 +14,7 @@ from random import SystemRandom
 import re
 
 from benchmark.pace_research.design_followup import contract
-from benchmark.pace_research.design_review.audit import R2, REPO, digest, read, require
+from benchmark.pace_research.design_review.audit import source_path, R2, REPO, digest, read, require
 from benchmark.pace_research.design_review.sampling import fingerprint, text_key
 from benchmark.pace_research.design_validation import arbitration, handoff
 from benchmark.qa import label_studio_review as ls
@@ -75,7 +75,7 @@ def material():
         + read(R2.parent / "manifest.json")["datasets"]
     )
     for item in records:
-        path = REPO / item["path"]
+        path = source_path(item["path"])
         require(digest(path) == item["sha256"], "history changed")
         paths.add(path)
         for row in read(path):

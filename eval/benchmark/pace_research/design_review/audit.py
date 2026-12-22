@@ -49,8 +49,10 @@ def source_path(relative: str) -> Path:
     path = REPO / relative
     if path.is_file():
         return path
-    relocated = REPO / "src" / relative
-    return relocated if relocated.is_file() else path
+    for relocated in (REPO / "src" / relative, REPO / "eval" / relative):
+        if relocated.is_file():
+            return relocated
+    return path
 
 
 def require(valid: bool, reason: str) -> None:

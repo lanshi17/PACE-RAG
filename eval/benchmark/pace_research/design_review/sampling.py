@@ -9,7 +9,7 @@ from random import Random
 
 from benchmark.datasets import normalize_question_text
 from benchmark.pace_research.design_review.analysis import VARIANTS
-from benchmark.pace_research.design_review.audit import R2, REPO, digest, read, require
+from benchmark.pace_research.design_review.audit import source_path, R2, REPO, digest, read, require
 from benchmark.pace_research.design_review.stress import quotas
 
 CACHE = REPO / "eval/benchmark/results/pace_research/facet_embeddings"
@@ -51,7 +51,7 @@ def exposure_inventory():
         read(R2 / "legacy_exposure_inventory.json")["records"]
         + read(R2.parent / "manifest.json")["datasets"]
     ):
-        path = REPO / item["path"]
+        path = source_path(item["path"])
         require(digest(path) == item["sha256"], "public question set drift")
         paths[path] = item["sha256"]
     ids = {}
@@ -99,7 +99,10 @@ def exposure_inventory():
         "paired_case_files": len(case_files) - 1,
         "PRE_case_files": 1,
         "input_manifest_sha256": fingerprint(
-            {str(p.relative_to(REPO)): digest(p) for p in [*paths, *case_files, *cache_paths]}
+            {
+                str(p.relative_to(REPO)).removeprefix("eval/"): digest(p)
+                for p in [*paths, *case_files, *cache_paths]
+            }
         ),
         "unique_paired_stems": len(paired),
         "additional_cached_stems": len(cached - (historical | development | paired)),
