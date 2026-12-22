@@ -1,0 +1,8 @@
+# Runtime concern: how the evaluation executes.
+runtime: local          # local | mp
+concurrency: 1
+timeout_s: null
+max_retries: null
+retry_backoff_s: null
+seeds: [42]
+output_dir: .evalkit/runs

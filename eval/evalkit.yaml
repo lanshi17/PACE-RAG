@@ -1,0 +1,19 @@
+# EvalKit project manifest.
+# Each concern is declared in its own document and loaded independently:
+#   data     -> dataset component, dataset runtime config, locked resources
+#   target   -> model/target adapter and its runtime config
+#   runtime  -> runner, concurrency, timeout, retries, seeds, output directory
+#   scoring  -> evaluator, metrics, aggregator, judge config
+schema_version: "1.0.0"
+name: "pace-rag-eval"
+benchmark_id: prenatal-unified62-offline-selection
+mode: retrieval_only
+plugin: "pace_rag_eval"
+script: src/pace_rag_eval/prenatal_eval.py
+test: target_predict
+test_version: "1.0.0"
+
+data: configs/data.yaml
+target: configs/target.yaml
+runtime: configs/runtime.yaml
+scoring: configs/scoring.yaml

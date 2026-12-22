@@ -1,0 +1,98 @@
+# Pace RAG Eval
+
+EvalKit evaluation project for the PACE-RAG experiment suite. The starter
+example components have been replaced by adapters over the repository's real
+dataset registry, offline evidence-selection code, and retrieval scoring engine.
+
+## Layout
+
+```text
+eval/
+├── pyproject.toml               # evalkit-core==1.2.2, src layout, entry point
+├── evalkit.yaml                 # project manifest
+├── configs/
+│   ├── data.yaml                # prenatal QA dataset (registry-verified)
+│   ├── target.yaml              # offline PACE selector + arm settings
+│   ├── runtime.yaml             # local runner, seed 42
+│   └── scoring.yaml             # project retrieval metrics
+├── experiments/plan.yaml        # coupled comparison/exploratory experiment program
+├── src/pace_rag_eval/
+│   ├── __init__.py              # register_components entry point
+│   ├── prenatal_eval.py         # dataset/target/metrics/evaluator adapters
+│   └── experiment_plan.py       # coupled runner, paired/Holm analysis, reports
+├── datasets/                    # EvalKit scratch layout (unused by default)
+├── reports/, outputs/
+├── docs/index.md
+├── scripts/README.md
+└── tests/test_project.py
+```
+
+## Integration
+
+- Dataset: `pace_rag_eval_prenatal_qa` loads `prenatal-qa-unified62-seed42`
+  through `benchmark.datasets.load_dataset`, which verifies the manifest
+  sha256 and question digests. All 62 records are `development_reuse`.
+- Target: `pace_rag_eval_offline_selector` reproduces the offline PACE selection arms
+  (`A00`, `A10`, `A01`, `A11`, `S_mmr`) from
+  `benchmark/results/pace_research/r0/snapshot/retrieval.jsonl` using the same
+  `pool_inputs` / `arm_contexts` code as
+  `benchmark.pace_research.run_offline_compare`. Default arm is `A11`
+  (applicability pre-filter + source deduplication), `k=16`, token budget
+  `8192`. No LLM, embedding, or network calls are made.
+- Scoring: `pace_rag_eval_retrieval_evaluator` computes `benchmark.evaluation.scoring`
+  retrieval metrics from the project's `scoring_config.yaml`
+  (`source_match_mode: hybrid`), plus `gold_source_recall` and
+  `budget_compliance`.
+
+## Run
+
+From `eval/`:
+
+```bash
+../.venv/bin/evalkit run --project evalkit.yaml --summary-only
+../.venv/bin/evalkit run --project evalkit.yaml \
+  --config '{"arm": "S_mmr", "k": 16}' --summary-only
+../.venv/bin/evalkit verify <RUN_ID>
+../.venv/bin/evalkit compare <RUN_ID_A> <RUN_ID_B>
+```
+
+`--config` overrides both dataset and target runtime config for one run; edit
+`configs/data.yaml` and `configs/target.yaml` to persist a different
+configuration.
+
+## Coupled experiment program
+
+`experiments/plan.yaml` declares the fuller experiment arrangement:
+
+- `S1_H1_factorial` — 2×2 factorial `filter position × source de-duplication`
+  (`A00/A10/A01/A11`) with main effects, interaction, and `A11−A00`; paired
+  bootstrap CIs and Holm correction within the stage × metric family.
+- `S2_budget_screen` — exploratory design screen over `k=8` and
+  `max_per_source=1` (`A00` vs `A11`); produces follow-up hypotheses and
+  descriptive slices only, no significance claims.
+- `S3_mmr_comparison` — couples the S1 `A11` run with `S_mmr` on the same pool.
+- `M1/M2/M3` — confirmatory H2, component ablation, and H3 citation audit stay
+  explicitly blocked until hidden holdout/expert frozen gold/protocol freeze.
+- `X1/X2/X3` — external E1–E3, controlled E4/E5, reliability E6/E7 panels recorded
+  as separate protocol assets, never merged into the prenatal development table.
+
+Run (executes missing deterministic EvalKit runs, reuses existing runs, then
+writes JSON and Markdown reports under `reports/`):
+
+```bash
+../.venv/bin/python src/pace_rag_eval/experiment_plan.py \
+  --plan experiments/plan.yaml \
+  --runs-dir .evalkit/runs \
+  --report reports/experiment-program.json
+```
+
+Use `--stages S1_H1_factorial,S3_mmr_comparison` for a subset, or
+`--analyze-only` to analyze existing runs without executing. Gate outcomes and
+the coupling map are included in the report; development reuse always reports
+`confirmatory_status: blocked_development_reuse_only`.
+
+## Test
+
+```bash
+../.venv/bin/python -m pytest -q
+```

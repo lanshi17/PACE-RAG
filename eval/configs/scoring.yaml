@@ -1,0 +1,15 @@
+# Scoring concern: how predictions are judged.
+# Retrieval metrics come from benchmark.evaluation.scoring; gold_source_recall
+# matches benchmark.pace_research.run_offline_compare.
+evaluator: pace_rag_eval_retrieval_evaluator
+evaluator_version: "1.0.0"
+metrics:
+  - pace_rag_eval_context_precision
+  - pace_rag_eval_context_recall
+  - pace_rag_eval_coverage_at_k
+  - pace_rag_eval_miss_at_k
+  - pace_rag_eval_gold_source_recall
+  - pace_rag_eval_budget_compliance
+aggregator: null
+aggregator_version: null
+judge_config: null

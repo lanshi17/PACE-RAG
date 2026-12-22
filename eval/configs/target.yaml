@@ -1,0 +1,13 @@
+# Target concern: the model/adapter under evaluation.
+# Offline PACE evidence-selection arm over the frozen R0 retrieval snapshot
+# (benchmark/results/pace_research/r0/snapshot/retrieval.jsonl).
+target: pace_rag_eval_offline_selector
+version: "1.0.0"
+config:
+  snapshot: benchmark/results/pace_research/r0/snapshot
+  arm: A11                 # A00 | A10 | A01 | A11 (select_arm) | S_mmr (MMR)
+  k: 16
+  max_per_source: 2
+  token_budget: 8192
+  mmr_lambda: 0.7
+fingerprint: null
