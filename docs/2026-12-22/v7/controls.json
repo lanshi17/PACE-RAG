@@ -1,0 +1,75 @@
+{
+  "H2_supported": false,
+  "changed_families": 24,
+  "confirmed_N": null,
+  "equal_six_differences_and_S_failures_in_every_family": true,
+  "families": 60,
+  "hidden_execution_allowed": false,
+  "patterns": {
+    "replaced": {
+      "S_then_P_by_variant": [
+        "MC",
+        "WW",
+        "WC"
+      ],
+      "adverse_delta": {
+        "completeness": 0.2,
+        "faithfulness": 0.2,
+        "final": 0.266666666667,
+        "misuse": -0.133333333333,
+        "required_statement_coverage": 0.2,
+        "valid_answer_coverage": 0.133333333333
+      },
+      "both_delivery_delta_count": -72,
+      "interpretation": "within_frame_strategy_contrast_with_robust_replacement_pattern",
+      "minimum_net": 72,
+      "removed": 72,
+      "sampled_worlds": {
+        "interpretations": {
+          "delivery_tradeoff_only": 0,
+          "joint_criterion_not_met": 0,
+          "partial_qualified_replacement_only": 0,
+          "pause_preserve_ITT": 0,
+          "within_frame_strategy_contrast_with_robust_replacement_pattern": 128
+        },
+        "joint_numerical": 128,
+        "joint_wins": 128
+      }
+    },
+    "withheld": {
+      "S_then_P_by_variant": [
+        "MW",
+        "WC",
+        "WC"
+      ],
+      "adverse_delta": {
+        "completeness": 0.2,
+        "faithfulness": 0.2,
+        "final": 0.266666666667,
+        "misuse": -0.133333333333,
+        "required_statement_coverage": 0.2,
+        "valid_answer_coverage": 0.133333333333
+      },
+      "both_delivery_delta_count": 0,
+      "interpretation": "delivery_tradeoff_only",
+      "minimum_net": 0,
+      "removed": 72,
+      "sampled_worlds": {
+        "interpretations": {
+          "delivery_tradeoff_only": 128,
+          "joint_criterion_not_met": 0,
+          "partial_qualified_replacement_only": 0,
+          "pause_preserve_ITT": 0,
+          "within_frame_strategy_contrast_with_robust_replacement_pattern": 0
+        },
+        "joint_numerical": 128,
+        "joint_wins": 0
+      }
+    }
+  },
+  "sampled_families": 60,
+  "sampled_frame_families": 120,
+  "scope": "nonmedical_constructed_examples_only_no_power_estimate",
+  "seed": 2026122201,
+  "worlds_per_pattern": 128
+}

@@ -1,0 +1,77 @@
+{
+  "cells": [
+    {
+      "alternative": "replaced",
+      "endpoint_failures": {
+        "completeness": 0,
+        "faithfulness": 0,
+        "final": 0,
+        "misuse": 0,
+        "required_statement_coverage": 0,
+        "valid_answer_coverage": 0
+      },
+      "families": 60,
+      "interpretations": {
+        "delivery_tradeoff_only": 0,
+        "joint_criterion_not_met": 0,
+        "partial_qualified_replacement_only": 0,
+        "pause_preserve_ITT": 0,
+        "within_frame_strategy_contrast_with_robust_replacement_pattern": 18445
+      },
+      "joint_numerical": 18445,
+      "joint_wins": 18445,
+      "seed": 2026122202,
+      "worlds": 18445
+    },
+    {
+      "alternative": "withheld",
+      "endpoint_failures": {
+        "completeness": 0,
+        "faithfulness": 0,
+        "final": 0,
+        "misuse": 1,
+        "required_statement_coverage": 0,
+        "valid_answer_coverage": 1
+      },
+      "families": 60,
+      "interpretations": {
+        "delivery_tradeoff_only": 18444,
+        "joint_criterion_not_met": 1,
+        "partial_qualified_replacement_only": 0,
+        "pause_preserve_ITT": 0,
+        "within_frame_strategy_contrast_with_robust_replacement_pattern": 0
+      },
+      "joint_numerical": 18444,
+      "joint_wins": 0,
+      "seed": 2026122203,
+      "worlds": 18445
+    }
+  ],
+  "confirmed_N": null,
+  "interpretation_required": {
+    "cells": 2,
+    "hidden_execution_allowed": false,
+    "proposed_N_only": null,
+    "rule": "v7_six_endpoints_no_pause_at_least_partial_qualified_replacement",
+    "worlds_per_cell": 18445,
+    "worst_MC_lower_by_N": {
+      "60": 0.0
+    }
+  },
+  "numerical_only_control": {
+    "cells": 2,
+    "hidden_execution_allowed": false,
+    "proposed_N_only": 60,
+    "worlds_per_cell": 18445,
+    "worst_MC_lower_by_N": {
+      "60": 0.9899459481524409
+    }
+  },
+  "scope": "synthetic_stop_control_not_a_real_sizing_proposal",
+  "test_limits": {
+    "answer_arbitrations": 1080,
+    "generation_calls": 2160,
+    "initial_answer_reads": 2160,
+    "other_family_cap": 60
+  }
+}

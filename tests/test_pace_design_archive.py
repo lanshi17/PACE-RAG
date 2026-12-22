@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+from datetime import date, timedelta
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -76,17 +77,20 @@ def test_archive_keeps_frozen_v6_distinct_and_all_links_resolve():
 
 
 def test_docs_top_level_only_shows_last_fourteen_days():
-    cutoff = "2026-12-08"
     docs = REPO / "docs"
-    top_dates = sorted(p.name for p in docs.iterdir() if p.is_dir() and re.fullmatch(r"2026-\d\d-\d\d", p.name))
-    assert len(top_dates) == 4
+
+    def dated_directories(root):
+        return sorted(
+            p.name for p in root.iterdir() if p.is_dir() and re.fullmatch(r"\d{4}-\d\d-\d\d", p.name)
+        )
+
+    top_dates = dated_directories(docs)
+    assert top_dates == [
+        "2026-12-17", "2026-12-18", "2026-12-20", "2026-12-21", "2026-12-22",
+    ]
+    # Use the dated snapshot, independent of when someone checks out this revision.
+    cutoff = (date.fromisoformat(top_dates[-1]) - timedelta(days=13)).isoformat()
     assert all(name >= cutoff for name in top_dates)
-    archived = sorted(
-        p.name for p in (docs / "archive").iterdir()
-        if p.is_dir() and re.fullmatch(r"2026-\d\d-\d\d", p.name)
-    )
+    archived = dated_directories(docs / "archive")
     assert len(archived) == 52
     assert all(name < cutoff for name in archived)
-    assert top_dates == [
-        "2026-12-17", "2026-12-18", "2026-12-20", "2026-12-21",
-    ]
