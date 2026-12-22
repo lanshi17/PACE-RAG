@@ -13,9 +13,9 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 MODULE = "benchmark.pace_research.eval05_preflight"
-PROTOCOL = REPO / "benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/candidate-protocol.json"
-DELIVERY = REPO / "benchmark/results/pace_research/eval/pace-eval05-preflight-r3-20261102-v1"
-TIKTOKEN = REPO / "benchmark/results/pace_research/diagnostics/pace-diag02ar2-20261031-v1/runtime/tiktoken-cache"
+PROTOCOL = REPO / "eval/benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/candidate-protocol.json"
+DELIVERY = REPO / "eval/benchmark/results/pace_research/eval/pace-eval05-preflight-r3-20261102-v1"
+TIKTOKEN = REPO / "eval/benchmark/results/pace_research/diagnostics/pace-diag02ar2-20261031-v1/runtime/tiktoken-cache"
 
 
 def _env() -> dict[str, str]:
@@ -23,7 +23,7 @@ def _env() -> dict[str, str]:
     env.pop("NODE_USE_ENV_PROXY", None)
     env["TIKTOKEN_CACHE_DIR"] = str(TIKTOKEN)
     env["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
-    env["PYTHONPATH"] = str(REPO) + os.pathsep + str(REPO / "src")
+    env["PYTHONPATH"] = str(REPO) + os.pathsep + str(REPO / "src") + os.pathsep + str(REPO / "eval")
     return env
 
 
@@ -495,7 +495,7 @@ def _run_final(tmp_path, monkeypatch, offline_data, failure: str) -> int:
             "frozen_summary_sha256": "x", "rebuilt_summary_sha256": "y",
             "byte_identical": False, "diffs": []})
     out = tmp_path / f"out-{failure}"
-    rc = m.run(protocol_path=Path("benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/candidate-protocol.json"),
+    rc = m.run(protocol_path=Path("eval/benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/candidate-protocol.json"),
                out=out,
                inputs_path=REPO / "docs/archive/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json")
     return rc, out
@@ -545,7 +545,7 @@ def test_final_supplement_drift_prevents_output(tmp_path, monkeypatch, offline_d
     supplement.write_text(json.dumps({
         "artifact": "pace-eval05-safety-contract-supplement",
         "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
-        "files_sha256": {"benchmark/pace_research/eval05_preflight.py": hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest()},
+        "files_sha256": {"eval/benchmark/pace_research/eval05_preflight.py": hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest()},
     }))
     digest = hashlib.sha256(supplement.read_bytes()).hexdigest()
     original = m.validate_supplement
@@ -577,7 +577,7 @@ def test_run_normal_writes_package(tmp_path, monkeypatch, offline_data) -> None:
 
     monkeypatch.setattr(m, "rebuild_offline", lambda protocol: _copy.deepcopy(offline_data))
     out = tmp_path / "normal"
-    rc = m.run(protocol_path=Path("benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/candidate-protocol.json"),
+    rc = m.run(protocol_path=Path("eval/benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/candidate-protocol.json"),
                out=out,
                inputs_path=REPO / "docs/archive/2026-12-02/pace-eval05-preflight-r6-http-line-current-inputs.json")
     assert rc == 0
@@ -610,7 +610,7 @@ def test_run_accepts_explicit_rebound_inputs_without_changing_default(monkeypatc
     monkeypatch.setattr(m, "freeze_check", fake_freeze)
     monkeypatch.setattr(m, "spec_errors", lambda specs, protocol: ["stop-after-input-binding"])
     rc = m.run(
-        protocol_path=Path("benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/candidate-protocol.json"),
+        protocol_path=Path("eval/benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/candidate-protocol.json"),
         out=tmp_path / "out",
         check_only=True,
         inputs_path=selected,
@@ -695,6 +695,6 @@ def test_network_guard_blocks_non_loopback() -> None:
 
 
 def test_no_sender_or_credentials() -> None:
-    source = (REPO / "benchmark/pace_research/eval05_preflight.py").read_text(encoding="utf-8")
+    source = (REPO / "eval/benchmark/pace_research/eval05_preflight.py").read_text(encoding="utf-8")
     for forbidden in ("AsyncOpenAI", "litellm", "run_gated(", "OPENAI_API_KEY", "requests.post"):
         assert forbidden not in source

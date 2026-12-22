@@ -8,28 +8,32 @@ from pathlib import Path
 import pytest
 
 # 仓库根目录加入 sys.path，使 `benchmark.*` 在未安装为包时可导入；
-# src 加入 sys.path，使 src-layout 下的 `prenatal_rag` / `pace_runtime` 可导入。
+# src 加入 sys.path，使 src-layout 下的 `prenatal_rag` / `pace_runtime` 可导入；
+# eval 加入 sys.path，使迁移到 eval/benchmark 的 `benchmark` 包可导入。
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 SOURCE_ROOT = REPOSITORY_ROOT / "src"
 if str(SOURCE_ROOT) not in sys.path:
     sys.path.insert(0, str(SOURCE_ROOT))
+EVAL_ROOT = REPOSITORY_ROOT / "eval"
+if str(EVAL_ROOT) not in sys.path:
+    sys.path.insert(0, str(EVAL_ROOT))
 
 # vendored LightRAG 需要在导入 benchmark.baseline.light_rag_client 前就位。
-_LIGHTRAG_ROOT = REPOSITORY_ROOT / "benchmark" / "baseline" / "libs" / "light_rag"
+_LIGHTRAG_ROOT = REPOSITORY_ROOT / "eval" / "benchmark" / "baseline" / "libs" / "light_rag"
 if (_LIGHTRAG_ROOT / "lightrag" / "__init__.py").is_file():
     if str(_LIGHTRAG_ROOT) not in sys.path:
         sys.path.insert(0, str(_LIGHTRAG_ROOT))
 
 # vendored KAG 需要在导入 benchmark.baseline.kag_client 前就位。
-_KAG_ROOT = REPOSITORY_ROOT / "benchmark" / "baseline" / "libs" / "kag"
+_KAG_ROOT = REPOSITORY_ROOT / "eval" / "benchmark" / "baseline" / "libs" / "kag"
 if (_KAG_ROOT / "kag" / "__init__.py").is_file():
     if str(_KAG_ROOT) not in sys.path:
         sys.path.insert(0, str(_KAG_ROOT))
 
 # vendored PathRAG 需要在导入 benchmark.baseline.pathrag_client 前就位。
-_PATHRAG_ROOT = REPOSITORY_ROOT / "benchmark" / "baseline" / "libs" / "path_rag"
+_PATHRAG_ROOT = REPOSITORY_ROOT / "eval" / "benchmark" / "baseline" / "libs" / "path_rag"
 if (_PATHRAG_ROOT / "PathRAG" / "__init__.py").is_file():
     if str(_PATHRAG_ROOT) not in sys.path:
         sys.path.insert(0, str(_PATHRAG_ROOT))

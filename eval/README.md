@@ -34,7 +34,7 @@ eval/
   sha256 and question digests. All 62 records are `development_reuse`.
 - Target: `pace_rag_eval_offline_selector` reproduces the offline PACE selection arms
   (`A00`, `A10`, `A01`, `A11`, `S_mmr`) from
-  `benchmark/results/pace_research/r0/snapshot/retrieval.jsonl` using the same
+  `eval/benchmark/results/pace_research/r0/snapshot/retrieval.jsonl` using the same
   `pool_inputs` / `arm_contexts` code as
   `benchmark.pace_research.run_offline_compare`. Default arm is `A11`
   (applicability pre-filter + source deduplication), `k=16`, token budget

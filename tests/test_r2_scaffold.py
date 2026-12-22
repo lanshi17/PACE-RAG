@@ -90,7 +90,7 @@ def test_exposure_coverage_four_files_98_records() -> None:
     from benchmark.pace_research.verify_exposure_coverage import verify_exposure_coverage
 
     rep = verify_exposure_coverage(
-        Path(__file__).resolve().parents[1] / "benchmark/qa/dataset/pace_conditions_v1/legacy_exposure_inventory.json"
+        Path(__file__).resolve().parents[1] / "eval/benchmark/qa/dataset/pace_conditions_v1/legacy_exposure_inventory.json"
     )
     assert rep["files_failed"] == 0
     assert rep["total_exposure_questions"] == 98
@@ -124,7 +124,7 @@ def test_overlap_v3_exposure_gate() -> None:
     from benchmark.pace_research.verify_exposure_coverage import verify_exposure_coverage
 
     rep = verify_exposure_coverage(
-        Path(__file__).resolve().parents[1] / "benchmark/qa/dataset/pace_conditions_v1/legacy_exposure_inventory.json"
+        Path(__file__).resolve().parents[1] / "eval/benchmark/qa/dataset/pace_conditions_v1/legacy_exposure_inventory.json"
     )
     assert rep["files_failed"] == 0, "exposure gate must pass before overlap audit"
 
@@ -140,7 +140,7 @@ def test_anchor_v3_counterexamples() -> None:
     repo = Path(__file__).resolve().parents[1]
 
     evidence = json.loads(
-        (repo / "benchmark/qa/dataset/pace_conditions_v1/evidence_candidates.json").read_text(
+        (repo / "eval/benchmark/qa/dataset/pace_conditions_v1/evidence_candidates.json").read_text(
             encoding="utf-8"
         )
     )
@@ -156,7 +156,7 @@ def test_anchor_v3_counterexamples() -> None:
             json.dumps({**evidence, "records": evidence["records"] + [bad1, bad2]}, ensure_ascii=False),
             encoding="utf-8",
         )
-        rep = verify_anchors_v3(tmp_path / "evidence.json", repo / "benchmark/data/evidence_store", repo / "benchmark/data/corpus")
+        rep = verify_anchors_v3(tmp_path / "evidence.json", repo / "eval/benchmark/data/evidence_store", repo / "eval/benchmark/data/corpus")
     assert rep["fail_count"] >= 2
     fails = [r for r in rep["results"] if r["verdict"] == "fail"]
     assert any("snapshot_anchor_missing" in r["failures"] for r in fails)
@@ -185,7 +185,7 @@ def test_anchor_v3_cli_nonzero_exit_on_failure() -> None:
     from pathlib import Path
 
     repo = Path(__file__).resolve().parents[1]
-    evidence_path = repo / "benchmark/qa/dataset/pace_conditions_v1/evidence_candidates.json"
+    evidence_path = repo / "eval/benchmark/qa/dataset/pace_conditions_v1/evidence_candidates.json"
     evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
     bad = dict(evidence["records"][0])
     bad["evidence_id"] = "TEST-CLI-FAIL"
@@ -197,7 +197,7 @@ def test_anchor_v3_cli_nonzero_exit_on_failure() -> None:
             encoding="utf-8",
         )
         result = subprocess.run(
-            [sys.executable, str(repo / "benchmark/pace_research/verify_anchors_v3.py"), "--evidence", str(tmp_path / "evidence.json"), "--out", str(tmp_path / "out.json")],
+            [sys.executable, str(repo / "eval/benchmark/pace_research/verify_anchors_v3.py"), "--evidence", str(tmp_path / "evidence.json"), "--out", str(tmp_path / "out.json")],
             capture_output=True,
             text=True,
             cwd=repo,
@@ -215,7 +215,7 @@ def test_material_hash_consistency() -> None:
     from pathlib import Path
 
     repo = Path(__file__).resolve().parents[1]
-    base = repo / "benchmark/qa/dataset/pace_conditions_v1"
+    base = repo / "eval/benchmark/qa/dataset/pace_conditions_v1"
     files = ["dev_families.json", "evidence_candidates.json", "template_overlap_audit_v3.json", "legacy_exposure_inventory.json"]
     actual = {f: hashlib.sha256((base / f).read_bytes()).hexdigest() for f in files}
     for pkg_name in ("review_package_A.json", "review_package_B.json", "merge_arbitration_template.json"):
@@ -231,7 +231,7 @@ def test_overlap_v3_match_reason_uses_hist_text() -> None:
     from pathlib import Path
 
     repo = Path(__file__).resolve().parents[1]
-    base = repo / "benchmark/qa/dataset/pace_conditions_v1"
+    base = repo / "eval/benchmark/qa/dataset/pace_conditions_v1"
     ovl = json.loads((base / "template_overlap_audit_v3.json").read_text(encoding="utf-8"))
     nonzero = [r for r in ovl["rows"] if r["heuristic_candidate_score"] > 0]
     assert nonzero, "expected nonzero-score rows"
@@ -248,7 +248,7 @@ def _write_anchor_fixture(tmp_path: Path, repo: Path, mutate) -> tuple[Path, Pat
     import shutil
 
     evidence = json.loads(
-        (repo / "benchmark/qa/dataset/pace_conditions_v1/evidence_candidates.json").read_text(
+        (repo / "eval/benchmark/qa/dataset/pace_conditions_v1/evidence_candidates.json").read_text(
             encoding="utf-8"
         )
     )
@@ -261,9 +261,9 @@ def _write_anchor_fixture(tmp_path: Path, repo: Path, mutate) -> tuple[Path, Pat
         json.dumps({**evidence, "records": records}, ensure_ascii=False), encoding="utf-8"
     )
     # 复制语料文件到 tmp/input/（未 mutate 修改的文件保持原内容）
-    corpus_input = repo / "benchmark/data/corpus/input"
+    corpus_input = repo / "eval/benchmark/data/corpus/input"
     (tmp_path / "input").mkdir(exist_ok=True)
-    shutil.copy(repo / "benchmark/data/corpus/corpus_manifest.json", tmp_path / "corpus_manifest.json")
+    shutil.copy(repo / "eval/benchmark/data/corpus/corpus_manifest.json", tmp_path / "corpus_manifest.json")
     for r in records:
         fname = r["input_file"].split("/")[-1]
         src = corpus_input / fname
@@ -296,11 +296,11 @@ def test_anchor_v3_prefix_only_and_missing_file() -> None:
             result = subprocess.run(
                 [
                     sys.executable,
-                    str(repo / "benchmark/pace_research/verify_anchors_v3.py"),
+                    str(repo / "eval/benchmark/pace_research/verify_anchors_v3.py"),
                     "--evidence",
                     str(ev_path),
                     "--store",
-                    str(repo / "benchmark/data/evidence_store"),
+                    str(repo / "eval/benchmark/data/evidence_store"),
                     "--corpus",
                     str(tmp),
                     "--out",
@@ -325,7 +325,7 @@ def test_exposure_gate_failure_paths() -> None:
     import tempfile
 
     repo = Path(__file__).resolve().parents[1]
-    base = repo / "benchmark/qa/dataset/pace_conditions_v1"
+    base = repo / "eval/benchmark/qa/dataset/pace_conditions_v1"
     inv = json.loads((base / "legacy_exposure_inventory.json").read_text(encoding="utf-8"))
     repo_overlap_path = base / "template_overlap_audit_v3.json"
     repo_overlap_before = repo_overlap_path.read_bytes()
@@ -341,7 +341,7 @@ def test_exposure_gate_failure_paths() -> None:
         result = subprocess.run(
             [
                 sys.executable,
-                str(repo / "benchmark/pace_research/template_overlap_audit_v3.py"),
+                str(repo / "eval/benchmark/pace_research/template_overlap_audit_v3.py"),
                 "--inventory",
                 str(inv_path),
                 "--out",

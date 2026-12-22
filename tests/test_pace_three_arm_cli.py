@@ -95,8 +95,8 @@ def test_fingerprint_binds_snapshot_and_code(stub_env, tmp_path):
     assert rc == 0
     fp = report["fingerprint_sha256"]
     assert "retrieval.jsonl" in fp and "dataset" in fp
-    assert "benchmark/pace_research/s_variants.py" in fp
-    assert "benchmark/baseline/prenatal_rag_client/prompting.py" in fp
+    assert "eval/benchmark/pace_research/s_variants.py" in fp
+    assert "eval/benchmark/baseline/prenatal_rag_client/prompting.py" in fp
 
 
 def test_expect_fingerprint_mismatch_aborts_without_output(stub_env, tmp_path):

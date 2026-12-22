@@ -27,7 +27,8 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 SRC_ROOT = Path(__file__).resolve().parents[1]
-for _path in (SRC_ROOT, REPO_ROOT):
+EVAL_ROOT = REPO_ROOT / "eval"
+for _path in (SRC_ROOT, REPO_ROOT, EVAL_ROOT):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
 

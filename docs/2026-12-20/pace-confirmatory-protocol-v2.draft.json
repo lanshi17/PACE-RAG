@@ -8,7 +8,7 @@
   "statistical_signoff": false,
   "source_protocol": {
     "path": "docs/2026-12-18/pace-confirmatory-protocol-v1.json",
-    "sha256": "12d2ed2e04682d52977a55ce138c1e0579f4a07427cd52dbb21a4017cc212c82",
+    "sha256": "eaf04e6df53bf54e296f02e834d06c82387962a683c50bd5f72a2233296d42a1",
     "unchanged": true
   },
   "scope": "同一冻结产前指南库与预定任务配比下，新情境中的两套完整作答策略。开发集和外部面板不进入确认性估计。",
@@ -69,7 +69,7 @@
   },
   "development_review": {
     "human_context": "项目方确认内部平台共用账号，A、B 为两位不同专家。初评互盲与锁定过程由保管者核对。",
-    "packages": "benchmark/qa/dataset/pace_conditions_v1/expert_review_v2",
+    "packages": "eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2",
     "source_projects": [
       37,
       39
@@ -91,7 +91,7 @@
     ],
     "repeats_per_question_per_arm": 3,
     "arm_pair_order_seed": 20261010,
-    "allocation_source": "benchmark/qa/dataset/pace_conditions_v1/hidden_allocation.json",
+    "allocation_source": "eval/benchmark/qa/dataset/pace_conditions_v1/hidden_allocation.json",
     "allocation_sha256": "a5a535f67f09b5490eac75ba38a0561850df7f86c17c28df27033da5bdbbfdd3",
     "base_stratum_counts": {
       "apparent_scope_difference": 2,

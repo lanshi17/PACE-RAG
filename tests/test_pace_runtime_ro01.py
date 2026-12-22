@@ -12,8 +12,8 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-ORIGINAL = REPO / "benchmark/data/evidence_store/evidence.sqlite3"
-METADATA = REPO / "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata"
+ORIGINAL = REPO / "eval/benchmark/data/evidence_store/evidence.sqlite3"
+METADATA = REPO / "eval/benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata"
 
 
 def _sha(path: Path) -> str:
@@ -287,7 +287,7 @@ sys.audit('socket.getaddrinfo', '127.0.0.1', 80, 0, 0)
     )
     assert result.returncode == 0, result.stderr or result.stdout
     # 旧版本反例（review 证据）确实均未拦截
-    old = json.loads((REPO / "benchmark/results/pace_research/runtime/pace-runtime-ro01-r1-review-20261102-v1/driver-guards.json").read_text())
+    old = json.loads((REPO / "eval/benchmark/results/pace_research/runtime/pace-runtime-ro01-r1-review-20261102-v1/driver-guards.json").read_text())
     old_map = {c["case"]: c["blocked"] for c in old}
     for case in ("subprocess", "original_write_open", "original_text_write_open", "original_mkdir", "original_unlink"):
         assert old_map[case] is False, case

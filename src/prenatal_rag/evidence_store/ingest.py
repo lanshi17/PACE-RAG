@@ -1,6 +1,6 @@
 """统一语料 → 证据存储 ingest。
 
-来源清单沿用 benchmark/data/corpus/corpus_manifest.json（2026-09-12 审计后
+来源清单沿用 eval/benchmark/data/corpus/corpus_manifest.json（2026-09-12 审计后
 的 26 篇单份索引文本）；``status != "ok"`` 的重复记录跳过。family_id 取
 页首 DOI（同文异源归并），缺失 DOI 时退化为 source_id（单副本家族）。
 
@@ -19,8 +19,8 @@ from typing import Any
 from prenatal_rag.evidence_store.store import EvidenceStore
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CORPUS_DIR = REPOSITORY_ROOT / "benchmark" / "data" / "corpus"
-DEFAULT_EVIDENCE_STORE_DIR = REPOSITORY_ROOT / "benchmark" / "data" / "evidence_store"
+DEFAULT_CORPUS_DIR = REPOSITORY_ROOT / "eval" / "benchmark" / "data" / "corpus"
+DEFAULT_EVIDENCE_STORE_DIR = REPOSITORY_ROOT / "eval" / "benchmark" / "data" / "evidence_store"
 
 
 @dataclass

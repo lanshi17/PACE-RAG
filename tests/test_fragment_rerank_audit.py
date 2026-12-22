@@ -18,7 +18,7 @@ def test_fragment_rerank_audit_replays_frozen_selection_and_makes_no_requests():
 
 def test_fragment_rerank_audit_replays_actual_pace_control_run():
     run = Path(
-        "benchmark/results/pace_research/paired_framework/"
+        "eval/benchmark/results/pace_research/paired_framework/"
         "20261115-pace-fragment-rerank-gpt41-control-diagnostic-v5"
     )
     result = audit(run_dir=run)

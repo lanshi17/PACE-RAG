@@ -53,10 +53,10 @@ umask 077
 
 ## 3　独立保管的试标核查
 
-1. 使用 [contract.exposure_keys](../../../benchmark/pace_research/design_followup/contract.py) 得到 218 个规范化文本对应的本地排除键及旧 ID 和模板。并入独立登记后按 [v3 §2](../../2026-12-20/v3/README.md) 先处理整张关联图。另行无提示语义审查。不能仅凭题号或字面相似度判断。
+1. 使用 [contract.exposure_keys](../../../eval/benchmark/pace_research/design_followup/contract.py) 得到 218 个规范化文本对应的本地排除键及旧 ID 和模板。并入独立登记后按 [v3 §2](../../2026-12-20/v3/README.md) 先处理整张关联图。另行无提示语义审查。不能仅凭题号或字面相似度判断。
 2. 双通道检索使用 plan_search_facets，选材后用 answer_projection 从原始分面候选映射投影到回答分面。只在已经固定的共同池上调用 common_response 重算各臂证据和路由。投影后的请求描述回答范围，不把它送回检索器。另行保留原全部检索记录。检查两种投影的入包 ID、完整文字、费用与资格一致，不能把对手路由复制过来。
 3. 在生成前私下封存 plan，每题一行，含 family、variant、pool_sha256、P 和 S。每臂含 selection_sha256 和 first_prompt_sha256。选材摘要绑定完整有序证据、核验输入、缺口和路由。无直接支持时首次消息为 null，不能用后来的技术故障回填。保管者在另一位置留存 fingerprint(plan) 和运行版本。
-4. 依 [v3 执行与双审](../../2026-12-20/v3/README.md) 导出实际执行日志。改用 [pilot.audit_handoff](../../../benchmark/pace_research/design_followup/pilot.py) 额外核对预先封存的 plan。每槽记录到达的阶段，技术失败必有原因，未运行的全部阶段为 null。程序拒绝不完整或不一致的分派，先查偏离，原名册保留。用返回的交付摘要和独立分派摘要调用 ratings.join_reviews。
+4. 依 [v3 执行与双审](../../2026-12-20/v3/README.md) 导出实际执行日志。改用 [pilot.audit_handoff](../../../eval/benchmark/pace_research/design_followup/pilot.py) 额外核对预先封存的 plan。每槽记录到达的阶段，技术失败必有原因，未运行的全部阶段为 null。程序拒绝不完整或不一致的分派，先查偏离，原名册保留。用返回的交付摘要和独立分派摘要调用 ratings.join_reviews。
 5. 解盲后，对 A、B 和终裁三套结果分别运行 pilot.describe，核四类贡献、实际交付区间、压力差和平均对数因子。再看原方案交付分解、配对范围、严重事件与一致性。层数不全时只报告描述。正式配额另用原 analysis.analyze 和 stress.evaluate，不能从试标调用结果推断执行许可。
 6. 保留各层完整家族配对向量与资源实测范围，按原 feasibility.assess_grid 进行事前选定的全部备择和规模评估。不得用本页固定稿、旧面板或假设压力场景填入真实试标。缺独立容量和人时不出正式 N。
 
@@ -67,11 +67,11 @@ umask 077
 ```sh
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 export PYTHONDONTWRITEBYTECODE=1 LITELLM_LOCAL_MODEL_COST_MAP=True
-export TIKTOKEN_CACHE_DIR="$PWD/benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/runtime/tiktoken-cache"
+export TIKTOKEN_CACHE_DIR="$PWD/eval/benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/runtime/tiktoken-cache"
 .venv/bin/python -m benchmark.pace_research.design_followup.verify_v4
 .venv/bin/python -m benchmark.pace_research.design_followup.verify_v4 --full
 .venv/bin/python -m pytest -o addopts='' -q tests/test_pace_design_followup.py tests/test_pace_design_v3.py tests/test_pace_design_review.py tests/test_pace_review_export.py
-ruff check benchmark/pace_research/design_followup benchmark/qa/label_studio_review.py tests/test_pace_design_followup.py tests/test_pace_review_export.py
+ruff check eval/benchmark/pace_research/design_followup eval/benchmark/qa/label_studio_review.py tests/test_pace_design_followup.py tests/test_pace_review_export.py
 git diff --check
 ```
 

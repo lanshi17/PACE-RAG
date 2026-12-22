@@ -432,11 +432,11 @@ def test_preflight_validates_version_metadata_without_reading_gold() -> None:
     report = preflight(
         cases_path=experiment.DEFAULT_CASES,
         cache_path=Path(
-            "benchmark/results/pace_research/facet_embeddings/20261128-v33-planned-facets-r2.json"
+            "eval/benchmark/results/pace_research/facet_embeddings/20261128-v33-planned-facets-r2.json"
         ),
         dataset_path=experiment.DEFAULT_DATASET,
         metadata_path=Path(
-            "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata"
+            "eval/benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata"
         ),
     )
 

@@ -57,7 +57,7 @@
 
 ## 方法与边界
 
-1. [抽样和分析计划](../../benchmark/medical/results/citation_trial/plan.json)固定后，用种子 3970708625 从每个题库排序后的题号中无放回抽 50 道。抽样框来自仓库已有评测集，BioASQ 618、MedHopQA 342、MedMCQA 500、MedQA 500、MMLU-Med 1,089、PubMedQA 500。300 题全部配对，无替换。两个 MedHopQA 题干重复，保留首次出现的 298 题后达标题数不变。等权结果适用于本次题库组合。
+1. [抽样和分析计划](../../eval/benchmark/medical/results/citation_trial/plan.json)固定后，用种子 3970708625 从每个题库排序后的题号中无放回抽 50 道。抽样框来自仓库已有评测集，BioASQ 618、MedHopQA 342、MedMCQA 500、MedQA 500、MMLU-Med 1,089、PubMedQA 500。300 题全部配对，无替换。两个 MedHopQA 题干重复，保留首次出现的 298 题后达标题数不变。等权结果适用于本次题库组合。
 2. 回放 E7 本地 Full 第 0 次与 no-M4 第 0、1 次输出，核对题号、答案键、五个有序上下文 ID 和冲突记录。无法验证历史提示逐字相同。未重新生成答案。评测者在实验前已见过历史汇总。
 3. 扩展池以题干和模型所选答案检索 125,847 段 MedRAG 教科书，额外取 BM25 前 5 段。未用标准答案检索。扩展同时改变来源、检索查询和候选数，无法单独归因于语料。历史库含 PubMedQA 长答案，33/39 个原有达标题来自该集，基线可能偏高。
 4. 每段选与题干及选项词汇召回率之和最高的连续一至两句，三种方法共享候选。规则排除否定问法和无有效词选项，要求匹配至少两个题干有效词（不足两个时需全部匹配）、至少一半答案有效词和所有答案数字。规则组取合格者中词面分最高的片段。
@@ -66,7 +66,7 @@
 
 ## 复算
 
-[实验脚本](../../benchmark/medical/runner/citation_trial.py) · [样本](../../benchmark/medical/results/citation_trial/sample.json) · [模型信息](../../benchmark/medical/results/citation_trial/inference.json) · [引用定位](../../benchmark/medical/results/citation_trial/bindings.json) · [审阅标签](../../benchmark/medical/results/citation_trial/reviews.json) · [逐题结果](../../benchmark/medical/results/citation_trial/outcomes.json) · [汇总](../../benchmark/medical/results/citation_trial/summary.json)
+[实验脚本](../../eval/benchmark/medical/runner/citation_trial.py) · [样本](../../eval/benchmark/medical/results/citation_trial/sample.json) · [模型信息](../../eval/benchmark/medical/results/citation_trial/inference.json) · [引用定位](../../eval/benchmark/medical/results/citation_trial/bindings.json) · [审阅标签](../../eval/benchmark/medical/results/citation_trial/reviews.json) · [逐题结果](../../eval/benchmark/medical/results/citation_trial/outcomes.json) · [汇总](../../eval/benchmark/medical/results/citation_trial/summary.json)
 
 在仓库根目录运行以下命令可检查样本、绑定和审阅记录并从逐题结果复算统计，无需 E7 原始日志或模型权重。
 
@@ -90,7 +90,7 @@ PYTHONPATH=tmp/native-deps HF_HUB_OFFLINE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREA
 
 首批结果提示可以省去多段重排。简化流程按原规则选出一段，仅在选到时运行一次小模型核验。分数为负就保留无引用选项，不再尝试下一段。只改变补引步骤，原有答案、引用和弃答全部固定。本实验不改变临床发布门禁。
 
-在首批探索后，[固定追加方案](../../benchmark/medical/results/citation_simplification/plan.json)，用种子 1035176289 从同六个题库各抽 50 题。排除首批及本批已抽过的大小写和空白归一化题干。第二批原有 60 题带引、198 题待补、42 题弃答。去重后新增引用共 53 组，沿用相同盲审标准，由同一 AI 助手逐条复核。没有独立专家标注。只统计新增部分，不对第二批原有引用作支持率推断。
+在首批探索后，[固定追加方案](../../eval/benchmark/medical/results/citation_simplification/plan.json)，用种子 1035176289 从同六个题库各抽 50 题。排除首批及本批已抽过的大小写和空白归一化题干。第二批原有 60 题带引、198 题待补、42 题弃答。去重后新增引用共 53 组，沿用相同盲审标准，由同一 AI 助手逐条复核。没有独立专家标注。只统计新增部分，不对第二批原有引用作支持率推断。
 
 | 批次 | 补引方式 | 模型评分对数 | 新增引用 | 答对且引用支持 | 引用不充分 |
 |---|---|---:|---:|---:|---:|
@@ -109,7 +109,7 @@ PYTHONPATH=tmp/native-deps HF_HUB_OFFLINE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREA
 
 ### 作答阶段的另一个取舍
 
-[原 E7 回放](../../benchmark/medical/results/native_qa/replay.json)中六个题库共有 3,549 题，每题 3 次，共 10,647 次 top-5 记录。回退票数对这批历史结果的影响如下，按记录汇总，重复尝试并非独立样本。生成调用数来自策略模拟。
+[原 E7 回放](../../eval/benchmark/medical/results/native_qa/replay.json)中六个题库共有 3,549 题，每题 3 次，共 10,647 次 top-5 记录。回退票数对这批历史结果的影响如下，按记录汇总，重复尝试并非独立样本。生成调用数来自策略模拟。
 
 | 弃答后回退 | 平均生成调用 | 回答率 | 全题正确率 | 已答正确率 | 错答 |
 |---|---:|---:|---:|---:|---:|
@@ -119,6 +119,6 @@ PYTHONPATH=tmp/native-deps HF_HUB_OFFLINE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREA
 
 单次回退比两票一致增加 886 次作答，其中 266 次正确、620 次错误，仅 MedHopQA 就增加 454 次错答。对要求全题作答的考试评测，可以单独使用单次回退。对希望控制错误率的场景，保留两票一致。回退选项不自动获得引用资格。未测试单次回退与单段核验联合运行后的效果。
 
-[追加实验代码](../../benchmark/medical/runner/citation_simplification.py) · [逐题绑定](../../benchmark/medical/results/citation_simplification/bindings.json) · [审阅](../../benchmark/medical/results/citation_simplification/reviews.json) · [统计](../../benchmark/medical/results/citation_simplification/summary.json) · [计时](../../benchmark/medical/results/citation_simplification/timings.json)
+[追加实验代码](../../eval/benchmark/medical/runner/citation_simplification.py) · [逐题绑定](../../eval/benchmark/medical/results/citation_simplification/bindings.json) · [审阅](../../eval/benchmark/medical/results/citation_simplification/reviews.json) · [统计](../../eval/benchmark/medical/results/citation_simplification/summary.json) · [计时](../../eval/benchmark/medical/results/citation_simplification/timings.json)
 
 沿用上文环境，运行模块 `benchmark.medical.runner.citation_simplification` 的 `prepare`、`infer`、`packet`、`score` 和 `timing`。其中推理和计时需要同一模型环境。可直接运行 `tests/test_citation_trial.py` 从归档记录复算第二批结果。

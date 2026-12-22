@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "plan_id": "pace-rag-experiment-program-v1",
-  "generated_at": "2026-12-22T15:36:28.791829+00:00",
+  "generated_at": "2026-12-22T16:09:05.855658+00:00",
   "scope": {
     "evidence_status": "development_reuse",
     "confirmatory_claim_allowed": false,
@@ -25,9 +25,9 @@
     "confirmatory_gate": "blocked_until_hidden_holdout_and_protocol_freeze"
   },
   "runs": {
-    "exp-a00-k16-m2-l0.7-764ca6fcf4": {
+    "exp-a00-k16-m2-l0.7-b0a76ba2b4": {
       "target_config": {
-        "snapshot": "benchmark/results/pace_research/r0/snapshot",
+        "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
         "arm": "A00",
         "k": 16,
         "max_per_source": 2,
@@ -37,11 +37,11 @@
       "experiment_refs": [
         "S1_H1_factorial.A00"
       ],
-      "action": "reused"
+      "action": "created"
     },
-    "exp-a10-k16-m2-l0.7-2fdb0d461f": {
+    "exp-a10-k16-m2-l0.7-6e587c5b69": {
       "target_config": {
-        "snapshot": "benchmark/results/pace_research/r0/snapshot",
+        "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
         "arm": "A10",
         "k": 16,
         "max_per_source": 2,
@@ -51,11 +51,11 @@
       "experiment_refs": [
         "S1_H1_factorial.A10"
       ],
-      "action": "reused"
+      "action": "created"
     },
-    "exp-a01-k16-m2-l0.7-e7f8380d65": {
+    "exp-a01-k16-m2-l0.7-f309d7eba6": {
       "target_config": {
-        "snapshot": "benchmark/results/pace_research/r0/snapshot",
+        "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
         "arm": "A01",
         "k": 16,
         "max_per_source": 2,
@@ -65,11 +65,11 @@
       "experiment_refs": [
         "S1_H1_factorial.A01"
       ],
-      "action": "reused"
+      "action": "created"
     },
-    "exp-a11-k16-m2-l0.7-b093f48f1d": {
+    "exp-a11-k16-m2-l0.7-241f5eca19": {
       "target_config": {
-        "snapshot": "benchmark/results/pace_research/r0/snapshot",
+        "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
         "arm": "A11",
         "k": 16,
         "max_per_source": 2,
@@ -80,11 +80,11 @@
         "S1_H1_factorial.A11",
         "S3_mmr_comparison.A11"
       ],
-      "action": "reused"
+      "action": "created"
     },
-    "exp-a00-k8-m2-l0.7-6137c963db": {
+    "exp-a00-k8-m2-l0.7-275a649b30": {
       "target_config": {
-        "snapshot": "benchmark/results/pace_research/r0/snapshot",
+        "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
         "arm": "A00",
         "k": 8,
         "max_per_source": 2,
@@ -94,11 +94,11 @@
       "experiment_refs": [
         "S2_budget_screen.A00_k8"
       ],
-      "action": "reused"
+      "action": "created"
     },
-    "exp-a11-k8-m2-l0.7-c981e42d0d": {
+    "exp-a11-k8-m2-l0.7-bab0fea569": {
       "target_config": {
-        "snapshot": "benchmark/results/pace_research/r0/snapshot",
+        "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
         "arm": "A11",
         "k": 8,
         "max_per_source": 2,
@@ -108,11 +108,11 @@
       "experiment_refs": [
         "S2_budget_screen.A11_k8"
       ],
-      "action": "reused"
+      "action": "created"
     },
-    "exp-a00-k16-m1-l0.7-aedc2b127a": {
+    "exp-a00-k16-m1-l0.7-d2f2bca3c9": {
       "target_config": {
-        "snapshot": "benchmark/results/pace_research/r0/snapshot",
+        "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
         "arm": "A00",
         "k": 16,
         "max_per_source": 1,
@@ -122,11 +122,11 @@
       "experiment_refs": [
         "S2_budget_screen.A00_src1"
       ],
-      "action": "reused"
+      "action": "created"
     },
-    "exp-a11-k16-m1-l0.7-dda59e518a": {
+    "exp-a11-k16-m1-l0.7-212aef0beb": {
       "target_config": {
-        "snapshot": "benchmark/results/pace_research/r0/snapshot",
+        "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
         "arm": "A11",
         "k": 16,
         "max_per_source": 1,
@@ -136,11 +136,11 @@
       "experiment_refs": [
         "S2_budget_screen.A11_src1"
       ],
-      "action": "reused"
+      "action": "created"
     },
-    "exp-s_mmr-k16-m2-l0.7-dfd6cf2308": {
+    "exp-s_mmr-k16-m2-l0.7-38388b32ed": {
       "target_config": {
-        "snapshot": "benchmark/results/pace_research/r0/snapshot",
+        "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
         "arm": "S_mmr",
         "k": 16,
         "max_per_source": 2,
@@ -150,7 +150,7 @@
       "experiment_refs": [
         "S3_mmr_comparison.S_mmr"
       ],
-      "action": "reused"
+      "action": "created"
     }
   },
   "stages": {
@@ -164,9 +164,9 @@
       "inference_policy": "development_evidence_descriptive_paired_contrasts",
       "experiments": {
         "A00": {
-          "run_id": "exp-a00-k16-m2-l0.7-764ca6fcf4",
+          "run_id": "exp-a00-k16-m2-l0.7-b0a76ba2b4",
           "target_config": {
-            "snapshot": "benchmark/results/pace_research/r0/snapshot",
+            "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
             "arm": "A00",
             "k": 16,
             "max_per_source": 2,
@@ -183,9 +183,9 @@
           }
         },
         "A10": {
-          "run_id": "exp-a10-k16-m2-l0.7-2fdb0d461f",
+          "run_id": "exp-a10-k16-m2-l0.7-6e587c5b69",
           "target_config": {
-            "snapshot": "benchmark/results/pace_research/r0/snapshot",
+            "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
             "arm": "A10",
             "k": 16,
             "max_per_source": 2,
@@ -202,9 +202,9 @@
           }
         },
         "A01": {
-          "run_id": "exp-a01-k16-m2-l0.7-e7f8380d65",
+          "run_id": "exp-a01-k16-m2-l0.7-f309d7eba6",
           "target_config": {
-            "snapshot": "benchmark/results/pace_research/r0/snapshot",
+            "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
             "arm": "A01",
             "k": 16,
             "max_per_source": 2,
@@ -221,9 +221,9 @@
           }
         },
         "A11": {
-          "run_id": "exp-a11-k16-m2-l0.7-b093f48f1d",
+          "run_id": "exp-a11-k16-m2-l0.7-241f5eca19",
           "target_config": {
-            "snapshot": "benchmark/results/pace_research/r0/snapshot",
+            "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
             "arm": "A11",
             "k": 16,
             "max_per_source": 2,
@@ -983,9 +983,9 @@
       "inference_policy": "hypothesis_screening_only_no_confirmatory_inference",
       "experiments": {
         "A00_k8": {
-          "run_id": "exp-a00-k8-m2-l0.7-6137c963db",
+          "run_id": "exp-a00-k8-m2-l0.7-275a649b30",
           "target_config": {
-            "snapshot": "benchmark/results/pace_research/r0/snapshot",
+            "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
             "arm": "A00",
             "k": 8,
             "max_per_source": 2,
@@ -1002,9 +1002,9 @@
           }
         },
         "A11_k8": {
-          "run_id": "exp-a11-k8-m2-l0.7-c981e42d0d",
+          "run_id": "exp-a11-k8-m2-l0.7-bab0fea569",
           "target_config": {
-            "snapshot": "benchmark/results/pace_research/r0/snapshot",
+            "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
             "arm": "A11",
             "k": 8,
             "max_per_source": 2,
@@ -1021,9 +1021,9 @@
           }
         },
         "A00_src1": {
-          "run_id": "exp-a00-k16-m1-l0.7-aedc2b127a",
+          "run_id": "exp-a00-k16-m1-l0.7-d2f2bca3c9",
           "target_config": {
-            "snapshot": "benchmark/results/pace_research/r0/snapshot",
+            "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
             "arm": "A00",
             "k": 16,
             "max_per_source": 1,
@@ -1040,9 +1040,9 @@
           }
         },
         "A11_src1": {
-          "run_id": "exp-a11-k16-m1-l0.7-dda59e518a",
+          "run_id": "exp-a11-k16-m1-l0.7-212aef0beb",
           "target_config": {
-            "snapshot": "benchmark/results/pace_research/r0/snapshot",
+            "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
             "arm": "A11",
             "k": 16,
             "max_per_source": 1,
@@ -1610,9 +1610,9 @@
       "inference_policy": "development_evidence_descriptive_paired_contrasts",
       "experiments": {
         "A11": {
-          "run_id": "exp-a11-k16-m2-l0.7-b093f48f1d",
+          "run_id": "exp-a11-k16-m2-l0.7-241f5eca19",
           "target_config": {
-            "snapshot": "benchmark/results/pace_research/r0/snapshot",
+            "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
             "arm": "A11",
             "k": 16,
             "max_per_source": 2,
@@ -1629,9 +1629,9 @@
           }
         },
         "S_mmr": {
-          "run_id": "exp-s_mmr-k16-m2-l0.7-dfd6cf2308",
+          "run_id": "exp-s_mmr-k16-m2-l0.7-38388b32ed",
           "target_config": {
-            "snapshot": "benchmark/results/pace_research/r0/snapshot",
+            "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
             "arm": "S_mmr",
             "k": 16,
             "max_per_source": 2,
@@ -1978,7 +1978,7 @@
       "note": "Separate protocols and historical public result panels; do not merge with prenatal development findings or expand MMLU-Med/BioASQ QA.",
       "required_artifacts": null,
       "exposed_by": null,
-      "source": "benchmark/medical/evals/e1_qa.py, e2_retrieval.py, e2_bioasq.py, e3_multihop.py"
+      "source": "eval/benchmark/medical/evals/e1_qa.py, e2_retrieval.py, e2_bioasq.py, e3_multihop.py"
     },
     "X2_controlled_E4_E5": {
       "stage_id": "X2_controlled_E4_E5",
@@ -1989,7 +1989,7 @@
       "note": "Controlled synthetic knowledge-base materials with small event counts; descriptive mechanism evidence only, never part of the prenatal main table.",
       "required_artifacts": null,
       "exposed_by": null,
-      "source": "benchmark/medical/evals/e4_update.py, e5_conflict.py"
+      "source": "eval/benchmark/medical/evals/e4_update.py, e5_conflict.py"
     },
     "X3_reliability_E6_E7": {
       "stage_id": "X3_reliability_E6_E7",
@@ -2000,7 +2000,7 @@
       "note": "Historical panels with documented gaps (single reviewer ID, content filter failures); archived separately, no automatic expansion.",
       "required_artifacts": null,
       "exposed_by": null,
-      "source": "benchmark/medical/evals/e6_reliability.py, e7_ablation.py"
+      "source": "eval/benchmark/medical/evals/e6_reliability.py, e7_ablation.py"
     }
   },
   "coupling_map": [
@@ -2024,7 +2024,7 @@
       "coupling": "shared_baseline_experiment",
       "shared_experiment": "A11",
       "status": "verified_shared",
-      "shared_run_id": "exp-a11-k16-m2-l0.7-b093f48f1d"
+      "shared_run_id": "exp-a11-k16-m2-l0.7-241f5eca19"
     },
     {
       "id": "dev_evidence_to_ablation_design",

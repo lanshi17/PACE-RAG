@@ -51,8 +51,13 @@
       "k": 16,
       "token_budget": 8192,
       "candidate_limit": 8,
-      "channels": ["bm25", "vector"],
-      "required_roles": ["guideline"],
+      "channels": [
+        "bm25",
+        "vector"
+      ],
+      "required_roles": [
+        "guideline"
+      ],
       "optimization_profile": "baseline",
       "as_of_year": "由冻结隐藏集 manifest 指定；不得按结果调参"
     },
@@ -67,7 +72,7 @@
       "prenatal_rag/service/search.py": "add9f8244567ba4792ac475a4a74efc66d5d15e9cb0cfe275b61598f92f5af57",
       "prenatal_rag/service/verify.py": "9f11c396498dce6dd8484d4b2a73439af7eaf373271517081325ddde2c582f97",
       "prenatal_rag/evidence/joint_selection.py": "d9331bd6652815e5f7d838e57dd5d39af4ec25f875df8f3a06eabcb504005421",
-      "prenatal_rag/evidence/metadata.py": "a5445407f28f7ce081a50771b74d834e015d4890f756c508727be5826546a566"
+      "prenatal_rag/evidence/metadata.py": "b0adbfd641b5622acf08e7389849f2a69a1253fcdf0071c7fb77f649a170c3cc"
     }
   },
   "strong_simple_baseline_S": {
@@ -99,8 +104,8 @@
       "MMR 或其他重排器"
     ],
     "code_sha256": {
-      "benchmark/pace_research/strong_simple_s.py": "a223c2f53b1d1e9cc0aa88a2dd51a22a854370679d5c5592df734fb43104ee34",
-      "benchmark/pace_research/arm_selection.py": "d8116898f4d1436db0dc55efbbfdb72eb3feb54f6af8af45a671f124e17021e5"
+      "eval/benchmark/pace_research/strong_simple_s.py": "a223c2f53b1d1e9cc0aa88a2dd51a22a854370679d5c5592df734fb43104ee34",
+      "eval/benchmark/pace_research/arm_selection.py": "d8116898f4d1436db0dc55efbbfdb72eb3feb54f6af8af45a671f124e17021e5"
     }
   },
   "hidden_dataset": {
@@ -114,8 +119,8 @@
   },
   "review_artifacts": {
     "label_studio_manifest": "docs/2026-12-18/pace-label-studio-review-manifest.json",
-    "r2_clinical_review_A": "benchmark/qa/dataset/pace_conditions_v1/review_package_A.json",
-    "r2_clinical_review_B": "benchmark/qa/dataset/pace_conditions_v1/review_package_B.json",
+    "r2_clinical_review_A": "eval/benchmark/qa/dataset/pace_conditions_v1/review_package_A.json",
+    "r2_clinical_review_B": "eval/benchmark/qa/dataset/pace_conditions_v1/review_package_B.json",
     "r2_review_package_sha256": {
       "review_package_A.json": "14b65e9daac529572f4ae97fea754695d66bf57e1d303c1ca2d8979d30b0045c",
       "review_package_B.json": "1ef4be33836075ded39defddfdafaf83d0d12b47f61bbdbade12f4b9c2cc4e0e"

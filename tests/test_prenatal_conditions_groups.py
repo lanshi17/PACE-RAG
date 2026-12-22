@@ -1,6 +1,6 @@
 """15 组条件变体验收：真实引文逐字嵌入（SPEC-conditions Feature E）。
 
-引文取自 benchmark/results/corpus-audit-20260912/density_statements_raw.json
+引文取自 eval/benchmark/results/corpus-audit-20260912/density_statements_raw.json
 （2026-09-15 逐组核对）。预期值依据引文本身可支持的抽取结果：
 - 变体组：成员在引文可表达的轴上必须两两区分；
 - 近重复组（6/7/9/12 及组 1 的 q1≡q3）：条件值集必须相等（反幻觉对照）——

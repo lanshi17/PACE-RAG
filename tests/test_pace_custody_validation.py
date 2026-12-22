@@ -606,7 +606,7 @@ def test_source_page_review_complete_return_and_drift(tmp_path, monkeypatch):
 
     # Two synthetic local files cover every page. Do not copy the clinical PDFs to test directories.
     root = tmp_path / "sources"
-    folder = tmp_path / "benchmark/data/raw"
+    folder = tmp_path / "eval/benchmark/data/raw"
     folder.mkdir(parents=True)
     docs = {}
     for i in range(2):

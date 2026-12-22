@@ -104,14 +104,14 @@
     "scope": "overlay_fused_rankings_fixed_conditions_empty_except_for_condition_interventions"
   },
   "inputs_sha256": {
-    "benchmark/data/evidence_store/evidence.sqlite3": "d80135bce68032793c572b265babaa678a1425e4cc4969d24d7ede16612bf581",
-    "benchmark/qa/dataset/condition_pairs.json": "4612718e7c2752688d72f981c21c69f4181c4d3e6695592aa5f3c18df69d54d1",
-    "benchmark/qa/dataset/pace_conditions_v1/dev_families.json": "cc1433935c4d7160b1ad28ea6f0d8df87baa52646ccf7011c392e95a6e6b6413",
-    "benchmark/qa/dataset/pace_conditions_v1/evidence_candidates.json": "7e8d90db64a120e05b4e5b791acfe1265c1fe10c1c689d5cc4160d113dda08f7",
-    "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata/anchor-metadata.jsonl": "8c03862c1d2fa4b7bd14ea5f38a4bb7b2672d5350ac12b25385439618962a1b4",
-    "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata/comparison-config.json": "861863fe3e4749a96131f823c63c953bdd9526faece6bcba28c9407c417c1969",
-    "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata/relations.jsonl": "85df337ccf05fa1cee9a00928bf8b5664f2cae9155d815ac692dd23fa233c5d5",
-    "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata/schema.json": "a64ec6cba084d27c342b13a02ad33a2418318b0748af08fcf08c2d6bb2dafe4d",
+    "eval/benchmark/data/evidence_store/evidence.sqlite3": "d80135bce68032793c572b265babaa678a1425e4cc4969d24d7ede16612bf581",
+    "eval/benchmark/qa/dataset/condition_pairs.json": "4612718e7c2752688d72f981c21c69f4181c4d3e6695592aa5f3c18df69d54d1",
+    "eval/benchmark/qa/dataset/pace_conditions_v1/dev_families.json": "cc1433935c4d7160b1ad28ea6f0d8df87baa52646ccf7011c392e95a6e6b6413",
+    "eval/benchmark/qa/dataset/pace_conditions_v1/evidence_candidates.json": "7e8d90db64a120e05b4e5b791acfe1265c1fe10c1c689d5cc4160d113dda08f7",
+    "eval/benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata/anchor-metadata.jsonl": "8c03862c1d2fa4b7bd14ea5f38a4bb7b2672d5350ac12b25385439618962a1b4",
+    "eval/benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata/comparison-config.json": "861863fe3e4749a96131f823c63c953bdd9526faece6bcba28c9407c417c1969",
+    "eval/benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata/relations.jsonl": "85df337ccf05fa1cee9a00928bf8b5664f2cae9155d815ac692dd23fa233c5d5",
+    "eval/benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata/schema.json": "a64ec6cba084d27c342b13a02ad33a2418318b0748af08fcf08c2d6bb2dafe4d",
     "docs/archive/2026-12-03/pace-service-facet-replay-current-v4.json": "0565ac215647fbe88452bae4af6dce30a608fe0eff538e0759ec2aa57343448a",
     "tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store/evidence.sqlite3": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736"
   },
@@ -227,12 +227,12 @@
         "set_P_equals_direct_first": 0
       },
       "inputs_sha256": {
-        "benchmark/data/light_rag_pace_b0_20260914/rag_storage/light_rag_pace_b0_20260914/kv_store_text_chunks.json": "39e476b28d93237337f7a3290360835b03affee5ef1dbd84959613bd4abe4092",
-        "benchmark/data/light_rag_pace_b0_20260914/rag_storage/light_rag_pace_b0_20260914/vdb_chunks.json": "25f43c669deb238a04945b86695138b24d5747758e03fc63946280343dc63ed9",
-        "benchmark/results/pace_research/facet_embeddings/20261128-v33-planned-facets-r2.json": "0fd8bcc53cc921f8f275c2ce07b072dff7060bb161c54e0da92da2dbab1dc09a",
-        "benchmark/results/pace_research/holdout/pre_cases.jsonl": "68db5f7d42fc420777b1a0c424782e34f610741dd0cdfcee995039c9d795fabe",
-        "benchmark/results/pace_research/holdout/pre_facet_embeddings.json": "a615b09df9e42207176ac8a39dc26e1e839898c92fee13f13b1ff5b464d0885d",
-        "benchmark/results/pace_research/paired_framework/20261127-v32-obligation-rrf8-preflight-r2/cases.jsonl": "d03e0535fa3fa35cefc7cdcc23e5589d31eacebf4e211786bc78c1d732109702"
+        "eval/benchmark/data/light_rag_pace_b0_20260914/rag_storage/light_rag_pace_b0_20260914/kv_store_text_chunks.json": "39e476b28d93237337f7a3290360835b03affee5ef1dbd84959613bd4abe4092",
+        "eval/benchmark/data/light_rag_pace_b0_20260914/rag_storage/light_rag_pace_b0_20260914/vdb_chunks.json": "25f43c669deb238a04945b86695138b24d5747758e03fc63946280343dc63ed9",
+        "eval/benchmark/results/pace_research/facet_embeddings/20261128-v33-planned-facets-r2.json": "0fd8bcc53cc921f8f275c2ce07b072dff7060bb161c54e0da92da2dbab1dc09a",
+        "eval/benchmark/results/pace_research/holdout/pre_cases.jsonl": "68db5f7d42fc420777b1a0c424782e34f610741dd0cdfcee995039c9d795fabe",
+        "eval/benchmark/results/pace_research/holdout/pre_facet_embeddings.json": "a615b09df9e42207176ac8a39dc26e1e839898c92fee13f13b1ff5b464d0885d",
+        "eval/benchmark/results/pace_research/paired_framework/20261127-v32-obligation-rrf8-preflight-r2/cases.jsonl": "d03e0535fa3fa35cefc7cdcc23e5589d31eacebf4e211786bc78c1d732109702"
       },
       "scope": "current_planned_facets_archived_metadata_empty_structured_input"
     }

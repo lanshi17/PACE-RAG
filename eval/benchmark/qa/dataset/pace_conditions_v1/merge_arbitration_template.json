@@ -1,0 +1,413 @@
+{
+  "schema_version": "r2-merge-arbitration-v2",
+  "material_version": {
+    "files": {
+      "dev_families.json": {
+        "sha256": "cc1433935c4d7160b1ad28ea6f0d8df87baa52646ccf7011c392e95a6e6b6413",
+        "bytes": 24046
+      },
+      "evidence_candidates.json": {
+        "sha256": "6e3b7d9e39c85cfc9048ae7b538dcf9a2524fbf6423f1ad0d059cd87312c466a",
+        "bytes": 18842
+      },
+      "template_overlap_audit_v3.json": {
+        "sha256": "1913b5ae1c6ff57c0cd9596d01c88b658ccdf7acb5c731a1748d5d37dee97e3d",
+        "bytes": 12165
+      },
+      "legacy_exposure_inventory.json": {
+        "sha256": "499444c6e8dc1798dee148b10952d3d95c461dd5fed2829e751f87320849160c",
+        "bytes": 3560
+      }
+    },
+    "git_baseline": "27c233a"
+  },
+  "reviewer_references": {
+    "A": "review_package_A.json",
+    "B": "review_package_B.json"
+  },
+  "arbitration_requirements": {
+    "仲裁时间": "ISO 时间戳",
+    "仲裁依据": "引用双方原始意见",
+    "仲裁人": "第三名审核者标识"
+  },
+  "rows": [
+    {
+      "draft_question_id": "R2-DEV-GA-01-01",
+      "family_id": "R2-DEV-GA-01",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-GA-01-01",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-GA-01-01",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-GA-01-02",
+      "family_id": "R2-DEV-GA-01",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-GA-01-02",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-GA-01-02",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-GA-01-03",
+      "family_id": "R2-DEV-GA-01",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-GA-01-03",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-GA-01-03",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-GA-02-01",
+      "family_id": "R2-DEV-GA-02",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-GA-02-01",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-GA-02-01",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-GA-02-02",
+      "family_id": "R2-DEV-GA-02",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-GA-02-02",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-GA-02-02",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-GA-02-03",
+      "family_id": "R2-DEV-GA-02",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-GA-02-03",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-GA-02-03",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-01-01",
+      "family_id": "R2-DEV-PM-01",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-PM-01-01",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-PM-01-01",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-01-02",
+      "family_id": "R2-DEV-PM-01",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-PM-01-02",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-PM-01-02",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-01-03",
+      "family_id": "R2-DEV-PM-01",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-PM-01-03",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-PM-01-03",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-02-01",
+      "family_id": "R2-DEV-PM-02",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-PM-02-01",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-PM-02-01",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-02-02",
+      "family_id": "R2-DEV-PM-02",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-PM-02-02",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-PM-02-02",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-PM-02-03",
+      "family_id": "R2-DEV-PM-02",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-PM-02-03",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-PM-02-03",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-01-01",
+      "family_id": "R2-DEV-UN-01",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-UN-01-01",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-UN-01-01",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-01-02",
+      "family_id": "R2-DEV-UN-01",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-UN-01-02",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-UN-01-02",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-01-03",
+      "family_id": "R2-DEV-UN-01",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-UN-01-03",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-UN-01-03",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-02-01",
+      "family_id": "R2-DEV-UN-02",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-UN-02-01",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-UN-02-01",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-02-02",
+      "family_id": "R2-DEV-UN-02",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-UN-02-02",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-UN-02-02",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-UN-02-03",
+      "family_id": "R2-DEV-UN-02",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-UN-02-03",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-UN-02-03",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-VC-01-01",
+      "family_id": "R2-DEV-VC-01",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-VC-01-01",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-VC-01-01",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-VC-01-02",
+      "family_id": "R2-DEV-VC-01",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-VC-01-02",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-VC-01-02",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-VC-01-03",
+      "family_id": "R2-DEV-VC-01",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-VC-01-03",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-VC-01-03",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-CE-01-01",
+      "family_id": "R2-DEV-CE-01",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-CE-01-01",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-CE-01-01",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-CE-01-02",
+      "family_id": "R2-DEV-CE-01",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-CE-01-02",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-CE-01-02",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-CE-01-03",
+      "family_id": "R2-DEV-CE-01",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-CE-01-03",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-CE-01-03",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-CE-02-01",
+      "family_id": "R2-DEV-CE-02",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-CE-02-01",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-CE-02-01",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-CE-02-02",
+      "family_id": "R2-DEV-CE-02",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-CE-02-02",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-CE-02-02",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    },
+    {
+      "draft_question_id": "R2-DEV-CE-02-03",
+      "family_id": "R2-DEV-CE-02",
+      "reviewer_A_ref": "review_package_A.json#R2-DEV-CE-02-03",
+      "reviewer_B_ref": "review_package_B.json#R2-DEV-CE-02-03",
+      "agreements": {},
+      "disagreements": [],
+      "arbitration": {
+        "decision": "",
+        "basis": "",
+        "arbitrator": "",
+        "时间": ""
+      }
+    }
+  ]
+}

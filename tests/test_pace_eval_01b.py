@@ -37,7 +37,7 @@ from benchmark.pace_research.qa_unit import (
     usage_is_valid,
 )
 
-STORE = "benchmark/data/evidence_store"
+STORE = "eval/benchmark/data/evidence_store"
 
 
 @pytest.fixture(scope="module")

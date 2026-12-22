@@ -72,11 +72,11 @@ def test_archive_keeps_frozen_v7_distinct_and_all_links_resolve():
     }
     assert archived.isdisjoint({active["protocol"], active["machine_protocol"]})
     for script in (
-        "benchmark/pace_research/design_review/verify_v3.py",
-        "benchmark/pace_research/design_followup/verify_v4.py",
-        "benchmark/pace_research/design_validation/verify_v5.py",
-        "benchmark/pace_research/design_v6/verify.py",
-        "benchmark/pace_research/design_v7/verify.py",
+        "eval/benchmark/pace_research/design_review/verify_v3.py",
+        "eval/benchmark/pace_research/design_followup/verify_v4.py",
+        "eval/benchmark/pace_research/design_validation/verify_v5.py",
+        "eval/benchmark/pace_research/design_v6/verify.py",
+        "eval/benchmark/pace_research/design_v7/verify.py",
     ):
         assert (REPO / script).is_file(), f"missing verifier: {script}"
     assert re.fullmatch(r"[0-9a-f]{40}", manifest["design_freeze_commit"])

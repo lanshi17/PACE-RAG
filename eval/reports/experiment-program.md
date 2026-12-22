@@ -1,6 +1,6 @@
 # Experiment program report: pace-rag-experiment-program-v1
 
-- Generated: 2026-12-22T15:36:28.791829+00:00
+- Generated: 2026-12-22T16:09:05.855658+00:00
 - Dataset: `prenatal-qa-unified62-seed42` (development_reuse)
 - Confirmatory claim allowed: **False**
 - Confirmatory status: **blocked_development_reuse_only**
@@ -12,10 +12,10 @@ Kind: `comparison`; scope: `development_reuse_exploratory_only`; inference polic
 
 | Experiment | Run | Arm | k | max/source | gold_source_recall |
 | --- | --- | --- | ---: | ---: | ---: |
-| A00 | `exp-a00-k16-m2-l0.7-764ca6fcf4` | A00 | 16 | 2 | 0.6371 |
-| A10 | `exp-a10-k16-m2-l0.7-2fdb0d461f` | A10 | 16 | 2 | 0.6371 |
-| A01 | `exp-a01-k16-m2-l0.7-e7f8380d65` | A01 | 16 | 2 | 0.6532 |
-| A11 | `exp-a11-k16-m2-l0.7-b093f48f1d` | A11 | 16 | 2 | 0.6532 |
+| A00 | `exp-a00-k16-m2-l0.7-b0a76ba2b4` | A00 | 16 | 2 | 0.6371 |
+| A10 | `exp-a10-k16-m2-l0.7-6e587c5b69` | A10 | 16 | 2 | 0.6371 |
+| A01 | `exp-a01-k16-m2-l0.7-f309d7eba6` | A01 | 16 | 2 | 0.6532 |
+| A11 | `exp-a11-k16-m2-l0.7-241f5eca19` | A11 | 16 | 2 | 0.6532 |
 
 | Contrast | Metric | n | Mean diff | 95% CI | p raw | p Holm |
 | --- | --- | ---: | ---: | --- | ---: | ---: |
@@ -56,10 +56,10 @@ Kind: `exploratory`; scope: `development_reuse_exploratory_only`; inference poli
 
 | Experiment | Run | Arm | k | max/source | gold_source_recall |
 | --- | --- | --- | ---: | ---: | ---: |
-| A00_k8 | `exp-a00-k8-m2-l0.7-6137c963db` | A00 | 8 | 2 | 0.6371 |
-| A11_k8 | `exp-a11-k8-m2-l0.7-c981e42d0d` | A11 | 8 | 2 | 0.6532 |
-| A00_src1 | `exp-a00-k16-m1-l0.7-aedc2b127a` | A00 | 16 | 1 | 0.6371 |
-| A11_src1 | `exp-a11-k16-m1-l0.7-dda59e518a` | A11 | 16 | 1 | 0.7823 |
+| A00_k8 | `exp-a00-k8-m2-l0.7-275a649b30` | A00 | 8 | 2 | 0.6371 |
+| A11_k8 | `exp-a11-k8-m2-l0.7-bab0fea569` | A11 | 8 | 2 | 0.6532 |
+| A00_src1 | `exp-a00-k16-m1-l0.7-d2f2bca3c9` | A00 | 16 | 1 | 0.6371 |
+| A11_src1 | `exp-a11-k16-m1-l0.7-212aef0beb` | A11 | 16 | 1 | 0.7823 |
 
 | Contrast | Metric | n | Mean diff | 95% CI | p raw | p Holm |
 | --- | --- | ---: | ---: | --- | ---: | ---: |
@@ -89,8 +89,8 @@ Kind: `comparison`; scope: `development_reuse_exploratory_only`; inference polic
 
 | Experiment | Run | Arm | k | max/source | gold_source_recall |
 | --- | --- | --- | ---: | ---: | ---: |
-| A11 | `exp-a11-k16-m2-l0.7-b093f48f1d` | A11 | 16 | 2 | 0.6532 |
-| S_mmr | `exp-s_mmr-k16-m2-l0.7-dfd6cf2308` | S_mmr | 16 | 2 | 0.6210 |
+| A11 | `exp-a11-k16-m2-l0.7-241f5eca19` | A11 | 16 | 2 | 0.6532 |
+| S_mmr | `exp-s_mmr-k16-m2-l0.7-38388b32ed` | S_mmr | 16 | 2 | 0.6210 |
 
 | Contrast | Metric | n | Mean diff | 95% CI | p raw | p Holm |
 | --- | --- | ---: | ---: | --- | ---: | ---: |

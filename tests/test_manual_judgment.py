@@ -156,14 +156,14 @@ def test_empty_file_and_bad_tail(tmp_path):
 
 
 def test_protected_results_tree_including_empty_historical(tmp_path):
-    hist = Path("benchmark/results/pace_research/diagnostics/pace-expert-sidecar01r2-review-20261104-v1/tests.strace")
+    hist = Path("eval/benchmark/results/pace_research/diagnostics/pace-expert-sidecar01r2-review-20261104-v1/tests.strace")
     assert hist.is_file() and hist.stat().st_size == 0
     before = hist.read_bytes()
     with pytest.raises(ValueError):
         mj._safe_output(hist)
     assert hist.read_bytes() == before
-    # 整个 benchmark/results 历史树（包括尚不存在的路径）一律拒绝
-    fake = Path("benchmark/results/__manual_forbidden__.jsonl")
+    # 整个 eval/benchmark/results 历史树（包括尚不存在的路径）一律拒绝
+    fake = Path("eval/benchmark/results/__manual_forbidden__.jsonl")
     with pytest.raises(ValueError):
         mj._safe_output(fake)
     assert not fake.exists()
@@ -171,16 +171,16 @@ def test_protected_results_tree_including_empty_historical(tmp_path):
 
 def test_protected_entire_benchmark_data_root():
     # 根下任意尚不存在的新文件路径也必须拒绝
-    new = Path("benchmark/data/__manual_forbidden__.jsonl")
+    new = Path("eval/benchmark/data/__manual_forbidden__.jsonl")
     with pytest.raises(ValueError):
         mj._safe_output(new)
     assert not new.exists()
     # 既有只读材料不写、不变
-    existing = Path("benchmark/data/evidence_store/evidence.sqlite3")
+    existing = Path("eval/benchmark/data/evidence_store/evidence.sqlite3")
     before = existing.read_bytes()
     with pytest.raises(ValueError):
         mj._safe_output(existing)
     assert existing.read_bytes() == before
     # data 根本身是目录，仍拒绝
     with pytest.raises(ValueError):
-        mj._safe_output(Path("benchmark/data"))
+        mj._safe_output(Path("eval/benchmark/data"))

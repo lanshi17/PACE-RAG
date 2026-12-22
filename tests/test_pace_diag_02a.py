@@ -11,8 +11,8 @@ import pytest
 from benchmark.pace_research.pace_paired_analysis import analyse
 from benchmark.pace_research.qa_unit import JudgeResult
 
-E3 = Path("benchmark/results/pace_research/eval/pace-eval03-20261030-v1/units.json")
-E4 = Path("benchmark/results/pace_research/eval/pace-eval04-20261030-v1/units.json")
+E3 = Path("eval/benchmark/results/pace_research/eval/pace-eval03-20261030-v1/units.json")
+E4 = Path("eval/benchmark/results/pace_research/eval/pace-eval04-20261030-v1/units.json")
 P3 = Path("docs/archive/2026-10-30/pace-eval03-analysis-protocol.json")
 P4 = Path("docs/archive/2026-10-30/pace-eval04-analysis-protocol.json")
 
@@ -140,7 +140,7 @@ def test_synthetic_500_does_not_enter_http_status(monkeypatch) -> None:
 
 
 def test_local_error_evidence_reaches_ledger() -> None:
-    matrix = Path("benchmark/results/pace_research/diagnostics/pace-diag02a-20261031-v1/local-matrix.json")
+    matrix = Path("eval/benchmark/results/pace_research/diagnostics/pace-diag02a-20261031-v1/local-matrix.json")
     if not matrix.exists():
         pytest.skip("local matrix not built yet")
     payload = json.loads(matrix.read_text(encoding="utf-8"))
@@ -160,14 +160,14 @@ def test_local_error_evidence_reaches_ledger() -> None:
 def test_old_49_acceptance_rejected_before_dir(tmp_path) -> None:
     from benchmark.pace_research.run_gate import GateError, verify_run_gate
 
-    record = Path("benchmark/results/pace_research/metering/acceptance-pace-eval04-20261030-v1.json")
+    record = Path("eval/benchmark/results/pace_research/metering/acceptance-pace-eval04-20261030-v1.json")
     spec = json.loads(Path("docs/archive/2026-10-30/pace-eval04-20261030-v1-spec.json").read_text())
     out = tmp_path / "must-not-exist"
     with pytest.raises(GateError):
         verify_run_gate(
             acceptance_path=record,
             spec=spec,
-            pool_cache=Path("benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json"),
+            pool_cache=Path("eval/benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json"),
             expected_spec=spec,
         )
     assert not out.exists()
@@ -177,9 +177,9 @@ def test_helper_drift_rejected(tmp_path) -> None:
     from benchmark.pace_research.run_gate import GateError, verify_run_gate
 
     record = json.loads(
-        Path("benchmark/results/pace_research/metering/acceptance-pace-eval04-20261030-v1.json").read_text()
+        Path("eval/benchmark/results/pace_research/metering/acceptance-pace-eval04-20261030-v1.json").read_text()
     )
-    record["code_sha256"]["benchmark/pace_research/transport.py"] = "0" * 64
+    record["code_sha256"]["eval/benchmark/pace_research/transport.py"] = "0" * 64
     path = tmp_path / "drift.json"
     path.write_text(json.dumps(record), encoding="utf-8")
     spec = json.loads(Path("docs/archive/2026-10-30/pace-eval04-20261030-v1-spec.json").read_text())
@@ -187,6 +187,6 @@ def test_helper_drift_rejected(tmp_path) -> None:
         verify_run_gate(
             acceptance_path=path,
             spec=spec,
-            pool_cache=Path("benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json"),
+            pool_cache=Path("eval/benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json"),
             expected_spec=spec,
         )

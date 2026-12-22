@@ -664,7 +664,7 @@ def _acceptance_for(tmp_path, argv, batch_id=None, tamper=False, local_mutate=No
         local_acceptance=_local_acceptance(tmp_path, code, mutate=local_mutate),
     )
     if tamper:
-        record["code_sha256"]["benchmark/pace_research/run_three_arm_smoke.py"] = "0" * 64
+        record["code_sha256"]["eval/benchmark/pace_research/run_three_arm_smoke.py"] = "0" * 64
     path = Path(ns.expect_acceptance)
     acceptance.write_record(path, record)
     return path

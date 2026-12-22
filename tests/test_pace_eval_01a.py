@@ -31,7 +31,7 @@ from prenatal_rag.postcheck.version_safety import (
     safety_quality_score,
 )
 
-STORE = "benchmark/data/evidence_store"
+STORE = "eval/benchmark/data/evidence_store"
 
 
 @pytest.fixture(scope="module")
@@ -366,7 +366,7 @@ def test_three_arms_share_renderer_for_same_selection() -> None:
 
 
 def test_request_plan_formula(tmp_path) -> None:
-    snapshot = Path("benchmark/results/pace_research/r0/snapshot")
+    snapshot = Path("eval/benchmark/results/pace_research/r0/snapshot")
     result = pace_eval.run_offline(out_dir=tmp_path / "offline", snapshot=snapshot, limit=5)
     plan = result["request_plan"]
     assert plan["planned_requests"] == plan["n_questions"] * 3 * 2 + 3 * plan["n_l4"]

@@ -13,9 +13,9 @@ from benchmark.pace_research.page_continuation_transform import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-CASE_PATH = ROOT / 'benchmark/results/pace_research/paired_framework/20261122-v17-topic-preflight/cases.jsonl'
-DB_PATH = ROOT / 'benchmark/data/evidence_store/evidence.sqlite3'
-PDF_PATH = ROOT / 'benchmark/data/raw/ISUOG-Practice-Guidelines-routine-mid-trimester-fetal-ultrasound.pdf'
+CASE_PATH = ROOT / 'eval/benchmark/results/pace_research/paired_framework/20261122-v17-topic-preflight/cases.jsonl'
+DB_PATH = ROOT / 'eval/benchmark/data/evidence_store/evidence.sqlite3'
+PDF_PATH = ROOT / 'eval/benchmark/data/raw/ISUOG-Practice-Guidelines-routine-mid-trimester-fetal-ultrasound.pdf'
 
 
 def _cases():

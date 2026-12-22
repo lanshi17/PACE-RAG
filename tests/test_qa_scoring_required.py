@@ -13,7 +13,7 @@ def _question() -> Any:
     from benchmark.qa import load_questions
     from pathlib import Path
 
-    qs = load_questions(Path("benchmark/qa/dataset/sample_questions.json"))
+    qs = load_questions(Path("eval/benchmark/qa/dataset/sample_questions.json"))
     return qs[0]
 
 

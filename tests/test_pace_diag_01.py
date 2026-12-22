@@ -12,7 +12,7 @@ from benchmark.pace_research.pace_paired_analysis import analyse, holm
 from prenatal_rag.evidence.metadata import MetadataError, load_metadata
 from prenatal_rag.evidence_store import EvidenceStore
 
-V3 = Path("benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata")
+V3 = Path("eval/benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata")
 
 
 def _unit(qid: str, arm: str, score: float | None, status: str = "completed"):
@@ -93,7 +93,7 @@ def test_negative_safety_zero_is_quality_not_failure() -> None:
 
 
 def test_verified_target_missing_new_side_hash_required(tmp_path) -> None:
-    store = EvidenceStore("benchmark/data/evidence_store", read_only=True)
+    store = EvidenceStore("eval/benchmark/data/evidence_store", read_only=True)
     try:
         for name in ("schema.json", "anchor-metadata.jsonl", "relations.jsonl", "comparison-config.json"):
             (tmp_path / name).write_bytes((V3 / name).read_bytes())
@@ -113,7 +113,7 @@ def test_verified_target_missing_new_side_hash_required(tmp_path) -> None:
 
 
 def test_legal_v3_still_loads() -> None:
-    store = EvidenceStore("benchmark/data/evidence_store", read_only=True)
+    store = EvidenceStore("eval/benchmark/data/evidence_store", read_only=True)
     try:
         index = load_metadata(V3, store=store)
         assert index.version.endswith("v3")

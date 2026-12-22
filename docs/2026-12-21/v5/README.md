@@ -35,7 +35,7 @@ v5 目前没有通过实验设计复审。H2 未支持，确认性 N 未定，�
 ```sh
 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 \
 PYTHONDONTWRITEBYTECODE=1 LITELLM_LOCAL_MODEL_COST_MAP=True \
-TIKTOKEN_CACHE_DIR="$PWD/benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/runtime/tiktoken-cache" \
+TIKTOKEN_CACHE_DIR="$PWD/eval/benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/runtime/tiktoken-cache" \
 .venv/bin/python -m benchmark.pace_research.design_validation.verify_v5 --full
 ```
 

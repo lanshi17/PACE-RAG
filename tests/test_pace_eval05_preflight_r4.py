@@ -8,10 +8,10 @@ ROOT = Path(__file__).resolve().parents[1]
 R3 = ROOT / 'docs/archive/2026-11-02/pace-eval05-preflight-r3-inputs.json'
 R4 = ROOT / 'docs/archive/2026-11-07/pace-eval05-preflight-r4-inputs.json'
 DRIFT = {
-    'benchmark/pace_research/pace_eval.py',
-    'benchmark/pace_research/run_gate.py',
-    'prenatal_rag/evidence/metadata.py',
-    'prenatal_rag/evidence_store/store.py',
+    'eval/benchmark/pace_research/pace_eval.py',
+    'eval/benchmark/pace_research/run_gate.py',
+    'src/prenatal_rag/evidence/metadata.py',
+    'src/prenatal_rag/evidence_store/store.py',
 }
 
 def test_r4_rebind_preserves_r3_and_current_hashes():

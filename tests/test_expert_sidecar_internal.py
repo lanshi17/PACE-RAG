@@ -8,7 +8,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from benchmark.pace_research import expert_sidecar as es
 from benchmark.pace_research import internal_expert_review as ier
 
-PACKET = Path("benchmark/results/pace_research/diagnostics/pace-review-packet01r4-20261104-v1").resolve()
+PACKET = Path("eval/benchmark/results/pace_research/diagnostics/pace-review-packet01r4-20261104-v1").resolve()
 REVIEWER = "yangzs"
 
 

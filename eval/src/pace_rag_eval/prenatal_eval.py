@@ -22,8 +22,10 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+EVAL_ROOT = REPO_ROOT / "eval"
+for _path in (REPO_ROOT, EVAL_ROOT):
+    if str(_path) not in sys.path:
+        sys.path.insert(0, str(_path))
 
 from evalkit.core import Sample, dataset, evaluator, metric, target
 

@@ -6,7 +6,7 @@ dist/
 wheels/
 *.egg-info
 .venv/
-benchmark/baseline/libs/
+eval/benchmark/baseline/libs/
 *.log
 
 # Local credentials (keep example configuration)
@@ -17,14 +17,14 @@ benchmark/baseline/libs/
 *.key
 
 # Runtime data: only lightweight configuration and prompts are versioned
-/benchmark/data/*
-!/benchmark/data/microsoft_graphrag/
-/benchmark/data/microsoft_graphrag/*
-!/benchmark/data/microsoft_graphrag/settings.yaml
-!/benchmark/data/microsoft_graphrag/prompts/
+/eval/benchmark/data/*
+!/eval/benchmark/data/microsoft_graphrag/
+/eval/benchmark/data/microsoft_graphrag/*
+!/eval/benchmark/data/microsoft_graphrag/settings.yaml
+!/eval/benchmark/data/microsoft_graphrag/prompts/
 
 # Generated evaluation output; keep report source code and Markdown summaries
-/benchmark/results/
+/eval/benchmark/results/
 
 # session / gauntlet temp dirs and coverage artifacts
 .session_tmp/
@@ -38,14 +38,14 @@ coverage.json
 # External corpus input, referenced by path and SHA256 but never versioned
 /20250725163640.pdf
 # medical benchmark caches and large artifacts (regenerable)
-benchmark/medical/results/_cache/
-benchmark/data/medical/
+eval/benchmark/medical/results/_cache/
+eval/benchmark/data/medical/
 
 # Raw per-item generation dumps: regenerable, and e1/e7 alone exceed GitHub's
 # 100 MB per-file cap. The *_summary.json files carry the scored numbers.
-benchmark/medical/results/**/*_raw*.jsonl
-benchmark/medical/results/**/generation/items.jsonl
-benchmark/medical/results/**/.generation.lock
+eval/benchmark/medical/results/**/*_raw*.jsonl
+eval/benchmark/medical/results/**/generation/items.jsonl
+eval/benchmark/medical/results/**/.generation.lock
 
 # Local agent session state
 .dsh-pi/

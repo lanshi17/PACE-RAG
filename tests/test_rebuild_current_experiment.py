@@ -287,7 +287,7 @@ def test_validation_run_records_success_and_output_hashes(tmp_path: Path, monkey
     result = run_validation_commands(
         root=ROOT,
         output_path=output,
-        commands=("uv run python -m compileall -q benchmark/pace_research/current_experiment_audit.py",),
+        commands=("uv run python -m compileall -q eval/benchmark/pace_research/current_experiment_audit.py",),
     )
     payload = json.loads(output.read_text(encoding="utf-8"))
     assert result["status"] == "passed_local_offline"

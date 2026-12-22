@@ -13,7 +13,7 @@
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 export PYTHONDONTWRITEBYTECODE=1 LITELLM_LOCAL_MODEL_COST_MAP=True
-export TIKTOKEN_CACHE_DIR="$PWD/benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/runtime/tiktoken-cache"
+export TIKTOKEN_CACHE_DIR="$PWD/eval/benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1/runtime/tiktoken-cache"
 .venv/bin/python -m benchmark.pace_research.design_v6.verify
 .venv/bin/python -m pytest -o addopts= -q tests/test_pace_design_*.py \
   tests/test_pace_custody_validation.py tests/test_pace_prospective_schedule.py \
@@ -38,12 +38,12 @@ export TIKTOKEN_CACHE_DIR="$PWD/benchmark/results/pace_research/diagnostics/pace
 
 ## 如何接到现场记录
 
-1. [建议回接](../../../benchmark/pace_research/design_v6/arbitration.py)的 `worksheet` 同时返回可发布的计数和受控原文引用。只可发布前者。若保管人要制作工作单，`prepare` 只允许在受控目录同级新建私有参考件和全空表。不能预填决定、将私有对象写到日志或仓库。本轮只核对封存材料。
-2. [建框](../../../benchmark/pace_research/design_v6/frame.py)在原候选记录外要求 `decision_keys`，拒绝桥接项也须保留。额外暴露使用带命名空间的键，例如 `decision:`、`template:`、`scenario:`。已知文本键由代码补入。缺源层的 `sources` 和 `version_chains` 可登记已核实的范围清单和快照编号，真冲突层必须列两份实际来源。程序不能辨认自然语言同义或判断真冲突。
-3. [抽样](../../../benchmark/pace_research/design_v6/draw.py)先用 `capacity` 给出的框摘要重放 `freeze_representatives`。代表、排程、最终抽样分别使用独立产生并预先承诺的私有随机种子。每个代表保留原始候选行摘要，三个题号下分别存必需义务、禁项和完整定义。事前独立保管 `commitment`。运行 `draw` 只获取原日程对应行，另存第一次抽取的名单与摘要。种子不同只能验证未直接复用，不能证明随机性或首次抽签。
-4. [交接](../../../benchmark/pace_research/design_v6/handoff.py)使用已锁的受限排程、名册、逐题池和资格、运行版本与另行封存的实跑日志。分别重算摘要并与事先保管件核对。选择摘要须包含有序材料、归属、完整标签和核验输入。摘要不含臂名，以便判相同输入。仅有自报散列不能证明对应真实请求。日志异常时另存原记录，不通过改写运行表消除偏离。
-5. [评分连接](../../../benchmark/pace_research/design_validation/judgments.py)核对所有盲评及交付摘要。[原始统计](../../../benchmark/pace_research/design_review/analysis.py)、[技术压力](../../../benchmark/pace_research/design_review/stress.py)、[资格分解](../../../benchmark/pace_research/design_followup/pilot.py)、[逐来源删除](../../../benchmark/pace_research/design_validation/dependence.py)分别生成完整表。v6 的 `decompose` 核对两套分解能否还原实际与最不利误用总差。`evaluate` 给出数值交集、保守区间和结论上限，不能替代完整表。旧版自动重建排程的交接函数不适用于新日程。
-6. [规划](../../../benchmark/pace_research/design_v6/planning.py)先用 `grid` 确定候选格与世界数，再给[有限框模拟](../../../benchmark/pace_research/design_v6/simulation.py)传入各层联合分布产生的完整世界。保留全部参数、种子、格名、完整性偏离、区间宽度和联合次数。给每格结果加上 `alternative` 字段交 `propose`。它只核计数与选择规则，不替人判断备择是否有依据。
+1. [建议回接](../../../eval/benchmark/pace_research/design_v6/arbitration.py)的 `worksheet` 同时返回可发布的计数和受控原文引用。只可发布前者。若保管人要制作工作单，`prepare` 只允许在受控目录同级新建私有参考件和全空表。不能预填决定、将私有对象写到日志或仓库。本轮只核对封存材料。
+2. [建框](../../../eval/benchmark/pace_research/design_v6/frame.py)在原候选记录外要求 `decision_keys`，拒绝桥接项也须保留。额外暴露使用带命名空间的键，例如 `decision:`、`template:`、`scenario:`。已知文本键由代码补入。缺源层的 `sources` 和 `version_chains` 可登记已核实的范围清单和快照编号，真冲突层必须列两份实际来源。程序不能辨认自然语言同义或判断真冲突。
+3. [抽样](../../../eval/benchmark/pace_research/design_v6/draw.py)先用 `capacity` 给出的框摘要重放 `freeze_representatives`。代表、排程、最终抽样分别使用独立产生并预先承诺的私有随机种子。每个代表保留原始候选行摘要，三个题号下分别存必需义务、禁项和完整定义。事前独立保管 `commitment`。运行 `draw` 只获取原日程对应行，另存第一次抽取的名单与摘要。种子不同只能验证未直接复用，不能证明随机性或首次抽签。
+4. [交接](../../../eval/benchmark/pace_research/design_v6/handoff.py)使用已锁的受限排程、名册、逐题池和资格、运行版本与另行封存的实跑日志。分别重算摘要并与事先保管件核对。选择摘要须包含有序材料、归属、完整标签和核验输入。摘要不含臂名，以便判相同输入。仅有自报散列不能证明对应真实请求。日志异常时另存原记录，不通过改写运行表消除偏离。
+5. [评分连接](../../../eval/benchmark/pace_research/design_validation/judgments.py)核对所有盲评及交付摘要。[原始统计](../../../eval/benchmark/pace_research/design_review/analysis.py)、[技术压力](../../../eval/benchmark/pace_research/design_review/stress.py)、[资格分解](../../../eval/benchmark/pace_research/design_followup/pilot.py)、[逐来源删除](../../../eval/benchmark/pace_research/design_validation/dependence.py)分别生成完整表。v6 的 `decompose` 核对两套分解能否还原实际与最不利误用总差。`evaluate` 给出数值交集、保守区间和结论上限，不能替代完整表。旧版自动重建排程的交接函数不适用于新日程。
+6. [规划](../../../eval/benchmark/pace_research/design_v6/planning.py)先用 `grid` 确定候选格与世界数，再给[有限框模拟](../../../eval/benchmark/pace_research/design_v6/simulation.py)传入各层联合分布产生的完整世界。保留全部参数、种子、格名、完整性偏离、区间宽度和联合次数。给每格结果加上 `alternative` 字段交 `propose`。它只核计数与选择规则，不替人判断备择是否有依据。
 
 ## 单列的历史回放
 

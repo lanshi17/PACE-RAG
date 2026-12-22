@@ -206,7 +206,7 @@ def test_prepare_run_resolves_repo_relative_material_paths(tmp_path, monkeypatch
     monkeypatch.setenv("RAG_MODEL_PROVIDER", "openai")
     output = paired_run.prepare_run(
         run_dir=tmp_path / "relative-path-preflight",
-        dataset_path="benchmark/qa/dataset/unified_62_seed42.json",
+        dataset_path="eval/benchmark/qa/dataset/unified_62_seed42.json",
         comparison_path="tmp/pace-reme-plus-pipeline-comparison-20261117-v47.json",
         reme_results_path="tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/reme-results.json",
         anchor_manifest_path="tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/anchors.json",
@@ -239,7 +239,7 @@ def test_prepare_run_rejects_unsafe_caps_for_new_reme_plus_candidates(tmp_path, 
     with pytest.raises(ValueError, match="preflight rejected unsafe output caps"):
         paired_run.prepare_run(
             run_dir=run_dir,
-            dataset_path="benchmark/qa/dataset/unified_62_seed42.json",
+            dataset_path="eval/benchmark/qa/dataset/unified_62_seed42.json",
             comparison_path="tmp/pace-reme-plus-pipeline-comparison-20261117-v47.json",
             reme_results_path="tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/reme-results.json",
             anchor_manifest_path="tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/anchors.json",

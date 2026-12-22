@@ -8,7 +8,7 @@ import pytest
 
 from benchmark.pace_research import expert_sidecar as es
 
-PACKET = Path("benchmark/results/pace_research/diagnostics/pace-review-packet01r4-20261104-v1").resolve()
+PACKET = Path("eval/benchmark/results/pace_research/diagnostics/pace-review-packet01r4-20261104-v1").resolve()
 
 
 def _canon(x): return json.dumps(x, ensure_ascii=False, sort_keys=True, separators=(",", ":"))

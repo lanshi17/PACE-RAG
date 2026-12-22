@@ -186,7 +186,7 @@ def load_metadata(directory: Path, *, store: Any | None = None) -> MetadataIndex
     if store is None:
         from prenatal_rag.evidence_store import EvidenceStore
 
-        owned_store = EvidenceStore(Path("benchmark/data/evidence_store"), read_only=True)
+        owned_store = EvidenceStore(Path("eval/benchmark/data/evidence_store"), read_only=True)
         store = owned_store
     try:
         return _load_metadata_body(directory, store)

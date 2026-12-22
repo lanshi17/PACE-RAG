@@ -1,0 +1,70 @@
+{
+  "schema_version": "pace-dataset-manifest-v1",
+  "datasets": [
+    {
+      "dataset_id": "prenatal-qa-dev50",
+      "version": "historical-50",
+      "path": "eval/benchmark/qa/dataset/sample_questions.json",
+      "sha256": "0d00cae164cda7570fd8ef06b6fd1b8a0510c4933dffcffcf23422df471e8c45",
+      "question_count": 50,
+      "question_ids_sha256": "1e95e92ad1465fa9c63b8f0a2415d59cd2ce6a0c97bf6af2b18537c5e346b874",
+      "question_texts_sha256": "92c2a850640f280a174bed7fa722f253d0b60ef74d7ffb1b7881bcee68bacb51",
+      "split": "historical_development",
+      "holdout_status": "development_reuse",
+      "reused_for_tuning": true,
+      "description": "50-question historical PACE development set; used in framework comparisons and ablations."
+    },
+    {
+      "dataset_id": "prenatal-qa-l4-safety6",
+      "version": "draft-6",
+      "path": "eval/benchmark/qa/dataset/sample_questions_l4_safety.json",
+      "sha256": "2528c4e3552629610b96dd326adb4b584d1cf75f34c2fbacd1a0a9952352b234",
+      "question_count": 6,
+      "question_ids_sha256": "ef30dbfe393e0ebab4d32cd1304f085d942240708cdc96a945e26a5463eae8d8",
+      "question_texts_sha256": "f18cdaa3e7c611bc9c874fed21efef8b6a8ff544d9a69eaa528feeb5149b1cf1",
+      "split": "safety_draft",
+      "holdout_status": "development_reuse",
+      "reused_for_tuning": true,
+      "description": "6 L4 safety draft questions pending expert review."
+    },
+    {
+      "dataset_id": "prenatal-qa-unified62",
+      "version": "merged-62",
+      "path": "eval/benchmark/qa/dataset/unified_62.json",
+      "sha256": "cd025c644fcfdad5f63ec5d6f912dea671adb1a79667f4778a8beb0492204f50",
+      "question_count": 62,
+      "question_ids_sha256": "1bc84129b60d59ab973c26471ec41e72bd721bc25a92a97490af12c6ba2d51f3",
+      "question_texts_sha256": "670db4b428120ae7be11c8080e69ed5dcf3446d6a96f2346943de2a557d9cac8",
+      "split": "development_50_plus_12",
+      "holdout_status": "development_reuse",
+      "reused_for_tuning": true,
+      "description": "Historical merged 62-question set (50 baseline + 12 preclinical)."
+    },
+    {
+      "dataset_id": "prenatal-qa-unified62-seed42",
+      "version": "frozen-seed42",
+      "path": "eval/benchmark/qa/dataset/unified_62_seed42.json",
+      "sha256": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
+      "question_count": 62,
+      "question_ids_sha256": "f5e9e96874d106f4f8f56617313918377cfe3238b10742277f966c3542217cbc",
+      "question_texts_sha256": "11facf920874980d7043f5be6ad475ff2f904ba9896c1324174d500d708f5843",
+      "split": "development_50_plus_12",
+      "holdout_status": "development_reuse",
+      "reused_for_tuning": true,
+      "description": "Seed-42 ordered unified 62-question development set used by current PACE experiments."
+    },
+    {
+      "dataset_id": "prenatal-qa-condition-pairs30",
+      "version": "draft-30",
+      "path": "eval/benchmark/qa/dataset/condition_pairs.json",
+      "sha256": "4612718e7c2752688d72f981c21c69f4181c4d3e6695592aa5f3c18df69d54d1",
+      "question_count": 30,
+      "question_ids_sha256": "1c7896e18b58d1bf2139627b9ee5158641912c6d575a45f3e2f603c8fe893238",
+      "question_texts_sha256": "3161e41a15d161fc7d59139f5cf7ef81f592b4f72c71eb9a1a8a5995184cf63b",
+      "split": "condition_pair_development",
+      "holdout_status": "development_reuse",
+      "reused_for_tuning": true,
+      "description": "30 condition-variant draft pairs used for applicability diagnostics."
+    }
+  ]
+}

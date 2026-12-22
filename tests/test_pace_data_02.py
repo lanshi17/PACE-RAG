@@ -11,12 +11,12 @@ import pytest
 from prenatal_rag.evidence.metadata import MetadataError, load_metadata
 from prenatal_rag.evidence_store import EvidenceStore
 
-DATA = Path("benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata")
+DATA = Path("eval/benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata")
 
 
 @pytest.fixture(scope="module")
 def store():
-    handle = EvidenceStore("benchmark/data/evidence_store", read_only=True)
+    handle = EvidenceStore("eval/benchmark/data/evidence_store", read_only=True)
     yield handle
     handle.close()
 
@@ -173,7 +173,7 @@ def test_offline_replay_budget_and_unknown_ratio() -> None:
 def test_gate_rejects_metadata_drift_and_override(tmp_path, store) -> None:
     from benchmark.pace_research.run_gate import GateError, build_record, verify_run_gate
 
-    report = Path("benchmark/results/pace_research/metering/pytest-report-20261029-data02.txt")
+    report = Path("eval/benchmark/results/pace_research/metering/pytest-report-20261029-data02.txt")
     if not report.exists():
         pytest.skip("需要先生成测试报告")
     import hashlib
@@ -238,7 +238,7 @@ def test_gate_rejects_metadata_drift_and_override(tmp_path, store) -> None:
     record = build_record(
         spec=spec,
         local_acceptance=local,
-        pool_cache=Path("benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json"),
+        pool_cache=Path("eval/benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json"),
         policy={"policy": "mfv-policy-20261016-v1", "impl": "mfv-impl-20261019-v1"},
     )
     path = tmp_path / "acc.json"
@@ -246,13 +246,13 @@ def test_gate_rejects_metadata_drift_and_override(tmp_path, store) -> None:
     verify_run_gate(
         acceptance_path=path,
         spec=spec,
-        pool_cache=Path("benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json"),
+        pool_cache=Path("eval/benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json"),
     )
     with pytest.raises(GateError, match="metadata_dir"):
         verify_run_gate(
             acceptance_path=path,
             spec=spec,
-            pool_cache=Path("benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json"),
+            pool_cache=Path("eval/benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json"),
             metadata_dir=tmp_path,
         )
     bad = copy.deepcopy(spec)
@@ -261,5 +261,5 @@ def test_gate_rejects_metadata_drift_and_override(tmp_path, store) -> None:
         verify_run_gate(
             acceptance_path=path,
             spec=bad,
-            pool_cache=Path("benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json"),
+            pool_cache=Path("eval/benchmark/results/pace_research/core/pace-core02-20261029-v1/pool-cache.json"),
         )

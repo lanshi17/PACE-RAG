@@ -12,7 +12,7 @@
 - service: 知识库服务契约与 search/verify/read 实现；可选 HTTP 传输适配器。
 
 本包刻意不依赖 benchmark.*、运行时适配层或模型/网络客户端：评测适配在
-benchmark/baseline/prenatal_rag_client/ 另行接入，自研运行时适配在
+eval/benchmark/baseline/prenatal_rag_client/ 另行接入，自研运行时适配在
 pace_runtime/。包本身保持可独立发布与复现。
 """
 

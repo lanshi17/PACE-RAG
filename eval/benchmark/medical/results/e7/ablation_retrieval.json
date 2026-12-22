@@ -1,0 +1,102 @@
+{
+  "medhopqa": {
+    "ours_full": {
+      "ER@5": 0.007255499468419037,
+      "ER@10": 0.01365952609848255,
+      "ER@20": 0.02620120546122244,
+      "CER@20": 0.0,
+      "n": 342
+    },
+    "ours_no_m1": {
+      "ER@5": 0.000527303744327265,
+      "ER@10": 0.0011137169551100722,
+      "ER@20": 0.0022297165441533305,
+      "CER@20": 0.0,
+      "n": 342
+    },
+    "ours_no_m2": {
+      "ER@5": 0.007255499468419037,
+      "ER@10": 0.01365952609848255,
+      "ER@20": 0.02620120546122244,
+      "CER@20": 0.0,
+      "n": 342
+    },
+    "ours_no_m3": {
+      "ER@5": 0.007255499468419037,
+      "ER@10": 0.01365952609848255,
+      "ER@20": 0.02620120546122244,
+      "CER@20": 0.0,
+      "n": 342
+    },
+    "ours_no_m4": {
+      "ER@5": 0.007255499468419037,
+      "ER@10": 0.01365952609848255,
+      "ER@20": 0.02620120546122244,
+      "CER@20": 0.0,
+      "n": 342
+    },
+    "mean_conflict_pairs_top20": 0.9093567251461988,
+    "questions_with_conflict": 160,
+    "m2_rank_identity_on_static_corpus": true,
+    "m3_changes_ranking": false,
+    "m4_changes_ranking": false,
+    "gold_empty": 0,
+    "mean_gold_chunks": 177.0233918128655,
+    "candidate_pool": 50,
+    "rrf_k": 60
+  },
+  "multihop_custom": {
+    "ours_full": {
+      "ER@5": 0.95,
+      "ER@10": 0.95,
+      "ER@20": 0.95,
+      "CER@20": 0.9,
+      "n": 10
+    },
+    "ours_no_m1": {
+      "ER@5": 0.95,
+      "ER@10": 0.95,
+      "ER@20": 1.0,
+      "CER@20": 1.0,
+      "n": 10
+    },
+    "ours_no_m2": {
+      "ER@5": 0.95,
+      "ER@10": 0.95,
+      "ER@20": 0.95,
+      "CER@20": 0.9,
+      "n": 10
+    },
+    "ours_no_m3": {
+      "ER@5": 0.95,
+      "ER@10": 0.95,
+      "ER@20": 0.95,
+      "CER@20": 0.9,
+      "n": 10
+    },
+    "ours_no_m4": {
+      "ER@5": 0.95,
+      "ER@10": 0.95,
+      "ER@20": 0.95,
+      "CER@20": 0.9,
+      "n": 10
+    },
+    "note": "Hop chunks are version 1 and not retracted, so M2 is an identity. M3/M4 do not change ranked IDs."
+  },
+  "freshness_e4_update_branch": {
+    "source": "eval/benchmark/medical/results/e4/version_preference.json",
+    "ours_full_pref_ratio": 1000.0,
+    "ours_no_m2_pref_ratio": 0.9607843137254903,
+    "ours_full_mean_v1": 0.0,
+    "ours_no_m2_mean_v1": 5.1
+  },
+  "notes": {
+    "candidate_pool": 50,
+    "rrf_k": 60,
+    "static_corpus": "single version, zero retractions; M2 rank identity expected",
+    "m3": "detect_conflicts tags partners, does not drop or reorder",
+    "m4": "citation/abstention is generation-only",
+    "generation_accuracy": "blocked: relay token quota exhausted",
+    "verification": "24-question stride: live OursPACE.retrieve top-20 matched RRF of BM25/dense top-50 plus version filter (0 mismatches, full and -M1). BM25Okapi max abs diff 0; top-50 IDs matched. Fusing channel top-20 instead of top-50 changed the cut on 12/24."
+  }
+}

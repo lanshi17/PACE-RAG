@@ -20,7 +20,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[1]
 ENTRY = "benchmark.pace_research.diag02a_r2_matrix"
 TEST_TIKTOKEN_NAME = "fb374d419588a4632f3f557e76b4b70aebbca790"
-DELIVERY = REPO / "benchmark/results/pace_research/diagnostics/pace-diag02ar2-20261031-v1"
+DELIVERY = REPO / "eval/benchmark/results/pace_research/diagnostics/pace-diag02ar2-20261031-v1"
 
 TEN_EXPECTED = {
     "normal": {"requests": 15, "completed": 6, "not_started": 0},
@@ -59,7 +59,7 @@ def _local_env() -> dict[str, str]:
     env.pop("NODE_USE_ENV_PROXY", None)
     env["TIKTOKEN_CACHE_DIR"] = str(_tiktoken_cache())
     env["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
-    env["PYTHONPATH"] = str(REPO) + os.pathsep + str(REPO / "src")
+    env["PYTHONPATH"] = str(REPO) + os.pathsep + str(REPO / "src") + os.pathsep + str(REPO / "eval")
     return env
 
 
@@ -351,15 +351,15 @@ def test_helper_drift_isolated_copy_positive_then_rejected(tmp_path) -> None:
     root.mkdir()
     for name in ("pace_research", "qa", "common", "config", "datasets", "evaluation", "experiment"):
         shutil.copytree(
-            REPO / "benchmark" / name,
-            root / "benchmark" / name,
+            REPO / "eval" / "benchmark" / name,
+            root / "eval" / "benchmark" / name,
             ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache"),
         )
-    shutil.copy2(REPO / "benchmark" / "__init__.py", root / "benchmark" / "__init__.py")
+    shutil.copy2(REPO / "eval" / "benchmark" / "__init__.py", root / "eval" / "benchmark" / "__init__.py")
     for name in ("prenatal_rag_client", "light_rag_client"):
         shutil.copytree(
-            REPO / "benchmark" / "baseline" / name,
-            root / "benchmark" / "baseline" / name,
+            REPO / "eval" / "benchmark" / "baseline" / name,
+            root / "eval" / "benchmark" / "baseline" / name,
             ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
         )
     shutil.copytree(
@@ -367,8 +367,8 @@ def test_helper_drift_isolated_copy_positive_then_rejected(tmp_path) -> None:
         root / "src" / "prenatal_rag",
         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
     )
-    (root / "benchmark" / "data").symlink_to(REPO / "benchmark" / "data")
-    (root / "benchmark" / "results").symlink_to(REPO / "benchmark" / "results")
+    (root / "eval" / "benchmark" / "data").symlink_to(REPO / "eval" / "benchmark" / "data")
+    (root / "eval" / "benchmark" / "results").symlink_to(REPO / "eval" / "benchmark" / "results")
 
     report = root / "isolated-base-report.txt"
     report.write_text("isolated helper drift base report\n", encoding="utf-8")
@@ -395,7 +395,7 @@ acceptance = root / "case.acceptance.json"
 acceptance.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
 verify_run_gate(acceptance_path=acceptance, spec=spec, pool_cache=DEFAULT_POOL_CACHE)
 print("POSITIVE_OK")
-transport = root / "benchmark" / "pace_research" / "transport.py"
+transport = root / "eval" / "benchmark" / "pace_research" / "transport.py"
 transport.write_text(transport.read_text(encoding="utf-8") + "\\n# isolated drift\\n", encoding="utf-8")
 out = root / "must-not-exist"
 try:
@@ -410,7 +410,7 @@ print("LEDGER_EXISTS", (out / "ledger.jsonl").exists())
 """
     )
     env = _local_env()
-    env["PYTHONPATH"] = str(root) + os.pathsep + str(root / "src")
+    env["PYTHONPATH"] = str(root) + os.pathsep + str(root / "src") + os.pathsep + str(root / "eval")
     proc = subprocess.run(
         [sys.executable, str(driver)],
         cwd=root,
@@ -422,7 +422,7 @@ print("LEDGER_EXISTS", (out / "ledger.jsonl").exists())
     stdout = proc.stdout
     assert "POSITIVE_OK" in stdout, stdout + proc.stderr
     assert "DRIFT_REJECTED" in stdout, stdout + proc.stderr
-    assert "benchmark/pace_research/transport.py" in stdout
+    assert "eval/benchmark/pace_research/transport.py" in stdout
     assert "OUT_EXISTS False" in stdout
     assert "LEDGER_EXISTS False" in stdout
 
@@ -482,7 +482,7 @@ def test_status_contract_matches_runtime_source() -> None:
     assert contract["statuses"] == sorted(UNIT_STATUSES)
     assert set(RUNTIME_FAILURE_STATUSES) == set(UNIT_STATUSES) - {"completed", "not_started"}
 
-    source = (REPO / "benchmark/pace_research/qa_unit.py").read_text(encoding="utf-8")
+    source = (REPO / "eval/benchmark/pace_research/qa_unit.py").read_text(encoding="utf-8")
     literals = set(re.findall(r'_make\(\s*"([a-z_]+)"', source))
     literals |= set(re.findall(r'status\s*=\s*"(completed|safety_pending)"', source))
     assert literals, "未从运行时源码提取到任何状态字面量"

@@ -19,7 +19,7 @@
 
 ### 复算改变了哪些判断
 
-**资格与可观测性**　[数据审计](pace-design-audit.json)核对了 v1 的 10 个代码散列、两份空白审核包、10 个独立锚点上的 12 段原文。A、B 的填写包与各自的汇总记录绑定一致。第二轮发现原始导出截断并重建了[现行汇总](../../benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/gold_draft.json)。两份适用性枚举逐题相同。必需陈述、禁止断言、派生关系均有 27 处字面差异，[汇总器](../../benchmark/pace_research/aggregate_expert_review.py)逐字段精确比较。不能从 27 条待仲裁推断 100% 医学分歧，枚举的相同仅说明该字段一致，不能外推到完整医学判断。
+**资格与可观测性**　[数据审计](pace-design-audit.json)核对了 v1 的 10 个代码散列、两份空白审核包、10 个独立锚点上的 12 段原文。A、B 的填写包与各自的汇总记录绑定一致。第二轮发现原始导出截断并重建了[现行汇总](../../eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/gold_draft.json)。两份适用性枚举逐题相同。必需陈述、禁止断言、派生关系均有 27 处字面差异，[汇总器](../../eval/benchmark/pace_research/aggregate_expert_review.py)逐字段精确比较。不能从 27 条待仲裁推断 100% 医学分歧，枚举的相同仅说明该字段一致，不能外推到完整医学判断。
 
 **触发检查**　[解析器](../../prenatal_rag/conditions/query.py)在公开的 27 题上得到 27 个空条件，[分类器](../../prenatal_rag/conditions/filter.py)在无约束时返回 Applicable。另按题面已给事实直接映射天数、区间、胎数和已知绒毛膜性，9 家族中 4 个的输入随变体变化。按家族固定候选锚点并在家族内去重，9 个家族均未出现基线与条件变体分类向量改变。稳定变体也未改变。该探针只说明当前字段和锚点粒度的区分度，正确行为仍需临床裁定。题面条件变化不必要求所有答案翻转。固定候选与真实召回分开，候选原文不得注入隐藏运行。
 
@@ -39,7 +39,7 @@
 
 **外部证据**　[逐行复核](pace-design-audit.json)在同一 b007e264 协议下比对了题号、答案键、重复与 cutoff。MedQA 六系统各 1500 次，历史 Ours 作答 79 次、正确 74 次，BM25 正确 1434 次。MedHopQA 共 7182 条，七个基线，无共享 Ours 配对。E4 的 1890 条记录在包括对照的全部比例中只有 17 个不同题号。10%／top-10 撤回格仅 3 个不同事件，Ours 陈旧上下文 0/9、旧答案 0/9、弃答 9/9，六个对照各为 9/9、9/9、0/9。弃答可能符合撤回要求，仍需另测恢复有效回答的能力。
 
-E5 top-10 的 20 个冲突题与 10 个对照各重复三次。Ours 的目标冲突检测 TP/FP/FN/TN 为 6/3/54/27，F1 为 0.174。正例中两个目标同时入包 30/60，选项正确率 1.0。代码里的 [version_score](../../benchmark/medical/evals/e5_conflict.py) 衡量检出目标中新版所占比例，均值 0.75，不能当作回答遵循新版的准确率。只保留固定材料下的行为描述，撤回、检出、冲突披露和答对分开。
+E5 top-10 的 20 个冲突题与 10 个对照各重复三次。Ours 的目标冲突检测 TP/FP/FN/TN 为 6/3/54/27，F1 为 0.174。正例中两个目标同时入包 30/60，选项正确率 1.0。代码里的 [version_score](../../eval/benchmark/medical/evals/e5_conflict.py) 衡量检出目标中新版所占比例，均值 0.75，不能当作回答遵循新版的准确率。只保留固定材料下的行为描述，撤回、检出、冲突披露和答对分开。
 
 **首轮结论**　Q7 在限定描述范围内得到解决。Q3、Q4 发现实际处理和计划之间的差距。Q1、Q2、Q5、Q6 必须通过新的计量、保管和分析方案复审。
 
@@ -51,7 +51,7 @@ E5 top-10 的 20 个冲突题与 10 个对照各重复三次。Ours 的目标冲
 
 项目方于 12 月 20 日确认，A、B 是在内部平台共用账号的两位不同专家。项目 37、39 分开派发。账号相同引出的身份疑问已经澄清。单独保留初评互盲、锁定及资质的过程记录，不因共用账号要求重做。此说明仅针对 R2，不能推断 E6 的实际人数。
 
-复核时发现[导出工具](../../benchmark/qa/label_studio_review.py)原先只读文本数组第一个元素。用本机项目 37、39 的原始导出逐项核对 54 份任务、标注来源与列表顺序。每份都受截断影响。将恢复包的每个列表截回第一项可精确重现旧包。多行转换已修复，历史文件和平台未改动。两份完整包和五份汇总已在[新目录](../../benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/README.md)单独重建，[核对结果](pace-review-recovery.json)只包含计数与指纹。
+复核时发现[导出工具](../../eval/benchmark/qa/label_studio_review.py)原先只读文本数组第一个元素。用本机项目 37、39 的原始导出逐项核对 54 份任务、标注来源与列表顺序。每份都受截断影响。将恢复包的每个列表截回第一项可精确重现旧包。多行转换已修复，历史文件和平台未改动。两份完整包和五份汇总已在[新目录](../../eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/README.md)单独重建，[核对结果](pace-review-recovery.json)只包含计数与指纹。
 
 | 记录对象 | 旧转换 | 核实后 | 对判读的影响 |
 | --- | ---: | ---: | --- |
@@ -60,17 +60,17 @@ E5 top-10 的 20 个冲突题与 10 个对照各重复三次。Ours 的目标冲
 | 应变项、应保持项 | 108 | 147 | 恢复 39 条，两个字段共含 54 个显式“无” |
 | 结构完整、待仲裁、已形成 gold 草稿 | 54、27、0 | 54、27、0 | 单查结构和队列数无法发现截断 |
 
-[分题索引](../../benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/adjudication_index.json)显示 A/B 适用性枚举同为 26 题 Applicable、1 题 Inapplicable。两位专家至少一个列表长度不同的题有 14 道，其中原题 0/9，条件变体 5/9，等义改写 9/9。与同一专家的原题相比，等义改写的必需陈述行数在 17/18 次比较中减少，禁止断言在 18/18 次中减少。文本可能合并了多个要求。不能据此判医学遗漏或把两人的 161 条意见相加作为题目分母。新规则规定等义题沿用相同概念与禁止项，任何增删须回到题意和原文裁决。历史题相似度提示对双方可见，正式语义隔离先盲判再核对提示。开发初评自报合计 190 分钟，未测逐次答案双评工时。
+[分题索引](../../eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/adjudication_index.json)显示 A/B 适用性枚举同为 26 题 Applicable、1 题 Inapplicable。两位专家至少一个列表长度不同的题有 14 道，其中原题 0/9，条件变体 5/9，等义改写 9/9。与同一专家的原题相比，等义改写的必需陈述行数在 17/18 次比较中减少，禁止断言在 18/18 次中减少。文本可能合并了多个要求。不能据此判医学遗漏或把两人的 161 条意见相加作为题目分母。新规则规定等义题沿用相同概念与禁止项，任何增删须回到题意和原文裁决。历史题相似度提示对双方可见，正式语义隔离先盲判再核对提示。开发初评自报合计 190 分钟，未测逐次答案双评工时。
 
 ### Q3、Q4　什么实际发生了变化
 
 - **判定目标错位**。PM-01 的变体只改胎数，两位专家的题级范围标签均从 Applicable 转为 Inapplicable。锚点 63 同时索引 singleton 和 twin，任一匹配都可能返回 Applicable。该题问文件覆盖范围，解释其不覆盖某对象与将其作为该对象的直接推荐依据必须逐断言分开裁定。GA-01 的候选锚点 440 未建立孕周窗口，两个边界输入都判 Unknown。输入有变化也不保证选择机制生效。
 - **可选单位错位**。CE-01 的三段摘录全部映射至锚点 327，没有三个可独立取舍的候选。只把它用于回答完整性检查。CE-02 有三个独立锚点，要另查是否有真实预算竞争。GA-02 与 VC-01 共用 E-MRI23，UN-02 与 CE-02 共用 E-CALIPER。9 个开发家族不能直接当作 9 个完全独立的来源重复。
-- **条件化比较可实现的部分**。用[共用渲染过程](../../benchmark/pace_research/design_review/paired.py)重新计算分面路由、缺失角色、比较方与引用编号。开发 50 题中，P 渲染的两条模板消息逐题与当前原生服务相同，P/S 使用同一系统模板，分别有 316、276 个入选锚点完成回指。此处验证到生成之前。选择差异仍混合材料量、来源限制与顺序。由此把 H2 限定为整套策略的比较，组件归因留给单开关干预。
+- **条件化比较可实现的部分**。用[共用渲染过程](../../eval/benchmark/pace_research/design_review/paired.py)重新计算分面路由、缺失角色、比较方与引用编号。开发 50 题中，P 渲染的两条模板消息逐题与当前原生服务相同，P/S 使用同一系统模板，分别有 316、276 个入选锚点完成回指。此处验证到生成之前。选择差异仍混合材料量、来源限制与顺序。由此把 H2 限定为整套策略的比较，组件归因留给单开关干预。
 
 ### Q1、Q6、Q7　历史记录里的作答转移
 
-[本地旧 E7](pace-design-audit.json) 的 MedQA top-5 有 1,500 个题号、重复、答案键与有序上下文编号匹配的 Full/no-M4 对。原先弃答的 1,464 次中，1,393 次转为正确、71 次转为错误。双方都作答的 36 次中，34 次始终正确、2 次始终错误。旧协议准确率差全部来自跨弃答状态的转移。指令和门控曾同时改变，无法归因给其中一个。与共享协议的 79 次作答不合并。另有 MMLU-Med 的 no-M1 三格失败 10、2、3 次，[12 月 19 日重试](../../benchmark/medical/results/e7/provider_filter_retry.json)均因额度未执行有效补测。E6 中 259 个可回答性 ID、50 份带引答案和 64 个引用位置的数量与材料逐一匹配。只有一套逐项标签，无法估计双审一致性。
+[本地旧 E7](pace-design-audit.json) 的 MedQA top-5 有 1,500 个题号、重复、答案键与有序上下文编号匹配的 Full/no-M4 对。原先弃答的 1,464 次中，1,393 次转为正确、71 次转为错误。双方都作答的 36 次中，34 次始终正确、2 次始终错误。旧协议准确率差全部来自跨弃答状态的转移。指令和门控曾同时改变，无法归因给其中一个。与共享协议的 79 次作答不合并。另有 MMLU-Med 的 no-M1 三格失败 10、2、3 次，[12 月 19 日重试](../../eval/benchmark/medical/results/e7/provider_filter_retry.json)均因额度未执行有效补测。E6 中 259 个可回答性 ID、50 份带引答案和 64 个引用位置的数量与材料逐一匹配。只有一套逐项标签，无法估计双审一致性。
 
 ### Q5　门槛能否按预期工作
 
@@ -170,7 +170,7 @@ E5 top-10 的 20 个冲突题与 10 个对照各重复三次。Ours 的目标冲
 .venv/bin/python -m benchmark.pace_research.design_review.verify
 .venv/bin/python -m benchmark.pace_research.design_review.recovery --raw-a /tmp/ls37.json --raw-b /tmp/ls39.json
 .venv/bin/python -m pytest -o addopts='' -q tests/test_pace_design_review.py tests/test_pace_review_export.py tests/test_native_qa.py tests/test_prenatal_conditions*.py tests/test_prenatal_version_citations.py tests/test_pace_joint_selection.py tests/test_pace_arm_selection.py tests/test_expert_review_aggregate.py tests/test_experiment_execution_gate.py
-ruff check benchmark/pace_research/design_review benchmark/qa/label_studio_review.py tests/test_pace_design_review.py tests/test_pace_review_export.py
+ruff check eval/benchmark/pace_research/design_review eval/benchmark/qa/label_studio_review.py tests/test_pace_design_review.py tests/test_pace_review_export.py
 git diff --check
 ```
 

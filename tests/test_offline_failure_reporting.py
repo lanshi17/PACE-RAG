@@ -66,7 +66,7 @@ def test_eval05_failure_payload_keeps_all_freeze_failure_categories(
         shutil.rmtree(out)
     rc = module.run(
         protocol_path=Path(
-            "benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/candidate-protocol.json"
+            "eval/benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1/candidate-protocol.json"
         ),
         out=out,
         check_only=True,

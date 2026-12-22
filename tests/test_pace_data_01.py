@@ -14,13 +14,13 @@ from benchmark.pace_research.run_gate import build_record
 from prenatal_rag.evidence.metadata import MetadataError, load_metadata
 from prenatal_rag.evidence_store import EvidenceStore
 
-DATA = Path("benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata")
-REPORT = Path("benchmark/results/pace_research/metering/pytest-report-20261029-live02.txt")
+DATA = Path("eval/benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata")
+REPORT = Path("eval/benchmark/results/pace_research/metering/pytest-report-20261029-live02.txt")
 
 
 @pytest.fixture(scope="module")
 def store():
-    handle = EvidenceStore("benchmark/data/evidence_store", read_only=True)
+    handle = EvidenceStore("eval/benchmark/data/evidence_store", read_only=True)
     yield handle
     handle.close()
 
@@ -89,7 +89,7 @@ def test_gold_perturbation_does_not_change_selection(store) -> None:
     ]
     row = next(r for r in rows if r["vector"]["ranking"])
     question = json.loads(
-        (Path("benchmark/qa/dataset/unified_62_seed42.json")).read_text(encoding="utf-8")
+        (Path("eval/benchmark/qa/dataset/unified_62_seed42.json")).read_text(encoding="utf-8")
     )
     q = next(x for x in question if x["question_id"] == row["question_id"])
     fused, sources = fuse_row(row)
@@ -126,7 +126,7 @@ def test_local_http_unit_with_metadata(store) -> None:
             if line.strip()
         ]
         row = next(r for r in rows if r["vector"]["ranking"])
-        qs = json.loads(Path("benchmark/qa/dataset/unified_62_seed42.json").read_text(encoding="utf-8"))
+        qs = json.loads(Path("eval/benchmark/qa/dataset/unified_62_seed42.json").read_text(encoding="utf-8"))
         q = next(x for x in qs if x["question_id"] == row["question_id"])
         fused, sources = fuse_row(row)
         pool = eligible_pool(fused, inputs.vectors, sources)

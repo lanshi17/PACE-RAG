@@ -11,13 +11,13 @@ import pytest
 from prenatal_rag.evidence.metadata import MetadataError, load_metadata
 from prenatal_rag.evidence_store import EvidenceStore
 
-PRE = Path("benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1")
+PRE = Path("eval/benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1")
 DATA = PRE / "metadata"
 
 
 @pytest.fixture(scope="module")
 def store():
-    handle = EvidenceStore("benchmark/data/evidence_store", read_only=True)
+    handle = EvidenceStore("eval/benchmark/data/evidence_store", read_only=True)
     yield handle
     handle.close()
 
@@ -179,7 +179,7 @@ def test_analysis_entry_reproduces_eval03_medians(tmp_path) -> None:
             "-m",
             "benchmark.pace_research.pace_paired_analysis",
             "--units",
-            "benchmark/results/pace_research/eval/pace-eval03-20261030-v1/units.json",
+            "eval/benchmark/results/pace_research/eval/pace-eval03-20261030-v1/units.json",
             "--protocol",
             "docs/archive/2026-10-30/pace-eval03-analysis-protocol.json",
             "--out",

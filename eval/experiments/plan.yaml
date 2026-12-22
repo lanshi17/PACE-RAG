@@ -15,7 +15,7 @@ scope:
 
 shared:
   dataset_id: prenatal-qa-unified62-seed42
-  snapshot: benchmark/results/pace_research/r0/snapshot
+  snapshot: eval/benchmark/results/pace_research/r0/snapshot
   dataset_component: pace_rag_eval_prenatal_qa
   target_component: pace_rag_eval_offline_selector
   test_component: target_predict
@@ -193,7 +193,7 @@ stages:
     status: external_not_in_evalkit
     kind: external_generalization
     title: External public benchmarks (E1 QA, E2 retrieval, E3 multi-hop)
-    source: benchmark/medical/evals/e1_qa.py, e2_retrieval.py, e2_bioasq.py, e3_multihop.py
+    source: eval/benchmark/medical/evals/e1_qa.py, e2_retrieval.py, e2_bioasq.py, e3_multihop.py
     note: >-
       Separate protocols and historical public result panels; do not merge with
       prenatal development findings or expand MMLU-Med/BioASQ QA.
@@ -202,7 +202,7 @@ stages:
     status: external_not_in_evalkit
     kind: controlled_mechanism
     title: Controlled dynamic update and version-conflict experiments (E4/E5)
-    source: benchmark/medical/evals/e4_update.py, e5_conflict.py
+    source: eval/benchmark/medical/evals/e4_update.py, e5_conflict.py
     note: >-
       Controlled synthetic knowledge-base materials with small event counts;
       descriptive mechanism evidence only, never part of the prenatal main table.
@@ -211,7 +211,7 @@ stages:
     status: external_not_in_evalkit
     kind: reliability_ablation
     title: Reliability and ablation panels (E6/E7)
-    source: benchmark/medical/evals/e6_reliability.py, e7_ablation.py
+    source: eval/benchmark/medical/evals/e6_reliability.py, e7_ablation.py
     note: >-
       Historical panels with documented gaps (single reviewer ID, content
       filter failures); archived separately, no automatic expansion.

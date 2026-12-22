@@ -5,10 +5,10 @@ prenatal QA development set (`prenatal-qa-unified62-seed42`, 62 questions).
 
 ## Data and target
 
-- Data: `benchmark/qa/dataset/unified_62_seed42.json`, resolved through
-  `benchmark/qa/dataset/manifest.json` with sha256/digest verification. Status:
+- Data: `eval/benchmark/qa/dataset/unified_62_seed42.json`, resolved through
+  `eval/benchmark/qa/dataset/manifest.json` with sha256/digest verification. Status:
   `development_reuse` — not a hidden holdout.
-- Retrieval rows: `benchmark/results/pace_research/r0/snapshot/retrieval.jsonl`
+- Retrieval rows: `eval/benchmark/results/pace_research/r0/snapshot/retrieval.jsonl`
   (BM25 + graph + vector rank snapshot).
 - Pool/vectors: `benchmark.data.evidence_store` and `benchmark.data.light_rag_unified62`
   via `benchmark.pace_research.pool_inputs.load_pool_inputs`.
@@ -17,7 +17,7 @@ prenatal QA development set (`prenatal-qa-unified62-seed42`, 62 questions).
 
 ## Metrics
 
-Defined in `benchmark/evaluation/scoring.py` and
+Defined in `eval/benchmark/evaluation/scoring.py` and
 `eval/src/pace_rag_eval/prenatal_eval.py`:
 
 | Metric | Direction | Source |
@@ -30,7 +30,7 @@ Defined in `benchmark/evaluation/scoring.py` and
 | `pace_rag_eval_budget_compliance` | maximize | `tokens <= token_budget` and `n_selected <= k` |
 
 Source matching uses `source_match_mode: hybrid` and any equivalence groups from
-`benchmark/qa/dataset/scoring_config.yaml`. `must_have_statements` coverage uses
+`eval/benchmark/qa/dataset/scoring_config.yaml`. `must_have_statements` coverage uses
 `benchmark.evaluation.text.supported_statements`.
 
 ## Coupled experimental design

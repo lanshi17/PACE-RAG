@@ -16,8 +16,8 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-BASE = REPO / "benchmark/qa/dataset/pace_conditions_v1"
-TOOL = REPO / "benchmark/pace_research/aggregate_expert_review.py"
+BASE = REPO / "eval/benchmark/qa/dataset/pace_conditions_v1"
+TOOL = REPO / "eval/benchmark/pace_research/aggregate_expert_review.py"
 NOW = "2026-10-14T10:00:00"
 REASON_A = "基于 ISUOG 条款独立判断（测试数据）"
 REASON_B = "审核者 B 的替代理由（测试数据）"

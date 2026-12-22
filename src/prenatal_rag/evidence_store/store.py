@@ -29,7 +29,7 @@ from prenatal_rag.conditions.schema import ChunkCondition, ConditionType
 
 INGEST_VERSION = "prenatal-evidence-v1"
 
-# 与 benchmark/common/corpus.py 的 PAGE_MARK_RE 保持一致（刻意复制，包独立）。
+# 与 eval/benchmark/common/corpus.py 的 PAGE_MARK_RE 保持一致（刻意复制，包独立）。
 PAGE_MARK_RE = re.compile(r"(?m)^## Page (\d+)\s*$")
 _MARKER_LINE_RE = re.compile(r"## Page (\d+)\s*")
 
@@ -37,7 +37,7 @@ _MARKER_LINE_RE = re.compile(r"## Page (\d+)\s*")
 # 不进入 chunk，但保留在规范化文本中以保证整文本哈希可复核。
 _CORPUS_HEADER_LINE_RE = re.compile(r"^(SOURCE_ID|ORIGINAL_FILE|PDF_SHA256):")
 
-# 条件密度探针（benchmark/report/condition_density_probe.py）的 Wiley 下载
+# 条件密度探针（eval/benchmark/report/condition_density_probe.py）的 Wiley 下载
 # 水印行特征；命中行整行剥离并计数。
 WATERMARK_LINE_RE = re.compile(
     r"Downloaded from|See the Terms and Conditions|OA articles are governed"

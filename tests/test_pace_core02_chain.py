@@ -33,7 +33,7 @@ from prenatal_rag.postcheck.version_safety import (
     version_postcheck,
 )
 
-REPO_STORE = "benchmark/data/evidence_store"
+REPO_STORE = "eval/benchmark/data/evidence_store"
 
 
 class _MiniLedger:

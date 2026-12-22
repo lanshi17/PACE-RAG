@@ -76,7 +76,7 @@ def test_fifty_question_factorial_replays_baseline_before_scoring(tmp_path) -> N
 def test_metadata_aware_factorial_uses_current_version_gates(tmp_path) -> None:
     source = Path("docs/archive/2026-12-01/pace-incomplete-view-retrieval-replay-v4-metadata.json")
     metadata = Path(
-        "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata"
+        "eval/benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata"
     )
     payload = run(
         output_path=tmp_path / "versioned-factorial.json",

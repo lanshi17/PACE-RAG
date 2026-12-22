@@ -202,6 +202,6 @@ def test_public_freeze_and_constructed_counterexample():
         with pytest.raises(ValueError, match="drift"):
             verify.verify(changed)
     changed = deepcopy(record)
-    changed["sha256"].pop("benchmark/pace_research/design_v7/planning.py")
+    changed["sha256"].pop("eval/benchmark/pace_research/design_v7/planning.py")
     with pytest.raises(ValueError, match="drift"):
         verify.verify(changed)

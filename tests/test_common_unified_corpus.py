@@ -332,7 +332,7 @@ class TestPrepareCorpusIdentity:
         )
         dataset_path = (
             Path(__file__).resolve().parents[1]
-            / "benchmark"
+            / "eval" / "benchmark"
             / "qa"
             / "dataset"
             / "preclinical_challenge_draft.json"

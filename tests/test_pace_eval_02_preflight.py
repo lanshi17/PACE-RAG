@@ -11,7 +11,7 @@ import pytest
 from benchmark.pace_research import pace_eval
 from benchmark.pace_research.run_gate import GateError, build_record, plan_requests
 
-REPORT = Path("benchmark/results/pace_research/metering/pytest-report-20261029-live02.txt")
+REPORT = Path("eval/benchmark/results/pace_research/metering/pytest-report-20261029-live02.txt")
 
 
 def _sha(path: Path) -> str:
@@ -232,7 +232,7 @@ def test_bad_safety_planning_rejected_before_artifacts(tmp_path, stub, overrides
 
 
 def test_offline_plan_unchanged() -> None:
-    planned = Path("benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/offline-plan.jsonl")
+    planned = Path("eval/benchmark/results/pace_research/eval/pace-eval01c-20261029-v1/offline-plan.jsonl")
     assert _sha(planned) == "8bdd240d47e9574545b8276c1fe9f40c4a6593ed6a957aa28d60ea2ca84dab9d"
 
 

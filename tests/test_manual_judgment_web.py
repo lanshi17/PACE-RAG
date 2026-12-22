@@ -143,7 +143,7 @@ def test_startup_rejects_bad_output_and_host(tmp_path):
     with pytest.raises(ValueError):
         web.serve(link, "127.0.0.1", 0)
     with pytest.raises(ValueError):
-        web.serve(Path("benchmark/data/__web_forbidden__.jsonl"), "127.0.0.1", 0)
+        web.serve(Path("eval/benchmark/data/__web_forbidden__.jsonl"), "127.0.0.1", 0)
 
 
 def _req_host(srv, method, path, host, body=None):

@@ -79,7 +79,7 @@ def test_rank_promotion_rejects_target_outside_frozen_pool() -> None:
 def test_version_metadata_downgrades_superseded_cardiac_source() -> None:
     store_path = Path("tmp/pace-source-gap-completion-20261113-v1/shared-source-overlay/pace-evidence-store")
     metadata_path = Path(
-        "benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata"
+        "eval/benchmark/results/pace_research/eval/pace-eval03-preflight-20261030-v1/metadata"
     )
     with EvidenceStore(store_path, read_only=True) as store:
         metadata = load_metadata(metadata_path, store=store)

@@ -83,7 +83,7 @@ R2 的规划不是已建成隐藏集：
 
 - 五类任务为 GA（孕周边界/区间）、PM（人群/检查方法）、UN（条件缺失）、VC（版本与真实冲突）、CE（互补证据/同源冗余）；
 - 规范规划隐藏配额为 60 个家族（每家族 3 个变体，约 180 题），但 `hidden_allocation.json` 当前为 `allocation_only_not_hidden_dataset`，实际已分配家族 0、已出题 0、gold 未冻结；
-- 原始双审包各 27 题，原件空白。12 月 19 日的两份导出共 54 条结构完整，项目方已确认 A、B 是共用内部平台账号的两位不同专家。12 月 20 日用本地原始导出核实并恢复被截断的 233 个列表条目。后续使用[完整初评及工作单](../../benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/README.md)。初评互盲记录待核，[27 题待仲裁、gold 草稿为 0](../../benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/gold_draft.json)。12 段摘录定位已经核对，医学支持须另审。
+- 原始双审包各 27 题，原件空白。12 月 19 日的两份导出共 54 条结构完整，项目方已确认 A、B 是共用内部平台账号的两位不同专家。12 月 20 日用本地原始导出核实并恢复被截断的 233 个列表条目。后续使用[完整初评及工作单](../../eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/README.md)。初评互盲记录待核，[27 题待仲裁、gold 草稿为 0](../../eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/gold_draft.json)。12 段摘录定位已经核对，医学支持须另审。
 - 当前本地 5 个 holdout 候选均不合格（开发复用、样本量不足或题目重复），`independent_candidate_available=false`；
 - 60 个家族是资源与设计起点，不是统计功效保证。最终样本量须在开发试标后以基线错误率、配对不一致、家族内相关和资源上限做功效/精度论证，并写入冻结协议。
 
@@ -125,7 +125,7 @@ E4/E5 的定位是**受控机制实验**，不是独立临床数据集，也不�
 ### 5.1 领域主实验
 
 - **PACE Full（v1 核心代码已绑定，v3 执行环境待冻结）**：采用 `prenatal_rag.application.qa:run_qa` 的 `pace_native` 入口，`mandatory_reme=false`，默认 `k=16`、`token_budget=8192`、`candidate_limit=8`、BM25+向量双通道；历史强制 ReMe 版本只作复现，不进入同一主表。代码与协议散列见[技术预注册协议](../2026-12-18/pace-confirmatory-protocol-v1.json)；
-- **强简单对照 S（已冻结为 `S_metadata_version`）**：与 P 共享融合候选池、预算、prompt、评分、生成器以及时间/版本/撤回元数据访问权限；只做三值不适用过滤、按直接支持阻断字段排除已验证替代（撤回须另查映射）、同来源限额和按检索序的 top-k 预算装包，不使用角色/比较覆盖目标或 PACE 奖励项。实现见 `benchmark/pace_research/strong_simple_s.py`；
+- **强简单对照 S（已冻结为 `S_metadata_version`）**：与 P 共享融合候选池、预算、prompt、评分、生成器以及时间/版本/撤回元数据访问权限；只做三值不适用过滤、按直接支持阻断字段排除已验证替代（撤回须另查映射）、同来源限额和按检索序的 top-k 预算装包，不使用角色/比较覆盖目标或 PACE 奖励项。实现见 `eval/benchmark/pace_research/strong_simple_s.py`；
 - 组件消融：过滤前置/后置、来源去冗余、证据角色、版本/冲突、M4 的引用指令与弃答门控需要分开评估；当前 M4 是 bundled 变更，不得继续直接把其效果归因于 faithfulness；
 - 产前 P/S 使用同一生成器、8192 证据 token 上限、temperature 0、3 个独立调用槽和固定评分版本。重复生成不增加独立家族数。每题另报实际 token。
 - 技术预注册的主终点、质量护栏、分析计划和停止规则见[协议 v1](../2026-12-18/pace-confirmatory-protocol-v1.json)。该文件明确标记：临床负责人签核和独立隐藏集仍未完成，技术散列不等于临床批准。
@@ -214,9 +214,9 @@ E4/E5 的定位是**受控机制实验**，不是独立临床数据集，也不�
 - 研究主计划：[PACE 后续研究计划](../archive/2026-10-10/pace-research-plan.md)
 - 框架与四层设计：[PACE 产前适用性框架](../archive/2026-09-12/prenatal-ace-framework.md)
 - R2 挑战集框架：[R2 挑战集](../archive/2026-10-13/r2-challenge-framework.md)、[先例矩阵](../archive/2026-10-13/r2-prior-art-matrix.md)、[送审包审计](../archive/2026-10-13/r2-pilot-audit.md)
-- 数据与审核材料：[R2 结构化材料](../../benchmark/qa/dataset/pace_conditions_v1/README.md)、[题集 manifest](../../benchmark/qa/dataset/manifest.json)、[语料 manifest](../../benchmark/data/corpus/corpus_manifest.json)、[专家审核方案](../../benchmark/qa/dataset/PRECLINICAL_REVIEW.md)
+- 数据与审核材料：[R2 结构化材料](../../eval/benchmark/qa/dataset/pace_conditions_v1/README.md)、[题集 manifest](../../eval/benchmark/qa/dataset/manifest.json)、[语料 manifest](../../eval/benchmark/data/corpus/corpus_manifest.json)、[专家审核方案](../../eval/benchmark/qa/dataset/PRECLINICAL_REVIEW.md)
 - 当前产前实验状态：[PACE 当前实验状态](../archive/2026-12-02/pace-current-experiment-state.md)、[holdout 候选盘点](../archive/2026-12-03/pace-holdout-candidate-inventory-v1.json)、[效果分析报告](./pace-effect-analysis/REPORT.md)
-- 公共矩阵与受控结果：[BENCHMARK_REPORT](../../benchmark/medical/results/BENCHMARK_REPORT.md)、[COVERAGE](../../benchmark/medical/results/COVERAGE.json)、[三层评估](../../benchmark/medical/results/THREE_TIER_EVALUATION.md)
-- 技术预注册与人工审核交接：[技术预注册协议 v1](../2026-12-18/pace-confirmatory-protocol-v1.json)、[Label Studio 审核清单](../2026-12-18/pace-label-studio-review-manifest.json)、[Label Studio 任务/导出工具](../../benchmark/qa/label_studio_review.py)
+- 公共矩阵与受控结果：[BENCHMARK_REPORT](../../eval/benchmark/medical/results/BENCHMARK_REPORT.md)、[COVERAGE](../../eval/benchmark/medical/results/COVERAGE.json)、[三层评估](../../eval/benchmark/medical/results/THREE_TIER_EVALUATION.md)
+- 技术预注册与人工审核交接：[技术预注册协议 v1](../2026-12-18/pace-confirmatory-protocol-v1.json)、[Label Studio 审核清单](../2026-12-18/pace-label-studio-review-manifest.json)、[Label Studio 任务/导出工具](../../eval/benchmark/qa/label_studio_review.py)
 
 **历史边界**　以下为 v3 时点的记录。技术预注册 v1 保留，v3 为当时送审稿。两位专家已提交开发初评，互盲记录与终裁待核。当前仅支持开发诊断和受控材料内的行为描述。独立隐藏题、临床签核与主比较结果仍待完成。
