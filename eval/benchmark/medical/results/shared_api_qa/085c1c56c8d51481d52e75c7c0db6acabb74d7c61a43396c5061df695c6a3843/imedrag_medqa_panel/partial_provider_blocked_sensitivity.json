@@ -1,0 +1,44 @@
+{
+  "status": "partial_provider_blocked",
+  "protocol": "085c1c56c8d51481d52e75c7c0db6acabb74d7c61a43396c5061df695c6a3843",
+  "dataset": "medqa",
+  "system": "imedrag",
+  "top_k": 5,
+  "repeats": 1,
+  "expected_questions": 500,
+  "completed_questions": 497,
+  "valid_attempts": 497,
+  "abstentions": 0,
+  "provider_blocked_qids": [
+    "medqa-437",
+    "medqa-477",
+    "medqa-497"
+  ],
+  "observed_metrics_497": {
+    "accuracy": {"mean": 0.9517102615694165, "ci95": [0.9336016096579477, 0.9698189134808853], "n": 497},
+    "em": {"mean": 0.9517102615694165, "ci95": [0.9336016096579477, 0.9698189134808853], "n": 497},
+    "f1": {"mean": 0.9517102615694165, "ci95": [0.9336016096579477, 0.9698189134808853], "n": 497},
+    "answer_coverage": {"mean": 1.0, "ci95": [1.0, 1.0], "n": 497}
+  },
+  "sensitivity_bounds_full_500_accuracy": [0.946, 0.952],
+  "paired_observed_497_imedrag_minus_baseline_accuracy": {
+    "bgrag": {"mean": 0.0, "ci95": [-0.012072434607645875, 0.012072434607645875]},
+    "bm25": {"mean": -0.006036217303822937, "ci95": [-0.02012072434607646, 0.006036217303822937]},
+    "dense": {"mean": 0.008048289738430584, "ci95": [-0.006036217303822937, 0.02414486921529175]},
+    "hipporag2": {"mean": 0.0, "ci95": [-0.012072434607645875, 0.012072434607645875]},
+    "hybrid": {"mean": 0.012072434607645875, "ci95": [-0.002012072434607646, 0.028169014084507043]},
+    "lightrag": {"mean": 0.0, "ci95": [-0.012072434607645875, 0.012072434607645875]},
+    "medrag": {"mean": -0.002012072434607646, "ci95": [-0.01609657947686117, 0.012072434607645875]}
+  },
+  "paired_bounds_over_all_500_accuracy": {
+    "bgrag": [-0.006, 0.0],
+    "bm25": [-0.012, -0.006],
+    "dense": [0.002, 0.008],
+    "hipporag2": [-0.006, 0.0],
+    "hybrid": [0.006, 0.012],
+    "lightrag": [-0.006, 0.0],
+    "medrag": [-0.008, -0.002]
+  },
+  "scope": "sensitivity only; not a formal complete E1 cell",
+  "limitations": "Three questions were provider-filtered during reasoning; no prompt alteration or retry was attempted for them. Missing binary outcomes are assigned 0 or 1 for the full-500 extreme bounds. Observed 497-row paired intervals are descriptive and conditional on the missingness pattern; they are not a complete-cell comparison."
+}

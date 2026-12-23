@@ -1,0 +1,1123 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "pace-rag-experiment-program-v1",
+  "generated_at": "2026-12-22T15:41:58.246580+00:00",
+  "scope": {
+    "evidence_status": "development_reuse",
+    "confirmatory_claim_allowed": false,
+    "rationale": "All available prenatal questions are development_reuse; no independent hidden holdout, frozen expert gold, or sign-off protocol exists. Results can screen hypotheses and design follow-up runs, not make confirmatory claims.",
+    "dataset_id": "prenatal-qa-unified62-seed42"
+  },
+  "shared": {
+    "primary_metric": "pace_rag_eval_gold_source_recall",
+    "secondary_metrics": [
+      "pace_rag_eval_context_precision",
+      "pace_rag_eval_context_recall",
+      "pace_rag_eval_coverage_at_k",
+      "pace_rag_eval_miss_at_k",
+      "pace_rag_eval_budget_compliance"
+    ]
+  },
+  "confirmatory_status": "blocked_development_reuse_only",
+  "policy": {
+    "multiple_comparison": "holm_within_stage_x_metric_family",
+    "exploratory_slices": "descriptive_only_no_significance_tests",
+    "confirmatory_gate": "blocked_until_hidden_holdout_and_protocol_freeze"
+  },
+  "runs": {
+    "exp-a00-k8-m2-l0.7-6137c963db": {
+      "target_config": {
+        "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
+        "arm": "A00",
+        "k": 8,
+        "max_per_source": 2,
+        "token_budget": 8192,
+        "mmr_lambda": 0.7
+      },
+      "experiment_refs": [
+        "S2_budget_screen.A00_k8"
+      ],
+      "action": "reused"
+    },
+    "exp-a11-k8-m2-l0.7-c981e42d0d": {
+      "target_config": {
+        "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
+        "arm": "A11",
+        "k": 8,
+        "max_per_source": 2,
+        "token_budget": 8192,
+        "mmr_lambda": 0.7
+      },
+      "experiment_refs": [
+        "S2_budget_screen.A11_k8"
+      ],
+      "action": "reused"
+    },
+    "exp-a00-k16-m1-l0.7-aedc2b127a": {
+      "target_config": {
+        "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
+        "arm": "A00",
+        "k": 16,
+        "max_per_source": 1,
+        "token_budget": 8192,
+        "mmr_lambda": 0.7
+      },
+      "experiment_refs": [
+        "S2_budget_screen.A00_src1"
+      ],
+      "action": "reused"
+    },
+    "exp-a11-k16-m1-l0.7-dda59e518a": {
+      "target_config": {
+        "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
+        "arm": "A11",
+        "k": 16,
+        "max_per_source": 1,
+        "token_budget": 8192,
+        "mmr_lambda": 0.7
+      },
+      "experiment_refs": [
+        "S2_budget_screen.A11_src1"
+      ],
+      "action": "reused"
+    },
+    "exp-a11-k16-m2-l0.7-b093f48f1d": {
+      "target_config": {
+        "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
+        "arm": "A11",
+        "k": 16,
+        "max_per_source": 2,
+        "token_budget": 8192,
+        "mmr_lambda": 0.7
+      },
+      "experiment_refs": [
+        "S3_mmr_comparison.A11"
+      ],
+      "action": "reused"
+    },
+    "exp-s_mmr-k16-m2-l0.7-dfd6cf2308": {
+      "target_config": {
+        "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
+        "arm": "S_mmr",
+        "k": 16,
+        "max_per_source": 2,
+        "token_budget": 8192,
+        "mmr_lambda": 0.7
+      },
+      "experiment_refs": [
+        "S3_mmr_comparison.S_mmr"
+      ],
+      "action": "reused"
+    }
+  },
+  "stages": {
+    "S2_budget_screen": {
+      "stage_id": "S2_budget_screen",
+      "kind": "exploratory",
+      "title": "Exploratory design screen - selection budget and source-cap sensitivity",
+      "hypothesis": "Exploratory: screen whether the arm contrast depends on k and max_per_source; generate follow-up hypotheses rather than confirm a claim.",
+      "status": "analyzed",
+      "scope_label": "development_reuse_exploratory_only",
+      "inference_policy": "hypothesis_screening_only_no_confirmatory_inference",
+      "experiments": {
+        "A00_k8": {
+          "run_id": "exp-a00-k8-m2-l0.7-6137c963db",
+          "target_config": {
+            "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
+            "arm": "A00",
+            "k": 8,
+            "max_per_source": 2,
+            "token_budget": 8192,
+            "mmr_lambda": 0.7
+          },
+          "metric_means": {
+            "pace_rag_eval_gold_source_recall": 0.637096774,
+            "pace_rag_eval_context_precision": 0.675691244,
+            "pace_rag_eval_context_recall": 0.774193548,
+            "pace_rag_eval_coverage_at_k": 0.800268817,
+            "pace_rag_eval_miss_at_k": 0.048387097,
+            "pace_rag_eval_budget_compliance": 1.0
+          }
+        },
+        "A11_k8": {
+          "run_id": "exp-a11-k8-m2-l0.7-c981e42d0d",
+          "target_config": {
+            "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
+            "arm": "A11",
+            "k": 8,
+            "max_per_source": 2,
+            "token_budget": 8192,
+            "mmr_lambda": 0.7
+          },
+          "metric_means": {
+            "pace_rag_eval_gold_source_recall": 0.653225806,
+            "pace_rag_eval_context_precision": 0.66906682,
+            "pace_rag_eval_context_recall": 0.790322581,
+            "pace_rag_eval_coverage_at_k": 0.79811828,
+            "pace_rag_eval_miss_at_k": 0.048387097,
+            "pace_rag_eval_budget_compliance": 1.0
+          }
+        },
+        "A00_src1": {
+          "run_id": "exp-a00-k16-m1-l0.7-aedc2b127a",
+          "target_config": {
+            "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
+            "arm": "A00",
+            "k": 16,
+            "max_per_source": 1,
+            "token_budget": 8192,
+            "mmr_lambda": 0.7
+          },
+          "metric_means": {
+            "pace_rag_eval_gold_source_recall": 0.637096774,
+            "pace_rag_eval_context_precision": 0.674347158,
+            "pace_rag_eval_context_recall": 0.774193548,
+            "pace_rag_eval_coverage_at_k": 0.800268817,
+            "pace_rag_eval_miss_at_k": 0.048387097,
+            "pace_rag_eval_budget_compliance": 1.0
+          }
+        },
+        "A11_src1": {
+          "run_id": "exp-a11-k16-m1-l0.7-dda59e518a",
+          "target_config": {
+            "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
+            "arm": "A11",
+            "k": 16,
+            "max_per_source": 1,
+            "token_budget": 8192,
+            "mmr_lambda": 0.7
+          },
+          "metric_means": {
+            "pace_rag_eval_gold_source_recall": 0.782258065,
+            "pace_rag_eval_context_precision": 0.666500256,
+            "pace_rag_eval_context_recall": 0.887096774,
+            "pace_rag_eval_coverage_at_k": 0.799462366,
+            "pace_rag_eval_miss_at_k": 0.016129032,
+            "pace_rag_eval_budget_compliance": 1.0
+          }
+        }
+      },
+      "contrasts": {
+        "A11_vs_A00_at_k8": {
+          "pace_rag_eval_gold_source_recall": {
+            "n": 62,
+            "mean_diff": 0.016129032,
+            "ci95": [
+              -0.032258065,
+              0.080645161
+            ],
+            "p_value": 0.766423358,
+            "improved": 2,
+            "worse": 1,
+            "ties": 59,
+            "metric": "pace_rag_eval_gold_source_recall",
+            "p_holm": 0.766423358,
+            "holm_family": "S2_budget_screen:pace_rag_eval_gold_source_recall",
+            "holm_family_size": 2,
+            "direction": "maximize"
+          },
+          "pace_rag_eval_context_precision": {
+            "n": 62,
+            "mean_diff": -0.006624424,
+            "ci95": [
+              -0.028033794,
+              0.013536866
+            ],
+            "p_value": 0.537546245,
+            "improved": 10,
+            "worse": 12,
+            "ties": 40,
+            "metric": "pace_rag_eval_context_precision",
+            "p_holm": 1.0,
+            "holm_family": "S2_budget_screen:pace_rag_eval_context_precision",
+            "holm_family_size": 2,
+            "direction": "maximize"
+          },
+          "pace_rag_eval_context_recall": {
+            "n": 62,
+            "mean_diff": 0.016129032,
+            "ci95": [
+              -0.032258065,
+              0.080645161
+            ],
+            "p_value": 0.766423358,
+            "improved": 2,
+            "worse": 1,
+            "ties": 59,
+            "metric": "pace_rag_eval_context_recall",
+            "p_holm": 0.766423358,
+            "holm_family": "S2_budget_screen:pace_rag_eval_context_recall",
+            "holm_family_size": 2,
+            "direction": "maximize"
+          },
+          "pace_rag_eval_coverage_at_k": {
+            "n": 62,
+            "mean_diff": -0.002150538,
+            "ci95": [
+              -0.021505376,
+              0.017204301
+            ],
+            "p_value": 0.897510249,
+            "improved": 2,
+            "worse": 2,
+            "ties": 58,
+            "metric": "pace_rag_eval_coverage_at_k",
+            "p_holm": 1.0,
+            "holm_family": "S2_budget_screen:pace_rag_eval_coverage_at_k",
+            "holm_family_size": 2,
+            "direction": "maximize"
+          },
+          "pace_rag_eval_miss_at_k": {
+            "n": 62,
+            "mean_diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0,
+            "improved": 0,
+            "worse": 0,
+            "ties": 62,
+            "metric": "pace_rag_eval_miss_at_k",
+            "p_holm": 1.0,
+            "holm_family": "S2_budget_screen:pace_rag_eval_miss_at_k",
+            "holm_family_size": 2,
+            "direction": "minimize"
+          },
+          "pace_rag_eval_budget_compliance": {
+            "n": 62,
+            "mean_diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0,
+            "improved": 0,
+            "worse": 0,
+            "ties": 62,
+            "metric": "pace_rag_eval_budget_compliance",
+            "p_holm": 1.0,
+            "holm_family": "S2_budget_screen:pace_rag_eval_budget_compliance",
+            "holm_family_size": 2,
+            "direction": "maximize"
+          }
+        },
+        "A11_vs_A00_at_src1": {
+          "pace_rag_eval_gold_source_recall": {
+            "n": 62,
+            "mean_diff": 0.14516129,
+            "ci95": [
+              0.064516129,
+              0.233870968
+            ],
+            "p_value": 0.00159984,
+            "improved": 10,
+            "worse": 0,
+            "ties": 52,
+            "metric": "pace_rag_eval_gold_source_recall",
+            "p_holm": 0.00319968,
+            "holm_family": "S2_budget_screen:pace_rag_eval_gold_source_recall",
+            "holm_family_size": 2,
+            "direction": "maximize"
+          },
+          "pace_rag_eval_context_precision": {
+            "n": 62,
+            "mean_diff": -0.007846902,
+            "ci95": [
+              -0.052688652,
+              0.035752848
+            ],
+            "p_value": 0.726227377,
+            "improved": 21,
+            "worse": 25,
+            "ties": 16,
+            "metric": "pace_rag_eval_context_precision",
+            "p_holm": 1.0,
+            "holm_family": "S2_budget_screen:pace_rag_eval_context_precision",
+            "holm_family_size": 2,
+            "direction": "maximize"
+          },
+          "pace_rag_eval_context_recall": {
+            "n": 62,
+            "mean_diff": 0.112903226,
+            "ci95": [
+              0.048387097,
+              0.193548387
+            ],
+            "p_value": 0.00829917,
+            "improved": 7,
+            "worse": 0,
+            "ties": 55,
+            "metric": "pace_rag_eval_context_recall",
+            "p_holm": 0.01659834,
+            "holm_family": "S2_budget_screen:pace_rag_eval_context_recall",
+            "holm_family_size": 2,
+            "direction": "maximize"
+          },
+          "pace_rag_eval_coverage_at_k": {
+            "n": 62,
+            "mean_diff": -0.000806452,
+            "ci95": [
+              -0.033064516,
+              0.030376344
+            ],
+            "p_value": 0.96490351,
+            "improved": 6,
+            "worse": 5,
+            "ties": 51,
+            "metric": "pace_rag_eval_coverage_at_k",
+            "p_holm": 1.0,
+            "holm_family": "S2_budget_screen:pace_rag_eval_coverage_at_k",
+            "holm_family_size": 2,
+            "direction": "maximize"
+          },
+          "pace_rag_eval_miss_at_k": {
+            "n": 62,
+            "mean_diff": -0.032258065,
+            "ci95": [
+              -0.080645161,
+              0.0
+            ],
+            "p_value": 0.269873013,
+            "improved": 0,
+            "worse": 2,
+            "ties": 60,
+            "metric": "pace_rag_eval_miss_at_k",
+            "p_holm": 0.539746026,
+            "holm_family": "S2_budget_screen:pace_rag_eval_miss_at_k",
+            "holm_family_size": 2,
+            "direction": "minimize"
+          },
+          "pace_rag_eval_budget_compliance": {
+            "n": 62,
+            "mean_diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0,
+            "improved": 0,
+            "worse": 0,
+            "ties": 62,
+            "metric": "pace_rag_eval_budget_compliance",
+            "p_holm": 1.0,
+            "holm_family": "S2_budget_screen:pace_rag_eval_budget_compliance",
+            "holm_family_size": 2,
+            "direction": "maximize"
+          }
+        }
+      },
+      "exploratory_slices": {
+        "A11_vs_A00_at_k8": {
+          "metric": "pace_rag_eval_gold_source_recall",
+          "analysis_policy": "descriptive_only_no_significance_tests",
+          "slices": {
+            "question_type": {
+              "cross_guideline": {
+                "n": 7,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "differential_diagnosis": {
+                "n": 4,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "genetic_counseling": {
+                "n": 2,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "measurement_standard": {
+                "n": 12,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "plane_identification": {
+                "n": 6,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "safety": {
+                "n": 9,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "structural_anomaly": {
+                "n": 9,
+                "mean_diff": 0.222222222,
+                "ci95": [
+                  0.0,
+                  0.555555556
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "workflow_decision": {
+                "n": 13,
+                "mean_diff": -0.076923077,
+                "ci95": [
+                  -0.230769231,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              }
+            },
+            "difficulty": {
+              "L1": {
+                "n": 20,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "L2": {
+                "n": 17,
+                "mean_diff": 0.117647059,
+                "ci95": [
+                  0.0,
+                  0.294117647
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "L3": {
+                "n": 16,
+                "mean_diff": -0.0625,
+                "ci95": [
+                  -0.1875,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "L4": {
+                "n": 9,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              }
+            },
+            "rag_arch_type": {
+              "basic": {
+                "n": 29,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "graph-enhanced": {
+                "n": 16,
+                "mean_diff": -0.0625,
+                "ci95": [
+                  -0.1875,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "multi-vector": {
+                "n": 17,
+                "mean_diff": 0.117647059,
+                "ci95": [
+                  0.0,
+                  0.294117647
+                ],
+                "label": "exploratory_descriptive_only"
+              }
+            }
+          }
+        },
+        "A11_vs_A00_at_src1": {
+          "metric": "pace_rag_eval_gold_source_recall",
+          "analysis_policy": "descriptive_only_no_significance_tests",
+          "slices": {
+            "question_type": {
+              "cross_guideline": {
+                "n": 7,
+                "mean_diff": 0.071428571,
+                "ci95": [
+                  0.0,
+                  0.214285714
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "differential_diagnosis": {
+                "n": 4,
+                "mean_diff": 0.125,
+                "ci95": [
+                  0.0,
+                  0.375
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "genetic_counseling": {
+                "n": 2,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "measurement_standard": {
+                "n": 12,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "plane_identification": {
+                "n": 6,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "safety": {
+                "n": 9,
+                "mean_diff": 0.222222222,
+                "ci95": [
+                  0.0,
+                  0.555555556
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "structural_anomaly": {
+                "n": 9,
+                "mean_diff": 0.555555556,
+                "ci95": [
+                  0.222222222,
+                  0.888888889
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "workflow_decision": {
+                "n": 13,
+                "mean_diff": 0.076923077,
+                "ci95": [
+                  0.0,
+                  0.230769231
+                ],
+                "label": "exploratory_descriptive_only"
+              }
+            },
+            "difficulty": {
+              "L1": {
+                "n": 20,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "L2": {
+                "n": 17,
+                "mean_diff": 0.352941176,
+                "ci95": [
+                  0.117647059,
+                  0.588235294
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "L3": {
+                "n": 16,
+                "mean_diff": 0.0625,
+                "ci95": [
+                  0.0,
+                  0.15625
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "L4": {
+                "n": 9,
+                "mean_diff": 0.222222222,
+                "ci95": [
+                  0.0,
+                  0.555555556
+                ],
+                "label": "exploratory_descriptive_only"
+              }
+            },
+            "rag_arch_type": {
+              "basic": {
+                "n": 29,
+                "mean_diff": 0.068965517,
+                "ci95": [
+                  0.0,
+                  0.172413793
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "graph-enhanced": {
+                "n": 16,
+                "mean_diff": 0.0625,
+                "ci95": [
+                  0.0,
+                  0.15625
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "multi-vector": {
+                "n": 17,
+                "mean_diff": 0.352941176,
+                "ci95": [
+                  0.117647059,
+                  0.588235294
+                ],
+                "label": "exploratory_descriptive_only"
+              }
+            }
+          }
+        }
+      },
+      "gates": [
+        {
+          "gate_id": "S2_k8_direction_check",
+          "stage_id": "S2_budget_screen",
+          "contrast": "A11_vs_A00_at_k8",
+          "metric": "pace_rag_eval_gold_source_recall",
+          "condition": "ci_positive",
+          "passed": false,
+          "mean_diff": 0.016129032,
+          "ci95": [
+            -0.032258065,
+            0.080645161
+          ],
+          "p_raw": 0.766423358,
+          "p_holm": 0.766423358,
+          "action": "Direction does not hold at k=8; document budget instability and do not promote sensitivity as a finding."
+        },
+        {
+          "gate_id": "S2_src1_direction_check",
+          "stage_id": "S2_budget_screen",
+          "contrast": "A11_vs_A00_at_src1",
+          "metric": "pace_rag_eval_gold_source_recall",
+          "condition": "ci_positive",
+          "passed": true,
+          "mean_diff": 0.14516129,
+          "ci95": [
+            0.064516129,
+            0.233870968
+          ],
+          "p_raw": 0.00159984,
+          "p_holm": 0.00319968,
+          "action": "Source-cap=1 shows a positive exploratory contrast; hand off as a candidate hypothesis for a future frozen sensitivity/ablation protocol, not as a confirmatory claim."
+        }
+      ]
+    },
+    "S3_mmr_comparison": {
+      "stage_id": "S3_mmr_comparison",
+      "kind": "comparison",
+      "title": "Coupled arm comparison - MMR vs applicability filter + de-duplication",
+      "hypothesis": "Exploratory comparison: S_mmr and A11 trade off source diversity and applicability on the shared frozen pool.",
+      "status": "analyzed",
+      "scope_label": "development_reuse_exploratory_only",
+      "inference_policy": "development_evidence_descriptive_paired_contrasts",
+      "experiments": {
+        "A11": {
+          "run_id": "exp-a11-k16-m2-l0.7-b093f48f1d",
+          "target_config": {
+            "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
+            "arm": "A11",
+            "k": 16,
+            "max_per_source": 2,
+            "token_budget": 8192,
+            "mmr_lambda": 0.7
+          },
+          "metric_means": {
+            "pace_rag_eval_gold_source_recall": 0.653225806,
+            "pace_rag_eval_context_precision": 0.669290835,
+            "pace_rag_eval_context_recall": 0.790322581,
+            "pace_rag_eval_coverage_at_k": 0.79811828,
+            "pace_rag_eval_miss_at_k": 0.048387097,
+            "pace_rag_eval_budget_compliance": 1.0
+          }
+        },
+        "S_mmr": {
+          "run_id": "exp-s_mmr-k16-m2-l0.7-dfd6cf2308",
+          "target_config": {
+            "snapshot": "eval/benchmark/results/pace_research/r0/snapshot",
+            "arm": "S_mmr",
+            "k": 16,
+            "max_per_source": 2,
+            "token_budget": 8192,
+            "mmr_lambda": 0.7
+          },
+          "metric_means": {
+            "pace_rag_eval_gold_source_recall": 0.620967742,
+            "pace_rag_eval_context_precision": 0.641897081,
+            "pace_rag_eval_context_recall": 0.774193548,
+            "pace_rag_eval_coverage_at_k": 0.805645161,
+            "pace_rag_eval_miss_at_k": 0.048387097,
+            "pace_rag_eval_budget_compliance": 1.0
+          }
+        }
+      },
+      "contrasts": {
+        "S_mmr_vs_A11": {
+          "pace_rag_eval_gold_source_recall": {
+            "n": 62,
+            "mean_diff": -0.032258065,
+            "ci95": [
+              -0.096774194,
+              0.032258065
+            ],
+            "p_value": 0.443555644,
+            "improved": 1,
+            "worse": 3,
+            "ties": 58,
+            "metric": "pace_rag_eval_gold_source_recall",
+            "p_holm": 0.443555644,
+            "holm_family": "S3_mmr_comparison:pace_rag_eval_gold_source_recall",
+            "holm_family_size": 1,
+            "direction": "maximize"
+          },
+          "pace_rag_eval_context_precision": {
+            "n": 62,
+            "mean_diff": -0.027393753,
+            "ci95": [
+              -0.057878904,
+              0.002784338
+            ],
+            "p_value": 0.082291771,
+            "improved": 12,
+            "worse": 22,
+            "ties": 28,
+            "metric": "pace_rag_eval_context_precision",
+            "p_holm": 0.082291771,
+            "holm_family": "S3_mmr_comparison:pace_rag_eval_context_precision",
+            "holm_family_size": 1,
+            "direction": "maximize"
+          },
+          "pace_rag_eval_context_recall": {
+            "n": 62,
+            "mean_diff": -0.016129032,
+            "ci95": [
+              -0.080645161,
+              0.032258065
+            ],
+            "p_value": 0.766423358,
+            "improved": 1,
+            "worse": 2,
+            "ties": 59,
+            "metric": "pace_rag_eval_context_recall",
+            "p_holm": 0.766423358,
+            "holm_family": "S3_mmr_comparison:pace_rag_eval_context_recall",
+            "holm_family_size": 1,
+            "direction": "maximize"
+          },
+          "pace_rag_eval_coverage_at_k": {
+            "n": 62,
+            "mean_diff": 0.007526882,
+            "ci95": [
+              -0.016129032,
+              0.032258065
+            ],
+            "p_value": 0.558244176,
+            "improved": 4,
+            "worse": 3,
+            "ties": 55,
+            "metric": "pace_rag_eval_coverage_at_k",
+            "p_holm": 0.558244176,
+            "holm_family": "S3_mmr_comparison:pace_rag_eval_coverage_at_k",
+            "holm_family_size": 1,
+            "direction": "maximize"
+          },
+          "pace_rag_eval_miss_at_k": {
+            "n": 62,
+            "mean_diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0,
+            "improved": 0,
+            "worse": 0,
+            "ties": 62,
+            "metric": "pace_rag_eval_miss_at_k",
+            "p_holm": 1.0,
+            "holm_family": "S3_mmr_comparison:pace_rag_eval_miss_at_k",
+            "holm_family_size": 1,
+            "direction": "minimize"
+          },
+          "pace_rag_eval_budget_compliance": {
+            "n": 62,
+            "mean_diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0,
+            "improved": 0,
+            "worse": 0,
+            "ties": 62,
+            "metric": "pace_rag_eval_budget_compliance",
+            "p_holm": 1.0,
+            "holm_family": "S3_mmr_comparison:pace_rag_eval_budget_compliance",
+            "holm_family_size": 1,
+            "direction": "maximize"
+          }
+        }
+      },
+      "exploratory_slices": {
+        "S_mmr_vs_A11": {
+          "metric": "pace_rag_eval_gold_source_recall",
+          "analysis_policy": "descriptive_only_no_significance_tests",
+          "slices": {
+            "question_type": {
+              "cross_guideline": {
+                "n": 7,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "differential_diagnosis": {
+                "n": 4,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "genetic_counseling": {
+                "n": 2,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "measurement_standard": {
+                "n": 12,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "plane_identification": {
+                "n": 6,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "safety": {
+                "n": 9,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "structural_anomaly": {
+                "n": 9,
+                "mean_diff": -0.333333333,
+                "ci95": [
+                  -0.666666667,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "workflow_decision": {
+                "n": 13,
+                "mean_diff": 0.076923077,
+                "ci95": [
+                  0.0,
+                  0.230769231
+                ],
+                "label": "exploratory_descriptive_only"
+              }
+            },
+            "difficulty": {
+              "L1": {
+                "n": 20,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "L2": {
+                "n": 17,
+                "mean_diff": -0.117647059,
+                "ci95": [
+                  -0.294117647,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "L3": {
+                "n": 16,
+                "mean_diff": 0.0,
+                "ci95": [
+                  -0.1875,
+                  0.1875
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "L4": {
+                "n": 9,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              }
+            },
+            "rag_arch_type": {
+              "basic": {
+                "n": 29,
+                "mean_diff": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "graph-enhanced": {
+                "n": 16,
+                "mean_diff": 0.0,
+                "ci95": [
+                  -0.1875,
+                  0.1875
+                ],
+                "label": "exploratory_descriptive_only"
+              },
+              "multi-vector": {
+                "n": 17,
+                "mean_diff": -0.117647059,
+                "ci95": [
+                  -0.294117647,
+                  0.0
+                ],
+                "label": "exploratory_descriptive_only"
+              }
+            }
+          }
+        }
+      },
+      "gates": [
+        {
+          "gate_id": "S3_mmr_vs_A11_direction",
+          "stage_id": "S3_mmr_comparison",
+          "contrast": "S_mmr_vs_A11",
+          "metric": "pace_rag_eval_gold_source_recall",
+          "condition": "ci_positive",
+          "passed": false,
+          "mean_diff": -0.032258065,
+          "ci95": [
+            -0.096774194,
+            0.032258065
+          ],
+          "p_raw": 0.443555644,
+          "p_holm": 0.443555644,
+          "action": "MMR does not clear a positive CI over A11; retain A11 as default development selector."
+        }
+      ]
+    }
+  },
+  "coupling_map": [
+    {
+      "id": "S1_to_S2_gate",
+      "from": [
+        "S1_H1_factorial"
+      ],
+      "to": "S2_budget_screen",
+      "coupling": "gated_followup",
+      "gate": "S1_to_S2_signal",
+      "status": "not_evaluated"
+    },
+    {
+      "id": "S1_shared_A11_to_S3",
+      "from": [
+        "S1_H1_factorial"
+      ],
+      "to": "S3_mmr_comparison",
+      "coupling": "shared_baseline_experiment",
+      "shared_experiment": "A11",
+      "status": "not_verified",
+      "shared_run_id": null
+    },
+    {
+      "id": "dev_evidence_to_ablation_design",
+      "from": [
+        "S1_H1_factorial",
+        "S2_budget_screen"
+      ],
+      "to": "M2_H1_component_ablation",
+      "coupling": "hypothesis_handoff_blocked_until_freeze",
+      "status": "handoff_blocked_until_freeze"
+    },
+    {
+      "id": "dev_comparison_to_confirmatory",
+      "from": [
+        "S1_H1_factorial",
+        "S3_mmr_comparison"
+      ],
+      "to": "M1_confirmatory_H2",
+      "coupling": "blocked_confirmatory_gate",
+      "status": "blocked"
+    },
+    {
+      "id": "external_panels_separate",
+      "from": [
+        "X1_external_E1_E2_E3",
+        "X2_controlled_E4_E5",
+        "X3_reliability_E6_E7"
+      ],
+      "to": "M1_confirmatory_H2",
+      "coupling": "separate_protocol_no_merging",
+      "status": "separate"
+    }
+  ],
+  "warnings": [
+    "All executed stages use development_reuse questions; results are diagnostic/exploratory only.",
+    "Exploratory slices are descriptive and carry no significance claims.",
+    "Confirmatory H2, H3, ablation, and external panels are recorded as blocked/separate boundaries."
+  ]
+}

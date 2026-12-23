@@ -53,5 +53,15 @@ eval/benchmark/medical/results/shared_api_qa/**/*.jsonl
 eval/benchmark/medical/results/shared_api_qa/**/graphrag_build/
 eval/benchmark/medical/results/shared_api_qa/**/.*.lock
 
+# Run-state files under shared_api_qa: rewritten per run, not evidence
+eval/benchmark/medical/results/shared_api_qa/**/status*.json
+eval/benchmark/medical/results/shared_api_qa/**/*_status*.json
+eval/benchmark/medical/results/shared_api_qa/**/*plan.json
+eval/benchmark/medical/results/shared_api_qa/**/last_run.json
+
+# Generated HTML renderings of tracked Markdown reports
+eval/reports/*.html
+/pace-rag-work-data-report.html
+
 # Local agent session state
 .dsh-pi/
