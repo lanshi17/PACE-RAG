@@ -61,6 +61,7 @@ from prenatal_rag.evidence.joint_selection import (  # noqa: E402
     EvidenceVersion,
     JointCandidate,
     JointSelection,
+    JointSelectionConfig,
     SelectedItem,
     candidate_bucket,
     candidate_token_cost,
@@ -253,6 +254,7 @@ def _to_selection(
     comparison_requirement: Any | None = None,
     k: int = K,
     token_budget: int = TOKEN_BUDGET,
+    include_evidence_level: bool = True,
 ) -> JointSelection:
     """把 A11/S_mmr 的锚点序列包装成同一 ``JointSelection`` 结构。"""
     by_id = {candidate.id: candidate for candidate in candidates}
@@ -265,12 +267,18 @@ def _to_selection(
                 candidate=candidate,
                 bucket=candidate_bucket(candidate, required_roles=required_roles),
                 index=step,
-                render_line=render_candidate_line(candidate, step),
-                tokens=candidate_token_cost(candidate),
+                render_line=render_candidate_line(
+                    candidate, step, include_evidence_level=include_evidence_level
+                ),
+                tokens=candidate_token_cost(
+                    candidate, include_evidence_level=include_evidence_level
+                ),
                 selection_step=step,
             )
         )
-        used += candidate_token_cost(candidate)
+        used += candidate_token_cost(
+            candidate, include_evidence_level=include_evidence_level
+        )
     role_coverage = frozenset(
         role
         for item in items
@@ -283,13 +291,12 @@ def _to_selection(
         requested=comparison_requested_flag or comparison_requirement is not None,
         requirement=comparison_requirement,
     )
-    from prenatal_rag.evidence.joint_selection import JointSelectionConfig
-
     config = JointSelectionConfig(
         k=k,
         token_budget=token_budget,
         required_roles=required_roles,
         comparison_intent=comparison_requested_flag,
+        include_evidence_level=include_evidence_level,
     )
     return JointSelection(
         selected=tuple(items),
@@ -339,9 +346,12 @@ def select_for_arm(
     token_budget: int = TOKEN_BUDGET,
     max_per_source: int = MAX_PER_SOURCE,
     mmr_lambda: float = MMR_LAMBDA,
+    include_evidence_level: bool = True,
 ) -> tuple[JointSelection, dict[str, Any]]:
     """三臂分流点：只有选择策略不同，其余完全相同；参数来自运行 spec。"""
-    cost_of = lambda candidate: candidate_token_cost(candidate)  # noqa: E731
+    cost_of = lambda candidate: candidate_token_cost(
+        candidate, include_evidence_level=include_evidence_level
+    )  # noqa: E731
     if arm == "P":
         selection = select_joint(
             candidates,
@@ -350,6 +360,13 @@ def select_for_arm(
             required_roles=required_roles,
             comparison_intent=comparison_requested_flag or comparison_requirement is not None,
             comparison=comparison_requirement,
+            config=JointSelectionConfig(
+                k=k,
+                token_budget=token_budget,
+                required_roles=required_roles,
+                comparison_intent=comparison_requested_flag or comparison_requirement is not None,
+                include_evidence_level=include_evidence_level,
+            ),
         )
         return selection, {"arm": arm, "strategy": CONFIG_VERSION}
     if arm == "A11":
@@ -373,6 +390,7 @@ def select_for_arm(
                 arm=arm,
                 k=k,
                 token_budget=token_budget,
+                include_evidence_level=include_evidence_level,
             ),
             {"arm": arm, "strategy": f"select_arm(prefilter, c={max_per_source})"},
         )
@@ -400,6 +418,7 @@ def select_for_arm(
                 arm=arm,
                 k=k,
                 token_budget=token_budget,
+                include_evidence_level=include_evidence_level,
             ),
             {"arm": arm, "strategy": f"mmr(lambda={mmr_lambda}, no filter, no source cap)"},
         )

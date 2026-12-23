@@ -194,6 +194,7 @@ def _select(
         k=K,
         token_budget=TOKEN_BUDGET,
         required_roles=DEFAULT_REQUIRED_ROLES,
+        include_evidence_level=False,
     )
     selection = select_joint(
         prepared,

@@ -34,6 +34,16 @@ class EvidenceRole(str, Enum):
     BACKGROUND = "background"  # 补充背景，不需承担直接支持
 
 
+_LEGACY_ROLE_ALIASES = {"observation": "case_data"}
+
+
+def parse_evidence_role(role: EvidenceRole | str) -> EvidenceRole:
+    """Parse a stored/frozen role label, mapping legacy observation to case_data."""
+    if isinstance(role, EvidenceRole):
+        return role
+    return EvidenceRole(_LEGACY_ROLE_ALIASES.get(str(role), str(role)))
+
+
 class EvidenceLevel(str, Enum):
     """证据分级：一级为权威指南，二级为病例/观察数据。"""
 
@@ -221,6 +231,7 @@ __all__ = [
     "EvidenceRole",
     "SelectedEvidence",
     "SupersessionGraph",
+    "parse_evidence_role",
     "evidence_level_for_roles",
     "evidence_level_rank",
     "select_evidence",

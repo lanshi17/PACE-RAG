@@ -124,20 +124,52 @@ def _read_only_db() -> sqlite3.Connection:
     return sqlite3.connect(f"file:{(REPO / EVIDENCE_DB).as_posix()}?mode=ro", uri=True)
 
 
+def _resolve_repo_path(value: str | Path) -> Path:
+    """Map archived relative/absolute paths to the current layout when present."""
+    raw = Path(str(value))
+    if raw.is_absolute():
+        if raw.is_file():
+            return raw
+        text = str(raw)
+        marker = "/06_PACE_RAG/benchmark/"
+        if marker in text:
+            alt = Path(text.replace(marker, "/06_PACE_RAG/eval/benchmark/", 1))
+            if alt.is_file():
+                return alt
+        marker = "/06_PACE_RAG/prenatal_rag/"
+        if marker in text:
+            alt = Path(text.replace(marker, "/06_PACE_RAG/src/prenatal_rag/", 1))
+            if alt.is_file():
+                return alt
+        return raw
+    candidates = [REPO / raw]
+    text = raw.as_posix()
+    if text.startswith("benchmark/"):
+        candidates.append(REPO / "eval" / raw)
+    if text.startswith("prenatal_rag/"):
+        candidates.append(REPO / "src" / raw)
+    if text.startswith("docs/"):
+        candidates.append(REPO / "docs" / "archive" / Path(text).relative_to("docs"))
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    return candidates[0]
+
+
 # ── 输入与冻结核查 ────────────────────────────────────────────────────────
 def check_inputs() -> dict[str, Any]:
     payload = json.loads((REPO / INPUTS).read_text(encoding="utf-8"))
     frozen = payload["frozen_inputs"]
     missing, mismatched = [], []
     for rel, want in frozen.items():
-        path = REPO / rel
+        path = _resolve_repo_path(rel)
         if not path.is_file():
             missing.append(rel)
         elif _sha(path) != want:
             mismatched.append(rel)
     runtime = payload["immutable_runtime_sha256"]
-    rt_missing = [rel for rel in runtime if not (REPO / rel).is_file()]
-    rt_mismatched = [rel for rel, want in runtime.items() if (REPO / rel).is_file() and _sha(REPO / rel) != want]
+    rt_missing = [rel for rel in runtime if not _resolve_repo_path(rel).is_file()]
+    rt_mismatched = [rel for rel, want in runtime.items() if _resolve_repo_path(rel).is_file() and _sha(_resolve_repo_path(rel)) != want]
     rt_bad = [*rt_missing, *rt_mismatched]
     db = REPO / EVIDENCE_DB
     con = _read_only_db()
@@ -160,7 +192,7 @@ def check_inputs() -> dict[str, Any]:
                     "mismatched": rt_mismatched, "n_missing": len(rt_missing),
                     "n_mismatched": len(rt_mismatched), "n_bad": len(rt_bad),
                     "map_sha256": hashlib.sha256(
-                        json.dumps({k: _sha(REPO / k) for k in runtime if (REPO / k).is_file()}, sort_keys=True).encode()
+                        json.dumps({k: _sha(_resolve_repo_path(k)) for k in runtime if _resolve_repo_path(k).is_file()}, sort_keys=True).encode()
                     ).hexdigest(),
                     "ok": not rt_bad},
         "database": {"path": str(EVIDENCE_DB), "sha256": db_sha,
@@ -225,7 +257,7 @@ def _anchor_info() -> tuple[dict[tuple[str, int], dict[str, Any]], dict[str, str
 def _build_context() -> dict[str, Any]:
     """一次性重建十题候选池、三臂选集/包/消息哈希，供结构与记录校验共用。"""
     from prenatal_rag.evidence.joint_selection import objective_value
-    from prenatal_rag.evidence.selection import EvidenceRole
+    from prenatal_rag.evidence.selection import parse_evidence_role
 
     pe, units_payload, units, dataset, rows, pool_inputs, pool_status, metadata = _load_core()
     anchors, source_texts = _anchor_info()
@@ -244,7 +276,9 @@ def _build_context() -> dict[str, Any]:
             # requirements are part of the original selection input; current
             # role inference may have evolved since the batch was frozen.
             saved_config = units[(qid, arm)]["package"]["config"]
-            saved_roles = frozenset(EvidenceRole(role) for role in saved_config["required_roles"])
+            saved_roles = frozenset(
+                parse_evidence_role(role) for role in saved_config["required_roles"]
+            )
             selection, meta = pe.select_for_arm(
                 arm,
                 candidates,
@@ -255,6 +289,7 @@ def _build_context() -> dict[str, Any]:
                 token_budget=8192,
                 max_per_source=2,
                 mmr_lambda=0.7,
+                include_evidence_level=False,
             )
             package = pe.build_package_from_selection(
                 question=str(question["question"]), selection=selection
@@ -1460,7 +1495,7 @@ def validate_records(records_dir: Path, *, context: Mapping[str, Any] | None = N
             problems.append(f"{qid}: must_have 与数据集不一致")
 
         sup = rec.get("supersedes") or {}
-        v2_path = REPO / str(sup.get("path") or "")
+        v2_path = _resolve_repo_path(str(sup.get("path") or ""))
         if not sup.get("path") or not v2_path.is_file():
             problems.append(f"{qid}: 缺少 supersedes v2 路径")
         elif _sha(v2_path) != sup.get("sha256"):
@@ -1471,7 +1506,11 @@ def validate_records(records_dir: Path, *, context: Mapping[str, Any] | None = N
                 problems.append(f"{qid}: supersedes.previous_version 与被替代记录版本不符")
 
         binding = rec.get("source_binding") or {}
-        if binding.get("units_path") != str(EVAL04_UNITS):
+        bound_units = _resolve_repo_path(str(binding.get("units_path") or ""))
+        if (
+            not binding.get("units_path")
+            or bound_units.resolve() != (REPO / EVAL04_UNITS).resolve()
+        ):
             problems.append(f"{qid}: units_path 绑定缺失")
         if binding.get("units_sha256") != _sha(REPO / EVAL04_UNITS):
             problems.append(f"{qid}: units_sha256 与当前单元文件不符")

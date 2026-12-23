@@ -53,12 +53,20 @@ def test_runtime_missing_entries_are_reported_without_hashing_missing_files() ->
 
 
 def test_eval05_failure_payload_keeps_all_freeze_failure_categories(
-    capsys: pytest.CaptureFixture[str],
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     from benchmark.pace_research import eval05_preflight as module
 
-    # The real frozen input is intentionally drifted; check-only must still
-    # expose every category without writing a package.
+    # Inject a drifted snapshot while exercising the real freeze-check shape;
+    # check-only must expose every category without writing a package.
+    original = module.freeze_check
+    drifted = json.loads(
+        Path("docs/archive/2026-11-07/pace-eval05-preflight-r4-inputs.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    drifted["frozen_inputs"]["src/prenatal_rag/service/search.py"] = "0" * 64
+    monkeypatch.setattr(module, "freeze_check", lambda _inputs: original(drifted))
     out = Path("/tmp/pace-eval05-failure-reporting")
     if out.exists():
         import shutil

@@ -112,7 +112,10 @@ def _select_candidates(
         facet_reserve_ids=frozenset(reserve_ids),
     )
     config = JointSelectionConfig(
-        k=K, token_budget=TOKEN_BUDGET, required_roles=DEFAULT_REQUIRED_ROLES
+        k=K,
+        token_budget=TOKEN_BUDGET,
+        required_roles=DEFAULT_REQUIRED_ROLES,
+        include_evidence_level=False,
     )
     selected = select_joint(
         candidates,

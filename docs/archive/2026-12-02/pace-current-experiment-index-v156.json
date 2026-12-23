@@ -1,0 +1,333 @@
+{
+  "artifact": "pace-current-experiment-index-v156",
+  "status": "current_local_offline_index",
+  "external_requests": 0,
+  "items": {
+    "current_state": "docs/archive/2026-12-02/pace-current-experiment-state.md",
+    "manifest": "docs/archive/2026-12-02/pace-eval05-preflight-r10-current-source-inputs.json",
+    "supplement": "docs/archive/2026-12-02/pace-eval05-r6-http-line-current-supplement-v99.json",
+    "full_validation": "docs/archive/2026-12-02/pace-eval05-r9-restricted-loopback-v40-validation.json",
+    "regression": "docs/archive/2026-12-02/pace-current-source-regression-v34.json",
+    "fragment_rank_result": "docs/archive/2026-12-02/pace-fragment-rank-paired-exploration.json",
+    "fragment_rank_ablation": "docs/archive/2026-12-02/pace-fragment-rank-only-paired-ablation.json",
+    "review_packet": "docs/archive/2026-12-02/pace-fragment-rank-three-arm-review-packet.json.gz",
+    "review_csv": "docs/archive/2026-12-02/pace-fragment-rank-three-arm-review.csv",
+    "review_html": "docs/archive/2026-12-02/pace-fragment-rank-three-arm-review.html",
+    "goal_audit": "docs/archive/2026-12-02/pace-goal-audit-v156.json",
+    "goal_audit_validation": "docs/archive/2026-12-02/pace-current-experiment-index-v156-validation.json",
+    "supplement_current": "docs/archive/2026-12-02/pace-eval05-r6-http-line-current-supplement-v99.json",
+    "blind_review_tool": "eval/benchmark/pace_research/fragment_rank_review_blind.py",
+    "blind_review_test": "tests/test_fragment_rank_review_blind.py",
+    "blind_review_csv": "docs/archive/2026-12-02/pace-fragment-rank-three-arm-blind-review.csv",
+    "blind_review_html": "docs/archive/2026-12-02/pace-fragment-rank-three-arm-blind-review.html",
+    "blind_review_key": "docs/archive/2026-12-02/pace-fragment-rank-three-arm-blind-key.json",
+    "fragment_policy_replay_check": "docs/archive/2026-12-02/pace-fragment-policy-replay-check-v2.json",
+    "service_candidate_depth_sweep": "docs/archive/2026-12-02/pace-service-candidate-depth-sweep-current-r6.json",
+    "service_candidate_depth_sweep_binding": "docs/archive/2026-12-02/pace-service-candidate-depth-sweep-current-r6-binding.json",
+    "current_experiment_audit": "docs/archive/2026-12-02/pace-current-experiment-audit-v146.json",
+    "polarity_challenge": "docs/archive/2026-12-02/pace-claim-guard-polarity-challenge-v6.json",
+    "polarity_historical_replay": "docs/archive/2026-12-02/pace-claim-guard-polarity-historical-replay-v5.json",
+    "polarity_integration_test": "tests/test_polarity_publication_integration.py",
+    "network_guard_test": "tests/test_eval05_offline_network_guard.py",
+    "claim_guard_test": "tests/test_claim_guard.py",
+    "polarity_precision_comparison": "docs/archive/2026-12-02/pace-claim-guard-polarity-precision-comparison-v1.json",
+    "temporal_variant_comparison": "docs/archive/2026-12-02/pace-claim-guard-temporal-variant-comparison-v1.json",
+    "frontier_gate_sweep": "docs/archive/2026-12-02/pace-frontier-gate-sweep-current-v1.json",
+    "frontier_holdout": "docs/archive/2026-12-02/pace-frontier-holdout-current-v1.json",
+    "frontier_gate_holdout": "docs/archive/2026-12-02/pace-frontier-gate-holdout-current-v1.json",
+    "frontier_answer_verify": "docs/archive/2026-12-02/pace-frontier-answer-verify-gated-v3.json",
+    "publication_gate_matrix": "docs/archive/2026-12-02/pace-publication-gate-matrix-v2.json",
+    "version_mixed_probe": "eval/benchmark/pace_research/version_mixed_comparison_probe.py",
+    "version_mixed_probe_test": "tests/test_version_mixed_comparison_probe.py",
+    "reme_head_reserve_preflight": "docs/archive/2026-12-02/pace-reme-head-reserve-preflight-current-v1.json",
+    "reme_head_reserve_preflight_source": "eval/benchmark/pace_research/frontier_head_reserve_preflight.py",
+    "reme_head_reserve_preflight_test": "tests/test_reme_head_reserve_current_preflight.py",
+    "reme_head_reserve_posthoc_audit": "docs/archive/2026-12-02/pace-reme-head-reserve-posthoc-audit-v1.json",
+    "reme_head_reserve_posthoc_source": "eval/benchmark/pace_research/reme_head_reserve_posthoc_audit.py",
+    "reme_head_reserve_posthoc_test": "tests/test_reme_head_reserve_posthoc_audit.py",
+    "reme_endpoint_reserve_preflight": "docs/archive/2026-12-02/pace-reme-endpoint-reserve-current-preflight-v2.json",
+    "reme_endpoint_reserve_preflight_source": "eval/benchmark/pace_research/reme_endpoint_reserve_current_preflight.py",
+    "reme_endpoint_reserve_preflight_test": "tests/test_reme_endpoint_reserve_current_preflight.py",
+    "reme_endpoint_reserve_posthoc": "docs/archive/2026-12-02/pace-reme-endpoint-reserve-posthoc-audit-v3.json",
+    "reme_endpoint_reserve_posthoc_source": "eval/benchmark/pace_research/reme_endpoint_reserve_posthoc_audit.py",
+    "reme_endpoint_reserve_posthoc_test": "tests/test_reme_endpoint_reserve_posthoc_audit.py",
+    "current_state_references_test": "tests/test_current_state_references.py",
+    "reme_context_binding_audit": "docs/archive/2026-12-02/pace-reme-context-binding-audit-v2.json",
+    "reme_context_binding_audit_source": "eval/benchmark/pace_research/reme_context_binding_audit.py",
+    "reme_context_binding_audit_test": "tests/test_reme_context_binding_audit.py",
+    "reme_runtime_label_probe": "docs/archive/2026-12-02/pace-reme-runtime-label-probe-v1.json",
+    "reme_runtime_label_probe_source": "eval/benchmark/pace_research/reme_runtime_label_probe.py",
+    "reme_runtime_label_probe_test": "tests/test_reme_runtime_label_probe.py",
+    "reme_qa_runtime_contract_probe": "docs/archive/2026-12-02/pace-reme-qa-runtime-contract-probe-v1.json",
+    "reme_qa_runtime_contract_source": "src/pace_runtime/qa.py",
+    "reme_qa_runtime_contract_test": "tests/test_reme_qa_runtime_contract_probe.py",
+    "reme_fail_closed_probe": "docs/archive/2026-12-02/pace-reme-fail-closed-probe-v2.json",
+    "reme_fail_closed_source": "src/pace_runtime/qa.py",
+    "reme_fail_closed_test": "tests/test_reme_fail_closed_probe.py",
+    "reme_dropped_citation_probe": "docs/archive/2026-12-02/pace-reme-dropped-citation-probe-v1.json",
+    "reme_dropped_citation_source": "src/prenatal_rag/service/verify.py",
+    "reme_dropped_citation_test": "tests/test_reme_dropped_citation_probe.py",
+    "reme_compaction_fail_closed_probe": "docs/archive/2026-12-02/pace-reme-compaction-fail-closed-probe-v1.json",
+    "reme_compaction_fail_closed_source": "src/pace_runtime/qa.py",
+    "reme_compaction_fail_closed_test": "tests/test_reme_compaction_fail_closed_probe.py",
+    "reme_http_roundtrip_probe": "docs/archive/2026-12-02/pace-reme-http-roundtrip-probe-v5.json",
+    "reme_http_roundtrip_source": "src/prenatal_rag/service/http.py",
+    "reme_http_roundtrip_test": "tests/test_reme_http_roundtrip_probe.py",
+    "reme_http_comparison_gate_probe": "docs/archive/2026-12-02/pace-reme-http-comparison-gate-probe-v2.json",
+    "reme_http_comparison_gate_source": "src/prenatal_rag/service/http.py",
+    "reme_http_comparison_gate_test": "tests/test_reme_http_comparison_gate_probe.py",
+    "goal_audit_evidence_test": "tests/test_goal_audit_evidence_hashes.py",
+    "rebuild_tool": "eval/benchmark/pace_research/rebuild_current_experiment.py",
+    "rebuild_tool_test": "tests/test_rebuild_current_experiment.py",
+    "current_supplement_validation": "docs/archive/2026-12-02/pace-eval05-r6-http-line-current-supplement-v99-validation.json",
+    "validation_run": "docs/archive/2026-12-02/pace-local-validation-run-v110.json",
+    "experiment_protocol": "docs/archive/2026-12-02/pace-experiment-protocol-contract-v1.json",
+    "holdout_registration_preflight": "docs/archive/2026-12-02/pace-independent-holdout-preflight-sample-v1.json",
+    "experiment_execution_gate_source": "eval/benchmark/pace_research/experiment_execution_gate.py",
+    "experiment_execution_gate_test": "tests/test_experiment_execution_gate.py",
+    "experiment_execution_gate": "docs/archive/2026-12-02/pace-experiment-execution-gate-independent-semantic-holdout-v1.json",
+    "experiment_protocol_mutation_audit": "docs/archive/2026-12-02/pace-experiment-protocol-mutation-audit-v1.json",
+    "experiment_readiness_summary": "docs/archive/2026-12-02/pace-experiment-readiness-summary-v1.json",
+    "partial_metric_frontier": "docs/archive/2026-12-02/pace-partial-metric-frontier-v1.json",
+    "experiment_frontier_registry": "docs/archive/2026-12-03/pace-experiment-frontier-registry-v10.json"
+  },
+  "sha256": {
+    "manifest": "8993230bb6ff3780ad172098e4ae12eee5629b481ffb18c47e1f03bb9328b8d5",
+    "supplement": "ece27ff0783f0e38938caa0fb73691cb8b297a59817c9c43f260c6c18b10d006",
+    "full_validation": "00a9822098792d1a76d0e48942a16f22113e004bc1fdef98d20fce0f19818e92",
+    "regression": "1adff5d24baef9b8100ed5a59a6d959198a47b95da064bba7796a22e918d7c40",
+    "fragment_rank_result": "3489f4e01efc0e1d3a36dc02f01b55d8b3c81ad09aefb1a563406de4a3a8f524",
+    "fragment_rank_ablation": "4204363ba2b88b91d588ff1860dd4e5ecea3805e06e7bf412e61fecfd9b6ac1a",
+    "review_packet": "ab443075b5081514f53495273e5c720a49016a6747c8e9bef426a9e3ebd52485",
+    "review_csv": "e9bc9d227a9c316f941aeb82cc8270f998e0a973d01bffc158233a230b921ddc",
+    "review_html": "9937c13be19af0d78171585848c427318ebeeca1521bc42770f18a27ec41d061",
+    "goal_audit": "9e34fbb54d4f26b0ff8635873216a388f304c6bc18c1846bde16f4a75911ff15",
+    "supplement_current": "ece27ff0783f0e38938caa0fb73691cb8b297a59817c9c43f260c6c18b10d006",
+    "blind_review_tool": "1e6a345add901e93823fe51bda819d1241cd506ab8c68093c6fe4d3fbcb1f490",
+    "blind_review_test": "ddb5ce7af8011efb38bd77e32e44daa3b182f78d38a4c3caaaffb53cd2fb9998",
+    "blind_review_csv": "868ca70b92948f1b75150a3b4209a59cd75a9145b7b083ea1d549c3fc0e83e90",
+    "blind_review_html": "86efe1e9528e9845611e91f2bf05586afcf7a8ef2d3628306ccc5173b794f595",
+    "blind_review_key": "9d95effa3ddd2e61f8a1206595e722e0e8c49a870aaddae0a067a878886729e2",
+    "fragment_policy_replay_check": "e49d73e7f8dbe290f8b15facc57393f02f207734f9e76c4cd276de38905f4abe",
+    "service_candidate_depth_sweep": "d35193e45b7664610b41f2d19a4cfb289d40cd19f2acc29488a77158e6d2982d",
+    "service_candidate_depth_sweep_binding": "e27e18113b3e16e25c6edce77538d161f6ade77c40e3eb328e7560691a949694",
+    "polarity_challenge": "94018829b29644a39f91c4a8698771f6940671cd5e40abbdc34cd6a81e9cf69a",
+    "polarity_historical_replay": "0e875f40ffab8198ce4f36fd633e4af1916d59936f7bb185ca0099c6b692164f",
+    "polarity_integration_test": "04a920220e734230e38351a1a2b5c072967fd0a56232458850eccc9b9e53d2a9",
+    "network_guard_test": "7fb889e1e85be17fa9a5de085291ae77061311b586665b4197df96db2157a3fe",
+    "claim_guard_test": "b65eaf0301634700325c3b95a13a0bbeb73ca5cb6bf61c53d904539c3e704af4",
+    "polarity_precision_comparison": "79f4019e36829801a680247d3af0378702ca00cee105e5a134bf945b1bd677b7",
+    "temporal_variant_comparison": "03eb2e83cd2a3cbc5a370f93cee7367b5c76506ec2eb1ef75b3a2efc4a0c928a",
+    "frontier_gate_sweep": "484adadf53359d0f0de2e17ba3ccae8bf3d8b30afd5d1d4d617b18794ca78cc9",
+    "frontier_holdout": "3a685998f672d961b4505d045d63fc01b4c7262ae8ddc20ea46b86de27b8f560",
+    "frontier_gate_holdout": "2ee3e4da88937334783ce253d784802ffe7a50361312dd268a354645ef023548",
+    "frontier_answer_verify": "8acd083ea576c5f293da7651d4b6d4cc62931843c587c56e3fbb8e0ab633ef85",
+    "publication_gate_matrix": "c4dd93063f1f76072b9bf9d939d58db08bb2878fdd7a997d90bd4aa4b78f4f8c",
+    "version_mixed_probe": "c144d75bee5acb90d82d449cd34be74418cf95ad9a7e5bfce76f190348510fab",
+    "version_mixed_probe_test": "e228ba2bf8f1c9546090edccdbb35514e7b42527cdec165b51b4f7f9f8dd301f",
+    "reme_head_reserve_preflight": "77160feda931967836085f94c61354e6b41a22d29d6356b076e80b88b2691582",
+    "reme_head_reserve_preflight_source": "6c7c45f118ab3ee695b664d0b5c2f2ff035afd117a5c8f0ab7ea19463e0d5c59",
+    "reme_head_reserve_preflight_test": "d0c6ba6fa3c22d63e3ae5d75ee4a849c390895350b9058346365cd2e518bc395",
+    "reme_head_reserve_posthoc_audit": "6b850264a53c9cb717c62bd34a8b12b556b0f294e1c1c1780a9cc3ddf3557427",
+    "reme_head_reserve_posthoc_source": "d5d119015cb4cf52be99970aa7291796aaeb8bf01cd5d8a6488479420c8146a4",
+    "reme_head_reserve_posthoc_test": "8b006795333faedd1b3c02cbef76bd6fd9279ec600280a39b87e90834c609c00",
+    "reme_endpoint_reserve_preflight": "dcc64253f977cb74db0daf40f0f3d56bd89f6d1efe8aec75af395161ff9bd560",
+    "reme_endpoint_reserve_preflight_source": "03a49a740a2acd3418ea5c80223f51cf3d9a1f0deb2773c86661ab5018b6dac9",
+    "reme_endpoint_reserve_preflight_test": "f73c5072e966ce11be9cbaf1f95e88dcaf92d00f6694103b156df4c57155bf03",
+    "reme_endpoint_reserve_posthoc": "3b34080856d07985c2ba5bb4881049a0aebc6bb4a45e95abcf5bba0a62b12a31",
+    "reme_endpoint_reserve_posthoc_source": "f9861f63fd3317b6b61b10b2dca318042e8ff8e70bf8c65dc3c1e2ff9e7ebd67",
+    "reme_endpoint_reserve_posthoc_test": "57a5612c7e037f87abbe1a6fb24ae98bda1dd2edf33c9c932a444e36b71a2d14",
+    "current_state_references_test": "30bd76f120f80dad8242ee5e380a4d448c69184201c44d50c2294adecf1d2b05",
+    "reme_context_binding_audit": "6109ffd6d96bf035e8d91fb394338a321345e6ac63eaa35a196a21504d04811c",
+    "reme_context_binding_audit_source": "d07b1274a8f7a241bb3a0c8506907b926387173740be613e4c9dd1657ba01ecc",
+    "reme_context_binding_audit_test": "01a94ca15b247bfc920b47cae331280e18fce9ac19dcee1e03fc673c88056cba",
+    "reme_runtime_label_probe": "972b6c66a466d7a14e78c5dfa484a1afc2263edb8fe6163a305a1aafc1a8be19",
+    "reme_runtime_label_probe_source": "ae77bb6894544fb5e055d415b068e3bd1db2adaf4680880e13ce84768e558532",
+    "reme_runtime_label_probe_test": "8277f316c092ba65c8e8abfe3ffb394f8babada98812944ea90723311138491c",
+    "reme_qa_runtime_contract_probe": "4af9abbeaf6163e7cbee332039581b7cff0cc913551f9f1d9426f816e9683e00",
+    "reme_qa_runtime_contract_source": "8ff8983985c70f32bf7841e8cd2a1223879281cc9a5fd1aade2a8b02a0579cee",
+    "reme_qa_runtime_contract_test": "c057b9d54bebb42af2388f1a7222a0cc8a377aa0736923e6479de1121067dd31",
+    "reme_fail_closed_probe": "d09cc6c5e79d9443df8da5a5d11f6201873267d3a42df437edfb0a7e7ce5a431",
+    "reme_fail_closed_source": "8ff8983985c70f32bf7841e8cd2a1223879281cc9a5fd1aade2a8b02a0579cee",
+    "reme_fail_closed_test": "25f5bcdcc259ce40b9adf09818ab26304704dabd07d3c336b24e69624a2f7c61",
+    "reme_dropped_citation_probe": "6eb2610ca0a1de8f3771cfd0bc59179d8a397d67e3d0bebf83b192624e8c60fd",
+    "reme_dropped_citation_source": "9f11c396498dce6dd8484d4b2a73439af7eaf373271517081325ddde2c582f97",
+    "reme_dropped_citation_test": "ecb31b6aeeda879b8b246afa406f686993f97115c96d75533ee3c8745dc3662a",
+    "reme_compaction_fail_closed_probe": "0e4c2ffde7d2fe8dba93042464180a6131852b2cff766ef7de239c6541d26ca7",
+    "reme_compaction_fail_closed_source": "8ff8983985c70f32bf7841e8cd2a1223879281cc9a5fd1aade2a8b02a0579cee",
+    "reme_compaction_fail_closed_test": "5fd6c564475b8d7f154e746d07815b065d52927e411b21bf4500ab87cbdf5b79",
+    "reme_http_roundtrip_probe": "b42939db4b69283e327b2b739a82ed81eb6cb1c300b1c180c7c5f62cad751ebf",
+    "reme_http_roundtrip_source": "66961fcda327e7b0b5a05e110175bf221edc90cdb6fe2a0d14f2b1a07080be16",
+    "reme_http_roundtrip_test": "448335ea807b071275705276ead41b442b5d96ad8582ea79f7ec1fc8b48525c2",
+    "reme_http_comparison_gate_probe": "c2970f2e8ee2bd244f4feb20eb68800e53b7f36537fe70255f6fec94e68fd69a",
+    "reme_http_comparison_gate_source": "66961fcda327e7b0b5a05e110175bf221edc90cdb6fe2a0d14f2b1a07080be16",
+    "reme_http_comparison_gate_test": "410c156d003c83b7820083030074555a90974ec5e73a9ddcbb0f451341abb34f",
+    "goal_audit_evidence_test": "fad4528f64b18c08304fea5b444dc08c558a1782762826488b019007881e1d50",
+    "rebuild_tool": "22ec1411aabada407de21405f8b5e0e5e218878c9dcda2ffc5ed0f680102c0c9",
+    "rebuild_tool_test": "6eb8ea0ca1dacd695f63d0709a9e0e8dc4fafbf699fcb74a5fcc699f057f7059",
+    "current_supplement_validation": "d11b619559d7436b0c82b73850fa87417b26cf577c18fcb62744de4d598fa4d0",
+    "validation_run": "b17d5cba5e21a795b36999b8c5d1a24dbdd583f755f6b867d0d1e5ba564a6ff5",
+    "experiment_protocol": "84bc9dc9cb1d56f77c25e26f21f98d178e8c4f17e6617825da677c88655acef5",
+    "holdout_registration_preflight": "ba001a705dfc70e692ec5e9d311ac89aec855f189969b8caed5cde8e778494e1",
+    "experiment_execution_gate_source": "8a79141b618662b7dec4173ac0414dd0040a78277b14a1d3d1cff6b5575a441f",
+    "experiment_execution_gate_test": "d0a076437c2f6c597a0c8a91fe8d3a808095a120434e675b84fd184cc51672d7",
+    "experiment_execution_gate": "9c6f6fe914a05ec7ac4f99716a210728c803269963362265f782556454a90cf5",
+    "experiment_protocol_mutation_audit": "a3f08e59bee32839de8d898d9195245a33168c2d2085f0c9b9e88c1dd0662240",
+    "experiment_readiness_summary": "cedd0445bee1abac4eb8df50b66368f9b9aef4899b374c2614733020b9c6ba2c",
+    "partial_metric_frontier": "ad4198a37c5e24a73eb6d7c95f33aa9d854c7e51c704dc1bb4af94fd46dfc013",
+    "experiment_frontier_registry": "9f847ee691a888df6d779d0ec1407ec7714b916d697a8160d4d474d663d12b8b"
+  },
+  "missing": [],
+  "constraints": [
+    "Only local offline testing authorized.",
+    "ReMe is mandatory context-window processing in QA, not the RAG framework.",
+    "PACE owns retrieval, evidence and verification; BM25/vector fixed RRF.",
+    "production_ready=false.",
+    "Historical frozen snapshots and optional baseline dependency failures are not current-source regressions."
+  ],
+  "review_status": {
+    "three_arm_packet": "pending_review",
+    "review_slots": 648,
+    "completed": 0,
+    "semantic_promotion_gate": "blocked_until_external_or_authorized_manual_review",
+    "blind_review_export": "generated",
+    "blind_review_seed": 20261202,
+    "blind_unblind_fail_closed": true,
+    "supplement_version": "v99"
+  },
+  "next_experiment": "Current artifacts are reproducibly rebuilt from explicit evidence paths and current source hashes; continue local offline diagnostics without promotion; retain RRF(k=60), candidate_limit=8, mandatory ReMe and production_ready=false.",
+  "state_doc_hash_policy": "Current state, validation and current_experiment_audit are not content-hashed: state and validation reference the index, while the audit independently records and validates the index SHA-256.",
+  "supersedes": {
+    "path": "docs/archive/2026-12-02/pace-current-experiment-index-v155.json",
+    "sha256": "fee36fd6dadfd7eaf6dab906462b23c58c813495b21d1aee36d361c914b2b9a9"
+  },
+  "provenance": {
+    "policy": "This record binds input snapshots and validation commands; it never hashes the generated current index or audit.",
+    "offline": true,
+    "external_requests": 0,
+    "source_index": {
+      "path": "docs/archive/2026-12-02/pace-current-experiment-index-v155.json",
+      "sha256": "fee36fd6dadfd7eaf6dab906462b23c58c813495b21d1aee36d361c914b2b9a9"
+    },
+    "source_goal_audit": {
+      "path": "docs/archive/2026-12-02/pace-goal-audit-v155.json",
+      "sha256": "8bc55f73f513484788884ebf67ed5b10f2e58d03a352ca7081db7ecdee55a82a"
+    },
+    "validation_commands": [
+      "uv run pytest -q tests/test_current_experiment_audit.py tests/test_current_goal_binding.py tests/test_goal_audit_evidence_hashes.py tests/test_current_state_references.py tests/test_rebuild_current_experiment.py tests/test_experiment_protocol_audit.py tests/test_experiment_protocol_mutation_audit.py tests/test_experiment_readiness_summary.py tests/test_experiment_frontier_registry.py tests/test_reme_sdk_runtime_probe.py tests/test_holdout_candidate_inventory.py tests/test_partial_metric_frontier.py tests/test_experiment_execution_gate.py tests/test_holdout_registration_preflight.py tests/test_eval05_current_source_manifest.py tests/test_eval05_supplement.py",
+      "uv run ruff check eval/benchmark/pace_research/experiment_protocol_audit.py eval/benchmark/pace_research/experiment_protocol_mutation_audit.py eval/benchmark/pace_research/experiment_readiness_summary.py eval/benchmark/pace_research/experiment_frontier_registry.py eval/benchmark/pace_research/reme_sdk_runtime_probe.py eval/benchmark/pace_research/holdout_candidate_inventory.py eval/benchmark/pace_research/partial_metric_frontier.py eval/benchmark/pace_research/experiment_execution_gate.py eval/benchmark/pace_research/holdout_registration_preflight.py eval/benchmark/pace_research/current_experiment_audit.py eval/benchmark/pace_research/rebuild_current_experiment.py tests/test_experiment_protocol_audit.py tests/test_experiment_protocol_mutation_audit.py tests/test_experiment_readiness_summary.py tests/test_experiment_frontier_registry.py tests/test_reme_sdk_runtime_probe.py tests/test_holdout_candidate_inventory.py tests/test_partial_metric_frontier.py tests/test_experiment_execution_gate.py tests/test_holdout_registration_preflight.py tests/test_current_experiment_audit.py tests/test_rebuild_current_experiment.py tests/test_goal_audit_evidence_hashes.py",
+      "uv run python -m compileall -q eval/benchmark/pace_research/experiment_protocol_audit.py eval/benchmark/pace_research/experiment_protocol_mutation_audit.py eval/benchmark/pace_research/experiment_readiness_summary.py eval/benchmark/pace_research/experiment_frontier_registry.py eval/benchmark/pace_research/reme_sdk_runtime_probe.py eval/benchmark/pace_research/holdout_candidate_inventory.py eval/benchmark/pace_research/partial_metric_frontier.py eval/benchmark/pace_research/experiment_execution_gate.py eval/benchmark/pace_research/holdout_registration_preflight.py eval/benchmark/pace_research/current_experiment_audit.py eval/benchmark/pace_research/rebuild_current_experiment.py pace_runtime prenatal_rag",
+      "uv run pytest -q tests/test_reme_runtime_label_probe.py tests/test_reme_qa_runtime_contract_probe.py tests/test_reme_fail_closed_probe.py tests/test_reme_compaction_fail_closed_probe.py tests/test_reme_dropped_citation_probe.py tests/test_reme_http_roundtrip_probe.py tests/test_reme_http_comparison_gate_probe.py tests/test_reme_context_binding_audit.py tests/test_reme_endpoint_reserve_current_preflight.py tests/test_reme_endpoint_reserve_posthoc_audit.py tests/test_bm25_vector_rrf_contract.py tests/test_service_boundary.py tests/test_application_workflow.py tests/test_claim_guard.py tests/test_publication_gate_matrix.py tests/test_version_mixed_comparison_probe.py"
+    ],
+    "experiment_protocol": {
+      "path": "docs/archive/2026-12-02/pace-experiment-protocol-contract-v1.json",
+      "sha256": "84bc9dc9cb1d56f77c25e26f21f98d178e8c4f17e6617825da677c88655acef5",
+      "audit": {
+        "artifact": "pace-experiment-protocol-audit",
+        "status": "passed_local_offline",
+        "external_requests": 0,
+        "experiment_count": 4,
+        "execution_candidate_count": 1,
+        "execution_ready": false,
+        "errors": [],
+        "checks": {
+          "design_fields": true,
+          "fixed_policy": true,
+          "metric_boundaries": true,
+          "promotion_closed": true,
+          "result_bindings": true,
+          "drafts_fail_closed": true,
+          "holdout_bindings": true
+        }
+      }
+    },
+    "holdout_registration_preflight": {
+      "path": "docs/archive/2026-12-02/pace-independent-holdout-preflight-sample-v1.json",
+      "sha256": "ba001a705dfc70e692ec5e9d311ac89aec855f189969b8caed5cde8e778494e1"
+    },
+    "experiment_execution_gate": {
+      "path": "docs/archive/2026-12-02/pace-experiment-execution-gate-independent-semantic-holdout-v1.json",
+      "sha256": "9c6f6fe914a05ec7ac4f99716a210728c803269963362265f782556454a90cf5"
+    },
+    "experiment_protocol_mutation_audit": {
+      "path": "docs/archive/2026-12-02/pace-experiment-protocol-mutation-audit-v1.json",
+      "sha256": "a3f08e59bee32839de8d898d9195245a33168c2d2085f0c9b9e88c1dd0662240"
+    },
+    "experiment_readiness_summary": {
+      "path": "docs/archive/2026-12-02/pace-experiment-readiness-summary-v1.json",
+      "sha256": "cedd0445bee1abac4eb8df50b66368f9b9aef4899b374c2614733020b9c6ba2c"
+    },
+    "partial_metric_frontier": {
+      "path": "docs/archive/2026-12-02/pace-partial-metric-frontier-v1.json",
+      "sha256": "ad4198a37c5e24a73eb6d7c95f33aa9d854c7e51c704dc1bb4af94fd46dfc013"
+    },
+    "experiment_frontier_registry": {
+      "path": "docs/archive/2026-12-03/pace-experiment-frontier-registry-v10.json",
+      "sha256": "9f847ee691a888df6d779d0ec1407ec7714b916d697a8160d4d474d663d12b8b"
+    },
+    "source_supplement": {
+      "path": "docs/archive/2026-12-02/pace-eval05-r6-http-line-current-supplement-v99.json",
+      "sha256": "ece27ff0783f0e38938caa0fb73691cb8b297a59817c9c43f260c6c18b10d006",
+      "validation_path": "docs/archive/2026-12-02/pace-eval05-r6-http-line-current-supplement-v99-validation.json",
+      "validation_sha256": "d11b619559d7436b0c82b73850fa87417b26cf577c18fcb62744de4d598fa4d0"
+    },
+    "experiment_inputs": {
+      "manifest": {
+        "path": "docs/archive/2026-12-02/pace-eval05-preflight-r10-current-source-inputs.json",
+        "sha256": "8993230bb6ff3780ad172098e4ae12eee5629b481ffb18c47e1f03bb9328b8d5"
+      },
+      "supplement": {
+        "path": "docs/archive/2026-12-02/pace-eval05-r6-http-line-current-supplement-v99.json",
+        "sha256": "ece27ff0783f0e38938caa0fb73691cb8b297a59817c9c43f260c6c18b10d006"
+      },
+      "current_supplement_validation": {
+        "path": "docs/archive/2026-12-02/pace-eval05-r6-http-line-current-supplement-v99-validation.json",
+        "sha256": "d11b619559d7436b0c82b73850fa87417b26cf577c18fcb62744de4d598fa4d0"
+      },
+      "full_validation": {
+        "path": "docs/archive/2026-12-02/pace-eval05-r9-restricted-loopback-v40-validation.json",
+        "sha256": "00a9822098792d1a76d0e48942a16f22113e004bc1fdef98d20fce0f19818e92"
+      },
+      "regression": {
+        "path": "docs/archive/2026-12-02/pace-current-source-regression-v34.json",
+        "sha256": "1adff5d24baef9b8100ed5a59a6d959198a47b95da064bba7796a22e918d7c40"
+      },
+      "review_packet": {
+        "path": "docs/archive/2026-12-02/pace-fragment-rank-three-arm-review-packet.json.gz",
+        "sha256": "ab443075b5081514f53495273e5c720a49016a6747c8e9bef426a9e3ebd52485"
+      },
+      "frontier_answer_verify": {
+        "path": "docs/archive/2026-12-02/pace-frontier-answer-verify-gated-v3.json",
+        "sha256": "8acd083ea576c5f293da7651d4b6d4cc62931843c587c56e3fbb8e0ab633ef85"
+      },
+      "publication_gate_matrix": {
+        "path": "docs/archive/2026-12-02/pace-publication-gate-matrix-v2.json",
+        "sha256": "c4dd93063f1f76072b9bf9d939d58db08bb2878fdd7a997d90bd4aa4b78f4f8c"
+      },
+      "holdout_registration_preflight": {
+        "path": "docs/archive/2026-12-02/pace-independent-holdout-preflight-sample-v1.json",
+        "sha256": "ba001a705dfc70e692ec5e9d311ac89aec855f189969b8caed5cde8e778494e1"
+      },
+      "experiment_execution_gate": {
+        "path": "docs/archive/2026-12-02/pace-experiment-execution-gate-independent-semantic-holdout-v1.json",
+        "sha256": "9c6f6fe914a05ec7ac4f99716a210728c803269963362265f782556454a90cf5"
+      },
+      "experiment_protocol_mutation_audit": {
+        "path": "docs/archive/2026-12-02/pace-experiment-protocol-mutation-audit-v1.json",
+        "sha256": "a3f08e59bee32839de8d898d9195245a33168c2d2085f0c9b9e88c1dd0662240"
+      },
+      "experiment_readiness_summary": {
+        "path": "docs/archive/2026-12-02/pace-experiment-readiness-summary-v1.json",
+        "sha256": "cedd0445bee1abac4eb8df50b66368f9b9aef4899b374c2614733020b9c6ba2c"
+      },
+      "partial_metric_frontier": {
+        "path": "docs/archive/2026-12-02/pace-partial-metric-frontier-v1.json",
+        "sha256": "ad4198a37c5e24a73eb6d7c95f33aa9d854c7e51c704dc1bb4af94fd46dfc013"
+      },
+      "experiment_frontier_registry": {
+        "path": "docs/archive/2026-12-03/pace-experiment-frontier-registry-v10.json",
+        "sha256": "9f847ee691a888df6d779d0ec1407ec7714b916d697a8160d4d474d663d12b8b"
+      }
+    }
+  }
+}

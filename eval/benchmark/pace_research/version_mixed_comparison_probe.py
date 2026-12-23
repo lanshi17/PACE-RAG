@@ -25,6 +25,7 @@ def _item(index: int, *, old: bool, anchor_id: int, replacement_anchor_id: int |
         clause_id="A", selection_step=index, text=text,
         text_sha256=hashlib.sha256(text.encode()).hexdigest(),
         line=f"[E{index}] {text}", line_tokens=5,
+        evidence_level="level_1",
     )
 
 

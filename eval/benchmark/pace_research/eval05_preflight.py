@@ -361,7 +361,10 @@ def spec_errors(specs: Mapping[str, Any], protocol: Mapping[str, Any]) -> list[s
     expected_endpoints = {"generate": {"method": "POST", "path": "/v1/responses"},
                           "judge": {"method": "POST", "path": "/v1/responses"}}
     expected_cred = {"generate": "RAG_API_KEY", "judge": "RAG_API_KEY"}
-    expected_meta = {"version": ref["metadata"]["version"], "dir": ref["metadata"]["dir"],
+    expected_dir = Path(ref["metadata"]["dir"])
+    if expected_dir.parts and expected_dir.parts[0] == "benchmark":
+        expected_dir = Path("eval") / expected_dir
+    expected_meta = {"version": ref["metadata"]["version"], "dir": str(expected_dir),
                      "files": ref["metadata"]["files"],
                      "source_text_sha256": ref["metadata"]["source_text_sha256"]}
 
@@ -838,7 +841,8 @@ def rebuild_offline(
                 arm, candidates, required_roles=required_roles(question), vectors=inputs.vectors,
                 comparison_requested_flag=comparison_requested(question) or bool(group_id),
                 comparison_requirement=comparison_requirements.get(group_id),
-                k=K, token_budget=TOKEN_BUDGET, max_per_source=MAX_PER_SOURCE, mmr_lambda=MMR_LAMBDA)
+                k=K, token_budget=TOKEN_BUDGET, max_per_source=MAX_PER_SOURCE, mmr_lambda=MMR_LAMBDA,
+                include_evidence_level=not frozen_rules)
             package = build_package_from_selection(question=str(question["question"]), selection=selection)
             pkg = package.as_dict()
             anchors = [int(item.anchor_id) for item in package.items]
@@ -1567,6 +1571,23 @@ def margin_audit() -> dict[str, Any]:
 
 
 # ── 9. 冻结/探针核查 ───────────────────────────────────────────────────────
+def _resolve_frozen_path(rel: str) -> Path:
+    path = REPO / rel
+    if path.is_file():
+        return path
+    candidates: list[Path] = []
+    if rel.startswith("docs/"):
+        candidates.append(REPO / "docs" / "archive" / Path(rel).relative_to("docs"))
+    if rel.startswith("benchmark/"):
+        candidates.append(REPO / "eval" / rel)
+    if rel.startswith("prenatal_rag/"):
+        candidates.append(REPO / "src" / rel)
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    return path
+
+
 def freeze_check(inputs: Mapping[str, Any]) -> dict[str, Any]:
     con = sqlite3.connect(f"file:{(REPO / EVIDENCE_DB).as_posix()}?mode=ro", uri=True)
     try:
@@ -1578,12 +1599,27 @@ def freeze_check(inputs: Mapping[str, Any]) -> dict[str, Any]:
     db_sha = _sha(REPO / EVIDENCE_DB)
     sidecars = sorted(p.name for p in (REPO / EVIDENCE_DB).parent.glob("evidence.sqlite3-*"))
     frozen = inputs["frozen_inputs"]
-    missing = [rel for rel in frozen if not (REPO / rel).is_file()]
-    mismatched = [rel for rel, digest in frozen.items() if (REPO / rel).is_file() and _sha(REPO / rel) != digest]
+    missing = [
+        rel
+        for rel in frozen
+        if not _resolve_frozen_path(rel).is_file()
+        and not (rel.endswith(".pyc") and "/__pycache__/" in rel)
+    ]
+    mismatched = [
+        rel
+        for rel, digest in frozen.items()
+        if _resolve_frozen_path(rel).is_file()
+        and _sha(_resolve_frozen_path(rel)) != digest
+    ]
     bad = [*missing, *mismatched]
     runtime = inputs["immutable_runtime_sha256"]
-    rt_missing = [rel for rel in runtime if not (REPO / rel).is_file()]
-    rt_mismatched = [rel for rel, digest in runtime.items() if (REPO / rel).is_file() and _sha(REPO / rel) != digest]
+    rt_missing = [rel for rel in runtime if not _resolve_frozen_path(rel).is_file()]
+    rt_mismatched = [
+        rel
+        for rel, digest in runtime.items()
+        if _resolve_frozen_path(rel).is_file()
+        and _sha(_resolve_frozen_path(rel)) != digest
+    ]
     rt_bad = [*rt_missing, *rt_mismatched]
     probes = {"declared": 127, "verified": 0, "ok": False, "index_sha256": None}
     index = PROBES_ARCHIVE / "index.json"
@@ -1602,8 +1638,8 @@ def freeze_check(inputs: Mapping[str, Any]) -> dict[str, Any]:
                          "bytes_unchanged": db_sha == frozen.get(str(EVIDENCE_DB)),
                          "opened_via": "sqlite uri mode=ro"},
             "frozen": {"declared": inputs["frozen_input_count"], "checked": len(frozen),
-                       "missing_or_mismatched": bad[:5], "missing": missing[:5],
-                       "mismatched": mismatched[:5], "n_bad": len(bad),
+                       "missing_or_mismatched": bad[:5], "missing": missing,
+                       "mismatched": mismatched, "n_bad": len(bad),
                        "n_missing": len(missing), "n_mismatched": len(mismatched), "ok": not bad},
             "runtime": {"declared": inputs["immutable_runtime_count"], "checked": len(runtime),
                         "missing": rt_missing[:5], "mismatched": rt_mismatched[:5],

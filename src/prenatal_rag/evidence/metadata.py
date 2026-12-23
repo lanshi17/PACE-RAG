@@ -36,8 +36,10 @@ SCHEMA_VERSION = "pace-metadata-schema-20261030-v3"
 
 ROLE_STATUS = {"reviewed_verified", "reviewed_unknown", "unreviewed"}
 # ``guideline`` is level-1 authoritative guidance; ``case_data`` is level-2
-# case-report / case-series evidence.
+# case-report / case-series evidence. Frozen metadata generated before the
+# rename still says ``observation``; normalize that legacy label on load.
 ROLES = {"guideline", "case_data", "background"}
+_LEGACY_ROLES = {"observation": "case_data"}
 REL_TYPES = {"supersedes", "conflict"}
 REL_SCOPES = {"whole_source", "clause"}
 REL_STATUS = {"verified_in_corpus", "verified_target_missing", "unknown"}
@@ -223,9 +225,12 @@ def _load_metadata_body(directory: Path, store: Any) -> MetadataIndex:
         status = _require_str(raw.get("role_status"), "role_status")
         if status not in ROLE_STATUS:
             raise MetadataError(f"非法 role_status: {status}")
-        roles = raw.get("roles")
-        if not isinstance(roles, list) or any(role not in ROLES for role in roles):
-            raise MetadataError(f"非法 roles: {roles!r}")
+        raw_roles = raw.get("roles")
+        if not isinstance(raw_roles, list):
+            raise MetadataError(f"非法 roles: {raw_roles!r}")
+        roles = [_LEGACY_ROLES.get(role, role) for role in raw_roles]
+        if any(role not in ROLES for role in roles):
+            raise MetadataError(f"非法 roles: {raw_roles!r}")
         if status == "reviewed_unknown" and roles:
             raise MetadataError(f"reviewed_unknown 不得携带已核实角色: {key}")
         basis = raw.get("role_basis")
@@ -241,7 +246,8 @@ def _load_metadata_body(directory: Path, store: Any) -> MetadataIndex:
             ) != anchor_id:
                 raise MetadataError(f"role_basis.anchor_id 与锚点不一致: {key}")
             _check_basis(chunk.text, item, f"{key} role_basis")
-            if item.get("kind") not in ROLES:
+            kind = _LEGACY_ROLES.get(item.get("kind"), item.get("kind"))
+            if kind not in ROLES:
                 raise MetadataError(f"非法依据类型: {item.get('kind')!r}")
         annotation = raw.get("annotation")
         if not isinstance(annotation, Mapping) or set(annotation) != {
@@ -249,13 +255,17 @@ def _load_metadata_body(directory: Path, store: Any) -> MetadataIndex:
             "expert_reviewed",
         }:
             raise MetadataError(f"annotation 结构非法: {key}")
+        normalized_basis = tuple(
+            {**item, "kind": _LEGACY_ROLES.get(item.get("kind"), item.get("kind"))}
+            for item in basis
+        )
         anchors[key] = AnchorMetadata(
             source_id=source_id,
             anchor_id=anchor_id,
             text_sha256=raw["text_sha256"],
             role_status=status,
             roles=tuple(roles),
-            role_basis=tuple(basis),
+            role_basis=normalized_basis,
             expert_reviewed=_require_bool(annotation["expert_reviewed"], "expert_reviewed"),
             agent_authored=_require_bool(annotation["agent_authored"], "agent_authored"),
         )

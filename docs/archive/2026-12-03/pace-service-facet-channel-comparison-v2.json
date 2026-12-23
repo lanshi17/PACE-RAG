@@ -5,18 +5,18 @@
   "design": "Paired 50-question replay; candidate_limit=8 and RRF k=60; BM25-only, vector-only and BM25+vector RRF channel rankings are each passed through the same facet candidate fusion, boundary reserve and selector (k=16, 8192-token budget), with metadata disabled to match the current service replay. RRF arm must reproduce frozen current service candidate pool and selected anchors exactly. All arms are frozen before gold is loaded.",
   "question_count": 50,
   "input_sha256": {
-    "replay": "0565ac215647fbe88452bae4af6dce30a608fe0eff538e0759ec2aa57343448a",
+    "replay": "844b5a50aa7274f74d087c7cf919c2e588a613cb996bea9c84ecc1c417d8b884",
     "dataset": "33c7e0d1f71367e23c43e151efe09503d368a7ef85954658e0c688b97b7d65d6",
     "evidence_store": "9d46a64bd0dfe665334fcc194e9d63bd9000acef38e2b40e6dacb40309094736",
-    "runner": "22232f74553d166fab9b870fac7ec2738c0b2968f4a839d448211fffed180789",
-    "selector_reconstruction": "b0ed1f4e170aea9c5b3ee238f50aaadaaca3075862fb1b9d4b4936189c24c4b7",
-    "selector_scoring": "eace39e2288e531d581f77cf490f3ea7dba81ae4d255db0385bdb8e306a1a9d4",
-    "selector": "e5583482fe81f140fb41d3329836a6daa0326cee54d547ab6f238fcf7e3b9aa8",
+    "runner": "9e3ee0246d1ecced73853c7230270a2cd322827075004cf3c61c086ebe229afb",
+    "selector_reconstruction": "5aae2f767e95c0a02d98179667fed0d0b81fe2d2b372beefd35a16178803fed3",
+    "selector_scoring": "da1c0dac15080093791ed5806d930d62dfc1402f397a3aa7bf4281bd570c093d",
+    "selector": "e740aaca91fe5e5ad3e006d48461fd37d9d516c7ea9f1346defe8eed39ea5f03",
     "candidate_builder": "ae181aa2d1d23f5dced8c1beb9913b55aa14569e62d967222f22a6e5d298f9c9",
-    "rrf": "3fae43afcbaab219907dcbec159629047bb382584710f25f1e134bc106a1ed94",
-    "service_replay_runner": "a02451daf68f01170b0b0f866c6f30e7052a4769b737ff0b6850d2b669f9bdf1",
-    "lexical_metric": "9857dbf0bd6b9249fc315c001de909d2ff27c2e1545c3aefd758882a084d64ef",
-    "bootstrap": "1ea3f4b0a0d30417dceede91d3f788e56ba2c478d1ac0d5a88163bd7a8f8d9de"
+    "rrf": "3be39d7baa86a98b7c478c5a980baa73217520e6781ea42066fbab9c7471d30c",
+    "service_replay_runner": "9bb6ab81389d0e308a6fb3c9e2204f49c6fa88727b820a450e0c2fcada4c5751",
+    "lexical_metric": "a8664fc5c0e4660443cf366140ce0f3baac181093687c3871662e358cb6a03b2",
+    "bootstrap": "bf9a1db687c17d097eaa6d009b638d75c9427fd56e86b352c3c2af9c8f0760a6"
   },
   "summary": {
     "candidate": {

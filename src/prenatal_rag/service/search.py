@@ -128,6 +128,7 @@ def search(
     metadata: MetadataIndex | None = None,
     source_roles: RoleResolver | None = None,
     count_tokens: Callable[[str], int] = count_text_tokens,
+    include_evidence_level: bool = True,
 ) -> SearchResponse:
     """Run PACE retrieval with mandatory BM25 + vector RRF.
 
@@ -390,6 +391,7 @@ def search(
         token_budget=request.token_budget,
         required_roles=request.required_roles,
         comparison_intent=request.comparison_intent,
+        include_evidence_level=include_evidence_level,
     )
     config = apply_optimization_profile(config, optimization_profile)
     selection = select_joint(

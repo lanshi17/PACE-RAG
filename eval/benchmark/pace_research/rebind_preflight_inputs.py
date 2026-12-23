@@ -27,7 +27,25 @@ def _sha(path: Path) -> str:
 
 def _resolve(root: Path, value: str) -> Path:
     candidate = Path(value)
-    return candidate if candidate.is_absolute() else root / candidate
+    if candidate.is_absolute():
+        return candidate
+    literal = root / candidate
+    if literal.is_file():
+        return literal
+    text = candidate.as_posix()
+    if text.startswith("docs/"):
+        archived = root / "docs" / "archive" / candidate.relative_to("docs")
+        if archived.is_file():
+            return archived
+    if text.startswith("benchmark/"):
+        migrated = root / "eval" / candidate
+        if migrated.is_file():
+            return migrated
+    if text.startswith("prenatal_rag/"):
+        migrated = root / "src" / candidate
+        if migrated.is_file():
+            return migrated
+    return literal
 
 
 def _relative_or_absolute(root: Path, path: Path) -> str:
@@ -86,8 +104,11 @@ def rebind_inputs(
                 continue
             if path.is_file():
                 digest = _sha(path)
-                if mapping[raw_path] != digest:
+                relocated = path.resolve() != (root / str(raw_path)).resolve()
+                changed = mapping[raw_path] != digest
+                if changed:
                     mapping[raw_path] = digest
+                if changed or relocated:
                     rebound.append(str(raw_path))
 
     source_sha = _sha(source)
@@ -237,6 +258,12 @@ def validate_rebound_manifest(
             elif current[raw_path] != old_hash:
                 if not _resolve(root, str(raw_path)).is_file():
                     raise RebindError(f"unavailable input hash changed: {raw_path}")
+                expected_rebound.add(str(raw_path))
+            elif (
+                _resolve(root, str(raw_path)).is_file()
+                and _resolve(root, str(raw_path)).resolve()
+                != (root / str(raw_path)).resolve()
+            ):
                 expected_rebound.add(str(raw_path))
     if set(rebound) != expected_rebound:
         raise RebindError("rebound_files does not match source changes")

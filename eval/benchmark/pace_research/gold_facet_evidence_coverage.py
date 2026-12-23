@@ -178,12 +178,12 @@ def select_fragments(question: dict[str, Any], fragments: list[dict[str, Any]],
     """Run the frozen joint selector over original or query-reranked fragments."""
     from prenatal_rag.conditions import classify_text, parse_query_conditions
     from prenatal_rag.evidence.joint_selection import JointCandidate, JointSelectionConfig, select_joint
-    from prenatal_rag.evidence.selection import EvidenceRole
+    from prenatal_rag.evidence.selection import parse_evidence_role
     from benchmark.pace_research.pace_offline import source_roles
     ordered = bm25_fragment_order(str(question['question']), fragments) if rerank_fragments else list(fragments)
     if not ordered:
         return []
-    required = frozenset(EvidenceRole(role) for role in required_roles)
+    required = frozenset(parse_evidence_role(role) for role in required_roles)
     conditions = parse_query_conditions(str(question['question']))
     n = len(ordered)
     candidates = [JointCandidate(
@@ -193,7 +193,8 @@ def select_fragments(question: dict[str, Any], fragments: list[dict[str, Any]],
     ) for rank,row in enumerate(ordered,1)]
     config = JointSelectionConfig(k=16, token_budget=8192, required_roles=required,
                                   comparison_intent=False, source_diversity_weight=.4,
-                                  source_penalty=.5, stop_on_nonpositive=False)
+                                  source_penalty=.5, stop_on_nonpositive=False,
+                                  include_evidence_level=False)
     selected = select_joint(candidates,k=16,token_budget=8192,required_roles=required,
                             comparison_intent=False,config=config)
     return [{'fragment_id':str(item.candidate.id),'anchor_id':str(item.candidate.id).split(':',1)[0],

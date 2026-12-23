@@ -56,11 +56,11 @@ ReMe 上下文绑定审计已覆盖四臂 48 行：canonical `[E1..En]` 标签�
 当前验证账本 `pace-local-validation-run-v110.json` 记录四条本地命令全部 returncode=0，并绑定最新协议审计器、holdout 预检绑定能力、实验前沿注册器、ReMe SDK runtime probe 和 ReMe/PACE 回归。
 
 当前源码联合回归报告为 `pace-current-source-regression-v34.json`：当前源码子集通过；审计器拒绝未绑定条目增多和审阅计数篡改，测试版本从状态文档动态发现当前索引；三臂片段回放在新增 `line` 字段兼容规则下 50/50 精确匹配。候选深度 8/16/32 离线扫掠显示 16 的代理差异 CI 跨零、32 反而下降，默认 candidate_limit=8 保持不变。全仓库测试不作为当前源码通过依据：baseline 集合缺少可选依赖，历史 R4/diag02b 测试绑定的冻结源码已漂移；这些失败保持为历史证据，不通过修改历史清单消除。
-当前实验索引：`pace-current-experiment-index-v154.json` 汇总最新清单、验证、回归、片段实验、三方案审阅包和盲化审阅工具。当前索引验证为 `pace-current-experiment-index-v154-validation.json`，只读一致性审计为 `pace-current-experiment-audit-v144.json`；两者均为 `passed_local_offline`。
+当前实验索引：`pace-current-experiment-index-v156.json` 汇总最新清单、验证、回归、片段实验、三方案审阅包和盲化审阅工具。当前索引验证为 `pace-current-experiment-index-v156-validation.json`，只读一致性审计为 `pace-current-experiment-audit-v146.json`；两者均为 `passed_local_offline`。
 
 当前检索实现绑定见 `docs/2026-12-03/pace-retrieval-implementation-binding-v1.json`，逐项固定 BM25、overlap bridge、service/search、pipeline、RRF 实现及对应回归测试的 SHA-256；前沿快照 v2 对该绑定执行文件存在性和哈希复核。
 
-新增只读状态审计会拒绝额外未哈希条目、验证计数漂移、语义门不一致和非空漂移列表。claim guard 对相同动作和数值的显式极性反转新增保守复核门；合成反转 16/16 拦截、控制 0/15 误拦；中英双向时间边界极性反转均拦截，AC钟点、孕周否定、序数孕周、not until及不超过时长控制通过。历史回放由 5 条极性标记降为 0 条，但没有独立标签，均不构成语义或临床准确性证明。目标审计更新为 `pace-goal-audit-v154.json`；当前索引验证与只读审计以 v154 产物为准。它们确认当前架构边界、固定 RRF、强制 ReMe 上下文处理、发布门禁和可复现绑定；ReMe SDK runtime probe 明确当前公开 SDK 不在本地环境，真实 SDK 集成保持阻断；语义审阅仍未完成，候选策略不得晋升。
+新增只读状态审计会拒绝额外未哈希条目、验证计数漂移、语义门不一致和非空漂移列表。claim guard 对相同动作和数值的显式极性反转新增保守复核门；合成反转 16/16 拦截、控制 0/15 误拦；中英双向时间边界极性反转均拦截，AC钟点、孕周否定、序数孕周、not until及不超过时长控制通过。历史回放由 5 条极性标记降为 0 条，但没有独立标签，均不构成语义或临床准确性证明。目标审计更新为 `pace-goal-audit-v156.json`；当前索引验证与只读审计以 v156 产物为准。它们确认当前架构边界、固定 RRF、强制 ReMe 上下文处理、发布门禁和可复现绑定；ReMe SDK runtime probe 明确当前公开 SDK 不在本地环境，真实 SDK 集成保持阻断；语义审阅仍未完成，候选策略不得晋升。
 
 三方案证据审阅包仍为 `pending_review`（648 个审阅项、0 个已完成）；在获得授权的语义审阅前，片段候选不得晋升，词面/来源代理指标仅用于探索。
 盲化审阅入口已生成：`pace-fragment-rank-three-arm-blind-review.csv`、`pace-fragment-rank-three-arm-blind-review.html`，解盲密钥独立保存在 `pace-fragment-rank-three-arm-blind-key.json`；不自动填写结论。

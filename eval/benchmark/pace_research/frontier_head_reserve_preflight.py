@@ -38,6 +38,7 @@ from prenatal_rag.evidence.joint_selection import (
     select_joint,
 )
 from prenatal_rag.evidence.pace_package import build_package_from_selection
+from prenatal_rag.evidence.coverage_balance import term_jaccard_similarity
 from prenatal_rag.evidence.selection import EvidenceRole
 from prenatal_rag.evidence_store import EvidenceStore
 from prenatal_rag.service import (
@@ -178,6 +179,7 @@ def _run_selection(
         token_budget=request.token_budget,
         required_roles=request.required_roles,
         comparison_intent=request.comparison_intent,
+        include_evidence_level=False,
     )
     return select_joint(
         candidates,
@@ -188,6 +190,9 @@ def _run_selection(
         comparison=request.comparison,
         count_tokens=count_text_tokens,
         config=config,
+        similarity=(
+            term_jaccard_similarity if config.similarity_penalty > 0 else None
+        ),
     )
 
 
@@ -357,6 +362,7 @@ def _freeze_case(
         vectors=resources.vectors,
         embed_query=lambda query: vectors[query],
         source_roles=lambda _source: frozenset({EvidenceRole.GUIDELINE}),
+        include_evidence_level=False,
     )
     rankings = _channel_rankings([dict(step) for step in baseline_response.trace])
     if len(rankings) == 1:

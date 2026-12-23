@@ -248,6 +248,9 @@ class JointSelectionConfig:
     facet_coverage_weight: float = 0.0
     token_cost_weight: float = 0.0
     relevance_weight: float = 1.0
+    # Frozen pre-hierarchy replays used lines without the evidence-level label
+    # and ranked only by relevance. New callers keep the hierarchy enabled.
+    include_evidence_level: bool = True
 
     def __post_init__(self) -> None:
         if self.k <= 0:
@@ -443,11 +446,23 @@ _VERDICT_LABEL = {
 }
 
 
-def render_candidate_line(candidate: JointCandidate, index: int) -> str:
+def render_candidate_line(
+    candidate: JointCandidate, index: int, *, include_evidence_level: bool = True
+) -> str:
     """完整渲染行：编号、来源、适用性、角色、版本、（比较用途）、正文。"""
-    roles = ",".join(sorted(role.value for role in candidate.roles)) or "未标注"
+    role_values = [
+        "observation"
+        if not include_evidence_level and role.value == EvidenceRole.CASE_DATA.value
+        else role.value
+        for role in candidate.roles
+    ]
+    roles = ",".join(sorted(role_values)) or "未标注"
     level = candidate.evidence_level
-    level_part = f"; 证据级别:{level.label}" if level is not None else ""
+    level_part = (
+        f"; 证据级别:{level.label}"
+        if include_evidence_level and level is not None
+        else ""
+    )
     comparison = (
         f"; 比较:{candidate.comparison_group}/{candidate.comparison_side}"
         if candidate.comparison_key is not None
@@ -465,9 +480,17 @@ def candidate_token_cost(
     candidate: JointCandidate,
     *,
     count_tokens: Callable[[str], int] = count_text_tokens,
+    include_evidence_level: bool = True,
 ) -> int:
     """单条保守 token 代价（编号按 ``E99`` 的宽度；含块间分隔 2）。"""
-    return count_tokens(render_candidate_line(candidate, 99)) + 2
+    return (
+        count_tokens(
+            render_candidate_line(
+                candidate, 99, include_evidence_level=include_evidence_level
+            )
+        )
+        + 2
+    )
 
 
 # ── 目标 F ──────────────────────────────────────────────────────────────────
@@ -549,10 +572,11 @@ def objective_value(
     value += config.source_diversity_weight * len(source_counts)
     value -= config.source_penalty * sum(max(0, n - 1) for n in source_counts.values())
     value -= config.missing_role_penalty * len(config.required_roles - covered)
-    for candidate in chosen:
-        level = candidate.evidence_level
-        if level is not None:
-            value += _EVIDENCE_LEVEL_BONUS[level]
+    if config.include_evidence_level:
+        for candidate in chosen:
+            level = candidate.evidence_level
+            if level is not None:
+                value += _EVIDENCE_LEVEL_BONUS[level]
     if config.coverage_weight:
         value += config.coverage_weight * _weighted_coverage_value(
             chosen, "coverage_terms"
@@ -563,7 +587,13 @@ def objective_value(
         )
     if config.token_cost_weight:
         if token_costs is None:
-            token_sum = sum(candidate_token_cost(candidate) for candidate in chosen)
+            token_sum = sum(
+                candidate_token_cost(
+                    candidate,
+                    include_evidence_level=config.include_evidence_level,
+                )
+                for candidate in chosen
+            )
         else:
             token_sum = sum(int(token_costs.get(candidate.id, 0)) for candidate in chosen)
         value -= config.token_cost_weight * (token_sum / 1000.0)
@@ -763,13 +793,17 @@ def select_joint(
     by_id = {c.id: c for c in candidates}
     buckets = {c.id: candidate_bucket(c, required_roles=required_roles) for c in candidates}
     costs = {
-        c.id: candidate_token_cost(c, count_tokens=count_tokens)
+        c.id: candidate_token_cost(
+            c,
+            count_tokens=count_tokens,
+            include_evidence_level=cfg.include_evidence_level,
+        )
         for c in candidates
     }
     ordered = sorted(
         candidates,
         key=lambda c: (
-            evidence_level_rank(c.roles),
+            evidence_level_rank(c.roles) if cfg.include_evidence_level else 0,
             -c.relevance,
             c.retrieval_rank,
             c.id,
@@ -844,7 +878,7 @@ def select_joint(
         selected,
         key=lambda c: (
             bucket_order[buckets[c.id]],
-            evidence_level_rank(c.roles),
+            evidence_level_rank(c.roles) if cfg.include_evidence_level else 0,
             selected.index(c),
         ),
     )
@@ -852,7 +886,9 @@ def select_joint(
     actual_used = 0
     step_of = {t["anchor_id"]: t["step"] for t in trace}
     for index, candidate in enumerate(selected_sorted, start=1):
-        line = render_candidate_line(candidate, index)
+        line = render_candidate_line(
+            candidate, index, include_evidence_level=cfg.include_evidence_level
+        )
         tokens = count_tokens(line) + 2
         actual_used += tokens
         items.append(

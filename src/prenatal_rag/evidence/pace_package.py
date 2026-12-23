@@ -566,8 +566,17 @@ def _sha256(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def _item(selected: SelectedItem) -> EvidencePackageItem:
+def _item(selected: SelectedItem, *, include_evidence_level: bool = True) -> EvidencePackageItem:
     candidate = selected.candidate
+    role_values = [
+        (
+            "observation"
+            if not include_evidence_level and role.value == "case_data"
+            else role.value
+        )
+        for role in candidate.roles
+    ]
+    role_values.sort()
     return EvidencePackageItem(
         index=selected.index,
         anchor_id=str(candidate.metadata.get("anchor_id") or candidate.id),
@@ -575,7 +584,7 @@ def _item(selected: SelectedItem) -> EvidencePackageItem:
         bucket=selected.bucket.value,
         role_status=str(candidate.metadata.get("role_status") or "unknown"),
         applicability=candidate.verdict.value,
-        roles=tuple(sorted(role.value for role in candidate.roles)),
+        roles=tuple(role_values),
         version_status=candidate.version.status,
         version_basis=candidate.version.basis or candidate.version.label,
         comparison_group=candidate.comparison_group,
@@ -604,7 +613,7 @@ def _item(selected: SelectedItem) -> EvidencePackageItem:
         ),
         evidence_level=(
             candidate.evidence_level.value
-            if candidate.evidence_level is not None
+            if include_evidence_level and candidate.evidence_level is not None
             else None
         ),
     )
@@ -626,7 +635,13 @@ def build_package_from_selection(
         raise ValueError(f"未知 system_prompt_version: {system_prompt_version}")
     budget = dict(selection.budget)
     limit = token_budget if token_budget is not None else int(budget["token_budget"])
-    items = tuple(_item(selected) for selected in selection.selected)
+    items = tuple(
+        _item(
+            selected,
+            include_evidence_level=selection.config.include_evidence_level,
+        )
+        for selected in selection.selected
+    )
     block = selection.evidence_block()
     if not items:
         block = "（无可用证据片段）"
