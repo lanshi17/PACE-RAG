@@ -1,0 +1,254 @@
+{
+  "source": "e1/e1_raw.jsonl",
+  "protocol": "Historical local-MedCPT generation; top-5 MIRAGE; three completed repeats per system and question",
+  "markers": "Case-insensitive [E<digits>] occurrences; an in-range marker names an unpadded one-based position in the ordered logged context IDs.",
+  "limitation": "Positions in logs, not verified prompt reconstruction or semantic citation support. Failures are excluded by matching, and abstentions do not qualify as cited answers.",
+  "datasets": {
+    "bioasq": {
+      "total_questions": 618,
+      "matched_questions": 617
+    },
+    "medmcqa": {
+      "total_questions": 500,
+      "matched_questions": 498
+    },
+    "medqa": {
+      "total_questions": 500,
+      "matched_questions": 497
+    },
+    "mmlu_med": {
+      "total_questions": 1089,
+      "matched_questions": 1079
+    },
+    "pubmedqa": {
+      "total_questions": 500,
+      "matched_questions": 500
+    }
+  },
+  "systems": {
+    "bm25": {
+      "abstained_attempts": 0,
+      "abstained_attempts_with_markers": 0,
+      "answered_attempts": 9573,
+      "answered_attempts_with_markers": 0,
+      "answered_attempts_with_out_of_range_markers": 0,
+      "answered_marker_occurrences": 0,
+      "answered_in_range_marker_occurrences": 0,
+      "all_markers_in_range_answer_yield": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 3191
+      }
+    },
+    "dense": {
+      "abstained_attempts": 0,
+      "abstained_attempts_with_markers": 0,
+      "answered_attempts": 9573,
+      "answered_attempts_with_markers": 0,
+      "answered_attempts_with_out_of_range_markers": 0,
+      "answered_marker_occurrences": 0,
+      "answered_in_range_marker_occurrences": 0,
+      "all_markers_in_range_answer_yield": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 3191
+      }
+    },
+    "medcpt": {
+      "abstained_attempts": 0,
+      "abstained_attempts_with_markers": 0,
+      "answered_attempts": 9573,
+      "answered_attempts_with_markers": 0,
+      "answered_attempts_with_out_of_range_markers": 0,
+      "answered_marker_occurrences": 0,
+      "answered_in_range_marker_occurrences": 0,
+      "all_markers_in_range_answer_yield": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 3191
+      }
+    },
+    "hybrid": {
+      "abstained_attempts": 0,
+      "abstained_attempts_with_markers": 0,
+      "answered_attempts": 9573,
+      "answered_attempts_with_markers": 0,
+      "answered_attempts_with_out_of_range_markers": 0,
+      "answered_marker_occurrences": 0,
+      "answered_in_range_marker_occurrences": 0,
+      "all_markers_in_range_answer_yield": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 3191
+      }
+    },
+    "medrag": {
+      "abstained_attempts": 0,
+      "abstained_attempts_with_markers": 0,
+      "answered_attempts": 9573,
+      "answered_attempts_with_markers": 0,
+      "answered_attempts_with_out_of_range_markers": 0,
+      "answered_marker_occurrences": 0,
+      "answered_in_range_marker_occurrences": 0,
+      "all_markers_in_range_answer_yield": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 3191
+      }
+    },
+    "imedrag": {
+      "abstained_attempts": 0,
+      "abstained_attempts_with_markers": 0,
+      "answered_attempts": 9573,
+      "answered_attempts_with_markers": 0,
+      "answered_attempts_with_out_of_range_markers": 0,
+      "answered_marker_occurrences": 0,
+      "answered_in_range_marker_occurrences": 0,
+      "all_markers_in_range_answer_yield": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 3191
+      }
+    },
+    "lightrag": {
+      "abstained_attempts": 0,
+      "abstained_attempts_with_markers": 0,
+      "answered_attempts": 9573,
+      "answered_attempts_with_markers": 0,
+      "answered_attempts_with_out_of_range_markers": 0,
+      "answered_marker_occurrences": 0,
+      "answered_in_range_marker_occurrences": 0,
+      "all_markers_in_range_answer_yield": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 3191
+      }
+    },
+    "hipporag2": {
+      "abstained_attempts": 0,
+      "abstained_attempts_with_markers": 0,
+      "answered_attempts": 9573,
+      "answered_attempts_with_markers": 0,
+      "answered_attempts_with_out_of_range_markers": 0,
+      "answered_marker_occurrences": 0,
+      "answered_in_range_marker_occurrences": 0,
+      "all_markers_in_range_answer_yield": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 3191
+      }
+    },
+    "bgrag": {
+      "abstained_attempts": 0,
+      "abstained_attempts_with_markers": 0,
+      "answered_attempts": 9573,
+      "answered_attempts_with_markers": 0,
+      "answered_attempts_with_out_of_range_markers": 0,
+      "answered_marker_occurrences": 0,
+      "answered_in_range_marker_occurrences": 0,
+      "all_markers_in_range_answer_yield": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 3191
+      }
+    },
+    "ours": {
+      "abstained_attempts": 7697,
+      "abstained_attempts_with_markers": 2658,
+      "answered_attempts": 1876,
+      "answered_attempts_with_markers": 1876,
+      "answered_attempts_with_out_of_range_markers": 0,
+      "answered_marker_occurrences": 2888,
+      "answered_in_range_marker_occurrences": 2888,
+      "all_markers_in_range_answer_yield": {
+        "mean": 0.1959678261777917,
+        "lo": 0.18270134753995612,
+        "hi": 0.2095502977123159,
+        "n": 3191
+      }
+    }
+  },
+  "paired_ours_minus_baseline_answer_yield": {
+    "bm25": {
+      "mean_diff": 0.1959678261777917,
+      "ci_lo": 0.1823879661548104,
+      "ci_hi": 0.20944322573905774,
+      "p_value": 9.999000099990002e-05,
+      "n": 3191,
+      "significant": true
+    },
+    "dense": {
+      "mean_diff": 0.1959678261777917,
+      "ci_lo": 0.1823879661548104,
+      "ci_hi": 0.20944322573905774,
+      "p_value": 9.999000099990002e-05,
+      "n": 3191,
+      "significant": true
+    },
+    "medcpt": {
+      "mean_diff": 0.1959678261777917,
+      "ci_lo": 0.1823879661548104,
+      "ci_hi": 0.20944322573905774,
+      "p_value": 9.999000099990002e-05,
+      "n": 3191,
+      "significant": true
+    },
+    "hybrid": {
+      "mean_diff": 0.1959678261777917,
+      "ci_lo": 0.1823879661548104,
+      "ci_hi": 0.20944322573905774,
+      "p_value": 9.999000099990002e-05,
+      "n": 3191,
+      "significant": true
+    },
+    "medrag": {
+      "mean_diff": 0.1959678261777917,
+      "ci_lo": 0.1823879661548104,
+      "ci_hi": 0.20944322573905774,
+      "p_value": 9.999000099990002e-05,
+      "n": 3191,
+      "significant": true
+    },
+    "imedrag": {
+      "mean_diff": 0.1959678261777917,
+      "ci_lo": 0.1823879661548104,
+      "ci_hi": 0.20944322573905774,
+      "p_value": 9.999000099990002e-05,
+      "n": 3191,
+      "significant": true
+    },
+    "lightrag": {
+      "mean_diff": 0.1959678261777917,
+      "ci_lo": 0.1823879661548104,
+      "ci_hi": 0.20944322573905774,
+      "p_value": 9.999000099990002e-05,
+      "n": 3191,
+      "significant": true
+    },
+    "hipporag2": {
+      "mean_diff": 0.1959678261777917,
+      "ci_lo": 0.1823879661548104,
+      "ci_hi": 0.20944322573905774,
+      "p_value": 9.999000099990002e-05,
+      "n": 3191,
+      "significant": true
+    },
+    "bgrag": {
+      "mean_diff": 0.1959678261777917,
+      "ci_lo": 0.1823879661548104,
+      "ci_hi": 0.20944322573905774,
+      "p_value": 9.999000099990002e-05,
+      "n": 3191,
+      "significant": true
+    }
+  }
+}

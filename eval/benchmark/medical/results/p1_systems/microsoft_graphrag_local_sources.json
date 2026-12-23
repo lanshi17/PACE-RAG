@@ -1,0 +1,37 @@
+{
+  "package": "graphrag",
+  "version": "3.1.1",
+  "status": "local_source_ranking_fixture_verified_medical_index_not_built",
+  "native_source_path": "graphrag.query.structured_search.local_search.mixed_context.LocalSearchMixedContext.build_context",
+  "fixture": {
+    "input_unit_ids": [
+      "10",
+      "20",
+      "30"
+    ],
+    "ranked_source_ids": [
+      "20",
+      "30",
+      "10"
+    ],
+    "ranked_document_ids": [
+      "chunk-20",
+      "chunk-30",
+      "chunk-10"
+    ],
+    "entity_candidate_store": "fixture supplied two candidates; native source construction and ordering",
+    "no_relay_calls": true
+  },
+  "medical_corpus": {
+    "fingerprint": "797912f510254325c6fae8807e315c92af644d828a49c4d1b92a2b51bdabaac4",
+    "chunks": 20037,
+    "chunking": "native tokens, o200k_base, size 8192, overlap 0",
+    "unprefixed_native_text_units": 20037,
+    "unprefixed_unique_text_unit_ids": 20037,
+    "unprefixed_duplicate_id_groups": 0,
+    "title_prefixed_native_text_units": 20037,
+    "title_prefixed_unique_text_unit_ids": 20037,
+    "title_prefix_max_tokens": 480
+  },
+  "formal_benchmark_results": false
+}

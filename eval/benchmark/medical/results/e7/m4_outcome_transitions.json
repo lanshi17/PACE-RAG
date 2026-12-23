@@ -1,0 +1,786 @@
+{
+  "eval": "e7_m4_outcome_transitions",
+  "raw_source": "e7/e7_raw.jsonl",
+  "protocol": "historical local MedCPT; Full versus no-M4 changes citation instruction and rejection policy together",
+  "bootstrap_unit": "question",
+  "transition_direction": "full to no-M4 at the same dataset, qid, cutoff and repeat",
+  "cells": {
+    "medqa|k5": {
+      "dataset": "medqa",
+      "k": 5,
+      "questions": 500,
+      "paired_attempts": 1500,
+      "same_ordered_logged_context_ids": 1500,
+      "coverage_full": 0.024,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.976,
+        "ci_lo": 0.9626666666666667,
+        "ci_hi": 0.988,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 1393,
+          "incorrect": 71
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 34,
+          "incorrect": 0
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 0,
+          "incorrect": 2
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.9286666666666666,
+      "net_accuracy_delta_crossing_abstention": 0.9286666666666666,
+      "net_accuracy_delta_both_answered": 0.0
+    },
+    "medqa|k10": {
+      "dataset": "medqa",
+      "k": 10,
+      "questions": 500,
+      "paired_attempts": 1500,
+      "same_ordered_logged_context_ids": 1500,
+      "coverage_full": 0.034666666666666665,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.9653333333333334,
+        "ci_lo": 0.9486666666666668,
+        "ci_hi": 0.98,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 1383,
+          "incorrect": 65
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 50,
+          "incorrect": 0
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 0,
+          "incorrect": 2
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.922,
+      "net_accuracy_delta_crossing_abstention": 0.922,
+      "net_accuracy_delta_both_answered": 0.0
+    },
+    "medqa|k20": {
+      "dataset": "medqa",
+      "k": 20,
+      "questions": 500,
+      "paired_attempts": 1500,
+      "same_ordered_logged_context_ids": 1500,
+      "coverage_full": 0.04466666666666667,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.9553333333333334,
+        "ci_lo": 0.9366666666666668,
+        "ci_hi": 0.972,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 1366,
+          "incorrect": 67
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 64,
+          "incorrect": 0
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 0,
+          "incorrect": 3
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.9106666666666666,
+      "net_accuracy_delta_crossing_abstention": 0.9106666666666666,
+      "net_accuracy_delta_both_answered": 0.0
+    },
+    "medmcqa|k5": {
+      "dataset": "medmcqa",
+      "k": 5,
+      "questions": 500,
+      "paired_attempts": 1500,
+      "same_ordered_logged_context_ids": 1500,
+      "coverage_full": 0.026,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.974,
+        "ci_lo": 0.9593333333333334,
+        "ci_hi": 0.9866666666666667,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 1187,
+          "incorrect": 274
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 32,
+          "incorrect": 0
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 0,
+          "incorrect": 7
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.7913333333333333,
+      "net_accuracy_delta_crossing_abstention": 0.7913333333333333,
+      "net_accuracy_delta_both_answered": 0.0
+    },
+    "medmcqa|k10": {
+      "dataset": "medmcqa",
+      "k": 10,
+      "questions": 500,
+      "paired_attempts": 1500,
+      "same_ordered_logged_context_ids": 1500,
+      "coverage_full": 0.035333333333333335,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.9646666666666668,
+        "ci_lo": 0.9486666666666668,
+        "ci_hi": 0.9786666666666668,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 1194,
+          "incorrect": 253
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 47,
+          "incorrect": 0
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 2,
+          "incorrect": 4
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.7973333333333333,
+      "net_accuracy_delta_crossing_abstention": 0.796,
+      "net_accuracy_delta_both_answered": 0.0013333333333333333
+    },
+    "medmcqa|k20": {
+      "dataset": "medmcqa",
+      "k": 20,
+      "questions": 500,
+      "paired_attempts": 1500,
+      "same_ordered_logged_context_ids": 1500,
+      "coverage_full": 0.038,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.962,
+        "ci_lo": 0.9453333333333332,
+        "ci_hi": 0.9766666666666668,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 1169,
+          "incorrect": 274
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 49,
+          "incorrect": 0
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 0,
+          "incorrect": 8
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.7793333333333333,
+      "net_accuracy_delta_crossing_abstention": 0.7793333333333333,
+      "net_accuracy_delta_both_answered": 0.0
+    },
+    "mmlu_med|k5": {
+      "dataset": "mmlu_med",
+      "k": 5,
+      "questions": 1089,
+      "paired_attempts": 3267,
+      "same_ordered_logged_context_ids": 3267,
+      "coverage_full": 0.06856443220079583,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.9314355677992042,
+        "ci_lo": 0.916131007040098,
+        "ci_hi": 0.9452096724823998,
+        "p_value": 9.999000099990002e-05,
+        "n": 1089,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 2898,
+          "incorrect": 145
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 213,
+          "incorrect": 0
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 2,
+          "incorrect": 9
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.8876645240281604,
+      "net_accuracy_delta_crossing_abstention": 0.8870523415977961,
+      "net_accuracy_delta_both_answered": 0.0006121824303642485
+    },
+    "mmlu_med|k10": {
+      "dataset": "mmlu_med",
+      "k": 10,
+      "questions": 1089,
+      "paired_attempts": 3267,
+      "same_ordered_logged_context_ids": 3267,
+      "coverage_full": 0.07866544230180594,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.9213345576981942,
+        "ci_lo": 0.9054178145087236,
+        "ci_hi": 0.9360269360269362,
+        "p_value": 9.999000099990002e-05,
+        "n": 1089,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 2864,
+          "incorrect": 146
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 241,
+          "incorrect": 2
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 5,
+          "incorrect": 9
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.8775635139271503,
+      "net_accuracy_delta_crossing_abstention": 0.876645240281604,
+      "net_accuracy_delta_both_answered": 0.0009182736455463728
+    },
+    "mmlu_med|k20": {
+      "dataset": "mmlu_med",
+      "k": 20,
+      "questions": 1089,
+      "paired_attempts": 3267,
+      "same_ordered_logged_context_ids": 3267,
+      "coverage_full": 0.09029690847872666,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.9097030915212733,
+        "ci_lo": 0.8931741659014387,
+        "ci_hi": 0.9253137434955616,
+        "p_value": 9.999000099990002e-05,
+        "n": 1089,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 2826,
+          "incorrect": 146
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 281,
+          "incorrect": 1
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 6,
+          "incorrect": 7
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.8665442301805938,
+      "net_accuracy_delta_crossing_abstention": 0.8650137741046832,
+      "net_accuracy_delta_both_answered": 0.0015304560759106215
+    },
+    "pubmedqa|k5": {
+      "dataset": "pubmedqa",
+      "k": 5,
+      "questions": 500,
+      "paired_attempts": 1500,
+      "same_ordered_logged_context_ids": 1500,
+      "coverage_full": 0.9406666666666667,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.05933333333333334,
+        "ci_lo": 0.04266666666666667,
+        "ci_hi": 0.07733333333333334,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 57,
+          "incorrect": 32
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 1058,
+          "incorrect": 51
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 75,
+          "incorrect": 227
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.054,
+      "net_accuracy_delta_crossing_abstention": 0.038,
+      "net_accuracy_delta_both_answered": 0.016
+    },
+    "pubmedqa|k10": {
+      "dataset": "pubmedqa",
+      "k": 10,
+      "questions": 500,
+      "paired_attempts": 1500,
+      "same_ordered_logged_context_ids": 1500,
+      "coverage_full": 0.9546666666666667,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.04533333333333334,
+        "ci_lo": 0.032,
+        "ci_hi": 0.060000000000000005,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 41,
+          "incorrect": 27
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 1089,
+          "incorrect": 44
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 69,
+          "incorrect": 230
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.044,
+      "net_accuracy_delta_crossing_abstention": 0.027333333333333334,
+      "net_accuracy_delta_both_answered": 0.016666666666666666
+    },
+    "pubmedqa|k20": {
+      "dataset": "pubmedqa",
+      "k": 20,
+      "questions": 500,
+      "paired_attempts": 1500,
+      "same_ordered_logged_context_ids": 1500,
+      "coverage_full": 0.9526666666666667,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.047333333333333345,
+        "ci_lo": 0.03266666666666667,
+        "ci_hi": 0.06333333333333334,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 50,
+          "incorrect": 21
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 1070,
+          "incorrect": 43
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 84,
+          "incorrect": 232
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.06066666666666667,
+      "net_accuracy_delta_crossing_abstention": 0.03333333333333333,
+      "net_accuracy_delta_both_answered": 0.027333333333333334
+    },
+    "bioasq|k5": {
+      "dataset": "bioasq",
+      "k": 5,
+      "questions": 618,
+      "paired_attempts": 1854,
+      "same_ordered_logged_context_ids": 1854,
+      "coverage_full": 0.0895361380798274,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.9104638619201726,
+        "ci_lo": 0.8883360302049623,
+        "ci_hi": 0.9314994606256743,
+        "p_value": 9.999000099990002e-05,
+        "n": 618,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 1421,
+          "incorrect": 267
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 159,
+          "incorrect": 1
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 0,
+          "incorrect": 6
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.7659115426105717,
+      "net_accuracy_delta_crossing_abstention": 0.7664509169363538,
+      "net_accuracy_delta_both_answered": -0.0005393743257820927
+    },
+    "bioasq|k10": {
+      "dataset": "bioasq",
+      "k": 10,
+      "questions": 618,
+      "paired_attempts": 1854,
+      "same_ordered_logged_context_ids": 1854,
+      "coverage_full": 0.10302049622437973,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.8969795037756203,
+        "ci_lo": 0.872707659115426,
+        "ci_hi": 0.9196332254584683,
+        "p_value": 9.999000099990002e-05,
+        "n": 618,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 1372,
+          "incorrect": 291
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 184,
+          "incorrect": 0
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 0,
+          "incorrect": 7
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.7400215749730313,
+      "net_accuracy_delta_crossing_abstention": 0.7400215749730313,
+      "net_accuracy_delta_both_answered": 0.0
+    },
+    "bioasq|k20": {
+      "dataset": "bioasq",
+      "k": 20,
+      "questions": 618,
+      "paired_attempts": 1854,
+      "same_ordered_logged_context_ids": 1854,
+      "coverage_full": 0.11003236245954692,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.889967637540453,
+        "ci_lo": 0.8651564185544769,
+        "ci_hi": 0.9137001078748651,
+        "p_value": 9.999000099990002e-05,
+        "n": 618,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 1344,
+          "incorrect": 306
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 197,
+          "incorrect": 0
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 1,
+          "incorrect": 6
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.7254584681769147,
+      "net_accuracy_delta_crossing_abstention": 0.7249190938511327,
+      "net_accuracy_delta_both_answered": 0.0005393743257820927
+    },
+    "medhopqa|k5": {
+      "dataset": "medhopqa",
+      "k": 5,
+      "questions": 342,
+      "paired_attempts": 1026,
+      "same_ordered_logged_context_ids": 1026,
+      "coverage_full": 0.005847953216374269,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.9941520467836257,
+        "ci_lo": 0.9863547758284601,
+        "ci_hi": 0.9990253411306044,
+        "p_value": 9.999000099990002e-05,
+        "n": 342,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 298,
+          "incorrect": 722
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 1,
+          "incorrect": 0
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 0,
+          "incorrect": 5
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.290448343079922,
+      "net_accuracy_delta_crossing_abstention": 0.290448343079922,
+      "net_accuracy_delta_both_answered": 0.0
+    },
+    "medhopqa|k10": {
+      "dataset": "medhopqa",
+      "k": 10,
+      "questions": 342,
+      "paired_attempts": 1026,
+      "same_ordered_logged_context_ids": 1026,
+      "coverage_full": 0.005847953216374269,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.9941520467836257,
+        "ci_lo": 0.9863547758284601,
+        "ci_hi": 0.9990253411306044,
+        "p_value": 9.999000099990002e-05,
+        "n": 342,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 274,
+          "incorrect": 746
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 1,
+          "incorrect": 0
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 1,
+          "incorrect": 4
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.2680311890838207,
+      "net_accuracy_delta_crossing_abstention": 0.26705653021442494,
+      "net_accuracy_delta_both_answered": 0.0009746588693957114
+    },
+    "medhopqa|k20": {
+      "dataset": "medhopqa",
+      "k": 20,
+      "questions": 342,
+      "paired_attempts": 1026,
+      "same_ordered_logged_context_ids": 1026,
+      "coverage_full": 0.009746588693957114,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.9902534113060429,
+        "ci_lo": 0.9805068226120857,
+        "ci_hi": 0.9980506822612086,
+        "p_value": 9.999000099990002e-05,
+        "n": 342,
+        "significant": true
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 284,
+          "incorrect": 732
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 1,
+          "incorrect": 0
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 0,
+          "incorrect": 9
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.27680311890838205,
+      "net_accuracy_delta_crossing_abstention": 0.27680311890838205,
+      "net_accuracy_delta_both_answered": 0.0
+    },
+    "multihop_custom|k5": {
+      "dataset": "multihop_custom",
+      "k": 5,
+      "questions": 10,
+      "paired_attempts": 30,
+      "same_ordered_logged_context_ids": 30,
+      "coverage_full": 1,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 10,
+        "significant": false
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 0,
+          "incorrect": 0
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 30,
+          "incorrect": 0
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 0,
+          "incorrect": 0
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.0,
+      "net_accuracy_delta_crossing_abstention": 0.0,
+      "net_accuracy_delta_both_answered": 0.0
+    },
+    "multihop_custom|k10": {
+      "dataset": "multihop_custom",
+      "k": 10,
+      "questions": 10,
+      "paired_attempts": 30,
+      "same_ordered_logged_context_ids": 30,
+      "coverage_full": 0.9666666666666667,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.03333333333333334,
+        "ci_lo": 0.0,
+        "ci_hi": 0.1,
+        "p_value": 0.6122387761223878,
+        "n": 10,
+        "significant": false
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 1,
+          "incorrect": 0
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 29,
+          "incorrect": 0
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 0,
+          "incorrect": 0
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.03333333333333333,
+      "net_accuracy_delta_crossing_abstention": 0.03333333333333333,
+      "net_accuracy_delta_both_answered": 0.0
+    },
+    "multihop_custom|k20": {
+      "dataset": "multihop_custom",
+      "k": 20,
+      "questions": 10,
+      "paired_attempts": 30,
+      "same_ordered_logged_context_ids": 30,
+      "coverage_full": 0.9666666666666667,
+      "coverage_no_m4": 1,
+      "coverage_delta_no_m4_minus_full": {
+        "mean_diff": 0.03333333333333334,
+        "ci_lo": 0.0,
+        "ci_hi": 0.1,
+        "p_value": 0.6122387761223878,
+        "n": 10,
+        "significant": false
+      },
+      "transitions": {
+        "abstained": {
+          "abstained": 0,
+          "correct": 1,
+          "incorrect": 0
+        },
+        "correct": {
+          "abstained": 0,
+          "correct": 29,
+          "incorrect": 0
+        },
+        "incorrect": {
+          "abstained": 0,
+          "correct": 0,
+          "incorrect": 0
+        }
+      },
+      "accuracy_delta_no_m4_minus_full": 0.03333333333333333,
+      "net_accuracy_delta_crossing_abstention": 0.03333333333333333,
+      "net_accuracy_delta_both_answered": 0.0
+    }
+  }
+}

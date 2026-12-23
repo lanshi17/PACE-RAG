@@ -1,0 +1,446 @@
+{
+  "generator": "qwen2.5-1.5b",
+  "weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "selection": "first n by sha256(json(qid)) per dataset",
+  "n_per_dataset": 3,
+  "retrieval": "BM25 top 16, local MedCPT within pool, RRF60 top 5",
+  "generation": "CPU float32 greedy, 128 new tokens, reuse identical messages across gates",
+  "external_requests": 0,
+  "production_ready": false,
+  "panels": {
+    "base": {
+      "corpus_sha256": "797912f510254325c6fae8807e315c92af644d828a49c4d1b92a2b51bdabaac4",
+      "chunks": 20037,
+      "questions_with_textbooks": 0,
+      "questions": [
+        "medqa-56",
+        "medqa-200",
+        "medqa-9",
+        "medmcqa-284",
+        "medmcqa-37",
+        "medmcqa-80",
+        "mmlu-clinical_knowledge-374",
+        "mmlu-college_medicine-661",
+        "mmlu-college_biology-444",
+        "pubmedqa-464",
+        "pubmedqa-477",
+        "pubmedqa-165",
+        "bioasq-6081a83f4e6a4cf630000007",
+        "bioasq-623a24d6f0baec9a1b000002",
+        "bioasq-644284a957b1c7a31500005c",
+        "MH_dev_121",
+        "MH_dev_120",
+        "MH_dev_264"
+      ],
+      "cells": {
+        "pace_native_evidence_only_score1_cite1_off": {
+          "attempts": 18,
+          "failures": 0,
+          "n_abstentions": 18,
+          "abstention_rate": 1.0,
+          "n_answered": 0,
+          "n_unparsed": 0,
+          "answer_coverage": 0.0,
+          "answered_accuracy": null,
+          "abstention_reasons": {
+            "missing_citation": 4,
+            "model_abstention": 14
+          },
+          "n_cited_choices": 0,
+          "n_exam_choices": 0,
+          "cited_answer_coverage": 0.0,
+          "primary_abstention_reasons": {
+            "missing_citation": 4,
+            "model_abstention": 14
+          },
+          "correct": 0.0,
+          "accuracy": 0.0,
+          "cited_answers": 0,
+          "uncited_answers": 0,
+          "cited_fraction_answered": null,
+          "mean_calls_simulated": 1.0
+        },
+        "pace_native_evidence_only_score1_cite0_off": {
+          "attempts": 18,
+          "failures": 0,
+          "n_abstentions": 14,
+          "abstention_rate": 0.7777777777777778,
+          "n_answered": 4,
+          "n_unparsed": 0,
+          "answer_coverage": 0.2222222222222222,
+          "answered_accuracy": 0.25,
+          "abstention_reasons": {
+            "model_abstention": 14
+          },
+          "n_cited_choices": 0,
+          "n_exam_choices": 4,
+          "cited_answer_coverage": 0.0,
+          "primary_abstention_reasons": {
+            "model_abstention": 14
+          },
+          "correct": 1.0,
+          "accuracy": 0.05555555555555555,
+          "cited_answers": 0,
+          "uncited_answers": 4,
+          "cited_fraction_answered": 0.0,
+          "mean_calls_simulated": 1.0
+        },
+        "pace_native_cite_if_relevant_score1_cite1_off": {
+          "attempts": 18,
+          "failures": 2,
+          "n_abstentions": 16,
+          "abstention_rate": 1.0,
+          "n_answered": 0,
+          "n_unparsed": 0,
+          "answer_coverage": 0.0,
+          "answered_accuracy": null,
+          "abstention_reasons": {
+            "invalid_choice": 1,
+            "missing_citation": 14,
+            "model_abstention": 1
+          },
+          "n_cited_choices": 0,
+          "n_exam_choices": 0,
+          "cited_answer_coverage": 0.0,
+          "primary_abstention_reasons": {
+            "invalid_choice": 1,
+            "missing_citation": 14,
+            "model_abstention": 1
+          },
+          "correct": 0.0,
+          "accuracy": 0.0,
+          "cited_answers": 0,
+          "uncited_answers": 0,
+          "cited_fraction_answered": null,
+          "mean_calls_simulated": 1.0
+        },
+        "pace_native_cite_if_relevant_score1_cite0_off": {
+          "attempts": 18,
+          "failures": 2,
+          "n_abstentions": 2,
+          "abstention_rate": 0.125,
+          "n_answered": 14,
+          "n_unparsed": 0,
+          "answer_coverage": 0.875,
+          "answered_accuracy": 0.5,
+          "abstention_reasons": {
+            "invalid_choice": 1,
+            "model_abstention": 1
+          },
+          "n_cited_choices": 0,
+          "n_exam_choices": 14,
+          "cited_answer_coverage": 0.0,
+          "primary_abstention_reasons": {
+            "invalid_choice": 1,
+            "model_abstention": 1
+          },
+          "correct": 7.0,
+          "accuracy": 0.4375,
+          "cited_answers": 0,
+          "uncited_answers": 14,
+          "cited_fraction_answered": 0.0,
+          "mean_calls_simulated": 1.0
+        },
+        "pace_native_quote_score1_cite1_off": {
+          "attempts": 18,
+          "failures": 0,
+          "n_abstentions": 18,
+          "abstention_rate": 1.0,
+          "n_answered": 0,
+          "n_unparsed": 0,
+          "answer_coverage": 0.0,
+          "answered_accuracy": null,
+          "abstention_reasons": {
+            "invalid_choice": 8,
+            "invalid_citation": 9,
+            "model_abstention": 1
+          },
+          "n_cited_choices": 0,
+          "n_exam_choices": 0,
+          "cited_answer_coverage": 0.0,
+          "primary_abstention_reasons": {
+            "invalid_choice": 8,
+            "invalid_citation": 9,
+            "model_abstention": 1
+          },
+          "correct": 0.0,
+          "accuracy": 0.0,
+          "cited_answers": 0,
+          "uncited_answers": 0,
+          "cited_fraction_answered": null,
+          "mean_calls_simulated": 1.0
+        },
+        "pace_native_quote_score1_cite0_off": {
+          "attempts": 18,
+          "failures": 0,
+          "n_abstentions": 18,
+          "abstention_rate": 1.0,
+          "n_answered": 0,
+          "n_unparsed": 0,
+          "answer_coverage": 0.0,
+          "answered_accuracy": null,
+          "abstention_reasons": {
+            "invalid_choice": 8,
+            "invalid_citation": 9,
+            "model_abstention": 1
+          },
+          "n_cited_choices": 0,
+          "n_exam_choices": 0,
+          "cited_answer_coverage": 0.0,
+          "primary_abstention_reasons": {
+            "invalid_choice": 8,
+            "invalid_citation": 9,
+            "model_abstention": 1
+          },
+          "correct": 0.0,
+          "accuracy": 0.0,
+          "cited_answers": 0,
+          "uncited_answers": 0,
+          "cited_fraction_answered": null,
+          "mean_calls_simulated": 1.0
+        },
+        "pace_native_evidence_only_score1_cite1_single": {
+          "attempts": 18,
+          "failures": 0,
+          "n_abstentions": 0,
+          "abstention_rate": 0.0,
+          "n_answered": 18,
+          "n_unparsed": 0,
+          "answer_coverage": 1.0,
+          "answered_accuracy": 0.2777777777777778,
+          "abstention_reasons": {},
+          "n_cited_choices": 0,
+          "n_exam_choices": 18,
+          "cited_answer_coverage": 0.0,
+          "primary_abstention_reasons": {
+            "missing_citation": 4,
+            "model_abstention": 14
+          },
+          "correct": 5.0,
+          "accuracy": 0.2777777777777778,
+          "cited_answers": 0,
+          "uncited_answers": 18,
+          "cited_fraction_answered": 0.0,
+          "mean_calls_simulated": 2.0
+        }
+      }
+    },
+    "expanded": {
+      "corpus_sha256": "f6ab138f550c0db93e85d04afcda1bbdf9d18344c10f2a10d53529cdc9974d41",
+      "chunks": 145884,
+      "questions_with_textbooks": 18,
+      "questions": [
+        "medqa-56",
+        "medqa-200",
+        "medqa-9",
+        "medmcqa-284",
+        "medmcqa-37",
+        "medmcqa-80",
+        "mmlu-clinical_knowledge-374",
+        "mmlu-college_medicine-661",
+        "mmlu-college_biology-444",
+        "pubmedqa-464",
+        "pubmedqa-477",
+        "pubmedqa-165",
+        "bioasq-6081a83f4e6a4cf630000007",
+        "bioasq-623a24d6f0baec9a1b000002",
+        "bioasq-644284a957b1c7a31500005c",
+        "MH_dev_121",
+        "MH_dev_120",
+        "MH_dev_264"
+      ],
+      "cells": {
+        "pace_native_evidence_only_score1_cite1_off": {
+          "attempts": 18,
+          "failures": 0,
+          "n_abstentions": 18,
+          "abstention_rate": 1.0,
+          "n_answered": 0,
+          "n_unparsed": 0,
+          "answer_coverage": 0.0,
+          "answered_accuracy": null,
+          "abstention_reasons": {
+            "missing_citation": 6,
+            "model_abstention": 12
+          },
+          "n_cited_choices": 0,
+          "n_exam_choices": 0,
+          "cited_answer_coverage": 0.0,
+          "primary_abstention_reasons": {
+            "missing_citation": 6,
+            "model_abstention": 12
+          },
+          "correct": 0.0,
+          "accuracy": 0.0,
+          "cited_answers": 0,
+          "uncited_answers": 0,
+          "cited_fraction_answered": null,
+          "mean_calls_simulated": 1.0
+        },
+        "pace_native_evidence_only_score1_cite0_off": {
+          "attempts": 18,
+          "failures": 0,
+          "n_abstentions": 12,
+          "abstention_rate": 0.6666666666666666,
+          "n_answered": 6,
+          "n_unparsed": 0,
+          "answer_coverage": 0.3333333333333333,
+          "answered_accuracy": 0.16666666666666666,
+          "abstention_reasons": {
+            "model_abstention": 12
+          },
+          "n_cited_choices": 0,
+          "n_exam_choices": 6,
+          "cited_answer_coverage": 0.0,
+          "primary_abstention_reasons": {
+            "model_abstention": 12
+          },
+          "correct": 1.0,
+          "accuracy": 0.05555555555555555,
+          "cited_answers": 0,
+          "uncited_answers": 6,
+          "cited_fraction_answered": 0.0,
+          "mean_calls_simulated": 1.0
+        },
+        "pace_native_cite_if_relevant_score1_cite1_off": {
+          "attempts": 18,
+          "failures": 0,
+          "n_abstentions": 18,
+          "abstention_rate": 1.0,
+          "n_answered": 0,
+          "n_unparsed": 0,
+          "answer_coverage": 0.0,
+          "answered_accuracy": null,
+          "abstention_reasons": {
+            "invalid_choice": 5,
+            "missing_citation": 13
+          },
+          "n_cited_choices": 0,
+          "n_exam_choices": 0,
+          "cited_answer_coverage": 0.0,
+          "primary_abstention_reasons": {
+            "invalid_choice": 5,
+            "missing_citation": 13
+          },
+          "correct": 0.0,
+          "accuracy": 0.0,
+          "cited_answers": 0,
+          "uncited_answers": 0,
+          "cited_fraction_answered": null,
+          "mean_calls_simulated": 1.0
+        },
+        "pace_native_cite_if_relevant_score1_cite0_off": {
+          "attempts": 18,
+          "failures": 0,
+          "n_abstentions": 5,
+          "abstention_rate": 0.2777777777777778,
+          "n_answered": 13,
+          "n_unparsed": 0,
+          "answer_coverage": 0.7222222222222222,
+          "answered_accuracy": 0.38461538461538464,
+          "abstention_reasons": {
+            "invalid_choice": 5
+          },
+          "n_cited_choices": 0,
+          "n_exam_choices": 13,
+          "cited_answer_coverage": 0.0,
+          "primary_abstention_reasons": {
+            "invalid_choice": 5
+          },
+          "correct": 5.0,
+          "accuracy": 0.2777777777777778,
+          "cited_answers": 0,
+          "uncited_answers": 13,
+          "cited_fraction_answered": 0.0,
+          "mean_calls_simulated": 1.0
+        },
+        "pace_native_quote_score1_cite1_off": {
+          "attempts": 18,
+          "failures": 0,
+          "n_abstentions": 17,
+          "abstention_rate": 0.9444444444444444,
+          "n_answered": 1,
+          "n_unparsed": 0,
+          "answer_coverage": 0.05555555555555555,
+          "answered_accuracy": 0.0,
+          "abstention_reasons": {
+            "invalid_choice": 6,
+            "invalid_citation": 7,
+            "missing_citation": 3,
+            "model_abstention": 1
+          },
+          "n_cited_choices": 1,
+          "n_exam_choices": 0,
+          "cited_answer_coverage": 0.05555555555555555,
+          "primary_abstention_reasons": {
+            "invalid_choice": 6,
+            "invalid_citation": 7,
+            "missing_citation": 3,
+            "model_abstention": 1
+          },
+          "correct": 0.0,
+          "accuracy": 0.0,
+          "cited_answers": 1,
+          "uncited_answers": 0,
+          "cited_fraction_answered": 1.0,
+          "mean_calls_simulated": 1.0
+        },
+        "pace_native_quote_score1_cite0_off": {
+          "attempts": 18,
+          "failures": 0,
+          "n_abstentions": 14,
+          "abstention_rate": 0.7777777777777778,
+          "n_answered": 4,
+          "n_unparsed": 0,
+          "answer_coverage": 0.2222222222222222,
+          "answered_accuracy": 0.5,
+          "abstention_reasons": {
+            "invalid_choice": 6,
+            "invalid_citation": 7,
+            "model_abstention": 1
+          },
+          "n_cited_choices": 1,
+          "n_exam_choices": 3,
+          "cited_answer_coverage": 0.05555555555555555,
+          "primary_abstention_reasons": {
+            "invalid_choice": 6,
+            "invalid_citation": 7,
+            "model_abstention": 1
+          },
+          "correct": 2.0,
+          "accuracy": 0.1111111111111111,
+          "cited_answers": 1,
+          "uncited_answers": 3,
+          "cited_fraction_answered": 0.25,
+          "mean_calls_simulated": 1.0
+        },
+        "pace_native_evidence_only_score1_cite1_single": {
+          "attempts": 18,
+          "failures": 0,
+          "n_abstentions": 1,
+          "abstention_rate": 0.05555555555555555,
+          "n_answered": 17,
+          "n_unparsed": 0,
+          "answer_coverage": 0.9444444444444444,
+          "answered_accuracy": 0.47058823529411764,
+          "abstention_reasons": {
+            "invalid_choice": 1
+          },
+          "n_cited_choices": 0,
+          "n_exam_choices": 17,
+          "cited_answer_coverage": 0.0,
+          "primary_abstention_reasons": {
+            "missing_citation": 6,
+            "model_abstention": 12
+          },
+          "correct": 8.0,
+          "accuracy": 0.4444444444444444,
+          "cited_answers": 0,
+          "uncited_answers": 17,
+          "cited_fraction_answered": 0.0,
+          "mean_calls_simulated": 2.0
+        }
+      }
+    }
+  }
+}

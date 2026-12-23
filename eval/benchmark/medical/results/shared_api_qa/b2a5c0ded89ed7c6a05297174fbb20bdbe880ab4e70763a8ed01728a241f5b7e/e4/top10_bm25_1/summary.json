@@ -1,0 +1,117 @@
+{
+  "synthetic": true,
+  "base_documents": 30,
+  "n_events": 120,
+  "n_questions": 120,
+  "top_ks": [
+    10
+  ],
+  "repeats": 3,
+  "event_types": [
+    "insert",
+    "conflict",
+    "update",
+    "retract"
+  ],
+  "bootstrap_unit": "question (stratified by label for conflict F1)",
+  "cells": [
+    {
+      "system": "bm25",
+      "event_type": "insert",
+      "ratio": 0.01,
+      "k": 10,
+      "events_applied": 1,
+      "snapshot_timestamp": "2025-01-02T09:00:00Z",
+      "effective_ratio": 0.03333333333333333,
+      "n_questions": 1,
+      "n_repeats": 3,
+      "n_conflict_controls": 0,
+      "index_setup_seconds": 0.00010290101636201143,
+      "update_latency_seconds": 0.0005426319548860192,
+      "new_knowledge_recall": 1.0,
+      "new_knowledge_recall_ci95": [
+        1.0,
+        1.0
+      ],
+      "new_knowledge_recall_n": 1,
+      "freshness_accuracy": 1.0,
+      "freshness_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "freshness_accuracy_n": 1
+    },
+    {
+      "system": "bm25",
+      "event_type": "conflict",
+      "ratio": 0.01,
+      "k": 10,
+      "events_applied": 1,
+      "snapshot_timestamp": "2025-01-02T10:00:00Z",
+      "effective_ratio": 0.03333333333333333,
+      "n_questions": 2,
+      "n_repeats": 3,
+      "n_conflict_controls": 1,
+      "index_setup_seconds": 0.0001891439314931631,
+      "update_latency_seconds": 0.0008376509649679065,
+      "resolution_accuracy": 1.0,
+      "resolution_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "resolution_accuracy_n": 1,
+      "conflict_detection_f1": 0.0,
+      "conflict_detection_f1_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "system": "bm25",
+      "event_type": "update",
+      "ratio": 0.01,
+      "k": 10,
+      "events_applied": 1,
+      "snapshot_timestamp": "2025-01-02T11:00:00Z",
+      "effective_ratio": 0.03333333333333333,
+      "n_questions": 1,
+      "n_repeats": 3,
+      "n_conflict_controls": 0,
+      "index_setup_seconds": 0.0001929529244080186,
+      "update_latency_seconds": 0.0008709249086678028,
+      "update_accuracy": 1.0,
+      "update_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "update_accuracy_n": 1,
+      "version_accuracy": 1.0,
+      "version_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "version_accuracy_n": 1
+    },
+    {
+      "system": "bm25",
+      "event_type": "retract",
+      "ratio": 0.01,
+      "k": 10,
+      "events_applied": 1,
+      "snapshot_timestamp": "2025-01-02T12:00:00Z",
+      "effective_ratio": 0.03333333333333333,
+      "n_questions": 1,
+      "n_repeats": 3,
+      "n_conflict_controls": 0,
+      "index_setup_seconds": 0.00012518791481852531,
+      "update_latency_seconds": 0.0005798889324069023,
+      "stale_knowledge_rate": 1.0,
+      "stale_knowledge_rate_ci95": [
+        1.0,
+        1.0
+      ],
+      "stale_knowledge_rate_n": 1
+    }
+  ],
+  "paired_ours_minus_baseline": []
+}

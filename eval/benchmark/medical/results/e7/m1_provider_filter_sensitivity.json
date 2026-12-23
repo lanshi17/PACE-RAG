@@ -1,0 +1,141 @@
+{
+  "eval": "e7_mmlu_med_m1_provider_filter_sensitivity",
+  "raw_source": "e7/e7_raw.jsonl",
+  "scope": "historical local MedCPT; MMLU-Med, Full vs no-M1",
+  "bounds": "Finite-schedule worst/best case over unobserved binary scores; not a confidence interval, score imputation or estimated provider response.",
+  "complete_question_sensitivity": "Exclude each question with a filtered repeat at the given cutoff; average each remaining question over all three repeats, then pair. This subset need not represent the full split.",
+  "cells": {
+    "k5": {
+      "scheduled_attempts": 3267,
+      "full_correct": 213,
+      "no_m1_observed_correct": 166,
+      "no_m1_provider_filtered": 10,
+      "provider_filtered_keys": [
+        [
+          "mmlu-anatomy-109",
+          1
+        ],
+        [
+          "mmlu-anatomy-109",
+          2
+        ],
+        [
+          "mmlu-college_medicine-602",
+          0
+        ],
+        [
+          "mmlu-college_medicine-602",
+          1
+        ],
+        [
+          "mmlu-professional_medicine-1067",
+          0
+        ],
+        [
+          "mmlu-professional_medicine-1067",
+          1
+        ],
+        [
+          "mmlu-professional_medicine-1067",
+          2
+        ],
+        [
+          "mmlu-professional_medicine-980",
+          0
+        ],
+        [
+          "mmlu-professional_medicine-980",
+          1
+        ],
+        [
+          "mmlu-professional_medicine-980",
+          2
+        ]
+      ],
+      "no_m1_accuracy_bounds": [
+        0.05081114172023263,
+        0.05387205387205387
+      ],
+      "full_minus_no_m1_accuracy_bounds": [
+        0.011325374961738598,
+        0.014386287113559841
+      ],
+      "full_minus_no_m1_complete_question_sensitivity": {
+        "mean_diff": 0.01443932411674347,
+        "ci_lo": 0.004301075268817205,
+        "ci_hi": 0.024270353302611368,
+        "p_value": 0.005599440055994401,
+        "n": 1085,
+        "significant": true
+      }
+    },
+    "k10": {
+      "scheduled_attempts": 3267,
+      "full_correct": 243,
+      "no_m1_observed_correct": 204,
+      "no_m1_provider_filtered": 2,
+      "provider_filtered_keys": [
+        [
+          "mmlu-college_medicine-602",
+          0
+        ],
+        [
+          "mmlu-college_medicine-602",
+          1
+        ]
+      ],
+      "no_m1_accuracy_bounds": [
+        0.06244260789715335,
+        0.0630547903275176
+      ],
+      "full_minus_no_m1_accuracy_bounds": [
+        0.011325374961738598,
+        0.011937557392102846
+      ],
+      "full_minus_no_m1_complete_question_sensitivity": {
+        "mean_diff": 0.011948529411764705,
+        "ci_lo": 0.0024509803921568623,
+        "ci_hi": 0.021752450980392156,
+        "p_value": 0.013398660133986601,
+        "n": 1088,
+        "significant": true
+      }
+    },
+    "k20": {
+      "scheduled_attempts": 3267,
+      "full_correct": 282,
+      "no_m1_observed_correct": 275,
+      "no_m1_provider_filtered": 3,
+      "provider_filtered_keys": [
+        [
+          "mmlu-college_medicine-602",
+          0
+        ],
+        [
+          "mmlu-college_medicine-602",
+          1
+        ],
+        [
+          "mmlu-college_medicine-602",
+          2
+        ]
+      ],
+      "no_m1_accuracy_bounds": [
+        0.08417508417508418,
+        0.08509335782063054
+      ],
+      "full_minus_no_m1_accuracy_bounds": [
+        0.001224364860728497,
+        0.0021426385062748698
+      ],
+      "full_minus_no_m1_complete_question_sensitivity": {
+        "mean_diff": 0.0021446078431372564,
+        "ci_lo": -0.008578431372549019,
+        "ci_hi": 0.012561274509803922,
+        "p_value": 0.6781321867813219,
+        "n": 1088,
+        "significant": false
+      }
+    }
+  }
+}

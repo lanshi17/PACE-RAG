@@ -1,0 +1,22 @@
+{
+  "completion_max_tokens": 8192,
+  "corpus_fingerprint": "797912f510254325c6fae8807e315c92af644d828a49c4d1b92a2b51bdabaac4",
+  "embedding_dimensions": 3072,
+  "embedding_model": "text-embedding-3-large",
+  "evidence_encoding": "o200k_base",
+  "evidence_token_budget": 8192,
+  "generation_code": "6d3abfd1431838fd23e9759c0170b8a63c5723146a9608371d836a852b7432bd",
+  "generator_model": "gpt-6-luna:stable",
+  "medcpt_comparator": "local article/query encoders, mean pooling, L2 normalization",
+  "native_pathrag_code": "1e795e29b1dc8e2188c521aeb88e7a2514a8ac4e1612cbc843f7f146e470503d",
+  "question_fingerprint": "4e2f547e5d6b755a834b70a2a84c8b73a8830553bac7cfec2b3f371148199e91",
+  "relay_endpoint_hash": "d4bd6b026feeb1c5d15dc07ee69e081a5fe507bc980d098919432aba998becc0",
+  "repeats": 3,
+  "reranker": "BAAI/bge-reranker-v2-m3",
+  "temperature": 0.0,
+  "top_k": [
+    5,
+    10,
+    20
+  ]
+}

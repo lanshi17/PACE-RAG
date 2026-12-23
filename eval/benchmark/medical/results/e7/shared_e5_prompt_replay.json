@@ -1,0 +1,175 @@
+{
+  "protocol": "3560b9845029e7911fdf32e11cf4286bc8c7607f1a421dc3764622073b24b757",
+  "source": "e5/generation/e5_raw.jsonl",
+  "embedding_model": "text-embedding-3-large",
+  "scope": "Exact Full prompt at the same snapshot, question, cutoff and repeat, or a pre-generation gate; no new API calls",
+  "limitations": "Partial cells have no metrics; exact-prompt reuse is not independent generation",
+  "cells": {
+    "ours_full|k5": {
+      "scheduled_attempts": 90,
+      "exact_prompt_hits": 90,
+      "pre_generation_abstentions": 0,
+      "cache_misses": 0,
+      "metrics": {
+        "resolution_correct": {
+          "mean": 0.9833333333333332,
+          "lo": 0.95,
+          "hi": 1.0,
+          "n": 20
+        },
+        "version_score": {
+          "mean": 0.75,
+          "lo": 0.65,
+          "hi": 0.85,
+          "n": 20
+        },
+        "conflict_detection_f1": {
+          "mean": 0.17391304347826086,
+          "ci95": [
+            0.0,
+            0.38461538461538464
+          ]
+        }
+      }
+    },
+    "ours_no_m1|k5": {
+      "scheduled_attempts": 90,
+      "exact_prompt_hits": 6,
+      "pre_generation_abstentions": 0,
+      "cache_misses": 84,
+      "metrics": {}
+    },
+    "ours_no_m2|k5": {
+      "scheduled_attempts": 90,
+      "exact_prompt_hits": 33,
+      "pre_generation_abstentions": 0,
+      "cache_misses": 57,
+      "metrics": {}
+    },
+    "ours_no_m3|k5": {
+      "scheduled_attempts": 90,
+      "exact_prompt_hits": 72,
+      "pre_generation_abstentions": 0,
+      "cache_misses": 18,
+      "metrics": {}
+    },
+    "ours_no_m4|k5": {
+      "scheduled_attempts": 90,
+      "exact_prompt_hits": 0,
+      "pre_generation_abstentions": 0,
+      "cache_misses": 90,
+      "metrics": {}
+    },
+    "ours_full|k10": {
+      "scheduled_attempts": 90,
+      "exact_prompt_hits": 90,
+      "pre_generation_abstentions": 0,
+      "cache_misses": 0,
+      "metrics": {
+        "resolution_correct": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 20
+        },
+        "version_score": {
+          "mean": 0.75,
+          "lo": 0.65,
+          "hi": 0.85,
+          "n": 20
+        },
+        "conflict_detection_f1": {
+          "mean": 0.16,
+          "ci95": [
+            0.0,
+            0.35714285714285715
+          ]
+        }
+      }
+    },
+    "ours_no_m1|k10": {
+      "scheduled_attempts": 90,
+      "exact_prompt_hits": 0,
+      "pre_generation_abstentions": 0,
+      "cache_misses": 90,
+      "metrics": {}
+    },
+    "ours_no_m2|k10": {
+      "scheduled_attempts": 90,
+      "exact_prompt_hits": 21,
+      "pre_generation_abstentions": 0,
+      "cache_misses": 69,
+      "metrics": {}
+    },
+    "ours_no_m3|k10": {
+      "scheduled_attempts": 90,
+      "exact_prompt_hits": 36,
+      "pre_generation_abstentions": 0,
+      "cache_misses": 54,
+      "metrics": {}
+    },
+    "ours_no_m4|k10": {
+      "scheduled_attempts": 90,
+      "exact_prompt_hits": 0,
+      "pre_generation_abstentions": 0,
+      "cache_misses": 90,
+      "metrics": {}
+    },
+    "ours_full|k20": {
+      "scheduled_attempts": 90,
+      "exact_prompt_hits": 90,
+      "pre_generation_abstentions": 0,
+      "cache_misses": 0,
+      "metrics": {
+        "resolution_correct": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 20
+        },
+        "version_score": {
+          "mean": 0.75,
+          "lo": 0.65,
+          "hi": 0.85,
+          "n": 20
+        },
+        "conflict_detection_f1": {
+          "mean": 0.13793103448275862,
+          "ci95": [
+            0.0,
+            0.3125
+          ]
+        }
+      }
+    },
+    "ours_no_m1|k20": {
+      "scheduled_attempts": 90,
+      "exact_prompt_hits": 0,
+      "pre_generation_abstentions": 0,
+      "cache_misses": 90,
+      "metrics": {}
+    },
+    "ours_no_m2|k20": {
+      "scheduled_attempts": 90,
+      "exact_prompt_hits": 3,
+      "pre_generation_abstentions": 0,
+      "cache_misses": 87,
+      "metrics": {}
+    },
+    "ours_no_m3|k20": {
+      "scheduled_attempts": 90,
+      "exact_prompt_hits": 9,
+      "pre_generation_abstentions": 0,
+      "cache_misses": 81,
+      "metrics": {}
+    },
+    "ours_no_m4|k20": {
+      "scheduled_attempts": 90,
+      "exact_prompt_hits": 0,
+      "pre_generation_abstentions": 0,
+      "cache_misses": 90,
+      "metrics": {}
+    }
+  },
+  "paired_full_minus_ablation": {}
+}

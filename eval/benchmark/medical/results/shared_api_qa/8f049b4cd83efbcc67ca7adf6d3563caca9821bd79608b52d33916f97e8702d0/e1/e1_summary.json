@@ -1,0 +1,51 @@
+{
+  "eval": "e1",
+  "repeats": 3,
+  "excluded_rows": 0,
+  "target_questions": {
+    "medqa": 500,
+    "medmcqa": 500,
+    "mmlu_med": 1089,
+    "pubmedqa": 500,
+    "bioasq": 618
+  },
+  "cells": {
+    "bm25|medqa|k10": {
+      "n_abstentions": 0,
+      "abstention_rate": 0.0,
+      "n_answered": 1500,
+      "n_unparsed": 0,
+      "answer_coverage": 1.0,
+      "answered_accuracy": 0.954,
+      "abstention_reasons": {},
+      "system": "bm25",
+      "dataset": "medqa",
+      "k": 10,
+      "n_questions": 500,
+      "n_repeats": 3,
+      "n_valid_attempts": 1500,
+      "n_failed_attempts": 0,
+      "n_missing_attempts": 0,
+      "complete": true,
+      "accuracy": {
+        "mean": 0.954,
+        "ci_lo": 0.9353333333333333,
+        "ci_hi": 0.9706833333333333,
+        "n": 500
+      },
+      "em": {
+        "mean": 0.954,
+        "ci_lo": 0.9353333333333333,
+        "ci_hi": 0.9706833333333333,
+        "n": 500
+      },
+      "f1": {
+        "mean": 0.954,
+        "ci_lo": 0.9353333333333333,
+        "ci_hi": 0.9706833333333333,
+        "n": 500
+      }
+    }
+  },
+  "paired_ours_minus_baseline": {}
+}

@@ -1,0 +1,69 @@
+{
+  "eval": "e5_shared_bm25_partial",
+  "scope": "shared text-embedding-3-large E5, BM25 only, all 270 valid completions",
+  "embedding": "text-embedding-3-large",
+  "snapshot": "3560b9845029e7911fdf32e11cf4286bc8c7607f1a421dc3764622073b24b757:2b8084a99f17dd903f301c0ebbc8c500e002e9b9aa563d24c85a7c64bb2febda",
+  "cells": {
+    "bm25|k5": {
+      "system": "bm25",
+      "k": 5,
+      "n_attempts": 90,
+      "conflict_detection_f1": 0.0,
+      "conflict_detection_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "resolution_accuracy": 1.0,
+      "resolution_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "version_accuracy": 0.5,
+      "version_accuracy_ci95": [
+        0.5,
+        0.5
+      ]
+    },
+    "bm25|k10": {
+      "system": "bm25",
+      "k": 10,
+      "n_attempts": 90,
+      "conflict_detection_f1": 0.0,
+      "conflict_detection_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "resolution_accuracy": 1.0,
+      "resolution_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "version_accuracy": 0.5,
+      "version_accuracy_ci95": [
+        0.5,
+        0.5
+      ]
+    },
+    "bm25|k20": {
+      "system": "bm25",
+      "k": 20,
+      "n_attempts": 90,
+      "conflict_detection_f1": 0.0,
+      "conflict_detection_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "resolution_accuracy": 1.0,
+      "resolution_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "version_accuracy": 0.5,
+      "version_accuracy_ci95": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "note": "BM25 is embedding-independent; these results are final for this system. Other systems still running."
+}

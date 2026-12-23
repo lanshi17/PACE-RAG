@@ -1,0 +1,27 @@
+{
+  "eval": "e7_shared_e5_retrieval_ablation",
+  "scope": "E5 conflict corpus, shared text-embedding-3-large index, 30 questions, top-20 retrieval, no generation",
+  "embedding_model": "text-embedding-3-large",
+  "systems": ["ours_full", "ours_no_m1", "ours_no_m2", "ours_no_m3", "ours_no_m4"],
+  "questions": 30,
+  "conflict_questions": 20,
+  "results": {
+    "ours_full": {"pair_in_context": 10, "version_score_mean": 0.750, "m3_flagged_chunks": 76, "retrieval_conflict_f1": 0.851, "conflict_signal_tp": 20, "conflict_signal_fp": 7, "conflict_signal_fn": 0},
+    "ours_no_m1": {"pair_in_context": 10, "version_score_mean": 0.750, "m3_flagged_chunks": 66, "retrieval_conflict_f1": 0.851, "conflict_signal_tp": 20, "conflict_signal_fp": 7, "conflict_signal_fn": 0},
+    "ours_no_m2": {"pair_in_context": 20, "version_score_mean": 0.500, "m3_flagged_chunks": 48, "retrieval_conflict_f1": 0.780, "conflict_signal_tp": 16, "conflict_signal_fp": 5, "conflict_signal_fn": 4},
+    "ours_no_m3": {"pair_in_context": 10, "version_score_mean": 0.750, "m3_flagged_chunks": 0, "retrieval_conflict_f1": 0.000, "conflict_signal_tp": 0, "conflict_signal_fp": 0, "conflict_signal_fn": 20},
+    "ours_no_m4": {"pair_in_context": 10, "version_score_mean": 0.750, "m3_flagged_chunks": 76, "retrieval_conflict_f1": 0.851, "conflict_signal_tp": 20, "conflict_signal_fp": 7, "conflict_signal_fn": 0}
+  },
+  "paired_full_minus_ablation": {
+    "ours_no_m1": {"version_score": {"mean_diff": 0.0, "ci_lo": 0.0, "ci_hi": 0.0, "p_value": 1.0, "n": 20}},
+    "ours_no_m2": {"version_score": {"mean_diff": 0.25, "ci_lo": 0.15, "ci_hi": 0.35, "p_value": 0.0001, "n": 20}},
+    "ours_no_m3": {"version_score": {"mean_diff": 0.0, "ci_lo": 0.0, "ci_hi": 0.0, "p_value": 1.0, "n": 20}},
+    "ours_no_m4": {"version_score": {"mean_diff": 0.0, "ci_lo": 0.0, "ci_hi": 0.0, "p_value": 1.0, "n": 20}}
+  },
+  "notes": [
+    "M2 removal eliminates version filtering: pair_in_context rises to 20/20 but version accuracy drops to 0.500 (-25 points, p<0.001).",
+    "This F1 uses the presence of any M3 marker, not whether the exact target gold pair was tagged. It drops from 0.851 to 0 when the marker-producing module is removed.",
+    "M1 and M4 removal leave the reported pair coverage, version accuracy and any-marker F1 unchanged. The M1 removal changes the number of flagged chunks; this artifact does not establish rank identity.",
+    "This is retrieval-only evidence; it does not include generation."
+  ]
+}

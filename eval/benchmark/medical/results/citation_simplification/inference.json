@@ -1,0 +1,13 @@
+{
+  "model": "models--Qwen--Qwen3-Reranker-0.6B",
+  "weights_sha256": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
+  "prompt_template": "<|im_start|>system\nJudge whether the Document meets the requirements based on the Query and the Instruct provided. Note that the answer can only be \"yes\" or \"no\".<|im_end|>\n<|im_start|>user\n<Instruct>: Does the passage directly support the proposed answer to the medical question? Mere topic similarity, contradictions and insufficient evidence do not count.\n<Query>: {q}\nProposed answer: {answer}\n<Document>: {span}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "cases_sha256": "92e1ae57d8ab4148cfc039b02caaaee9582c33c0d8725f91f5a1e5c7eebe29a4",
+  "rows_sha256": "ebab50f6ed7c29e56f3fc445340694e2103e431a685798290c5932b05397e9b5",
+  "pair_count": 122,
+  "unique_prompts": 120,
+  "torch": "2.15.0+cpu",
+  "device": "cpu",
+  "dtype": "float32",
+  "fine_tuned": false
+}

@@ -1,0 +1,22 @@
+{
+  "eval": "e5_shared_retrieval_quality",
+  "scope": "E5 conflict corpus, shared text-embedding-3-large index, 30 questions, top-20 retrieval without generation",
+  "embedding_model": "text-embedding-3-large",
+  "dimensions": 3072,
+  "systems": ["bm25", "medrag", "lightrag", "bgrag", "ours"],
+  "questions": 30,
+  "conflict_questions": 20,
+  "retrieval_quality": {
+    "bm25": {"pair_in_context": 20, "pair_total": 20, "mean_pair_version_accuracy": 0.500, "m3_flagged_chunks": 0},
+    "medrag": {"pair_in_context": 20, "pair_total": 20, "mean_pair_version_accuracy": 0.500, "m3_flagged_chunks": 0},
+    "lightrag": {"pair_in_context": 20, "pair_total": 20, "mean_pair_version_accuracy": 0.500, "m3_flagged_chunks": 0},
+    "bgrag": {"pair_in_context": 20, "pair_total": 20, "mean_pair_version_accuracy": 0.500, "m3_flagged_chunks": 0},
+    "ours": {"pair_in_context": 10, "pair_total": 20, "mean_pair_version_accuracy": 0.750, "m3_flagged_chunks": 76}
+  },
+  "notes": [
+    "All baselines retrieve both pair members on every conflict question but keep both versions equally.",
+    "Ours M2 version filter drops stale versions on 10/20 conflicts; pair_in_context is 10/20 because filtering removes the older member.",
+    "Ours achieves 0.750 version accuracy vs 0.500 for all baselines; this is retrieval-only, not answer accuracy.",
+    "76 M3 conflict-flagged chunks across Ours top-20 results; no other system has M3 detection."
+  ]
+}

@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1344" height="756" viewBox="0 0 1344 756">
+  <title>PACE-RAG 实验设计架构</title>
+  <desc>Editable layered experiment-design blueprint: evidence base, evaluation execution, coupled experiment program, and claim boundaries. Filled blue marks the focal experiment layer; dashed blue marks gates and protocol boundaries.</desc>
+  <!-- Icons: Tabler Icons (MIT License, Copyright (c) 2020-2026 Paweł Kuna), https://tabler.io/icons; geometry inlined from scientific-architecture-diagram skill assets. -->
+  <defs>
+    <marker id="arrow" markerWidth="13" markerHeight="12" refX="10" refY="4.5" orient="auto">
+      <path d="M0,0 L0,9 L13,4.5 z" fill="#76838f" />
+    </marker>
+    <marker id="arrowAccent" markerWidth="13" markerHeight="12" refX="10" refY="4.5" orient="auto">
+      <path d="M0,0 L0,9 L13,4.5 z" fill="#2f6bb5" />
+    </marker>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+  <path d="M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
+  <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  </symbol>
+  <symbol id="i-git-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M5 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M15 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M7 8l0 8" />
+  <path d="M9 18h6a2 2 0 0 0 2 -2v-5" />
+  <path d="M14 14l3 -3l3 3" />
+  </symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4" />
+  <path d="M14.5 5.5l4 4" />
+  <path d="M12 8l-5 -5l-4 4l5 5" />
+  <path d="M7 8l-1.5 1.5" />
+  <path d="M16 12l5 5l-4 4l-5 -5" />
+  <path d="M16 17l-1.5 1.5" />
+  </symbol>
+  <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" />
+  <path d="M4 6v6a8 3 0 0 0 16 0v-6" />
+  <path d="M4 12v6a8 3 0 0 0 16 0v-6" />
+  </symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" />
+  <path d="M9 9l1 0" />
+  <path d="M9 13l6 0" />
+  <path d="M9 17l6 0" />
+  </symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" />
+  <path d="M12 12l8 -4.5" />
+  <path d="M12 12l0 9" />
+  <path d="M12 12l-8 -4.5" />
+  </symbol>
+  <symbol id="i-binary-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 20a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" />
+  <path d="M16 4a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" />
+  <path d="M16 20a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" />
+  <path d="M11 12a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" />
+  <path d="M21 12a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" />
+  <path d="M5.058 18.306l2.88 -4.606" />
+  <path d="M10.061 10.303l2.877 -4.604" />
+  <path d="M10.065 13.705l2.876 4.6" />
+  <path d="M15.063 5.7l2.881 4.61" />
+  </symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 3l6 0" />
+  <path d="M10 9l4 0" />
+  <path d="M10 3v6l-4 11a.7 .7 0 0 0 .5 1h11a.7 .7 0 0 0 .5 -1l-4 -11v-6" />
+  </symbol>
+  <symbol id="i-arrows-right-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 7l-18 0" />
+  <path d="M18 10l3 -3l-3 -3" />
+  <path d="M6 20l-3 -3l3 -3" />
+  <path d="M3 17l18 0" />
+  </symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  </symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6" />
+  <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
+  <path d="M8 11v-4a4 4 0 1 1 8 0v4" />
+  </symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227" />
+  </symbol>
+  <symbol id="i-chart-bar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6" />
+  <path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10" />
+  <path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14" />
+  <path d="M4 20h14" />
+  </symbol>
+  <symbol id="i-math-function" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 19a2 2 0 0 0 2 2c2 0 2 -4 3 -9s1 -9 3 -9a2 2 0 0 1 2 2" />
+  <path d="M5 12h6" />
+  <path d="M15 12l6 6" />
+  <path d="M15 18l6 -6" />
+  </symbol>
+  <symbol id="i-database-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3" />
+  <path d="M4 6v6c0 1.657 3.582 3 8 3m8 -3.5v-5.5" />
+  <path d="M4 12v6c0 1.657 3.582 3 8 3" />
+  <path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+  <path d="M20.2 20.2l1.8 1.8" />
+  </symbol>
+  <symbol id="i-clipboard-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2" />
+  <path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2" />
+  <path d="M9 12h6" />
+  <path d="M9 16h6" />
+  </symbol>
+  <symbol id="i-world" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+  <path d="M3.6 9h16.8" />
+  <path d="M3.6 15h16.8" />
+  <path d="M11.5 3a17 17 0 0 0 0 18" />
+  <path d="M12.5 3a17 17 0 0 1 0 18" />
+  </symbol>
+  <symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" />
+  <path d="M15 19l2 2l4 -4" />
+  </symbol>
+  </defs>
+  <style>
+    text{font-family:Inter,"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;fill:#111111}
+    .band-panel{fill:#F0F4F7;stroke:#3C4753;stroke-width:2.2}
+    .band-accent{fill:#DFF2FE;stroke:#3A66AA;stroke-width:2.4}
+    .card{fill:#FFFFFF;stroke:#232832;stroke-width:2.2}
+    .divider{stroke:#3C4753;stroke-width:1.8}
+    .accent-divider{stroke:#3A66AA;stroke-width:1.8}
+    .band-title{font-size:22px;font-weight:700}
+    .label{font-size:22px;font-weight:600}
+    .small{font-size:16px;font-weight:400;fill:#1f2933}
+    .shared-label{font-size:16px;fill:#526273}
+    .legend-text{font-size:16px;fill:#526273}
+    .ico{color:#1f2933}
+    .arrow{stroke:#76838f;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+    .accentArrow{stroke:#2f6bb5;stroke-width:2.3;fill:none;marker-end:url(#arrowAccent)}
+    .dash{stroke-dasharray:9 7}
+    .flowArrow{stroke:#76838f;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+  </style>
+  <rect id="canvas" x="0" y="0" width="1344" height="756" fill="#ffffff" />
+  <g id="layer-claims">
+    <rect x="42" y="65" width="1259" height="131" rx="18" class="band-panel" />
+    <line x1="176" y1="68" x2="176" y2="193" class="divider" />
+    <use href="#i-target" x="86" y="90.5" width="48" height="48" class="ico" />
+    <text x="110" y="164.5" text-anchor="middle" class="band-title">判读与主张</text>
+    <g id="node-dev-evidence">
+      <rect x="200" y="89" width="345" height="79" rx="13" class="card" />
+      <use href="#i-file-text" x="211" y="105" width="48" height="48" class="ico" />
+      <text x="268" y="127" class="label">开发探索性证据</text>
+      <text x="268" y="151" class="small">用于假设筛查与下游设计</text>
+    </g>
+    <g id="node-confirmatory">
+      <rect x="567" y="89" width="345" height="79" rx="13" class="card" />
+      <use href="#i-box" x="578" y="105" width="48" height="48" class="ico" />
+      <text x="635" y="127" class="label">确认性主实验</text>
+      <text x="635" y="151" class="small">独立题集与专家金标准</text>
+    </g>
+    <g id="node-mechanism-external">
+      <rect x="934" y="89" width="345" height="79" rx="13" class="card" />
+      <use href="#i-binary-tree" x="945" y="105" width="48" height="48" class="ico" />
+      <text x="1002" y="127" class="label">机制与泛化证据</text>
+      <text x="1002" y="151" class="small">外部面板与受控机制独立报告</text>
+    </g>
+  </g>
+
+  <g id="layer-program">
+    <rect x="42" y="229" width="1259" height="157" rx="18" class="band-accent" />
+    <line x1="176" y1="232" x2="176" y2="383" class="accent-divider" />
+    <use href="#i-git-branch" x="86" y="267.5" width="48" height="48" class="ico" />
+    <text x="110" y="341.5" text-anchor="middle" class="band-title">实验程序</text>
+    <g id="node-s1-factor">
+      <rect x="200" y="252" width="240" height="79" rx="13" class="card" />
+      <use href="#i-flask" x="211" y="268" width="48" height="48" class="ico" />
+      <text x="268" y="290" class="label">S1 因子实验</text>
+      <text x="268" y="314" class="small">过滤位置 × 来源去重</text>
+    </g>
+    <g id="node-s2-sensitivity">
+      <rect x="477" y="252" width="252" height="79" rx="13" class="card" />
+      <use href="#i-arrows-right-left" x="488" y="268" width="48" height="48" class="ico" />
+      <text x="545" y="290" class="label">S2 敏感性筛查</text>
+      <text x="545" y="314" class="small">预算 × 来源限额</text>
+    </g>
+    <g id="node-s3-mmr">
+      <rect x="750" y="252" width="254" height="79" rx="13" class="card" />
+      <use href="#i-scale" x="761" y="268" width="48" height="48" class="ico" />
+      <text x="818" y="290" class="label">S3 MMR 对照</text>
+      <text x="818" y="314" class="small">MMR vs 联合策略</text>
+    </g>
+    <g id="node-confirmatory-gate">
+      <rect x="1025" y="252" width="254" height="79" rx="13" class="card" />
+      <use href="#i-lock" x="1036" y="268" width="48" height="48" class="ico" />
+      <text x="1093" y="290" class="label">确认性门控</text>
+      <text x="1093" y="314" class="small">需独立题集与专家审核</text>
+    </g>
+  </g>
+
+  <g id="layer-execution">
+    <rect x="42" y="418" width="1259" height="126" rx="18" class="band-panel" />
+    <line x1="176" y1="421" x2="176" y2="541" class="divider" />
+    <use href="#i-tools" x="86" y="441.0" width="48" height="48" class="ico" />
+    <text x="110" y="515.0" text-anchor="middle" class="band-title">评测执行</text>
+    <g id="node-selector">
+      <rect x="200" y="441" width="345" height="79" rx="13" class="card" />
+      <use href="#i-filter" x="211" y="457" width="48" height="48" class="ico" />
+      <text x="268" y="479" class="label">离线选择器</text>
+      <text x="268" y="503" class="small">适用性 · 去重 · 预算装包 · MMR</text>
+    </g>
+    <g id="node-metrics">
+      <rect x="567" y="441" width="345" height="79" rx="13" class="card" />
+      <use href="#i-chart-bar" x="578" y="457" width="48" height="48" class="ico" />
+      <text x="635" y="479" class="label">检索指标</text>
+      <text x="635" y="503" class="small">gold 来源召回 · 覆盖 · 预算合规</text>
+    </g>
+    <g id="node-stats">
+      <rect x="934" y="441" width="345" height="79" rx="13" class="card" />
+      <use href="#i-math-function" x="945" y="457" width="48" height="48" class="ico" />
+      <text x="1002" y="479" class="label">配对统计与切片</text>
+      <text x="1002" y="503" class="small">配对 bootstrap · Holm · 分层</text>
+    </g>
+  </g>
+
+  <g id="layer-data">
+    <rect x="42" y="576" width="1259" height="127" rx="18" class="band-panel" />
+    <line x1="176" y1="579" x2="176" y2="700" class="divider" />
+    <use href="#i-database" x="86" y="599.5" width="48" height="48" class="ico" />
+    <text x="110" y="673.5" text-anchor="middle" class="band-title">证据基座</text>
+    <g id="node-snapshot">
+      <rect x="200" y="600" width="253" height="79" rx="13" class="card" />
+      <use href="#i-database-search" x="211" y="616" width="48" height="48" class="ico" />
+      <text x="268" y="638" class="label">冻结检索快照</text>
+      <text x="268" y="662" class="small">融合候选池与向量</text>
+    </g>
+    <g id="node-dev-set">
+      <rect x="476" y="600" width="253" height="79" rx="13" class="card" />
+      <use href="#i-clipboard-text" x="487" y="616" width="48" height="48" class="ico" />
+      <text x="544" y="638" class="label">开发复用题集</text>
+      <text x="544" y="662" class="small">仅用于开发诊断与设计</text>
+    </g>
+    <g id="node-external">
+      <rect x="751" y="600" width="253" height="79" rx="13" class="card" />
+      <use href="#i-world" x="762" y="616" width="48" height="48" class="ico" />
+      <text x="819" y="638" class="label">外部公开基准</text>
+      <text x="819" y="662" class="small">问答 · 检索 · 多跳</text>
+    </g>
+    <g id="node-controlled">
+      <rect x="1026" y="600" width="253" height="79" rx="13" class="card" />
+      <use href="#i-shield-check" x="1037" y="616" width="48" height="48" class="ico" />
+      <text x="1094" y="638" class="label">受控机制材料</text>
+      <text x="1094" y="662" class="small">动态更新与版本冲突</text>
+    </g>
+  </g>
+  <g id="connectors">
+    <path d="M 372.5 228 V 201" class="arrow" />
+    <path d="M 739.5 228 V 201" class="accentArrow dash" />
+    <path d="M 1106.5 228 V 201" class="arrow" />
+    <path d="M 372.5 417 V 391" class="arrow" />
+    <path d="M 739.5 417 V 391" class="arrow" />
+    <path d="M 1106.5 417 V 391" class="arrow" />
+    <path d="M 372.5 575 V 547" class="arrow" />
+    <path d="M 739.5 575 V 547" class="arrow" />
+    <path d="M 1106.5 575 V 547" class="arrow" />
+    <path d="M 549 480.5 H 562" class="flowArrow" />
+    <path d="M 916 480.5 H 929" class="flowArrow" />
+    <path d="M 442 291.5 H 470" class="accentArrow dash" />
+    <path d="M 320 333 V 353 Q 320 357.5 324.5 357.5 H 872.5 Q 877 357.5 877 353 V 335" class="flowArrow" />
+    <rect x="560" y="346" width="77" height="25" rx="3" fill="#DFF2FE" />
+    <text x="598.5" y="365" text-anchor="middle" class="shared-label">共享基线</text>
+  </g>
+  <g id="legend">
+    <path d="M 44 728 H 68" class="arrow" />
+    <text x="84" y="734" class="legend-text">数据 / 支撑流向</text>
+    <path d="M 214 728 H 240" class="accentArrow dash" />
+    <text x="256" y="734" class="legend-text">门控 / 协议边界</text>
+    <text x="1298" y="734" text-anchor="end" class="legend-text">开发证据 ≠ 确认性结论</text>
+  </g>
+</svg>

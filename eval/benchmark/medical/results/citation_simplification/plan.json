@@ -1,0 +1,11 @@
+{
+  "seed": 1035176289,
+  "per_dataset": 50,
+  "sample": "Sample sorted qids without replacement after excluding normalized stems of citation_trial. Exclude duplicate stems within this draw. Six existing E7 pools, equal sizes. No substitution on error.",
+  "fixed": "Use the original citation_trial E7 Full and agree_two replay and original top 5 plus 5 BM25 textbooks. No change to answer, existing citations or abstention. Count additions only. Same terms, extraction, eligibility criteria and gap cutoff 0. No tuning.",
+  "arms": ["rules", "verify_first", "hybrid"],
+  "verify_first": "Select the rules winner and only score that span, omitting it if gap is negative. No retries.",
+  "hybrid": "Apply the rules before scoring all eligible spans, then take highest passing gap. Equivalent to the original hybrid.",
+  "outcomes": "Paired difference in additional correct and directly supported choices per 300, unsupported citations and model pairs required. Report exact two-sided McNemar discordance and stratified paired bootstrap descriptively. No equivalence claim.",
+  "review": "New additions only. Single assistant review, arm, scores and answer key masked. Same direct option support rule as original. Historical E7 aggregate results already known."
+}

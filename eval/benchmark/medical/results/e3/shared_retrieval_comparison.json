@@ -1,0 +1,1330 @@
+{
+  "eval": "e3_shared_api_retrieval",
+  "embedding_model": "text-embedding-3-large",
+  "embedding_dimensions": 3072,
+  "generator": null,
+  "top_ks": [
+    5,
+    10,
+    20
+  ],
+  "bootstrap_unit": "question",
+  "corpus_fingerprint": "797912f510254325c6fae8807e315c92af644d828a49c4d1b92a2b51bdabaac4",
+  "augmented_corpus_fingerprint": "8b4760f772887e2a528dac7bf6e3df13da32e765c015f9d57da5945e6232274f",
+  "systems": [
+    "bm25",
+    "dense",
+    "lightrag",
+    "hipporag2",
+    "bgrag",
+    "ours"
+  ],
+  "excluded_systems": {
+    "imedrag": "multiple LLM-generated search-term rounds; a single retrieve call would misrepresent the system",
+    "hybrid_medrag": "fixed cross-encoder reranker candidate pool depends on k; not part of the E3 task-row baseline list",
+    "medcpt": "separate local MedCPT comparator, not shared-embedding control"
+  },
+  "cutoff_method": "top-20 ranking prefix, verified equal to live retrieve(k) on ten questions per dataset for every included system",
+  "prefix_checks": [
+    {
+      "questions_checked": 10,
+      "mismatches": []
+    },
+    {
+      "questions_checked": 10,
+      "mismatches": []
+    }
+  ],
+  "limitations": [
+    "Retrieval-only: answer accuracy is not measured and no generation calls were made.",
+    "MedHopQA uses the corrected content-based gold map (chunk first-80-character prefix occurring in the question context), matching the corrected E3 retrieval table.",
+    "Complete evidence recall is near zero on MedHopQA because the mapped gold sets are large.",
+    "Multihop custom has only ten questions; intervals are descriptive."
+  ],
+  "missing_gold_questions": {
+    "medhopqa": 0,
+    "multihop_custom": 0
+  },
+  "cells": {
+    "medhopqa|bm25|k5": {
+      "dataset": "medhopqa",
+      "system": "bm25",
+      "k": 5,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.013357509006334605,
+        "lo": 0.012130397314573268,
+        "hi": 0.0147019715406787,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "medhopqa|bm25|k10": {
+      "dataset": "medhopqa",
+      "system": "bm25",
+      "k": 10,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.025176674894230432,
+        "lo": 0.02301718236123996,
+        "hi": 0.027516704859742072,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "medhopqa|bm25|k20": {
+      "dataset": "medhopqa",
+      "system": "bm25",
+      "k": 20,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.041387854275511976,
+        "lo": 0.03815567539682977,
+        "hi": 0.04470046410585565,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "medhopqa|dense|k5": {
+      "dataset": "medhopqa",
+      "system": "dense",
+      "k": 5,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.0003799669569502895,
+        "lo": 0.00021483477143122246,
+        "hi": 0.000567916704872072,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "medhopqa|dense|k10": {
+      "dataset": "medhopqa",
+      "system": "dense",
+      "k": 10,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.0007489367624139801,
+        "lo": 0.0005102589158500881,
+        "hi": 0.0010107810171208506,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "medhopqa|dense|k20": {
+      "dataset": "medhopqa",
+      "system": "dense",
+      "k": 20,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.0012786681129681632,
+        "lo": 0.0009733033166320612,
+        "hi": 0.001603429250969671,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "medhopqa|lightrag|k5": {
+      "dataset": "medhopqa",
+      "system": "lightrag",
+      "k": 5,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.007179490751413914,
+        "lo": 0.006409976798621366,
+        "hi": 0.007934847654000857,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "medhopqa|lightrag|k10": {
+      "dataset": "medhopqa",
+      "system": "lightrag",
+      "k": 10,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.017386293821936016,
+        "lo": 0.015942971753020722,
+        "hi": 0.018897632164495075,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "medhopqa|lightrag|k20": {
+      "dataset": "medhopqa",
+      "system": "lightrag",
+      "k": 20,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.031206629787510952,
+        "lo": 0.02871538478812741,
+        "hi": 0.0336922383338496,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "medhopqa|hipporag2|k5": {
+      "dataset": "medhopqa",
+      "system": "hipporag2",
+      "k": 5,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.013156806679622268,
+        "lo": 0.011765771008938187,
+        "hi": 0.014550255360007229,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "medhopqa|hipporag2|k10": {
+      "dataset": "medhopqa",
+      "system": "hipporag2",
+      "k": 10,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.028746243834250465,
+        "lo": 0.026265688820887832,
+        "hi": 0.031159733476898314,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "medhopqa|hipporag2|k20": {
+      "dataset": "medhopqa",
+      "system": "hipporag2",
+      "k": 20,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.05373766315636182,
+        "lo": 0.05003532081447478,
+        "hi": 0.05760113205972875,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "medhopqa|bgrag|k5": {
+      "dataset": "medhopqa",
+      "system": "bgrag",
+      "k": 5,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.004151465991425957,
+        "lo": 0.0036173859516290367,
+        "hi": 0.004663178881427222,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "medhopqa|bgrag|k10": {
+      "dataset": "medhopqa",
+      "system": "bgrag",
+      "k": 10,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.010811342463596997,
+        "lo": 0.0098655341832656,
+        "hi": 0.011778784137515095,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "medhopqa|bgrag|k20": {
+      "dataset": "medhopqa",
+      "system": "bgrag",
+      "k": 20,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.02250020210985853,
+        "lo": 0.020764061067920263,
+        "hi": 0.02431376185352438,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "medhopqa|ours|k5": {
+      "dataset": "medhopqa",
+      "system": "ours",
+      "k": 5,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.008382655409814251,
+        "lo": 0.00748918318637112,
+        "hi": 0.009259700485719393,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "medhopqa|ours|k10": {
+      "dataset": "medhopqa",
+      "system": "ours",
+      "k": 10,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.014022340111441845,
+        "lo": 0.01276874551267666,
+        "hi": 0.015372557669266257,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "medhopqa|ours|k20": {
+      "dataset": "medhopqa",
+      "system": "ours",
+      "k": 20,
+      "n_questions": 342,
+      "evidence_recall": {
+        "mean": 0.026163677225115572,
+        "lo": 0.023992810390424276,
+        "hi": 0.028522845386317074,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 342
+      }
+    },
+    "multihop_custom|bm25|k5": {
+      "dataset": "multihop_custom",
+      "system": "bm25",
+      "k": 5,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 0.9,
+        "lo": 0.75,
+        "hi": 1.0,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 0.8,
+        "lo": 0.5,
+        "hi": 1.0,
+        "n": 10
+      }
+    },
+    "multihop_custom|bm25|k10": {
+      "dataset": "multihop_custom",
+      "system": "bm25",
+      "k": 10,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 0.9,
+        "lo": 0.75,
+        "hi": 1.0,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 0.8,
+        "lo": 0.5,
+        "hi": 1.0,
+        "n": 10
+      }
+    },
+    "multihop_custom|bm25|k20": {
+      "dataset": "multihop_custom",
+      "system": "bm25",
+      "k": 20,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 0.9,
+        "lo": 0.75,
+        "hi": 1.0,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 0.8,
+        "lo": 0.5,
+        "hi": 1.0,
+        "n": 10
+      }
+    },
+    "multihop_custom|dense|k5": {
+      "dataset": "multihop_custom",
+      "system": "dense",
+      "k": 5,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 0.95,
+        "lo": 0.85,
+        "hi": 1.0,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 0.9,
+        "lo": 0.7,
+        "hi": 1.0,
+        "n": 10
+      }
+    },
+    "multihop_custom|dense|k10": {
+      "dataset": "multihop_custom",
+      "system": "dense",
+      "k": 10,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 0.95,
+        "lo": 0.85,
+        "hi": 1.0,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 0.9,
+        "lo": 0.7,
+        "hi": 1.0,
+        "n": 10
+      }
+    },
+    "multihop_custom|dense|k20": {
+      "dataset": "multihop_custom",
+      "system": "dense",
+      "k": 20,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 0.95,
+        "lo": 0.85,
+        "hi": 1.0,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 0.9,
+        "lo": 0.7,
+        "hi": 1.0,
+        "n": 10
+      }
+    },
+    "multihop_custom|lightrag|k5": {
+      "dataset": "multihop_custom",
+      "system": "lightrag",
+      "k": 5,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 0.8,
+        "lo": 0.55,
+        "hi": 0.95,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 0.7,
+        "lo": 0.4,
+        "hi": 0.9,
+        "n": 10
+      }
+    },
+    "multihop_custom|lightrag|k10": {
+      "dataset": "multihop_custom",
+      "system": "lightrag",
+      "k": 10,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 10
+      }
+    },
+    "multihop_custom|lightrag|k20": {
+      "dataset": "multihop_custom",
+      "system": "lightrag",
+      "k": 20,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 10
+      }
+    },
+    "multihop_custom|hipporag2|k5": {
+      "dataset": "multihop_custom",
+      "system": "hipporag2",
+      "k": 5,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 0.5,
+        "lo": 0.25,
+        "hi": 0.75,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 0.3,
+        "lo": 0.0,
+        "hi": 0.6,
+        "n": 10
+      }
+    },
+    "multihop_custom|hipporag2|k10": {
+      "dataset": "multihop_custom",
+      "system": "hipporag2",
+      "k": 10,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 0.75,
+        "lo": 0.5,
+        "hi": 0.95,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 0.6,
+        "lo": 0.3,
+        "hi": 0.9,
+        "n": 10
+      }
+    },
+    "multihop_custom|hipporag2|k20": {
+      "dataset": "multihop_custom",
+      "system": "hipporag2",
+      "k": 20,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 10
+      }
+    },
+    "multihop_custom|bgrag|k5": {
+      "dataset": "multihop_custom",
+      "system": "bgrag",
+      "k": 5,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 0.8,
+        "lo": 0.55,
+        "hi": 1.0,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 0.7,
+        "lo": 0.4,
+        "hi": 1.0,
+        "n": 10
+      }
+    },
+    "multihop_custom|bgrag|k10": {
+      "dataset": "multihop_custom",
+      "system": "bgrag",
+      "k": 10,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 0.85,
+        "lo": 0.6,
+        "hi": 1.0,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 0.8,
+        "lo": 0.5,
+        "hi": 1.0,
+        "n": 10
+      }
+    },
+    "multihop_custom|bgrag|k20": {
+      "dataset": "multihop_custom",
+      "system": "bgrag",
+      "k": 20,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 0.95,
+        "lo": 0.85,
+        "hi": 1.0,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 0.9,
+        "lo": 0.7,
+        "hi": 1.0,
+        "n": 10
+      }
+    },
+    "multihop_custom|ours|k5": {
+      "dataset": "multihop_custom",
+      "system": "ours",
+      "k": 5,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 0.9,
+        "lo": 0.75,
+        "hi": 1.0,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 0.8,
+        "lo": 0.5,
+        "hi": 1.0,
+        "n": 10
+      }
+    },
+    "multihop_custom|ours|k10": {
+      "dataset": "multihop_custom",
+      "system": "ours",
+      "k": 10,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 0.95,
+        "lo": 0.85,
+        "hi": 1.0,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 0.9,
+        "lo": 0.7,
+        "hi": 1.0,
+        "n": 10
+      }
+    },
+    "multihop_custom|ours|k20": {
+      "dataset": "multihop_custom",
+      "system": "ours",
+      "k": 20,
+      "n_questions": 10,
+      "evidence_recall": {
+        "mean": 0.95,
+        "lo": 0.85,
+        "hi": 1.0,
+        "n": 10
+      },
+      "complete_evidence_recall": {
+        "mean": 0.9,
+        "lo": 0.7,
+        "hi": 1.0,
+        "n": 10
+      }
+    }
+  },
+  "paired_ours_minus_baseline": [
+    {
+      "dataset": "medhopqa",
+      "baseline": "bm25",
+      "k": 5,
+      "evidence_recall": {
+        "mean_diff": -0.004974853596520356,
+        "ci_lo": -0.005707950588174268,
+        "ci_hi": -0.004288636678134517,
+        "p_value": 9.999000099990002e-05,
+        "n": 342,
+        "significant": true
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 342,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "medhopqa",
+      "baseline": "dense",
+      "k": 5,
+      "evidence_recall": {
+        "mean_diff": 0.00800268845286396,
+        "ci_lo": 0.007112394859959894,
+        "ci_hi": 0.008918541242344993,
+        "p_value": 9.999000099990002e-05,
+        "n": 342,
+        "significant": true
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 342,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "medhopqa",
+      "baseline": "lightrag",
+      "k": 5,
+      "evidence_recall": {
+        "mean_diff": 0.0012031646584003367,
+        "ci_lo": 0.000295379228905897,
+        "ci_hi": 0.0020773492092977207,
+        "p_value": 0.0071992800719928,
+        "n": 342,
+        "significant": true
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 342,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "medhopqa",
+      "baseline": "hipporag2",
+      "k": 5,
+      "evidence_recall": {
+        "mean_diff": -0.0047741512698080205,
+        "ci_lo": -0.006042991331562095,
+        "ci_hi": -0.003534670719290245,
+        "p_value": 9.999000099990002e-05,
+        "n": 342,
+        "significant": true
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 342,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "medhopqa",
+      "baseline": "bgrag",
+      "k": 5,
+      "evidence_recall": {
+        "mean_diff": 0.004231189418388294,
+        "ci_lo": 0.0033116834602208863,
+        "ci_hi": 0.005174024676654099,
+        "p_value": 9.999000099990002e-05,
+        "n": 342,
+        "significant": true
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 342,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "medhopqa",
+      "baseline": "bm25",
+      "k": 10,
+      "evidence_recall": {
+        "mean_diff": -0.011154334782788593,
+        "ci_lo": -0.012550901709877138,
+        "ci_hi": -0.009823683971311675,
+        "p_value": 9.999000099990002e-05,
+        "n": 342,
+        "significant": true
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 342,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "medhopqa",
+      "baseline": "dense",
+      "k": 10,
+      "evidence_recall": {
+        "mean_diff": 0.013273403349027862,
+        "ci_lo": 0.012004713299586666,
+        "ci_hi": 0.01459462546232176,
+        "p_value": 9.999000099990002e-05,
+        "n": 342,
+        "significant": true
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 342,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "medhopqa",
+      "baseline": "lightrag",
+      "k": 10,
+      "evidence_recall": {
+        "mean_diff": -0.0033639537104941724,
+        "ci_lo": -0.0048020504249565886,
+        "ci_hi": -0.001946726342039363,
+        "p_value": 9.999000099990002e-05,
+        "n": 342,
+        "significant": true
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 342,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "medhopqa",
+      "baseline": "hipporag2",
+      "k": 10,
+      "evidence_recall": {
+        "mean_diff": -0.014723903722808619,
+        "ci_lo": -0.01696339421458174,
+        "ci_hi": -0.012493362640248513,
+        "p_value": 9.999000099990002e-05,
+        "n": 342,
+        "significant": true
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 342,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "medhopqa",
+      "baseline": "bgrag",
+      "k": 10,
+      "evidence_recall": {
+        "mean_diff": 0.0032109976478448474,
+        "ci_lo": 0.001842892441568278,
+        "ci_hi": 0.004603845115372105,
+        "p_value": 9.999000099990002e-05,
+        "n": 342,
+        "significant": true
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 342,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "medhopqa",
+      "baseline": "bm25",
+      "k": 20,
+      "evidence_recall": {
+        "mean_diff": -0.0152241770503964,
+        "ci_lo": -0.01693837886769551,
+        "ci_hi": -0.01362428586747077,
+        "p_value": 9.999000099990002e-05,
+        "n": 342,
+        "significant": true
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 342,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "medhopqa",
+      "baseline": "dense",
+      "k": 20,
+      "evidence_recall": {
+        "mean_diff": 0.024885009112147402,
+        "ci_lo": 0.022709770412079777,
+        "ci_hi": 0.0271771869121423,
+        "p_value": 9.999000099990002e-05,
+        "n": 342,
+        "significant": true
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 342,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "medhopqa",
+      "baseline": "lightrag",
+      "k": 20,
+      "evidence_recall": {
+        "mean_diff": -0.005042952562395386,
+        "ci_lo": -0.007382947196246646,
+        "ci_hi": -0.002670490268384907,
+        "p_value": 9.999000099990002e-05,
+        "n": 342,
+        "significant": true
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 342,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "medhopqa",
+      "baseline": "hipporag2",
+      "k": 20,
+      "evidence_recall": {
+        "mean_diff": -0.027573985931246256,
+        "ci_lo": -0.03083236117621209,
+        "ci_hi": -0.024284370166617657,
+        "p_value": 9.999000099990002e-05,
+        "n": 342,
+        "significant": true
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 342,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "medhopqa",
+      "baseline": "bgrag",
+      "k": 20,
+      "evidence_recall": {
+        "mean_diff": 0.003663475115257036,
+        "ci_lo": 0.0013752885361089109,
+        "ci_hi": 0.005971794548945142,
+        "p_value": 0.0025997400259974,
+        "n": 342,
+        "significant": true
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 342,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "multihop_custom",
+      "baseline": "bm25",
+      "k": 5,
+      "evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 10,
+        "significant": false
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 10,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "multihop_custom",
+      "baseline": "dense",
+      "k": 5,
+      "evidence_recall": {
+        "mean_diff": -0.05,
+        "ci_lo": -0.15,
+        "ci_hi": 0.0,
+        "p_value": 0.6074392560743926,
+        "n": 10,
+        "significant": false
+      },
+      "complete_evidence_recall": {
+        "mean_diff": -0.1,
+        "ci_lo": -0.3,
+        "ci_hi": 0.0,
+        "p_value": 0.6074392560743926,
+        "n": 10,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "multihop_custom",
+      "baseline": "lightrag",
+      "k": 5,
+      "evidence_recall": {
+        "mean_diff": 0.1,
+        "ci_lo": -0.15,
+        "ci_hi": 0.4,
+        "p_value": 0.5825417458254175,
+        "n": 10,
+        "significant": false
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.1,
+        "ci_lo": -0.3,
+        "ci_hi": 0.5,
+        "p_value": 0.8253174682531746,
+        "n": 10,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "multihop_custom",
+      "baseline": "hipporag2",
+      "k": 5,
+      "evidence_recall": {
+        "mean_diff": 0.4,
+        "ci_lo": 0.05,
+        "ci_hi": 0.7,
+        "p_value": 0.027197280271972803,
+        "n": 10,
+        "significant": true
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.5,
+        "ci_lo": 0.0,
+        "ci_hi": 1.0,
+        "p_value": 0.07799220077992201,
+        "n": 10,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "multihop_custom",
+      "baseline": "bgrag",
+      "k": 5,
+      "evidence_recall": {
+        "mean_diff": 0.1,
+        "ci_lo": -0.1,
+        "ci_hi": 0.35,
+        "p_value": 0.527047295270473,
+        "n": 10,
+        "significant": false
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.1,
+        "ci_lo": -0.2,
+        "ci_hi": 0.4,
+        "p_value": 0.763023697630237,
+        "n": 10,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "multihop_custom",
+      "baseline": "bm25",
+      "k": 10,
+      "evidence_recall": {
+        "mean_diff": 0.05,
+        "ci_lo": 0.0,
+        "ci_hi": 0.15,
+        "p_value": 0.6074392560743926,
+        "n": 10,
+        "significant": false
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.1,
+        "ci_lo": 0.0,
+        "ci_hi": 0.3,
+        "p_value": 0.6074392560743926,
+        "n": 10,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "multihop_custom",
+      "baseline": "dense",
+      "k": 10,
+      "evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 10,
+        "significant": false
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 10,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "multihop_custom",
+      "baseline": "lightrag",
+      "k": 10,
+      "evidence_recall": {
+        "mean_diff": -0.05,
+        "ci_lo": -0.15,
+        "ci_hi": 0.0,
+        "p_value": 0.6147385261473852,
+        "n": 10,
+        "significant": false
+      },
+      "complete_evidence_recall": {
+        "mean_diff": -0.1,
+        "ci_lo": -0.3,
+        "ci_hi": 0.0,
+        "p_value": 0.6147385261473852,
+        "n": 10,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "multihop_custom",
+      "baseline": "hipporag2",
+      "k": 10,
+      "evidence_recall": {
+        "mean_diff": 0.2,
+        "ci_lo": -0.05,
+        "ci_hi": 0.45,
+        "p_value": 0.16918308169183083,
+        "n": 10,
+        "significant": false
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.3,
+        "ci_lo": -0.1,
+        "ci_hi": 0.7,
+        "p_value": 0.2136786321367863,
+        "n": 10,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "multihop_custom",
+      "baseline": "bgrag",
+      "k": 10,
+      "evidence_recall": {
+        "mean_diff": 0.1,
+        "ci_lo": 0.0,
+        "ci_hi": 0.3,
+        "p_value": 0.6111388861113889,
+        "n": 10,
+        "significant": false
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.1,
+        "ci_lo": 0.0,
+        "ci_hi": 0.3,
+        "p_value": 0.6111388861113889,
+        "n": 10,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "multihop_custom",
+      "baseline": "bm25",
+      "k": 20,
+      "evidence_recall": {
+        "mean_diff": 0.05,
+        "ci_lo": 0.0,
+        "ci_hi": 0.15,
+        "p_value": 0.6074392560743926,
+        "n": 10,
+        "significant": false
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.1,
+        "ci_lo": 0.0,
+        "ci_hi": 0.3,
+        "p_value": 0.6074392560743926,
+        "n": 10,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "multihop_custom",
+      "baseline": "dense",
+      "k": 20,
+      "evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 10,
+        "significant": false
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 10,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "multihop_custom",
+      "baseline": "lightrag",
+      "k": 20,
+      "evidence_recall": {
+        "mean_diff": -0.05,
+        "ci_lo": -0.15,
+        "ci_hi": 0.0,
+        "p_value": 0.6147385261473852,
+        "n": 10,
+        "significant": false
+      },
+      "complete_evidence_recall": {
+        "mean_diff": -0.1,
+        "ci_lo": -0.3,
+        "ci_hi": 0.0,
+        "p_value": 0.6147385261473852,
+        "n": 10,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "multihop_custom",
+      "baseline": "hipporag2",
+      "k": 20,
+      "evidence_recall": {
+        "mean_diff": -0.05,
+        "ci_lo": -0.15,
+        "ci_hi": 0.0,
+        "p_value": 0.6147385261473852,
+        "n": 10,
+        "significant": false
+      },
+      "complete_evidence_recall": {
+        "mean_diff": -0.1,
+        "ci_lo": -0.3,
+        "ci_hi": 0.0,
+        "p_value": 0.6147385261473852,
+        "n": 10,
+        "significant": false
+      }
+    },
+    {
+      "dataset": "multihop_custom",
+      "baseline": "bgrag",
+      "k": 20,
+      "evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 10,
+        "significant": false
+      },
+      "complete_evidence_recall": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_value": 1.0,
+        "n": 10,
+        "significant": false
+      }
+    }
+  ]
+}

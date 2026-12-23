@@ -1,0 +1,326 @@
+{
+  "eval": "e1",
+  "repeats": 3,
+  "excluded_rows": 0,
+  "target_questions": {
+    "medqa": 500,
+    "medmcqa": 500,
+    "mmlu_med": 1089,
+    "pubmedqa": 500,
+    "bioasq": 618
+  },
+  "cells": {
+    "bm25|medqa|k5": {
+      "system": "bm25",
+      "dataset": "medqa",
+      "k": 5,
+      "n_questions": 500,
+      "n_repeats": 3,
+      "n_valid_attempts": 1500,
+      "n_failed_attempts": 0,
+      "n_missing_attempts": 0,
+      "n_abstentions": 0,
+      "complete": true,
+      "accuracy": {
+        "mean": 0.956,
+        "ci_lo": 0.9386666666666666,
+        "ci_hi": 0.9713333333333334,
+        "n": 500
+      },
+      "em": {
+        "mean": 0.956,
+        "ci_lo": 0.9386666666666666,
+        "ci_hi": 0.9713333333333334,
+        "n": 500
+      },
+      "f1": {
+        "mean": 0.956,
+        "ci_lo": 0.9386666666666666,
+        "ci_hi": 0.9713333333333334,
+        "n": 500
+      }
+    },
+    "dense|medqa|k5": {
+      "system": "dense",
+      "dataset": "medqa",
+      "k": 5,
+      "n_questions": 500,
+      "n_repeats": 3,
+      "n_valid_attempts": 1500,
+      "n_failed_attempts": 0,
+      "n_missing_attempts": 0,
+      "n_abstentions": 0,
+      "complete": true,
+      "accuracy": {
+        "mean": 0.942,
+        "ci_lo": 0.9213333333333332,
+        "ci_hi": 0.9613333333333333,
+        "n": 500
+      },
+      "em": {
+        "mean": 0.942,
+        "ci_lo": 0.9213333333333332,
+        "ci_hi": 0.9613333333333333,
+        "n": 500
+      },
+      "f1": {
+        "mean": 0.942,
+        "ci_lo": 0.9213333333333332,
+        "ci_hi": 0.9613333333333333,
+        "n": 500
+      }
+    },
+    "hybrid|medqa|k5": {
+      "system": "hybrid",
+      "dataset": "medqa",
+      "k": 5,
+      "n_questions": 500,
+      "n_repeats": 3,
+      "n_valid_attempts": 1500,
+      "n_failed_attempts": 0,
+      "n_missing_attempts": 0,
+      "n_abstentions": 0,
+      "complete": true,
+      "accuracy": {
+        "mean": 0.9526666666666668,
+        "ci_lo": 0.934,
+        "ci_hi": 0.9706666666666668,
+        "n": 500
+      },
+      "em": {
+        "mean": 0.9526666666666668,
+        "ci_lo": 0.934,
+        "ci_hi": 0.9706666666666668,
+        "n": 500
+      },
+      "f1": {
+        "mean": 0.9526666666666668,
+        "ci_lo": 0.934,
+        "ci_hi": 0.9706666666666668,
+        "n": 500
+      }
+    },
+    "lightrag|medqa|k5": {
+      "system": "lightrag",
+      "dataset": "medqa",
+      "k": 5,
+      "n_questions": 500,
+      "n_repeats": 3,
+      "n_valid_attempts": 1500,
+      "n_failed_attempts": 0,
+      "n_missing_attempts": 0,
+      "n_abstentions": 0,
+      "complete": true,
+      "accuracy": {
+        "mean": 0.9513333333333333,
+        "ci_lo": 0.9326666666666666,
+        "ci_hi": 0.968,
+        "n": 500
+      },
+      "em": {
+        "mean": 0.9513333333333333,
+        "ci_lo": 0.9326666666666666,
+        "ci_hi": 0.968,
+        "n": 500
+      },
+      "f1": {
+        "mean": 0.9513333333333333,
+        "ci_lo": 0.9326666666666666,
+        "ci_hi": 0.968,
+        "n": 500
+      }
+    },
+    "medrag|medqa|k5": {
+      "system": "medrag",
+      "dataset": "medqa",
+      "k": 5,
+      "n_questions": 500,
+      "n_repeats": 3,
+      "n_valid_attempts": 1500,
+      "n_failed_attempts": 0,
+      "n_missing_attempts": 0,
+      "n_abstentions": 0,
+      "complete": true,
+      "accuracy": {
+        "mean": 0.952,
+        "ci_lo": 0.9339833333333333,
+        "ci_hi": 0.9686666666666668,
+        "n": 500
+      },
+      "em": {
+        "mean": 0.952,
+        "ci_lo": 0.9339833333333333,
+        "ci_hi": 0.9686666666666668,
+        "n": 500
+      },
+      "f1": {
+        "mean": 0.952,
+        "ci_lo": 0.9339833333333333,
+        "ci_hi": 0.9686666666666668,
+        "n": 500
+      }
+    },
+    "ours|medqa|k5": {
+      "system": "ours",
+      "dataset": "medqa",
+      "k": 5,
+      "n_questions": 500,
+      "n_repeats": 3,
+      "n_valid_attempts": 1500,
+      "n_failed_attempts": 0,
+      "n_missing_attempts": 0,
+      "n_abstentions": 1421,
+      "complete": true,
+      "accuracy": {
+        "mean": 0.049333333333333326,
+        "ci_lo": 0.03266666666666666,
+        "ci_hi": 0.06666666666666665,
+        "n": 500
+      },
+      "em": {
+        "mean": 0.049333333333333326,
+        "ci_lo": 0.03266666666666666,
+        "ci_hi": 0.06666666666666665,
+        "n": 500
+      },
+      "f1": {
+        "mean": 0.049333333333333326,
+        "ci_lo": 0.03266666666666666,
+        "ci_hi": 0.06666666666666665,
+        "n": 500
+      }
+    }
+  },
+  "paired_ours_minus_baseline": {
+    "bm25|medqa|k5": {
+      "accuracy": {
+        "mean_diff": -0.9066666666666667,
+        "ci_lo": -0.9286666666666668,
+        "ci_hi": -0.8833166666666669,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "em": {
+        "mean_diff": -0.9066666666666667,
+        "ci_lo": -0.9286666666666668,
+        "ci_hi": -0.8833166666666669,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "f1": {
+        "mean_diff": -0.9066666666666667,
+        "ci_lo": -0.9286666666666668,
+        "ci_hi": -0.8833166666666669,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      }
+    },
+    "dense|medqa|k5": {
+      "accuracy": {
+        "mean_diff": -0.8926666666666666,
+        "ci_lo": -0.9173500000000001,
+        "ci_hi": -0.866,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "em": {
+        "mean_diff": -0.8926666666666666,
+        "ci_lo": -0.9173500000000001,
+        "ci_hi": -0.866,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "f1": {
+        "mean_diff": -0.8926666666666666,
+        "ci_lo": -0.9173500000000001,
+        "ci_hi": -0.866,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      }
+    },
+    "hybrid|medqa|k5": {
+      "accuracy": {
+        "mean_diff": -0.9033333333333332,
+        "ci_lo": -0.9266666666666667,
+        "ci_hi": -0.8786666666666667,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "em": {
+        "mean_diff": -0.9033333333333332,
+        "ci_lo": -0.9266666666666667,
+        "ci_hi": -0.8786666666666667,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "f1": {
+        "mean_diff": -0.9033333333333332,
+        "ci_lo": -0.9266666666666667,
+        "ci_hi": -0.8786666666666667,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      }
+    },
+    "lightrag|medqa|k5": {
+      "accuracy": {
+        "mean_diff": -0.902,
+        "ci_lo": -0.9253333333333332,
+        "ci_hi": -0.8773333333333334,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "em": {
+        "mean_diff": -0.902,
+        "ci_lo": -0.9253333333333332,
+        "ci_hi": -0.8773333333333334,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "f1": {
+        "mean_diff": -0.902,
+        "ci_lo": -0.9253333333333332,
+        "ci_hi": -0.8773333333333334,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      }
+    },
+    "medrag|medqa|k5": {
+      "accuracy": {
+        "mean_diff": -0.9026666666666666,
+        "ci_lo": -0.9253333333333333,
+        "ci_hi": -0.878,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "em": {
+        "mean_diff": -0.9026666666666666,
+        "ci_lo": -0.9253333333333333,
+        "ci_hi": -0.878,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      },
+      "f1": {
+        "mean_diff": -0.9026666666666666,
+        "ci_lo": -0.9253333333333333,
+        "ci_hi": -0.878,
+        "p_value": 9.999000099990002e-05,
+        "n": 500,
+        "significant": true
+      }
+    }
+  }
+}

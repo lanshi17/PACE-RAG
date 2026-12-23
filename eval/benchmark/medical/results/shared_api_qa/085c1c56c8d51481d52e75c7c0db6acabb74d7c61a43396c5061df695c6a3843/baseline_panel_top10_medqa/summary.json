@@ -1,0 +1,416 @@
+{
+  "cells": {
+    "medqa|bgrag|k10|r1": {
+      "accuracy": {
+        "hi": 0.97,
+        "lo": 0.932,
+        "mean": 0.952,
+        "n": 500
+      },
+      "answer_coverage": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 500
+      },
+      "dataset": "medqa",
+      "em": {
+        "hi": 0.97,
+        "lo": 0.932,
+        "mean": 0.952,
+        "n": 500
+      },
+      "eval": "e1",
+      "f1": {
+        "hi": 0.97,
+        "lo": 0.932,
+        "mean": 0.952,
+        "n": 500
+      },
+      "k": 10,
+      "n_abstentions": 0,
+      "n_questions": 500,
+      "n_valid_attempts": 500,
+      "repeats": 1,
+      "system": "bgrag"
+    },
+    "medqa|bm25|k10|r1": {
+      "accuracy": {
+        "hi": 0.968,
+        "lo": 0.93,
+        "mean": 0.95,
+        "n": 500
+      },
+      "answer_coverage": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 500
+      },
+      "dataset": "medqa",
+      "em": {
+        "hi": 0.968,
+        "lo": 0.93,
+        "mean": 0.95,
+        "n": 500
+      },
+      "eval": "e1",
+      "f1": {
+        "hi": 0.968,
+        "lo": 0.93,
+        "mean": 0.95,
+        "n": 500
+      },
+      "k": 10,
+      "n_abstentions": 0,
+      "n_questions": 500,
+      "n_valid_attempts": 500,
+      "repeats": 1,
+      "system": "bm25"
+    },
+    "medqa|dense|k10|r1": {
+      "accuracy": {
+        "hi": 0.97,
+        "lo": 0.932,
+        "mean": 0.952,
+        "n": 500
+      },
+      "answer_coverage": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 500
+      },
+      "dataset": "medqa",
+      "em": {
+        "hi": 0.97,
+        "lo": 0.932,
+        "mean": 0.952,
+        "n": 500
+      },
+      "eval": "e1",
+      "f1": {
+        "hi": 0.97,
+        "lo": 0.932,
+        "mean": 0.952,
+        "n": 500
+      },
+      "k": 10,
+      "n_abstentions": 0,
+      "n_questions": 500,
+      "n_valid_attempts": 500,
+      "repeats": 1,
+      "system": "dense"
+    },
+    "medqa|hipporag2|k10|r1": {
+      "accuracy": {
+        "hi": 0.968,
+        "lo": 0.928,
+        "mean": 0.948,
+        "n": 500
+      },
+      "answer_coverage": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 500
+      },
+      "dataset": "medqa",
+      "em": {
+        "hi": 0.968,
+        "lo": 0.928,
+        "mean": 0.948,
+        "n": 500
+      },
+      "eval": "e1",
+      "f1": {
+        "hi": 0.968,
+        "lo": 0.928,
+        "mean": 0.948,
+        "n": 500
+      },
+      "k": 10,
+      "n_abstentions": 0,
+      "n_questions": 500,
+      "n_valid_attempts": 500,
+      "repeats": 1,
+      "system": "hipporag2"
+    },
+    "medqa|hybrid|k10|r1": {
+      "accuracy": {
+        "hi": 0.966,
+        "lo": 0.926,
+        "mean": 0.948,
+        "n": 500
+      },
+      "answer_coverage": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 500
+      },
+      "dataset": "medqa",
+      "em": {
+        "hi": 0.966,
+        "lo": 0.926,
+        "mean": 0.948,
+        "n": 500
+      },
+      "eval": "e1",
+      "f1": {
+        "hi": 0.966,
+        "lo": 0.926,
+        "mean": 0.948,
+        "n": 500
+      },
+      "k": 10,
+      "n_abstentions": 0,
+      "n_questions": 500,
+      "n_valid_attempts": 500,
+      "repeats": 1,
+      "system": "hybrid"
+    },
+    "medqa|lightrag|k10|r1": {
+      "accuracy": {
+        "hi": 0.974,
+        "lo": 0.94,
+        "mean": 0.958,
+        "n": 500
+      },
+      "answer_coverage": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 500
+      },
+      "dataset": "medqa",
+      "em": {
+        "hi": 0.974,
+        "lo": 0.94,
+        "mean": 0.958,
+        "n": 500
+      },
+      "eval": "e1",
+      "f1": {
+        "hi": 0.974,
+        "lo": 0.94,
+        "mean": 0.958,
+        "n": 500
+      },
+      "k": 10,
+      "n_abstentions": 0,
+      "n_questions": 500,
+      "n_valid_attempts": 500,
+      "repeats": 1,
+      "system": "lightrag"
+    },
+    "medqa|medrag|k10|r1": {
+      "accuracy": {
+        "hi": 0.966,
+        "lo": 0.926,
+        "mean": 0.946,
+        "n": 500
+      },
+      "answer_coverage": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 500
+      },
+      "dataset": "medqa",
+      "em": {
+        "hi": 0.966,
+        "lo": 0.926,
+        "mean": 0.946,
+        "n": 500
+      },
+      "eval": "e1",
+      "f1": {
+        "hi": 0.966,
+        "lo": 0.926,
+        "mean": 0.946,
+        "n": 500
+      },
+      "k": 10,
+      "n_abstentions": 0,
+      "n_questions": 500,
+      "n_valid_attempts": 500,
+      "repeats": 1,
+      "system": "medrag"
+    }
+  },
+  "eval": "baseline_comparison_top10_medqa",
+  "paired_baseline_minus_baseline": {
+    "medqa|bgrag-hybrid|k10|r1|acc": {
+      "ci_hi": 0.018,
+      "ci_lo": -0.01,
+      "mean_diff": 0.004,
+      "n": 500,
+      "p_value": 0.6616338366163383,
+      "significant": false
+    },
+    "medqa|bgrag-medrag|k10|r1|acc": {
+      "ci_hi": 0.018,
+      "ci_lo": -0.006,
+      "mean_diff": 0.006,
+      "n": 500,
+      "p_value": 0.39866013398660133,
+      "significant": false
+    },
+    "medqa|bm25-bgrag|k10|r1|acc": {
+      "ci_hi": 0.01,
+      "ci_lo": -0.014,
+      "mean_diff": -0.002,
+      "n": 500,
+      "p_value": 0.8601139886011399,
+      "significant": false
+    },
+    "medqa|bm25-dense|k10|r1|acc": {
+      "ci_hi": 0.01,
+      "ci_lo": -0.016,
+      "mean_diff": -0.002,
+      "n": 500,
+      "p_value": 0.8809119088091191,
+      "significant": false
+    },
+    "medqa|bm25-hipporag2|k10|r1|acc": {
+      "ci_hi": 0.012,
+      "ci_lo": -0.008,
+      "mean_diff": 0.002,
+      "n": 500,
+      "p_value": 0.8452154784521548,
+      "significant": false
+    },
+    "medqa|bm25-hybrid|k10|r1|acc": {
+      "ci_hi": 0.016,
+      "ci_lo": -0.01,
+      "mean_diff": 0.002,
+      "n": 500,
+      "p_value": 0.8791120887911209,
+      "significant": false
+    },
+    "medqa|bm25-lightrag|k10|r1|acc": {
+      "ci_hi": 0.0,
+      "ci_lo": -0.018,
+      "mean_diff": -0.008,
+      "n": 500,
+      "p_value": 0.14728527147285272,
+      "significant": false
+    },
+    "medqa|bm25-medrag|k10|r1|acc": {
+      "ci_hi": 0.014,
+      "ci_lo": -0.006,
+      "mean_diff": 0.004,
+      "n": 500,
+      "p_value": 0.5309469053094691,
+      "significant": false
+    },
+    "medqa|dense-bgrag|k10|r1|acc": {
+      "ci_hi": 0.012,
+      "ci_lo": -0.012,
+      "mean_diff": 0.0,
+      "n": 500,
+      "p_value": 1.0,
+      "significant": false
+    },
+    "medqa|dense-hipporag2|k10|r1|acc": {
+      "ci_hi": 0.014,
+      "ci_lo": -0.006,
+      "mean_diff": 0.004,
+      "n": 500,
+      "p_value": 0.5384461553844615,
+      "significant": false
+    },
+    "medqa|dense-hybrid|k10|r1|acc": {
+      "ci_hi": 0.018,
+      "ci_lo": -0.01,
+      "mean_diff": 0.004,
+      "n": 500,
+      "p_value": 0.6607339266073392,
+      "significant": false
+    },
+    "medqa|dense-lightrag|k10|r1|acc": {
+      "ci_hi": 0.006,
+      "ci_lo": -0.018,
+      "mean_diff": -0.006,
+      "n": 500,
+      "p_value": 0.4006599340065993,
+      "significant": false
+    },
+    "medqa|dense-medrag|k10|r1|acc": {
+      "ci_hi": 0.02,
+      "ci_lo": -0.006,
+      "mean_diff": 0.006,
+      "n": 500,
+      "p_value": 0.4510548945105489,
+      "significant": false
+    },
+    "medqa|hipporag2-bgrag|k10|r1|acc": {
+      "ci_hi": 0.006,
+      "ci_lo": -0.016,
+      "mean_diff": -0.004,
+      "n": 500,
+      "p_value": 0.5871412858714129,
+      "significant": false
+    },
+    "medqa|hipporag2-hybrid|k10|r1|acc": {
+      "ci_hi": 0.014,
+      "ci_lo": -0.014,
+      "mean_diff": 0.0,
+      "n": 500,
+      "p_value": 1.0,
+      "significant": false
+    },
+    "medqa|hipporag2-medrag|k10|r1|acc": {
+      "ci_hi": 0.01,
+      "ci_lo": -0.006,
+      "mean_diff": 0.002,
+      "n": 500,
+      "p_value": 0.8094190580941906,
+      "significant": false
+    },
+    "medqa|hybrid-medrag|k10|r1|acc": {
+      "ci_hi": 0.014,
+      "ci_lo": -0.012,
+      "mean_diff": 0.002,
+      "n": 500,
+      "p_value": 0.8811118888111189,
+      "significant": false
+    },
+    "medqa|lightrag-bgrag|k10|r1|acc": {
+      "ci_hi": 0.016,
+      "ci_lo": -0.004,
+      "mean_diff": 0.006,
+      "n": 500,
+      "p_value": 0.33566643335666435,
+      "significant": false
+    },
+    "medqa|lightrag-hipporag2|k10|r1|acc": {
+      "ci_hi": 0.02,
+      "ci_lo": 0.0,
+      "mean_diff": 0.01,
+      "n": 500,
+      "p_value": 0.0846915308469153,
+      "significant": false
+    },
+    "medqa|lightrag-hybrid|k10|r1|acc": {
+      "ci_hi": 0.024,
+      "ci_lo": -0.002,
+      "mean_diff": 0.01,
+      "n": 500,
+      "p_value": 0.17178282171782822,
+      "significant": false
+    },
+    "medqa|lightrag-medrag|k10|r1|acc": {
+      "ci_hi": 0.024,
+      "ci_lo": 0.002,
+      "mean_diff": 0.012,
+      "n": 500,
+      "p_value": 0.0464953504649535,
+      "significant": true
+    }
+  },
+  "repeats": 1,
+  "scope": "Baseline-only repeat-1 panel; Ours excluded; separate from top-5 panels",
+  "top_k": 10
+}

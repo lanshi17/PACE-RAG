@@ -1,0 +1,21 @@
+{
+  "eval": "e5_retrieval_only_comparison",
+  "scope": "E5 conflict corpus, shared text-embedding-3-large index, 30 questions, top-20 retrieval without generation",
+  "protocol": "shared API embeddings, fixed reranker for MedRAG, no LLM calls",
+  "embedding_model": "text-embedding-3-large",
+  "dimensions": 3072,
+  "systems": ["bm25", "medrag", "lightrag", "bgrag", "ours"],
+  "questions": 30,
+  "ordered_top20_id_agreement": {
+    "bm25_vs_medrag": 0, "bm25_vs_lightrag": 0, "bm25_vs_bgrag": 0, "bm25_vs_ours": 0,
+    "medrag_vs_lightrag": 0, "medrag_vs_bgrag": 0, "medrag_vs_ours": 0,
+    "lightrag_vs_bgrag": 23, "lightrag_vs_ours": 0, "bgrag_vs_ours": 0
+  },
+  "conflict_detection_flags": {"bm25": 0, "medrag": 0, "lightrag": 0, "bgrag": 0, "ours": 27},
+  "notes": [
+    "Ours is the only system with M3 conflict detection flags; 27/30 questions have flagged chunks in top-20.",
+    "LightRAG and BG-RAG agree on 23/30 questions because both use entity graph expansion on the same small corpus.",
+    "No two systems produce identical ordered top-20 results except LightRAG/BG-RAG on most questions.",
+    "This is retrieval-only; it does not measure answer accuracy or conflict resolution."
+  ]
+}

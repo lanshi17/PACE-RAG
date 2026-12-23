@@ -1,0 +1,647 @@
+{
+  "review": "one assistant, option-level support, arm and gold masked, no expert adjudication",
+  "all": {
+    "n": 300,
+    "answered": 266,
+    "correct": 221,
+    "original": {
+      "arms": {
+        "native": {
+          "cited": 62,
+          "supported": 48,
+          "unsupported": 14,
+          "supported_correct": 39,
+          "support_fraction": 0.7741935483870968,
+          "per_dataset": {
+            "bioasq": 2,
+            "medhopqa": 0,
+            "medmcqa": 0,
+            "medqa": 0,
+            "mmlu_med": 4,
+            "pubmedqa": 33
+          }
+        },
+        "rules": {
+          "cited": 65,
+          "supported": 48,
+          "unsupported": 17,
+          "supported_correct": 39,
+          "support_fraction": 0.7384615384615385,
+          "per_dataset": {
+            "bioasq": 2,
+            "medhopqa": 0,
+            "medmcqa": 0,
+            "medqa": 0,
+            "mmlu_med": 4,
+            "pubmedqa": 33
+          }
+        },
+        "model": {
+          "cited": 95,
+          "supported": 48,
+          "unsupported": 47,
+          "supported_correct": 39,
+          "support_fraction": 0.5052631578947369,
+          "per_dataset": {
+            "bioasq": 2,
+            "medhopqa": 0,
+            "medmcqa": 0,
+            "medqa": 0,
+            "mmlu_med": 4,
+            "pubmedqa": 33
+          }
+        },
+        "hybrid": {
+          "cited": 62,
+          "supported": 48,
+          "unsupported": 14,
+          "supported_correct": 39,
+          "support_fraction": 0.7741935483870968,
+          "per_dataset": {
+            "bioasq": 2,
+            "medhopqa": 0,
+            "medmcqa": 0,
+            "medqa": 0,
+            "mmlu_med": 4,
+            "pubmedqa": 33
+          }
+        }
+      },
+      "hybrid_minus": {
+        "native": {
+          "gains": 0,
+          "losses": 0,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mcnemar": 1.0,
+          "holm": 1
+        },
+        "rules": {
+          "gains": 0,
+          "losses": 0,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mcnemar": 1.0,
+          "holm": 1
+        },
+        "model": {
+          "gains": 0,
+          "losses": 0,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mcnemar": 1.0,
+          "holm": 1
+        }
+      }
+    },
+    "plus_textbooks": {
+      "arms": {
+        "native": {
+          "cited": 62,
+          "supported": 48,
+          "unsupported": 14,
+          "supported_correct": 39,
+          "support_fraction": 0.7741935483870968,
+          "per_dataset": {
+            "bioasq": 2,
+            "medhopqa": 0,
+            "medmcqa": 0,
+            "medqa": 0,
+            "mmlu_med": 4,
+            "pubmedqa": 33
+          }
+        },
+        "rules": {
+          "cited": 102,
+          "supported": 62,
+          "unsupported": 40,
+          "supported_correct": 53,
+          "support_fraction": 0.6078431372549019,
+          "per_dataset": {
+            "bioasq": 2,
+            "medhopqa": 0,
+            "medmcqa": 6,
+            "medqa": 3,
+            "mmlu_med": 9,
+            "pubmedqa": 33
+          }
+        },
+        "model": {
+          "cited": 163,
+          "supported": 73,
+          "unsupported": 90,
+          "supported_correct": 64,
+          "support_fraction": 0.44785276073619634,
+          "per_dataset": {
+            "bioasq": 7,
+            "medhopqa": 0,
+            "medmcqa": 10,
+            "medqa": 3,
+            "mmlu_med": 11,
+            "pubmedqa": 33
+          }
+        },
+        "hybrid": {
+          "cited": 89,
+          "supported": 63,
+          "unsupported": 26,
+          "supported_correct": 54,
+          "support_fraction": 0.7078651685393258,
+          "per_dataset": {
+            "bioasq": 2,
+            "medhopqa": 0,
+            "medmcqa": 6,
+            "medqa": 3,
+            "mmlu_med": 10,
+            "pubmedqa": 33
+          }
+        }
+      },
+      "hybrid_minus": {
+        "native": {
+          "gains": 15,
+          "losses": 0,
+          "difference": 0.05,
+          "ci95": [
+            0.02666666666666667,
+            0.07666666666666666
+          ],
+          "mcnemar": 6.103515625e-05,
+          "holm": 0.00018310546875
+        },
+        "rules": {
+          "gains": 1,
+          "losses": 0,
+          "difference": 0.0033333333333333335,
+          "ci95": [
+            0.0,
+            0.01
+          ],
+          "mcnemar": 1.0,
+          "holm": 1
+        },
+        "model": {
+          "gains": 0,
+          "losses": 10,
+          "difference": -0.03333333333333333,
+          "ci95": [
+            -0.05333333333333334,
+            -0.016666666666666666
+          ],
+          "mcnemar": 0.001953125,
+          "holm": 0.00390625
+        }
+      }
+    }
+  },
+  "unique_stems": {
+    "n": 298,
+    "answered": 265,
+    "correct": 220,
+    "original": {
+      "arms": {
+        "native": {
+          "cited": 62,
+          "supported": 48,
+          "unsupported": 14,
+          "supported_correct": 39,
+          "support_fraction": 0.7741935483870968,
+          "per_dataset": {
+            "bioasq": 2,
+            "medhopqa": 0,
+            "medmcqa": 0,
+            "medqa": 0,
+            "mmlu_med": 4,
+            "pubmedqa": 33
+          }
+        },
+        "rules": {
+          "cited": 65,
+          "supported": 48,
+          "unsupported": 17,
+          "supported_correct": 39,
+          "support_fraction": 0.7384615384615385,
+          "per_dataset": {
+            "bioasq": 2,
+            "medhopqa": 0,
+            "medmcqa": 0,
+            "medqa": 0,
+            "mmlu_med": 4,
+            "pubmedqa": 33
+          }
+        },
+        "model": {
+          "cited": 94,
+          "supported": 48,
+          "unsupported": 46,
+          "supported_correct": 39,
+          "support_fraction": 0.5106382978723404,
+          "per_dataset": {
+            "bioasq": 2,
+            "medhopqa": 0,
+            "medmcqa": 0,
+            "medqa": 0,
+            "mmlu_med": 4,
+            "pubmedqa": 33
+          }
+        },
+        "hybrid": {
+          "cited": 62,
+          "supported": 48,
+          "unsupported": 14,
+          "supported_correct": 39,
+          "support_fraction": 0.7741935483870968,
+          "per_dataset": {
+            "bioasq": 2,
+            "medhopqa": 0,
+            "medmcqa": 0,
+            "medqa": 0,
+            "mmlu_med": 4,
+            "pubmedqa": 33
+          }
+        }
+      },
+      "hybrid_minus": {
+        "native": {
+          "gains": 0,
+          "losses": 0,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mcnemar": 1.0,
+          "holm": 1
+        },
+        "rules": {
+          "gains": 0,
+          "losses": 0,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mcnemar": 1.0,
+          "holm": 1
+        },
+        "model": {
+          "gains": 0,
+          "losses": 0,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mcnemar": 1.0,
+          "holm": 1
+        }
+      }
+    },
+    "plus_textbooks": {
+      "arms": {
+        "native": {
+          "cited": 62,
+          "supported": 48,
+          "unsupported": 14,
+          "supported_correct": 39,
+          "support_fraction": 0.7741935483870968,
+          "per_dataset": {
+            "bioasq": 2,
+            "medhopqa": 0,
+            "medmcqa": 0,
+            "medqa": 0,
+            "mmlu_med": 4,
+            "pubmedqa": 33
+          }
+        },
+        "rules": {
+          "cited": 102,
+          "supported": 62,
+          "unsupported": 40,
+          "supported_correct": 53,
+          "support_fraction": 0.6078431372549019,
+          "per_dataset": {
+            "bioasq": 2,
+            "medhopqa": 0,
+            "medmcqa": 6,
+            "medqa": 3,
+            "mmlu_med": 9,
+            "pubmedqa": 33
+          }
+        },
+        "model": {
+          "cited": 162,
+          "supported": 73,
+          "unsupported": 89,
+          "supported_correct": 64,
+          "support_fraction": 0.4506172839506173,
+          "per_dataset": {
+            "bioasq": 7,
+            "medhopqa": 0,
+            "medmcqa": 10,
+            "medqa": 3,
+            "mmlu_med": 11,
+            "pubmedqa": 33
+          }
+        },
+        "hybrid": {
+          "cited": 89,
+          "supported": 63,
+          "unsupported": 26,
+          "supported_correct": 54,
+          "support_fraction": 0.7078651685393258,
+          "per_dataset": {
+            "bioasq": 2,
+            "medhopqa": 0,
+            "medmcqa": 6,
+            "medqa": 3,
+            "mmlu_med": 10,
+            "pubmedqa": 33
+          }
+        }
+      },
+      "hybrid_minus": {
+        "native": {
+          "gains": 15,
+          "losses": 0,
+          "difference": 0.050335570469798654,
+          "ci95": [
+            0.026845637583892617,
+            0.07718120805369127
+          ],
+          "mcnemar": 6.103515625e-05,
+          "holm": 0.00018310546875
+        },
+        "rules": {
+          "gains": 1,
+          "losses": 0,
+          "difference": 0.003355704697986577,
+          "ci95": [
+            0.0,
+            0.010067114093959731
+          ],
+          "mcnemar": 1.0,
+          "holm": 1
+        },
+        "model": {
+          "gains": 0,
+          "losses": 10,
+          "difference": -0.03355704697986577,
+          "ci95": [
+            -0.053691275167785234,
+            -0.016778523489932886
+          ],
+          "mcnemar": 0.001953125,
+          "holm": 0.00390625
+        }
+      }
+    }
+  },
+  "additions_only": {
+    "n": 204,
+    "answered": 204,
+    "correct": 174,
+    "original": {
+      "arms": {
+        "native": {
+          "cited": 0,
+          "supported": 0,
+          "unsupported": 0,
+          "supported_correct": 0,
+          "support_fraction": null,
+          "per_dataset": {
+            "bioasq": 0,
+            "medhopqa": 0,
+            "medmcqa": 0,
+            "medqa": 0,
+            "mmlu_med": 0,
+            "pubmedqa": 0
+          }
+        },
+        "rules": {
+          "cited": 3,
+          "supported": 0,
+          "unsupported": 3,
+          "supported_correct": 0,
+          "support_fraction": 0.0,
+          "per_dataset": {
+            "bioasq": 0,
+            "medhopqa": 0,
+            "medmcqa": 0,
+            "medqa": 0,
+            "mmlu_med": 0,
+            "pubmedqa": 0
+          }
+        },
+        "model": {
+          "cited": 33,
+          "supported": 0,
+          "unsupported": 33,
+          "supported_correct": 0,
+          "support_fraction": 0.0,
+          "per_dataset": {
+            "bioasq": 0,
+            "medhopqa": 0,
+            "medmcqa": 0,
+            "medqa": 0,
+            "mmlu_med": 0,
+            "pubmedqa": 0
+          }
+        },
+        "hybrid": {
+          "cited": 0,
+          "supported": 0,
+          "unsupported": 0,
+          "supported_correct": 0,
+          "support_fraction": null,
+          "per_dataset": {
+            "bioasq": 0,
+            "medhopqa": 0,
+            "medmcqa": 0,
+            "medqa": 0,
+            "mmlu_med": 0,
+            "pubmedqa": 0
+          }
+        }
+      },
+      "hybrid_minus": {
+        "native": {
+          "gains": 0,
+          "losses": 0,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mcnemar": 1.0,
+          "holm": 1
+        },
+        "rules": {
+          "gains": 0,
+          "losses": 0,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mcnemar": 1.0,
+          "holm": 1
+        },
+        "model": {
+          "gains": 0,
+          "losses": 0,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mcnemar": 1.0,
+          "holm": 1
+        }
+      }
+    },
+    "plus_textbooks": {
+      "arms": {
+        "native": {
+          "cited": 0,
+          "supported": 0,
+          "unsupported": 0,
+          "supported_correct": 0,
+          "support_fraction": null,
+          "per_dataset": {
+            "bioasq": 0,
+            "medhopqa": 0,
+            "medmcqa": 0,
+            "medqa": 0,
+            "mmlu_med": 0,
+            "pubmedqa": 0
+          }
+        },
+        "rules": {
+          "cited": 40,
+          "supported": 14,
+          "unsupported": 26,
+          "supported_correct": 14,
+          "support_fraction": 0.35,
+          "per_dataset": {
+            "bioasq": 0,
+            "medhopqa": 0,
+            "medmcqa": 6,
+            "medqa": 3,
+            "mmlu_med": 5,
+            "pubmedqa": 0
+          }
+        },
+        "model": {
+          "cited": 101,
+          "supported": 25,
+          "unsupported": 76,
+          "supported_correct": 25,
+          "support_fraction": 0.24752475247524752,
+          "per_dataset": {
+            "bioasq": 5,
+            "medhopqa": 0,
+            "medmcqa": 10,
+            "medqa": 3,
+            "mmlu_med": 7,
+            "pubmedqa": 0
+          }
+        },
+        "hybrid": {
+          "cited": 27,
+          "supported": 15,
+          "unsupported": 12,
+          "supported_correct": 15,
+          "support_fraction": 0.5555555555555556,
+          "per_dataset": {
+            "bioasq": 0,
+            "medhopqa": 0,
+            "medmcqa": 6,
+            "medqa": 3,
+            "mmlu_med": 6,
+            "pubmedqa": 0
+          }
+        }
+      },
+      "hybrid_minus": {
+        "native": {
+          "gains": 15,
+          "losses": 0,
+          "difference": 0.07352941176470588,
+          "ci95": [
+            0.0392156862745098,
+            0.10784313725490197
+          ],
+          "mcnemar": 6.103515625e-05,
+          "holm": 0.00018310546875
+        },
+        "rules": {
+          "gains": 1,
+          "losses": 0,
+          "difference": 0.004901960784313725,
+          "ci95": [
+            0.0,
+            0.014705882352941176
+          ],
+          "mcnemar": 1.0,
+          "holm": 1
+        },
+        "model": {
+          "gains": 0,
+          "losses": 10,
+          "difference": -0.049019607843137254,
+          "ci95": [
+            -0.0784313725490196,
+            -0.024509803921568627
+          ],
+          "mcnemar": 0.001953125,
+          "holm": 0.00390625
+        }
+      }
+    }
+  },
+  "added_labels": {
+    "original/native": {},
+    "original/rules": {
+      "irrelevant": 3
+    },
+    "original/model": {
+      "partial": 7,
+      "irrelevant": 26
+    },
+    "original/hybrid": {},
+    "plus_textbooks/native": {},
+    "plus_textbooks/rules": {
+      "irrelevant": 12,
+      "support": 14,
+      "partial": 14
+    },
+    "plus_textbooks/model": {
+      "support": 25,
+      "irrelevant": 36,
+      "partial": 40
+    },
+    "plus_textbooks/hybrid": {
+      "support": 15,
+      "partial": 11,
+      "irrelevant": 1
+    }
+  },
+  "post_hoc_equal_budget": {
+    "budget": 27,
+    "supported_correct": {
+      "rules": 12,
+      "model": 16,
+      "hybrid": 15
+    }
+  }
+}

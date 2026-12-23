@@ -1,0 +1,116 @@
+{
+  "checked_at": "2026-12-19T13:12:55.679033+00:00",
+  "protocol": "historical local MedCPT E7",
+  "scheduled_filtered_attempts": 15,
+  "quota_blocked": 15,
+  "still_content_filtered": 0,
+  "valid": 0,
+  "note": "All 15 retry attempts returned HTTP 403 provider token-quota exhaustion. The content filter was not re-tested because quota was exhausted.",
+  "attempts": [
+    {
+      "qid": "mmlu-college_medicine-602",
+      "k": 5,
+      "repeat": 0,
+      "valid": false,
+      "error": "chat completion HTTP 403: {\"error\":{\"message\":\"token quota is not enough, token remain quota: ＄0.000188, need quota: ＄0.000480 (request id: 20261219211208823656048dPqt80EP)\",\"type\":\"new_api_error\",\"pa"
+    },
+    {
+      "qid": "mmlu-professional_medicine-980",
+      "k": 5,
+      "repeat": 0,
+      "valid": false,
+      "error": "chat completion HTTP 403: {\"error\":{\"message\":\"token quota is not enough, token remain quota: ＄0.000188, need quota: ＄0.000464 (request id: 20261219211212899374551ppcwLPsW)\",\"type\":\"new_api_error\",\"pa"
+    },
+    {
+      "qid": "mmlu-professional_medicine-1067",
+      "k": 5,
+      "repeat": 0,
+      "valid": false,
+      "error": "chat completion HTTP 403: {\"error\":{\"message\":\"token quota is not enough, token remain quota: ＄0.000188, need quota: ＄0.000464 (request id: 202612192112173195799272BFgdOkv)\",\"type\":\"new_api_error\",\"pa"
+    },
+    {
+      "qid": "mmlu-anatomy-109",
+      "k": 5,
+      "repeat": 1,
+      "valid": false,
+      "error": "chat completion HTTP 403: {\"error\":{\"message\":\"token quota is not enough, token remain quota: ＄0.000188, need quota: ＄0.000464 (request id: 20261219211219879595612LVO4i8n9)\",\"type\":\"new_api_error\",\"pa"
+    },
+    {
+      "qid": "mmlu-college_medicine-602",
+      "k": 5,
+      "repeat": 1,
+      "valid": false,
+      "error": "chat completion HTTP 403: {\"error\":{\"message\":\"token quota is not enough, token remain quota: ＄0.000188, need quota: ＄0.000480 (request id: 2026121921122578005650f0FNFPvK)\",\"type\":\"new_api_error\",\"par"
+    },
+    {
+      "qid": "mmlu-professional_medicine-980",
+      "k": 5,
+      "repeat": 1,
+      "valid": false,
+      "error": "chat completion HTTP 403: {\"error\":{\"message\":\"token quota is not enough, token remain quota: ＄0.000188, need quota: ＄0.000464 (request id: 20261219211226967832753PTL3VPu2)\",\"type\":\"new_api_error\",\"pa"
+    },
+    {
+      "qid": "mmlu-professional_medicine-1067",
+      "k": 5,
+      "repeat": 1,
+      "valid": false,
+      "error": "chat completion HTTP 403: {\"error\":{\"message\":\"token quota is not enough, token remain quota: ＄0.000188, need quota: ＄0.000464 (request id: 20261219211228871815471J1ds0Tdx)\",\"type\":\"new_api_error\",\"pa"
+    },
+    {
+      "qid": "mmlu-anatomy-109",
+      "k": 5,
+      "repeat": 2,
+      "valid": false,
+      "error": "chat completion HTTP 403: {\"error\":{\"message\":\"token quota is not enough, token remain quota: ＄0.000188, need quota: ＄0.000464 (request id: 20261219211231996409766EuC8MVRx)\",\"type\":\"new_api_error\",\"pa"
+    },
+    {
+      "qid": "mmlu-professional_medicine-980",
+      "k": 5,
+      "repeat": 2,
+      "valid": false,
+      "error": "chat completion HTTP 403: {\"error\":{\"message\":\"token quota is not enough, token remain quota: ＄0.000188, need quota: ＄0.000464 (request id: 20261219211234788652106b26RQuNE)\",\"type\":\"new_api_error\",\"pa"
+    },
+    {
+      "qid": "mmlu-professional_medicine-1067",
+      "k": 5,
+      "repeat": 2,
+      "valid": false,
+      "error": "chat completion HTTP 403: {\"error\":{\"message\":\"token quota is not enough, token remain quota: ＄0.000188, need quota: ＄0.000464 (request id: 20261219211237427046582jpsZsHdH)\",\"type\":\"new_api_error\",\"pa"
+    },
+    {
+      "qid": "mmlu-college_medicine-602",
+      "k": 10,
+      "repeat": 0,
+      "valid": false,
+      "error": "chat completion HTTP 403: {\"error\":{\"message\":\"token quota is not enough, token remain quota: ＄0.000188, need quota: ＄0.000490 (request id: 20261219211241328883456pFjAjXHL)\",\"type\":\"new_api_error\",\"pa"
+    },
+    {
+      "qid": "mmlu-college_medicine-602",
+      "k": 10,
+      "repeat": 1,
+      "valid": false,
+      "error": "chat completion HTTP 403: {\"error\":{\"message\":\"token quota is not enough, token remain quota: ＄0.000188, need quota: ＄0.000490 (request id: 20261219211243638947161M8grKsWO)\",\"type\":\"new_api_error\",\"pa"
+    },
+    {
+      "qid": "mmlu-college_medicine-602",
+      "k": 20,
+      "repeat": 0,
+      "valid": false,
+      "error": "chat completion HTTP 403: {\"error\":{\"message\":\"token quota is not enough, token remain quota: ＄0.000188, need quota: ＄0.000540 (request id: 20261219211248109987335tyBVizyg)\",\"type\":\"new_api_error\",\"pa"
+    },
+    {
+      "qid": "mmlu-college_medicine-602",
+      "k": 20,
+      "repeat": 1,
+      "valid": false,
+      "error": "chat completion HTTP 403: {\"error\":{\"message\":\"token quota is not enough, token remain quota: ＄0.000188, need quota: ＄0.000540 (request id: 20261219211251886789610k581rGIE)\",\"type\":\"new_api_error\",\"pa"
+    },
+    {
+      "qid": "mmlu-college_medicine-602",
+      "k": 20,
+      "repeat": 2,
+      "valid": false,
+      "error": "chat completion HTTP 403: {\"error\":{\"message\":\"token quota is not enough, token remain quota: ＄0.000188, need quota: ＄0.000540 (request id: 20261219211255372262720dZIZfr2y)\",\"type\":\"new_api_error\",\"pa"
+    }
+  ]
+}

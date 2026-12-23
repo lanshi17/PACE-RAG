@@ -1,0 +1,20 @@
+{
+  "eval": "e6_shared_e5_mechanical",
+  "scope": "shared-API E5 generation, mechanical citation membership and abstention metrics, no LLM judge",
+  "protocol": "shared text-embedding-3-large generation, 30 questions, 5 systems, 3 cutoffs, 3 repeats, 1350 rows",
+  "citation_positions_rule": "case-insensitive [E<digits>] occurrences in answers; in-range means the label indexes into logged evidence positions",
+  "results": {
+    "bm25": {"citation_membership": 0.0, "answers_with_marker": 0, "total_rows": 270, "marker_occurrences": 0, "in_range_occurrences": 0, "abstained": 0, "coverage": 1.0, "acc_when_answered": 1.0},
+    "medrag": {"citation_membership": 0.0, "answers_with_marker": 0, "total_rows": 270, "marker_occurrences": 0, "in_range_occurrences": 0, "abstained": 0, "coverage": 1.0, "acc_when_answered": 1.0},
+    "lightrag": {"citation_membership": 0.0, "answers_with_marker": 0, "total_rows": 270, "marker_occurrences": 0, "in_range_occurrences": 0, "abstained": 0, "coverage": 1.0, "acc_when_answered": 1.0},
+    "bgrag": {"citation_membership": 0.0, "answers_with_marker": 0, "total_rows": 270, "marker_occurrences": 0, "in_range_occurrences": 0, "abstained": 0, "coverage": 1.0, "acc_when_answered": 1.0},
+    "ours": {"citation_membership": 0.9926, "answers_with_marker": 268, "total_rows": 270, "marker_occurrences": 357, "in_range_occurrences": 357, "out_of_range_markers": 0, "abstained": 2, "coverage": 0.993, "acc_when_answered": 1.0}
+  },
+  "notes": [
+    "All 357 Ours citation marker occurrences reference valid positions in logged evidence; zero out-of-range.",
+    "Ours citation membership 0.9926 averages all 270 attempts; the two abstentions without explicit markers contribute zero. Among cited answers, all recorded cited IDs are in context.",
+    "Baselines emit no explicit citation markers (not required by their prompts); citation accuracy comparison is asymmetric.",
+    "2 Ours abstentions out of 270 rows (0.993 coverage); baselines never abstain.",
+    "Citation membership is a mechanical positional check, not semantic claim-support verification."
+  ]
+}

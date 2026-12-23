@@ -47,5 +47,11 @@ eval/benchmark/medical/results/**/*_raw*.jsonl
 eval/benchmark/medical/results/**/generation/items.jsonl
 eval/benchmark/medical/results/**/.generation.lock
 
+# Per-run shared API QA artifacts: raw per-item dumps, derived GraphRAG build
+# copies, and run lock files are regenerable; summaries and protocols stay visible.
+eval/benchmark/medical/results/shared_api_qa/**/*.jsonl
+eval/benchmark/medical/results/shared_api_qa/**/graphrag_build/
+eval/benchmark/medical/results/shared_api_qa/**/.*.lock
+
 # Local agent session state
 .dsh-pi/

@@ -1,0 +1,92 @@
+{
+  "n": 300,
+  "native": {
+    "ExamChoice": 198,
+    "CitedChoice": 60,
+    "Abstained": 42
+  },
+  "arms": {
+    "rules": {
+      "model_pairs": 0,
+      "added": 45,
+      "supported_correct": 12,
+      "unsupported": 33,
+      "labels": {
+        "irrelevant": 12,
+        "partial": 20,
+        "support": 12,
+        "contradict": 1
+      }
+    },
+    "verify_first": {
+      "model_pairs": 45,
+      "added": 34,
+      "supported_correct": 12,
+      "unsupported": 22,
+      "labels": {
+        "partial": 18,
+        "support": 12,
+        "irrelevant": 3,
+        "contradict": 1
+      }
+    },
+    "hybrid": {
+      "model_pairs": 122,
+      "added": 36,
+      "supported_correct": 13,
+      "unsupported": 23,
+      "labels": {
+        "partial": 19,
+        "support": 13,
+        "irrelevant": 3,
+        "contradict": 1
+      }
+    }
+  },
+  "verify_first_minus": {
+    "supported_correct": {
+      "rules": {
+        "gains": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mcnemar": 1.0
+      },
+      "hybrid": {
+        "gains": 0,
+        "losses": 1,
+        "difference": -0.0033333333333333335,
+        "ci95": [
+          -0.01,
+          0.0
+        ],
+        "mcnemar": 1.0
+      }
+    },
+    "unsupported": {
+      "rules": {
+        "gains": 0,
+        "losses": 11,
+        "difference": -0.03666666666666667,
+        "ci95": [
+          -0.056666666666666664,
+          -0.016666666666666666
+        ],
+        "mcnemar": 0.0009765625
+      },
+      "hybrid": {
+        "gains": 0,
+        "losses": 1,
+        "difference": -0.0033333333333333335,
+        "ci95": [
+          -0.01,
+          0.0
+        ],
+        "mcnemar": 1.0
+      }
+    }
+  }
+}

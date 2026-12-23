@@ -1,0 +1,211 @@
+{
+  "eval": "e3_medhop_logged_gold_ceiling",
+  "source": "e3/e3_raw.jsonl",
+  "scope": "validation; historical document-ID gold map and saved retrieval context IDs; no regeneration",
+  "oracle_definition": "For gold chunk set G and at most k retrieved chunks, ER cannot exceed min(k, |G|)/|G| and CER cannot exceed 1[0 < |G| <= k]; both zero for empty G under current scorer. These bounds measure the logged metric, not proof-chain retrieval.",
+  "questions": 342,
+  "pinned_corpus_chunks": 20037,
+  "ordered_chunk_doc_text_sha256": "ab2b7d0cd6dc1ae732036873e97fd7af173e5df7125fad485bf6b3f4f944a81f",
+  "empty_gold_questions": 13,
+  "empty_gold_qids": [
+    "MH_dev_127",
+    "MH_dev_135",
+    "MH_dev_172",
+    "MH_dev_222",
+    "MH_dev_245",
+    "MH_dev_269",
+    "MH_dev_286",
+    "MH_dev_290",
+    "MH_dev_313",
+    "MH_dev_314",
+    "MH_dev_331",
+    "MH_dev_63",
+    "MH_dev_95"
+  ],
+  "empty_gold_exact_context_duplicate_of_nonempty_question": 0,
+  "gold_size_histogram": {
+    "0": 13,
+    "17": 2,
+    "18": 1,
+    "19": 2,
+    "20": 1,
+    "23": 1,
+    "25": 1,
+    "26": 1,
+    "28": 1,
+    "29": 2,
+    "30": 3,
+    "31": 1,
+    "32": 6,
+    "33": 8,
+    "34": 15,
+    "35": 16,
+    "36": 24,
+    "37": 19,
+    "38": 27,
+    "39": 24,
+    "40": 19,
+    "41": 15,
+    "42": 5,
+    "43": 10,
+    "44": 5,
+    "45": 2,
+    "46": 4,
+    "47": 2,
+    "48": 3,
+    "50": 1,
+    "51": 2,
+    "52": 2,
+    "53": 3,
+    "54": 2,
+    "55": 1,
+    "57": 3,
+    "58": 3,
+    "61": 2,
+    "62": 3,
+    "63": 1,
+    "64": 2,
+    "65": 3,
+    "66": 1,
+    "67": 2,
+    "68": 1,
+    "69": 1,
+    "73": 1,
+    "74": 1,
+    "77": 1,
+    "78": 1,
+    "80": 1,
+    "81": 1,
+    "82": 1,
+    "83": 2,
+    "85": 1,
+    "86": 2,
+    "87": 1,
+    "88": 2,
+    "90": 1,
+    "91": 1,
+    "92": 1,
+    "93": 1,
+    "94": 1,
+    "95": 1,
+    "96": 3,
+    "98": 3,
+    "99": 3,
+    "100": 2,
+    "101": 2,
+    "102": 1,
+    "104": 2,
+    "105": 2,
+    "106": 1,
+    "107": 4,
+    "108": 4,
+    "109": 6,
+    "110": 4,
+    "111": 2,
+    "112": 4,
+    "113": 2,
+    "115": 3,
+    "116": 1,
+    "117": 1,
+    "118": 4,
+    "119": 1
+  },
+  "median_gold_size": 40.0,
+  "attempts_verified": 12312,
+  "excluded_off_schedule": 5,
+  "cutoffs": {
+    "5": {
+      "questions_at_which_cer_can_be_one": 0,
+      "max_mean_cer": 0.0,
+      "max_mean_er": 0.10800178730114504,
+      "systems": {
+        "hipporag2": {
+          "logged_attempts": 1026,
+          "attainable_logged_attempts": 0,
+          "observed_mean_er": 0.016183490419069455,
+          "observed_mean_cer": 0
+        },
+        "lightrag": {
+          "logged_attempts": 1026,
+          "attainable_logged_attempts": 0,
+          "observed_mean_er": 0.01006725505422757,
+          "observed_mean_cer": 0
+        },
+        "hybrid": {
+          "logged_attempts": 1026,
+          "attainable_logged_attempts": 0,
+          "observed_mean_er": 0.024263384594232457,
+          "observed_mean_cer": 0
+        },
+        "dense": {
+          "logged_attempts": 1026,
+          "attainable_logged_attempts": 0,
+          "observed_mean_er": 0.00045588135199774876,
+          "observed_mean_cer": 0
+        },
+        "medcpt": {
+          "logged_attempts": 1026,
+          "attainable_logged_attempts": 0,
+          "observed_mean_er": 0.00045588135199774876,
+          "observed_mean_cer": 0
+        },
+        "imedrag": {
+          "logged_attempts": 1026,
+          "attainable_logged_attempts": 0,
+          "observed_mean_er": 0.011152922173944795,
+          "observed_mean_cer": 0
+        },
+        "bm25": {
+          "logged_attempts": 1026,
+          "attainable_logged_attempts": 0,
+          "observed_mean_er": 0.020212402265126835,
+          "observed_mean_cer": 0
+        },
+        "medrag": {
+          "logged_attempts": 1026,
+          "attainable_logged_attempts": 0,
+          "observed_mean_er": 0.02430444086955584,
+          "observed_mean_cer": 0
+        },
+        "bgrag": {
+          "logged_attempts": 1026,
+          "attainable_logged_attempts": 0,
+          "observed_mean_er": 0.008718395746922231,
+          "observed_mean_cer": 0
+        },
+        "ours": {
+          "logged_attempts": 1026,
+          "attainable_logged_attempts": 0,
+          "observed_mean_er": 0.011530550753341395,
+          "observed_mean_cer": 0
+        }
+      }
+    },
+    "10": {
+      "questions_at_which_cer_can_be_one": 0,
+      "max_mean_cer": 0.0,
+      "max_mean_er": 0.21600357460229008,
+      "systems": {
+        "ours": {
+          "logged_attempts": 1026,
+          "attainable_logged_attempts": 0,
+          "observed_mean_er": 0.020533415508037084,
+          "observed_mean_cer": 0
+        }
+      }
+    },
+    "20": {
+      "questions_at_which_cer_can_be_one": 6,
+      "max_mean_cer": 0.017543859649122806,
+      "max_mean_er": 0.4303424841593274,
+      "systems": {
+        "ours": {
+          "logged_attempts": 1026,
+          "attainable_logged_attempts": 18,
+          "observed_mean_er": 0.036738678428298456,
+          "observed_mean_cer": 0
+        }
+      }
+    }
+  }
+}

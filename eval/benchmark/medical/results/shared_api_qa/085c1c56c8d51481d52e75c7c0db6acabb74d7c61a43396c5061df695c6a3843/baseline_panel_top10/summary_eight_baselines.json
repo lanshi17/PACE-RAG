@@ -1,0 +1,825 @@
+{
+  "cells": {
+    "medhopqa|bgrag|k10|r1": {
+      "accuracy": {
+        "hi": 0.3742690058479532,
+        "lo": 0.2777046783625731,
+        "mean": 0.32456140350877194,
+        "n": 342
+      },
+      "answer_coverage": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 342
+      },
+      "dataset": "medhopqa",
+      "em": {
+        "hi": 0.3742690058479532,
+        "lo": 0.2777046783625731,
+        "mean": 0.32456140350877194,
+        "n": 342
+      },
+      "eval": "e3",
+      "evidence_recall": {
+        "hi": 0.020213693428241444,
+        "lo": 0.01604739002659355,
+        "mean": 0.018150937482562496,
+        "n": 342
+      },
+      "f1": {
+        "hi": 0.3742690058479532,
+        "lo": 0.2777046783625731,
+        "mean": 0.32456140350877194,
+        "n": 342
+      },
+      "k": 10,
+      "n_abstentions": 0,
+      "n_questions": 342,
+      "n_valid_attempts": 342,
+      "repeats": 1,
+      "system": "bgrag"
+    },
+    "medhopqa|bm25|k10|r1": {
+      "accuracy": {
+        "hi": 0.35679824561403467,
+        "lo": 0.260233918128655,
+        "mean": 0.30994152046783624,
+        "n": 342
+      },
+      "answer_coverage": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 342
+      },
+      "dataset": "medhopqa",
+      "em": {
+        "hi": 0.35679824561403467,
+        "lo": 0.260233918128655,
+        "mean": 0.30994152046783624,
+        "n": 342
+      },
+      "eval": "e3",
+      "evidence_recall": {
+        "hi": 0.03955940296347526,
+        "lo": 0.032456343261219,
+        "mean": 0.03598141978407147,
+        "n": 342
+      },
+      "f1": {
+        "hi": 0.35679824561403467,
+        "lo": 0.260233918128655,
+        "mean": 0.30994152046783624,
+        "n": 342
+      },
+      "k": 10,
+      "n_abstentions": 0,
+      "n_questions": 342,
+      "n_valid_attempts": 342,
+      "repeats": 1,
+      "system": "bm25"
+    },
+    "medhopqa|dense|k10|r1": {
+      "accuracy": {
+        "hi": 0.2807017543859649,
+        "lo": 0.19583333333333333,
+        "mean": 0.23684210526315788,
+        "n": 342
+      },
+      "answer_coverage": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 342
+      },
+      "dataset": "medhopqa",
+      "em": {
+        "hi": 0.2807017543859649,
+        "lo": 0.19583333333333333,
+        "mean": 0.23684210526315788,
+        "n": 342
+      },
+      "eval": "e3",
+      "evidence_recall": {
+        "hi": 0.001456308230663315,
+        "lo": 0.0005394814273923029,
+        "mean": 0.0009896981854805732,
+        "n": 342
+      },
+      "f1": {
+        "hi": 0.2807017543859649,
+        "lo": 0.19583333333333333,
+        "mean": 0.23684210526315788,
+        "n": 342
+      },
+      "k": 10,
+      "n_abstentions": 0,
+      "n_questions": 342,
+      "n_valid_attempts": 342,
+      "repeats": 1,
+      "system": "dense"
+    },
+    "medhopqa|hipporag2|k10|r1": {
+      "accuracy": {
+        "hi": 0.3304093567251462,
+        "lo": 0.23391812865497075,
+        "mean": 0.2807017543859649,
+        "n": 342
+      },
+      "answer_coverage": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 342
+      },
+      "dataset": "medhopqa",
+      "em": {
+        "hi": 0.3304093567251462,
+        "lo": 0.23391812865497075,
+        "mean": 0.2807017543859649,
+        "n": 342
+      },
+      "eval": "e3",
+      "evidence_recall": {
+        "hi": 0.0412265080207414,
+        "lo": 0.03418879198511478,
+        "mean": 0.037797356145020916,
+        "n": 342
+      },
+      "f1": {
+        "hi": 0.3304093567251462,
+        "lo": 0.23391812865497075,
+        "mean": 0.2807017543859649,
+        "n": 342
+      },
+      "k": 10,
+      "n_abstentions": 0,
+      "n_questions": 342,
+      "n_valid_attempts": 342,
+      "repeats": 1,
+      "system": "hipporag2"
+    },
+    "medhopqa|hybrid|k10|r1": {
+      "accuracy": {
+        "hi": 0.40058479532163743,
+        "lo": 0.30116959064327486,
+        "mean": 0.3508771929824561,
+        "n": 342
+      },
+      "answer_coverage": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 342
+      },
+      "dataset": "medhopqa",
+      "em": {
+        "hi": 0.40058479532163743,
+        "lo": 0.30116959064327486,
+        "mean": 0.3508771929824561,
+        "n": 342
+      },
+      "eval": "e3",
+      "evidence_recall": {
+        "hi": 0.0462211242164132,
+        "lo": 0.038713055388187624,
+        "mean": 0.04239890019514322,
+        "n": 342
+      },
+      "f1": {
+        "hi": 0.40058479532163743,
+        "lo": 0.30116959064327486,
+        "mean": 0.3508771929824561,
+        "n": 342
+      },
+      "k": 10,
+      "n_abstentions": 0,
+      "n_questions": 342,
+      "n_valid_attempts": 342,
+      "repeats": 1,
+      "system": "hybrid"
+    },
+    "medhopqa|imedrag|k10|r1": {
+      "accuracy": {
+        "hi": 0.38011695906432746,
+        "lo": 0.28362573099415206,
+        "mean": 0.3333333333333333,
+        "n": 342
+      },
+      "answer_coverage": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 342
+      },
+      "dataset": "medhopqa",
+      "em": {
+        "hi": 0.38011695906432746,
+        "lo": 0.28362573099415206,
+        "mean": 0.3333333333333333,
+        "n": 342
+      },
+      "evidence_recall": {
+        "hi": 0.03273117254984441,
+        "lo": 0.025823274056192856,
+        "mean": 0.029297197160897404,
+        "n": 342
+      },
+      "f1": {
+        "hi": 0.38011695906432746,
+        "lo": 0.28362573099415206,
+        "mean": 0.3333333333333333,
+        "n": 342
+      },
+      "k": 10,
+      "n_abstentions": 0,
+      "n_questions": 342,
+      "n_valid_attempts": 342,
+      "repeats": 1,
+      "system": "imedrag"
+    },
+    "medhopqa|lightrag|k10|r1": {
+      "accuracy": {
+        "hi": 0.38011695906432746,
+        "lo": 0.2807017543859649,
+        "mean": 0.3304093567251462,
+        "n": 342
+      },
+      "answer_coverage": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 342
+      },
+      "dataset": "medhopqa",
+      "em": {
+        "hi": 0.38011695906432746,
+        "lo": 0.2807017543859649,
+        "mean": 0.3304093567251462,
+        "n": 342
+      },
+      "eval": "e3",
+      "evidence_recall": {
+        "hi": 0.024441456440742703,
+        "lo": 0.01758238676578471,
+        "mean": 0.021119777612476017,
+        "n": 342
+      },
+      "f1": {
+        "hi": 0.38011695906432746,
+        "lo": 0.2807017543859649,
+        "mean": 0.3304093567251462,
+        "n": 342
+      },
+      "k": 10,
+      "n_abstentions": 0,
+      "n_questions": 342,
+      "n_valid_attempts": 342,
+      "repeats": 1,
+      "system": "lightrag"
+    },
+    "medhopqa|medrag|k10|r1": {
+      "accuracy": {
+        "hi": 0.4006578947368417,
+        "lo": 0.30116959064327486,
+        "mean": 0.3508771929824561,
+        "n": 342
+      },
+      "answer_coverage": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 342
+      },
+      "complete_evidence_recall": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 342
+      },
+      "dataset": "medhopqa",
+      "em": {
+        "hi": 0.4006578947368417,
+        "lo": 0.30116959064327486,
+        "mean": 0.3508771929824561,
+        "n": 342
+      },
+      "eval": "e3",
+      "evidence_recall": {
+        "hi": 0.0462211242164132,
+        "lo": 0.038713055388187624,
+        "mean": 0.04239890019514322,
+        "n": 342
+      },
+      "f1": {
+        "hi": 0.4006578947368417,
+        "lo": 0.30116959064327486,
+        "mean": 0.3508771929824561,
+        "n": 342
+      },
+      "k": 10,
+      "n_abstentions": 0,
+      "n_questions": 342,
+      "n_valid_attempts": 342,
+      "repeats": 1,
+      "system": "medrag"
+    }
+  },
+  "eval": "baseline_comparison",
+  "paired_baseline_minus_baseline": {
+    "medhopqa|bgrag-hybrid|k10|r1|acc": {
+      "ci_hi": 0.03216374269005848,
+      "ci_lo": -0.0847953216374269,
+      "mean_diff": -0.02631578947368421,
+      "n": 342,
+      "p_value": 0.3813618638136186,
+      "significant": false
+    },
+    "medhopqa|bgrag-hybrid|k10|r1|er": {
+      "ci_hi": -0.021034950343188575,
+      "ci_lo": -0.027477214180377404,
+      "mean_diff": -0.024247962712580725,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|bgrag-medrag|k10|r1|acc": {
+      "ci_hi": 0.03216374269005848,
+      "ci_lo": -0.0847953216374269,
+      "mean_diff": -0.02631578947368421,
+      "n": 342,
+      "p_value": 0.4106589341065893,
+      "significant": false
+    },
+    "medhopqa|bgrag-medrag|k10|r1|er": {
+      "ci_hi": -0.021034950343188575,
+      "ci_lo": -0.027477214180377404,
+      "mean_diff": -0.024247962712580725,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|bm25-bgrag|k10|r1|acc": {
+      "ci_hi": 0.043859649122807015,
+      "ci_lo": -0.07309941520467836,
+      "mean_diff": -0.014619883040935672,
+      "n": 342,
+      "p_value": 0.6462353764623537,
+      "significant": false
+    },
+    "medhopqa|bm25-bgrag|k10|r1|er": {
+      "ci_hi": 0.020966732914960554,
+      "ci_lo": 0.014720887272888412,
+      "mean_diff": 0.01783048230150897,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|bm25-dense|k10|r1|acc": {
+      "ci_hi": 0.13450292397660818,
+      "ci_lo": 0.011695906432748537,
+      "mean_diff": 0.07309941520467836,
+      "n": 342,
+      "p_value": 0.021397860213978603,
+      "significant": true
+    },
+    "medhopqa|bm25-dense|k10|r1|er": {
+      "ci_hi": 0.03860585582370306,
+      "ci_lo": 0.031428664172125746,
+      "mean_diff": 0.034991721598590896,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|bm25-hipporag2|k10|r1|acc": {
+      "ci_hi": 0.08187134502923976,
+      "ci_lo": -0.02046783625730994,
+      "mean_diff": 0.029239766081871343,
+      "n": 342,
+      "p_value": 0.2977702229777022,
+      "significant": false
+    },
+    "medhopqa|bm25-hipporag2|k10|r1|er": {
+      "ci_hi": 0.0015124721466075023,
+      "ci_lo": -0.005070502061284197,
+      "mean_diff": -0.0018159363609494504,
+      "n": 342,
+      "p_value": 0.281071892810719,
+      "significant": false
+    },
+    "medhopqa|bm25-hybrid|k10|r1|acc": {
+      "ci_hi": 0.014619883040935672,
+      "ci_lo": -0.0935672514619883,
+      "mean_diff": -0.04093567251461988,
+      "n": 342,
+      "p_value": 0.1486851314868513,
+      "significant": false
+    },
+    "medhopqa|bm25-hybrid|k10|r1|er": {
+      "ci_hi": -0.0046210126469380846,
+      "ci_lo": -0.008255784562587406,
+      "mean_diff": -0.0064174804110717545,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|bm25-lightrag|k10|r1|acc": {
+      "ci_hi": 0.04093567251461988,
+      "ci_lo": -0.07894736842105263,
+      "mean_diff": -0.02046783625730994,
+      "n": 342,
+      "p_value": 0.5273472652734726,
+      "significant": false
+    },
+    "medhopqa|bm25-lightrag|k10|r1|er": {
+      "ci_hi": 0.018755704356573737,
+      "ci_lo": 0.011035376706420737,
+      "mean_diff": 0.01486164217159545,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|bm25-medrag|k10|r1|acc": {
+      "ci_hi": 0.011695906432748537,
+      "ci_lo": -0.0935672514619883,
+      "mean_diff": -0.04093567251461988,
+      "n": 342,
+      "p_value": 0.14658534146585342,
+      "significant": false
+    },
+    "medhopqa|bm25-medrag|k10|r1|er": {
+      "ci_hi": -0.0046210126469380846,
+      "ci_lo": -0.008255784562587406,
+      "mean_diff": -0.0064174804110717545,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|dense-bgrag|k10|r1|acc": {
+      "ci_hi": -0.029239766081871343,
+      "ci_lo": -0.14619883040935672,
+      "mean_diff": -0.08771929824561403,
+      "n": 342,
+      "p_value": 0.002999700029997,
+      "significant": true
+    },
+    "medhopqa|dense-bgrag|k10|r1|er": {
+      "ci_hi": -0.015179024759308733,
+      "ci_lo": -0.019228465624081377,
+      "mean_diff": -0.017161239297081923,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|dense-hipporag2|k10|r1|acc": {
+      "ci_hi": 0.017543859649122806,
+      "ci_lo": -0.10526315789473684,
+      "mean_diff": -0.043859649122807015,
+      "n": 342,
+      "p_value": 0.17168283171682833,
+      "significant": false
+    },
+    "medhopqa|dense-hipporag2|k10|r1|er": {
+      "ci_hi": -0.03327612074657135,
+      "ci_lo": -0.04028205772124651,
+      "mean_diff": -0.036807657959540344,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|dense-hybrid|k10|r1|acc": {
+      "ci_hi": -0.05263157894736842,
+      "ci_lo": -0.17543859649122806,
+      "mean_diff": -0.11403508771929824,
+      "n": 342,
+      "p_value": 0.0003999600039996,
+      "significant": true
+    },
+    "medhopqa|dense-hybrid|k10|r1|er": {
+      "ci_hi": -0.03766010314303437,
+      "ci_lo": -0.045265431147743104,
+      "mean_diff": -0.041409202009662645,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|dense-lightrag|k10|r1|acc": {
+      "ci_hi": -0.038011695906432746,
+      "ci_lo": -0.14912280701754385,
+      "mean_diff": -0.0935672514619883,
+      "n": 342,
+      "p_value": 0.000999900009999,
+      "significant": true
+    },
+    "medhopqa|dense-lightrag|k10|r1|er": {
+      "ci_hi": -0.016786876299515252,
+      "ci_lo": -0.023537766938236435,
+      "mean_diff": -0.020130079426995445,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|dense-medrag|k10|r1|acc": {
+      "ci_hi": -0.049707602339181284,
+      "ci_lo": -0.1783625730994152,
+      "mean_diff": -0.11403508771929824,
+      "n": 342,
+      "p_value": 0.000999900009999,
+      "significant": true
+    },
+    "medhopqa|dense-medrag|k10|r1|er": {
+      "ci_hi": -0.03766010314303437,
+      "ci_lo": -0.045265431147743104,
+      "mean_diff": -0.041409202009662645,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|hipporag2-bgrag|k10|r1|acc": {
+      "ci_hi": 0.008771929824561403,
+      "ci_lo": -0.09941520467836257,
+      "mean_diff": -0.043859649122807015,
+      "n": 342,
+      "p_value": 0.11908809119088092,
+      "significant": false
+    },
+    "medhopqa|hipporag2-bgrag|k10|r1|er": {
+      "ci_hi": 0.02279311025600276,
+      "ci_lo": 0.016604079335759258,
+      "mean_diff": 0.01964641866245842,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|hipporag2-hybrid|k10|r1|acc": {
+      "ci_hi": -0.02046783625730994,
+      "ci_lo": -0.11988304093567251,
+      "mean_diff": -0.07017543859649122,
+      "n": 342,
+      "p_value": 0.0072992700729927005,
+      "significant": true
+    },
+    "medhopqa|hipporag2-hybrid|k10|r1|er": {
+      "ci_hi": -0.0016368475777883416,
+      "ci_lo": -0.007572649840835119,
+      "mean_diff": -0.004601544050122305,
+      "n": 342,
+      "p_value": 0.0022997700229977,
+      "significant": true
+    },
+    "medhopqa|hipporag2-medrag|k10|r1|acc": {
+      "ci_hi": -0.014619883040935672,
+      "ci_lo": -0.12573099415204678,
+      "mean_diff": -0.07017543859649122,
+      "n": 342,
+      "p_value": 0.0124987501249875,
+      "significant": true
+    },
+    "medhopqa|hipporag2-medrag|k10|r1|er": {
+      "ci_hi": -0.0016368475777883416,
+      "ci_lo": -0.007572649840835119,
+      "mean_diff": -0.004601544050122305,
+      "n": 342,
+      "p_value": 0.0022997700229977,
+      "significant": true
+    },
+    "medhopqa|hybrid-medrag|k10|r1|acc": {
+      "ci_hi": 0.05555555555555555,
+      "ci_lo": -0.05263157894736842,
+      "mean_diff": 0.0,
+      "n": 342,
+      "p_value": 1.0,
+      "significant": false
+    },
+    "medhopqa|hybrid-medrag|k10|r1|er": {
+      "ci_hi": 0.0,
+      "ci_lo": 0.0,
+      "mean_diff": 0.0,
+      "n": 342,
+      "p_value": 1.0,
+      "significant": false
+    },
+    "medhopqa|imedrag-bgrag|k10|r1|acc": {
+      "ci_hi": 0.06725146198830409,
+      "ci_lo": -0.049707602339181284,
+      "mean_diff": 0.008771929824561403,
+      "n": 342,
+      "p_value": 0.8114188581141886,
+      "significant": false
+    },
+    "medhopqa|imedrag-bgrag|k10|r1|er": {
+      "ci_hi": 0.014513169492653862,
+      "ci_lo": 0.007926202074367741,
+      "mean_diff": 0.011146259678334904,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|imedrag-bm25|k10|r1|acc": {
+      "ci_hi": 0.07309941520467836,
+      "ci_lo": -0.02631578947368421,
+      "mean_diff": 0.023391812865497075,
+      "n": 342,
+      "p_value": 0.39386061393860616,
+      "significant": false
+    },
+    "medhopqa|imedrag-bm25|k10|r1|er": {
+      "ci_hi": -0.003737842138897318,
+      "ci_lo": -0.009710927487262341,
+      "mean_diff": -0.006684222623174066,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|imedrag-dense|k10|r1|acc": {
+      "ci_hi": 0.15204678362573099,
+      "ci_lo": 0.038011695906432746,
+      "mean_diff": 0.09649122807017543,
+      "n": 342,
+      "p_value": 0.0014998500149985001,
+      "significant": true
+    },
+    "medhopqa|imedrag-dense|k10|r1|er": {
+      "ci_hi": 0.031847312878932645,
+      "ci_lo": 0.02490783003792209,
+      "mean_diff": 0.02830749897541683,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|imedrag-hipporag2|k10|r1|acc": {
+      "ci_hi": 0.10818713450292397,
+      "ci_lo": 0.0,
+      "mean_diff": 0.05263157894736842,
+      "n": 342,
+      "p_value": 0.06059394060593941,
+      "significant": false
+    },
+    "medhopqa|imedrag-hipporag2|k10|r1|er": {
+      "ci_hi": -0.004886181589891634,
+      "ci_lo": -0.01223964796243155,
+      "mean_diff": -0.008500158984123516,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|imedrag-hybrid|k10|r1|acc": {
+      "ci_hi": 0.038011695906432746,
+      "ci_lo": -0.07309941520467836,
+      "mean_diff": -0.017543859649122806,
+      "n": 342,
+      "p_value": 0.5637436256374363,
+      "significant": false
+    },
+    "medhopqa|imedrag-hybrid|k10|r1|er": {
+      "ci_hi": -0.010034223316457473,
+      "ci_lo": -0.016253575111802004,
+      "mean_diff": -0.01310170303424582,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|imedrag-lightrag|k10|r1|acc": {
+      "ci_hi": 0.05555555555555555,
+      "ci_lo": -0.05263157894736842,
+      "mean_diff": 0.0029239766081871343,
+      "n": 342,
+      "p_value": 0.9572042795720428,
+      "significant": false
+    },
+    "medhopqa|imedrag-lightrag|k10|r1|er": {
+      "ci_hi": 0.012224478205877761,
+      "ci_lo": 0.004025679617767666,
+      "mean_diff": 0.008177419548421383,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|imedrag-medrag|k10|r1|acc": {
+      "ci_hi": 0.04093567251461988,
+      "ci_lo": -0.07602339181286549,
+      "mean_diff": -0.017543859649122806,
+      "n": 342,
+      "p_value": 0.593940605939406,
+      "significant": false
+    },
+    "medhopqa|imedrag-medrag|k10|r1|er": {
+      "ci_hi": -0.010034223316457473,
+      "ci_lo": -0.016253575111802004,
+      "mean_diff": -0.01310170303424582,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|lightrag-bgrag|k10|r1|acc": {
+      "ci_hi": 0.06140350877192982,
+      "ci_lo": -0.049707602339181284,
+      "mean_diff": 0.005847953216374269,
+      "n": 342,
+      "p_value": 0.8735126487351265,
+      "significant": false
+    },
+    "medhopqa|lightrag-bgrag|k10|r1|er": {
+      "ci_hi": 0.006389801546577488,
+      "ci_lo": -0.0004446175307794411,
+      "mean_diff": 0.0029688401299135217,
+      "n": 342,
+      "p_value": 0.09099090090990901,
+      "significant": false
+    },
+    "medhopqa|lightrag-hipporag2|k10|r1|acc": {
+      "ci_hi": 0.10526315789473684,
+      "ci_lo": -0.005847953216374269,
+      "mean_diff": 0.049707602339181284,
+      "n": 342,
+      "p_value": 0.08749125087491251,
+      "significant": false
+    },
+    "medhopqa|lightrag-hipporag2|k10|r1|er": {
+      "ci_hi": -0.013648189346309578,
+      "ci_lo": -0.01973818444283693,
+      "mean_diff": -0.0166775785325449,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|lightrag-hybrid|k10|r1|acc": {
+      "ci_hi": 0.038011695906432746,
+      "ci_lo": -0.07602339181286549,
+      "mean_diff": -0.02046783625730994,
+      "n": 342,
+      "p_value": 0.5075492450754924,
+      "significant": false
+    },
+    "medhopqa|lightrag-hybrid|k10|r1|er": {
+      "ci_hi": -0.017435310859223566,
+      "ci_lo": -0.025166304374416058,
+      "mean_diff": -0.0212791225826672,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    },
+    "medhopqa|lightrag-medrag|k10|r1|acc": {
+      "ci_hi": 0.04093567251461988,
+      "ci_lo": -0.08187134502923976,
+      "mean_diff": -0.02046783625730994,
+      "n": 342,
+      "p_value": 0.5344465553444655,
+      "significant": false
+    },
+    "medhopqa|lightrag-medrag|k10|r1|er": {
+      "ci_hi": -0.017435310859223566,
+      "ci_lo": -0.025166304374416058,
+      "mean_diff": -0.0212791225826672,
+      "n": 342,
+      "p_value": 9.999000099990002e-05,
+      "significant": true
+    }
+  },
+  "repeats": 1,
+  "scope": "MedHopQA validation top-10 repeat-1 baseline panel; eight baselines; Ours excluded",
+  "top_k": 10
+}

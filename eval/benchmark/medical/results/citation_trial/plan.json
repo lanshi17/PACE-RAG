@@ -1,0 +1,16 @@
+{
+  "design": "Exploratory paired replay. No parameter fitting or test-set threshold search. Historical aggregate results already seen.",
+  "seed": 3970708625,
+  "per_dataset": 50,
+  "sample": "Simple random sample without replacement from sorted qids in each of six datasets. One E7 top-5 attempt per question, Full r0 then same-context no-M4 r0 and r1 per NativeQA agree_two. Never replace missing cases.",
+  "arms": ["native","rules","model","hybrid"],
+  "pools": ["original","plus_textbooks"],
+  "scope": "All retain native cited answers and abstentions. Only add one citation to an uncited ExamChoice. Original E7 top 5. Secondary pool adds five BM25 MedRAG passages using question + proposed option.",
+  "candidate": "One contiguous extract per passage, best overlap window of up to two sentences. Same candidates for all new arms.",
+  "rules": "Require >=2 distinct content words of question (or all for shorter questions), >=half of option content words and all its numbers, reject empty content options and negated questions. Choose maximum summed question and option recall.",
+  "model": "Local Qwen3-Reranker-0.6B yes/no logit gap >=0, top score. No fine-tuning.",
+  "hybrid": "Highest model score among rule-eligible extracts with same score cutoff.",
+  "review": "Single assistant semantic review, no key, arm, model score or ID of source shown. Full citations assessed jointly for choice, added citations by exact span. Direct relationship and required qualifiers must be present. Topical, partial, contradicted or uncertain count as unsupported.",
+  "primary": "Accuracy AND supported citation / 300. Compare hybrid with native, rules and model on original pool. Paired stratified bootstrap 95% intervals and exact two-sided McNemar, Holm within 3 primary comparisons.",
+  "secondary": "Same tests on plus_textbooks, descriptive. Citation coverage, supported fraction, unsupported counts, correct choices and nonanswers reported separately. No changes to release."
+}
