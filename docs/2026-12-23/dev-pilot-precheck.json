@@ -1,0 +1,120 @@
+{
+  "corpus_capacity": {
+    "base_family_quota": 60,
+    "catalog_documents": 33,
+    "catalog_statuses": {
+      "duplicate": 7,
+      "ok": 26
+    },
+    "deficit_if_missing_source_exempt": 32,
+    "deficit_with_bilateral_conflict_files": 36,
+    "distinct_available_pdfs": 26,
+    "hidden_families_assigned": 0,
+    "hidden_questions_authored": 0,
+    "max_families_upper_bound_with_exempt_missing_source": 28,
+    "minimum_distinct_files_if_missing_source_exempt": 58,
+    "minimum_distinct_files_with_two_side_conflicts": 62,
+    "pdfs_in_development_locators": 8,
+    "quota_strata": 16,
+    "source_disjoint_base_frame_feasible": false,
+    "source_disjoint_bilateral_frame_feasible": false
+  },
+  "date": "2026-12-23",
+  "decision": {
+    "capacity_passed": false,
+    "confirmatory_five_task_frame_feasible": false,
+    "confirmatory_status": "stopped_at_development_panel_only",
+    "confirmed_N": null,
+    "development_panel_route": "allowed_only_after_approved_gold_and_clinical_signoff",
+    "hidden_execution_allowed": false,
+    "next_required_actions": [
+      "clinical lead reviews and signs the 7 remaining eligible development family rubrics/gold",
+      "rewrite GA-01 and CE-02 as whole families and re-review before they can re-enter the pilot pool",
+      "record a predeclared supplementary development batch for missing strata before any results",
+      "if pursuing the five-task confirmatory frame, obtain 4 independent same-scope true-conflict groups with two locatable sources each and a new frozen corpus/time view"
+    ],
+    "stop_rule_triggered": true,
+    "true_conflict_passed": false
+  },
+  "development_pilot": {
+    "approved_gold_questions": 0,
+    "arbitration_groups_recommended": 9,
+    "arms": 2,
+    "blocked_placeholders": [
+      {
+        "candidate_evidence_ids": [],
+        "family": "R2-DEV-VC-02",
+        "status": "blocked_missing_bilateral_sources",
+        "variants": 0
+      }
+    ],
+    "blocked_reason": "no approved gold rubric and no clinical signoff for the 7 remaining eligible development families; GA-01 and CE-02 are excluded as confirmed reuse",
+    "clinical_signoff": false,
+    "eligible_families_after_reuse_adjudication": 7,
+    "eligible_questions_after_reuse_adjudication": 21,
+    "eligible_scheduled_slots_after_reuse_adjudication": 126,
+    "eligible_source_components_after_reuse_adjudication": 6,
+    "eligible_task_families_after_reuse_adjudication": {
+      "CE": 1,
+      "GA": 1,
+      "PM": 2,
+      "UN": 2,
+      "VC": 1
+    },
+    "excluded_families": [
+      "R2-DEV-CE-02",
+      "R2-DEV-GA-01"
+    ],
+    "families_confirmed_reuse_excluded": 2,
+    "families_with_variants": 9,
+    "max_answer_initial_reviews": 324,
+    "max_generation_calls_including_one_correction": 324,
+    "pilot_execution_ready": false,
+    "questions": 27,
+    "repeats": 3,
+    "scheduled_slots": 162,
+    "shared_link_groups": [
+      [
+        "R2-DEV-CE-02",
+        "R2-DEV-UN-02"
+      ],
+      [
+        "R2-DEV-GA-02",
+        "R2-DEV-VC-01"
+      ]
+    ],
+    "source_components_if_any_shared_link": 7,
+    "source_families": 10,
+    "structural_review_rows_complete": 54,
+    "structural_review_rows_total": 54,
+    "task_families": {
+      "CE": 2,
+      "GA": 2,
+      "PM": 2,
+      "UN": 2,
+      "VC": 1
+    },
+    "variants_per_family": 3
+  },
+  "frozen_design": {
+    "confirmed_N": null,
+    "corpus_manifest_sha256": "ae2f386cafa21ba176989a03eea1a31dfe81b812ebc0ad97f25df6824dcec6a3",
+    "hidden_allocation_sha256": "a5a535f67f09b5490eac75ba38a0561850df7f86c17c28df27033da5bdbbfdd3",
+    "hidden_execution_allowed": false,
+    "status": "design_frozen_unsigned_pending_signoff"
+  },
+  "schema_version": "pace-dev-pilot-precheck-v1",
+  "scope": "fixed_corpus_capacity_and_true_conflict_precheck_only",
+  "true_conflicts": {
+    "allocated_groups": 0,
+    "bilateral_source_pairs_verified": 0,
+    "blocked_reason": "four independent same-scope groups with bilateral locatable sources and clinical confirmation are absent",
+    "clinical_adjudication_present": false,
+    "confirmed_groups": 0,
+    "missing_source_placeholder_family": "R2-DEV-VC-02",
+    "missing_source_placeholder_status": "blocked_missing_bilateral_sources",
+    "program_decides_conflicts": false,
+    "required_independent_same_scope_groups": 4,
+    "version_update_not_conflict_example": "R2-DEV-VC-01"
+  }
+}

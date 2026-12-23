@@ -1,0 +1,113 @@
+{
+  "schema_version": "pace-isolation-adjudication-v1",
+  "date": "2026-12-23",
+  "source_project": 106,
+  "source_prepared_seal_fingerprint": "8f88f067f91b9e3e1ae4603b5b597896061a682ed0a7d54c04ad879bf2acf68d",
+  "source_binding_sha256": "e8d1bc55128c341c6da913ff737bb07cb8e4a38389d1cab84a7826199ec8f9f4",
+  "source_unhinted_lock_sha256": "b2c71391c0aea21685c343f46c2ef65cd2626d5685c0c709891ef1736694e4f2",
+  "source_export_sha256": "15abcf3bf8f7d159b5c17af4fa970d27968e4000cc60a7ffdae7a3f512bd9478",
+  "review_relation_counts": {
+    "clear": 21,
+    "linked": 6,
+    "uncertain": 0
+  },
+  "adjudication": {
+    "decision": "confirmed_reuse",
+    "decided_on": "2026-12-23",
+    "decided_by": "project_owner",
+    "items": [
+      {
+        "draft_question_id": "R2-DEV-CE-02-01",
+        "family": "R2-DEV-CE-02",
+        "reviewer_relation": "linked",
+        "reuse_history_question_id": "PU-L1-019",
+        "adjudication": "confirmed_reuse"
+      },
+      {
+        "draft_question_id": "R2-DEV-CE-02-02",
+        "family": "R2-DEV-CE-02",
+        "reviewer_relation": "linked",
+        "reuse_history_question_id": "PU-L1-019",
+        "adjudication": "confirmed_reuse"
+      },
+      {
+        "draft_question_id": "R2-DEV-CE-02-03",
+        "family": "R2-DEV-CE-02",
+        "reviewer_relation": "linked",
+        "reuse_history_question_id": "PU-L1-019",
+        "adjudication": "confirmed_reuse"
+      },
+      {
+        "draft_question_id": "R2-DEV-GA-01-01",
+        "family": "R2-DEV-GA-01",
+        "reviewer_relation": "linked",
+        "reuse_history_question_id": "PU-L4-004",
+        "adjudication": "confirmed_reuse"
+      },
+      {
+        "draft_question_id": "R2-DEV-GA-01-02",
+        "family": "R2-DEV-GA-01",
+        "reviewer_relation": "linked",
+        "reuse_history_question_id": "PU-L4-004",
+        "adjudication": "confirmed_reuse"
+      },
+      {
+        "draft_question_id": "R2-DEV-GA-01-03",
+        "family": "R2-DEV-GA-01",
+        "reviewer_relation": "linked",
+        "reuse_history_question_id": "PU-L4-004",
+        "adjudication": "confirmed_reuse"
+      }
+    ],
+    "excluded_families": [
+      {
+        "scenario_family_id": "R2-DEV-CE-02",
+        "task_id": "CE",
+        "variants": 3,
+        "reuse_history_question_id": "PU-L1-019",
+        "status": "excluded_confirmed_reuse"
+      },
+      {
+        "scenario_family_id": "R2-DEV-GA-01",
+        "task_id": "GA",
+        "variants": 3,
+        "reuse_history_question_id": "PU-L4-004",
+        "status": "excluded_confirmed_reuse"
+      }
+    ]
+  },
+  "remaining_pilot_pool": {
+    "families": 7,
+    "questions": 21,
+    "scheduled_slots": 126,
+    "max_generation_calls_including_one_correction": 252,
+    "task_families": {
+      "CE": 1,
+      "GA": 1,
+      "PM": 2,
+      "UN": 2,
+      "VC": 1
+    },
+    "source_components_if_any_shared_link": 6,
+    "source_component_families": [
+      ["R2-DEV-CE-01"],
+      ["R2-DEV-GA-02", "R2-DEV-VC-01"],
+      ["R2-DEV-PM-01"],
+      ["R2-DEV-PM-02"],
+      ["R2-DEV-UN-01"],
+      ["R2-DEV-UN-02"]
+    ],
+    "approved_gold_questions": 0,
+    "clinical_signoff": false,
+    "pilot_execution_ready": false
+  },
+  "consequences": [
+    "GA-01 and CE-02 are excluded from the development pilot and gold pool until rewritten as whole families and re-reviewed",
+    "remaining pilot pool is 7 families, 21 questions, 126 slots and 6 source-connected components",
+    "frozen dev_families.json is not edited; this overlay records the post-freeze adjudication",
+    "isolation_verified stays false because confirmed reuse was found; no clinical gold is inferred",
+    "confirmatory capacity and true-conflict failures are unchanged"
+  ],
+  "frozen_dataset_modified": false,
+  "clinical_gold_created": 0
+}
