@@ -50,3 +50,25 @@ Source matching uses `source_match_mode: hybrid` and any equivalence groups from
 
 All executed stages are `development_reuse`; `confirmatory_status` stays
 `blocked_development_reuse_only`.
+
+## v7 development-pilot plan
+
+`src/pace_rag_eval/development_pilot.py` reads the frozen v7 precheck and the
+2026-12-23 reuse adjudication, then emits a deterministic plan for the seven
+eligible development families (`R2-DEV-GA-02`, `R2-DEV-PM-01/02`,
+`R2-DEV-UN-01/02`, `R2-DEV-VC-01`, `R2-DEV-CE-01`). The two confirmed-reuse
+families are excluded and `R2-DEV-VC-02` remains a blocked placeholder.
+
+The plan contains 21 questions, 63 P/S pairs, 126 scheduled slots, and
+counterbalanced arm order from the existing v6 allocator. It records upper
+bounds of 252 generation calls, 252 initial reviews, and 126 arbitrations, but
+performs zero external calls and fails closed: `execution_gate.ready` stays
+false until clinical sign-off and 21 approved gold questions exist. No
+confirmatory hidden execution is allowed by this plan.
+
+`src/pace_rag_eval/development_pilot_signoff.py` provides the post-signoff gate
+reader plus the seven-family checklist and blank gold/sign-off templates. The
+gate requires both signed artifacts, exact coverage of the frozen 21-question
+roster, per-evidence applicability values, non-placeholder required/forbidden
+fields, conditional/invariant coverage, and the frozen question-set digest.
+Any missing or inconsistent artifact keeps the gate closed.

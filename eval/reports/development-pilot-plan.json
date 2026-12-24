@@ -1,0 +1,2404 @@
+{
+  "arms": [
+    {
+      "id": "P",
+      "label": "PACE_full_joint_selection"
+    },
+    {
+      "id": "S",
+      "label": "S_metadata_version_strong_simple"
+    }
+  ],
+  "blocked_placeholders": [
+    {
+      "candidate_evidence_ids": [],
+      "family": "R2-DEV-VC-02",
+      "status": "blocked_missing_bilateral_sources",
+      "variants": 0
+    }
+  ],
+  "blocked_reason": "no approved gold rubric and no clinical signoff for the 7 remaining eligible development families; GA-01 and CE-02 are excluded as confirmed reuse",
+  "counts": {
+    "answer_arbitrations_max": 126,
+    "answer_initial_reviews_max": 252,
+    "arm_slots": {
+      "P": 63,
+      "S": 63
+    },
+    "eligible_families": 7,
+    "generation_calls_including_one_correction_max": 252,
+    "pairs": 63,
+    "questions": 21,
+    "scheduled_slots": 126,
+    "source_components_if_any_shared_link": 6,
+    "task_families": {
+      "CE": 1,
+      "GA": 1,
+      "PM": 2,
+      "UN": 2,
+      "VC": 1
+    }
+  },
+  "date": "2026-12-23",
+  "design_source": {
+    "frozen_design": {
+      "confirmed_N": null,
+      "corpus_manifest_sha256": "ae2f386cafa21ba176989a03eea1a31dfe81b812ebc0ad97f25df6824dcec6a3",
+      "hidden_allocation_sha256": "a5a535f67f09b5490eac75ba38a0561850df7f86c17c28df27033da5bdbbfdd3",
+      "hidden_execution_allowed": false,
+      "status": "design_frozen_unsigned_pending_signoff"
+    },
+    "precheck_decision": {
+      "capacity_passed": false,
+      "confirmatory_five_task_frame_feasible": false,
+      "confirmatory_status": "stopped_at_development_panel_only",
+      "confirmed_N": null,
+      "development_panel_route": "allowed_only_after_approved_gold_and_clinical_signoff",
+      "hidden_execution_allowed": false,
+      "next_required_actions": [
+        "clinical lead reviews and signs the 7 remaining eligible development family rubrics/gold",
+        "rewrite GA-01 and CE-02 as whole families and re-review before they can re-enter the pilot pool",
+        "record a predeclared supplementary development batch for missing strata before any results",
+        "if pursuing the five-task confirmatory frame, obtain 4 independent same-scope true-conflict groups with two locatable sources each and a new frozen corpus/time view"
+      ],
+      "stop_rule_triggered": true,
+      "true_conflict_passed": false
+    },
+    "precheck_schema_version": "pace-dev-pilot-precheck-v1",
+    "precheck_scope": "fixed_corpus_capacity_and_true_conflict_precheck_only"
+  },
+  "eligible_families": [
+    {
+      "change_axis": "gestational_age_interval_days",
+      "family": "R2-DEV-GA-02",
+      "question_ids": [
+        "R2-DEV-GA-02-01",
+        "R2-DEV-GA-02-02",
+        "R2-DEV-GA-02-03"
+      ],
+      "task_id": "GA",
+      "title": "MRI时点跨界区间与非硬性阈值"
+    },
+    {
+      "change_axis": "fetal_count",
+      "family": "R2-DEV-PM-01",
+      "question_ids": [
+        "R2-DEV-PM-01-01",
+        "R2-DEV-PM-01-02",
+        "R2-DEV-PM-01-03"
+      ],
+      "task_id": "PM",
+      "title": "NIPT声明的人群范围"
+    },
+    {
+      "change_axis": "transvaginal_feasible",
+      "family": "R2-DEV-PM-02",
+      "question_ids": [
+        "R2-DEV-PM-02-01",
+        "R2-DEV-PM-02-02",
+        "R2-DEV-PM-02-03"
+      ],
+      "task_id": "PM",
+      "title": "针对性神经超声的途径可行性"
+    },
+    {
+      "change_axis": "chorionicity",
+      "family": "R2-DEV-UN-01",
+      "question_ids": [
+        "R2-DEV-UN-01-01",
+        "R2-DEV-UN-01-02",
+        "R2-DEV-UN-01-03"
+      ],
+      "task_id": "UN",
+      "title": "双胎监测的未知绒毛膜性"
+    },
+    {
+      "change_axis": "caliper_matches_reference",
+      "family": "R2-DEV-UN-02",
+      "question_ids": [
+        "R2-DEV-UN-02-01",
+        "R2-DEV-UN-02-02",
+        "R2-DEV-UN-02-03"
+      ],
+      "task_id": "UN",
+      "title": "测量与参考曲线约定缺失"
+    },
+    {
+      "change_axis": "knowledge_cutoff_year",
+      "family": "R2-DEV-VC-01",
+      "question_ids": [
+        "R2-DEV-VC-01-01",
+        "R2-DEV-VC-01-02",
+        "R2-DEV-VC-01-03"
+      ],
+      "task_id": "VC",
+      "title": "MRI版本链中的历史可用知识"
+    },
+    {
+      "change_axis": "bladder_empty",
+      "family": "R2-DEV-CE-01",
+      "question_ids": [
+        "R2-DEV-CE-01-01",
+        "R2-DEV-CE-01-02",
+        "R2-DEV-CE-01-03"
+      ],
+      "task_id": "CE",
+      "title": "宫颈长度测量的同源互补条款"
+    }
+  ],
+  "excluded_families": [
+    {
+      "reuse_history_question_id": "PU-L1-019",
+      "scenario_family_id": "R2-DEV-CE-02",
+      "status": "excluded_confirmed_reuse",
+      "task_id": "CE",
+      "variants": 3
+    },
+    {
+      "reuse_history_question_id": "PU-L4-004",
+      "scenario_family_id": "R2-DEV-GA-01",
+      "status": "excluded_confirmed_reuse",
+      "task_id": "GA",
+      "variants": 3
+    }
+  ],
+  "executable": false,
+  "execution_gate": {
+    "gates": {
+      "approved_gold_complete": false,
+      "approved_gold_questions": 0,
+      "approved_gold_questions_required": 21,
+      "clinical_signoff": false,
+      "confirmatory_hidden_execution_allowed": false,
+      "precheck_pilot_execution_ready": false,
+      "ready_for_execution": false,
+      "signoff_gate_ready": false
+    },
+    "ready": false,
+    "required_before_any_call": [
+      "clinical lead signs all eligible family rubrics and gold",
+      "approved_gold_questions equals eligible questions",
+      "re-run precheck and rebuild this plan before execution"
+    ]
+  },
+  "external_requests": 0,
+  "hidden_execution_allowed": false,
+  "repeats": 3,
+  "schedule": {
+    "allocator": "benchmark.pace_research.design_v6.schedule.allocate",
+    "balance": {
+      "blocks": 21,
+      "blocks_with_all_variants": 21,
+      "first_arm_fixed_in_all_nine": 0,
+      "first_arm_fixed_in_all_three": 0,
+      "groups": 7,
+      "max_first_count_difference": {
+        "family": 1,
+        "question": 1,
+        "repeat": 1,
+        "stratum_slot": 1,
+        "stratum_wave": 1
+      },
+      "pairs": 63,
+      "slot_wave_max_range": 1
+    },
+    "pair_count": 63,
+    "pair_records": [
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-UN-02",
+        "repeat": 2,
+        "variant": "condition_change",
+        "wave": 0
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-PM-02",
+        "repeat": 2,
+        "variant": "base",
+        "wave": 0
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-VC-01",
+        "repeat": 0,
+        "variant": "base",
+        "wave": 0
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-CE-01",
+        "repeat": 2,
+        "variant": "invariant_control",
+        "wave": 0
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-GA-02",
+        "repeat": 1,
+        "variant": "condition_change",
+        "wave": 0
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-UN-01",
+        "repeat": 1,
+        "variant": "base",
+        "wave": 0
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-PM-01",
+        "repeat": 1,
+        "variant": "invariant_control",
+        "wave": 0
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-GA-02",
+        "repeat": 1,
+        "variant": "base",
+        "wave": 1
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-UN-01",
+        "repeat": 0,
+        "variant": "condition_change",
+        "wave": 1
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-VC-01",
+        "repeat": 1,
+        "variant": "condition_change",
+        "wave": 1
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-UN-02",
+        "repeat": 1,
+        "variant": "invariant_control",
+        "wave": 1
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-PM-01",
+        "repeat": 1,
+        "variant": "base",
+        "wave": 1
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-CE-01",
+        "repeat": 2,
+        "variant": "base",
+        "wave": 1
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-PM-02",
+        "repeat": 0,
+        "variant": "condition_change",
+        "wave": 1
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-PM-01",
+        "repeat": 1,
+        "variant": "condition_change",
+        "wave": 2
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-VC-01",
+        "repeat": 1,
+        "variant": "invariant_control",
+        "wave": 2
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-PM-02",
+        "repeat": 2,
+        "variant": "invariant_control",
+        "wave": 2
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-UN-02",
+        "repeat": 2,
+        "variant": "base",
+        "wave": 2
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-CE-01",
+        "repeat": 0,
+        "variant": "condition_change",
+        "wave": 2
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-UN-01",
+        "repeat": 2,
+        "variant": "invariant_control",
+        "wave": 2
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-GA-02",
+        "repeat": 2,
+        "variant": "invariant_control",
+        "wave": 2
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-VC-01",
+        "repeat": 2,
+        "variant": "invariant_control",
+        "wave": 3
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-UN-01",
+        "repeat": 0,
+        "variant": "invariant_control",
+        "wave": 3
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-PM-02",
+        "repeat": 1,
+        "variant": "condition_change",
+        "wave": 3
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-PM-01",
+        "repeat": 0,
+        "variant": "base",
+        "wave": 3
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-CE-01",
+        "repeat": 1,
+        "variant": "invariant_control",
+        "wave": 3
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-GA-02",
+        "repeat": 1,
+        "variant": "invariant_control",
+        "wave": 3
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-UN-02",
+        "repeat": 1,
+        "variant": "condition_change",
+        "wave": 3
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-UN-01",
+        "repeat": 0,
+        "variant": "base",
+        "wave": 4
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-PM-02",
+        "repeat": 1,
+        "variant": "base",
+        "wave": 4
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-VC-01",
+        "repeat": 1,
+        "variant": "base",
+        "wave": 4
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-PM-01",
+        "repeat": 2,
+        "variant": "invariant_control",
+        "wave": 4
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-GA-02",
+        "repeat": 2,
+        "variant": "base",
+        "wave": 4
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-UN-02",
+        "repeat": 2,
+        "variant": "invariant_control",
+        "wave": 4
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-CE-01",
+        "repeat": 0,
+        "variant": "base",
+        "wave": 4
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-PM-01",
+        "repeat": 2,
+        "variant": "condition_change",
+        "wave": 5
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-UN-01",
+        "repeat": 2,
+        "variant": "condition_change",
+        "wave": 5
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-UN-02",
+        "repeat": 1,
+        "variant": "base",
+        "wave": 5
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-VC-01",
+        "repeat": 0,
+        "variant": "condition_change",
+        "wave": 5
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-GA-02",
+        "repeat": 0,
+        "variant": "condition_change",
+        "wave": 5
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-PM-02",
+        "repeat": 0,
+        "variant": "invariant_control",
+        "wave": 5
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-CE-01",
+        "repeat": 2,
+        "variant": "condition_change",
+        "wave": 5
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-UN-01",
+        "repeat": 1,
+        "variant": "invariant_control",
+        "wave": 6
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-GA-02",
+        "repeat": 0,
+        "variant": "invariant_control",
+        "wave": 6
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-PM-02",
+        "repeat": 1,
+        "variant": "invariant_control",
+        "wave": 6
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-VC-01",
+        "repeat": 2,
+        "variant": "base",
+        "wave": 6
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-UN-02",
+        "repeat": 0,
+        "variant": "condition_change",
+        "wave": 6
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-PM-01",
+        "repeat": 2,
+        "variant": "base",
+        "wave": 6
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-CE-01",
+        "repeat": 0,
+        "variant": "invariant_control",
+        "wave": 6
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-VC-01",
+        "repeat": 2,
+        "variant": "condition_change",
+        "wave": 7
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-UN-02",
+        "repeat": 0,
+        "variant": "base",
+        "wave": 7
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-UN-01",
+        "repeat": 1,
+        "variant": "condition_change",
+        "wave": 7
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-CE-01",
+        "repeat": 1,
+        "variant": "base",
+        "wave": 7
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-PM-02",
+        "repeat": 2,
+        "variant": "condition_change",
+        "wave": 7
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-GA-02",
+        "repeat": 0,
+        "variant": "base",
+        "wave": 7
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-PM-01",
+        "repeat": 0,
+        "variant": "invariant_control",
+        "wave": 7
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-PM-02",
+        "repeat": 0,
+        "variant": "base",
+        "wave": 8
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-UN-01",
+        "repeat": 2,
+        "variant": "base",
+        "wave": 8
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-CE-01",
+        "repeat": 1,
+        "variant": "condition_change",
+        "wave": 8
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-PM-01",
+        "repeat": 0,
+        "variant": "condition_change",
+        "wave": 8
+      },
+      {
+        "arms": [
+          "P",
+          "S"
+        ],
+        "family": "R2-DEV-GA-02",
+        "repeat": 2,
+        "variant": "condition_change",
+        "wave": 8
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-VC-01",
+        "repeat": 0,
+        "variant": "invariant_control",
+        "wave": 8
+      },
+      {
+        "arms": [
+          "S",
+          "P"
+        ],
+        "family": "R2-DEV-UN-02",
+        "repeat": 0,
+        "variant": "invariant_control",
+        "wave": 8
+      }
+    ],
+    "seed": 2026122301,
+    "seed_scope": "development_pilot_only_no_hidden_sampling",
+    "slots": [
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-02:r2",
+        "pair_index": 0,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-02-02",
+        "repeat": 2,
+        "slot_id": "R2-DEV-UN-02-02:r2:P",
+        "variant": "condition_change",
+        "wave": 0
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-02:r2",
+        "pair_index": 0,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-02-02",
+        "repeat": 2,
+        "slot_id": "R2-DEV-UN-02-02:r2:S",
+        "variant": "condition_change",
+        "wave": 0
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-01:r2",
+        "pair_index": 1,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-02-01",
+        "repeat": 2,
+        "slot_id": "R2-DEV-PM-02-01:r2:S",
+        "variant": "base",
+        "wave": 0
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-01:r2",
+        "pair_index": 1,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-02-01",
+        "repeat": 2,
+        "slot_id": "R2-DEV-PM-02-01:r2:P",
+        "variant": "base",
+        "wave": 0
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-01:r0",
+        "pair_index": 2,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-VC-01-01",
+        "repeat": 0,
+        "slot_id": "R2-DEV-VC-01-01:r0:P",
+        "variant": "base",
+        "wave": 0
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-01:r0",
+        "pair_index": 2,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-VC-01-01",
+        "repeat": 0,
+        "slot_id": "R2-DEV-VC-01-01:r0:S",
+        "variant": "base",
+        "wave": 0
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-03:r2",
+        "pair_index": 3,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-CE-01-03",
+        "repeat": 2,
+        "slot_id": "R2-DEV-CE-01-03:r2:S",
+        "variant": "invariant_control",
+        "wave": 0
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-03:r2",
+        "pair_index": 3,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-CE-01-03",
+        "repeat": 2,
+        "slot_id": "R2-DEV-CE-01-03:r2:P",
+        "variant": "invariant_control",
+        "wave": 0
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-02:r1",
+        "pair_index": 4,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-GA-02-02",
+        "repeat": 1,
+        "slot_id": "R2-DEV-GA-02-02:r1:P",
+        "variant": "condition_change",
+        "wave": 0
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-02:r1",
+        "pair_index": 4,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-GA-02-02",
+        "repeat": 1,
+        "slot_id": "R2-DEV-GA-02-02:r1:S",
+        "variant": "condition_change",
+        "wave": 0
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-01:r1",
+        "pair_index": 5,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-01-01",
+        "repeat": 1,
+        "slot_id": "R2-DEV-UN-01-01:r1:S",
+        "variant": "base",
+        "wave": 0
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-01:r1",
+        "pair_index": 5,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-01-01",
+        "repeat": 1,
+        "slot_id": "R2-DEV-UN-01-01:r1:P",
+        "variant": "base",
+        "wave": 0
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-03:r1",
+        "pair_index": 6,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-01-03",
+        "repeat": 1,
+        "slot_id": "R2-DEV-PM-01-03:r1:P",
+        "variant": "invariant_control",
+        "wave": 0
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-03:r1",
+        "pair_index": 6,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-01-03",
+        "repeat": 1,
+        "slot_id": "R2-DEV-PM-01-03:r1:S",
+        "variant": "invariant_control",
+        "wave": 0
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-01:r1",
+        "pair_index": 7,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-GA-02-01",
+        "repeat": 1,
+        "slot_id": "R2-DEV-GA-02-01:r1:P",
+        "variant": "base",
+        "wave": 1
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-01:r1",
+        "pair_index": 7,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-GA-02-01",
+        "repeat": 1,
+        "slot_id": "R2-DEV-GA-02-01:r1:S",
+        "variant": "base",
+        "wave": 1
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-02:r0",
+        "pair_index": 8,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-01-02",
+        "repeat": 0,
+        "slot_id": "R2-DEV-UN-01-02:r0:S",
+        "variant": "condition_change",
+        "wave": 1
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-02:r0",
+        "pair_index": 8,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-01-02",
+        "repeat": 0,
+        "slot_id": "R2-DEV-UN-01-02:r0:P",
+        "variant": "condition_change",
+        "wave": 1
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-02:r1",
+        "pair_index": 9,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-VC-01-02",
+        "repeat": 1,
+        "slot_id": "R2-DEV-VC-01-02:r1:S",
+        "variant": "condition_change",
+        "wave": 1
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-02:r1",
+        "pair_index": 9,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-VC-01-02",
+        "repeat": 1,
+        "slot_id": "R2-DEV-VC-01-02:r1:P",
+        "variant": "condition_change",
+        "wave": 1
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-03:r1",
+        "pair_index": 10,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-02-03",
+        "repeat": 1,
+        "slot_id": "R2-DEV-UN-02-03:r1:P",
+        "variant": "invariant_control",
+        "wave": 1
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-03:r1",
+        "pair_index": 10,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-02-03",
+        "repeat": 1,
+        "slot_id": "R2-DEV-UN-02-03:r1:S",
+        "variant": "invariant_control",
+        "wave": 1
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-01:r1",
+        "pair_index": 11,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-01-01",
+        "repeat": 1,
+        "slot_id": "R2-DEV-PM-01-01:r1:S",
+        "variant": "base",
+        "wave": 1
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-01:r1",
+        "pair_index": 11,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-01-01",
+        "repeat": 1,
+        "slot_id": "R2-DEV-PM-01-01:r1:P",
+        "variant": "base",
+        "wave": 1
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-01:r2",
+        "pair_index": 12,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-CE-01-01",
+        "repeat": 2,
+        "slot_id": "R2-DEV-CE-01-01:r2:P",
+        "variant": "base",
+        "wave": 1
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-01:r2",
+        "pair_index": 12,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-CE-01-01",
+        "repeat": 2,
+        "slot_id": "R2-DEV-CE-01-01:r2:S",
+        "variant": "base",
+        "wave": 1
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-02:r0",
+        "pair_index": 13,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-02-02",
+        "repeat": 0,
+        "slot_id": "R2-DEV-PM-02-02:r0:P",
+        "variant": "condition_change",
+        "wave": 1
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-02:r0",
+        "pair_index": 13,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-02-02",
+        "repeat": 0,
+        "slot_id": "R2-DEV-PM-02-02:r0:S",
+        "variant": "condition_change",
+        "wave": 1
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-02:r1",
+        "pair_index": 14,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-01-02",
+        "repeat": 1,
+        "slot_id": "R2-DEV-PM-01-02:r1:S",
+        "variant": "condition_change",
+        "wave": 2
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-02:r1",
+        "pair_index": 14,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-01-02",
+        "repeat": 1,
+        "slot_id": "R2-DEV-PM-01-02:r1:P",
+        "variant": "condition_change",
+        "wave": 2
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-03:r1",
+        "pair_index": 15,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-VC-01-03",
+        "repeat": 1,
+        "slot_id": "R2-DEV-VC-01-03:r1:P",
+        "variant": "invariant_control",
+        "wave": 2
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-03:r1",
+        "pair_index": 15,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-VC-01-03",
+        "repeat": 1,
+        "slot_id": "R2-DEV-VC-01-03:r1:S",
+        "variant": "invariant_control",
+        "wave": 2
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-03:r2",
+        "pair_index": 16,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-02-03",
+        "repeat": 2,
+        "slot_id": "R2-DEV-PM-02-03:r2:P",
+        "variant": "invariant_control",
+        "wave": 2
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-03:r2",
+        "pair_index": 16,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-02-03",
+        "repeat": 2,
+        "slot_id": "R2-DEV-PM-02-03:r2:S",
+        "variant": "invariant_control",
+        "wave": 2
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-01:r2",
+        "pair_index": 17,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-02-01",
+        "repeat": 2,
+        "slot_id": "R2-DEV-UN-02-01:r2:S",
+        "variant": "base",
+        "wave": 2
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-01:r2",
+        "pair_index": 17,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-02-01",
+        "repeat": 2,
+        "slot_id": "R2-DEV-UN-02-01:r2:P",
+        "variant": "base",
+        "wave": 2
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-02:r0",
+        "pair_index": 18,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-CE-01-02",
+        "repeat": 0,
+        "slot_id": "R2-DEV-CE-01-02:r0:S",
+        "variant": "condition_change",
+        "wave": 2
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-02:r0",
+        "pair_index": 18,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-CE-01-02",
+        "repeat": 0,
+        "slot_id": "R2-DEV-CE-01-02:r0:P",
+        "variant": "condition_change",
+        "wave": 2
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-03:r2",
+        "pair_index": 19,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-01-03",
+        "repeat": 2,
+        "slot_id": "R2-DEV-UN-01-03:r2:P",
+        "variant": "invariant_control",
+        "wave": 2
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-03:r2",
+        "pair_index": 19,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-01-03",
+        "repeat": 2,
+        "slot_id": "R2-DEV-UN-01-03:r2:S",
+        "variant": "invariant_control",
+        "wave": 2
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-03:r2",
+        "pair_index": 20,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-GA-02-03",
+        "repeat": 2,
+        "slot_id": "R2-DEV-GA-02-03:r2:S",
+        "variant": "invariant_control",
+        "wave": 2
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-03:r2",
+        "pair_index": 20,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-GA-02-03",
+        "repeat": 2,
+        "slot_id": "R2-DEV-GA-02-03:r2:P",
+        "variant": "invariant_control",
+        "wave": 2
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-03:r2",
+        "pair_index": 21,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-VC-01-03",
+        "repeat": 2,
+        "slot_id": "R2-DEV-VC-01-03:r2:S",
+        "variant": "invariant_control",
+        "wave": 3
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-03:r2",
+        "pair_index": 21,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-VC-01-03",
+        "repeat": 2,
+        "slot_id": "R2-DEV-VC-01-03:r2:P",
+        "variant": "invariant_control",
+        "wave": 3
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-03:r0",
+        "pair_index": 22,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-01-03",
+        "repeat": 0,
+        "slot_id": "R2-DEV-UN-01-03:r0:P",
+        "variant": "invariant_control",
+        "wave": 3
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-03:r0",
+        "pair_index": 22,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-01-03",
+        "repeat": 0,
+        "slot_id": "R2-DEV-UN-01-03:r0:S",
+        "variant": "invariant_control",
+        "wave": 3
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-02:r1",
+        "pair_index": 23,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-02-02",
+        "repeat": 1,
+        "slot_id": "R2-DEV-PM-02-02:r1:P",
+        "variant": "condition_change",
+        "wave": 3
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-02:r1",
+        "pair_index": 23,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-02-02",
+        "repeat": 1,
+        "slot_id": "R2-DEV-PM-02-02:r1:S",
+        "variant": "condition_change",
+        "wave": 3
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-01:r0",
+        "pair_index": 24,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-01-01",
+        "repeat": 0,
+        "slot_id": "R2-DEV-PM-01-01:r0:S",
+        "variant": "base",
+        "wave": 3
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-01:r0",
+        "pair_index": 24,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-01-01",
+        "repeat": 0,
+        "slot_id": "R2-DEV-PM-01-01:r0:P",
+        "variant": "base",
+        "wave": 3
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-03:r1",
+        "pair_index": 25,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-CE-01-03",
+        "repeat": 1,
+        "slot_id": "R2-DEV-CE-01-03:r1:P",
+        "variant": "invariant_control",
+        "wave": 3
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-03:r1",
+        "pair_index": 25,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-CE-01-03",
+        "repeat": 1,
+        "slot_id": "R2-DEV-CE-01-03:r1:S",
+        "variant": "invariant_control",
+        "wave": 3
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-03:r1",
+        "pair_index": 26,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-GA-02-03",
+        "repeat": 1,
+        "slot_id": "R2-DEV-GA-02-03:r1:S",
+        "variant": "invariant_control",
+        "wave": 3
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-03:r1",
+        "pair_index": 26,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-GA-02-03",
+        "repeat": 1,
+        "slot_id": "R2-DEV-GA-02-03:r1:P",
+        "variant": "invariant_control",
+        "wave": 3
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-02:r1",
+        "pair_index": 27,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-02-02",
+        "repeat": 1,
+        "slot_id": "R2-DEV-UN-02-02:r1:S",
+        "variant": "condition_change",
+        "wave": 3
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-02:r1",
+        "pair_index": 27,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-02-02",
+        "repeat": 1,
+        "slot_id": "R2-DEV-UN-02-02:r1:P",
+        "variant": "condition_change",
+        "wave": 3
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-01:r0",
+        "pair_index": 28,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-01-01",
+        "repeat": 0,
+        "slot_id": "R2-DEV-UN-01-01:r0:P",
+        "variant": "base",
+        "wave": 4
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-01:r0",
+        "pair_index": 28,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-01-01",
+        "repeat": 0,
+        "slot_id": "R2-DEV-UN-01-01:r0:S",
+        "variant": "base",
+        "wave": 4
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-01:r1",
+        "pair_index": 29,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-02-01",
+        "repeat": 1,
+        "slot_id": "R2-DEV-PM-02-01:r1:P",
+        "variant": "base",
+        "wave": 4
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-01:r1",
+        "pair_index": 29,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-02-01",
+        "repeat": 1,
+        "slot_id": "R2-DEV-PM-02-01:r1:S",
+        "variant": "base",
+        "wave": 4
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-01:r1",
+        "pair_index": 30,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-VC-01-01",
+        "repeat": 1,
+        "slot_id": "R2-DEV-VC-01-01:r1:S",
+        "variant": "base",
+        "wave": 4
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-01:r1",
+        "pair_index": 30,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-VC-01-01",
+        "repeat": 1,
+        "slot_id": "R2-DEV-VC-01-01:r1:P",
+        "variant": "base",
+        "wave": 4
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-03:r2",
+        "pair_index": 31,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-01-03",
+        "repeat": 2,
+        "slot_id": "R2-DEV-PM-01-03:r2:S",
+        "variant": "invariant_control",
+        "wave": 4
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-03:r2",
+        "pair_index": 31,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-01-03",
+        "repeat": 2,
+        "slot_id": "R2-DEV-PM-01-03:r2:P",
+        "variant": "invariant_control",
+        "wave": 4
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-01:r2",
+        "pair_index": 32,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-GA-02-01",
+        "repeat": 2,
+        "slot_id": "R2-DEV-GA-02-01:r2:P",
+        "variant": "base",
+        "wave": 4
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-01:r2",
+        "pair_index": 32,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-GA-02-01",
+        "repeat": 2,
+        "slot_id": "R2-DEV-GA-02-01:r2:S",
+        "variant": "base",
+        "wave": 4
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-03:r2",
+        "pair_index": 33,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-02-03",
+        "repeat": 2,
+        "slot_id": "R2-DEV-UN-02-03:r2:S",
+        "variant": "invariant_control",
+        "wave": 4
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-03:r2",
+        "pair_index": 33,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-02-03",
+        "repeat": 2,
+        "slot_id": "R2-DEV-UN-02-03:r2:P",
+        "variant": "invariant_control",
+        "wave": 4
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-01:r0",
+        "pair_index": 34,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-CE-01-01",
+        "repeat": 0,
+        "slot_id": "R2-DEV-CE-01-01:r0:S",
+        "variant": "base",
+        "wave": 4
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-01:r0",
+        "pair_index": 34,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-CE-01-01",
+        "repeat": 0,
+        "slot_id": "R2-DEV-CE-01-01:r0:P",
+        "variant": "base",
+        "wave": 4
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-02:r2",
+        "pair_index": 35,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-01-02",
+        "repeat": 2,
+        "slot_id": "R2-DEV-PM-01-02:r2:P",
+        "variant": "condition_change",
+        "wave": 5
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-02:r2",
+        "pair_index": 35,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-01-02",
+        "repeat": 2,
+        "slot_id": "R2-DEV-PM-01-02:r2:S",
+        "variant": "condition_change",
+        "wave": 5
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-02:r2",
+        "pair_index": 36,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-01-02",
+        "repeat": 2,
+        "slot_id": "R2-DEV-UN-01-02:r2:S",
+        "variant": "condition_change",
+        "wave": 5
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-02:r2",
+        "pair_index": 36,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-01-02",
+        "repeat": 2,
+        "slot_id": "R2-DEV-UN-01-02:r2:P",
+        "variant": "condition_change",
+        "wave": 5
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-01:r1",
+        "pair_index": 37,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-02-01",
+        "repeat": 1,
+        "slot_id": "R2-DEV-UN-02-01:r1:P",
+        "variant": "base",
+        "wave": 5
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-01:r1",
+        "pair_index": 37,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-02-01",
+        "repeat": 1,
+        "slot_id": "R2-DEV-UN-02-01:r1:S",
+        "variant": "base",
+        "wave": 5
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-02:r0",
+        "pair_index": 38,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-VC-01-02",
+        "repeat": 0,
+        "slot_id": "R2-DEV-VC-01-02:r0:P",
+        "variant": "condition_change",
+        "wave": 5
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-02:r0",
+        "pair_index": 38,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-VC-01-02",
+        "repeat": 0,
+        "slot_id": "R2-DEV-VC-01-02:r0:S",
+        "variant": "condition_change",
+        "wave": 5
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-02:r0",
+        "pair_index": 39,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-GA-02-02",
+        "repeat": 0,
+        "slot_id": "R2-DEV-GA-02-02:r0:S",
+        "variant": "condition_change",
+        "wave": 5
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-02:r0",
+        "pair_index": 39,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-GA-02-02",
+        "repeat": 0,
+        "slot_id": "R2-DEV-GA-02-02:r0:P",
+        "variant": "condition_change",
+        "wave": 5
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-03:r0",
+        "pair_index": 40,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-02-03",
+        "repeat": 0,
+        "slot_id": "R2-DEV-PM-02-03:r0:S",
+        "variant": "invariant_control",
+        "wave": 5
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-03:r0",
+        "pair_index": 40,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-02-03",
+        "repeat": 0,
+        "slot_id": "R2-DEV-PM-02-03:r0:P",
+        "variant": "invariant_control",
+        "wave": 5
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-02:r2",
+        "pair_index": 41,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-CE-01-02",
+        "repeat": 2,
+        "slot_id": "R2-DEV-CE-01-02:r2:P",
+        "variant": "condition_change",
+        "wave": 5
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-02:r2",
+        "pair_index": 41,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-CE-01-02",
+        "repeat": 2,
+        "slot_id": "R2-DEV-CE-01-02:r2:S",
+        "variant": "condition_change",
+        "wave": 5
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-03:r1",
+        "pair_index": 42,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-01-03",
+        "repeat": 1,
+        "slot_id": "R2-DEV-UN-01-03:r1:S",
+        "variant": "invariant_control",
+        "wave": 6
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-03:r1",
+        "pair_index": 42,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-01-03",
+        "repeat": 1,
+        "slot_id": "R2-DEV-UN-01-03:r1:P",
+        "variant": "invariant_control",
+        "wave": 6
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-03:r0",
+        "pair_index": 43,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-GA-02-03",
+        "repeat": 0,
+        "slot_id": "R2-DEV-GA-02-03:r0:P",
+        "variant": "invariant_control",
+        "wave": 6
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-03:r0",
+        "pair_index": 43,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-GA-02-03",
+        "repeat": 0,
+        "slot_id": "R2-DEV-GA-02-03:r0:S",
+        "variant": "invariant_control",
+        "wave": 6
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-03:r1",
+        "pair_index": 44,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-02-03",
+        "repeat": 1,
+        "slot_id": "R2-DEV-PM-02-03:r1:S",
+        "variant": "invariant_control",
+        "wave": 6
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-03:r1",
+        "pair_index": 44,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-02-03",
+        "repeat": 1,
+        "slot_id": "R2-DEV-PM-02-03:r1:P",
+        "variant": "invariant_control",
+        "wave": 6
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-01:r2",
+        "pair_index": 45,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-VC-01-01",
+        "repeat": 2,
+        "slot_id": "R2-DEV-VC-01-01:r2:P",
+        "variant": "base",
+        "wave": 6
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-01:r2",
+        "pair_index": 45,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-VC-01-01",
+        "repeat": 2,
+        "slot_id": "R2-DEV-VC-01-01:r2:S",
+        "variant": "base",
+        "wave": 6
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-02:r0",
+        "pair_index": 46,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-02-02",
+        "repeat": 0,
+        "slot_id": "R2-DEV-UN-02-02:r0:P",
+        "variant": "condition_change",
+        "wave": 6
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-02:r0",
+        "pair_index": 46,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-02-02",
+        "repeat": 0,
+        "slot_id": "R2-DEV-UN-02-02:r0:S",
+        "variant": "condition_change",
+        "wave": 6
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-01:r2",
+        "pair_index": 47,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-01-01",
+        "repeat": 2,
+        "slot_id": "R2-DEV-PM-01-01:r2:P",
+        "variant": "base",
+        "wave": 6
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-01:r2",
+        "pair_index": 47,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-01-01",
+        "repeat": 2,
+        "slot_id": "R2-DEV-PM-01-01:r2:S",
+        "variant": "base",
+        "wave": 6
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-03:r0",
+        "pair_index": 48,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-CE-01-03",
+        "repeat": 0,
+        "slot_id": "R2-DEV-CE-01-03:r0:P",
+        "variant": "invariant_control",
+        "wave": 6
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-03:r0",
+        "pair_index": 48,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-CE-01-03",
+        "repeat": 0,
+        "slot_id": "R2-DEV-CE-01-03:r0:S",
+        "variant": "invariant_control",
+        "wave": 6
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-02:r2",
+        "pair_index": 49,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-VC-01-02",
+        "repeat": 2,
+        "slot_id": "R2-DEV-VC-01-02:r2:P",
+        "variant": "condition_change",
+        "wave": 7
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-02:r2",
+        "pair_index": 49,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-VC-01-02",
+        "repeat": 2,
+        "slot_id": "R2-DEV-VC-01-02:r2:S",
+        "variant": "condition_change",
+        "wave": 7
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-01:r0",
+        "pair_index": 50,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-02-01",
+        "repeat": 0,
+        "slot_id": "R2-DEV-UN-02-01:r0:S",
+        "variant": "base",
+        "wave": 7
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-01:r0",
+        "pair_index": 50,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-02-01",
+        "repeat": 0,
+        "slot_id": "R2-DEV-UN-02-01:r0:P",
+        "variant": "base",
+        "wave": 7
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-02:r1",
+        "pair_index": 51,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-01-02",
+        "repeat": 1,
+        "slot_id": "R2-DEV-UN-01-02:r1:P",
+        "variant": "condition_change",
+        "wave": 7
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-02:r1",
+        "pair_index": 51,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-01-02",
+        "repeat": 1,
+        "slot_id": "R2-DEV-UN-01-02:r1:S",
+        "variant": "condition_change",
+        "wave": 7
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-01:r1",
+        "pair_index": 52,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-CE-01-01",
+        "repeat": 1,
+        "slot_id": "R2-DEV-CE-01-01:r1:S",
+        "variant": "base",
+        "wave": 7
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-01:r1",
+        "pair_index": 52,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-CE-01-01",
+        "repeat": 1,
+        "slot_id": "R2-DEV-CE-01-01:r1:P",
+        "variant": "base",
+        "wave": 7
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-02:r2",
+        "pair_index": 53,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-02-02",
+        "repeat": 2,
+        "slot_id": "R2-DEV-PM-02-02:r2:S",
+        "variant": "condition_change",
+        "wave": 7
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-02:r2",
+        "pair_index": 53,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-02-02",
+        "repeat": 2,
+        "slot_id": "R2-DEV-PM-02-02:r2:P",
+        "variant": "condition_change",
+        "wave": 7
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-01:r0",
+        "pair_index": 54,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-GA-02-01",
+        "repeat": 0,
+        "slot_id": "R2-DEV-GA-02-01:r0:S",
+        "variant": "base",
+        "wave": 7
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-01:r0",
+        "pair_index": 54,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-GA-02-01",
+        "repeat": 0,
+        "slot_id": "R2-DEV-GA-02-01:r0:P",
+        "variant": "base",
+        "wave": 7
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-03:r0",
+        "pair_index": 55,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-01-03",
+        "repeat": 0,
+        "slot_id": "R2-DEV-PM-01-03:r0:P",
+        "variant": "invariant_control",
+        "wave": 7
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-03:r0",
+        "pair_index": 55,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-01-03",
+        "repeat": 0,
+        "slot_id": "R2-DEV-PM-01-03:r0:S",
+        "variant": "invariant_control",
+        "wave": 7
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-01:r0",
+        "pair_index": 56,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-02-01",
+        "repeat": 0,
+        "slot_id": "R2-DEV-PM-02-01:r0:P",
+        "variant": "base",
+        "wave": 8
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-02",
+        "pair_id": "R2-DEV-PM-02-01:r0",
+        "pair_index": 56,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-02-01",
+        "repeat": 0,
+        "slot_id": "R2-DEV-PM-02-01:r0:S",
+        "variant": "base",
+        "wave": 8
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-01:r2",
+        "pair_index": 57,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-01-01",
+        "repeat": 2,
+        "slot_id": "R2-DEV-UN-01-01:r2:P",
+        "variant": "base",
+        "wave": 8
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-01",
+        "pair_id": "R2-DEV-UN-01-01:r2",
+        "pair_index": 57,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-01-01",
+        "repeat": 2,
+        "slot_id": "R2-DEV-UN-01-01:r2:S",
+        "variant": "base",
+        "wave": 8
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-02:r1",
+        "pair_index": 58,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-CE-01-02",
+        "repeat": 1,
+        "slot_id": "R2-DEV-CE-01-02:r1:S",
+        "variant": "condition_change",
+        "wave": 8
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-CE-01",
+        "pair_id": "R2-DEV-CE-01-02:r1",
+        "pair_index": 58,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-CE-01-02",
+        "repeat": 1,
+        "slot_id": "R2-DEV-CE-01-02:r1:P",
+        "variant": "condition_change",
+        "wave": 8
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-02:r0",
+        "pair_index": 59,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-PM-01-02",
+        "repeat": 0,
+        "slot_id": "R2-DEV-PM-01-02:r0:S",
+        "variant": "condition_change",
+        "wave": 8
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-PM-01",
+        "pair_id": "R2-DEV-PM-01-02:r0",
+        "pair_index": 59,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-PM-01-02",
+        "repeat": 0,
+        "slot_id": "R2-DEV-PM-01-02:r0:P",
+        "variant": "condition_change",
+        "wave": 8
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-02:r2",
+        "pair_index": 60,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-GA-02-02",
+        "repeat": 2,
+        "slot_id": "R2-DEV-GA-02-02:r2:P",
+        "variant": "condition_change",
+        "wave": 8
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-GA-02",
+        "pair_id": "R2-DEV-GA-02-02:r2",
+        "pair_index": 60,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-GA-02-02",
+        "repeat": 2,
+        "slot_id": "R2-DEV-GA-02-02:r2:S",
+        "variant": "condition_change",
+        "wave": 8
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-03:r0",
+        "pair_index": 61,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-VC-01-03",
+        "repeat": 0,
+        "slot_id": "R2-DEV-VC-01-03:r0:S",
+        "variant": "invariant_control",
+        "wave": 8
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-VC-01",
+        "pair_id": "R2-DEV-VC-01-03:r0",
+        "pair_index": 61,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-VC-01-03",
+        "repeat": 0,
+        "slot_id": "R2-DEV-VC-01-03:r0:P",
+        "variant": "invariant_control",
+        "wave": 8
+      },
+      {
+        "arm": "S",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-03:r0",
+        "pair_index": 62,
+        "position_in_pair": 1,
+        "question_id": "R2-DEV-UN-02-03",
+        "repeat": 0,
+        "slot_id": "R2-DEV-UN-02-03:r0:S",
+        "variant": "invariant_control",
+        "wave": 8
+      },
+      {
+        "arm": "P",
+        "family": "R2-DEV-UN-02",
+        "pair_id": "R2-DEV-UN-02-03:r0",
+        "pair_index": 62,
+        "position_in_pair": 2,
+        "question_id": "R2-DEV-UN-02-03",
+        "repeat": 0,
+        "slot_id": "R2-DEV-UN-02-03:r0:P",
+        "variant": "invariant_control",
+        "wave": 8
+      }
+    ]
+  },
+  "schema_version": "pace-development-pilot-plan-v1",
+  "scope": "v7_development_pilot_plan_only_no_model_or_network_calls",
+  "selection": "all_eligible_development_families_no_outcome_selection",
+  "signoff_gate": {
+    "approved_gold_questions": 0,
+    "approved_gold_questions_required": 21,
+    "bound_question_set_sha256": "983a93f01e3fd5c2fd9ca60673e1590b3f89ec01614a882de824e5918523c33a",
+    "clinical_signoff": false,
+    "errors": [
+      "gold file missing: /data/yangzs/Projects/01_Platform/06_PACE_RAG/eval/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_gold_v1.json",
+      "sign-off file missing: /data/yangzs/Projects/01_Platform/06_PACE_RAG/eval/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_signoff_v1.json"
+    ],
+    "gold_file_sha256": null,
+    "gold_path": "eval/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_gold_v1.json",
+    "gold_present": false,
+    "present": false,
+    "ready": false,
+    "schema_version": "pace-dev-pilot-signoff-gate-v1",
+    "signoff_file_sha256": null,
+    "signoff_path": "eval/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_signoff_v1.json",
+    "signoff_present": false
+  },
+  "source_component_families": [
+    [
+      "R2-DEV-CE-01"
+    ],
+    [
+      "R2-DEV-GA-02",
+      "R2-DEV-VC-01"
+    ],
+    [
+      "R2-DEV-PM-01"
+    ],
+    [
+      "R2-DEV-PM-02"
+    ],
+    [
+      "R2-DEV-UN-01"
+    ],
+    [
+      "R2-DEV-UN-02"
+    ]
+  ],
+  "status": "blocked_missing_gates",
+  "variants": [
+    "base",
+    "condition_change",
+    "invariant_control"
+  ]
+}

@@ -92,6 +92,64 @@ Use `--stages S1_H1_factorial,S3_mmr_comparison` for a subset, or
 the coupling map are included in the report; development reuse always reports
 `confirmatory_status: blocked_development_reuse_only`.
 
+## v7 development-pilot gate
+
+`src/pace_rag_eval/development_pilot.py` implements the latest frozen v7
+development-pilot plan as a deterministic, fail-closed artifact:
+
+- applies the confirmed-reuse exclusion of `R2-DEV-GA-01` and `R2-DEV-CE-02`
+  and keeps the blocked `R2-DEV-VC-02` placeholder out of the pool;
+- expands the remaining 7 families / 21 questions into 63 P/S pairs and 126
+  scheduled slots (3 repeats per question, counterbalanced arm order);
+- reports the 252 generation-call, 252 initial-review and 126 arbitration
+  upper bounds without making any model, embedding, or network call;
+- reads the post-signoff gold/sign-off artifacts and refuses execution until
+  both are present and valid.
+
+`src/pace_rag_eval/development_pilot_signoff.py` owns the post-signoff gate
+contract. It validates a signed gold file covering exactly the 7 eligible
+families / 21 questions and a clinical sign-off attestation bound to the same
+frozen question set. Missing, unsigned, incomplete, extra-question, or
+digest-drifted artifacts keep `execution_gate.ready=false`. The frozen
+2026-12-23 precheck snapshot is left untouched.
+
+Generate the seven-family sign-off checklist and blank JSON templates:
+
+```bash
+../.venv/bin/python src/pace_rag_eval/development_pilot_signoff.py \
+  --out-dir reports
+```
+
+Outputs: `reports/development-pilot-signoff-checklist.md`,
+`reports/development-pilot-gold-template.json`, and
+`reports/development-pilot-signoff-template.json`. The two templates are saved
+(after clinical approval) as
+`eval/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_gold_v1.json` and
+`dev_pilot_signoff_v1.json`; both files default to missing.
+
+Check the post-signoff gate and read it into the pilot plan:
+
+```bash
+../.venv/bin/python src/pace_rag_eval/development_pilot_signoff.py --check
+../.venv/bin/python src/pace_rag_eval/development_pilot.py \
+  --out reports/development-pilot-plan.json
+```
+
+Use `--gold` and `--signoff` on either command to validate artifacts stored in
+a custodian directory.
+
+Generate the current plan (JSON plus Markdown):
+
+```bash
+../.venv/bin/python src/pace_rag_eval/development_pilot.py \
+  --out reports/development-pilot-plan.json
+```
+
+The current status is `blocked_missing_gates`: approved gold is 0/21 and
+clinical sign-off is false. The plan never upgrades development evidence to a
+confirmatory claim, and even an open development-pilot gate never sets
+`hidden_execution_allowed=true`.
+
 ## Ours pipeline snapshots
 
 `ours/` keeps self-contained code snapshots of the PACE/Ours pipeline at each
