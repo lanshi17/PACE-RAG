@@ -18,6 +18,17 @@ from prenatal_rag.conditions.filter import (
     classify_text,
     filter_chunks,
 )
+from prenatal_rag.conditions.phenopacket import (
+    PHENOPACKET_SPEC_URL,
+    PHENOPACKET_STANDARD,
+    PhenopacketConditionMapping,
+    PhenopacketContext,
+    PhenopacketTerm,
+    PhenopacketValidationError,
+    load_phenopacket,
+    parse_phenopacket,
+    resolve_query_conditions,
+)
 from prenatal_rag.conditions.query import describe, parse_query_conditions
 from prenatal_rag.conditions.schema import (
     POPULATION_OPPOSITES,
@@ -32,6 +43,12 @@ __all__ = [
     "ConditionExtractor",
     "ConditionType",
     "GaWindow",
+    "PHENOPACKET_SPEC_URL",
+    "PHENOPACKET_STANDARD",
+    "PhenopacketConditionMapping",
+    "PhenopacketContext",
+    "PhenopacketTerm",
+    "PhenopacketValidationError",
     "QueryConditions",
     "classify",
     "classify_text",
@@ -39,5 +56,8 @@ __all__ = [
     "extract_conditions",
     "filter_chunks",
     "index_conditions",
+    "load_phenopacket",
+    "parse_phenopacket",
     "parse_query_conditions",
+    "resolve_query_conditions",
 ]

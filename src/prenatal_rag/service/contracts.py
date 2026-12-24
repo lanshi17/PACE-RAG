@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from prenatal_rag.conditions.filter import QueryConditions
+from prenatal_rag.conditions.phenopacket import PhenopacketContext
 from prenatal_rag.evidence.joint_selection import (
     OPTIMIZATION_BASELINE,
     SUPPORTED_OPTIMIZATION_PROFILES,
@@ -117,6 +118,9 @@ class SearchRequest:
     # selector objective; ``facet_balanced_v1`` protects query-term/facet
     # coverage and penalizes redundancy without changing retrieval channels.
     optimization_profile: str = OPTIMIZATION_BASELINE
+    # Optional GA4GH Phenopacket v2 patient context parsed from standard
+    # top-level request fields and projected onto applicability conditions.
+    patient: PhenopacketContext | None = None
 
     def __post_init__(self) -> None:
         if not str(self.question).strip():
@@ -144,6 +148,10 @@ class SearchRequest:
             )
         if any(not str(query).strip() for query in self.queries):
             raise ValueError("queries must not contain empty strings")
+        if self.patient is not None and not isinstance(
+            self.patient, PhenopacketContext
+        ):
+            raise TypeError("patient must be PhenopacketContext or None")
 
     def all_queries(self) -> tuple[str, ...]:
         """Return the whole question first, then distinct planned facets."""
@@ -157,7 +165,7 @@ class SearchRequest:
         return tuple(out)
 
     def as_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "question": self.question,
             "queries": list(self.queries),
             "conditions": {
@@ -181,6 +189,10 @@ class SearchRequest:
             "fragment_max_tokens": self.fragment_max_tokens,
             "optimization_profile": self.optimization_profile,
         }
+        if self.patient is not None:
+            # Phenopacket v2 standard fields stay top-level; no wrapper field.
+            payload.update(self.patient.wire_fields)
+        return payload
 
 
 @dataclass(frozen=True)
@@ -220,6 +232,9 @@ class SearchResponse:
     fingerprint: str
     schema_version: str = SCHEMA_VERSION
     evidence_block: str = ""
+    patient_context: Mapping[str, Any] | None = field(
+        default=None, repr=False, compare=False
+    )
 
     def as_dict(self) -> dict[str, Any]:
         return {

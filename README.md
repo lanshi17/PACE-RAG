@@ -61,6 +61,16 @@ if isinstance(decision, CheckedAnswer):
     answer = decision.answer
 ```
 
+患者上下文可选遵循 [GA4GH Phenopacket Schema v2](https://github.com/ga4gh/phenopacket-schema)：
+`POST /v1/search` 请求体直接平铺 Phenopacket 标准顶层字段（`id`、`subject`、`diseases`、
+`phenotypicFeatures`、`metaData` 等，不新增 `phenopacket` 子字段）；进程内
+`SearchRequest(..., patient=parse_phenopacket(...))` 同样经官方 `phenopackets` protobuf 严格校验。
+校验后把 `subject.timeAtLastEncounter.gestationalAge` 映射为孕周单点，
+并从 `diseases[].term.label` / `phenotypicFeatures[].type.label` 复用确定性词表映射人群与强约束技术 token。
+条件优先级为显式 `conditions` > Phenopacket 映射 > 未约束；未知/非法输入 fail-closed。
+派生条件直接融入既有查询条件，患者上下文仅用于提示词中的适用性说明，不新增响应子字段；
+患者上下文不是证据，不得作为 `[E#]` 引用或据此新增证据之外的医学结论。
+
 公开考试评测通过 [NativeQA](eval/benchmark/medical/systems/ours.py) 使用独立决策类型。
 `CitedChoice` 记录可定位引用，`ExamChoice` 仅用于选择题计分，二者均无临床发布权限。
 见 [覆盖率、准确率与引用权衡](docs/2026-12-17/native-qa.md)。

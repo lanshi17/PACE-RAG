@@ -15,6 +15,9 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 from prenatal_rag.conditions.filter import QueryConditions
+from prenatal_rag.conditions.phenopacket import (
+    parse_phenopacket,
+)
 from prenatal_rag.conditions.schema import GaWindow
 from prenatal_rag.evidence.joint_selection import (
     OPTIMIZATION_BASELINE,
@@ -41,6 +44,51 @@ from prenatal_rag.service.verify import verify
 __all__ = ["PaceKbHttpService", "serve"]
 
 
+PHENOPACKET_TOP_LEVEL_FIELDS = (
+    "id",
+    "subject",
+    "phenotypicFeatures",
+    "measurements",
+    "biosamples",
+    "interpretations",
+    "diseases",
+    "medicalActions",
+    "files",
+    "metaData",
+)
+
+# Official protobuf JSON parsers accept both lowerCamelCase and the original
+# proto field names; keep all aliases mapped to canonical v2 top-level keys.
+PHENOPACKET_TOP_LEVEL_ALIASES = {
+    "phenotypic_features": "phenotypicFeatures",
+    "medical_actions": "medicalActions",
+    "meta_data": "metaData",
+}
+_PHENOPACKET_FIELD_BY_KEY = {
+    **{name: name for name in PHENOPACKET_TOP_LEVEL_FIELDS},
+    **PHENOPACKET_TOP_LEVEL_ALIASES,
+}
+
+SEARCH_REQUEST_FIELDS = frozenset(
+    {
+        "question",
+        "queries",
+        "conditions",
+        "k",
+        "token_budget",
+        "candidate_limit",
+        "channels",
+        "as_of_year",
+        "required_roles",
+        "comparison_intent",
+        "comparison",
+        "fragment_threshold_tokens",
+        "fragment_max_tokens",
+        "optimization_profile",
+    }
+)
+
+
 def _ga_window(value: Any) -> GaWindow | None:
     if value in (None, ""):
         return None
@@ -64,6 +112,37 @@ def _search_request(payload: Mapping[str, Any]) -> SearchRequest:
     conditions_payload = payload.get("conditions") or {}
     if not isinstance(conditions_payload, Mapping):
         raise ValueError("conditions must be an object")
+    if "phenopacket" in payload:
+        raise ValueError(
+            "GA4GH Phenopacket v2 fields must be provided at top level, "
+            "not nested under phenopacket"
+        )
+    unknown = sorted(
+        str(key)
+        for key in payload
+        if key not in SEARCH_REQUEST_FIELDS
+        and key not in _PHENOPACKET_FIELD_BY_KEY
+    )
+    if unknown:
+        raise ValueError(f"unknown request fields: {unknown}")
+    phenopacket_fields: dict[str, Any] = {}
+    seen_keys: dict[str, str] = {}
+    for key, value in payload.items():
+        canonical = _PHENOPACKET_FIELD_BY_KEY.get(key)
+        if canonical is None:
+            continue
+        if canonical in seen_keys:
+            raise ValueError(
+                "duplicate GA4GH Phenopacket v2 top-level field: "
+                f"{seen_keys[canonical]!r} and {key!r}"
+            )
+        seen_keys[canonical] = key
+        phenopacket_fields[canonical] = value
+    patient = (
+        parse_phenopacket(phenopacket_fields)
+        if phenopacket_fields
+        else None
+    )
     conditions = QueryConditions(
         gestational_age=_ga_window(conditions_payload.get("gestational_age")),
         population=frozenset(str(value) for value in conditions_payload.get("population") or ()),
@@ -92,6 +171,7 @@ def _search_request(payload: Mapping[str, Any]) -> SearchRequest:
         optimization_profile=str(
             payload.get("optimization_profile") or OPTIMIZATION_BASELINE
         ),
+        patient=patient,
     )
 
 

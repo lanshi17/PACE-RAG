@@ -15,6 +15,7 @@ import json
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any
 
+from prenatal_rag.conditions.phenopacket import resolve_query_conditions
 from prenatal_rag.evidence.coverage_balance import (
     annotate_coverage_metadata,
     apply_optimization_profile,
@@ -181,6 +182,10 @@ def search(
     assert embed_query is not None
 
     queries = request.all_queries()
+    conditions = resolve_query_conditions(
+        request.conditions,
+        request.patient.conditions if request.patient is not None else None,
+    )
     valid_anchor_ids = {chunk.anchor_id for chunk in chunks}
     retrieval_trace: list[dict[str, Any]] = []
     per_query_rankings: list[list[int]] = []
@@ -208,7 +213,7 @@ def search(
         graph_rank: list[int] | None = None
         if "graph" in request.channels:
             if graph is not None and bridge is not None:
-                seeds = condition_seed_anchors(store, request.conditions)
+                seeds = condition_seed_anchors(store, conditions)
                 graph_rank = GraphChannel(graph=graph, bridge=bridge).rank(
                     seeds, k=request.candidate_limit
                 )
@@ -324,7 +329,7 @@ def search(
     candidates = build_joint_candidates(
         chunks=chunks,
         ranking=candidate_ids,
-        conditions=request.conditions,
+        conditions=conditions,
         conditions_by_anchor=conditions_by_anchor,
         metadata=metadata,
         source_roles=source_roles,
@@ -472,4 +477,9 @@ def search(
         trace=trace,
         fingerprint=_sha256_payload(payload),
         evidence_block=package.evidence_block,
+        patient_context=(
+            request.patient.as_dict()
+            if request.patient is not None
+            else None
+        ),
     )

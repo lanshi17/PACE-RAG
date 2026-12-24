@@ -18,6 +18,60 @@ DEFAULT_SYSTEM_PROMPT = (
 )
 
 
+def _patient_block(patient_context: Mapping[str, object]) -> str:
+    """Render non-evidence patient context for applicability constraints only."""
+    lines = [
+        "【患者上下文】（GA4GH Phenopacket v2；仅用于适用性约束，不是证据，"
+        "不得引用为 [E#]，也不得据此新增证据片段之外的医学结论）"
+    ]
+    schema_version = str(patient_context.get("schema_version") or "")
+    phenopacket_id = str(patient_context.get("phenopacket_id") or "")
+    if schema_version or phenopacket_id:
+        lines.append(
+            "- Phenopacket " + f"{phenopacket_id} (schema {schema_version})".strip()
+        )
+    gestational_age = patient_context.get("gestational_age")
+    if isinstance(gestational_age, Mapping):
+        weeks = gestational_age.get("weeks")
+        days = gestational_age.get("days")
+        if weeks is not None and days is not None:
+            lines.append(f"- 孕周：{weeks}周+{days}天")
+    sex = patient_context.get("sex")
+    if sex:
+        lines.append(f"- 胎儿性别：{sex}")
+    conditions = patient_context.get("conditions")
+    if isinstance(conditions, Mapping):
+        parts: list[str] = []
+        ga = conditions.get("gestational_age")
+        if ga:
+            parts.append(f"gestational_age={ga}")
+        for axis in ("population", "technique"):
+            values = conditions.get(axis)
+            if values:
+                parts.append(f"{axis}={','.join(str(value) for value in values)}")
+        if parts:
+            lines.append("- 检索条件：" + "；".join(parts))
+    mappings = patient_context.get("condition_mappings") or ()
+    if mappings:
+        mapped = [
+            f"{item.get('axis')}={item.get('value')}（{item.get('label')}）"
+            for item in mappings
+            if isinstance(item, Mapping)
+        ]
+        if mapped:
+            lines.append("- 条件来源：" + "；".join(mapped[:8]))
+    for key, title in (("diseases", "疾病"), ("phenotypic_features", "表型")):
+        terms = patient_context.get(key) or ()
+        labels = [
+            str(term.get("label") or term.get("id") or "")
+            for term in terms
+            if isinstance(term, Mapping)
+        ]
+        if labels:
+            lines.append(f"- {title}：" + "；".join(labels[:8]))
+    return "\n".join(lines)
+
+
 def generation_messages(response: SearchResponse) -> tuple[str, str]:
     """Build the generation messages from a KB search response."""
     items = response.items
@@ -87,8 +141,14 @@ def generation_messages(response: SearchResponse) -> tuple[str, str]:
             "保留冒号后的缺口文本，不得合并或省略：\n"
             + "\n".join(f"- {line}" for line in acknowledgements)
         )
+    patient_block = (
+        _patient_block(response.patient_context) + "\n\n"
+        if response.patient_context is not None
+        else ""
+    )
     user = (
         f"临床问题：{response.question}\n\n"
+        f"{patient_block}"
         f"证据片段：\n{evidence}\n\n"
         f"证据覆盖状态：\n{gap_block}\n\n"
         "请逐项检查问题分面，只引用直接支持该分面的片段；"
@@ -96,4 +156,10 @@ def generation_messages(response: SearchResponse) -> tuple[str, str]:
         f"{routing_block}"
         f"{acknowledgement_block}"
     )
-    return DEFAULT_SYSTEM_PROMPT, user
+    system = DEFAULT_SYSTEM_PROMPT
+    if response.patient_context is not None:
+        system += (
+            " 患者上下文（GA4GH Phenopacket v2）仅用于适用性约束，"
+            "不是证据，不得引用为 [E#] 或据此新增证据片段之外的结论。"
+        )
+    return system, user
