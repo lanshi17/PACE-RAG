@@ -1,0 +1,47 @@
+"""证据证据集合选择（§5.2）。"""
+
+from __future__ import annotations
+
+from prenatal_rag.evidence.joint_selection import (
+    ComparisonRequirement,
+    EvidenceVersion,
+    JointCandidate,
+    JointSelection,
+    JointSelectionConfig,
+    brute_force_best,
+    objective_value,
+    select_joint,
+)
+from prenatal_rag.evidence.selection import (
+    EvidenceBucket,
+    EvidenceCandidate,
+    EvidenceRole,
+    SelectedEvidence,
+    select_evidence,
+)
+from prenatal_rag.evidence.supersession import SupersessionGraph
+from prenatal_rag.evidence.version_citations import (
+    VersionCitationReport,
+    VersionCitationStatus,
+    verify_version_citations,
+)
+
+__all__ = [
+    "EvidenceBucket",
+    "EvidenceCandidate",
+    "EvidenceRole",
+    "ComparisonRequirement",
+    "EvidenceVersion",
+    "JointCandidate",
+    "JointSelection",
+    "JointSelectionConfig",
+    "SelectedEvidence",
+    "SupersessionGraph",
+    "VersionCitationReport",
+    "VersionCitationStatus",
+    "brute_force_best",
+    "objective_value",
+    "select_evidence",
+    "select_joint",
+    "verify_version_citations",
+]

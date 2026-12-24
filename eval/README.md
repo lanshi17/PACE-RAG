@@ -24,6 +24,7 @@ eval/
 ├── reports/, outputs/
 ├── docs/index.md
 ├── scripts/README.md
+├── ours/                        # frozen PACE/Ours pipeline snapshots per iteration
 └── tests/test_project.py
 ```
 
@@ -90,6 +91,21 @@ Use `--stages S1_H1_factorial,S3_mmr_comparison` for a subset, or
 `--analyze-only` to analyze existing runs without executing. Gate outcomes and
 the coupling map are included in the report; development reuse always reports
 `confirmatory_status: blocked_development_reuse_only`.
+
+## Ours pipeline snapshots
+
+`ours/` keeps self-contained code snapshots of the PACE/Ours pipeline at each
+git iteration that touched it (`prenatal_rag`, runtime adapters, medical
+`systems/ours.py`, and `pyproject.toml`). Snapshots preserve original
+repository-relative paths so historical versions can be used for ablation,
+baseline, and reproduction runs without switching branches. See
+`ours/README.md` for the version index and layout differences (pre-`src`,
+`src` layout, and the `eval/benchmark` move):
+
+```bash
+python3 ours/tools/snapshot.py list
+python3 ours/tools/snapshot.py check
+```
 
 ## Test
 
