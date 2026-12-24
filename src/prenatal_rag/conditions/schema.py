@@ -8,19 +8,12 @@
   证据存储 ``chunk_conditions`` 表的插入列序。
 - ``POPULATION_OPPOSITES`` 是人群 token 的明确正对表，供三值分类判
   Inapplicable；不在表中的组合一律保留 Unknown，不得推断。
-- 可选患者上下文遵循 GA4GH Phenopacket Schema v2 标准
-  （``PHENOPACKET_SPEC_URL``），由 ``conditions.phenopacket`` 做严格解析与
-  确定性条件投影；未提供的维度保持 Unknown。
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
-
-
-PHENOPACKET_STANDARD = "GA4GH Phenopacket Schema"
-PHENOPACKET_SPEC_URL = "https://github.com/ga4gh/phenopacket-schema"
 
 
 class ConditionType(str, Enum):

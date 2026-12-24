@@ -13,7 +13,7 @@
     },
     "search": {
       "path": "src/prenatal_rag/service/search.py",
-      "sha256": "e1ba13acf8ce2eb0de9ce94aa85879bb3bce027b98838407b1ae6a3dc585995a"
+      "sha256": "490e153635bae606e2e060065598ad5875c66606e97fc086b0a1fae240b72c70"
     },
     "pipeline": {
       "path": "src/prenatal_rag/retrieval/pipeline.py",
@@ -41,7 +41,7 @@
     },
     "http_service": {
       "path": "src/prenatal_rag/service/http.py",
-      "sha256": "66961fcda327e7b0b5a05e110175bf221edc90cdb6fe2a0d14f2b1a07080be16"
+      "sha256": "b68c33566b2004ef1a52e40b41216890d233960132174e3d8bfae2315ca3e006"
     }
   },
   "policy": "Current service search requires a truth-store-bound bridge; in-process ReMe client binds explicit mappings to its store before search. This binding identifies implementation and regression tests; it does not claim semantic quality or production readiness."

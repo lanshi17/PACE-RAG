@@ -1,9 +1,10 @@
 """GA4GH Phenopacket Schema v2 患者上下文与条件投影。
 
-可选 ``phenopacket`` 输入按官方 ``phenopackets`` Python protobuf 绑定严格解析：
-未知字段、非法枚举/oneof、缺失 ``metaData``/``id``、非 ``2.x`` 版本或非法孕周
-一律 fail-closed。解析后的患者上下文只用于查询适用性约束（孕周、人群、检查
-技术），不是知识库证据，也不得作为 ``[E#]`` 引用。
+可选患者上下文按 GA4GH Phenopacket Schema v2 顶层字段输入，经官方
+``phenopackets`` Python protobuf JSON 映射严格解析（按官方规则接受 lowerCamelCase
+与 proto 原名、null 视为未设置）：未知字段、非法枚举/oneof、缺失 ``metaData``/``id``、
+非 ``2.x`` 版本或非法孕周一律 fail-closed。解析后的患者上下文只用于查询适用性
+约束（孕周、人群、检查技术），不是知识库证据，也不得作为 ``[E#]`` 引用。
 
 - 孕周：仅取 ``subject.timeAtLastEncounter.gestationalAge``（标准专有字段）；
   ``weeks * 7 + days`` 映射为单点 ``GaWindow``，不从疾病/表型文本反推当前孕周。
@@ -22,16 +23,32 @@ from typing import TYPE_CHECKING, Any
 
 from prenatal_rag.conditions.extract import extract_conditions
 from prenatal_rag.conditions.filter import QueryConditions
-from prenatal_rag.conditions.query import is_constraint_technique
 from prenatal_rag.conditions.schema import (
-    PHENOPACKET_SPEC_URL,
-    PHENOPACKET_STANDARD,
     ConditionType,
     GaWindow,
 )
 
 if TYPE_CHECKING:
     from phenopackets import Phenopacket
+
+PHENOPACKET_STANDARD = "GA4GH Phenopacket Schema"
+PHENOPACKET_SPEC_URL = "https://github.com/ga4gh/phenopacket-schema"
+
+_CONSTRAINT_TECHNIQUES = frozenset(
+    {
+        "cfdna_screen",
+        "nt_only",
+        "transvaginal",
+        "transabdominal",
+        "harmonic_imaging",
+    }
+)
+
+
+def _is_constraint_technique(value: str) -> bool:
+    """Only strong-constraint technique tokens become query conditions."""
+    return value in _CONSTRAINT_TECHNIQUES
+
 
 __all__ = [
     "PHENOPACKET_SPEC_URL",
@@ -360,7 +377,7 @@ def _derive_conditions(
             if condition.condition_type is ConditionType.GESTATIONAL_AGE:
                 continue
             if condition.condition_type is ConditionType.TECHNIQUE and not (
-                is_constraint_technique(condition.value)
+                _is_constraint_technique(condition.value)
             ):
                 continue
             key = (

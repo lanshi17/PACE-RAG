@@ -49,9 +49,7 @@ def parse_query_conditions(text: str) -> QueryConditions:
     population = _cond_values(text, ConditionType.POPULATION)
     # 技术仅保留强约束标记，避免把“答案主题”误当查询条件。
     strong_technique = _cond_values(text, ConditionType.TECHNIQUE)
-    technique = frozenset(
-        v for v in strong_technique if is_constraint_technique(v)
-    )
+    technique = frozenset(v for v in strong_technique if _is_constraint_technique(v))
     return QueryConditions(
         gestational_age=ga,
         population=population,
@@ -59,7 +57,7 @@ def parse_query_conditions(text: str) -> QueryConditions:
     )
 
 
-CONSTRAINT_TECHNIQUES = frozenset(
+_CONSTRAINT_TECHNIQUES = frozenset(
     {
         "cfdna_screen",
         "nt_only",
@@ -70,9 +68,8 @@ CONSTRAINT_TECHNIQUES = frozenset(
 )
 
 
-def is_constraint_technique(value: str) -> bool:
-    """Only strong-constraint technique tokens become query conditions."""
-    return value in CONSTRAINT_TECHNIQUES
+def _is_constraint_technique(value: str) -> bool:
+    return value in _CONSTRAINT_TECHNIQUES
 
 
 def describe(q: QueryConditions) -> str:
