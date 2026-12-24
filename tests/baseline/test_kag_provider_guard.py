@@ -7,9 +7,16 @@ import httpx
 import openai
 import pytest
 
-from benchmark.baseline.kag_client.provider_guard import (
-    ProviderFailure, _factory, _validate, _wrap_create, guarded_query,
-)
+pytest.importorskip("ruamel.yaml", exc_type=ImportError)
+try:
+    from benchmark.baseline.kag_client.provider_guard import (
+        ProviderFailure, _factory, _validate, _wrap_create, guarded_query,
+    )
+except ImportError as exc:  # optional vendored baseline dependencies
+    pytest.skip(
+        f"KAG baseline dependencies unavailable: {exc}",
+        allow_module_level=True,
+    )
 
 
 def test_retry_after_then_success():

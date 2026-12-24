@@ -9,23 +9,30 @@ from pathlib import Path
 
 import pytest
 
-from kag.interface import LLMClient, VectorizeModelABC
+pytest.importorskip("ruamel.yaml", exc_type=ImportError)
+try:
+    from kag.interface import LLMClient, VectorizeModelABC
 
-from benchmark.baseline.kag_client import KAGClient, SearchMethod
-from benchmark.baseline.kag_client.config.kag_project import (
-    resolve_model_settings,
-    write_config_file,
-)
-from benchmark.baseline.kag_client.config.llm_config import (
-    LLMConfigOverrides,
-    ModelConfigOverride,
-)
-from benchmark.baseline.kag_client.cost_analysis import (
-    OperationUsageTracker,
-    TokenRates,
-)
-from benchmark.baseline.kag_client.documents import load_documents
-from benchmark.baseline.kag_client.search_methods import resolve_search_method
+    from benchmark.baseline.kag_client import KAGClient, SearchMethod
+    from benchmark.baseline.kag_client.config.kag_project import (
+        resolve_model_settings,
+        write_config_file,
+    )
+    from benchmark.baseline.kag_client.config.llm_config import (
+        LLMConfigOverrides,
+        ModelConfigOverride,
+    )
+    from benchmark.baseline.kag_client.cost_analysis import (
+        OperationUsageTracker,
+        TokenRates,
+    )
+    from benchmark.baseline.kag_client.documents import load_documents
+    from benchmark.baseline.kag_client.search_methods import resolve_search_method
+except ImportError as exc:  # optional vendored baseline dependencies
+    pytest.skip(
+        f"KAG baseline dependencies unavailable: {exc}",
+        allow_module_level=True,
+    )
 
 ANSWER = "The nuchal translucency is measured between 11 and 14 weeks of gestation."
 

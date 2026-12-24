@@ -6,15 +6,23 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pytest
 
-from benchmark.baseline.pathrag_client import PathRAGClient
-from benchmark.baseline.pathrag_client.benchmark import SourceResolver, preflight
-from benchmark.baseline.pathrag_client.client import _parse_query_context
-from benchmark.baseline.pathrag_client.cost_analysis import (
-    OperationUsageTracker,
-    TokenRates,
-)
-from PathRAG.utils import EmbeddingFunc
+pytest.importorskip("transformers", exc_type=ImportError)
+try:
+    from benchmark.baseline.pathrag_client import PathRAGClient
+    from benchmark.baseline.pathrag_client.benchmark import SourceResolver, preflight
+    from benchmark.baseline.pathrag_client.client import _parse_query_context
+    from benchmark.baseline.pathrag_client.cost_analysis import (
+        OperationUsageTracker,
+        TokenRates,
+    )
+    from PathRAG.utils import EmbeddingFunc
+except ImportError as exc:  # optional vendored baseline dependencies
+    pytest.skip(
+        f"PathRAG baseline dependencies unavailable: {exc}",
+        allow_module_level=True,
+    )
 
 ENTITY_RECORDS = (
     '("entity"<|>Fetal Heart<|>Anatomy<|>The fetal heart is assessed by ultrasound)##'

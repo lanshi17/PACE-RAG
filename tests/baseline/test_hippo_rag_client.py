@@ -7,16 +7,24 @@ from types import SimpleNamespace
 
 import pytest
 
-from benchmark.baseline.hippo_rag_client.benchmark import (
-    SourceResolver,
-    preflight,
-)
-from benchmark.baseline.hippo_rag_client.client import HippoRAGClient
-from benchmark.baseline.hippo_rag_client.documents import (
-    _split,
-    _token_counter,
-    load_corpus_chunks,
-)
+pytest.importorskip("igraph", exc_type=ImportError)
+pytest.importorskip("transformers", exc_type=ImportError)
+try:
+    from benchmark.baseline.hippo_rag_client.benchmark import (
+        SourceResolver,
+        preflight,
+    )
+    from benchmark.baseline.hippo_rag_client.client import HippoRAGClient
+    from benchmark.baseline.hippo_rag_client.documents import (
+        _split,
+        _token_counter,
+        load_corpus_chunks,
+    )
+except ImportError as exc:  # optional vendored baseline dependencies
+    pytest.skip(
+        f"HippoRAG baseline dependencies unavailable: {exc}",
+        allow_module_level=True,
+    )
 
 # -- documents -------------------------------------------------------------
 

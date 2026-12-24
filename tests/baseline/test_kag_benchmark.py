@@ -7,7 +7,16 @@ import sqlite3
 from pathlib import Path
 from types import SimpleNamespace
 
-from benchmark.baseline.kag_client import benchmark as kag_benchmark
+import pytest
+
+pytest.importorskip("ruamel.yaml", exc_type=ImportError)
+try:
+    from benchmark.baseline.kag_client import benchmark as kag_benchmark
+except ImportError as exc:  # optional vendored baseline dependencies
+    pytest.skip(
+        f"KAG baseline dependencies unavailable: {exc}",
+        allow_module_level=True,
+    )
 
 
 SOURCE_ID = "ISUOG-11-14w-2023"
