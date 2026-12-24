@@ -106,6 +106,7 @@ def test_docs_top_level_only_shows_last_fourteen_days():
     top_dates = dated_directories(docs)
     assert top_dates == [
         "2026-12-17", "2026-12-18", "2026-12-20", "2026-12-21", "2026-12-22",
+        "2026-12-23",
     ]
     # Use the dated snapshot, independent of when someone checks out this revision.
     cutoff = (date.fromisoformat(top_dates[-1]) - timedelta(days=13)).isoformat()

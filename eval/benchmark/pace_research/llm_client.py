@@ -12,24 +12,15 @@ from __future__ import annotations
 
 import os
 from typing import Any, Mapping
-from urllib.parse import urlparse
 
 import httpx
 from openai import AsyncOpenAI
 
 from benchmark.common.endpoints import RESPONSES, require_endpoint
-
-LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
-
-
-def is_loopback_url(base_url: str | None) -> bool:
-    """仅按 host 判断是否 loopback；不做 DNS 解析。"""
-    if not base_url:
-        return False
-    try:
-        return (urlparse(base_url).hostname or "").lower() in LOOPBACK_HOSTS
-    except ValueError:
-        return False
+from benchmark.common.proxy_env import (
+    httpx_proxy_options,
+    is_loopback_url,
+)
 
 
 def build_client(
@@ -81,15 +72,26 @@ def build_client(
         }
         http_kwargs: dict[str, Any] = {
             "timeout": timeout_seconds,
-            "trust_env": not is_loopback_url(base_url) and use_env_proxy,
             "verify": verify_tls,
             "event_hooks": {"response": [observation.async_hook]},
+            **httpx_proxy_options(base_url, trust_env=use_env_proxy),
         }
         if limits is not None:
             # AsyncClient's default limits are applied only when the keyword
             # is omitted; passing None reaches httpcore and breaks local
             # fixtures on some httpx versions.
             http_kwargs["limits"] = limits
+        kwargs["http_client"] = httpx.AsyncClient(**http_kwargs)
+    else:
+        # Always bind loopback clients directly: inherited proxy variables and
+        # bracketed IPv6 NO_PROXY entries must neither redirect fixtures nor
+        # crash httpx during client construction.  Remote clients preserve
+        # environment-proxy semantics through explicit proxy resolution.
+        trust_env = not is_loopback_url(base_url)
+        http_kwargs = {
+            "timeout": timeout_seconds,
+            **httpx_proxy_options(base_url, trust_env=trust_env),
+        }
         kwargs["http_client"] = httpx.AsyncClient(**http_kwargs)
     return AsyncOpenAI(**kwargs)
 

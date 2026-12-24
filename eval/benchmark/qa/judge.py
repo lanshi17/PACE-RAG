@@ -344,10 +344,13 @@ def _observed_litellm_client(config: JudgeConfig, sink: Any) -> Any:
     except ValueError:
         host = ""
     timeout = config.timeout_seconds if config.timeout_seconds is not None else 600.0
+    from benchmark.common.proxy_env import httpx_proxy_options
+
+    trust_env = bool(host) and host not in {"127.0.0.1", "localhost", "::1"}
     client = httpx.Client(
         timeout=timeout,
-        trust_env=host not in {"127.0.0.1", "localhost", "::1"},
         event_hooks={"response": [sink.hook]},
+        **httpx_proxy_options(base, trust_env=trust_env),
     )
     return HTTPHandler(client=client)
 
