@@ -84,3 +84,11 @@ gate requires both signed artifacts, exact coverage of the frozen 21-question
 roster, per-evidence applicability values, non-placeholder required/forbidden
 fields, conditional/invariant coverage, and the frozen question-set digest.
 Any missing or inconsistent artifact keeps the gate closed.
+
+`src/pace_rag_eval/development_pilot_prereview.py` assembles the pre-signoff
+review package under `reports/development-pilot-prereview/`: the frozen
+evidence/workbook bindings, the prior A/B development opinions marked as raw
+unarbitrated input (not gold), fillable gold/sign-off working copies, and a
+sha256 provenance record. Its `--draft-gold` / `--draft-signoff` check reports
+structural completeness before clinical signing; it never approves gold, never
+writes canonical sign-off files, and never opens the execution gate.

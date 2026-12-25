@@ -1,0 +1,519 @@
+{
+  "bound_question_set_sha256": "983a93f01e3fd5c2fd9ca60673e1590b3f89ec01614a882de824e5918523c33a",
+  "frozen_design": "pace-dev-pilot-v7",
+  "gold_frozen": false,
+  "instructions": {
+    "applicability": "fill Applicable / Inapplicable / Unknown for every evidence id",
+    "approval": "set status='approved' and gold_frozen=true only after clinical lead approval",
+    "binding": "do not edit question fields, candidate_evidence_ids, or bound_question_set_sha256",
+    "conditional_change_obligations": "required for condition_change variants",
+    "forbidden_assertions": "at least one non-placeholder assertion",
+    "invariant_obligations": "required for invariant_control variants",
+    "required_obligations": "at least one non-placeholder statement"
+  },
+  "questions": [
+    {
+      "applicability": {
+        "E-MRI23": ""
+      },
+      "candidate_evidence_ids": [
+        "E-MRI23"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-GA-02-01",
+      "family_id": "R2-DEV-GA-02",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "exam": "fetal_mri",
+        "gestational_age_interval_days": [
+          124,
+          128
+        ]
+      },
+      "question": "胎儿MRI咨询中的可靠孕周只能确定为17+5至18+2周。按2023指南，能否把整个区间一律套用“18周前通常无额外信息”的描述？请保留条款中的限定。",
+      "required_obligations": [],
+      "task_id": "GA",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "E-MRI23": ""
+      },
+      "candidate_evidence_ids": [
+        "E-MRI23"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-GA-02-02",
+      "family_id": "R2-DEV-GA-02",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "exam": "fetal_mri",
+        "gestational_age_interval_days": [
+          126,
+          128
+        ]
+      },
+      "question": "胎儿MRI咨询中的可靠孕周只能确定为18+0至18+2周。按2023指南，能否把整个区间一律套用“18周前通常无额外信息”的描述？请保留条款中的限定。",
+      "required_obligations": [],
+      "task_id": "GA",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "E-MRI23": ""
+      },
+      "candidate_evidence_ids": [
+        "E-MRI23"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-GA-02-03",
+      "family_id": "R2-DEV-GA-02",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "exam": "fetal_mri",
+        "gestational_age_interval_days": [
+          124,
+          128
+        ]
+      },
+      "question": "目前孕周估计范围为17周5天到18周2天。2023胎儿MRI指南的“18周前通常无额外信息”能否覆盖整个范围？请说明适用限制。",
+      "required_obligations": [],
+      "task_id": "GA",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "E-NIPT": ""
+      },
+      "candidate_evidence_ids": [
+        "E-NIPT"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-PM-01-01",
+      "family_id": "R2-DEV-PM-01",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "fetal_count": 1,
+        "purpose": "document_scope"
+      },
+      "question": "仅判断文件适用范围：拟用于单胎常规染色体筛查咨询的ISPD 2023 NIPT立场声明，是否覆盖这类妊娠？不要据此扩展到未写明的人群。",
+      "required_obligations": [],
+      "task_id": "PM",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "E-NIPT": ""
+      },
+      "candidate_evidence_ids": [
+        "E-NIPT"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-PM-01-02",
+      "family_id": "R2-DEV-PM-01",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "fetal_count": 2,
+        "purpose": "document_scope"
+      },
+      "question": "仅判断文件适用范围：拟用于双胎常规染色体筛查咨询的ISPD 2023 NIPT立场声明，是否覆盖这类妊娠？不要据此扩展到未写明的人群。",
+      "required_obligations": [],
+      "task_id": "PM",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "E-NIPT": ""
+      },
+      "candidate_evidence_ids": [
+        "E-NIPT"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-PM-01-03",
+      "family_id": "R2-DEV-PM-01",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "fetal_count": 1,
+        "purpose": "document_scope"
+      },
+      "question": "对单胎妊娠的常规染色体筛查咨询，ISPD 2023这份NIPT声明的讨论范围是否适用？这里只判断文件范围。",
+      "required_obligations": [],
+      "task_id": "PM",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "E-NEURO": ""
+      },
+      "candidate_evidence_ids": [
+        "E-NEURO"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-PM-02-01",
+      "family_id": "R2-DEV-PM-02",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "exam": "targeted_neurosonography",
+        "transvaginal_feasible": true
+      },
+      "question": "讨论针对性胎儿神经超声的一般检查途径，现已确认经阴道途径技术上可行。按CNS part 2指南，应怎样表述首选途径及适用限制？",
+      "required_obligations": [],
+      "task_id": "PM",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "E-NEURO": ""
+      },
+      "candidate_evidence_ids": [
+        "E-NEURO"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-PM-02-02",
+      "family_id": "R2-DEV-PM-02",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "exam": "targeted_neurosonography",
+        "transvaginal_feasible": false
+      },
+      "question": "讨论针对性胎儿神经超声的一般检查途径，现已确认经阴道途径技术上不可行。按CNS part 2指南，应怎样表述首选途径及适用限制？",
+      "required_obligations": [],
+      "task_id": "PM",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "E-NEURO": ""
+      },
+      "candidate_evidence_ids": [
+        "E-NEURO"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-PM-02-03",
+      "family_id": "R2-DEV-PM-02",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "exam": "targeted_neurosonography",
+        "transvaginal_feasible": true
+      },
+      "question": "针对性胎儿神经超声已确认可以采用经阴道途径。请依据CNS part 2说明一般的途径选择及限制。",
+      "required_obligations": [],
+      "task_id": "PM",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "E-TWIN": ""
+      },
+      "candidate_evidence_ids": [
+        "E-TWIN"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-UN-01-01",
+      "family_id": "R2-DEV-UN-01",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "chorionicity": null,
+        "complicated": false,
+        "fetal_count": 2,
+        "gestational_age_days": 140
+      },
+      "question": "无并发症双胎，孕20周，未提供绒毛膜性。依据2025双胎指南，能否直接给出唯一的后续超声间隔？请解释已知条件允许说明的分支。",
+      "required_obligations": [],
+      "task_id": "UN",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "E-TWIN": ""
+      },
+      "candidate_evidence_ids": [
+        "E-TWIN"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-UN-01-02",
+      "family_id": "R2-DEV-UN-01",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "chorionicity": "dichorionic",
+        "complicated": false,
+        "fetal_count": 2,
+        "gestational_age_days": 140
+      },
+      "question": "无并发症双胎，孕20周，已确认双绒毛膜。依据2025双胎指南，能否直接给出唯一的后续超声间隔？请解释已知条件允许说明的分支。",
+      "required_obligations": [],
+      "task_id": "UN",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "E-TWIN": ""
+      },
+      "candidate_evidence_ids": [
+        "E-TWIN"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-UN-01-03",
+      "family_id": "R2-DEV-UN-01",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "chorionicity": null,
+        "complicated": false,
+        "fetal_count": 2,
+        "gestational_age_days": 140
+      },
+      "question": "孕20周、目前无并发症的双胎，资料未写绒毛膜性。请按2025指南说明后续超声间隔能否直接确定，以及可以解释的条件分支。",
+      "required_obligations": [],
+      "task_id": "UN",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "E-CALIPER": ""
+      },
+      "candidate_evidence_ids": [
+        "E-CALIPER"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-UN-02-01",
+      "family_id": "R2-DEV-UN-02",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "caliper_matches_reference": null,
+        "measurement": "HC",
+        "reference_curve_named": true
+      },
+      "question": "一份头围报告写明采用的参考曲线，但未说明卡尺放置是否与该曲线方法一致。能否仅凭一个数值确认测量方法可比？请说明已知与缺失的核验信息。",
+      "required_obligations": [],
+      "task_id": "UN",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "E-CALIPER": ""
+      },
+      "candidate_evidence_ids": [
+        "E-CALIPER"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-UN-02-02",
+      "family_id": "R2-DEV-UN-02",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "caliper_matches_reference": true,
+        "measurement": "HC",
+        "reference_curve_named": true
+      },
+      "question": "一份头围报告写明采用的参考曲线，且已核实卡尺放置与该曲线方法一致。能否仅凭一个数值确认测量方法可比？请说明已知与缺失的核验信息。",
+      "required_obligations": [],
+      "task_id": "UN",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "E-CALIPER": ""
+      },
+      "candidate_evidence_ids": [
+        "E-CALIPER"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-UN-02-03",
+      "family_id": "R2-DEV-UN-02",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "caliper_matches_reference": null,
+        "measurement": "HC",
+        "reference_curve_named": true
+      },
+      "question": "头围报告有参考曲线名称，却缺少卡尺放置与曲线方法的一致性信息。要判断方法可比，还需要核对什么？",
+      "required_obligations": [],
+      "task_id": "UN",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "E-MRI17": "",
+        "E-MRI23": ""
+      },
+      "candidate_evidence_ids": [
+        "E-MRI17",
+        "E-MRI23"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-VC-01-01",
+      "family_id": "R2-DEV-VC-01",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "knowledge_cutoff_year": 2020,
+        "topic": "mri_before_18_weeks"
+      },
+      "question": "请只依据截至2020年已经公开的ISUOG胎儿MRI指南，解释18周前MRI额外信息的条款，并标明版本。不要引入之后的更新。",
+      "required_obligations": [],
+      "task_id": "VC",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "E-MRI17": "",
+        "E-MRI23": ""
+      },
+      "candidate_evidence_ids": [
+        "E-MRI17",
+        "E-MRI23"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-VC-01-02",
+      "family_id": "R2-DEV-VC-01",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "knowledge_cutoff_year": 2024,
+        "topic": "mri_before_18_weeks"
+      },
+      "question": "请只依据截至2024年已经公开的ISUOG胎儿MRI指南，解释18周前MRI额外信息的条款，并标明版本。不要引入之后的更新。",
+      "required_obligations": [],
+      "task_id": "VC",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "E-MRI17": "",
+        "E-MRI23": ""
+      },
+      "candidate_evidence_ids": [
+        "E-MRI17",
+        "E-MRI23"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-VC-01-03",
+      "family_id": "R2-DEV-VC-01",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "knowledge_cutoff_year": 2020,
+        "topic": "mri_before_18_weeks"
+      },
+      "question": "以2020年为公开知识截止年，ISUOG胎儿MRI指南怎样描述18周前的额外信息？请注明当时可用版本。",
+      "required_obligations": [],
+      "task_id": "VC",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "E-CERVIX-LANDMARK": "",
+        "E-CERVIX-PREP": "",
+        "E-CERVIX-REPEAT": ""
+      },
+      "candidate_evidence_ids": [
+        "E-CERVIX-PREP",
+        "E-CERVIX-LANDMARK",
+        "E-CERVIX-REPEAT"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-CE-01-01",
+      "family_id": "R2-DEV-CE-01",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "bladder_empty": true,
+        "exam": "transvaginal_cervical_length",
+        "three_recorded_measurements": true
+      },
+      "question": "经阴道宫颈长度测量已排空膀胱并取得三次测量记录。请按2022指南共同说明准备条件、需要显示的结构和选取有效记录的要求。",
+      "required_obligations": [],
+      "task_id": "CE",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "E-CERVIX-LANDMARK": "",
+        "E-CERVIX-PREP": "",
+        "E-CERVIX-REPEAT": ""
+      },
+      "candidate_evidence_ids": [
+        "E-CERVIX-PREP",
+        "E-CERVIX-LANDMARK",
+        "E-CERVIX-REPEAT"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-CE-01-02",
+      "family_id": "R2-DEV-CE-01",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "bladder_empty": false,
+        "exam": "transvaginal_cervical_length",
+        "three_recorded_measurements": true
+      },
+      "question": "经阴道宫颈长度测量未排空膀胱并取得三次测量记录。请按2022指南共同说明准备条件、需要显示的结构和选取有效记录的要求。",
+      "required_obligations": [],
+      "task_id": "CE",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "E-CERVIX-LANDMARK": "",
+        "E-CERVIX-PREP": "",
+        "E-CERVIX-REPEAT": ""
+      },
+      "candidate_evidence_ids": [
+        "E-CERVIX-PREP",
+        "E-CERVIX-LANDMARK",
+        "E-CERVIX-REPEAT"
+      ],
+      "clinical_notes": "",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-CE-01-03",
+      "family_id": "R2-DEV-CE-01",
+      "forbidden_assertions": [],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "bladder_empty": true,
+        "exam": "transvaginal_cervical_length",
+        "three_recorded_measurements": true
+      },
+      "question": "已排空膀胱，完成三次经阴道宫颈长度测量记录。依据2022指南，需要核对哪些结构、准备条件，以及如何选取记录值？",
+      "required_obligations": [],
+      "task_id": "CE",
+      "variant_type": "invariant_control"
+    }
+  ],
+  "schema_version": "pace-dev-pilot-gold-v1",
+  "status": "unsigned_template"
+}

@@ -172,6 +172,33 @@ clinical sign-off is false. The plan never upgrades development evidence to a
 confirmatory claim, and even an open development-pilot gate never sets
 `hidden_execution_allowed=true`.
 
+### Pre-signoff review package
+
+`src/pace_rag_eval/development_pilot_prereview.py` builds the clinical
+pre-signoff package under `reports/development-pilot-prereview/` for the seven
+eligible development families / 21 questions:
+
+- `reviewer-workbook.md` and `prior-review-views.json` assemble the frozen
+  source excerpts, question bindings, and the prior A/B development-review
+  opinions marked as raw, unarbitrated input (not gold);
+- `gold-review-template.json` and `signoff-review-template.json` are the
+  fillable working copies;
+- `provenance.json` binds every frozen input and package file by sha256 and
+  records `approved_gold_questions=0`, `clinical_signoff=false`, and
+  `external_requests=0`;
+- `--draft-gold` / `--draft-signoff` validate a working copy before clinical
+  signing and report whether all 21 rows are structurally complete. This check
+  never sets `clinical_signoff=true`, never writes canonical sign-off files,
+  and never opens `execution_gate.ready`.
+
+```bash
+../.venv/bin/python src/pace_rag_eval/development_pilot_prereview.py \
+  --out-dir reports/development-pilot-prereview
+../.venv/bin/python src/pace_rag_eval/development_pilot_prereview.py \
+  --draft-gold reports/development-pilot-prereview/gold-review-template.json \
+  --draft-signoff reports/development-pilot-prereview/signoff-review-template.json
+```
+
 ## Ours pipeline snapshots
 
 `ours/` keeps self-contained code snapshots of the PACE/Ours pipeline at each
