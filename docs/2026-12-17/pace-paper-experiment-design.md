@@ -111,6 +111,21 @@ R2 的规划不是已建成隐藏集：
 - MedHopQA 仅保留为多跳基线表；若不能补共享 Ours 配对，就不把 Ours 放入该表的配对比较；
 - **MMLU-Med、MedMCQA、PubMedQA、BioASQ QA 已从活动 E1 范围移除**：基线接近饱和（MMLU-Med / MedQA 级约 95%），继续扩张没有判别价值；原始数据、历史结果和缓存保留作归档，默认 `load_mirage()` 只返回 MedQA，历史五子集需显式 `include_historical=True`。BioASQ QA 的移除不影响 E2 BioASQ 检索。
 
+### 4.1.1 当前最小闭环矩阵
+
+README 与当前评估报告只保留以下最小闭环矩阵；其余已完成或历史面板不进入当前文档和主表，产物保留在 `eval/benchmark/medical/results/COVERAGE.json` 与 git 历史。
+
+| 闭环环节 | 必要矩阵 | 当前状态 |
+|---|---|---|
+| 领域主实验（H2、五项护栏、H3） | 产前独立隐藏题集 P vs S；21 题开发试标签核（7 族/63 对/126 槽位） | **未闭环（主阻塞）**：`blocked_missing_gates`，已批准 gold 0/21，临床签核 false，无独立 holdout |
+| 受控机制 | E4 动态知识库（252 单元格）、E5 版本冲突（15 单元格）、E7 M1/M2/M3 检索消融 | 完成；M4 拆分未做，不作单模块因果 |
+| 外部问答泛化 | E1 MedQA top-5 共享六系统（Ours、BM25、Dense、Hybrid、MedRAG、LightRAG） | 完成；Ours 覆盖率 5.27% 为瓶颈，不宣称优越性 |
+| 外部检索 | E2 TREC-COVID 五系统面板；BioASQ 共享 API 面板（补充） | 完成 |
+| 多跳基线表 | E3 MedHopQA top-5 共享七基线 | 基线表完成；无共享 Ours 配对，不将 Ours 放入配对比较；CER@5/10 结构上不可达 |
+| 可靠性与引用 | E6 LLM Judge 抽样、人工双审与产前 H3 | 部分完成：LLM 抽样完成，人工第二 reviewer 缺失；H3 随主实验 |
+
+已移出最小闭环：E1 MedMCQA/MMLU-Med/PubMedQA/BioASQ QA、E1/E3 宽 cutoff、MedQA top-20 基线面板、i-MedRAG MedQA top-5 部分结果、P1 GraphRAG/PathRAG 原生索引、repeat-1 宽 cutoff 扩展、历史四框架/内部消融与 EvalKit S1–S3 离线筛选。
+
 ### 4.2 受控动态更新与冲突
 
 | 实验 | 数据与规模 | 当前状态 | 使用方式 |

@@ -3,6 +3,18 @@
 This EvalKit project evaluates PACE-RAG evidence selection on the frozen
 prenatal QA development set (`prenatal-qa-unified62-seed42`, 62 questions).
 
+## Current minimal closed-loop scope
+
+Current reports keep only the minimal closed-loop matrix (see root README and
+`eval/benchmark/medical/results/BENCHMARK_REPORT.md`): the domain main experiment
+(blocked: approved gold 0/21, clinical sign-off false, no independent holdout),
+controlled mechanism E4/E5 plus E7 retrieval ablation, E1 MedQA top-5, E2
+TREC-COVID/BioASQ, E3 MedHopQA top-5 baseline table, and E6 LLM-judge sample
+(human second reviewer missing).
+
+The offline selection screens below are developer diagnostics outside that
+matrix; they never enter the paper main table or current evaluation reports.
+
 ## Data and target
 
 - Data: `eval/benchmark/qa/dataset/unified_62_seed42.json`, resolved through
@@ -33,7 +45,7 @@ Source matching uses `source_match_mode: hybrid` and any equivalence groups from
 `eval/benchmark/qa/dataset/scoring_config.yaml`. `must_have_statements` coverage uses
 `benchmark.evaluation.text.supported_statements`.
 
-## Coupled experimental design
+## Offline development screen (outside minimal closed-loop matrix)
 
 `experiments/plan.yaml` separates three kinds of work:
 

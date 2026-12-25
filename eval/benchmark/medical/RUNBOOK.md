@@ -36,12 +36,20 @@ python eval/benchmark/medical/runner/run_e3_allsystems.py
 CI, repeats. `report.py` regenerates consolidated tables. Generation cache in
 `results/_cache/gen` makes repeats/ablations incremental and resumable.
 
-## Validated state (this session)
-- E1 BM25 full MIRAGE: MedQA 0.955 MedMCQA 0.825 MMLU-Med 0.949 PubMedQA 0.775
-- E3 BM25 multihop: ans_acc 0.313, evidence_recall 0.02
-- E4/E5 controlled: Ours beats BM25 on staleness (0.0 vs 1.0), version, conflict
-- E2 retrieval, E6 mechanical reliability verified
-- Dense retrieval mechanics + MedCPT verified end-to-end
+## Validated state (minimal closed-loop scope)
+- E1 MedQA top-5 shared six-system panel complete: Ours 0.0493 (coverage 5.27%),
+  baselines 0.942–0.956 (coverage 100%).
+- E2 TREC-COVID and BioASQ panels complete.
+- E3 MedHopQA top-5 seven shared baselines complete; no shared Ours pair; CER@5/10
+  structurally unattainable under the logged document-ID gold mapping.
+- E4/E5 controlled generation complete (252 / 15 cells); E7 controlled retrieval
+  ablation complete (M4 split not run).
+- E6 LLM-judge sample complete (608 unique inputs, 1,435 judged attempts); human
+  second reviewer missing.
+
+Historical full-matrix validation (MMLU-Med/MedMCQA/PubMedQA/BioASQ QA, wide
+cutoffs, repeat-1 extensions and P1 native indexes) is archived in frozen
+artifacts and `COVERAGE.json`; it is not part of current reports or claims.
 
 
 ## Native QA
@@ -55,4 +63,4 @@ The separate shared-API entry point is `python -m benchmark.medical.runner.run_s
 Append `--textbooks` to use 145,884 passages with a separate corpus fingerprint. Both commands in this paragraph
 use the configured remote API and incur costs. At top-5 each of the 10,647 attempts can require up to three generations
 before transport retries. They do not resume or alter the historical Full cells.
-See the [native QA evaluation](../../docs/2026-12-17/native-qa.md) for definitions and limitations.
+See the [native QA evaluation](../../../docs/2026-12-17/native-qa.md) for definitions and limitations.

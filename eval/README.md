@@ -4,6 +4,25 @@ EvalKit evaluation project for the PACE-RAG experiment suite. The starter
 example components have been replaced by adapters over the repository's real
 dataset registry, offline evidence-selection code, and retrieval scoring engine.
 
+## Current scope: minimal closed-loop matrix
+
+Current documentation and reports retain only the minimal closed-loop matrix
+defined in the root README:
+
+| Loop item | Necessary matrix | Status |
+|---|---|---|
+| Domain main experiment (H2, five guardrails, H3) | independent hidden prenatal set, P vs S; 21-question development-pilot sign-off (7 families, 63 pairs, 126 slots) | blocked: `blocked_missing_gates`, approved gold 0/21, clinical sign-off false, no independent holdout |
+| Controlled mechanism | E4 dynamic KB (252 cells), E5 conflict set (15 cells), E7 retrieval ablation (M1/M2/M3) | complete; M4 split not run |
+| External QA | E1 MedQA top-5 shared protocol, six systems | complete; coverage bottleneck (Ours coverage 5.27%), no superiority claim |
+| External retrieval | E2 TREC-COVID 5-system panel; BioASQ shared API panel (supplemental) | complete |
+| Multi-hop baseline table | E3 MedHopQA top-5, seven shared baselines | baseline table complete; no shared Ours pair |
+| Reliability / citation | E6 LLM-judge sample; human double review and prenatal H3 | partial: LLM sample complete, second human reviewer missing |
+
+Medical report entry points: `eval/benchmark/medical/results/BENCHMARK_REPORT.md`,
+`THREE_TIER_EVALUATION.md`, and `docs/2026-12-17/pace-effect-analysis/REPORT.md`.
+Other E1-E7 panels, wide cutoffs, P1 native indexes, and historical tables are
+archived in frozen artifacts/git history and are not current scope.
+
 ## Layout
 
 ```text
@@ -21,7 +40,7 @@ eval/
 │   ├── prenatal_eval.py         # dataset/target/metrics/evaluator adapters
 │   └── experiment_plan.py       # coupled runner, paired/Holm analysis, reports
 ├── datasets/                    # EvalKit scratch layout (unused by default)
-├── reports/, outputs/
+├── reports/                     # v7 pilot gate artifacts; dev-screen reports regenerated on demand
 ├── docs/index.md
 ├── scripts/README.md
 ├── ours/                        # frozen PACE/Ours pipeline snapshots per iteration
@@ -61,9 +80,12 @@ From `eval/`:
 `configs/data.yaml` and `configs/target.yaml` to persist a different
 configuration.
 
-## Coupled experiment program
+## Offline development screen (outside the minimal closed-loop matrix)
 
-`experiments/plan.yaml` declares the fuller experiment arrangement:
+`experiments/plan.yaml` declares a developer-only offline retrieval screen. It
+is **not** part of the minimal closed-loop matrix, is never promoted to a paper
+main table, and its generated reports are not kept in `reports/`; regenerate
+them on demand:
 
 - `S1_H1_factorial` — 2×2 factorial `filter position × source de-duplication`
   (`A00/A10/A01/A11`) with main effects, interaction, and `A11−A00`; paired
@@ -78,7 +100,7 @@ configuration.
   as separate protocol assets, never merged into the prenatal development table.
 
 Run (executes missing deterministic EvalKit runs, reuses existing runs, then
-writes JSON and Markdown reports under `reports/`):
+writes JSON and Markdown reports to the path given by `--report`):
 
 ```bash
 ../.venv/bin/python src/pace_rag_eval/experiment_plan.py \

@@ -1,8 +1,12 @@
 # Medical RAG Benchmark — Design and Reproducibility
 
-Self-contained implementation of the final evaluation matrix (E1–E7) for a
-general medical RAG framework. Independent of the prenatal-specific pipeline;
-shares only the `.env` credentials.
+Self-contained implementation of the medical RAG benchmark code. Current
+reports retain only the minimal closed-loop matrix: E1 MedQA top-5, E2
+TREC-COVID (BioASQ supplemental), E3 MedHopQA top-5 baseline table, E4/E5
+controlled mechanism, and E6 LLM-judge sample (human second reviewer missing).
+Other historical E1–E7 panels, wide cutoffs and P1 native indexes stay in code
+and frozen artifacts but are outside current scope. Independent of the
+prenatal-specific pipeline; shares only the `.env` credentials.
 
 ## Unified experimental controls
 

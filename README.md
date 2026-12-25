@@ -8,9 +8,8 @@
 （主文档）及同日续记；实现进度见 [docs/archive/2026-09-14/](docs/archive/2026-09-14/) 与
 [docs/archive/2026-09-15/](docs/archive/2026-09-15/) 的基础批次记录。
 
-后续执行见 [PACE-RAG 研究计划（2026-10-10）](docs/archive/2026-10-10/pace-research-plan.md)：
-B1 四臂因子消融、联合证据选择、独立挑战集与确认性验证；当前四框架结果见
-[统一受控终局报告](eval/benchmark/report/unified62-final-4fw-20261009.md)。
+后续执行见 [PACE-RAG 研究计划（2026-10-10）](docs/archive/2026-10-10/pace-research-plan.md)。
+当前评估只保留[最小闭环矩阵](#评估结果最小闭环矩阵)，历史四框架结果已退出当前主表。
 
 产前主实验见[论文实验范围](docs/2026-12-17/pace-paper-experiment-design.md)、
 [修订方案 v5（未签署）](docs/2026-12-21/pace-confirmatory-protocol-v5.md)、
@@ -170,116 +169,28 @@ flowchart LR
 只隔离"是否条件过滤"一个变量；任何检索侧改动都必须走运行时重检索臂才能被观测到
 （见[批次十二](docs/archive/2026-09-15/pace-foundation-batch-12.md) §1）。
 
-## 评估结果
+## 评估结果（最小闭环矩阵）
 
-评分口径：`final` = 逐题均值，安全惩罚只在逐题层应用一次；Judge 开启后 selected
-指标用 LLM-as-Judge（生成 `gpt-5-mini`、判分 `gpt-5`，另有说明除外），lexical 只作回归
-baseline；两者保留，不替代 L3/L4 医学专家复核。
+当前只保留支撑论文主结论所需的最小闭环矩阵；完整 E1–E7 其余面板、历史表格与旧协议版本已移出 README 和当前报告，原始产物仍保留在 `eval/benchmark/medical/results/`、`COVERAGE.json` 与 git 历史中，不再作为当前评估入口。
 
-### 表 1 — PACE 内部：冻结基线、条件过滤、三通道（50 题）
-
-| 配置 | final | P@16 | R@16 | coverage | faithfulness | completeness | correctness |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| B0 冻结（`light_rag_pace_b0_20260914`，26/26 索引，Judge 无截断 50/50） | 0.9299 | 0.7887 | 0.96 | 0.9413 | 0.962 | 0.861 | 0.8946 |
-| B0_ctrl（同上下文受控重生成） | 0.8795 | 0.7887 | 0.96 | 0.9413 | 0.9794 | 0.7574 | 0.9004 |
-| B1（显式条件过滤；50 题中 2 题丢弃 6 条 Inapplicable 上下文） | 0.8815 | 0.7917 | 0.96 | 0.9413 | 0.9834 | 0.754 | 0.9088 |
-| 运行时两通道（BM25+图，真值层锚点重检索再生成） | 0.8812 | 0.7812 | 0.94 | 0.957 | 0.981 | 0.7546 | 0.8788 |
-| 运行时三通道（+向量） | 0.8823 | 0.8263 | 0.98 | 0.9627 | 0.965 | 0.7412 | 0.8944 |
-
-- B0 产物冻结于 `eval/benchmark/results/light_rag/pace-b0-evaluation-20260914.json`；
-  B0_ctrl 0.8795 与运行时两通道 0.8812 数值接近；B0 冻结 0.9299 与 B0_ctrl 的差距未经隔离实验解释。
-- B1 只动"是否过滤"：final +0.0020，correctness +0.0084，faithfulness/completeness 基本持平。
-- 检索层消融（离线、零 LLM）：三通道相对两通道 recall **+0.04**（2 题改善 / 0 题变差），
-  coverage +0.0057，precision +0.045；向量通道独有锚点均值 6.9/题（50/50 题均 > 0），
-  对冻结 B0 上下文的源级覆盖 0.6607 → 0.7208。见[批次十一](docs/archive/2026-09-15/pace-foundation-batch-11.md)。
-- 端到端配对 Δ（三通道 − 两通道，答案 50/50 全不同）：final **+0.0011**
-  （25 改善 / 21 变差，噪声级）；correctness +0.0156，faithfulness −0.016，
-  completeness −0.0134。recall +0.04 集中在 2 题（`PU-L3-024` R 0→1、final +0.1239；
-  `PU-L4-001` R 0→1 但 final 不变，地板效应），其余 48 题 recall 完全相同、
-  final Δ 均值 −0.0014。见[批次十二](docs/archive/2026-09-15/pace-foundation-batch-12.md)。
-- **结论**：层 N 的指标改善不自动抬高层 N+1；当 recall 已近天花板时，
-  下一步是候选池对齐与上下文取舍，而非继续堆通道。
-
-### 表 2 — 统一受控终局（2026-10-09，四框架 26/26 索引，50 题成熟子集）
-
-同语料（26 文件统一语料）/ 同生成（`gpt-5-mini`）/ 同 Judge（`gpt-5` required）/ 同 k=16 /
-同题序（seed=42）；`source_match_mode=hybrid` 指来源匹配口径，不是检索模式。门禁通过。
-详见[终局报告](eval/benchmark/report/unified62-final-4fw-20261009.md)与预注册
-（`docs/archive/2026-09-29/unified62-preregistration.md`）。PathRAG 因网关断连无法建库，未入榜，属基础设施依赖。
-
-| 框架（50 题） | final | R@16 | coverage | P@16 | faithfulness | completeness | correctness |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| LightRAG | **0.9279** | 0.98 | 0.9587 | 0.8013 | 0.942 | 0.8066 | 0.9096 |
-| HippoRAG | 0.9090 | 0.96 | 0.9563 | 0.79 | 0.9726 | 0.714 | 0.8668 |
-| KAG | 0.9067 | 0.96 | 0.9677 | 0.8187 | 0.8914 | 0.7698 | 0.9416 |
-| GraphRAG | 0.8733 | 0.84 | 0.869 | 0.704 | 0.8312 | 0.7842 | 0.9018 |
-
-- Friedman（n=50）：p=0.090，未过 0.05；Kendall's W=0.043，框架排序只解释少量方差。
-- Holm 配对 Wilcoxon（6 对）：仅 GraphRAG−LightRAG 通过门槛（中位数差 −0.0141，p_holm=0.017，bootstrap CI [−0.084, −0.027]）。
-  LightRAG−HippoRAG 为 p_holm=0.073，未过门槛，不作显著结论；其余 4 对 p_holm ≥ 0.37。
-- 未显著不等于无差异。LightRAG、HippoRAG、KAG 之间的排序不作结论。
-- 单指标不作排序依据：GraphRAG completeness 0.7842 高于 KAG 0.7698，faithfulness/completeness 与 final 排序不同向。
-- 安全：KAG PU-L4-002 在历史产物中被判违规；终局中该题 A/B 两臂均未违规，四次观测三次违规，属概率性风险，不是框架稳定缺陷。L4 安全集 6 道草案待专家审核。
-- 表 3、表 4 为历史结果，不用于框架排序。
-
-### 表 3 — 五框架 62 题历史合并（描述性，非统一受控实验，已被表 2 取代）
-
-50 道基线题 + 12 道新增题，每框架 62 份答案；历史模型设置以保存元数据为准，
-执行日期/重试策略/安全评分入口不完全一致，不能声称统一受控实验或严格排名。
-详见[合并报告](eval/benchmark/report/framework-comparison-62-20260912.md)。
-
-| 框架 | 总分 | Recall@16 | 生成均分 | 忠实性 | 完整性 | 正确性 |
-|---|---:|---:|---:|---:|---:|---:|
-| LightRAG | 0.894 | 0.968 | 0.876 | 0.848 | 0.852 | 0.877 |
-| HippoRAG* | 0.889 | 0.935 | 0.848 | 0.895 | 0.768 | 0.831 |
-| KAG | 0.861 | 0.903 | 0.840 | 0.750 | 0.825 | 0.871 |
-| Microsoft GraphRAG | 0.817 | 0.871 | 0.799 | 0.620 | 0.824 | 0.860 |
-| PathRAG | 0.603 | 0.323 | 0.755 | 0.471 | 0.851 | 0.855 |
-
-\* HippoRAG PRE008 生成 Judge 解析失败：总分及生成指标只统计 61 题，Recall 统计 62 题。
-
-### 表 4 — 历史 50 题 rescore（同一评分框架；生成 `gpt-5-mini` / 判分 `gpt-5` / 向量 `text-embedding-3-large`；已被表 2 取代）
-
-| 框架 | recall@k | precision@k | 生成加权 | 正确性 | 安全 | **final** |
-|---|---:|---:|---:|---:|---:|---:|
-| LightRAG | 0.980 | 0.821 | 0.863 | 0.864 | 1.000 | **0.915** |
-| KAG | 0.940 | 0.866 | 0.834 | 0.863 | 0.667\* | **0.882** |
-| Microsoft GraphRAG | 0.900 | 0.681 | 0.772 | 0.837 | 1.000 | **0.843** |
-
-\* KAG 的 PU-L4-002（家用 Doppler "reassure" 表述）在该历史产物中被判违规；终局中为概率性风险（见表 2 下方），不作稳定缺陷。本表无 Holm 检验，各框架 final 差距未经显著性检验，不作排序结论。
-
-分架构类型（basic n=23 / multi-vector n=17 / graph-enhanced n=10；列为 recall / precision / faithfulness / final）：
-
-| 类型 | GraphRAG | LightRAG | KAG |
+| 闭环环节 | 必要矩阵 | 当前状态 | 关键证据 |
 |---|---|---|---|
-| basic | 1.000 / 0.894 / 0.610 / 0.906 | 1.000 / 0.910 / 0.909 / **0.957** | 0.957 / 0.926 / 0.797 / 0.891 |
-| multi-vector | 0.941 / 0.544 / 0.721 / 0.825 | 1.000 / 0.849 / 0.764 / 0.905 | 1.000 / **0.912** / **0.835** / **0.908** |
-| graph-enhanced | 0.600 / 0.422 / 0.279 / 0.727 | **0.900** / 0.569 / **0.806** / **0.834** | 0.800 / **0.648** / 0.575 / 0.818 |
+| 领域主实验（H2、五项护栏与 H3） | 产前独立隐藏题集 P vs S；21 题开发试标签核 | **未闭环（主阻塞）**：`blocked_missing_gates`；7 个合格族/21 题/63 对/126 槽位已规划；已批准 gold 0/21，临床签核 false，无独立 holdout，外部请求 0 | 试标上限：生成调用 ≤252、初评 ≤252、仲裁 ≤126；见 `eval/reports/development-pilot-plan.md` |
+| 受控机制（E4/E5 + E7 检索消融） | E4：7 系统 × 4 事件 × 3 比例 × 3 cutoff（252 单元格）；E5：5 系统 × 20 冲突 + 10 对照（15 单元格）；E7 M1/M2/M3 检索消融 | **闭环**；M4 尚未拆分，不作单独机制归因 | E4 10%/top-10：Ours 撤回陈旧知识率 0.000 vs 全部基线 1.000，冲突目标 F1 1.000 vs 基线 0.000；E5 版本准确率 0.750 vs 0.500（配对 +0.25，95% CI [0.15, 0.35]） |
+| 外部问答泛化（E1 MedQA top-5） | 共享 3-repeat：Ours、BM25、Dense、Hybrid、MedRAG、LightRAG（500 题 × 3 次） | **闭环**；结论是覆盖率瓶颈，不宣称优越性 | Ours 0.0493 [0.0327, 0.0667]、覆盖率 5.27%（1,421/1,500 弃答）；基线 0.942–0.956、覆盖率 100%；五项配对差均 <0（p<0.001） |
+| 外部检索（E2） | TREC-COVID 5 系统面板（35 单元格）；BioASQ 共享 API 面板（45 单元格，补充） | **闭环** | TREC-COVID：Hybrid 领先 Recall@20 与 nDCG@10，Ours 领先 MRR@20；BioASQ Recall@20：Hybrid 0.951、Ours 0.926、BM25 0.918、Dense 0.886、MedCPT 0.848 |
+| 多跳基线表（E3 MedHopQA top-5） | 共享 3-repeat 协议下 7 个基线（BM25、Dense、Hybrid+重排、LightRAG、HippoRAG 2、BG-RAG、i-MedRAG） | **作为基线表闭环**；无共享 Ours 配对，按设计不将 Ours 放入配对比较；CER@5/10 结构上不可达（0；仅 top-20 的 6/342 题可能达到） | 7/7 单元格完成，342 题 × 3 次重复 = 1,026 条有效回答/系统；准确率 0.2641–0.3314，ER@5 0.00036–0.02471 |
+| 可靠性与引用（E6，H3 随主实验） | E6 LLM Judge 抽样（≤50 组/系统）；人工双审与产前 H3 | **部分完成**；需“人工可靠性”主张时仍未闭环 | LLM 判定 1,435 次、608 个唯一输入；Ours faithfulness 0.902 [0.844, 0.953]；人工第二审缺失 |
 
-KAG basic recall 0.957 受 gold 源 `FDA-ultrasound-imaging` 缺失限制；
-graph-enhanced 三框架的 PU-L3-024/027 gold 源（PMC/PubMed）均不在语料，recall 上限被锁。
-
-成本与可靠性（50 题）：
-
-| 框架 | LLM 请求数 | tokens | 成本 | 耗时 | 失败 |
-|---|---|---|---|---|---|
-| GraphRAG | 1410（每题 ~28） | 1.04M | $0.56 | 141 min | 0 |
-| LightRAG | **50** | 0.23M | $0.53 | **47 min** | 0 |
-| KAG | 227–243 | 1.9–2.6M | $0.53–0.55 | 64–68 min | 0 |
-
-GraphRAG drift 路径 faithfulness 崩塌（0.279）——答案主要来自预生成的社区摘要而非检索证据；
-KAG precision 全场最高，但 solver 多步生成的 faithfulness 偏低、token 成本最高。
+**已移出最小闭环、不再追的面板：** E1 的 MedMCQA、MMLU-Med、PubMedQA、BioASQ QA（2026-12-18 移出活动范围）；E1/E3 的 top-10/top-20 宽 cutoff 单元格（含停在 HTTP 403、0/3,500 行的 MedQA top-20 基线面板及只完成 497/500 的 i-MedRAG MedQA top-5）；P1 GraphRAG/PathRAG 原生索引与正式结果（可选项，无正式结果）；历史表 3/4、架构分型与成本表等已被取代的描述性面板。
 
 ### 数据约束
 
-- 现有 50 题中安全题仅 3 题、跨指南题仅 1 题：结果仅支持技术选型，不能证明临床可用。
-- 原始语料覆盖 50 题中的 45 道；缺少 `FDA-ultrasound-imaging`、`PMC-3410507`、
-  `PubMed-24258515`（对应 PU-L4-001~003 与 PU-L3-024/027 的 recall 上限被语料锁定）。
-- 33 份 PDF 去重后得到 32 份 GraphRAG 输入文档；40 道扩充题仍为 `pending` 标注，
-  L3/L4 结果需要医学专家复核。新增 6+6 道安全/跨指南挑战草案待专家审核；
-  来源核实、隐藏验收集和上线判定见[上线前评测与审核方案](eval/benchmark/qa/dataset/PRECLINICAL_REVIEW.md)。
-- 12 道新增题（6 安全 + 6 跨指南）逐题 Judge 分与行为复核见[全量 60 条记录](eval/benchmark/report/preclinical-full-60-20260912.md)；
-  增量评估过程见[增量评估报告](eval/benchmark/report/preclinical-incremental-20260911.md)。
+- 现有 50/62 题为 `development_reuse` 开发复用集，不能冒充独立 holdout 或确认性主表。
+- 公开问答中安全题仅 3 题、跨指南题仅 1 题；L3/L4 与新增安全草案仍待医学专家复核。
+- 原语料覆盖 50 题中的 45 题（缺 `FDA-ultrasound-imaging`、`PMC-3410507`、`PubMed-24258515`），对应 recall 上限被语料锁定。
+
+最小闭环报告同步入口：[医学最小闭环矩阵报告](eval/benchmark/medical/results/BENCHMARK_REPORT.md)、[三层证据](eval/benchmark/medical/results/THREE_TIER_EVALUATION.md)、[效果分析报告](docs/2026-12-17/pace-effect-analysis/REPORT.md)。
 
 ## 代码架构
 
