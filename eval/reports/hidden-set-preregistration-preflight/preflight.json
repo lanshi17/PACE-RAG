@@ -1,0 +1,194 @@
+{
+  "capacity": {
+    "computed": {
+      "base_family_quota": 60,
+      "catalog_documents": 33,
+      "catalog_statuses": {
+        "duplicate": 7,
+        "ok": 26
+      },
+      "deficit_if_missing_source_exempt": 32,
+      "deficit_with_bilateral_conflict_files": 36,
+      "distinct_available_pdfs": 26,
+      "hidden_families_assigned": 0,
+      "hidden_questions_authored": 0,
+      "max_families_upper_bound_with_exempt_missing_source": 28,
+      "minimum_distinct_files_if_missing_source_exempt": 58,
+      "minimum_distinct_files_with_two_side_conflicts": 62,
+      "pdfs_in_development_locators": 8,
+      "quota_strata": 16,
+      "source_disjoint_base_frame_feasible": false,
+      "source_disjoint_bilateral_frame_feasible": false
+    },
+    "frozen_precheck_decision": {
+      "capacity_passed": false,
+      "confirmatory_five_task_frame_feasible": false,
+      "confirmatory_status": "stopped_at_development_panel_only",
+      "confirmed_N": null,
+      "development_panel_route": "allowed_only_after_approved_gold_and_clinical_signoff",
+      "hidden_execution_allowed": false,
+      "next_required_actions": [
+        "clinical lead reviews and signs the 7 remaining eligible development family rubrics/gold",
+        "rewrite GA-01 and CE-02 as whole families and re-review before they can re-enter the pilot pool",
+        "record a predeclared supplementary development batch for missing strata before any results",
+        "if pursuing the five-task confirmatory frame, obtain 4 independent same-scope true-conflict groups with two locatable sources each and a new frozen corpus/time view"
+      ],
+      "stop_rule_triggered": true,
+      "true_conflict_passed": false
+    },
+    "frozen_precheck_mismatches": {}
+  },
+  "decision": {
+    "capacity_passed": false,
+    "confirmatory_five_task_frame_feasible": false,
+    "confirmed_N": null,
+    "external_requests": 0,
+    "hidden_execution_allowed": false,
+    "hidden_questions_authored": 0,
+    "next_required_actions": [
+      "clinical lead reviews and signs the 7 remaining eligible development family rubrics/gold",
+      "rewrite GA-01 and CE-02 as whole families and re-review before they can re-enter the pilot pool",
+      "record a predeclared supplementary development batch for missing strata before any results",
+      "if pursuing the five-task confirmatory frame, obtain 4 independent same-scope true-conflict groups with two locatable sources each and a new frozen corpus/time view",
+      "after development-pilot data exists, compute and freeze confirmed N with the v7 interpretation rule under predeclared limits",
+      "before any hidden output, freeze the hidden roster/gold, preregistration record, clinical and statistical sign-offs in a new protocol version"
+    ],
+    "status": "blocked_pre_hidden_set",
+    "true_conflict_passed": false
+  },
+  "design_freeze": {
+    "bound_files": 39,
+    "bound_files_verified": true,
+    "closed_gates": {
+      "H2_supported": false,
+      "automatic_acceptance": false,
+      "clinical_signoff": false,
+      "evidence_review_passed": false,
+      "hidden_execution_allowed": false,
+      "registered": false,
+      "statistical_signoff": false
+    },
+    "confirmed_N": null,
+    "frozen_at_utc": "2026-12-22T03:15:06Z",
+    "protocol": "docs/2026-12-22/pace-confirmatory-protocol-v7.md",
+    "status": "design_frozen_unsigned_pending_signoff"
+  },
+  "development_pilot_gate": {
+    "approved_gold_questions": 0,
+    "approved_gold_questions_required": 21,
+    "canonical_gold_present": false,
+    "canonical_signoff_present": false,
+    "clinical_signoff": false,
+    "executable": false,
+    "external_requests": 0,
+    "hidden_execution_allowed": false,
+    "plan_status": "blocked_missing_gates",
+    "prereview_package_approval_state": {
+      "approved_gold_questions": 0,
+      "clinical_signoff": false,
+      "execution_gate_ready": false,
+      "external_requests": 0,
+      "gold_inferred": false,
+      "hidden_execution_allowed": false
+    },
+    "signoff_gate_ready": false
+  },
+  "hidden_allocation": {
+    "actual_assigned_families": 0,
+    "actual_authored_questions": 0,
+    "assigned_slot_count": 0,
+    "gold_frozen": false,
+    "planned_family_slots": 60,
+    "planned_variants_per_family": 3,
+    "quota_strata": 16,
+    "status": "allocation_only_not_hidden_dataset",
+    "strata_counts": {
+      "apparent_scope_difference": 2,
+      "budget_competition": 4,
+      "confirmed_same_scope_conflict": 4,
+      "duplicate_origin": 4,
+      "exact_boundary": 4,
+      "method_reference_compatibility": 4,
+      "missing_condition": 4,
+      "missing_source_behavior": 2,
+      "partial_information": 4,
+      "population_scope": 4,
+      "same_source_complement": 4,
+      "straddling_interval": 4,
+      "sufficient_information_control": 4,
+      "technical_feasibility": 4,
+      "version_scope": 4,
+      "within_window_control": 4
+    }
+  },
+  "readiness": {
+    "blockers": [
+      "source-disjoint frame infeasible: 26 available PDFs vs 58 required (missing-source exempt) and 62 with bilateral conflicts; upper bound 28 families < base quota 60",
+      "true conflicts unavailable: 0/4 confirmed groups, 0 bilateral source pairs verified, clinical adjudication absent",
+      "hidden pool empty: 0/60 families assigned, 0 questions authored",
+      "hidden gold is not frozen",
+      "development-pilot gate is blocked_missing_gates: approved gold 0/21, clinical sign-off false",
+      "no paired development-pilot P/S answer data in records; confirmed N cannot be planned",
+      "confirmed N is null and the v7 interpretation rule has no proposed N; the numerical-only N=60 control is synthetic and not a real proposal",
+      "registration, clinical sign-off and statistical sign-off gates are all false",
+      "hidden execution is not allowed"
+    ],
+    "checks": {
+      "bilateral_conflict_frame_capacity": false,
+      "clinical_statistical_registration_signoffs": false,
+      "confirmed_N_and_statistical_preregistration": false,
+      "design_freeze_integrity": true,
+      "development_pilot_gold_and_signoff": false,
+      "hidden_allocation_and_question_authorship": false,
+      "hidden_execution_gate_open": false,
+      "hidden_gold_frozen": false,
+      "paired_pilot_data_for_sizing": false,
+      "source_disjoint_frame_capacity": false,
+      "true_conflict_groups_and_bilateral_sources": false
+    },
+    "ready_to_freeze_hidden_set_preregistration": false
+  },
+  "schema_version": "pace-hidden-set-preregistration-preflight-v1",
+  "scope": "read_only_preflight_no_model_or_network_calls_no_hidden_questions_no_gold_inference",
+  "source_drift_errors": [],
+  "statistical_planning": {
+    "annotation_check": {
+      "answer_pilot_in_records": false,
+      "approved_gold_in_records": 0,
+      "distinct_questions_across_stages": 27,
+      "new_submissions_since_seals": 0
+    },
+    "confirmed_N": null,
+    "constructed_counterexample": {
+      "H2_supported": false,
+      "confirmed_N": null,
+      "hidden_execution_allowed": false,
+      "scope": "nonmedical_constructed_examples_only_no_power_estimate"
+    },
+    "interpretation_required_hidden_execution_allowed": false,
+    "interpretation_required_proposed_N_only": null,
+    "interpretation_rule": "v7_six_endpoints_no_pause_at_least_partial_qualified_replacement",
+    "numerical_only_control_is_real_proposal": false,
+    "numerical_only_control_proposed_N_only": 60,
+    "paired_pilot_data_in_records": false,
+    "scope": "synthetic_stop_control_not_a_real_sizing_proposal",
+    "test_limits": {
+      "answer_arbitrations": 1080,
+      "generation_calls": 2160,
+      "initial_answer_reads": 2160,
+      "other_family_cap": 60
+    },
+    "worlds_per_cell": 18445
+  },
+  "status": "blocked_pre_hidden_set",
+  "true_conflicts": {
+    "allocated_groups": 0,
+    "bilateral_source_pairs_verified": 0,
+    "clinical_adjudication_present": false,
+    "confirmed_groups": 0,
+    "missing_source_placeholder_family": "R2-DEV-VC-02",
+    "missing_source_placeholder_status": "blocked_missing_bilateral_sources",
+    "program_decides_conflicts": false,
+    "required_independent_same_scope_groups": 4
+  }
+}

@@ -92,3 +92,11 @@ unarbitrated input (not gold), fillable gold/sign-off working copies, and a
 sha256 provenance record. Its `--draft-gold` / `--draft-signoff` check reports
 structural completeness before clinical signing; it never approves gold, never
 writes canonical sign-off files, and never opens the execution gate.
+
+`src/pace_rag_eval/hidden_set_preregistration_preflight.py` checks the
+hidden-set freeze and statistical-planning prerequisites read-only and writes
+`reports/hidden-set-preregistration-preflight/`. It recomputes freeze bindings
+and capacity/allocation facts, verifies `confirmed_N=null` and the absence of
+paired pilot data, and exits nonzero from `--check` while prerequisites remain
+unmet (`blocked_pre_hidden_set`); it authors no hidden questions, infers no
+gold, and makes no model or network calls.

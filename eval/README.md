@@ -199,6 +199,26 @@ eligible development families / 21 questions:
   --draft-signoff reports/development-pilot-prereview/signoff-review-template.json
 ```
 
+### Hidden-set preflight and statistical-plan precheck
+
+`src/pace_rag_eval/hidden_set_preregistration_preflight.py` produces a read-only
+preflight package under `reports/hidden-set-preregistration-preflight/` for
+the independent hidden-set freeze and statistical planning prerequisites. It
+recomputes the v7 freeze bindings and corpus/hidden-allocation facts against
+the frozen 2026-12-23 precheck, and reports the readiness matrix, blockers, and
+required next actions. Current status is `blocked_pre_hidden_set`:
+`ready_to_freeze_hidden_set_preregistration=false`, `confirmed_N=null`,
+`hidden_execution_allowed=false`, `external_requests=0`, and zero hidden
+questions authored. The v7 interpretation rule yields no proposed N; the
+numeric-only N=60 control is a synthetic stop-rule control, not a real sizing
+proposal. `--check` exits nonzero while any prerequisite is unmet.
+
+```bash
+../.venv/bin/python src/pace_rag_eval/hidden_set_preregistration_preflight.py \
+  --out-dir reports/hidden-set-preregistration-preflight
+../.venv/bin/python src/pace_rag_eval/hidden_set_preregistration_preflight.py --check
+```
+
 ## Ours pipeline snapshots
 
 `ours/` keeps self-contained code snapshots of the PACE/Ours pipeline at each
