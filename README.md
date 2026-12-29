@@ -70,6 +70,22 @@ if isinstance(decision, CheckedAnswer):
 派生条件直接融入既有查询条件，患者上下文仅用于提示词中的适用性说明，不新增响应子字段；
 患者上下文不是证据，不得作为 `[E#]` 引用或据此新增证据之外的医学结论。
 
+### gRPC 服务适配器
+
+`src/prenatal_rag/service/grpc_server.py` 提供 `upc.pace.v1.PaceKbService`（`Search` / `Verify` / `Read`），
+复用与 HTTP adapter 相同的 `PaceKbHttpService` 参数校验、响应构造和核心 `search` / `verify` / `read`，
+不改变 `pace-kb-v2` 字段与 fail-closed 行为：
+
+- 缺少 BM25 或向量通道、索引过期/检索资源缺失 → `FAILED_PRECONDITION`
+  （`ErrorInfo.reason=PACE_RETRIEVAL_UNCONFIGURED`）；参数错误 → `INVALID_ARGUMENT`；
+  `Read` 未知锚点 → `NOT_FOUND`；不把 fail-closed 包装成空证据成功响应。
+- 同时注册标准 `grpc.health.v1.Health` 与 reflection；`start_grpc_server(...)` 在 `port=0` 时返回实际
+  监听端口。环境变量：`PACE_GRPC_HOST`（默认 `127.0.0.1`）、`PACE_GRPC_PORT`（默认 `8101`）、
+  `PACE_GRPC_MAX_MESSAGE_BYTES`、`PACE_GRPC_REFLECTION_ENABLED`、`PACE_GRPC_TLS_ENABLED` /
+  `PACE_GRPC_TLS_CERT` / `PACE_GRPC_TLS_KEY` / `PACE_GRPC_TLS_CLIENT_CA`。
+- 请求的 `conditions`、`comparison`、`patient`（Phenopacket v2 顶层字段）由 adapter 展平为现有服务
+  请求结构；`budget` / `trace` / 映射类诊断字段用 `google.protobuf.Struct` 承载。
+
 公开考试评测通过 [NativeQA](eval/benchmark/medical/systems/ours.py) 使用独立决策类型。
 `CitedChoice` 记录可定位引用，`ExamChoice` 仅用于选择题计分，二者均无临床发布权限。
 见 [覆盖率、准确率与引用权衡](docs/2026-12-17/native-qa.md)。

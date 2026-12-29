@@ -9,6 +9,9 @@ description = "Prenatal ultrasound GraphRAG corpus and benchmark"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "grpcio>=1.80",
+    "grpcio-health-checking>=1.80",
+    "grpcio-reflection>=1.80",
     "graphrag>=3.1.1",
     "jupyterlab>=4.6.3",
     "phenopackets>=2.0.2.post5,<3.0.0",
@@ -31,10 +34,14 @@ benchmark = [
 reme = [
     "reme-ai[decision]==0.4.2.3",
 ]
+# Regenerate checked-in src/upc/*_pb2*.py from ../proto (not needed at runtime).
+grpc-tools = [
+    "grpcio-tools>=1.80,<1.82",
+]
 
 [tool.setuptools.packages.find]
 where = ["src", "eval"]
-include = ["prenatal_rag*", "pace_runtime*", "benchmark*"]
+include = ["prenatal_rag*", "pace_runtime*", "benchmark*", "upc*"]
 namespaces = false
 
 [tool.pyright]
