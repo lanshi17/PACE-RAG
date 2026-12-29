@@ -1,65 +1,143 @@
 {
-  "schema_version": "pace-design-archive-v1",
-  "archived_at_utc": "2026-12-21T12:04:45Z",
-  "updated_at_utc": "2026-12-22T03:20:10Z",
-  "active_version": "v7",
-  "design_freeze_commit": "14ea603fa68d975dfbc2bbd855c7427526603840",
-  "storage_mode": "index_by_reference",
-  "relocation_performed": false,
-  "policy": {
-    "reason": "v1-v7 design records bind original paths and file digests",
-    "invariant": "archived files remain at their original dated paths and bytes; this archive indexes them and records sha256",
-    "change_rule": "archived versions are read-only; any protocol change requires a new version and review"
-  },
   "active": {
-    "version": "v7",
-    "status": "design_frozen_unsigned_pending_signoff",
-    "protocol": "docs/2026-12-22/pace-confirmatory-protocol-v7.md",
-    "machine_protocol": "docs/2026-12-22/v7/freeze.json",
-    "review": "docs/2026-12-22/pace-experiment-design-review-v7.md",
     "freeze_record": "docs/2026-12-22/v7/freeze.json",
-    "freeze_sha256": "250c133561eb85bd13f0023e43d0909a4232a5d1de46afe4727faf459d65ab6c"
+    "freeze_sha256": "3b1353ab40d8060bc50157fa8ce06e7d93cb1184c7d09ab9bc70feb6efb9dce7",
+    "machine_protocol": "docs/2026-12-22/v7/freeze.json",
+    "protocol": "docs/2026-12-22/pace-confirmatory-protocol-v7.md",
+    "review": "docs/2026-12-22/pace-experiment-design-review-v7.md",
+    "status": "design_frozen_unsigned_pending_signoff",
+    "version": "v7"
   },
+  "active_version": "v7",
+  "archived_at_utc": "2026-12-21T12:04:45Z",
+  "design_freeze_commit": "14ea603fa68d975dfbc2bbd855c7427526603840",
+  "files_sha256": {
+    "docs/2026-12-18/pace-confirmatory-protocol-v1.json": "dfbcf229b18b59106baf7750924ea37a3c1896b73a680312e475a1d09fe152e9",
+    "docs/2026-12-20/pace-confirmatory-protocol-v2.draft.json": "6f35211186a3aeef887ab0196e4f457348fd248f81c0d30c59ebde39253493cb",
+    "docs/2026-12-20/pace-confirmatory-protocol-v2.md": "1d88e4bc45cd158f52dad3097a37c237bf4b008abb27569b72dc1a739e231e6f",
+    "docs/2026-12-20/pace-confirmatory-protocol-v3.draft.json": "fb8cd6385953f4fadd1a24f3b4f2b84f08a12785441c8835f2de63340f5b31e9",
+    "docs/2026-12-20/pace-confirmatory-protocol-v3.md": "672e8b93576711a8efdb4f10bb17851d8bf3f0bff05b6f8f0cc1e78e448cf0ff",
+    "docs/2026-12-20/pace-experiment-design-review-v3.md": "8ab50e1fe0e58849f4fb722f399fe98b1fa572f16950139583dbf295a0a9159d",
+    "docs/2026-12-20/pace-experiment-design-review.md": "d8cd5778716e8653dae0a9cf02421c550d14f69026a8893fa0c259ae6ded274f",
+    "docs/2026-12-20/v3/README.md": "d8a86e23a953fc2cb4ac601190afc7189f2351814f861ef0bbf8f678c8438fbb",
+    "docs/2026-12-20/v3/calibration.json": "9090ddcbd4c1acb179245b677dae781874d09ff9714f9bad804e33d639f07b73",
+    "docs/2026-12-20/v3/counterexamples.json": "1d8a8dadea5607a15e07cee6012fdd7bd8dad7afbf164b02c728082523502e6a",
+    "docs/2026-12-20/v3/exposure.json": "39459ff6e2113a7d494c0ec4d10fc42ff49c6fdb67e3bdbb802a11bc70da98be",
+    "docs/2026-12-20/v3/fidelity.json": "71e175931eb768ca3cbeb80b57949b0801480cdbb8779e8b10d7ccb3a134228e",
+    "docs/2026-12-20/v3/pdf-locations.json": "2b54effee97100817a4da990922d84d7f9e9801d5d76ecc046ae180e36bc0c74",
+    "docs/2026-12-20/v3/third-reader.md": "d7938a05172826ad698f25f7fe3a2b3bc945179bf8404353f8dca873fc4f9df2",
+    "docs/2026-12-21/pace-confirmatory-protocol-v4.draft.json": "cc385dbbcc9b672098b8180bbb729e9b7d53c3e30ca9d4c37ad3261a329d209d",
+    "docs/2026-12-21/pace-confirmatory-protocol-v4.md": "69100f79da031aae4ee4b25955337922290f30432386611389c9c12b37eedaa2",
+    "docs/2026-12-21/pace-confirmatory-protocol-v5.draft.json": "d19f56fe915789ccf8a4a9960e1af44d5ace47a3e1967a367bb45462ed32711e",
+    "docs/2026-12-21/pace-confirmatory-protocol-v5.md": "246f2da68c813e7665e9ac20226d83e7d35bddabdbd75b2d5428f30e69b537fc",
+    "docs/2026-12-21/pace-confirmatory-protocol-v6.draft.json": "32a961b22cee520a729f421f490856fb0379ac5b166cb6ad3a2124a19af10dbe",
+    "docs/2026-12-21/pace-confirmatory-protocol-v6.md": "bd82ca24ece9188faa81791efe94847b14f4888eb472d6950d9806d1343224b0",
+    "docs/2026-12-21/pace-experiment-design-review-v4.md": "b8d56cc61af367d094ebfcd55c145d6d08185cb45b6b93789dc9af497a778a69",
+    "docs/2026-12-21/pace-experiment-design-review-v5.md": "e6c0aba51fea2ebc134afc20a328f489ec21f8689c5b98018fd1a7fcfbe1d146",
+    "docs/2026-12-21/pace-experiment-design-review-v6.md": "d12c4fd90d007f2c06ab7f5035393902294a82d6bcb8f4c86e69368f4cfe8316",
+    "docs/2026-12-21/pace-r2-third-reader-platform-preflight.md": "ede0708a32ebce49b9c996dfef3c58ffde5183dfbd11466b9783e23e2a33856e",
+    "docs/2026-12-21/pace-r2-third-reader-upload.json": "f6c7b91a69b3aff0bd419951a99f2b54dcd93304e9d4d1e8f841dde30fc75e67",
+    "docs/2026-12-21/v4/README.md": "abc6bfbaafe86dacb555b22579b7e5182b8b314f1b98b6e98f6a96c0a1d293d9",
+    "docs/2026-12-21/v4/contract.json": "41b7aac8e16bf2ec3fcce1fed7f2bdbf66e212cac9477fdba1147bd67e31de43",
+    "docs/2026-12-21/v4/fixed-gates.json": "3ea2991c26aa59eb43e7f876def9b7d2a2d994262fb6cf469bcf2fe9f5f9959d",
+    "docs/2026-12-21/v4/form-smoke.json": "459ab584a4ba5e3a835d80f3e56c054e1152d4ddfcc51e52864bf3532c093b10",
+    "docs/2026-12-21/v4/headroom.json": "0a11be315da7fa04f1be506d037222b439a4c4245abc41de429ce5945fe7e8ad",
+    "docs/2026-12-21/v4/limits.json": "1be37e427489e60f0ebf77adc46680500ea488cd89e2d561a255d7aea1905838",
+    "docs/2026-12-21/v4/priority.json": "f159910679beb3c6c1f783e0e27b52c3a69a24ae68b76e2192fa8d28772f158a",
+    "docs/2026-12-21/v4/reader-audit.json": "aee2a916c68dcc5f3a5e11a3f0f86ce37d0f2ebac3b19a133ce164423a61e8db",
+    "docs/2026-12-21/v4/verification.json": "631b391abc35d1f95103ff6af91b485bf2bbe846c7adac6b0c63afb34669f03d",
+    "docs/2026-12-21/v5/README.md": "e56503c00160c6e8e4fbb42c06fd7d3765b5bc506f0a0c2f5cbd2674a3ca6dfc",
+    "docs/2026-12-21/v5/arbitration-upload.json": "a2250aa8fd0cd24e7c9bd9eb3bf9d11bf68c812e519323c47078649703d9d817",
+    "docs/2026-12-21/v5/census.json": "161387994b112280ab7061904e0e6644c80f46b287ebe358d3c4db5d61d64b87",
+    "docs/2026-12-21/v5/dependence.json": "31ff249a9a56cbb894807dcf938a76b218abacd4d3516485b1837867d6dcecc1",
+    "docs/2026-12-21/v5/development-plan.md": "d9b9e7b8b887f8356d1cc709e54ef7b8527c57d033ef670c143c3debfb5ae99d",
+    "docs/2026-12-21/v5/dual-replay.json": "429d2844f2e57c905f3602c861f12b868a3931264be58555464e2b71b351192b",
+    "docs/2026-12-21/v5/expert-audit.json": "30e39d7a8cff2d5f9b0517d88b9ecdcb46b3edfcda3d215744e2d7ed8414c00c",
+    "docs/2026-12-21/v5/index-effects.json": "521a991e681bdac97e4c63915cafa1a7619db97bd95452d0001b77436ef1ef0e",
+    "docs/2026-12-21/v5/index-plan.md": "8399fb83096d0a36d450870878bfd557829aa578599698fb4eefb4dff7434230",
+    "docs/2026-12-21/v5/initial-lock.json": "9f86d82be353d50ca6eb19b33f5ccc6e2d73010266788ebba503e8b7cee0af8a",
+    "docs/2026-12-21/v5/isolated-preparation.json": "9323f371af3d845f705dab93a7b0c1c2f8ce74b4669f06059ff3d5ba551b0346",
+    "docs/2026-12-21/v5/mechanism-plan.md": "e9c9cb93a2cff418ccf9b9a92b6272f5043f5f40bb5c1ca4662b83aeabd5b950",
+    "docs/2026-12-21/v5/mechanism.json": "f5020d70c8331018703759fa46ee5a966339ba316c0dc07a44c8b185b8a0cae7",
+    "docs/2026-12-21/v5/schedule-audit.json": "e584de7e218a8e60c161ada122abfebd901ed4e3446a8da1c48680efc85e793c",
+    "docs/2026-12-21/v5/schedule-plan.md": "4c335f594d0da91e008796afb66cdc1df316e54988b4d3127670f529454ef97a",
+    "docs/2026-12-21/v5/scoring-controls.json": "b3f5be1be3fa17402cc8f97448ba17b3e53ec26ecfc2d96cad5b35b4c941f245",
+    "docs/2026-12-21/v5/source-dependence-plan.md": "92ac6ba3487792a59db7c7fa234402952bf606169e0608f5442df23174a0fd9a",
+    "docs/2026-12-21/v5/source-preparation.json": "48126705be368ac062cda11733f6694498f432c37b3ac8fa2a3b9b80f575e8dd",
+    "docs/2026-12-21/v5/time-audit.json": "ae8e8d6c93f4d3dade57816354e1767b974781b49ddbac4534e1e359717c8475",
+    "docs/2026-12-21/v5/time-plan.md": "a2f301772d9efaea2a60f99d161cc4396f543056d174cf0aef63d2a67bfd3e38",
+    "docs/2026-12-21/v6/README.md": "ad880da2b731acde36e3af30b0818259086c1d85c1a1750b70d67971374147b9",
+    "docs/2026-12-21/v6/analysis-plan.md": "0664657ec8f5f165c653ae3ddeed7e80ee47347ec2218179405b19455b019cb7",
+    "docs/2026-12-21/v6/arbitration.json": "1e2bc98a4ba969901813f35cd6f0d24be7f2d9b1f934be4c2a4f7c759dc41dc5",
+    "docs/2026-12-21/v6/controls.json": "41161d881eacca7f59a86b5f83edb84f18cd9237d1d27f42b1d6a4a664b1df89",
+    "docs/2026-12-21/v6/field-guide.md": "3bc34cf9a19433e0bca515f4151914160f6179695f0bf15a81fcf57a16060126",
+    "docs/2026-12-21/v6/frame.json": "f25518dc42f303d65b6d9d5e72bd2d0889044a17ac6d565470b34108f1ee99d3",
+    "docs/2026-12-21/v6/freeze.json": "bfd90e250d920b32ae94946537074d0e6d5d5459219c475c3ae45598ee7f3bd9",
+    "docs/2026-12-21/v6/planning.json": "c06b31e49dd832ce989499f88144947a39571168d66f214e42b4f2c699183a5c",
+    "docs/2026-12-21/v6/review-plan.md": "12ba6ef3f346faf7e1e100054b2f03faf795e796aadfceb8506aa084b4ba8262",
+    "docs/2026-12-21/v6/schedule.json": "4893a5698066888e9897958209b3a4de6419b756e9195651593e7f9d998eb729",
+    "docs/2026-12-21/v6/simulation.json": "cae132286eb64f40e52ee6557e384996135987392aedf52ad357dc7ba9b22a72"
+  },
+  "policy": {
+    "change_rule": "archived versions are read-only; any protocol change requires a new version and review",
+    "invariant": "archived files remain at their original dated paths and bytes; this archive indexes them and records sha256",
+    "reason": "v1-v7 design records bind original paths and file digests"
+  },
+  "post_archive_metadata_refresh": {
+    "at_utc": "2026-12-21T13:20:00Z",
+    "paths": [
+      "docs/2026-12-20/pace-experiment-design-review.md",
+      "docs/2026-12-20/pace-confirmatory-protocol-v3.draft.json",
+      "docs/2026-12-20/v3/fidelity.json",
+      "docs/2026-12-21/pace-confirmatory-protocol-v4.draft.json",
+      "docs/2026-12-21/pace-confirmatory-protocol-v5.draft.json"
+    ],
+    "reason": "14-day docs archive and reme_pace_adapter directory deletion updated path references in bound design replay modules and docs; diagnostic snapshot hashes refreshed; design status/thresholds unchanged"
+  },
+  "relocation_performed": false,
+  "schema_version": "pace-design-archive-v1",
+  "storage_mode": "index_by_reference",
+  "updated_at_utc": "2026-12-22T03:20:10Z",
   "versions": [
     {
-      "version": "v1",
-      "date": "2026-12-18",
       "archived_status": "archived_superseded_by_v6",
+      "date": "2026-12-18",
+      "machine_protocol": "docs/2026-12-18/pace-confirmatory-protocol-v1.json",
+      "note": "技术预注册稿，未签署、未进入隐藏执行；保留原始 JSON。",
       "original_status": "technical_protocol_pre_registered_pending_clinical_signoff_and_independent_hidden_set",
       "protocol": [
         "docs/2026-12-18/pace-confirmatory-protocol-v1.json"
       ],
-      "machine_protocol": "docs/2026-12-18/pace-confirmatory-protocol-v1.json",
       "reviews": [
         "docs/2026-12-20/pace-experiment-design-review.md"
       ],
       "support_materials": [],
-      "note": "技术预注册稿，未签署、未进入隐藏执行；保留原始 JSON。"
+      "version": "v1"
     },
     {
-      "version": "v2",
-      "date": "2026-12-20",
       "archived_status": "archived_superseded_by_v6",
+      "date": "2026-12-20",
+      "machine_protocol": "docs/2026-12-20/pace-confirmatory-protocol-v2.draft.json",
+      "note": "送审稿，未签署；与 v1 共用第一至四轮复审记录。",
       "original_status": "prospective_amendment_for_review_only",
       "protocol": [
         "docs/2026-12-20/pace-confirmatory-protocol-v2.md"
       ],
-      "machine_protocol": "docs/2026-12-20/pace-confirmatory-protocol-v2.draft.json",
       "reviews": [
         "docs/2026-12-20/pace-experiment-design-review.md"
       ],
       "support_materials": [],
-      "note": "送审稿，未签署；与 v1 共用第一至四轮复审记录。"
+      "version": "v2"
     },
     {
-      "version": "v3",
-      "date": "2026-12-20",
       "archived_status": "archived_superseded_by_v6",
+      "date": "2026-12-20",
+      "machine_protocol": "docs/2026-12-20/pace-confirmatory-protocol-v3.draft.json",
+      "note": "送审稿，未签署；保留 v3 保管手册、固定稿和模拟反例。",
       "original_status": "prospective_amendment_after_development_only",
       "protocol": [
         "docs/2026-12-20/pace-confirmatory-protocol-v3.md"
       ],
-      "machine_protocol": "docs/2026-12-20/pace-confirmatory-protocol-v3.draft.json",
       "reviews": [
         "docs/2026-12-20/pace-experiment-design-review-v3.md"
       ],
@@ -72,17 +150,17 @@
         "docs/2026-12-20/v3/pdf-locations.json",
         "docs/2026-12-20/v3/third-reader.md"
       ],
-      "note": "送审稿，未签署；保留 v3 保管手册、固定稿和模拟反例。"
+      "version": "v3"
     },
     {
-      "version": "v4",
-      "date": "2026-12-21",
       "archived_status": "archived_superseded_by_v6",
+      "date": "2026-12-21",
+      "machine_protocol": "docs/2026-12-21/pace-confirmatory-protocol-v4.draft.json",
+      "note": "待签核提案；保留 v4 操作手册、回执与离线复核材料。",
       "original_status": "unsigned_proposal_after_exposed_development_only",
       "protocol": [
         "docs/2026-12-21/pace-confirmatory-protocol-v4.md"
       ],
-      "machine_protocol": "docs/2026-12-21/pace-confirmatory-protocol-v4.draft.json",
       "reviews": [
         "docs/2026-12-21/pace-experiment-design-review-v4.md"
       ],
@@ -99,17 +177,17 @@
         "docs/2026-12-21/v4/reader-audit.json",
         "docs/2026-12-21/v4/verification.json"
       ],
-      "note": "待签核提案；保留 v4 操作手册、回执与离线复核材料。"
+      "version": "v4"
     },
     {
-      "version": "v5",
-      "date": "2026-12-21",
       "archived_status": "archived_superseded_by_v6",
+      "date": "2026-12-21",
+      "machine_protocol": "docs/2026-12-21/pace-confirmatory-protocol-v5.draft.json",
+      "note": "未签署修改提案；保留 v5 复现与审计材料。",
       "original_status": "unsigned_proposal_after_exposed_development_only",
       "protocol": [
         "docs/2026-12-21/pace-confirmatory-protocol-v5.md"
       ],
-      "machine_protocol": "docs/2026-12-21/pace-confirmatory-protocol-v5.draft.json",
       "reviews": [
         "docs/2026-12-21/pace-experiment-design-review-v5.md"
       ],
@@ -135,20 +213,20 @@
         "docs/2026-12-21/v5/time-audit.json",
         "docs/2026-12-21/v5/time-plan.md"
       ],
-      "note": "未签署修改提案；保留 v5 复现与审计材料。"
+      "version": "v5"
     },
     {
-      "version": "v6",
-      "date": "2026-12-21",
       "archived_at_utc": "2026-12-22T03:20:10Z",
-      "archived_status": "archived_superseded_by_v7",
-      "original_status": "design_frozen_unsigned_pending_signoff",
-      "design_freeze_commit": "4aa52cfc518495f6ff3974c7538ac01ef1be5395",
       "archived_snapshot_commit": "3a621cd2d2e8ad56347f8fbcad82437604e146bc",
+      "archived_status": "archived_superseded_by_v7",
+      "date": "2026-12-21",
+      "design_freeze_commit": "4aa52cfc518495f6ff3974c7538ac01ef1be5395",
+      "machine_protocol": "docs/2026-12-21/pace-confirmatory-protocol-v6.draft.json",
+      "note": "保留固定指南库内的设计冻结记录、判读、统计附录与复算材料。v7 修订样本量模拟的成功计数。",
+      "original_status": "design_frozen_unsigned_pending_signoff",
       "protocol": [
         "docs/2026-12-21/pace-confirmatory-protocol-v6.md"
       ],
-      "machine_protocol": "docs/2026-12-21/pace-confirmatory-protocol-v6.draft.json",
       "reviews": [
         "docs/2026-12-21/pace-experiment-design-review-v6.md"
       ],
@@ -165,85 +243,7 @@
         "docs/2026-12-21/v6/schedule.json",
         "docs/2026-12-21/v6/simulation.json"
       ],
-      "note": "保留固定指南库内的设计冻结记录、判读、统计附录与复算材料。v7 修订样本量模拟的成功计数。"
+      "version": "v6"
     }
-  ],
-  "files_sha256": {
-    "docs/2026-12-18/pace-confirmatory-protocol-v1.json": "2f7b7f90fc8a9480afaf882299df284dfaaf440fbf9672a860e1d65da5e878f9",
-    "docs/2026-12-20/pace-confirmatory-protocol-v2.md": "1d88e4bc45cd158f52dad3097a37c237bf4b008abb27569b72dc1a739e231e6f",
-    "docs/2026-12-20/pace-confirmatory-protocol-v2.draft.json": "07a8bb05ac43e30836639d80ee722d6819df1db4ded85af45d8a99eca886e221",
-    "docs/2026-12-20/pace-experiment-design-review.md": "d8cd5778716e8653dae0a9cf02421c550d14f69026a8893fa0c259ae6ded274f",
-    "docs/2026-12-20/pace-confirmatory-protocol-v3.md": "672e8b93576711a8efdb4f10bb17851d8bf3f0bff05b6f8f0cc1e78e448cf0ff",
-    "docs/2026-12-20/pace-confirmatory-protocol-v3.draft.json": "d60b62b8578d43ceaf61424122bdd5ad7e4462b2ed4008bd5afacd9f727f6eac",
-    "docs/2026-12-20/pace-experiment-design-review-v3.md": "8ab50e1fe0e58849f4fb722f399fe98b1fa572f16950139583dbf295a0a9159d",
-    "docs/2026-12-20/v3/README.md": "d8a86e23a953fc2cb4ac601190afc7189f2351814f861ef0bbf8f678c8438fbb",
-    "docs/2026-12-20/v3/third-reader.md": "d7938a05172826ad698f25f7fe3a2b3bc945179bf8404353f8dca873fc4f9df2",
-    "docs/2026-12-20/v3/calibration.json": "9090ddcbd4c1acb179245b677dae781874d09ff9714f9bad804e33d639f07b73",
-    "docs/2026-12-20/v3/counterexamples.json": "1d8a8dadea5607a15e07cee6012fdd7bd8dad7afbf164b02c728082523502e6a",
-    "docs/2026-12-20/v3/exposure.json": "39459ff6e2113a7d494c0ec4d10fc42ff49c6fdb67e3bdbb802a11bc70da98be",
-    "docs/2026-12-20/v3/fidelity.json": "71e175931eb768ca3cbeb80b57949b0801480cdbb8779e8b10d7ccb3a134228e",
-    "docs/2026-12-20/v3/pdf-locations.json": "2b54effee97100817a4da990922d84d7f9e9801d5d76ecc046ae180e36bc0c74",
-    "docs/2026-12-21/pace-confirmatory-protocol-v4.md": "69100f79da031aae4ee4b25955337922290f30432386611389c9c12b37eedaa2",
-    "docs/2026-12-21/pace-confirmatory-protocol-v4.draft.json": "b972f498bef7a4829c8ebbd53f21dc8c31bb384b9506673a2b18d567cf18fa14",
-    "docs/2026-12-21/pace-experiment-design-review-v4.md": "b8d56cc61af367d094ebfcd55c145d6d08185cb45b6b93789dc9af497a778a69",
-    "docs/2026-12-21/pace-r2-third-reader-platform-preflight.md": "ede0708a32ebce49b9c996dfef3c58ffde5183dfbd11466b9783e23e2a33856e",
-    "docs/2026-12-21/pace-r2-third-reader-upload.json": "f6c7b91a69b3aff0bd419951a99f2b54dcd93304e9d4d1e8f841dde30fc75e67",
-    "docs/2026-12-21/v4/README.md": "abc6bfbaafe86dacb555b22579b7e5182b8b314f1b98b6e98f6a96c0a1d293d9",
-    "docs/2026-12-21/v4/contract.json": "41b7aac8e16bf2ec3fcce1fed7f2bdbf66e212cac9477fdba1147bd67e31de43",
-    "docs/2026-12-21/v4/fixed-gates.json": "3ea2991c26aa59eb43e7f876def9b7d2a2d994262fb6cf469bcf2fe9f5f9959d",
-    "docs/2026-12-21/v4/form-smoke.json": "459ab584a4ba5e3a835d80f3e56c054e1152d4ddfcc51e52864bf3532c093b10",
-    "docs/2026-12-21/v4/headroom.json": "0a11be315da7fa04f1be506d037222b439a4c4245abc41de429ce5945fe7e8ad",
-    "docs/2026-12-21/v4/limits.json": "1be37e427489e60f0ebf77adc46680500ea488cd89e2d561a255d7aea1905838",
-    "docs/2026-12-21/v4/priority.json": "f159910679beb3c6c1f783e0e27b52c3a69a24ae68b76e2192fa8d28772f158a",
-    "docs/2026-12-21/v4/reader-audit.json": "aee2a916c68dcc5f3a5e11a3f0f86ce37d0f2ebac3b19a133ce164423a61e8db",
-    "docs/2026-12-21/v4/verification.json": "631b391abc35d1f95103ff6af91b485bf2bbe846c7adac6b0c63afb34669f03d",
-    "docs/2026-12-21/pace-confirmatory-protocol-v5.md": "246f2da68c813e7665e9ac20226d83e7d35bddabdbd75b2d5428f30e69b537fc",
-    "docs/2026-12-21/pace-confirmatory-protocol-v5.draft.json": "083028705a20667957d6fece1e210850c0ac110678a62dc9311c7a6c4c372493",
-    "docs/2026-12-21/pace-experiment-design-review-v5.md": "e6c0aba51fea2ebc134afc20a328f489ec21f8689c5b98018fd1a7fcfbe1d146",
-    "docs/2026-12-21/v5/README.md": "e56503c00160c6e8e4fbb42c06fd7d3765b5bc506f0a0c2f5cbd2674a3ca6dfc",
-    "docs/2026-12-21/v5/arbitration-upload.json": "a2250aa8fd0cd24e7c9bd9eb3bf9d11bf68c812e519323c47078649703d9d817",
-    "docs/2026-12-21/v5/census.json": "161387994b112280ab7061904e0e6644c80f46b287ebe358d3c4db5d61d64b87",
-    "docs/2026-12-21/v5/dependence.json": "31ff249a9a56cbb894807dcf938a76b218abacd4d3516485b1837867d6dcecc1",
-    "docs/2026-12-21/v5/development-plan.md": "d9b9e7b8b887f8356d1cc709e54ef7b8527c57d033ef670c143c3debfb5ae99d",
-    "docs/2026-12-21/v5/dual-replay.json": "429d2844f2e57c905f3602c861f12b868a3931264be58555464e2b71b351192b",
-    "docs/2026-12-21/v5/expert-audit.json": "30e39d7a8cff2d5f9b0517d88b9ecdcb46b3edfcda3d215744e2d7ed8414c00c",
-    "docs/2026-12-21/v5/index-effects.json": "521a991e681bdac97e4c63915cafa1a7619db97bd95452d0001b77436ef1ef0e",
-    "docs/2026-12-21/v5/index-plan.md": "8399fb83096d0a36d450870878bfd557829aa578599698fb4eefb4dff7434230",
-    "docs/2026-12-21/v5/initial-lock.json": "9f86d82be353d50ca6eb19b33f5ccc6e2d73010266788ebba503e8b7cee0af8a",
-    "docs/2026-12-21/v5/isolated-preparation.json": "9323f371af3d845f705dab93a7b0c1c2f8ce74b4669f06059ff3d5ba551b0346",
-    "docs/2026-12-21/v5/mechanism-plan.md": "e9c9cb93a2cff418ccf9b9a92b6272f5043f5f40bb5c1ca4662b83aeabd5b950",
-    "docs/2026-12-21/v5/mechanism.json": "f5020d70c8331018703759fa46ee5a966339ba316c0dc07a44c8b185b8a0cae7",
-    "docs/2026-12-21/v5/schedule-audit.json": "e584de7e218a8e60c161ada122abfebd901ed4e3446a8da1c48680efc85e793c",
-    "docs/2026-12-21/v5/schedule-plan.md": "4c335f594d0da91e008796afb66cdc1df316e54988b4d3127670f529454ef97a",
-    "docs/2026-12-21/v5/scoring-controls.json": "b3f5be1be3fa17402cc8f97448ba17b3e53ec26ecfc2d96cad5b35b4c941f245",
-    "docs/2026-12-21/v5/source-dependence-plan.md": "92ac6ba3487792a59db7c7fa234402952bf606169e0608f5442df23174a0fd9a",
-    "docs/2026-12-21/v5/source-preparation.json": "48126705be368ac062cda11733f6694498f432c37b3ac8fa2a3b9b80f575e8dd",
-    "docs/2026-12-21/v5/time-audit.json": "ae8e8d6c93f4d3dade57816354e1767b974781b49ddbac4534e1e359717c8475",
-    "docs/2026-12-21/v5/time-plan.md": "a2f301772d9efaea2a60f99d161cc4396f543056d174cf0aef63d2a67bfd3e38",
-    "docs/2026-12-21/pace-confirmatory-protocol-v6.md": "bd82ca24ece9188faa81791efe94847b14f4888eb472d6950d9806d1343224b0",
-    "docs/2026-12-21/pace-confirmatory-protocol-v6.draft.json": "a1ff60e9190d174d445135ec4705454508fa45e83b60312b1e1adcf8f3edb5ce",
-    "docs/2026-12-21/pace-experiment-design-review-v6.md": "d12c4fd90d007f2c06ab7f5035393902294a82d6bcb8f4c86e69368f4cfe8316",
-    "docs/2026-12-21/v6/README.md": "ad880da2b731acde36e3af30b0818259086c1d85c1a1750b70d67971374147b9",
-    "docs/2026-12-21/v6/analysis-plan.md": "0664657ec8f5f165c653ae3ddeed7e80ee47347ec2218179405b19455b019cb7",
-    "docs/2026-12-21/v6/arbitration.json": "1e2bc98a4ba969901813f35cd6f0d24be7f2d9b1f934be4c2a4f7c759dc41dc5",
-    "docs/2026-12-21/v6/controls.json": "41161d881eacca7f59a86b5f83edb84f18cd9237d1d27f42b1d6a4a664b1df89",
-    "docs/2026-12-21/v6/field-guide.md": "3bc34cf9a19433e0bca515f4151914160f6179695f0bf15a81fcf57a16060126",
-    "docs/2026-12-21/v6/frame.json": "f25518dc42f303d65b6d9d5e72bd2d0889044a17ac6d565470b34108f1ee99d3",
-    "docs/2026-12-21/v6/freeze.json": "bfd90e250d920b32ae94946537074d0e6d5d5459219c475c3ae45598ee7f3bd9",
-    "docs/2026-12-21/v6/planning.json": "c06b31e49dd832ce989499f88144947a39571168d66f214e42b4f2c699183a5c",
-    "docs/2026-12-21/v6/review-plan.md": "12ba6ef3f346faf7e1e100054b2f03faf795e796aadfceb8506aa084b4ba8262",
-    "docs/2026-12-21/v6/schedule.json": "4893a5698066888e9897958209b3a4de6419b756e9195651593e7f9d998eb729",
-    "docs/2026-12-21/v6/simulation.json": "cae132286eb64f40e52ee6557e384996135987392aedf52ad357dc7ba9b22a72"
-  },
-  "post_archive_metadata_refresh": {
-    "at_utc": "2026-12-21T13:20:00Z",
-    "paths": [
-      "docs/2026-12-20/pace-experiment-design-review.md",
-      "docs/2026-12-20/pace-confirmatory-protocol-v3.draft.json",
-      "docs/2026-12-20/v3/fidelity.json",
-      "docs/2026-12-21/pace-confirmatory-protocol-v4.draft.json",
-      "docs/2026-12-21/pace-confirmatory-protocol-v5.draft.json"
-    ],
-    "reason": "14-day docs archive and reme_pace_adapter directory deletion updated path references in bound design replay modules and docs; diagnostic snapshot hashes refreshed; design status/thresholds unchanged"
-  }
+  ]
 }

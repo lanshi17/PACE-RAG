@@ -464,7 +464,7 @@ def test_search_accepts_optimized_profile_through_real_service_path(
 
 
 def test_generated_ab_report_has_required_sections() -> None:
-    report_path = REPO / "eval/benchmark/report/rag_qa_optimization_eval.json"
+    report_path = REPO / "eval/src/benchmark/report/rag_qa_optimization_eval.json"
     assert report_path.is_file(), "run eval_rag_qa_optimization.py first"
     report = json.loads(report_path.read_text(encoding="utf-8"))
 

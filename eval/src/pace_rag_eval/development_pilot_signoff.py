@@ -32,12 +32,12 @@ for _path in (SRC_ROOT, EVAL_ROOT, REPO_ROOT):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
 
-R2_DIR = EVAL_ROOT / "benchmark/qa/dataset/pace_conditions_v1"
+R2_DIR = EVAL_ROOT / "src/benchmark/qa/dataset/pace_conditions_v1"
 DEV_FAMILIES = R2_DIR / "dev_families.json"
 EVIDENCE_CANDIDATES = R2_DIR / "evidence_candidates.json"
 ADJUDICATION = REPO_ROOT / "docs/2026-12-23/isolation-adjudication.json"
-DEFAULT_GOLD_PATH = R2_DIR / "dev_pilot_gold_v1.json"
-DEFAULT_SIGNOFF_PATH = R2_DIR / "dev_pilot_signoff_v1.json"
+DEFAULT_GOLD_PATH = R2_DIR / "dev_pilot_gold_v2.json"
+DEFAULT_SIGNOFF_PATH = R2_DIR / "dev_pilot_signoff_v2.json"
 
 GOLD_SCHEMA_VERSION = "pace-dev-pilot-gold-v1"
 SIGNOFF_SCHEMA_VERSION = "pace-dev-pilot-signoff-v1"
@@ -593,7 +593,7 @@ def render_signoff_template() -> dict[str, Any]:
         "blocked_placeholder_family_ids": expected[
             "blocked_placeholder_family_ids"
         ],
-        "gold_file": "dev_pilot_gold_v1.json",
+        "gold_file": "dev_pilot_gold_v2.json",
         "notes": "",
     }
 
@@ -615,11 +615,11 @@ def render_checklist_markdown() -> str:
         "",
         "- [ ] 逐题填写 `development-pilot-gold-template.json` 中的适用性、必需义务、"
         "禁止断言、应变项和应保持项；不得改写题面、已知条件、证据 ID 或绑定摘要。",
-        "- [ ] 将填写的 gold 文件保存为 `dev_pilot_gold_v1.json`（或放入受控目录），"
+        "- [ ] 将填写的 gold 文件保存为 `dev_pilot_gold_v2.json`（或放入受控目录），"
         "并将 `status` 设为 `approved`、`gold_frozen` 设为 `true`。",
         "- [ ] 填写 `development-pilot-signoff-template.json`：`clinical_signoff=true`、"
         "`signed_at`、`clinical_lead_role`、`rubric_version` 及全部 21 个 "
-        "`approved_question_ids`，保存为 `dev_pilot_signoff_v1.json`。",
+        "`approved_question_ids`，保存为 `dev_pilot_signoff_v2.json`。",
         "- [ ] 确认 `R2-DEV-GA-01`、`R2-DEV-CE-02` 保持整族排除；`R2-DEV-VC-02` "
         "保持缺双侧来源的阻塞占位。",
         "- [ ] 确认本签核不授权确认性隐藏执行：真冲突 0/4、可用 PDF 26 份，"

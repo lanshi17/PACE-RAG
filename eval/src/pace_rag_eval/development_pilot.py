@@ -41,7 +41,7 @@ from pace_rag_eval.development_pilot_signoff import (  # noqa: E402
 
 DEV_FAMILIES = (
     EVAL_ROOT
-    / "benchmark"
+    / "src/benchmark"
     / "qa"
     / "dataset"
     / "pace_conditions_v1"

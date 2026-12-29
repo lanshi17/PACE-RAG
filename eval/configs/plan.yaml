@@ -1,0 +1,297 @@
+# EvalKit standard experiment plan (PlanSpec schema 1.0.0).
+#
+# Diagnostic offline retrieval screen over the frozen development-reuse
+# snapshot. Executed by the standard EvalKit CLI:
+#
+#   ../.venv/bin/evalkit plan configs/plan.yaml
+#
+# All active stages are development_reuse and cannot carry confirmatory
+# claims. Blocked and external stages record protocol boundaries only.
+schema_version: "1.0.0"
+plan_id: pace-rag-experiment-program-v1
+project: ../evalkit.yaml
+strict_lock: true
+reuse_targets: true
+family_id: pace-rag-development-screen
+tags:
+  - development_reuse
+  - offline_retrieval_screen
+description: >-
+  Developer-only offline PACE evidence-selection screen on
+  prenatal-qa-unified62-seed42. It screens hypotheses and generates
+  follow-up design input; it is not part of the minimal closed-loop matrix
+  and never produces confirmatory or clinical claims.
+
+stages:
+  S1_H1_factorial:
+    status: active
+    claim_scope: development_reuse
+    confirmatory_allowed: false
+    description: >-
+      H1 2x2 factorial comparison: applicability pre-filter x source
+      de-duplication (A00, A10, A01, A11) on the frozen development pool.
+    tags: [comparison, h1]
+    gates:
+      - id: S1_to_S2_signal
+        contrast: S1_A11_vs_A00
+        metric: pace_rag_eval_gold_source_recall
+        min_delta: 0.0
+        require_no_errors: true
+  S2_budget_screen:
+    status: active
+    claim_scope: development_reuse
+    confirmatory_allowed: false
+    depends_on: [S1_H1_factorial]
+    description: >-
+      Exploratory design screen over selection budget (k=8) and source cap
+      (max_per_source=1) for A00 vs A11. Follow-up hypothesis screening only.
+    tags: [exploratory_design, sensitivity]
+    gates:
+      - id: S2_k8_direction
+        contrast: S2_A11_k8_vs_A00_k8
+        metric: pace_rag_eval_gold_source_recall
+        min_delta: 0.0
+        require_no_errors: true
+      - id: S2_src1_direction
+        contrast: S2_A11_src1_vs_A00_src1
+        metric: pace_rag_eval_gold_source_recall
+        min_delta: 0.0
+        require_no_errors: true
+  S3_mmr_comparison:
+    status: active
+    claim_scope: development_reuse
+    confirmatory_allowed: false
+    depends_on: [S1_H1_factorial]
+    description: >-
+      Coupled comparison of S_mmr against the shared S1 A11 baseline on the
+      same frozen pool.
+    tags: [comparison, mmr]
+    gates:
+      - id: S3_mmr_vs_A11_direction
+        contrast: S3_S_mmr_vs_A11
+        metric: pace_rag_eval_gold_source_recall
+        min_delta: 0.0
+        require_no_errors: true
+
+  M1_confirmatory_H2:
+    status: blocked
+    claim_scope: confirmatory
+    confirmatory_allowed: false
+    reason: >-
+      Independent hidden question set, frozen expert gold, clinical sign-off,
+      and sample-size freeze do not exist yet (protocol v7 P0 blockers).
+    tags: [confirmatory_gate, blocked]
+  M2_H1_component_ablation:
+    status: blocked
+    claim_scope: exploratory
+    confirmatory_allowed: false
+    depends_on: [S1_H1_factorial, S2_budget_screen]
+    reason: >-
+      Requires a separately frozen component-ablation protocol; M4 citation
+      instruction and abstention gating must be split into independent arms.
+    tags: [component_ablation, blocked]
+  M3_H3_citation_audit:
+    status: blocked
+    claim_scope: exploratory
+    confirmatory_allowed: false
+    depends_on: [S1_H1_factorial, S3_mmr_comparison]
+    reason: >-
+      Requires expert-labeled draft citations, supported statements, and
+      false-positive/false-negative audit materials on frozen drafts.
+    tags: [citation_audit, blocked]
+
+  X1_external_E1_E2_E3:
+    status: external
+    claim_scope: exploratory
+    confirmatory_allowed: false
+    reason: >-
+      Separate protocols and historical public result panels (E1 QA, E2
+      retrieval, E3 multi-hop) in eval/src/benchmark/medical/evals/; do not merge
+      with prenatal development findings or expand MMLU-Med/BioASQ QA.
+    tags: [external_benchmark, separate_protocol]
+  X2_controlled_E4_E5:
+    status: external
+    claim_scope: exploratory
+    confirmatory_allowed: false
+    reason: >-
+      Controlled synthetic knowledge-base update and version-conflict panels
+      in eval/src/benchmark/medical/evals/; descriptive mechanism evidence only,
+      never part of the prenatal main table.
+    tags: [controlled_mechanism, separate_protocol]
+  X3_reliability_E6_E7:
+    status: external
+    claim_scope: exploratory
+    confirmatory_allowed: false
+    reason: >-
+      Reliability and retrieval-ablation panels in
+      eval/src/benchmark/medical/evals/ with documented gaps; archived separately,
+      no automatic expansion.
+    tags: [reliability, ablation, separate_protocol]
+
+experiments:
+  S1_A00:
+    stage: S1_H1_factorial
+    tags: [arm_A00, factorial_baseline]
+    target_config:
+      snapshot: eval/src/benchmark/results/pace_research/r0/snapshot
+      arm: A00
+      k: 16
+      max_per_source: 2
+      token_budget: 8192
+      mmr_lambda: 0.7
+  S1_A10:
+    stage: S1_H1_factorial
+    tags: [arm_A10, factorial_prefilter]
+    target_config:
+      snapshot: eval/src/benchmark/results/pace_research/r0/snapshot
+      arm: A10
+      k: 16
+      max_per_source: 2
+      token_budget: 8192
+      mmr_lambda: 0.7
+  S1_A01:
+    stage: S1_H1_factorial
+    tags: [arm_A01, factorial_dedup]
+    target_config:
+      snapshot: eval/src/benchmark/results/pace_research/r0/snapshot
+      arm: A01
+      k: 16
+      max_per_source: 2
+      token_budget: 8192
+      mmr_lambda: 0.7
+  S1_A11:
+    stage: S1_H1_factorial
+    tags: [arm_A11, factorial_treatment]
+    target_config:
+      snapshot: eval/src/benchmark/results/pace_research/r0/snapshot
+      arm: A11
+      k: 16
+      max_per_source: 2
+      token_budget: 8192
+      mmr_lambda: 0.7
+
+  S2_A00_k8:
+    stage: S2_budget_screen
+    tags: [arm_A00, budget_k8]
+    target_config:
+      snapshot: eval/src/benchmark/results/pace_research/r0/snapshot
+      arm: A00
+      k: 8
+      max_per_source: 2
+      token_budget: 8192
+      mmr_lambda: 0.7
+  S2_A11_k8:
+    stage: S2_budget_screen
+    tags: [arm_A11, budget_k8]
+    target_config:
+      snapshot: eval/src/benchmark/results/pace_research/r0/snapshot
+      arm: A11
+      k: 8
+      max_per_source: 2
+      token_budget: 8192
+      mmr_lambda: 0.7
+  S2_A00_src1:
+    stage: S2_budget_screen
+    tags: [arm_A00, source_cap_1]
+    target_config:
+      snapshot: eval/src/benchmark/results/pace_research/r0/snapshot
+      arm: A00
+      k: 16
+      max_per_source: 1
+      token_budget: 8192
+      mmr_lambda: 0.7
+  S2_A11_src1:
+    stage: S2_budget_screen
+    tags: [arm_A11, source_cap_1]
+    target_config:
+      snapshot: eval/src/benchmark/results/pace_research/r0/snapshot
+      arm: A11
+      k: 16
+      max_per_source: 1
+      token_budget: 8192
+      mmr_lambda: 0.7
+
+  S3_S_mmr:
+    stage: S3_mmr_comparison
+    tags: [arm_S_mmr, mmr_comparison]
+    target_config:
+      snapshot: eval/src/benchmark/results/pace_research/r0/snapshot
+      arm: S_mmr
+      k: 16
+      max_per_source: 2
+      token_budget: 8192
+      mmr_lambda: 0.7
+
+contrasts:
+  S1_A11_vs_A00:
+    baseline: S1_A00
+    candidate: S1_A11
+    family: S1_H1_factorial
+    correction: holm
+    metrics:
+      - pace_rag_eval_gold_source_recall
+      - pace_rag_eval_context_precision
+      - pace_rag_eval_context_recall
+      - pace_rag_eval_coverage_at_k
+      - pace_rag_eval_miss_at_k
+      - pace_rag_eval_budget_compliance
+  S1_A10_vs_A00:
+    baseline: S1_A00
+    candidate: S1_A10
+    family: S1_H1_factorial
+    correction: holm
+    metrics:
+      - pace_rag_eval_gold_source_recall
+      - pace_rag_eval_context_precision
+      - pace_rag_eval_context_recall
+      - pace_rag_eval_coverage_at_k
+      - pace_rag_eval_miss_at_k
+      - pace_rag_eval_budget_compliance
+  S1_A01_vs_A00:
+    baseline: S1_A00
+    candidate: S1_A01
+    family: S1_H1_factorial
+    correction: holm
+    metrics:
+      - pace_rag_eval_gold_source_recall
+      - pace_rag_eval_context_precision
+      - pace_rag_eval_context_recall
+      - pace_rag_eval_coverage_at_k
+      - pace_rag_eval_miss_at_k
+      - pace_rag_eval_budget_compliance
+  S2_A11_k8_vs_A00_k8:
+    baseline: S2_A00_k8
+    candidate: S2_A11_k8
+    family: S2_budget_screen
+    correction: bh
+    metrics:
+      - pace_rag_eval_gold_source_recall
+      - pace_rag_eval_context_precision
+      - pace_rag_eval_context_recall
+      - pace_rag_eval_coverage_at_k
+      - pace_rag_eval_miss_at_k
+      - pace_rag_eval_budget_compliance
+  S2_A11_src1_vs_A00_src1:
+    baseline: S2_A00_src1
+    candidate: S2_A11_src1
+    family: S2_budget_screen
+    correction: bh
+    metrics:
+      - pace_rag_eval_gold_source_recall
+      - pace_rag_eval_context_precision
+      - pace_rag_eval_context_recall
+      - pace_rag_eval_coverage_at_k
+      - pace_rag_eval_miss_at_k
+      - pace_rag_eval_budget_compliance
+  S3_S_mmr_vs_A11:
+    baseline: S1_A11
+    candidate: S3_S_mmr
+    family: S3_mmr_comparison
+    correction: holm
+    metrics:
+      - pace_rag_eval_gold_source_recall
+      - pace_rag_eval_context_precision
+      - pace_rag_eval_context_recall
+      - pace_rag_eval_coverage_at_k
+      - pace_rag_eval_miss_at_k
+      - pace_rag_eval_budget_compliance

@@ -6,7 +6,7 @@ dist/
 wheels/
 *.egg-info
 .venv/
-eval/benchmark/baseline/libs/
+eval/src/benchmark/baseline/libs/
 *.log
 
 # Local credentials (keep example configuration)
@@ -17,14 +17,14 @@ eval/benchmark/baseline/libs/
 *.key
 
 # Runtime data: only lightweight configuration and prompts are versioned
-/eval/benchmark/data/*
-!/eval/benchmark/data/microsoft_graphrag/
-/eval/benchmark/data/microsoft_graphrag/*
-!/eval/benchmark/data/microsoft_graphrag/settings.yaml
-!/eval/benchmark/data/microsoft_graphrag/prompts/
+/eval/src/benchmark/data/*
+!/eval/src/benchmark/data/microsoft_graphrag/
+/eval/src/benchmark/data/microsoft_graphrag/*
+!/eval/src/benchmark/data/microsoft_graphrag/settings.yaml
+!/eval/src/benchmark/data/microsoft_graphrag/prompts/
 
 # Generated evaluation output; keep report source code and Markdown summaries
-/eval/benchmark/results/
+/eval/src/benchmark/results/
 
 # session / gauntlet temp dirs and coverage artifacts
 .session_tmp/
@@ -38,26 +38,26 @@ coverage.json
 # External corpus input, referenced by path and SHA256 but never versioned
 /20250725163640.pdf
 # medical benchmark caches and large artifacts (regenerable)
-eval/benchmark/medical/results/_cache/
-eval/benchmark/data/medical/
+eval/src/benchmark/medical/results/_cache/
+eval/src/benchmark/data/medical/
 
 # Raw per-item generation dumps: regenerable, and e1/e7 alone exceed GitHub's
 # 100 MB per-file cap. The *_summary.json files carry the scored numbers.
-eval/benchmark/medical/results/**/*_raw*.jsonl
-eval/benchmark/medical/results/**/generation/items.jsonl
-eval/benchmark/medical/results/**/.generation.lock
+eval/src/benchmark/medical/results/**/*_raw*.jsonl
+eval/src/benchmark/medical/results/**/generation/items.jsonl
+eval/src/benchmark/medical/results/**/.generation.lock
 
 # Per-run shared API QA artifacts: raw per-item dumps, derived GraphRAG build
 # copies, and run lock files are regenerable; summaries and protocols stay visible.
-eval/benchmark/medical/results/shared_api_qa/**/*.jsonl
-eval/benchmark/medical/results/shared_api_qa/**/graphrag_build/
-eval/benchmark/medical/results/shared_api_qa/**/.*.lock
+eval/src/benchmark/medical/results/shared_api_qa/**/*.jsonl
+eval/src/benchmark/medical/results/shared_api_qa/**/graphrag_build/
+eval/src/benchmark/medical/results/shared_api_qa/**/.*.lock
 
 # Run-state files under shared_api_qa: rewritten per run, not evidence
-eval/benchmark/medical/results/shared_api_qa/**/status*.json
-eval/benchmark/medical/results/shared_api_qa/**/*_status*.json
-eval/benchmark/medical/results/shared_api_qa/**/*plan.json
-eval/benchmark/medical/results/shared_api_qa/**/last_run.json
+eval/src/benchmark/medical/results/shared_api_qa/**/status*.json
+eval/src/benchmark/medical/results/shared_api_qa/**/*_status*.json
+eval/src/benchmark/medical/results/shared_api_qa/**/*plan.json
+eval/src/benchmark/medical/results/shared_api_qa/**/last_run.json
 
 # Generated HTML renderings of tracked Markdown reports
 eval/reports/*.html

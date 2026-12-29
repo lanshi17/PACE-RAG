@@ -11,14 +11,14 @@ defined in the root README:
 
 | Loop item | Necessary matrix | Status |
 |---|---|---|
-| Domain main experiment (H2, five guardrails, H3) | independent hidden prenatal set, P vs S; 21-question development-pilot sign-off (7 families, 63 pairs, 126 slots) | blocked: `blocked_missing_gates`, approved gold 0/21, clinical sign-off false, no independent holdout |
+| Domain main experiment (H2, five guardrails, H3) | independent hidden prenatal set, P vs S; 21-question development-pilot sign-off (7 families, 63 pairs, 126 slots) | development pilot + blind answer review complete (126 slots: 9 checked_answer / 33 review_required / 84 abstained; 42 body slots adjudicated); gold 21/21, sign-off true; supplementary 21 families / 63 questions gold frozen (VC-08/VC-09 A/B and gold review 6/6 passed; 23-family/69-question gold v2 candidate assembled pending clinical signoff); v8 corpus has 74 usable docs and capacity 58/62 met, 48 new PDFs have automated documentary pre-review (license/relevance signals; independent signoff pending); hidden allocation record filled 60 families / 180 questions; v9 technical authoring validated 60 families / 180 questions and technical gold frozen (model-assisted, independent human clinical signoff pending); exposure-clean conflict screening found 0 high-confidence new groups; the 2 low-confidence candidates C1/C2 were reviewed and both rejected (0 confirmed); 4 new exposure-clean true-conflict candidates N1-N4 were independently model-assisted reviewed and all 4 confirmed, and the v9 data-level corpus/time-view freeze (82 docs = v8 74 + N1-N4 8), structural exposure lock and preregistration draft are complete; independent human freeze approval, human clinical confirmation and signoffs remain pending (model-assisted evidence review, not independent human signoff); all 4 recorded true-conflict groups exposed by development sources, `hidden_execution_allowed=false`, `confirmed_N=null` |
 | Controlled mechanism | E4 dynamic KB (252 cells), E5 conflict set (15 cells), E7 retrieval ablation (M1/M2/M3) | complete; M4 split not run |
 | External QA | E1 MedQA top-5 shared protocol, six systems | complete; coverage bottleneck (Ours coverage 5.27%), no superiority claim |
 | External retrieval | E2 TREC-COVID 5-system panel; BioASQ shared API panel (supplemental) | complete |
 | Multi-hop baseline table | E3 MedHopQA top-5, seven shared baselines | baseline table complete; no shared Ours pair |
-| Reliability / citation | E6 LLM-judge sample; human double review and prenatal H3 | partial: LLM sample complete, second human reviewer missing |
+| Reliability / citation | E6 LLM-judge sample; double review and prenatal H3 | E6 double review complete at platform-account level (259 answerability / 64 citation occurrences from labelstudio:1 and labelstudio:7; consensus 227/259 and 33/50; Ours abstention accuracy 0.933 vs baseline 0.308–0.500, citation support 0.983 vs baseline 0.000); model-assisted annotations, independent human identity unverified; H3 remains tied to the hidden main experiment |
 
-Medical report entry points: `eval/benchmark/medical/results/BENCHMARK_REPORT.md`,
+Medical report entry points: `eval/src/benchmark/medical/results/BENCHMARK_REPORT.md`,
 `THREE_TIER_EVALUATION.md`, and `docs/2026-12-17/pace-effect-analysis/REPORT.md`.
 Other E1-E7 panels, wide cutoffs, P1 native indexes, and historical tables are
 archived in frozen artifacts/git history and are not current scope.
@@ -27,25 +27,45 @@ archived in frozen artifacts/git history and are not current scope.
 
 ```text
 eval/
-├── pyproject.toml               # evalkit-core==1.2.2, src layout, entry point
+├── pyproject.toml               # evalkit-core>=1.2.5,<2, src layout, entry point
 ├── evalkit.yaml                 # project manifest
+├── README.md
+├── .gitignore
 ├── configs/
 │   ├── data.yaml                # prenatal QA dataset (registry-verified)
 │   ├── target.yaml              # offline PACE selector + arm settings
 │   ├── runtime.yaml             # local runner, seed 42
-│   └── scoring.yaml             # project retrieval metrics
-├── experiments/plan.yaml        # coupled comparison/exploratory experiment program
-├── src/pace_rag_eval/
-│   ├── __init__.py              # register_components entry point
-│   ├── prenatal_eval.py         # dataset/target/metrics/evaluator adapters
-│   └── experiment_plan.py       # coupled runner, paired/Holm analysis, reports
-├── datasets/                    # EvalKit scratch layout (unused by default)
-├── reports/                     # v7 pilot gate artifacts; dev-screen reports regenerated on demand
+│   ├── scoring.yaml             # project retrieval metrics
+│   └── plan.yaml                # standard EvalKit PlanSpec experiment program
+├── datasets/                    # EvalKit scaffold dataset layout
+│   ├── README.md
+│   ├── raw/
+│   ├── processed/
+│   ├── golden/
+│   └── manifests/
 ├── docs/index.md
+├── outputs/.gitkeep
+├── reports/
+│   ├── .gitkeep
+│   ├── templates/.gitkeep
+│   └── ...                    # v7 pilot gate/review/preflight reports
 ├── scripts/README.md
-├── ours/                        # frozen PACE/Ours pipeline snapshots per iteration
-└── tests/test_project.py
+├── src/
+│   ├── pace_rag_eval/
+│   │   ├── __init__.py          # register_components entry point (1.2.5 scaffold)
+│   │   ├── prenatal_eval.py     # dataset/target/metrics/evaluator adapters
+│   │   └── development_pilot*.py # v7 pilot/review/preflight protocol helpers
+│   ├── benchmark/               # relocated PACE/medical benchmark suite
+│   └── ours/                    # frozen PACE/Ours pipeline snapshots per iteration
+└── tests/
+    ├── test_project.py
+    └── test_development_pilot*.py
 ```
+
+The directory follows the `evalkit-core` 1.2.5 `evalkit init` scaffold: decoupled
+`configs/`, a `src/` plugin package registered through the `evalkit.components`
+entry point, and standard `datasets/`, `reports/`, `outputs/`, `docs/`,
+`scripts/`, and `tests/` layout.
 
 ## Integration
 
@@ -54,7 +74,7 @@ eval/
   sha256 and question digests. All 62 records are `development_reuse`.
 - Target: `pace_rag_eval_offline_selector` reproduces the offline PACE selection arms
   (`A00`, `A10`, `A01`, `A11`, `S_mmr`) from
-  `eval/benchmark/results/pace_research/r0/snapshot/retrieval.jsonl` using the same
+  `eval/src/benchmark/results/pace_research/r0/snapshot/retrieval.jsonl` using the same
   `pool_inputs` / `arm_contexts` code as
   `benchmark.pace_research.run_offline_compare`. Default arm is `A11`
   (applicability pre-filter + source deduplication), `k=16`, token budget
@@ -72,8 +92,11 @@ From `eval/`:
 ../.venv/bin/evalkit run --project evalkit.yaml --summary-only
 ../.venv/bin/evalkit run --project evalkit.yaml \
   --config '{"arm": "S_mmr", "k": 16}' --summary-only
-../.venv/bin/evalkit verify <RUN_ID>
-../.venv/bin/evalkit compare <RUN_ID_A> <RUN_ID_B>
+../.venv/bin/evalkit verify --project evalkit.yaml <RUN_ID>
+../.venv/bin/evalkit compare --project evalkit.yaml <RUN_ID_A> <RUN_ID_B>
+../.venv/bin/evalkit validate --project evalkit.yaml
+../.venv/bin/evalkit doctor --project evalkit.yaml
+../.venv/bin/evalkit paths --project evalkit.yaml
 ```
 
 `--config` overrides both dataset and target runtime config for one run; edit
@@ -82,37 +105,37 @@ configuration.
 
 ## Offline development screen (outside the minimal closed-loop matrix)
 
-`experiments/plan.yaml` declares a developer-only offline retrieval screen. It
-is **not** part of the minimal closed-loop matrix, is never promoted to a paper
-main table, and its generated reports are not kept in `reports/`; regenerate
-them on demand:
+`configs/plan.yaml` is a standard EvalKit `PlanSpec` (schema 1.0.0,
+`strict_lock: true`) executed by the EvalKit CLI. It is **not** part of the
+minimal closed-loop matrix, is never promoted to a paper main table, and its
+generated reports are not kept in `reports/`; regenerate them on demand:
 
 - `S1_H1_factorial` — 2×2 factorial `filter position × source de-duplication`
-  (`A00/A10/A01/A11`) with main effects, interaction, and `A11−A00`; paired
-  bootstrap CIs and Holm correction within the stage × metric family.
+  arms (`A00/A10/A01/A11`) evaluated through standard pairwise contrasts and
+  Holms-corrected contrast families, with a standard gate feeding S2.
 - `S2_budget_screen` — exploratory design screen over `k=8` and
-  `max_per_source=1` (`A00` vs `A11`); produces follow-up hypotheses and
-  descriptive slices only, no significance claims.
-- `S3_mmr_comparison` — couples the S1 `A11` run with `S_mmr` on the same pool.
+  `max_per_source=1` (`A00` vs `A11`) as pairwise contrasts with BH correction
+  and direction gates; no significance claims.
+- `S3_mmr_comparison` — reuses the `S1_A11` baseline experiment by reference and
+  compares it with `S_mmr` under Holm correction.
 - `M1/M2/M3` — confirmatory H2, component ablation, and H3 citation audit stay
-  explicitly blocked until hidden holdout/expert frozen gold/protocol freeze.
-- `X1/X2/X3` — external E1–E3, controlled E4/E5, reliability E6/E7 panels recorded
-  as separate protocol assets, never merged into the prenatal development table.
+  explicitly `blocked`; `M1` is `confirmatory` with
+  `confirmatory_allowed: false`.
+- `X1/X2/X3` — external E1–E3, controlled E4/E5, reliability E6/E7 panels stay
+  `external` protocol assets, never merged into the prenatal development table.
 
-Run (executes missing deterministic EvalKit runs, reuses existing runs, then
-writes JSON and Markdown reports to the path given by `--report`):
+Run (executes missing deterministic EvalKit runs, reuses healthy persisted
+runs, and writes the standard plan report under `.evalkit/plans/`):
 
 ```bash
-../.venv/bin/python src/pace_rag_eval/experiment_plan.py \
-  --plan experiments/plan.yaml \
-  --runs-dir .evalkit/runs \
-  --report reports/experiment-program.json
+../.venv/bin/evalkit plan configs/plan.yaml
+../.venv/bin/evalkit plan configs/plan.yaml \
+  --bootstrap-resamples 10000 --output <PLAN_REPORT_JSON>
 ```
 
-Use `--stages S1_H1_factorial,S3_mmr_comparison` for a subset, or
-`--analyze-only` to analyze existing runs without executing. Gate outcomes and
-the coupling map are included in the report; development reuse always reports
-`confirmatory_status: blocked_development_reuse_only`.
+All active stages declare `claim_scope: development_reuse` and
+`confirmatory_allowed: false`; a failed standard gate marks the stage `gated`
+and the CLI exits nonzero (fail-closed) while still writing the report.
 
 ## v7 development-pilot gate
 
@@ -146,7 +169,7 @@ Outputs: `reports/development-pilot-signoff-checklist.md`,
 `reports/development-pilot-gold-template.json`, and
 `reports/development-pilot-signoff-template.json`. The two templates are saved
 (after clinical approval) as
-`eval/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_gold_v1.json` and
+`eval/src/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_gold_v1.json` and
 `dev_pilot_signoff_v1.json`; both files default to missing.
 
 Check the post-signoff gate and read it into the pilot plan:
@@ -167,9 +190,13 @@ Generate the current plan (JSON plus Markdown):
   --out reports/development-pilot-plan.json
 ```
 
-The current status is `blocked_missing_gates`: approved gold is 0/21 and
-clinical sign-off is false. The plan never upgrades development evidence to a
-confirmatory claim, and even an open development-pilot gate never sets
+The current plan status is `planned_ready_for_execution`: approved gold is
+21/21 and clinical sign-off is true. The development pilot ran all 126 slots
+and complete blind answer review (42 answer-body slots). See
+`eval/reports/development-pilot-results.md`. The confirmatory hidden frame
+remains stopped (`blocked_pre_hidden_set`, no independent holdout, capacity
+26<58/62, true conflicts 0/4); the plan never upgrades development evidence to
+a confirmatory claim, and even an open development-pilot gate never sets
 `hidden_execution_allowed=true`.
 
 ### Pre-signoff review package
@@ -221,17 +248,17 @@ proposal. `--check` exits nonzero while any prerequisite is unmet.
 
 ## Ours pipeline snapshots
 
-`ours/` keeps self-contained code snapshots of the PACE/Ours pipeline at each
+`src/ours/` keeps self-contained code snapshots of the PACE/Ours pipeline at each
 git iteration that touched it (`prenatal_rag`, runtime adapters, medical
 `systems/ours.py`, and `pyproject.toml`). Snapshots preserve original
 repository-relative paths so historical versions can be used for ablation,
 baseline, and reproduction runs without switching branches. See
-`ours/README.md` for the version index and layout differences (pre-`src`,
-`src` layout, and the `eval/benchmark` move):
+`src/ours/README.md` for the version index and layout differences (pre-`src`,
+`src` layout, and the `eval/src/benchmark` move):
 
 ```bash
-python3 ours/tools/snapshot.py list
-python3 ours/tools/snapshot.py check
+python3 src/ours/tools/snapshot.py list
+python3 src/ours/tools/snapshot.py check
 ```
 
 ## Test

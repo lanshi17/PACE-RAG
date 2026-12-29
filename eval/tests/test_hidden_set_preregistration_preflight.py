@@ -49,13 +49,13 @@ def test_preflight_is_blocked_and_reports_frozen_facts() -> None:
 
     checks = result["readiness"]["checks"]
     assert checks["design_freeze_integrity"] is True
+    assert checks["development_pilot_gold_and_signoff"] is True
     for key in (
         "source_disjoint_frame_capacity",
         "bilateral_conflict_frame_capacity",
         "true_conflict_groups_and_bilateral_sources",
         "hidden_allocation_and_question_authorship",
         "hidden_gold_frozen",
-        "development_pilot_gold_and_signoff",
         "paired_pilot_data_for_sizing",
         "confirmed_N_and_statistical_preregistration",
         "clinical_statistical_registration_signoffs",
@@ -95,15 +95,15 @@ def test_preflight_is_blocked_and_reports_frozen_facts() -> None:
     assert conflicts["clinical_adjudication_present"] is False
 
     gate = result["development_pilot_gate"]
-    assert gate["plan_status"] == "blocked_missing_gates"
-    assert gate["executable"] is False
+    assert gate["plan_status"] == "planned_ready_for_execution"
+    assert gate["executable"] is True
     assert gate["external_requests"] == 0
     assert gate["hidden_execution_allowed"] is False
-    assert gate["approved_gold_questions"] == 0
+    assert gate["approved_gold_questions"] == 21
     assert gate["approved_gold_questions_required"] == 21
-    assert gate["clinical_signoff"] is False
-    assert gate["canonical_gold_present"] is False
-    assert gate["canonical_signoff_present"] is False
+    assert gate["clinical_signoff"] is True
+    assert gate["canonical_gold_present"] is True
+    assert gate["canonical_signoff_present"] is True
 
     planning = result["statistical_planning"]
     assert planning["confirmed_N"] is None
@@ -164,8 +164,8 @@ def test_preflight_package_is_deterministic_and_binds_inputs(tmp_path: Path) -> 
         package_file = tmp_path / "a" / name
         assert metadata["sha256"] == _sha(package_file)
         assert metadata["bytes"] == package_file.stat().st_size
-    assert not DEFAULT_GOLD_PATH.is_file()
-    assert not DEFAULT_SIGNOFF_PATH.is_file()
+    assert DEFAULT_GOLD_PATH.is_file()
+    assert DEFAULT_SIGNOFF_PATH.is_file()
 
 
 def test_freeze_binding_check_detects_drift(tmp_path: Path) -> None:

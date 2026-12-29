@@ -29,13 +29,13 @@
 | `docs/2026-12-23/dev-pilot-precheck.md` | `ead82e4ed0dffa043e9ae065f11b6c8176664239491d9f28db00f6c0ef723014` |
 | `docs/2026-12-23/isolation-adjudication.json` | `4b3c9824a77cc3d1abeaca4790ee6255a61942ddcfbf5966e844c8e347303491` |
 | `docs/2026-12-23/isolation-adjudication.md` | `4891a5d07774a0f157e066c9012183accc4189320a2a2a6817d652a3a212e757` |
-| `eval/benchmark/qa/dataset/pace_conditions_v1/dev_families.json` | `cc1433935c4d7160b1ad28ea6f0d8df87baa52646ccf7011c392e95a6e6b6413` |
-| `eval/benchmark/qa/dataset/pace_conditions_v1/evidence_candidates.json` | `7e8d90db64a120e05b4e5b791acfe1265c1fe10c1c689d5cc4160d113dda08f7` |
-| `eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/adjudication_index.json` | `48d5ae3fdddcc28fec593c2a0e9f98ae495900100810df13dafbad8710cf4e39` |
-| `eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/disagreement_log.json` | `48a1010ae9be2b84810f1c87436605753e23768c3e5516d36f3984d221ace885` |
-| `eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/review_package_A_annotated.json` | `bcb262c253a50d2636758527db4e04862f7f8c9a6f4576da56063f9fd84f8548` |
-| `eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/review_package_B_annotated.json` | `0ce394a41a8e82fb00f7ffc4251063b35be50b3c614bd3bc1bbe69a96c14380e` |
-| `eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/validation_report.json` | `461902714f36456b1246c81cfe328baabbabd9922504b6fadff1829d66bca811` |
+| `eval/src/benchmark/qa/dataset/pace_conditions_v1/dev_families.json` | `cc1433935c4d7160b1ad28ea6f0d8df87baa52646ccf7011c392e95a6e6b6413` |
+| `eval/src/benchmark/qa/dataset/pace_conditions_v1/evidence_candidates.json` | `7e8d90db64a120e05b4e5b791acfe1265c1fe10c1c689d5cc4160d113dda08f7` |
+| `eval/src/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/adjudication_index.json` | `48d5ae3fdddcc28fec593c2a0e9f98ae495900100810df13dafbad8710cf4e39` |
+| `eval/src/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/disagreement_log.json` | `48a1010ae9be2b84810f1c87436605753e23768c3e5516d36f3984d221ace885` |
+| `eval/src/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/review_package_A_annotated.json` | `bcb262c253a50d2636758527db4e04862f7f8c9a6f4576da56063f9fd84f8548` |
+| `eval/src/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/review_package_B_annotated.json` | `0ce394a41a8e82fb00f7ffc4251063b35be50b3c614bd3bc1bbe69a96c14380e` |
+| `eval/src/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/validation_report.json` | `461902714f36456b1246c81cfe328baabbabd9922504b6fadff1829d66bca811` |
 
 ## 临床负责人审阅步骤
 
@@ -45,8 +45,8 @@
 4. 在 `gold-review-template.json` 逐题填写：`applicability`（每个 candidate_evidence_id 填 Applicable / Inapplicable / Unknown）、`required_obligations`、`forbidden_assertions`、`conditional_change_obligations`（condition_change 变体必填）、`invariant_obligations`（invariant_control 变体必填）与可选 `clinical_notes`。
 5. 用本包的只读预检命令检查工作副本；它只报告字段与绑定问题，不签核、不打开 gate。
 6. 临床负责人确认 gold 后，再填写 `signoff-review-template.json`：`clinical_signoff=true`、`signed_at`、`clinical_lead_role`、`rubric_version` 与全部 21 个 `approved_question_ids`，并将 gold 的 `status` 设为 `approved`、`gold_frozen` 设为 `true`，保存为固定路径：
-   - `eval/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_gold_v1.json`
-   - `eval/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_signoff_v1.json`
+   - `eval/src/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_gold_v1.json`
+   - `eval/src/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_signoff_v1.json`
 7. 只有官方签核 gate 校验通过后 `execution_gate.ready` 才会变为 `true`；本包不预填签核、不授权执行。
 
 ## 字段定义与验收要求

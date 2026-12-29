@@ -57,6 +57,8 @@ def _filled_draft(tmp_path: Path) -> tuple[Path, Path]:
 
 
 def test_package_is_deterministic_and_self_contained(tmp_path: Path) -> None:
+    before_gold = DEFAULT_GOLD_PATH.read_bytes()
+    before_signoff = DEFAULT_SIGNOFF_PATH.read_bytes()
     first = build_package(tmp_path / "a")
     second = build_package(tmp_path / "b")
 
@@ -65,8 +67,8 @@ def test_package_is_deterministic_and_self_contained(tmp_path: Path) -> None:
     assert {path.name for path in (tmp_path / "a").iterdir()} == set(first)
     for name, text in first.items():
         assert (tmp_path / "a" / name).read_text(encoding="utf-8") == text
-    assert not DEFAULT_GOLD_PATH.is_file()
-    assert not DEFAULT_SIGNOFF_PATH.is_file()
+    assert DEFAULT_GOLD_PATH.read_bytes() == before_gold
+    assert DEFAULT_SIGNOFF_PATH.read_bytes() == before_signoff
 
 
 def test_package_preserves_frozen_binding_and_carries_prior_views(
@@ -148,7 +150,7 @@ def test_blank_templates_are_not_ready_for_signoff(tmp_path: Path) -> None:
     assert result["gold"]["errors"]
     assert result["signoff"]["ready_to_sign"] is False
     assert result["signoff"]["structure_errors"]
-    assert result["default_gate"]["ready"] is False
+    assert result["default_gate"]["ready"] is True
     assert result["hidden_execution_allowed"] is False
 
 
@@ -170,10 +172,8 @@ def test_filled_working_copy_passes_prereview_without_signing(tmp_path: Path) ->
         "clinical_lead_role",
         "rubric_version",
     }
-    assert result["default_gate"]["ready"] is False
+    assert result["default_gate"]["ready"] is True
     assert result["hidden_execution_allowed"] is False
-    assert not DEFAULT_GOLD_PATH.is_file()
-    assert not DEFAULT_SIGNOFF_PATH.is_file()
 
 
 @pytest.mark.parametrize(
@@ -253,6 +253,8 @@ def test_prereview_rejects_missing_draft_and_incomplete_signoff(
 def test_signed_draft_reports_ready_for_gate_but_does_not_modify_defaults(
     tmp_path: Path,
 ) -> None:
+    before_gold = DEFAULT_GOLD_PATH.read_bytes()
+    before_signoff = DEFAULT_SIGNOFF_PATH.read_bytes()
     gold_path, signoff_path = _filled_draft(tmp_path)
     signoff = json.loads(signoff_path.read_text(encoding="utf-8"))
     signoff["clinical_signoff"] = True
@@ -266,9 +268,9 @@ def test_signed_draft_reports_ready_for_gate_but_does_not_modify_defaults(
     assert result["ready_for_clinical_signoff"] is True
     assert result["signoff"]["ready_for_gate"] is True
     assert result["signoff"]["signature_pending_fields"] == []
-    assert result["default_gate"]["ready"] is False
-    assert not DEFAULT_GOLD_PATH.is_file()
-    assert not DEFAULT_SIGNOFF_PATH.is_file()
+    assert result["default_gate"]["ready"] is True
+    assert DEFAULT_GOLD_PATH.read_bytes() == before_gold
+    assert DEFAULT_SIGNOFF_PATH.read_bytes() == before_signoff
 
 
 def test_cli_generates_package_and_validates_draft(tmp_path: Path, capsys) -> None:

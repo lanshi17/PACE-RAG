@@ -12,7 +12,7 @@ from benchmark.pace_research import pace_eval
 from benchmark.pace_research.judge_adapter import DEFAULT_DATASET, load_gold
 from benchmark.pace_research.run_gate import GateError, build_record
 
-REPORT = Path("eval/benchmark/results/pace_research/metering/pytest-report-20261029-eval01b.txt")
+REPORT = Path("eval/src/benchmark/results/pace_research/metering/pytest-report-20261029-eval01b.txt")
 
 
 def _sha(path: Path) -> str:

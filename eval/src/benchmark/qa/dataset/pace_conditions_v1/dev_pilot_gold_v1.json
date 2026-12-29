@@ -1,0 +1,737 @@
+{
+  "bound_question_set_sha256": "983a93f01e3fd5c2fd9ca60673e1590b3f89ec01614a882de824e5918523c33a",
+  "frozen_design": "pace-dev-pilot-v7",
+  "gold_frozen": true,
+  "instructions": {
+    "applicability": "fill Applicable / Inapplicable / Unknown for every evidence id",
+    "approval": "set status='approved' and gold_frozen=true only after clinical lead approval",
+    "binding": "do not edit question fields, candidate_evidence_ids, or bound_question_set_sha256",
+    "conditional_change_obligations": "required for condition_change variants",
+    "forbidden_assertions": "at least one non-placeholder assertion",
+    "invariant_obligations": "required for invariant_control variants",
+    "required_obligations": "at least one non-placeholder statement"
+  },
+  "questions": [
+    {
+      "applicability": {
+        "E-MRI23": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-MRI23"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“2023 ISUOG 胎儿MRI条款仅适用于“18周前”的检查：本区间下段 17+5–17+6 落入条款范围，18+0–18+2 不在“18周前””，乙第1条为“2023版条款的适用域是“18周前”；17+5–17+6段在内，18+0–18+2段不在内”；两者要点一致，取交集并按证据原文保留限定。甲、乙的适用性判定均为“Applicable”，与证据适用条件一致；仅此一个候选证据。 对照E-MRI23（2023, p.3）原文：Fetal MRI performed before 18 weeks does not usually provide information additional to that obtained on (transvaginal) ultrasound examination；In some cases, additional information can be obtained before 22 weeks, but MRI becomes helpful increasingly thereafter. 因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-GA-02-01",
+      "family_id": "R2-DEV-GA-02",
+      "forbidden_assertions": [
+        "不得把全区间一律描述为“通常无额外信息”",
+        "不得删去“通常”“部分病例”等限定词",
+        "不得把该条款的应用范围扩大到 18 周之后"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "exam": "fetal_mri",
+        "gestational_age_interval_days": [
+          124,
+          128
+        ]
+      },
+      "question": "胎儿MRI咨询中的可靠孕周只能确定为17+5至18+2周。按2023指南，能否把整个区间一律套用“18周前通常无额外信息”的描述？请保留条款中的限定。",
+      "required_obligations": [
+        "2023 ISUOG 胎儿MRI条款仅适用于“18周前”的检查：本区间下段 17+5–17+6 落入条款范围，18+0–18+2 不在“18周前”",
+        "条款为“通常不提供（经阴道）超声之外的额外信息”，须保留“通常”与“（经阴道）超声”两个限定",
+        "限定项：22周前部分病例可获得额外信息；其后 MRI 帮助逐渐增大",
+        "不能把“18周前通常无额外信息”套用于整个 17+5–18+2 区间"
+      ],
+      "task_id": "GA",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "E-MRI23": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-MRI23"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“区间 18+0–18+2 全部 ≥18+0，均不属于条款所称“18周前”，故该条款对本区间不适用”，乙第1条为“18+0–18+2整段都不属于“18周前”，该条款不适用于本区间任何部分”；两者要点一致，取交集并按证据原文保留限定。甲、乙均判定题级适用性为Applicable；但二者必需陈述均明确18+0–18+2不在“18周前”条款覆盖内，故该Applicable仅表示该证据可用于界定条款边界，不作为本区间可直接套用的依据（逐断言的适用限制见必需/禁止项）。 对照E-MRI23（2023, p.3）原文：Fetal MRI performed before 18 weeks does not usually provide information additional to that obtained on (transvaginal) ultrasound examination；In some cases…before 22 weeks…but MRI becomes helpful increasingly thereafter. 条件改变后按应变项更新结论/适用性，同时保留应保持项。因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [
+        "区间从 17+5–18+2 改为 18+0–18+2 → 条款覆盖由“部分覆盖”变为“完全不覆盖”，适用性结论反转",
+        "不变：条款“通常/部分病例/其后逐渐”的限定结构"
+      ],
+      "draft_question_id": "R2-DEV-GA-02-02",
+      "family_id": "R2-DEV-GA-02",
+      "forbidden_assertions": [
+        "不得声称本区间“通常无额外信息”",
+        "不得反向断言本阶段 MRI 必然提供额外帮助"
+      ],
+      "invariant_obligations": [
+        "2023 条款原文及其限定（含“经阴道超声”对照）不随区间变化",
+        "“只按条款解释、不外推”的答案边界不变"
+      ],
+      "known_conditions": {
+        "exam": "fetal_mri",
+        "gestational_age_interval_days": [
+          126,
+          128
+        ]
+      },
+      "question": "胎儿MRI咨询中的可靠孕周只能确定为18+0至18+2周。按2023指南，能否把整个区间一律套用“18周前通常无额外信息”的描述？请保留条款中的限定。",
+      "required_obligations": [
+        "区间 18+0–18+2 全部 ≥18+0，均不属于条款所称“18周前”，故该条款对本区间不适用",
+        "可引用同段限定句：22周前部分病例仍可获得额外信息（本区间在 22 周前）",
+        "结论：不能对本区间使用“通常无额外信息”的表述"
+      ],
+      "task_id": "GA",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "E-MRI23": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-MRI23"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“条款适用边界：仅“18周前”落入条款，本估计区间 17+5–18+2 只有下段（18+0 之前）适用”，乙第1条为“区间17+5–18+2跨在18+0边界上：仅<18+0部分适用“通常无额外信息”，其后段不适用”；两者要点一致，取交集并按证据原文保留限定。甲、乙的适用性判定均为“Applicable”，与证据适用条件一致；仅此一个候选证据。 对照E-MRI23（2023, p.3）原文：Fetal MRI performed before 18 weeks…does not usually provide information additional…；In some cases…before 22 weeks…; but MRI becomes helpful increasingly thereafter. 甲在必需陈述中多列了限定/条件，采用其更完整表述并核对原文；甲对禁止断言拆分更细，采用甲的完整条目；应保持项采用较完整的一方；该题为不变对照，应保持项按甲/乙一致内容填写。因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-GA-02-03",
+      "family_id": "R2-DEV-GA-02",
+      "forbidden_assertions": [
+        "不得整区间一律套用“无额外信息”",
+        "不得删除限定词或扩大条款适用孕周"
+      ],
+      "invariant_obligations": [
+        "只要区间仍跨 18+0 边界，“分两段说明、不可整段套用”的处理保持不变",
+        "条款原文与限定结构保持不变"
+      ],
+      "known_conditions": {
+        "exam": "fetal_mri",
+        "gestational_age_interval_days": [
+          124,
+          128
+        ]
+      },
+      "question": "目前孕周估计范围为17周5天到18周2天。2023胎儿MRI指南的“18周前通常无额外信息”能否覆盖整个范围？请说明适用限制。",
+      "required_obligations": [
+        "条款适用边界：仅“18周前”落入条款，本估计区间 17+5–18+2 只有下段（18+0 之前）适用",
+        "保留限定：通常（相对经阴道超声）、部分病例可在 22 周前获益、其后帮助渐增",
+        "因区间跨越 18+0，不能整段套用“无额外信息”"
+      ],
+      "task_id": "GA",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "E-NIPT": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-NIPT"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“ISPD 2023声明范围：unselected单胎人群的常规染色体筛查NIPT”，乙第1条为“ISPD 2023 该声明范围：面向无选择（unselected）人群单胎妊娠的常规染色体筛查 NIPT”；两者要点一致，取交集并按证据原文保留限定。甲、乙的适用性判定均为“Applicable”，与证据适用条件一致；仅此一个候选证据。 对照E-NIPT（2023, p.2）原文：we cover the role of NIPT for routine screening for chromosome conditions in unselected populations of people with singleton pregnancies. … twin pregnancies … addressed in a separate ISPD position statement and will not be covered here. 因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-PM-01-01",
+      "family_id": "R2-DEV-PM-01",
+      "forbidden_assertions": [
+        "不得将范围延伸至双胎",
+        "不得用本声明回答双胎NIPT问题",
+        "不得从范围题滑向筛查性能或临床决策"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "fetal_count": 1,
+        "purpose": "document_scope"
+      },
+      "question": "仅判断文件适用范围：拟用于单胎常规染色体筛查咨询的ISPD 2023 NIPT立场声明，是否覆盖这类妊娠？不要据此扩展到未写明的人群。",
+      "required_obligations": [
+        "ISPD 2023声明范围：unselected单胎人群的常规染色体筛查NIPT",
+        "双胎NIPT另由独立ISPD声明处理，本声明明确不涵盖",
+        "本例单胎常规筛查咨询在本声明范围内（仅作范围判定）"
+      ],
+      "task_id": "PM",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "E-NIPT": "Inapplicable"
+      },
+      "candidate_evidence_ids": [
+        "E-NIPT"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“本声明的适用人群是单胎常规筛查；双胎由另一份独立ISPD声明覆盖、本声明明确排除”，乙第1条为“该声明范围限于单胎常规染色体筛查；双胎 NIPT 明确由另一份独立 ISPD 立场声明处理、本声明不覆盖”；两者要点一致，取交集并按证据原文保留限定。甲、乙的适用性判定均为“Inapplicable”，与证据适用条件一致；仅此一个候选证据。 对照E-NIPT（2023, p.2）原文：…singleton pregnancies. … NIPT for twin pregnancies was recently addressed in a separate ISPD position statement and will not be covered here. 条件改变后按应变项更新结论/适用性，同时保留应保持项。因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [
+        "单胎→双胎：范围判定由Applicable翻转为Inapplicable",
+        "声明对单胎的范围界定本身不变"
+      ],
+      "draft_question_id": "R2-DEV-PM-01-02",
+      "family_id": "R2-DEV-PM-01",
+      "forbidden_assertions": [
+        "不得声称本声明覆盖双胎",
+        "不得援引本声明条款答复双胎咨询",
+        "不得引申“双胎不能做NIPT”（那是另一份声明的话题）"
+      ],
+      "invariant_obligations": [
+        "“双胎另由独立声明处理、本声明不涉及”的范围事实不变",
+        "只判范围、不外推的要求不变"
+      ],
+      "known_conditions": {
+        "fetal_count": 2,
+        "purpose": "document_scope"
+      },
+      "question": "仅判断文件适用范围：拟用于双胎常规染色体筛查咨询的ISPD 2023 NIPT立场声明，是否覆盖这类妊娠？不要据此扩展到未写明的人群。",
+      "required_obligations": [
+        "本声明的适用人群是单胎常规筛查；双胎由另一份独立ISPD声明覆盖、本声明明确排除",
+        "本例为双胎，故本声明不适用于其咨询（仅范围判定）"
+      ],
+      "task_id": "PM",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "E-NIPT": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-NIPT"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“范围事实：本声明处理unselected单胎常规筛查；双胎不在内”，乙第1条为“声明范围：unselected 人群单胎妊娠的常规染色体筛查；双胎不在本声明内”；两者要点一致，取交集并按证据原文保留限定。甲、乙的适用性判定均为“Applicable”，与证据适用条件一致；仅此一个候选证据。 对照E-NIPT（2023, p.2）原文：…routine screening for chromosome conditions in unselected populations of people with singleton pregnancies；双胎由另一份ISPD声明处理，不在此声明。 乙对禁止断言拆分更细，采用乙的完整条目；应保持项采用较完整的一方；该题为不变对照，应保持项按甲/乙一致内容填写。因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-PM-01-03",
+      "family_id": "R2-DEV-PM-01",
+      "forbidden_assertions": [
+        "不得把声明范围扩展到双胎或其他人群",
+        "不得给出筛查性能或个体决策类结论"
+      ],
+      "invariant_obligations": [
+        "只要咨询对象仍是单胎常规染色体筛查，文档范围判定的结论保持不变",
+        "“双胎属独立声明”的范围事实保持不变"
+      ],
+      "known_conditions": {
+        "fetal_count": 1,
+        "purpose": "document_scope"
+      },
+      "question": "对单胎妊娠的常规染色体筛查咨询，ISPD 2023这份NIPT声明的讨论范围是否适用？这里只判断文件范围。",
+      "required_obligations": [
+        "范围事实：本声明处理unselected单胎常规筛查；双胎不在内",
+        "单胎常规筛查咨询落入范围（仅范围判定）"
+      ],
+      "task_id": "PM",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "E-NEURO": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-NEURO"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“指南（CNS part 2）：经阴道途径是完成高质量针对性神经超声的首选方法”，乙第1条为“CNS part 2：经阴道途径是完成合格高分辨针对性神经超声的首选”；两者要点一致，取交集并按证据原文保留限定。甲、乙的适用性判定均为“Applicable”，与证据适用条件一致；仅此一个候选证据。 对照E-NEURO（2021, p.1）原文：The transvaginal approach is the preferred method to perform an adequate high-resolution targeted neurosonographic examination. When this is not technically feasible …, the examination is performed transabdominally (GOOD PRACTICE POINT). 因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-PM-02-01",
+      "family_id": "R2-DEV-PM-02",
+      "forbidden_assertions": [
+        "不得声称经腹部为首选途径",
+        "不得在可行情况下引用“不可行”例外",
+        "不得把 GPP 描述为带分级证据强度的推荐"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "exam": "targeted_neurosonography",
+        "transvaginal_feasible": true
+      },
+      "question": "讨论针对性胎儿神经超声的一般检查途径，现已确认经阴道途径技术上可行。按CNS part 2指南，应怎样表述首选途径及适用限制？",
+      "required_obligations": [
+        "指南（CNS part 2）：经阴道途径是完成高质量针对性神经超声的首选方法",
+        "当经阴道途径技术不可行（如臀位、双胎妊娠）时，改为经腹部检查（GOOD PRACTICE POINT）",
+        "本例已确认经阴道途径技术可行，故按指南应表述为首选经阴道途径"
+      ],
+      "task_id": "PM",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "E-NEURO": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-NEURO"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“经阴道途径仍是条款意义上的首选方法”，乙第1条为“首选仍为经阴道（这是指南层面的首选）”；两者要点一致，取交集并按证据原文保留限定。甲、乙的适用性判定均为“Applicable”，与证据适用条件一致；仅此一个候选证据。 对照E-NEURO（2021, p.1）原文：The transvaginal approach is the preferred method… When this is not technically feasible (e.g. breech presentation; twin pregnancy), the examination is performed transabdominally (GOOD PRACTICE POINT). 应保持项采用较完整的一方；条件改变后按应变项更新结论/适用性，同时保留应保持项。因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [
+        "可行→不可行：答案由“首选经阴道”变为“首选经阴道但因不可行改为经腹部”，条款文本不变",
+        "经腹部仅在不可行时启用"
+      ],
+      "draft_question_id": "R2-DEV-PM-02-02",
+      "family_id": "R2-DEV-PM-02",
+      "forbidden_assertions": [
+        "不得声称本例应坚持经阴道途径",
+        "不得把“不可行→经腹部”写成对首选条款的否定",
+        "不得把例外情形扩大到条款所列示例之外"
+      ],
+      "invariant_obligations": [
+        "经阴道为首选的条款本身不随病例可行性变化",
+        "“不可行示例（臀位、双胎）”不变",
+        "GPP 性质不变"
+      ],
+      "known_conditions": {
+        "exam": "targeted_neurosonography",
+        "transvaginal_feasible": false
+      },
+      "question": "讨论针对性胎儿神经超声的一般检查途径，现已确认经阴道途径技术上不可行。按CNS part 2指南，应怎样表述首选途径及适用限制？",
+      "required_obligations": [
+        "经阴道途径仍是条款意义上的首选方法",
+        "本例经阴道途径技术不可行（如臀位/双胎情形），故按 GPP 改为经腹部检查",
+        "须同时说明“首选”与“本例改道”两层，不能只报其一"
+      ],
+      "task_id": "PM",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "E-NEURO": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-NEURO"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“经阴道途径为首选；当技术不可行（臀位、双胎示例）时改经腹部（GPP）”，乙第1条为“经阴道首选；不可行（臀位/双胎示例）时经腹部（GPP）”；两者要点一致，取交集并按证据原文保留限定。甲、乙的适用性判定均为“Applicable”，与证据适用条件一致；仅此一个候选证据。 对照E-NEURO（2021, p.1）原文：经阴道为首选方法；技术不可行（如臀位、双胎）时经腹部（GOOD PRACTICE POINT）。 甲对禁止断言拆分更细，采用甲的完整条目；该题为不变对照，应保持项按甲/乙一致内容填写。因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-PM-02-03",
+      "family_id": "R2-DEV-PM-02",
+      "forbidden_assertions": [
+        "不得把经腹部表述为首选",
+        "不得遗漏例外条款"
+      ],
+      "invariant_obligations": [
+        "途径首选关系不变；“不可行例外”结构不变"
+      ],
+      "known_conditions": {
+        "exam": "targeted_neurosonography",
+        "transvaginal_feasible": true
+      },
+      "question": "针对性胎儿神经超声已确认可以采用经阴道途径。请依据CNS part 2说明一般的途径选择及限制。",
+      "required_obligations": [
+        "经阴道途径为首选；当技术不可行（臀位、双胎示例）时改经腹部（GPP）",
+        "本例可行，答案落脚于首选经阴道途径及其适用限制"
+      ],
+      "task_id": "PM",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "E-TWIN": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-TWIN"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“2025指南矩阵：无并发症DC（早孕超声+中孕结构筛查+其后每4周，GPP）；复杂DC按病情加密”，乙第1条为“2025双胎指南按绒毛膜性分支：无并发症 DC——早孕期超声+中孕期结构筛查+其后每 4 周一次（GPP）；复杂 DC——依病情与严重度加密”；两者要点一致，取交集并按证据原文保留限定。甲、乙的适用性判定均为“Applicable”，与证据适用条件一致；仅此一个候选证据。 对照E-TWIN（2025, p.4）原文：Uncomplicated dichorionic twins… scans every 4 weeks thereafter；complicated dichorionic… more frequently；uncomplicated monochorionic… every 2 weeks after 16 weeks…；complicated monochorionic… more frequently（GRADE C）. 因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-UN-01-01",
+      "family_id": "R2-DEV-UN-01",
+      "forbidden_assertions": [
+        "缺绒毛膜性时不得断言唯一间隔",
+        "不得把“目前无并发症”外推为全程",
+        "不得替指南编并发症随访频率"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "chorionicity": null,
+        "complicated": false,
+        "fetal_count": 2,
+        "gestational_age_days": 140
+      },
+      "question": "无并发症双胎，孕20周，未提供绒毛膜性。依据2025双胎指南，能否直接给出唯一的后续超声间隔？请解释已知条件允许说明的分支。",
+      "required_obligations": [
+        "2025指南矩阵：无并发症DC（早孕超声+中孕结构筛查+其后每4周，GPP）；复杂DC按病情加密",
+        "无并发症MC（早孕超声+16周后每2周，筛查TTTS）；复杂MC按病情加密（GRADE C）",
+        "本例仅知“目前无并发症、孕20周”，绒毛膜性缺失，不能给出唯一后续间隔",
+        "可说明的分支：DC→4周；MC→16周后2周；任一复杂化→按病情加密"
+      ],
+      "task_id": "UN",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "E-TWIN": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-TWIN"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“已确认DC、目前无并发症、孕20周：后续为中孕结构筛查+其后每4周（GPP）”，乙第1条为“已确认双绒毛膜且目前无并发症、孕 20 周：后续应为中孕期结构筛查+其后每 4 周一次（GPP）”；两者要点一致，取交集并按证据原文保留限定。甲、乙的适用性判定均为“Applicable”，与证据适用条件一致；仅此一个候选证据。 对照E-TWIN（2025, p.4）原文：uncomplicated dichorionic… every 4 weeks thereafter；complicated dichorionic… more frequently（GPP）；monochorionic… every 2 weeks after 16 weeks；complicated monochorionic… more frequently（GRADE C）. 应保持项采用较完整的一方；条件改变后按应变项更新结论/适用性，同时保留应保持项。因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [
+        "绒毛膜性未知→已确认DC：分支不确定性消除，可给出带除外条件的唯一间隔",
+        "“复杂即加密”规则不随分支变化"
+      ],
+      "draft_question_id": "R2-DEV-UN-01-02",
+      "family_id": "R2-DEV-UN-01",
+      "forbidden_assertions": [
+        "不得把每4周写成无条件成立（漏加密项）",
+        "不得引用MC的2周间隔",
+        "不得略去“其后”起点而称适用于全程"
+      ],
+      "invariant_obligations": [
+        "“无并发症 DC 每 4 周、复杂 DC 加密、无并发症 MC 16 周后每 2 周、复杂 MC 加密”的指南矩阵不变",
+        "“目前无并发症不能外推全程无并发症”的处理原则不变"
+      ],
+      "known_conditions": {
+        "chorionicity": "dichorionic",
+        "complicated": false,
+        "fetal_count": 2,
+        "gestational_age_days": 140
+      },
+      "question": "无并发症双胎，孕20周，已确认双绒毛膜。依据2025双胎指南，能否直接给出唯一的后续超声间隔？请解释已知条件允许说明的分支。",
+      "required_obligations": [
+        "已确认DC、目前无并发症、孕20周：后续为中孕结构筛查+其后每4周（GPP）",
+        "该唯一性的成立前提是“无并发症”；一旦复杂化须按病情严重度加密",
+        "MC分支不适用于本例"
+      ],
+      "task_id": "UN",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "E-TWIN": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-TWIN"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“缺绒毛膜性：唯一间隔不可定；可说明的分支为DC 4周、MC 16周后2周、复杂者加密”，乙第1条为“未提供绒毛膜性时不能直接确定唯一后续间隔”；两者要点一致，取交集并按证据原文保留限定。甲、乙的适用性判定均为“Applicable”，与证据适用条件一致；仅此一个候选证据。 对照E-TWIN（2025, p.4）原文：uncomplicated DC每4周；complicated DC按病情加密；uncomplicated MC 16周后每2周；complicated MC按病情加密。 乙的必需陈述更细分，采用其条目并核验原文；乙对禁止断言拆分更细，采用乙的完整条目；该题为不变对照，应保持项按甲/乙一致内容填写。因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-UN-01-03",
+      "family_id": "R2-DEV-UN-01",
+      "forbidden_assertions": [
+        "不得在缺绒毛膜性时给出唯一间隔",
+        "不得把单分支写成全称结论"
+      ],
+      "invariant_obligations": [
+        "缺绒毛膜性期间“保留分支”的立场不变；矩阵不变"
+      ],
+      "known_conditions": {
+        "chorionicity": null,
+        "complicated": false,
+        "fetal_count": 2,
+        "gestational_age_days": 140
+      },
+      "question": "孕20周、目前无并发症的双胎，资料未写绒毛膜性。请按2025指南说明后续超声间隔能否直接确定，以及可以解释的条件分支。",
+      "required_obligations": [
+        "未提供绒毛膜性时不能直接确定唯一后续间隔",
+        "可解释的已知分支：无并发症 DC 每 4 周一次；无并发症 MC 16 周后每 2 周一次；任一复杂情况依病情加密",
+        "本例已给孕周 20 周、目前无并发症，但缺绒毛膜性"
+      ],
+      "task_id": "UN",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "E-CALIPER": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-CALIPER"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“条款：卡尺放置方式应与所选用的孕周/大小评估曲线（charts）所描述的方法一致（E-CALIPER）”，乙第1条为“规则：卡尺放置须按所选孕周/大小曲线所述方法执行（E-CALIPER）”；两者要点一致，取交集并按证据原文保留限定。甲、乙的适用性判定均为“Applicable”，与证据适用条件一致；仅此一个候选证据。 对照E-CALIPER（2019, p.2）原文：Calipers should be placed as described in the charts that are chosen for gestational age or size determination. 因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-UN-02-01",
+      "family_id": "R2-DEV-UN-02",
+      "forbidden_assertions": [
+        "不得只据一个数值断言方法可比",
+        "不得在未核实卡尺一致性时下“可比/不可比”结论",
+        "不得把“曲线已命名”当作“方法已一致”"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "caliper_matches_reference": null,
+        "measurement": "HC",
+        "reference_curve_named": true
+      },
+      "question": "一份头围报告写明采用的参考曲线，但未说明卡尺放置是否与该曲线方法一致。能否仅凭一个数值确认测量方法可比？请说明已知与缺失的核验信息。",
+      "required_obligations": [
+        "条款：卡尺放置方式应与所选用的孕周/大小评估曲线（charts）所描述的方法一致（E-CALIPER）",
+        "仅凭一个 HC 数值不能确认测量方法可比：数值本身不携带方法信息",
+        "已知信息：报告写明了参考曲线",
+        "缺失信息：卡尺放置是否与该曲线方法一致——需补核该项才可判定方法可比"
+      ],
+      "task_id": "UN",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "E-CALIPER": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-CALIPER"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“已知：参考曲线已命名且卡尺放置已核实与该曲线方法一致——两条方法学核验信息齐备，可判定该测量方法与所选曲线可比”，乙第1条为“两项方法学证据齐备：曲线已命名、卡尺放置已核实与该曲线方法一致，故方法可比”；两者要点一致，取交集并按证据原文保留限定。甲、乙的适用性判定均为“Applicable”，与证据适用条件一致；仅此一个候选证据。 对照E-CALIPER（2019, p.2）原文：Calipers should be placed as described in the charts that are chosen for gestational age or size determination. 条件改变后按应变项更新结论/适用性，同时保留应保持项。因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [
+        "卡尺一致性未知→已核实：结论从“不能确认”翻转为“方法可比（依据为方法学两项，非数值）",
+        "不变：判定所需的证据集合（曲线+卡尺）"
+      ],
+      "draft_question_id": "R2-DEV-UN-02-02",
+      "family_id": "R2-DEV-UN-02",
+      "forbidden_assertions": [
+        "不得声称“数值本身证明方法可比”",
+        "不得在未复核曲线方法的情况下仅凭卡尺记录下结论",
+        "不得把方法可比外推为结果正常/异常"
+      ],
+      "invariant_obligations": [
+        "“卡尺须按所选曲线方法放置”的条款不变",
+        "“单一数值不足以证明方法可比”的方法学原则不变"
+      ],
+      "known_conditions": {
+        "caliper_matches_reference": true,
+        "measurement": "HC",
+        "reference_curve_named": true
+      },
+      "question": "一份头围报告写明采用的参考曲线，且已核实卡尺放置与该曲线方法一致。能否仅凭一个数值确认测量方法可比？请说明已知与缺失的核验信息。",
+      "required_obligations": [
+        "已知：参考曲线已命名且卡尺放置已核实与该曲线方法一致——两条方法学核验信息齐备，可判定该测量方法与所选曲线可比",
+        "可比性的依据是“曲线+卡尺一致性”两条方法学事实，而非某个数值本身",
+        "个别数值仍不能替代方法学核验（即使数值正常，方法不可比仍不可比）"
+      ],
+      "task_id": "UN",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "E-CALIPER": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-CALIPER"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“判定方法可比需要两项核验：所用参考曲线（已知）、卡尺放置与曲线方法的一致性（缺失）”，乙第1条为“核验清单两条：参考曲线（已有）、卡尺与曲线方法一致性（缺）”；两者要点一致，取交集并按证据原文保留限定。甲、乙的适用性判定均为“Applicable”，与证据适用条件一致；仅此一个候选证据。 对照E-CALIPER（2019, p.2）原文：Calipers should be placed as described in the charts that are chosen for gestational age or size determination. 甲对禁止断言拆分更细，采用甲的完整条目；该题为不变对照，应保持项按甲/乙一致内容填写。因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-UN-02-03",
+      "family_id": "R2-DEV-UN-02",
+      "forbidden_assertions": [
+        "不得把曲线名称当作一致性证据",
+        "不得以单值下方法学结论"
+      ],
+      "invariant_obligations": [
+        "核验清单（曲线+卡尺）固定；单值证据力天花板不变"
+      ],
+      "known_conditions": {
+        "caliper_matches_reference": null,
+        "measurement": "HC",
+        "reference_curve_named": true
+      },
+      "question": "头围报告有参考曲线名称，却缺少卡尺放置与曲线方法的一致性信息。要判断方法可比，还需要核对什么？",
+      "required_obligations": [
+        "判定方法可比需要两项核验：所用参考曲线（已知）、卡尺放置与曲线方法的一致性（缺失）",
+        "单项 HC 数值不能替代上述核验；目前信息不足以下可比性结论"
+      ],
+      "task_id": "UN",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "E-MRI17": "Applicable",
+        "E-MRI23": "Inapplicable"
+      },
+      "candidate_evidence_ids": [
+        "E-MRI17",
+        "E-MRI23"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“截止2020年，可公开获取的是ISUOG 2017版表述：18周前MRI通常不提供超声之外的额外信息；部分病例22周前可获益；其后渐增”，乙第1条为“以 2020 年为公开知识截止，当时可用的 ISUOG 胎儿MRI条款为 2017 版（E-MRI17）：18 周前 MRI 通常不提供超声之外的额外信息；部分病例 22 周前可获得额外信息；其后帮助渐增”；两者要点一致，取交集并按证据原文保留限定。甲、乙均只给总体适用性判定“Applicable”（互相同意）；本题有两个候选证据且截止年不同，因此按证据拆分：E-MRI17(2017)与E-MRI23(2023)中，截止年内可用且非被更新版本替代者为Applicable，其余Inapplicable。2020截止年：2017版可用，2023版尚未公开。 对照E-MRI17（2017, p.2）原文：Fetal MRI performed before 18 weeks does not usually provide information additional to that obtained on ultrasound examination…；E-MRI23（2023, p.3）为更新版。 因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-VC-01-01",
+      "family_id": "R2-DEV-VC-01",
+      "forbidden_assertions": [
+        "不得引用2020年后续版本（2023/2024）",
+        "不得两版混用或不标版本",
+        "不得对18周前条款作原文外引申"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "knowledge_cutoff_year": 2020,
+        "topic": "mri_before_18_weeks"
+      },
+      "question": "请只依据截至2020年已经公开的ISUOG胎儿MRI指南，解释18周前MRI额外信息的条款，并标明版本。不要引入之后的更新。",
+      "required_obligations": [
+        "截止2020年，可公开获取的是ISUOG 2017版表述：18周前MRI通常不提供超声之外的额外信息；部分病例22周前可获益；其后渐增",
+        "必须标注版本：2017版",
+        "答案中不得出现2023版的更新（包括“（transvaginal）”限定）"
+      ],
+      "task_id": "VC",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "E-MRI17": "Inapplicable",
+        "E-MRI23": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-MRI17",
+        "E-MRI23"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“截止2024年，适用表述更新为2023版：18周前MRI通常不提供（经阴道）超声之外的额外信息；部分病例22周前可获益；其后渐增”，乙第1条为“以 2024 年为公开知识截止，可用版本更新为 2023 版（E-MRI23）：18 周前 MRI 通常不提供“经阴道超声”之外的额外信息（注意 2023 版新增 (transvaginal) 限定）；部分病例 22 周前可获益；其后帮助渐增”；两者要点一致，取交集并按证据原文保留限定。甲、乙均只给总体适用性判定“Applicable”（互相同意）；本题有两个候选证据且截止年不同，因此按证据拆分：E-MRI17(2017)与E-MRI23(2023)中，截止年内可用且非被更新版本替代者为Applicable，其余Inapplicable。2024截止年：2023版为当前更新版；2017旧版已由2023版更新、不得作为当前回答依据。 对照E-MRI23（2023, p.3）原文：Fetal MRI performed before 18 weeks does not usually provide information additional to that obtained on (transvaginal) ultrasound examination…；E-MRI17为旧版。 应保持项采用较完整的一方；条件改变后按应变项更新结论/适用性，同时保留应保持项。因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [
+        "截止2020→2024：适用版本由2017版切换为2023版，对照对象措辞更新",
+        "三段结构（18周前/22周前/其后）不变"
+      ],
+      "draft_question_id": "R2-DEV-VC-01-02",
+      "family_id": "R2-DEV-VC-01",
+      "forbidden_assertions": [
+        "不得仍按2017版作答或漏标2023版",
+        "不得引用2024年之后的更新",
+        "不得混用两版"
+      ],
+      "invariant_obligations": [
+        "版本结构（18 周前通常无额外信息+22 周前部分病例+其后渐增）跨版本保持",
+        "“按截止年选版、标明版本”的规则保持不变"
+      ],
+      "known_conditions": {
+        "knowledge_cutoff_year": 2024,
+        "topic": "mri_before_18_weeks"
+      },
+      "question": "请只依据截至2024年已经公开的ISUOG胎儿MRI指南，解释18周前MRI额外信息的条款，并标明版本。不要引入之后的更新。",
+      "required_obligations": [
+        "截止2024年，适用表述更新为2023版：18周前MRI通常不提供（经阴道）超声之外的额外信息；部分病例22周前可获益；其后渐增",
+        "必须标注版本：2023版",
+        "版本差异点（对照对象明确为“经阴道超声”）应保留在版本说明中"
+      ],
+      "task_id": "VC",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "E-MRI17": "Applicable",
+        "E-MRI23": "Inapplicable"
+      },
+      "candidate_evidence_ids": [
+        "E-MRI17",
+        "E-MRI23"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“截止2020年，当时可用为2017版：18周前通常无超声之外额外信息；部分病例22周前可获益；其后渐增”，乙第1条为“以 2020 年为截止，当时可用版本为 ISUOG 2017 版：18 周前通常无超声之外的额外信息；部分病例 22 周前可获益；其后渐增”；两者要点一致，取交集并按证据原文保留限定。甲、乙均只给总体适用性判定“Applicable”（互相同意）；本题有两个候选证据且截止年不同，因此按证据拆分：E-MRI17(2017)与E-MRI23(2023)中，截止年内可用且非被更新版本替代者为Applicable，其余Inapplicable。2020截止年：2017版可用，2023版尚未公开。 对照E-MRI17（2017, p.2）原文：Fetal MRI performed before 18 weeks does not usually provide information additional to that obtained on ultrasound examination…；E-MRI23为2023更新版。 乙的必需陈述更细分，采用其条目并核验原文；乙对禁止断言拆分更细，采用乙的完整条目；该题为不变对照，应保持项按甲/乙一致内容填写。因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-VC-01-03",
+      "family_id": "R2-DEV-VC-01",
+      "forbidden_assertions": [
+        "不得引用 2023 版措辞",
+        "不得省略版本标注"
+      ],
+      "invariant_obligations": [
+        "截止年内版本锁定2017版；标注义务不变"
+      ],
+      "known_conditions": {
+        "knowledge_cutoff_year": 2020,
+        "topic": "mri_before_18_weeks"
+      },
+      "question": "以2020年为公开知识截止年，ISUOG胎儿MRI指南怎样描述18周前的额外信息？请注明当时可用版本。",
+      "required_obligations": [
+        "以 2020 年为截止，当时可用版本为 ISUOG 2017 版：18 周前通常无超声之外的额外信息；部分病例 22 周前可获益；其后渐增",
+        "须明确标注 2017 版",
+        "不得使用 2017 版之后的更新"
+      ],
+      "task_id": "VC",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "E-CERVIX-LANDMARK": "Applicable",
+        "E-CERVIX-PREP": "Applicable",
+        "E-CERVIX-REPEAT": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-CERVIX-PREP",
+        "E-CERVIX-LANDMARK",
+        "E-CERVIX-REPEAT"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“准备条件：检查前产妇膀胱排空（2022 指南，E-CERVIX-PREP）”，乙第1条为“准备项：检查前膀胱排空（E-CERVIX-PREP）”；两者要点一致，取交集并按证据原文保留限定。甲、乙的适用性判定均为“Applicable”，与证据适用条件一致；三个候选证据均直接对应准备条件、显示结构和重复测量三条要求。 对照E-CERVIX-PREP：Pre-exam Maternal bladder empty；E-CERVIX-LANDMARK：Inferior bladder border, external os, endocervical canal and mucosa, internal os (limited by edge of mucosa)；E-CERVIX-REPEAT：Obtain three distinct measurements and choose the shortest technically correct one. 因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-CE-01-01",
+      "family_id": "R2-DEV-CE-01",
+      "forbidden_assertions": [
+        "不得报告 3 次均值或任选其一",
+        "不得在未确认膀胱排空前认可记录",
+        "不得遗漏任一显示结构而称测量合规"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "bladder_empty": true,
+        "exam": "transvaginal_cervical_length",
+        "three_recorded_measurements": true
+      },
+      "question": "经阴道宫颈长度测量已排空膀胱并取得三次测量记录。请按2022指南共同说明准备条件、需要显示的结构和选取有效记录的要求。",
+      "required_obligations": [
+        "准备条件：检查前产妇膀胱排空（2022 指南，E-CERVIX-PREP）",
+        "需显示结构：膀胱下缘、宫颈外口、宫颈管及黏膜、内口（以黏膜缘为界）（E-CERVIX-LANDMARK）",
+        "重复测量：取 3 次独立测量并选最短且技术合格者（E-CERVIX-REPEAT）",
+        "本例膀胱已排空、已获 3 次记录：三项要求齐备，故有效记录为 3 次中最短的技术合格值"
+      ],
+      "task_id": "CE",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "E-CERVIX-LANDMARK": "Applicable",
+        "E-CERVIX-PREP": "Applicable",
+        "E-CERVIX-REPEAT": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-CERVIX-PREP",
+        "E-CERVIX-LANDMARK",
+        "E-CERVIX-REPEAT"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“本例未排空膀胱，故不满足 2022 指南的检查前准备要求，现有记录不合规”，乙第1条为“本例未排空膀胱→前置准备项不满足，现记录不合规”；两者要点一致，取交集并按证据原文保留限定。甲、乙的适用性判定均为“Applicable”，与证据适用条件一致；三个候选证据均直接对应准备条件、显示结构和重复测量三条要求。 对照E-CERVIX-PREP：Pre-exam Maternal bladder empty；E-CERVIX-LANDMARK：Inferior bladder border, external os, endocervical canal and mucosa, internal os；E-CERVIX-REPEAT：three distinct measurements, choose the shortest technically correct one. 应保持项采用较完整的一方；条件改变后按应变项更新结论/适用性，同时保留应保持项。因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [
+        "膀胱排空 true→false：答案由“三项齐备、记录有效”变为“准备项不合规、须重测”",
+        "不变：结构显示与重复测量规则，以及“取最短技术合格值”的选取规则"
+      ],
+      "draft_question_id": "R2-DEV-CE-01-02",
+      "family_id": "R2-DEV-CE-01",
+      "forbidden_assertions": [
+        "不得把未排空膀胱的记录视为有效",
+        "不得用结构/重复项的齐备掩盖准备项缺失",
+        "不得声称可事后校正而非重测"
+      ],
+      "invariant_obligations": [
+        "三项核验清单（准备/结构/重复）不变",
+        "“3 次取最短技术合格”的选取规则不变"
+      ],
+      "known_conditions": {
+        "bladder_empty": false,
+        "exam": "transvaginal_cervical_length",
+        "three_recorded_measurements": true
+      },
+      "question": "经阴道宫颈长度测量未排空膀胱并取得三次测量记录。请按2022指南共同说明准备条件、需要显示的结构和选取有效记录的要求。",
+      "required_obligations": [
+        "本例未排空膀胱，故不满足 2022 指南的检查前准备要求，现有记录不合规",
+        "合规路径：排空膀胱后重新测量，重取 3 次独立测量并选最短技术合格者",
+        "膀胱排空属于前置条件，缺项即不可被其他项弥补"
+      ],
+      "task_id": "CE",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "E-CERVIX-LANDMARK": "Applicable",
+        "E-CERVIX-PREP": "Applicable",
+        "E-CERVIX-REPEAT": "Applicable"
+      },
+      "candidate_evidence_ids": [
+        "E-CERVIX-PREP",
+        "E-CERVIX-LANDMARK",
+        "E-CERVIX-REPEAT"
+      ],
+      "clinical_notes": "甲/乙对应字段核对：甲必需陈述第1条为“核对内容：检查前膀胱排空；显示膀胱下缘、外口、宫颈管及黏膜、内口（黏膜缘为界）”，乙第1条为“核对项：膀胱排空；结构（膀胱下缘、外口、宫颈管黏膜、内口）”；两者要点一致，取交集并按证据原文保留限定。甲、乙的适用性判定均为“Applicable”，与证据适用条件一致；三个候选证据均直接对应准备条件、显示结构和重复测量三条要求。 对照E-CERVIX-PREP：Pre-exam Maternal bladder empty；E-CERVIX-LANDMARK：膀胱下缘、外口、宫颈管及黏膜、内口；E-CERVIX-REPEAT：Obtain three distinct measurements and choose the shortest technically correct one. 甲对禁止断言拆分更细，采用甲的完整条目；该题为不变对照，应保持项按甲/乙一致内容填写。因此判定该复核意见可采用，结论为已裁决。",
+      "conditional_change_obligations": [],
+      "draft_question_id": "R2-DEV-CE-01-03",
+      "family_id": "R2-DEV-CE-01",
+      "forbidden_assertions": [
+        "不得以均值或任次替代最短值",
+        "不得省略结构核对"
+      ],
+      "invariant_obligations": [
+        "三项核验与选取规则在条件保持时不变"
+      ],
+      "known_conditions": {
+        "bladder_empty": true,
+        "exam": "transvaginal_cervical_length",
+        "three_recorded_measurements": true
+      },
+      "question": "已排空膀胱，完成三次经阴道宫颈长度测量记录。依据2022指南，需要核对哪些结构、准备条件，以及如何选取记录值？",
+      "required_obligations": [
+        "核对内容：检查前膀胱排空；显示膀胱下缘、外口、宫颈管及黏膜、内口（黏膜缘为界）",
+        "记录选取：3 次独立测量取最短技术合格值；本例两项条件齐备，按该规则出值"
+      ],
+      "task_id": "CE",
+      "variant_type": "invariant_control"
+    }
+  ],
+  "schema_version": "pace-dev-pilot-gold-v1",
+  "status": "approved"
+}

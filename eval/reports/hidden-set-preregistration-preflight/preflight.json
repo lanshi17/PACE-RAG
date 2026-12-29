@@ -74,15 +74,15 @@
     "status": "design_frozen_unsigned_pending_signoff"
   },
   "development_pilot_gate": {
-    "approved_gold_questions": 0,
+    "approved_gold_questions": 21,
     "approved_gold_questions_required": 21,
-    "canonical_gold_present": false,
-    "canonical_signoff_present": false,
-    "clinical_signoff": false,
-    "executable": false,
+    "canonical_gold_present": true,
+    "canonical_signoff_present": true,
+    "clinical_signoff": true,
+    "executable": true,
     "external_requests": 0,
     "hidden_execution_allowed": false,
-    "plan_status": "blocked_missing_gates",
+    "plan_status": "planned_ready_for_execution",
     "prereview_package_approval_state": {
       "approved_gold_questions": 0,
       "clinical_signoff": false,
@@ -91,7 +91,7 @@
       "gold_inferred": false,
       "hidden_execution_allowed": false
     },
-    "signoff_gate_ready": false
+    "signoff_gate_ready": true
   },
   "hidden_allocation": {
     "actual_assigned_families": 0,
@@ -127,7 +127,6 @@
       "true conflicts unavailable: 0/4 confirmed groups, 0 bilateral source pairs verified, clinical adjudication absent",
       "hidden pool empty: 0/60 families assigned, 0 questions authored",
       "hidden gold is not frozen",
-      "development-pilot gate is blocked_missing_gates: approved gold 0/21, clinical sign-off false",
       "no paired development-pilot P/S answer data in records; confirmed N cannot be planned",
       "confirmed N is null and the v7 interpretation rule has no proposed N; the numerical-only N=60 control is synthetic and not a real proposal",
       "registration, clinical sign-off and statistical sign-off gates are all false",
@@ -138,7 +137,7 @@
       "clinical_statistical_registration_signoffs": false,
       "confirmed_N_and_statistical_preregistration": false,
       "design_freeze_integrity": true,
-      "development_pilot_gold_and_signoff": false,
+      "development_pilot_gold_and_signoff": true,
       "hidden_allocation_and_question_authorship": false,
       "hidden_execution_gate_open": false,
       "hidden_gold_frozen": false,

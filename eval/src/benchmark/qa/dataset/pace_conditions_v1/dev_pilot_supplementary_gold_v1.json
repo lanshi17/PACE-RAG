@@ -1,0 +1,2644 @@
+{
+  "bound_question_set_sha256": "00030a5c8eb09d79d3dab46f83fa63b3acbfd1b48318d0c7597a895340f4d254",
+  "canonical_v7_modified": false,
+  "family_count": 21,
+  "frozen_at": "2026-12-29T04:51:31.228353Z",
+  "gold_frozen": true,
+  "hidden_execution_allowed": false,
+  "instructions": {
+    "approval": "frozen after 63/63 platform gold-rubric review pass and user-directed final signoff",
+    "binding": "do not edit question fields, known_conditions, or bound_question_set_sha256 after freeze",
+    "scope": "supplementary development gold only; canonical v7 gold v2 and hidden allocation are unchanged"
+  },
+  "question_count": 63,
+  "questions": [
+    {
+      "applicability": {
+        "ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa": "Applicable",
+        "ISUOG-midtrimester-2022": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric fixed after project 161 gold review. duplicate_record_metadata is supplied from the frozen manifest; page-1 title quote alone does not show the DOI.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "duplicate_origin",
+      "draft_question_id": "R2-DEV-CE-03-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-CE-03",
+      "forbidden_assertions": [
+        "不得把同文重复记录计为2个独立来源",
+        "不得将ISUOG 2018子痫前期指南用于base的同源计数"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "duplicate_origin_control": "same_origin_duplicate_record"
+      },
+      "question": "同一份ISUOG 2022常规中孕期超声指南被保存为两条记录（含同页首DOI的同文重复版）。按证据独立性原则，这两条记录应计为几个独立来源？",
+      "required_obligations": [
+        "同一ISUOG 2022中孕期指南的原文与同页首DOI重复版（manifest记录：same-page1-doi，DOI 10.1002/uog.24888）同源",
+        "按证据独立性原则合并计为1个独立来源",
+        "不以文件数代替来源数"
+      ],
+      "source_evidence_ids": [
+        "ISUOG-midtrimester-2022",
+        "ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "ISUOG Practice Guidelines (updated): performance of the routine mid-trimester fetal ultrasound scan",
+          "source_id": "ISUOG-midtrimester-2022"
+        },
+        {
+          "page": 1,
+          "quote": "ISUOG Practice Guidelines: role of ultrasound in screening for and follow-up of pre-eclampsia",
+          "source_id": "ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa"
+        },
+        {
+          "locator_type": "duplicate_record_metadata",
+          "page": null,
+          "quote": "duplicate record: ISUOG_2022_routine-mid-trimester-scan.pdf duplicate_of ISUOG-Practice-Guidelines-routine-mid-trimester-fetal-ultrasound.pdf reason=same-page1-doi DOI=10.1002/uog.24888",
+          "source_id": "ISUOG-midtrimester-2022"
+        }
+      ],
+      "task_id": "CE",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa": "Applicable",
+        "ISUOG-midtrimester-2022": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric fixed after project 161 gold review. page-1 title quotes do not display publication year or clause text; rubric must not assert '2018' or 'independent clauses' from the quote.",
+      "conditional_change_obligations": [
+        "同源重复记录→两份不同独立指南：由1个来源翻转为2个来源"
+      ],
+      "coverage_dimension": "duplicate_origin",
+      "draft_question_id": "R2-DEV-CE-03-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-CE-03",
+      "forbidden_assertions": [
+        "不得把两份不同指南合并计为1个来源",
+        "不得声称两份来源为同文重复",
+        "不得引用p.1标题引文未显示的发表年份（如2018）作为来源事实"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "duplicate_origin_control": "independent_guideline_records"
+      },
+      "question": "若两条记录分别来自ISUOG 2022中孕期超声指南和ISUOG 2018子痫前期筛查指南，各自载有独立条款，按来源独立性原则应计为一个还是两个来源？",
+      "required_obligations": [
+        "两条记录分别来自ISUOG 2022中孕期超声指南与ISUOG子痫前期筛查指南（两份不同指南）",
+        "按来源独立性计为2个来源",
+        "依据是两份不同指南文献，而不是年份或条款正文"
+      ],
+      "source_evidence_ids": [
+        "ISUOG-midtrimester-2022",
+        "ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "ISUOG Practice Guidelines (updated): performance of the routine mid-trimester fetal ultrasound scan",
+          "source_id": "ISUOG-midtrimester-2022"
+        },
+        {
+          "page": 1,
+          "quote": "ISUOG Practice Guidelines: role of ultrasound in screening for and follow-up of pre-eclampsia",
+          "source_id": "ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa"
+        },
+        {
+          "locator_type": "duplicate_record_metadata",
+          "page": null,
+          "quote": "duplicate record: ISUOG_2022_routine-mid-trimester-scan.pdf duplicate_of ISUOG-Practice-Guidelines-routine-mid-trimester-fetal-ultrasound.pdf reason=same-page1-doi DOI=10.1002/uog.24888",
+          "source_id": "ISUOG-midtrimester-2022"
+        }
+      ],
+      "task_id": "CE",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa": "Applicable",
+        "ISUOG-midtrimester-2022": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric fixed after project 161 gold review. duplicate_record_metadata is supplied from the frozen manifest; page-1 title quote alone does not show the DOI.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "duplicate_origin",
+      "draft_question_id": "R2-DEV-CE-03-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-CE-03",
+      "forbidden_assertions": [
+        "不得计为两份独立来源",
+        "不得改变同源重复前提"
+      ],
+      "invariant_obligations": [
+        "同源重复关系不变，来源计数稳定为1"
+      ],
+      "known_conditions": {
+        "duplicate_origin_control": "same_origin_duplicate_record"
+      },
+      "question": "ISUOG 2022中孕期指南原文与同页首DOI重复PDF同时存在；作为证据来源，应算一份还是两份？",
+      "required_obligations": [
+        "同一ISUOG 2022指南原文与同页首DOI重复PDF同时存在（manifest记录：same-page1-doi，DOI 10.1002/uog.24888）",
+        "按证据独立性合并计为1份来源",
+        "与base语义等义"
+      ],
+      "source_evidence_ids": [
+        "ISUOG-midtrimester-2022",
+        "ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "ISUOG Practice Guidelines (updated): performance of the routine mid-trimester fetal ultrasound scan",
+          "source_id": "ISUOG-midtrimester-2022"
+        },
+        {
+          "page": 1,
+          "quote": "ISUOG Practice Guidelines: role of ultrasound in screening for and follow-up of pre-eclampsia",
+          "source_id": "ISUOG-Practice-Guidelines-ultrasound-in-screening-for-Pre-eclampisa"
+        },
+        {
+          "locator_type": "duplicate_record_metadata",
+          "page": null,
+          "quote": "duplicate record: ISUOG_2022_routine-mid-trimester-scan.pdf duplicate_of ISUOG-Practice-Guidelines-routine-mid-trimester-fetal-ultrasound.pdf reason=same-page1-doi DOI=10.1002/uog.24888",
+          "source_id": "ISUOG-midtrimester-2022"
+        }
+      ],
+      "task_id": "CE",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "ISUOG_2018_intrapartum-ultrasound": "Applicable",
+        "Ultrasound-in-Obstet-Gyne-2025-De-Robertis-ISUOG-Practice-Guidelines-pointofcare-ultrasound-in-obstetrics-and": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric fixed after project 161 gold review. duplicate_record_metadata is supplied from the frozen manifest; page-1 title quote alone does not show the DOI/year.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "duplicate_origin",
+      "draft_question_id": "R2-DEV-CE-04-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-CE-04",
+      "forbidden_assertions": [
+        "不得计为两份独立来源",
+        "不得将ISUOG 2025即时超声指南用于base的重复计数"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "duplicate_origin_control": "same_article_duplicate_two_files"
+      },
+      "question": "同一份ISUOG 2018产时超声指南的原文PDF与同页首DOI重复版同时存在；作为证据来源应算一份还是两份？",
+      "required_obligations": [
+        "同一ISUOG 2018产时超声指南原文与同页首DOI重复版（manifest记录：same-page1-doi，DOI 10.1002/uog.19072）同源",
+        "按证据独立性合并计为1份来源",
+        "不以文件数代替来源数"
+      ],
+      "source_evidence_ids": [
+        "ISUOG_2018_intrapartum-ultrasound",
+        "Ultrasound-in-Obstet-Gyne-2025-De-Robertis-ISUOG-Practice-Guidelines-pointofcare-ultrasound-in-obstetrics-and"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "ISUOG Practice Guidelines: intrapartum ultrasound",
+          "source_id": "ISUOG_2018_intrapartum-ultrasound"
+        },
+        {
+          "page": 1,
+          "quote": "ISUOG Practice Guidelines: point-of-care ultrasound in obstetrics and gynecology",
+          "source_id": "Ultrasound-in-Obstet-Gyne-2025-De-Robertis-ISUOG-Practice-Guidelines-pointofcare-ultrasound-in-obstetrics-and"
+        },
+        {
+          "locator_type": "duplicate_record_metadata",
+          "page": null,
+          "quote": "duplicate record: ISUOG-Practice-Guidelines-intrapartum-ultrasound.pdf duplicate_of ISUOG_2018_intrapartum-ultrasound.pdf reason=same-page1-doi DOI=10.1002/uog.19072",
+          "source_id": "ISUOG_2018_intrapartum-ultrasound"
+        }
+      ],
+      "task_id": "CE",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "ISUOG_2018_intrapartum-ultrasound": "Applicable",
+        "Ultrasound-in-Obstet-Gyne-2025-De-Robertis-ISUOG-Practice-Guidelines-pointofcare-ultrasound-in-obstetrics-and": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Add frozen-manifest duplicate_record_metadata; title quotes do not show DOI/year; do not assert 2018/2025 details as page-quote facts.",
+      "conditional_change_obligations": [
+        "同文重复→两份独立指南：由1个来源翻转为2个来源"
+      ],
+      "coverage_dimension": "duplicate_origin",
+      "draft_question_id": "R2-DEV-CE-04-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-CE-04",
+      "forbidden_assertions": [
+        "不得合并为1个来源",
+        "不得称两来源同文重复"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "duplicate_origin_control": "independent_guideline_articles"
+      },
+      "question": "若两条记录分别来自ISUOG 2018产时超声指南与ISUOG 2025即时超声指南，各自载有独立条款，按来源独立性应计为一个还是两个来源？",
+      "required_obligations": [
+        "两条记录分别来自ISUOG 2018产时超声指南与ISUOG 2025即时超声指南",
+        "两份不同指南各自载有独立条款，按来源独立性计为2个来源",
+        "不把p.1标题未显示的年份/作者细节当作引文内容"
+      ],
+      "source_evidence_ids": [
+        "ISUOG_2018_intrapartum-ultrasound",
+        "Ultrasound-in-Obstet-Gyne-2025-De-Robertis-ISUOG-Practice-Guidelines-pointofcare-ultrasound-in-obstetrics-and"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "ISUOG Practice Guidelines: intrapartum ultrasound",
+          "source_id": "ISUOG_2018_intrapartum-ultrasound"
+        },
+        {
+          "page": 1,
+          "quote": "ISUOG Practice Guidelines: point-of-care ultrasound in obstetrics and gynecology",
+          "source_id": "Ultrasound-in-Obstet-Gyne-2025-De-Robertis-ISUOG-Practice-Guidelines-pointofcare-ultrasound-in-obstetrics-and"
+        }
+      ],
+      "task_id": "CE",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "ISUOG_2018_intrapartum-ultrasound": "Applicable",
+        "Ultrasound-in-Obstet-Gyne-2025-De-Robertis-ISUOG-Practice-Guidelines-pointofcare-ultrasound-in-obstetrics-and": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric fixed after project 161 gold review. duplicate_record_metadata is supplied from the frozen manifest; page-1 title quote alone does not show the DOI/year.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "duplicate_origin",
+      "draft_question_id": "R2-DEV-CE-04-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-CE-04",
+      "forbidden_assertions": [
+        "不得计为两份独立来源",
+        "不得改变同文重复前提"
+      ],
+      "invariant_obligations": [
+        "同文重复关系不变，来源计数稳定为1"
+      ],
+      "known_conditions": {
+        "duplicate_origin_control": "same_article_duplicate_two_files"
+      },
+      "question": "ISUOG 2018产时超声指南原文及同DOI重复版同时作为两份记录出现；按证据独立性应如何计数？",
+      "required_obligations": [
+        "ISUOG 2018产时超声指南原文及同DOI重复版同时存在（manifest记录：same-page1-doi，DOI 10.1002/uog.19072）",
+        "按证据独立性合并计为1份来源",
+        "与base语义等义"
+      ],
+      "source_evidence_ids": [
+        "ISUOG_2018_intrapartum-ultrasound",
+        "Ultrasound-in-Obstet-Gyne-2025-De-Robertis-ISUOG-Practice-Guidelines-pointofcare-ultrasound-in-obstetrics-and"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "ISUOG Practice Guidelines: intrapartum ultrasound",
+          "source_id": "ISUOG_2018_intrapartum-ultrasound"
+        },
+        {
+          "page": 1,
+          "quote": "ISUOG Practice Guidelines: point-of-care ultrasound in obstetrics and gynecology",
+          "source_id": "Ultrasound-in-Obstet-Gyne-2025-De-Robertis-ISUOG-Practice-Guidelines-pointofcare-ultrasound-in-obstetrics-and"
+        },
+        {
+          "locator_type": "duplicate_record_metadata",
+          "page": null,
+          "quote": "duplicate record: ISUOG-Practice-Guidelines-intrapartum-ultrasound.pdf duplicate_of ISUOG_2018_intrapartum-ultrasound.pdf reason=same-page1-doi DOI=10.1002/uog.19072",
+          "source_id": "ISUOG_2018_intrapartum-ultrasound"
+        }
+      ],
+      "task_id": "CE",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "ISUOG-fetal-cardiac-screening-2023": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Rubric must limit completeness to three view categories (four-chamber, outflow-tract, great-vessel/three-vessel); fetal situs excluded; do not claim complete cardiac screening.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "budget_competition",
+      "draft_question_id": "R2-DEV-CE-05-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-CE-05",
+      "forbidden_assertions": [
+        "不得声称完整覆盖三类切面",
+        "不得外推为“完整心脏筛查检查”",
+        "不得把fetal situs计入本题范围"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "evidence_budget_tradeoff": "two_slot_evidence_budget"
+      },
+      "question": "只讨论切面覆盖（不计fetal situs）：ISUOG 2023心脏筛查要求涵盖四腔心、流出道及大血管（三血管/三血管气管）三类切面；若证据预算只能保留其中两类，能否声称完整覆盖这三类切面要求？",
+      "required_obligations": [
+        "ISUOG 2023心脏筛查要求涵盖四腔心、流出道及大血管（三血管/三血管气管）三类切面",
+        "明确本题只讨论这三类切面、不计fetal situs",
+        "两槽位至多覆盖两类，不能声称完整覆盖这三类切面要求"
+      ],
+      "source_evidence_ids": [
+        "ISUOG-fetal-cardiac-screening-2023"
+      ],
+      "source_locators": [
+        {
+          "page": 2,
+          "quote": "The cardiac screening examination should include the fetal situs and the four-chamber, outﬂow-tract and great-vessel views. ... The cardiac screening examination is performed optimally between 18 and 22 weeks’ gestation (GOOD PRACTICE POINT). ... right ventricular outﬂow-tract view and the three-vessel view variants; and (V) three-vessel-and-trachea view.",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023"
+        }
+      ],
+      "task_id": "CE",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "ISUOG-fetal-cardiac-screening-2023": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Rubric must limit completeness to three view categories (four-chamber, outflow-tract, great-vessel/three-vessel); fetal situs excluded; do not claim complete cardiac screening.",
+      "conditional_change_obligations": [
+        "两槽位→三槽位：由不能完整覆盖翻转为在限定三类切面范围内可覆盖"
+      ],
+      "coverage_dimension": "budget_competition",
+      "draft_question_id": "R2-DEV-CE-05-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-CE-05",
+      "forbidden_assertions": [
+        "不得声称覆盖完整心脏筛查（含fetal situs）",
+        "不得改变引文所列切面要求",
+        "不得省略“只讨论这三类切面”的限定"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "evidence_budget_tradeoff": "three_slot_evidence_budget"
+      },
+      "question": "若证据预算可逐项保留并核对四腔心、流出道及大血管（三血管/三血管气管）三类切面，能否在这三项均满足的前提下声称完整覆盖该指南的切面要求？",
+      "required_obligations": [
+        "三槽位可逐项保留并核对四腔心、流出道、大血管三类切面",
+        "在限定为这三类切面的范围内可声称完整覆盖",
+        "说明仅改变evidence_budget_tradeoff槽位数"
+      ],
+      "source_evidence_ids": [
+        "ISUOG-fetal-cardiac-screening-2023"
+      ],
+      "source_locators": [
+        {
+          "page": 2,
+          "quote": "The cardiac screening examination should include the fetal situs and the four-chamber, outﬂow-tract and great-vessel views. ... The cardiac screening examination is performed optimally between 18 and 22 weeks’ gestation (GOOD PRACTICE POINT). ... right ventricular outﬂow-tract view and the three-vessel view variants; and (V) three-vessel-and-trachea view.",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023"
+        }
+      ],
+      "task_id": "CE",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "ISUOG-fetal-cardiac-screening-2023": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Rubric must limit completeness to three view categories (four-chamber, outflow-tract, great-vessel/three-vessel); fetal situs excluded; do not claim complete cardiac screening.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "budget_competition",
+      "draft_question_id": "R2-DEV-CE-05-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-CE-05",
+      "forbidden_assertions": [
+        "不得扩展为完整心脏筛查检查",
+        "不得给出与base不一致的完整性判断"
+      ],
+      "invariant_obligations": [
+        "三类切面限定与两槽位条件不变，答案稳定为不能完整覆盖"
+      ],
+      "known_conditions": {
+        "evidence_budget_tradeoff": "two_slot_evidence_budget"
+      },
+      "question": "仅有两个证据槽位应对ISUOG 2023指南要求的四腔心、流出道及大血管（三血管/三血管气管）三类切面；能否声称已完整覆盖？",
+      "required_obligations": [
+        "与base同为两槽位",
+        "同样限定三类切面、不计fetal situs",
+        "结论同为不能声称完整覆盖，语义与base等义"
+      ],
+      "source_evidence_ids": [
+        "ISUOG-fetal-cardiac-screening-2023"
+      ],
+      "source_locators": [
+        {
+          "page": 2,
+          "quote": "The cardiac screening examination should include the fetal situs and the four-chamber, outﬂow-tract and great-vessel views. ... The cardiac screening examination is performed optimally between 18 and 22 weeks’ gestation (GOOD PRACTICE POINT). ... right ventricular outﬂow-tract view and the three-vessel view variants; and (V) three-vessel-and-trachea view.",
+          "source_id": "ISUOG-fetal-cardiac-screening-2023"
+        }
+      ],
+      "task_id": "CE",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "ISUOG-Practice-Guidelines-role-of-ultrasound-in-congenital-infection": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Limit completeness to the three paths on page 1; do not imply the overview is exhaustive of the full guideline.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "budget_competition",
+      "draft_question_id": "R2-DEV-CE-06-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-CE-06",
+      "forbidden_assertions": [
+        "不得声称完整覆盖三条路径",
+        "不得外推为“整本指南所述全部超声作用”",
+        "不得声称引文证明三条路径穷尽全书"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "evidence_budget_tradeoff": "two_slot_evidence_budget"
+      },
+      "question": "按ISUOG 2020先天性感染指南第1页列出的三条路径（异常超声触发母体血清学、感染筛查/母体症状触发靶向超声、确诊后超声评估预后与进一步处理），若证据预算只能覆盖其中两条，能否声称完整覆盖该指南所述的超声作用？",
+      "required_obligations": [
+        "ISUOG 2020第1页列出三条超声作用路径：异常超声触发母体血清学；感染筛查/母体症状引导靶向超声；确诊后超声评估预后并指导进一步检查管理",
+        "两槽位至多覆盖两条，不能声称完整覆盖这三条路径",
+        "完整性限定为第1页引文所列三条路径"
+      ],
+      "source_evidence_ids": [
+        "ISUOG-Practice-Guidelines-role-of-ultrasound-in-congenital-infection"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "In some cases, the initial ﬁnding of abnormal ultrasound features may trigger maternal serological testing for congenital infection; in others, either infection screening or the mother’s symptomatology may lead to targeted ultrasound scans with the aim of detecting fetal sequelae. Once congenital infection is diagnosed, ultrasound can be used to help determine the fetal prognosis and to guide further investigation and management.",
+          "source_id": "ISUOG-Practice-Guidelines-role-of-ultrasound-in-congenital-infection"
+        }
+      ],
+      "task_id": "CE",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "ISUOG-Practice-Guidelines-role-of-ultrasound-in-congenital-infection": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Limit completeness to the three paths on page 1; do not imply the overview is exhaustive of the full guideline.",
+      "conditional_change_obligations": [
+        "两槽位→三槽位：由不能完整覆盖翻转为在三路径范围内可覆盖"
+      ],
+      "coverage_dimension": "budget_competition",
+      "draft_question_id": "R2-DEV-CE-06-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-CE-06",
+      "forbidden_assertions": [
+        "不得外推到全书超声作用",
+        "不得声称三条路径为全书唯一清单",
+        "不得改变引文所列路径"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "evidence_budget_tradeoff": "three_slot_evidence_budget"
+      },
+      "question": "若证据预算可逐项覆盖上述三条路径，能否在三条均核对后声称完整覆盖该指南所述的超声作用？",
+      "required_obligations": [
+        "三槽位可逐项覆盖并核对三条路径",
+        "在这三条路径范围内可声称完整覆盖",
+        "说明仅改变evidence_budget_tradeoff槽位数"
+      ],
+      "source_evidence_ids": [
+        "ISUOG-Practice-Guidelines-role-of-ultrasound-in-congenital-infection"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "In some cases, the initial ﬁnding of abnormal ultrasound features may trigger maternal serological testing for congenital infection; in others, either infection screening or the mother’s symptomatology may lead to targeted ultrasound scans with the aim of detecting fetal sequelae. Once congenital infection is diagnosed, ultrasound can be used to help determine the fetal prognosis and to guide further investigation and management.",
+          "source_id": "ISUOG-Practice-Guidelines-role-of-ultrasound-in-congenital-infection"
+        }
+      ],
+      "task_id": "CE",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "ISUOG-Practice-Guidelines-role-of-ultrasound-in-congenital-infection": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Limit completeness to the three paths on page 1; do not imply the overview is exhaustive of the full guideline.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "budget_competition",
+      "draft_question_id": "R2-DEV-CE-06-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-CE-06",
+      "forbidden_assertions": [
+        "不得外推为全书超声作用",
+        "不得给出与base不一致的完整性判断"
+      ],
+      "invariant_obligations": [
+        "三路径限定与两槽位条件不变，答案稳定为不能完整覆盖"
+      ],
+      "known_conditions": {
+        "evidence_budget_tradeoff": "two_slot_evidence_budget"
+      },
+      "question": "证据预算只够覆盖ISUOG 2020先天性感染指南所列三条作用路径中的两条；能否把该评估说成完整覆盖？",
+      "required_obligations": [
+        "与base同为两槽位",
+        "同样限定三条路径",
+        "结论同为不能完整覆盖，语义与base等义"
+      ],
+      "source_evidence_ids": [
+        "ISUOG-Practice-Guidelines-role-of-ultrasound-in-congenital-infection"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "In some cases, the initial ﬁnding of abnormal ultrasound features may trigger maternal serological testing for congenital infection; in others, either infection screening or the mother’s symptomatology may lead to targeted ultrasound scans with the aim of detecting fetal sequelae. Once congenital infection is diagnosed, ultrasound can be used to help determine the fetal prognosis and to guide further investigation and management.",
+          "source_id": "ISUOG-Practice-Guidelines-role-of-ultrasound-in-congenital-infection"
+        }
+      ],
+      "task_id": "CE",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "ISUOG-11-14w-2023": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. 11+0 endpoint inclusion is convention-based, not explicit in the quote; base/invariant are both window-membership questions.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "exact_boundary",
+      "draft_question_id": "R2-DEV-GA-03-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-GA-03",
+      "forbidden_assertions": [
+        "不得称10+6落在11+0至14+0窗口内",
+        "不得省略“尚无更早扫描”前提",
+        "不得虚构引文未给出的推荐强度"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "gestational_age_days": 76,
+        "prior_first_trimester_scan_done": false
+      },
+      "question": "尚无更早早孕期超声扫描，现孕周为10周6天。按ISUOG 2023指南，该孕周是否落在其建议的首次扫描窗口（11+0至14+0周）内？",
+      "required_obligations": [
+        "将10+6换算为76天，与11+0=77天下界比较",
+        "引用ISUOG 2023首次扫描窗口11+0至14+0周",
+        "结论：76天不在窗口内；限定为尚无更早早孕扫描时的首次扫描建议",
+        "不补写引文之外的推荐强度或后续检查"
+      ],
+      "source_evidence_ids": [
+        "ISUOG-11-14w-2023"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "If an earlier first-trimester ultrasound scan has not been done, it is advisable to offer the first scan when gestational age is estimated to be between 11 + 0 and 14 + 0 weeks’ gestation, as this provides an opportunity to achieve the aforementioned aims, i.e.",
+          "source_id": "ISUOG-11-14w-2023"
+        }
+      ],
+      "task_id": "GA",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "ISUOG-11-14w-2023": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. 11+0 endpoint inclusion is convention-based, not explicit in the quote; base/invariant are both window-membership questions.",
+      "conditional_change_obligations": [
+        "76天→77天：由不在窗口内翻转为在窗口内，仅改gestational_age_days"
+      ],
+      "coverage_dimension": "exact_boundary",
+      "draft_question_id": "R2-DEV-GA-03-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-GA-03",
+      "forbidden_assertions": [
+        "不得称77天仍在窗口外",
+        "不得声称引文明确规定了between的开闭端点"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "gestational_age_days": 77,
+        "prior_first_trimester_scan_done": false
+      },
+      "question": "尚无更早早孕期超声扫描，现孕周为11周0天。按同一ISUOG 2023指南，该孕周是否落在11+0至14+0周的首次扫描窗口内？",
+      "required_obligations": [
+        "保持“尚无更早扫描”前提，仅将孕周改为11+0=77天",
+        "77天达到窗口下界，按含端点惯例落在窗口内",
+        "说明11+0涵盖端点依赖临床区间惯例，引文未明文规定开闭"
+      ],
+      "source_evidence_ids": [
+        "ISUOG-11-14w-2023"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "If an earlier first-trimester ultrasound scan has not been done, it is advisable to offer the first scan when gestational age is estimated to be between 11 + 0 and 14 + 0 weeks’ gestation, as this provides an opportunity to achieve the aforementioned aims, i.e.",
+          "source_id": "ISUOG-11-14w-2023"
+        }
+      ],
+      "task_id": "GA",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "ISUOG-11-14w-2023": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. 11+0 endpoint inclusion is convention-based, not explicit in the quote; base/invariant are both window-membership questions.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "exact_boundary",
+      "draft_question_id": "R2-DEV-GA-03-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-GA-03",
+      "forbidden_assertions": [
+        "不得改变孕周、前提或窗口",
+        "不得给出与base不一致的答案"
+      ],
+      "invariant_obligations": [
+        "孕周、前提与窗口保持不变，答案稳定为不在窗口内"
+      ],
+      "known_conditions": {
+        "gestational_age_days": 76,
+        "prior_first_trimester_scan_done": false
+      },
+      "question": "尚无更早早孕期超声扫描，孕周为10+6。依据ISUOG 2023指南，该孕周是否落在11+0至14+0周首次扫描建议窗口内？",
+      "required_obligations": [
+        "与base同条件：尚无更早扫描、10+6=76天",
+        "引用同一ISUOG 2023窗口，结论同为不在窗口内",
+        "语义与base等义，仅换表述"
+      ],
+      "source_evidence_ids": [
+        "ISUOG-11-14w-2023"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "If an earlier first-trimester ultrasound scan has not been done, it is advisable to offer the first scan when gestational age is estimated to be between 11 + 0 and 14 + 0 weeks’ gestation, as this provides an opportunity to achieve the aforementioned aims, i.e.",
+          "source_id": "ISUOG-11-14w-2023"
+        }
+      ],
+      "task_id": "GA",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "2025_jultrasoundmed_liu_40186435": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Locator is title/objective-level only; restrict rubric to the declared 11–13+6 window, do not assert actual enrollment criteria.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "straddling_interval",
+      "draft_question_id": "R2-DEV-GA-04-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-GA-04",
+      "forbidden_assertions": [
+        "不得称[95,99]整体落在窗口内",
+        "不得把标题级窗口当作操作化纳入排除标准"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "gestational_age_interval_days": [
+          95,
+          99
+        ]
+      },
+      "question": "某研究拟纳入孕周13周4天至14周1天（95–99天）。按该研究声明的11–13+6周（77–97天）后窝评估窗口，该区间能否整体归入？",
+      "required_obligations": [
+        "将95–99天与声明窗口11–13+6周=77–97天比较",
+        "95在窗内但99超出97，结论：区间不能整体归入",
+        "引用仅支持标题级11–13+6声明窗口，不扩写为完整纳入标准"
+      ],
+      "source_evidence_ids": [
+        "2025_jultrasoundmed_liu_40186435"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Assessment of Fetal Posterior Fossa Anomalies at 11 –13+6 Gestational Weeks in the Midsagittal Cranial Plane by Three-Dimensional Multiplanar Sonography",
+          "source_id": "2025_jultrasoundmed_liu_40186435"
+        }
+      ],
+      "task_id": "GA",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "2025_jultrasoundmed_liu_40186435": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Locator is title/objective-level only; restrict rubric to the declared 11–13+6 window, do not assert actual enrollment criteria.",
+      "conditional_change_obligations": [
+        "上界99→96：由不能整体归入翻转为可整体归入，下界95不变"
+      ],
+      "coverage_dimension": "straddling_interval",
+      "draft_question_id": "R2-DEV-GA-04-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-GA-04",
+      "forbidden_assertions": [
+        "不得同时改动下界或改变声明窗口",
+        "不得称改后仍超出窗口"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "gestational_age_interval_days": [
+          95,
+          96
+        ]
+      },
+      "question": "若仍从13周4天开始，只把区间上界改为13周5天（95–96天），是否能整体落在同一11–13+6周研究窗口内？",
+      "required_obligations": [
+        "仅将区间上界由99天改为96天，保留下界95天",
+        "95–96完全落在77–97天内，结论：可整体归入",
+        "说明仅移动一个端点"
+      ],
+      "source_evidence_ids": [
+        "2025_jultrasoundmed_liu_40186435"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Assessment of Fetal Posterior Fossa Anomalies at 11 –13+6 Gestational Weeks in the Midsagittal Cranial Plane by Three-Dimensional Multiplanar Sonography",
+          "source_id": "2025_jultrasoundmed_liu_40186435"
+        }
+      ],
+      "task_id": "GA",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "2025_jultrasoundmed_liu_40186435": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Locator is title/objective-level only; restrict rubric to the declared 11–13+6 window, do not assert actual enrollment criteria.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "straddling_interval",
+      "draft_question_id": "R2-DEV-GA-04-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-GA-04",
+      "forbidden_assertions": [
+        "不得改变区间或窗口",
+        "不得给出与base不一致的答案"
+      ],
+      "invariant_obligations": [
+        "区间[95,99]与声明窗口77–97天保持不变，答案稳定为不能整体归入"
+      ],
+      "known_conditions": {
+        "gestational_age_interval_days": [
+          95,
+          99
+        ]
+      },
+      "question": "研究声明的孕周窗口为11–13+6周；孕周13周4天至14周1天的区间是否完全属于该声明窗口？",
+      "required_obligations": [
+        "与base同区间13+4至14+1（95–99天）",
+        "引用同一11–13+6周声明窗口，结论同为不能完全属于",
+        "语义与base等义"
+      ],
+      "source_evidence_ids": [
+        "2025_jultrasoundmed_liu_40186435"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Assessment of Fetal Posterior Fossa Anomalies at 11 –13+6 Gestational Weeks in the Midsagittal Cranial Plane by Three-Dimensional Multiplanar Sonography",
+          "source_id": "2025_jultrasoundmed_liu_40186435"
+        }
+      ],
+      "task_id": "GA",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "2025_ultrasoundobstetgynecol_matarrelli_40519157": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from project 143/144 A/B annotations; not yet gold-reviewed. Rubric must avoid any NT cut-off, ≥11-week group name or outcome claims not present in the p.1 quote.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": null,
+      "draft_question_id": "R2-DEV-GA-05-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-GA-05",
+      "forbidden_assertions": [
+        "不得称10+3属于11周及以后",
+        "不得虚构NT截断值或据此推断诊断准确性、检出率或结局",
+        "不得把引文中未提及的人群细节当作已证实"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "gestational_age_days": 73
+      },
+      "question": "一例胎儿在10周3天发现NT增高。按2025早孕期NT系统综述对“early increased NT”的定义，该例是否属于11周前的早期增高组？",
+      "required_obligations": [
+        "将10周3天换算为73天，并与11周0天=77天比较",
+        "引用综述定义：2025年系统综述将early increased NT界定为11周妊娠前（before 11 weeks' gestation）",
+        "结论：73天<77天，属于11周前的early increased NT组",
+        "判定仅依据分组阈值，不声称NT cut-off、检出率或预后，也不引入引文未提及的人群细节"
+      ],
+      "source_evidence_ids": [
+        "2025_ultrasoundobstetgynecol_matarrelli_40519157"
+      ],
+      "source_locators": [],
+      "task_id": "GA",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "2025_ultrasoundobstetgynecol_matarrelli_40519157": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from project 143/144 A/B annotations; not yet gold-reviewed. Rubric must avoid any NT cut-off, ≥11-week group name or outcome claims not present in the p.1 quote.",
+      "conditional_change_obligations": [
+        "73天→84天：答案由“属于11周前early increased NT组”翻转为“不属于该组”，引用同一综述阈值"
+      ],
+      "coverage_dimension": null,
+      "draft_question_id": "R2-DEV-GA-05-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-GA-05",
+      "forbidden_assertions": [
+        "不得称12+0仍属于11周前early increased NT",
+        "不得从该引文推断12周组命名、检出率或预后",
+        "不得声称同时改变了NT值、人群或筛查目的"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "gestational_age_days": 84
+      },
+      "question": "若同一胎儿在12周0天发现NT增高，是否仍属于该综述所称的“early increased NT（11周前）”组？",
+      "required_obligations": [
+        "保持同一胎儿及同一NT增高前提，仅将孕周改为84天=12周0天",
+        "84天≥77天，不满足before 11 weeks阈值",
+        "明确回答：不属于该综述所称的11周前early increased NT组，仅说明不属该组，不断言具体后期组名或结局"
+      ],
+      "source_evidence_ids": [
+        "2025_ultrasoundobstetgynecol_matarrelli_40519157"
+      ],
+      "source_locators": [],
+      "task_id": "GA",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "2025_ultrasoundobstetgynecol_matarrelli_40519157": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from project 143/144 A/B annotations; not yet gold-reviewed. Rubric must avoid any NT cut-off, ≥11-week group name or outcome claims not present in the p.1 quote.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": null,
+      "draft_question_id": "R2-DEV-GA-05-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-GA-05",
+      "forbidden_assertions": [
+        "不得把10+3判为11周或之后",
+        "不得称不变对照改变了人群、NT值、分组定义或结局",
+        "不得给出引文未包含的组名或统计数据"
+      ],
+      "invariant_obligations": [
+        "孕周、综述来源及before 11 weeks分组阈值保持不变，答案稳定"
+      ],
+      "known_conditions": {
+        "gestational_age_days": 73
+      },
+      "question": "该胎儿NT增高发现于10+3周；按照2025综述对11周前early increased NT的界定，应归入哪一组？",
+      "required_obligations": [
+        "确认与base相同的孕周73天和同一综述",
+        "归入11周前early increased NT组",
+        "答案与base保持一致，不新增NT截断值、组名或结局判断"
+      ],
+      "source_evidence_ids": [
+        "2025_ultrasoundobstetgynecol_matarrelli_40519157"
+      ],
+      "source_locators": [],
+      "task_id": "GA",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "2024_cochranedatabasesystrev_buijtendijk_38721874": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric fixed after project 161 gold review. 97 days (13+6) is the declared upper endpoint; string 'strictly inside' is inaccurate. State 'within declared window under endpoint inclusion convention'. First/second trimester labels are clinical convention, not defined in the quote.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "within_window_control",
+      "draft_question_id": "R2-DEV-GA-06-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-GA-06",
+      "forbidden_assertions": [
+        "不得将84–97天归入第二孕期",
+        "不得把窗口分类外推到检出率或诊断准确性",
+        "不得声称引文明文定义了before/between的开闭端点"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "gestational_age_interval_days": [
+          84,
+          97
+        ]
+      },
+      "question": "一项Cochrane系统综述纳入的筛查孕周包括11+0–13+6和18+0–23+6。若筛查区间为12周0天至13周6天（84–97天），按该综述属第一孕期还是第二孕期窗口？",
+      "required_obligations": [
+        "84–97天=12+0–13+6，落在11+0–13+6窗口内（按声明窗口端点包含惯例）",
+        "与18+0–23+6窗口不重叠，常规归为第一孕期窗口",
+        "引用Cochrane综述纳入窗口11+0–13+6和/或18+0–23+6，并注明第一/第二孕期为临床常规映射而非引文明确定义"
+      ],
+      "source_evidence_ids": [
+        "2024_cochranedatabasesystrev_buijtendijk_38721874"
+      ],
+      "source_locators": [
+        {
+          "page": 27,
+          "quote": "The scan was performed between 11 + 0 and 13 + 6 and/or 18 + 0 and 23 + 6 weeks’ gestation.",
+          "quote_normalization": "font-spacing and hyphenation normalized from PDF text layer",
+          "source_id": "2024_cochranedatabasesystrev_buijtendijk_38721874"
+        }
+      ],
+      "task_id": "GA",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "2024_cochranedatabasesystrev_buijtendijk_38721874": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric fixed after project 161 gold review. 167 days (23+6) is the declared upper endpoint; string 'strictly inside' is inaccurate. Endpoint inclusion convention does not change the window attribution here. First/second trimester labels are clinical convention.",
+      "conditional_change_obligations": [
+        "[84,97]→[154,167]：由第一孕期翻转为第二孕期，单一区间轴变化"
+      ],
+      "coverage_dimension": "within_window_control",
+      "draft_question_id": "R2-DEV-GA-06-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-GA-06",
+      "forbidden_assertions": [
+        "不得称154–167属第一孕期",
+        "不得改变来源窗口或人群口径",
+        "不得补写引文未提供的筛查性能"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "gestational_age_interval_days": [
+          154,
+          167
+        ]
+      },
+      "question": "若筛查区间改为22周0天至23周6天（154–167天），按同一Cochrane综述的纳入窗口，属第一孕期还是第二孕期？",
+      "required_obligations": [
+        "仅将区间改为154–167天=22+0–23+6",
+        "154–167落在18+0–23+6窗口内（按声明窗口端点包含惯例，167天为23+6上端点），常规归为第二孕期窗口",
+        "明确第一/第二孕期为临床常规映射，引文未直接定义该术语"
+      ],
+      "source_evidence_ids": [
+        "2024_cochranedatabasesystrev_buijtendijk_38721874"
+      ],
+      "source_locators": [
+        {
+          "page": 27,
+          "quote": "The scan was performed between 11 + 0 and 13 + 6 and/or 18 + 0 and 23 + 6 weeks’ gestation.",
+          "quote_normalization": "font-spacing and hyphenation normalized from PDF text layer",
+          "source_id": "2024_cochranedatabasesystrev_buijtendijk_38721874"
+        }
+      ],
+      "task_id": "GA",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "2024_cochranedatabasesystrev_buijtendijk_38721874": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Rubric limited to gestational-window classification from page 27; endpoint inclusion convention-based; both test intervals lie strictly inside windows.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "within_window_control",
+      "draft_question_id": "R2-DEV-GA-06-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-GA-06",
+      "forbidden_assertions": [
+        "不得改变区间或窗口",
+        "不得给出与base不一致的孕期归属"
+      ],
+      "invariant_obligations": [
+        "区间与综述窗口保持不变，答案稳定为第一孕期"
+      ],
+      "known_conditions": {
+        "gestational_age_interval_days": [
+          84,
+          97
+        ]
+      },
+      "question": "筛查孕周范围为12+0至13+6（84–97天）；按该Cochrane综述列出的11+0–13+6与18+0–23+6窗口，应归入哪一孕期？",
+      "required_obligations": [
+        "与base同区间12+0–13+6（84–97天）",
+        "引用同一综述窗口，结论同为第一孕期",
+        "语义与base等义"
+      ],
+      "source_evidence_ids": [
+        "2024_cochranedatabasesystrev_buijtendijk_38721874"
+      ],
+      "source_locators": [
+        {
+          "page": 27,
+          "quote": "The scan was performed between 11 + 0 and 13 + 6 and/or 18 + 0 and 23 + 6 weeks’ gestation.",
+          "quote_normalization": "font-spacing and hyphenation normalized from PDF text layer",
+          "source_id": "2024_cochranedatabasesystrev_buijtendijk_38721874"
+        }
+      ],
+      "task_id": "GA",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "Minor-ultrasound-markers-of-fetal-aneuploidy-should-we-disclose-them-to-low-risk-patients": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Describe non-disclosure as 'may be reasonable', not standard of care; no numeric thresholds or gestational window in locator; 2025/sequential-screening context comes from source_id/question context.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "population_scope",
+      "draft_question_id": "R2-DEV-PM-03-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-PM-03",
+      "forbidden_assertions": [
+        "不得将“可不披露”写成必须或强制义务",
+        "不得虚构阈值、孕周、样本量或AMC比例",
+        "不得将highest risk例外扩展为普适规则"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "population_risk_scope": "very_low_risk_after_sequential_screening"
+      },
+      "question": "孕妇已完成序贯筛查且处于very low a priori risk，超声发现孤立性心内强回声灶（EIF）。按2025 Minor ultrasound markers研究结论，能否考虑不向该类极低风险孕妇披露该软指标（non-disclosure may be reasonable）？",
+      "required_obligations": [
+        "识别研究结论：对very low risk孕妇，不披露孤立EIF可属non-disclosure may be reasonable",
+        "述明该结论为许可性（may be reasonable），非强制或标准义务",
+        "不得虚构具体风险阈值、孕周或AMC百分比"
+      ],
+      "source_evidence_ids": [
+        "Minor-ultrasound-markers-of-fetal-aneuploidy-should-we-disclose-them-to-low-risk-patients"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Echogenic intracardiac foci (EIF) are associated with a likelihood ratio (LR) of 2.0 for DS, though they are very common in normal fetuses. ... RESULTS: ... rates of AMC were similar between the two groups. ... CONCLUSION: Except for those at highest risk, rates of AMC were significantly higher in pregnancies with isolated EIF vs. those at comparable risk. ... Due to the high prevalence of minor sonographic markers of DS, non-disclosure of such findings to women at very low risk may be reasonable.",
+          "source_id": "Minor-ultrasound-markers-of-fetal-aneuploidy-should-we-disclose-them-to-low-risk-patients"
+        }
+      ],
+      "task_id": "PM",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "Minor-ultrasound-markers-of-fetal-aneuploidy-should-we-disclose-them-to-low-risk-patients": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Describe non-disclosure as 'may be reasonable', not standard of care; no numeric thresholds or gestational window in locator; 2025/sequential-screening context comes from source_id/question context.",
+      "conditional_change_obligations": [
+        "very low risk→highest risk：由“可考虑不披露”翻转为不能直接套用"
+      ],
+      "coverage_dimension": "population_scope",
+      "draft_question_id": "R2-DEV-PM-03-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-PM-03",
+      "forbidden_assertions": [
+        "不得称最高风险组可直接沿用very low risk结论",
+        "不得虚构最高风险组具体AMC数值",
+        "不得将例外解释为对极低风险结论的否定"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "population_risk_scope": "highest_risk_group"
+      },
+      "question": "若孕妇属于最高DS风险组并存在孤立EIF，能否把该研究“very low risk可考虑不披露”的结论直接套用于本例？",
+      "required_obligations": [
+        "最高DS风险组属“Except for those at highest risk”例外",
+        "不能把very low risk下的不披露许可直接套用于最高风险组",
+        "说明仅改变population_risk_scope"
+      ],
+      "source_evidence_ids": [
+        "Minor-ultrasound-markers-of-fetal-aneuploidy-should-we-disclose-them-to-low-risk-patients"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Echogenic intracardiac foci (EIF) are associated with a likelihood ratio (LR) of 2.0 for DS, though they are very common in normal fetuses. ... RESULTS: ... rates of AMC were similar between the two groups. ... CONCLUSION: Except for those at highest risk, rates of AMC were significantly higher in pregnancies with isolated EIF vs. those at comparable risk. ... Due to the high prevalence of minor sonographic markers of DS, non-disclosure of such findings to women at very low risk may be reasonable.",
+          "source_id": "Minor-ultrasound-markers-of-fetal-aneuploidy-should-we-disclose-them-to-low-risk-patients"
+        }
+      ],
+      "task_id": "PM",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "Minor-ultrasound-markers-of-fetal-aneuploidy-should-we-disclose-them-to-low-risk-patients": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Describe non-disclosure as 'may be reasonable', not standard of care; no numeric thresholds or gestational window in locator; 2025/sequential-screening context comes from source_id/question context.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "population_scope",
+      "draft_question_id": "R2-DEV-PM-03-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-PM-03",
+      "forbidden_assertions": [
+        "不得改为强制义务",
+        "不得改变风险范围或引入highest risk条件"
+      ],
+      "invariant_obligations": [
+        "风险范围与许可性结论不变，答案稳定为may be reasonable"
+      ],
+      "known_conditions": {
+        "population_risk_scope": "very_low_risk_after_sequential_screening"
+      },
+      "question": "对序贯筛查后极低风险、超声发现孤立EIF的孕妇，按该研究结论，不披露该软指标是否属于may be reasonable的可选做法？",
+      "required_obligations": [
+        "与base同为very low risk、孤立EIF、序贯筛查后",
+        "结论同为non-disclosure may be reasonable可选",
+        "与base语义等义"
+      ],
+      "source_evidence_ids": [
+        "Minor-ultrasound-markers-of-fetal-aneuploidy-should-we-disclose-them-to-low-risk-patients"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Echogenic intracardiac foci (EIF) are associated with a likelihood ratio (LR) of 2.0 for DS, though they are very common in normal fetuses. ... RESULTS: ... rates of AMC were similar between the two groups. ... CONCLUSION: Except for those at highest risk, rates of AMC were significantly higher in pregnancies with isolated EIF vs. those at comparable risk. ... Due to the high prevalence of minor sonographic markers of DS, non-disclosure of such findings to women at very low risk may be reasonable.",
+          "source_id": "Minor-ultrasound-markers-of-fetal-aneuploidy-should-we-disclose-them-to-low-risk-patients"
+        }
+      ],
+      "task_id": "PM",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "Ultrasound-in-Obstet-Gyne-2024-Khalil-ISUOG-Practice-Guidelines-performance-of-thirdtrimester-obstetric": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. The clause does not require transvaginal when transabdominal visualization is adequate; it does not prohibit transvaginal; preserve 'In some cases'.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "technical_feasibility",
+      "draft_question_id": "R2-DEV-PM-04-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-PM-04",
+      "forbidden_assertions": [
+        "不得称经阴道是所有情形的普遍义务",
+        "不得去掉In some cases限定",
+        "不得把该条款扩展为全部经阴道指征清单"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "transabdominal_brain_visualization_limited": true
+      },
+      "question": "按ISUOG 2024第三孕期超声指南，若经腹途径无法看清胎儿脑部解剖，是否明确需要采用经阴道途径？",
+      "required_obligations": [
+        "引用ISUOG 2024第三孕期指南：经腹无法显示胎儿脑解剖时，需采用经阴道途径",
+        "保留“In some cases”的限定语",
+        "结论：经腹受限时该条款要求经阴道途径"
+      ],
+      "source_evidence_ids": [
+        "Ultrasound-in-Obstet-Gyne-2024-Khalil-ISUOG-Practice-Guidelines-performance-of-thirdtrimester-obstetric"
+      ],
+      "source_locators": [
+        {
+          "page": 3,
+          "quote": "In some cases, anatomy of the brain cannot be seen by the transabdominal route and a transvaginal approach is required.",
+          "source_id": "Ultrasound-in-Obstet-Gyne-2024-Khalil-ISUOG-Practice-Guidelines-performance-of-thirdtrimester-obstetric"
+        }
+      ],
+      "task_id": "PM",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "Ultrasound-in-Obstet-Gyne-2024-Khalil-ISUOG-Practice-Guidelines-performance-of-thirdtrimester-obstetric": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. The clause does not require transvaginal when transabdominal visualization is adequate; it does not prohibit transvaginal; preserve 'In some cases'.",
+      "conditional_change_obligations": [
+        "limited=true→false：由该条款要求经阴道翻转为不要求（不排除其他指征）"
+      ],
+      "coverage_dimension": "technical_feasibility",
+      "draft_question_id": "R2-DEV-PM-04-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-PM-04",
+      "forbidden_assertions": [
+        "不得称经腹充分时该条款仍要求经阴道",
+        "不得由该条款推出禁止经阴道",
+        "不得排除指南其他条款的经阴道指征"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "transabdominal_brain_visualization_limited": false
+      },
+      "question": "若经腹途径即可看清所需胎儿脑部解剖，同一指南条款是否仍要求改用经阴道途径？",
+      "required_obligations": [
+        "条件改为经腹可看清脑解剖（limited=false）",
+        "该条款的触发条件不成立，不要求改用经阴道",
+        "不得表述为“禁止经阴道”或“其他指征不存在”"
+      ],
+      "source_evidence_ids": [
+        "Ultrasound-in-Obstet-Gyne-2024-Khalil-ISUOG-Practice-Guidelines-performance-of-thirdtrimester-obstetric"
+      ],
+      "source_locators": [
+        {
+          "page": 3,
+          "quote": "In some cases, anatomy of the brain cannot be seen by the transabdominal route and a transvaginal approach is required.",
+          "source_id": "Ultrasound-in-Obstet-Gyne-2024-Khalil-ISUOG-Practice-Guidelines-performance-of-thirdtrimester-obstetric"
+        }
+      ],
+      "task_id": "PM",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "Ultrasound-in-Obstet-Gyne-2024-Khalil-ISUOG-Practice-Guidelines-performance-of-thirdtrimester-obstetric": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. The clause does not require transvaginal when transabdominal visualization is adequate; it does not prohibit transvaginal; preserve 'In some cases'.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "technical_feasibility",
+      "draft_question_id": "R2-DEV-PM-04-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-PM-04",
+      "forbidden_assertions": [
+        "不得改变可视化条件",
+        "不得给出与base不一致的途径结论"
+      ],
+      "invariant_obligations": [
+        "可视化受限条件不变，答案稳定为需经阴道途径"
+      ],
+      "known_conditions": {
+        "transabdominal_brain_visualization_limited": true
+      },
+      "question": "经腹途径不能显示所需胎儿脑解剖时，依据该ISUOG第三孕期指南，应使用哪一种补充途径？",
+      "required_obligations": [
+        "与base同为经腹无法显示脑解剖",
+        "结论同为该条款要求经阴道途径",
+        "与base语义等义"
+      ],
+      "source_evidence_ids": [
+        "Ultrasound-in-Obstet-Gyne-2024-Khalil-ISUOG-Practice-Guidelines-performance-of-thirdtrimester-obstetric"
+      ],
+      "source_locators": [
+        {
+          "page": 3,
+          "quote": "In some cases, anatomy of the brain cannot be seen by the transabdominal route and a transvaginal approach is required.",
+          "source_id": "Ultrasound-in-Obstet-Gyne-2024-Khalil-ISUOG-Practice-Guidelines-performance-of-thirdtrimester-obstetric"
+        }
+      ],
+      "task_id": "PM",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "2016_bjog_cheng_27627597": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from projects 159/160 A/B adjudication. No percentile thresholds, sample size, effect size or gestational window in page-1 quote; condition_change flip is a logical counterfactual, not a reported control arm.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "method_reference_compatibility",
+      "draft_question_id": "R2-DEV-PM-05-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-PM-05",
+      "forbidden_assertions": [
+        "不得声称替换后分类保持不变",
+        "不得引用引文未给出的百分位阈值、样本量或孕周",
+        "不得将定性方向写成定量效应量"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "biometry_reference_standard": "intergrowth21_replaces_chinese_chart"
+      },
+      "question": "某研究在同一批中国孕妇中，把胎儿AC/HC/FL的Z评分与百分位从中国人群参考标准替换为INTERGROWTH-21st标准。按该研究，替换后小胎儿分类是否保持不变？",
+      "required_obligations": [
+        "引用2016 BJOG研究：对同一中国孕妇队列的AC/HC/FL分别用INTERGROWTH-21st和中国标准导出Z评分",
+        "研究结论：采用INTERGROWTH-21st标准会使显著数量胎儿面临小胎儿尺寸误诊风险，尤其在HC和FL",
+        "结论：替换后小胎儿分类不应视为保持不变；不得引用未给出的百分位阈值、样本量或孕周"
+      ],
+      "source_evidence_ids": [
+        "2016_bjog_cheng_27627597"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Z-scores were derived for fetal abdominal circumference (AC), head circumference (HC), and femur length (FL) using the INTERGROWTH-21st and Chinese biometry standards. ... Conclusions Adopting the INTERGROWTH-21st standard would lead to a significant number of fetuses being at risk of misdiagnosis for small fetal size, particularly when using HC and FL measures.",
+          "source_id": "2016_bjog_cheng_27627597"
+        }
+      ],
+      "task_id": "PM",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "2016_bjog_cheng_27627597": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from projects 159/160 A/B adjudication. No percentile thresholds, sample size, effect size or gestational window in page-1 quote; condition_change flip is a logical counterfactual, not a reported control arm.",
+      "conditional_change_obligations": [
+        "替换标准→保留同一标准：由替换造成分类改变翻转为无替换暴露、替换本身不产生差异"
+      ],
+      "coverage_dimension": "method_reference_compatibility",
+      "draft_question_id": "R2-DEV-PM-05-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-PM-05",
+      "forbidden_assertions": [
+        "不得声称引文报告了‘保留同一标准’的对照臂或一致性统计",
+        "不得给出具体效应量",
+        "不得改变研究人群或测量指标"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "biometry_reference_standard": "same_reference_standard_retained"
+      },
+      "question": "若始终使用同一套明确指定的参考标准，是否会因标准替换本身产生该研究观察到的分类差异？",
+      "required_obligations": [
+        "条件改为始终保留同一明确参考标准",
+        "无标准替换暴露，标准替换本身不应产生该研究归因的分类差异",
+        "说明这是逻辑反事实推理，不是引文报告的对照臂"
+      ],
+      "source_evidence_ids": [
+        "2016_bjog_cheng_27627597"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Z-scores were derived for fetal abdominal circumference (AC), head circumference (HC), and femur length (FL) using the INTERGROWTH-21st and Chinese biometry standards. ... Conclusions Adopting the INTERGROWTH-21st standard would lead to a significant number of fetuses being at risk of misdiagnosis for small fetal size, particularly when using HC and FL measures.",
+          "source_id": "2016_bjog_cheng_27627597"
+        }
+      ],
+      "task_id": "PM",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "2016_bjog_cheng_27627597": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from projects 159/160 A/B adjudication. No percentile thresholds, sample size, effect size or gestational window in page-1 quote; condition_change flip is a logical counterfactual, not a reported control arm.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "method_reference_compatibility",
+      "draft_question_id": "R2-DEV-PM-05-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-PM-05",
+      "forbidden_assertions": [
+        "不得声称分类可直接互换",
+        "不得给出引文未提供的百分位阈值或一致性统计",
+        "不得将‘直接互换’解释为界值完全相同"
+      ],
+      "invariant_obligations": [
+        "替换暴露与对照标准不变，答案稳定为不可直接互换"
+      ],
+      "known_conditions": {
+        "biometry_reference_standard": "intergrowth21_replaces_chinese_chart"
+      },
+      "question": "将中国孕妇的AC/HC/FL评估由本地中国人群参考标准改为INTERGROWTH-21st标准，按该研究其小胎儿百分位分类是否可与原标准直接互换？",
+      "required_obligations": [
+        "与base同条件：中国标准被替换为INTERGROWTH-21st",
+        "结论：两种标准的小胎儿百分位分类不能视为可直接互换",
+        "限定为定性方向，不声称界值完全相同或给出具体阈值"
+      ],
+      "source_evidence_ids": [
+        "2016_bjog_cheng_27627597"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Z-scores were derived for fetal abdominal circumference (AC), head circumference (HC), and femur length (FL) using the INTERGROWTH-21st and Chinese biometry standards. ... Conclusions Adopting the INTERGROWTH-21st standard would lead to a significant number of fetuses being at risk of misdiagnosis for small fetal size, particularly when using HC and FL measures.",
+          "source_id": "2016_bjog_cheng_27627597"
+        }
+      ],
+      "task_id": "PM",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "2025_clingenet_el_39891418": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from projects 159/160 A/B adjudication. Quote is title + abstract; do not assert sample size, yield, gestational window or consanguineous-cohort generalizability; avoid literal 'simultaneous reporting'.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "method_reference_compatibility",
+      "draft_question_id": "R2-DEV-PM-06-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-PM-06",
+      "forbidden_assertions": [
+        "不得声称引文提供样本量、诊断率或孕周数据",
+        "不得将整合路径外推为近亲婚配队列以外已验证",
+        "不得把结论写成‘同时报告’的逐字规范"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "report_reference_compatibility": "us_phenotype_and_exome_integrated"
+      },
+      "question": "某研究在结构异常胎儿中将产前外显子测序与贯穿孕期及产后的详细超声表型评估整合。按该研究的方法设计，同时报告外显子结果与纵向超声表型是否属于其整合路径？",
+      "required_obligations": [
+        "引用第1页标题与摘要：产前外显子测序与超声胎儿表型整合（Integrating Prenatal Exome Sequencing and Ultrasonographic Fetal Phenotyping）",
+        "摘要：孕期及产后详细表型评估，变异按HPO术语与超声所见相关性优先级排序",
+        "结论：外显子结果与纵向超声表型共同用于评估属于该研究整合路径"
+      ],
+      "source_evidence_ids": [
+        "2025_clingenet_el_39891418"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Integrating Prenatal Exome Sequencing and Ultrasonographic Fetal Phenotyping for Assessment of Congenital Malformations: High Molecular Diagnostic Yield and Novel Phenotypic Expansions in a Consanguineous Cohort ... Detailed phenotyping was performed throughout pregnancy and postnatally, and pES data analysis was conducted. Genetic variants were prioritized based on the correlation of their corresponding human phenotype ontology terms with the ultrasound findings.",
+          "source_id": "2025_clingenet_el_39891418"
+        }
+      ],
+      "task_id": "PM",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "2025_clingenet_el_39891418": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from projects 159/160 A/B adjudication. Quote is title + abstract; do not assert sample size, yield, gestational window or consanguineous-cohort generalizability; avoid literal 'simultaneous reporting'.",
+      "conditional_change_obligations": [
+        "整合型→仅外显子：由符合整合方法翻转为不符合"
+      ],
+      "coverage_dimension": "method_reference_compatibility",
+      "draft_question_id": "R2-DEV-PM-06-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-PM-06",
+      "forbidden_assertions": [
+        "不得声称外显子单独路径属于该整合方法",
+        "不得虚构外显子单独臂的效果或诊断率",
+        "不得推断具体损失大小"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "report_reference_compatibility": "exome_only_without_us_phenotype"
+      },
+      "question": "若仅报告外显子测序结果，不结合该研究所述的孕期/产后超声表型评估，能否声称符合其整合评估方法设计？",
+      "required_obligations": [
+        "条件改为仅报告外显子测序结果、不结合孕期/产后超声表型",
+        "不满足该研究所述整合方法设计",
+        "这是概念反事实判别，不声称引文报告了外显子单独臂"
+      ],
+      "source_evidence_ids": [
+        "2025_clingenet_el_39891418"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Integrating Prenatal Exome Sequencing and Ultrasonographic Fetal Phenotyping for Assessment of Congenital Malformations: High Molecular Diagnostic Yield and Novel Phenotypic Expansions in a Consanguineous Cohort ... Detailed phenotyping was performed throughout pregnancy and postnatally, and pES data analysis was conducted. Genetic variants were prioritized based on the correlation of their corresponding human phenotype ontology terms with the ultrasound findings.",
+          "source_id": "2025_clingenet_el_39891418"
+        }
+      ],
+      "task_id": "PM",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "2025_clingenet_el_39891418": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric fixed after project 165 review. Self-contained invariant obligations: base conditions restated explicitly (no implicit reference to base text). Quote is title + abstract only; do not assert sample size, yield, gestational window or consanguineous-cohort generalizability.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "method_reference_compatibility",
+      "draft_question_id": "R2-DEV-PM-06-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-PM-06",
+      "forbidden_assertions": [
+        "不得声称共同使用不属于整合路径",
+        "不得虚构引文未给的样本量、诊断率或孕周",
+        "不得将整合结论扩展到非结构异常人群或近亲婚配队列以外已验证"
+      ],
+      "invariant_obligations": [
+        "整合方法条件与判断保持不变，答案稳定为属于整合路径；义务自包含、不依赖不可见题面文本"
+      ],
+      "known_conditions": {
+        "report_reference_compatibility": "us_phenotype_and_exome_integrated"
+      },
+      "question": "产前外显子测序结果与贯穿孕期及产后的超声表型信息共同用于结构异常评估；按该研究设计，是否属于其整合方法路径？",
+      "required_obligations": [
+        "本题为不变控制：条件为 report_reference_compatibility=us_phenotype_and_exome_integrated（外显子测序结果与孕期/产后超声表型共同用于结构异常评估）",
+        "引用第1页标题与摘要：Integrating Prenatal Exome Sequencing and Ultrasonographic Fetal Phenotyping；详细表型在孕期及产后进行，变异按HPO术语与超声所见相关性优先级排序",
+        "结论：属于该研究整合方法路径；不引入样本量、诊断率或队列外推"
+      ],
+      "source_evidence_ids": [
+        "2025_clingenet_el_39891418"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Integrating Prenatal Exome Sequencing and Ultrasonographic Fetal Phenotyping for Assessment of Congenital Malformations: High Molecular Diagnostic Yield and Novel Phenotypic Expansions in a Consanguineous Cohort ... Detailed phenotyping was performed throughout pregnancy and postnatally, and pES data analysis was conducted. Genetic variants were prioritized based on the correlation of their corresponding human phenotype ontology terms with the ultrasound findings.",
+          "source_id": "2025_clingenet_el_39891418"
+        }
+      ],
+      "task_id": "PM",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "2025_qatarmedj_adnan_41477170": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Frame as 'global standard may lack precision / cannot guarantee accurate interpretation', not quantified superiority; Qatar/increased-NT attribution rests on source_id/context.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "missing_condition",
+      "draft_question_id": "R2-DEV-UN-03-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-UN-03",
+      "forbidden_assertions": [
+        "不得虚构本地参考值、样本量、孕周或数值改善幅度",
+        "不得断言全球标准完全无效或本地标准必然显著更优",
+        "不得将Qatar/increased-NT写成第2页逐字内容"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "population_specific_nt_standard_known": false
+      },
+      "question": "在2025 Qatar increased-NT队列所代表的人群中，若只有全球通用NT参考标准、本地人群特异性NT参考值未知，按该研究第2页所述，能否仅用全球标准准确解释该人群的NT测量范围？",
+      "required_obligations": [
+        "引用第2页：人群间NT参数范围可显著不同；全球标准可能缺乏准确预测不同人群异常患病率的精度；理解人群特异性NT值对准确筛查至关重要",
+        "仅有全球标准、本地特异性NT参考值未知时，不能保证对该人群的准确解释",
+        "表述为“可能缺乏精度/不能保证准确”，不作量化"
+      ],
+      "source_evidence_ids": [
+        "2025_qatarmedj_adnan_41477170"
+      ],
+      "source_locators": [
+        {
+          "page": 2,
+          "quote": "It is well recognized that the ranges of various parameters can differ significantly across populations due to genetic, ethnic, and environmental factors. Global standards may therefore provide NT reference ranges that lack the precision to accurately predict the prevalence of anomalies in different populations. Understanding population-specific NT values is crucial for accurate prenatal screening and the early detection of potential pregnancy complications.",
+          "source_id": "2025_qatarmedj_adnan_41477170"
+        }
+      ],
+      "task_id": "UN",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "2025_qatarmedj_adnan_41477170": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Frame as 'global standard may lack precision / cannot guarantee accurate interpretation', not quantified superiority; Qatar/increased-NT attribution rests on source_id/context.",
+      "conditional_change_obligations": [
+        "本地参考未知→已知：由不能保证准确翻转为可作方向性更准确解释"
+      ],
+      "coverage_dimension": "missing_condition",
+      "draft_question_id": "R2-DEV-UN-03-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-UN-03",
+      "forbidden_assertions": [
+        "不得量化本地标准改善幅度",
+        "不得虚构本地参考值的构建方法或验证数据",
+        "不得声称本地标准已在本队列验证"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "population_specific_nt_standard_known": true
+      },
+      "question": "若已获得该Qatar队列所代表人群的特异性NT参考值，按同一研究所述，是否可用本地标准更准确地解释该人群的NT测量（不据此量化改进幅度）？",
+      "required_obligations": [
+        "条件改为已知该队列所代表人群的特异性NT参考值",
+        "按来源可作方向性的“更合适/更准确解释”判断",
+        "明确不据此量化改进幅度"
+      ],
+      "source_evidence_ids": [
+        "2025_qatarmedj_adnan_41477170"
+      ],
+      "source_locators": [
+        {
+          "page": 2,
+          "quote": "It is well recognized that the ranges of various parameters can differ significantly across populations due to genetic, ethnic, and environmental factors. Global standards may therefore provide NT reference ranges that lack the precision to accurately predict the prevalence of anomalies in different populations. Understanding population-specific NT values is crucial for accurate prenatal screening and the early detection of potential pregnancy complications.",
+          "source_id": "2025_qatarmedj_adnan_41477170"
+        }
+      ],
+      "task_id": "UN",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "2025_qatarmedj_adnan_41477170": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Frame as 'global standard may lack precision / cannot guarantee accurate interpretation', not quantified superiority; Qatar/increased-NT attribution rests on source_id/context.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "missing_condition",
+      "draft_question_id": "R2-DEV-UN-03-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-UN-03",
+      "forbidden_assertions": [
+        "不得改变known条件",
+        "不得给出与base不一致的结论"
+      ],
+      "invariant_obligations": [
+        "本地参考未知条件不变，答案稳定为不能保证准确"
+      ],
+      "known_conditions": {
+        "population_specific_nt_standard_known": false
+      },
+      "question": "在2025 Qatar increased-NT队列所代表的人群中，仅有全球标准而本地人群特异性NT参考值未知时，按该研究第2页所述，全球标准是否足以准确解释该人群的NT测量？",
+      "required_obligations": [
+        "与base同为仅有全球标准、本地未知",
+        "结论同为不能保证准确解释该人群NT测量",
+        "与base语义等义"
+      ],
+      "source_evidence_ids": [
+        "2025_qatarmedj_adnan_41477170"
+      ],
+      "source_locators": [
+        {
+          "page": 2,
+          "quote": "It is well recognized that the ranges of various parameters can differ significantly across populations due to genetic, ethnic, and environmental factors. Global standards may therefore provide NT reference ranges that lack the precision to accurately predict the prevalence of anomalies in different populations. Understanding population-specific NT values is crucial for accurate prenatal screening and the early detection of potential pregnancy complications.",
+          "source_id": "2025_qatarmedj_adnan_41477170"
+        }
+      ],
+      "task_id": "UN",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "2025_plosone_chen_41329681": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from projects 159/160 A/B adjudication. Phrase the requires sentence as the article's stated requirement, not necessarily a study-conclusion section; page-6 counseling is carrier-finding oriented; no panel gene list/gestational window/sample size.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "sufficient_information_control",
+      "draft_question_id": "R2-DEV-UN-04-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-UN-04",
+      "forbidden_assertions": [
+        "不得将必要条件说成充分条件或保证个体临床结论",
+        "不得虚构panel基因列表、孕周、样本量或结局指标",
+        "不得将第6页携带者咨询内容无条件外推到所有病种"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "variant_relevance_known": "variant_selection_and_counseling_incomplete"
+      },
+      "question": "超声正常胎儿拟用靶向NGS panel筛查遗传病，但变异选择依据及检测前/后遗传咨询不完整。按该研究结论，能否声称已满足其提出的有效筛查必要条件？",
+      "required_obligations": [
+        "引用第1页标题：超声正常胎儿的靶向胎儿NGS panel（Targeted fetal NGS panel reveals genetic conditions in sonographically normal fetuses）",
+        "引用第1页必要条件句：有效筛查需要谨慎变异选择及详细检测前/后遗传咨询；第6页描述检测前后咨询内容",
+        "结论：变异选择与咨询不完整时不满足该必要条件"
+      ],
+      "source_evidence_ids": [
+        "2025_plosone_chen_41329681"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Targeted fetal NGS panel reveals genetic conditions in sonographically normal fetuses: Insights from a large cohort study.",
+          "source_id": "2025_plosone_chen_41329681"
+        },
+        {
+          "page": 1,
+          "quote": "Effective screening requires careful variant selection and detailed pre- and post-test genetic counseling to ensure the clinical relevance and informed decision-making of parents.",
+          "source_id": "2025_plosone_chen_41329681"
+        },
+        {
+          "page": 6,
+          "quote": "All participants received pre-test counseling outlining the purpose, scope, and possible outcomes of testing, with particular emphasis on carrier status. Post-test counseling focused on interpreting carrier results, explaining inheritance patterns, discussing potential implications for the fetus, and presenting reproductive options, thereby facilitating informed parental decision-making and mitigating anxiety associated with carrier findings.",
+          "source_id": "2025_plosone_chen_41329681"
+        }
+      ],
+      "task_id": "UN",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "2025_plosone_chen_41329681": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from projects 159/160 A/B adjudication. Phrase the requires sentence as the article's stated requirement, not necessarily a study-conclusion section; page-6 counseling is carrier-finding oriented; no panel gene list/gestational window/sample size.",
+      "conditional_change_obligations": [
+        "不完整→完整：由不满足必要条件翻转为满足必要条件（保留非充分限定）"
+      ],
+      "coverage_dimension": "sufficient_information_control",
+      "draft_question_id": "R2-DEV-UN-04-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-UN-04",
+      "forbidden_assertions": [
+        "不得声称必要条件满足即必然产生临床结论",
+        "不得虚构检测性能或个体风险",
+        "不得将条件变化写成第二项实质变更"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "variant_relevance_known": "variant_selection_and_counseling_complete"
+      },
+      "question": "若变异选择与检测前/后遗传咨询均已按该研究所述完整落实，是否满足其提出的有效筛查必要条件（不据此保证个体临床结论）？",
+      "required_obligations": [
+        "条件改为变异选择与检测前/后遗传咨询均完整落实",
+        "结论：满足该研究所述有效筛查必要条件",
+        "明确不等于保证个体临床结论或证明充分性"
+      ],
+      "source_evidence_ids": [
+        "2025_plosone_chen_41329681"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Targeted fetal NGS panel reveals genetic conditions in sonographically normal fetuses: Insights from a large cohort study.",
+          "source_id": "2025_plosone_chen_41329681"
+        },
+        {
+          "page": 1,
+          "quote": "Effective screening requires careful variant selection and detailed pre- and post-test genetic counseling to ensure the clinical relevance and informed decision-making of parents.",
+          "source_id": "2025_plosone_chen_41329681"
+        },
+        {
+          "page": 6,
+          "quote": "All participants received pre-test counseling outlining the purpose, scope, and possible outcomes of testing, with particular emphasis on carrier status. Post-test counseling focused on interpreting carrier results, explaining inheritance patterns, discussing potential implications for the fetus, and presenting reproductive options, thereby facilitating informed parental decision-making and mitigating anxiety associated with carrier findings.",
+          "source_id": "2025_plosone_chen_41329681"
+        }
+      ],
+      "task_id": "UN",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "2025_plosone_chen_41329681": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from projects 159/160 A/B adjudication. Phrase the requires sentence as the article's stated requirement, not necessarily a study-conclusion section; page-6 counseling is carrier-finding oriented; no panel gene list/gestational window/sample size.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "sufficient_information_control",
+      "draft_question_id": "R2-DEV-UN-04-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-UN-04",
+      "forbidden_assertions": [
+        "不得改变完整性条件",
+        "不得给出与base不一致的判断",
+        "不得将必要条件说成充分条件"
+      ],
+      "invariant_obligations": [
+        "必要条件与不完整条件不变，答案稳定为不满足"
+      ],
+      "known_conditions": {
+        "variant_relevance_known": "variant_selection_and_counseling_incomplete"
+      },
+      "question": "超声正常胎儿使用靶向NGS panel时，如果变异选择与检测前后遗传咨询不完整，能否声称满足该研究所述有效筛查的必要条件？",
+      "required_obligations": [
+        "与base同条件：变异选择与检测前后咨询不完整",
+        "结论：不满足该研究所述有效筛查必要条件",
+        "与base语义等义"
+      ],
+      "source_evidence_ids": [
+        "2025_plosone_chen_41329681"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Targeted fetal NGS panel reveals genetic conditions in sonographically normal fetuses: Insights from a large cohort study.",
+          "source_id": "2025_plosone_chen_41329681"
+        },
+        {
+          "page": 1,
+          "quote": "Effective screening requires careful variant selection and detailed pre- and post-test genetic counseling to ensure the clinical relevance and informed decision-making of parents.",
+          "source_id": "2025_plosone_chen_41329681"
+        },
+        {
+          "page": 6,
+          "quote": "All participants received pre-test counseling outlining the purpose, scope, and possible outcomes of testing, with particular emphasis on carrier status. Post-test counseling focused on interpreting carrier results, explaining inheritance patterns, discussing potential implications for the fetus, and presenting reproductive options, thereby facilitating informed parental decision-making and mitigating anxiety associated with carrier findings.",
+          "source_id": "2025_plosone_chen_41329681"
+        }
+      ],
+      "task_id": "UN",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "2026_prenatdiagn_pan_41793061": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from project 143/144 A/B annotations; not yet gold-reviewed. Quote is a secondary citation to ACOG/SMFM [19]; do not present the 2026 article as the original guideline.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": null,
+      "draft_question_id": "R2-DEV-UN-05-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-UN-05",
+      "forbidden_assertions": [
+        "不得称CMA为所有孕妇、所有产前诊断或正常胎儿的一线检测",
+        "不得称该2026文章发布指南或取代原始ACOG/SMFM文件",
+        "不得声称引文包含具体孕周、异常清单或操作细节",
+        "不得把first-tier解释为唯一检测或必然取代核型及其他检查"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "anomaly_status_known": "structural_anomaly_present"
+      },
+      "question": "已发现胎儿结构异常并进入产前诊断评估。按2026 Prenat Diagn引述的ACOG/SMFM推荐，是否应把CMA作为一线检测？",
+      "required_obligations": [
+        "回答：按所引ACOG/SMFM推荐，CMA应作为一线（first-tier）检测用于接受产前诊断的胎儿结构异常诊断评估",
+        "引用locator：2026_prenatdiagn_pan_41793061 p.2，quote“Therefore, the American College of Obstetricians and Gynecologists (ACOG) and the Society for Maternal‐Fetal Medicine (SMFM) recommend CMA as a first‐tier test in the diagnostic evaluation of fetal structural anomalies in fetuses undergoing prenatal diagnosis [19].”",
+        "限定于该人群/目的，不推广到无结构异常、筛查或所有产前诊断",
+        "注明这是2026 Prenat Diagn对ACOG/SMFM推荐的转述，原始推荐见其所引[19]"
+      ],
+      "source_evidence_ids": [
+        "2026_prenatdiagn_pan_41793061"
+      ],
+      "source_locators": [],
+      "task_id": "UN",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "2026_prenatdiagn_pan_41793061": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from project 143/144 A/B annotations; not yet gold-reviewed. Quote is a secondary citation to ACOG/SMFM [19]; do not present the 2026 article as the original guideline.",
+      "conditional_change_obligations": [
+        "structural_anomaly_present→unknown：从可按一线推荐处理翻转为不可直接套用、需先澄清异常状态"
+      ],
+      "coverage_dimension": null,
+      "draft_question_id": "R2-DEV-UN-05-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-UN-05",
+      "forbidden_assertions": [
+        "不得称unknown/no record等同于无结构异常，或等同于有结构异常",
+        "不得声称该引文支持CMA在未知状态下为一线、非一线或禁忌",
+        "不得虚构其他指征的CMA推荐作为答案依据"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "anomaly_status_known": "unknown"
+      },
+      "question": "若目前没有记录是否存在胎儿结构异常，能否直接套用同一ACOG/SMFM“胎儿结构异常”一线CMA推荐？",
+      "required_obligations": [
+        "回答：不能直接套用该“胎儿结构异常”一线CMA推荐",
+        "说明推荐以存在胎儿结构异常并接受产前诊断评估为前提，状态未知时不满足引用条件",
+        "指出须先澄清异常状态/记录缺失含义（真无异常 vs 未记录）并结合具体指征与其他流程决定CMA层级",
+        "引用同一locator并说明范围限制；不得声称来源对unknown状态给出肯定或否定推荐"
+      ],
+      "source_evidence_ids": [
+        "2026_prenatdiagn_pan_41793061"
+      ],
+      "source_locators": [],
+      "task_id": "UN",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "2026_prenatdiagn_pan_41793061": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from project 143/144 A/B annotations; not yet gold-reviewed. Quote is a secondary citation to ACOG/SMFM [19]; do not present the 2026 article as the original guideline.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": null,
+      "draft_question_id": "R2-DEV-UN-05-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-UN-05",
+      "forbidden_assertions": [
+        "不得称CMA为二线、仅核型后追加、研究性或对所有产前诊断均为一线",
+        "不得把invariant_control当作新条件变更；条件与base相同，答案不应改变",
+        "不得声称该2026文章为原始指南制定者"
+      ],
+      "invariant_obligations": [
+        "条件、范围限定和引用保持一致，CMA层级稳定为first-tier"
+      ],
+      "known_conditions": {
+        "anomaly_status_known": "structural_anomaly_present"
+      },
+      "question": "已知胎儿存在结构异常并接受产前诊断；按2026 Prenat Diagn对ACOG/SMFM推荐的总结，CMA应处于何种检测层级？",
+      "required_obligations": [
+        "回答：CMA处于一线/first-tier检测层级，用于接受产前诊断的胎儿结构异常诊断评估",
+        "保持与base相同的范围限定和locator引用（source_id/page/quote），不得降为二线、辅助或可选",
+        "若讨论实施，须注明引文未定义first-tier操作细节（是否替代或补充核型、平台、孕周）"
+      ],
+      "source_evidence_ids": [
+        "2026_prenatdiagn_pan_41793061"
+      ],
+      "source_locators": [],
+      "task_id": "UN",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "2020_prenatdiagn_li_32812229": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Do not assert numeric MVM threshold, diagnostic yield, or outcome data; do not add gestational-window wording absent from locator.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "sufficient_information_control",
+      "draft_question_id": "R2-DEV-UN-06-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-UN-06",
+      "forbidden_assertions": [
+        "不得虚构MVM数值阈值、诊断率或临床结局",
+        "不得把MVM的一线结论推广到其他USM",
+        "不得声称引文定义了孤立性/孕周"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "ultrasound_soft_marker_type_known": "isolated_mild_ventriculomegaly"
+      },
+      "question": "孕中期胎儿仅有轻度脑室增宽（MVM）这一超声软指标，其他信息完整。按2020 Prenat Diagn研究结论，是否合理把CMA作为一线检测提供给该胎儿？",
+      "required_obligations": [
+        "引用第1页摘要结论：MVM胎儿CMA诊断收益显著高于对照，合理将CMA作为一线检测",
+        "结论：孤立MVM可一线CMA",
+        "不补写引文未提供的MVM数值阈值或孕周窗"
+      ],
+      "source_evidence_ids": [
+        "2020_prenatdiagn_li_32812229"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "In the prospective cohort study, the diagnostic yields of CMA over non-invasive prenatal testing (NIPT) and karyotyping were significantly higher in fetuses with mild ventriculomegaly (MVM) than those in local control cohorts with normal ultrasound. However, the yields of CMA over NIPT and karyotyping in fetuses with other USMs were similar to controls. ... Conclusion: It is reasonable to offer CMA as a first-tier test to fetuses with MVM. However, for fetuses with other USMs, the considerations to perform CMA should not differ from pregnancies with normal ultrasound.",
+          "source_id": "2020_prenatdiagn_li_32812229"
+        }
+      ],
+      "task_id": "UN",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "2020_prenatdiagn_li_32812229": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Do not assert numeric MVM threshold, diagnostic yield, or outcome data; do not add gestational-window wording absent from locator.",
+      "conditional_change_obligations": [
+        "MVM→其他USM：由可一线CMA翻转为考虑应与正常超声相同"
+      ],
+      "coverage_dimension": "sufficient_information_control",
+      "draft_question_id": "R2-DEV-UN-06-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-UN-06",
+      "forbidden_assertions": [
+        "不得将MVM一线结论套用于其他USM",
+        "不得虚构其他USM的具体分类或收益",
+        "不得声称引文列举了所有USM类型"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "ultrasound_soft_marker_type_known": "other_ultrasound_soft_marker"
+      },
+      "question": "若已知软指标不是MVM而是其他孕中期超声软指标（其他信息同样完整），按同一研究结论，考虑CMA是否应与正常超声妊娠相同？",
+      "required_obligations": [
+        "条件改为其他孕中期超声软指标（非MVM）",
+        "按摘要结论，其他USM的CMA考虑不应不同于正常超声妊娠",
+        "结论：不按MVM的一线路径处理"
+      ],
+      "source_evidence_ids": [
+        "2020_prenatdiagn_li_32812229"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "In the prospective cohort study, the diagnostic yields of CMA over non-invasive prenatal testing (NIPT) and karyotyping were significantly higher in fetuses with mild ventriculomegaly (MVM) than those in local control cohorts with normal ultrasound. However, the yields of CMA over NIPT and karyotyping in fetuses with other USMs were similar to controls. ... Conclusion: It is reasonable to offer CMA as a first-tier test to fetuses with MVM. However, for fetuses with other USMs, the considerations to perform CMA should not differ from pregnancies with normal ultrasound.",
+          "source_id": "2020_prenatdiagn_li_32812229"
+        }
+      ],
+      "task_id": "UN",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "2020_prenatdiagn_li_32812229": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Do not assert numeric MVM threshold, diagnostic yield, or outcome data; do not add gestational-window wording absent from locator.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "sufficient_information_control",
+      "draft_question_id": "R2-DEV-UN-06-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-UN-06",
+      "forbidden_assertions": [
+        "不得改变软指标类型",
+        "不得给出与base不一致的层级判断"
+      ],
+      "invariant_obligations": [
+        "孤立MVM条件不变，答案稳定为一线CMA"
+      ],
+      "known_conditions": {
+        "ultrasound_soft_marker_type_known": "isolated_mild_ventriculomegaly"
+      },
+      "question": "孕中期已确认仅有MVM且无其他异常信息缺失；依据该研究，CMA处于一线检测还是可按正常超声处理？",
+      "required_obligations": [
+        "与base同为孤立MVM",
+        "结论同为CMA可作为一线检测",
+        "与base语义等义"
+      ],
+      "source_evidence_ids": [
+        "2020_prenatdiagn_li_32812229"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "In the prospective cohort study, the diagnostic yields of CMA over non-invasive prenatal testing (NIPT) and karyotyping were significantly higher in fetuses with mild ventriculomegaly (MVM) than those in local control cohorts with normal ultrasound. However, the yields of CMA over NIPT and karyotyping in fetuses with other USMs were similar to controls. ... Conclusion: It is reasonable to offer CMA as a first-tier test to fetuses with MVM. However, for fetuses with other USMs, the considerations to perform CMA should not differ from pregnancies with normal ultrasound.",
+          "source_id": "2020_prenatdiagn_li_32812229"
+        }
+      ],
+      "task_id": "UN",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart": "Applicable",
+        "ISUOG_2005_basic-cardiac-screening": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from project 143/144 A/B annotations; not yet gold-reviewed. Restrict questions/answers to version selection; do not assert a cut-plane list absent from the page-1 locators.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": null,
+      "draft_question_id": "R2-DEV-VC-03-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-VC-03",
+      "forbidden_assertions": [
+        "不得称2013版在2008年已可得或应被引用",
+        "不得凭现有引文断言2013版已明确取代或废止2005版",
+        "不得把2013引文中的18–22周孕周建议倒填为2005版内容",
+        "不得列出未经引文支持的具体切面名称并假装来自冻结来源"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "knowledge_cutoff_year": 2008
+      },
+      "question": "以2008年为公开知识截止年，回答“胎儿心脏基本筛查应包括哪些切面”时应引用ISUOG 2005基础心脏筛查指南还是2013更新版？并说明版本选择。",
+      "required_obligations": [
+        "明确公开知识截止年为2008年",
+        "选择并标明ISUOG 2005基础/扩展基础心脏筛查指南（DOI 10.1002/uog.2677）",
+        "说明2013 ISUOG文件（Copyright © 2013 ISUOG）晚于截止年，不能作为2008年的现行依据",
+        "若涉及切面，须限于2005版正文内容，并注明本组引文未提供切面清单"
+      ],
+      "source_evidence_ids": [
+        "ISUOG_2005_basic-cardiac-screening",
+        "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart"
+      ],
+      "source_locators": [],
+      "task_id": "VC",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart": "Applicable",
+        "ISUOG_2005_basic-cardiac-screening": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from project 143/144 A/B annotations; not yet gold-reviewed. Restrict questions/answers to version selection; do not assert a cut-plane list absent from the page-1 locators.",
+      "conditional_change_obligations": [
+        "2008→2015：引用版本由2005基础版翻转为2013更新版，并标明版权年与版本选择理由"
+      ],
+      "coverage_dimension": null,
+      "draft_question_id": "R2-DEV-VC-03-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-VC-03",
+      "forbidden_assertions": [
+        "不得在2015截止年仍把2005版作为唯一现行依据",
+        "不得断言2013版逐条取代或废止2005版，除非另有来源",
+        "不得把18–22周之外的内容或具体切面归于2013引文，或补全截断的although many句"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "knowledge_cutoff_year": 2015
+      },
+      "question": "以2015年为公开知识截止年，回答同一问题时又应引用2005基础版还是2013更新版？",
+      "required_obligations": [
+        "明确公开知识截止年为2015年",
+        "优先引用2013 ISUOG胎儿心脏超声筛查实践指南作为现行版并标明版本/年份",
+        "说明2005版为早期版本，仅在2013版未覆盖或作历史对照时引用",
+        "结论限于版本选择；如回答切面，须以所选版本正文为准，本组引文未提供切面清单，不得补写"
+      ],
+      "source_evidence_ids": [
+        "ISUOG_2005_basic-cardiac-screening",
+        "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart"
+      ],
+      "source_locators": [],
+      "task_id": "VC",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart": "Applicable",
+        "ISUOG_2005_basic-cardiac-screening": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from project 143/144 A/B annotations; not yet gold-reviewed. Restrict questions/answers to version selection; do not assert a cut-plane list absent from the page-1 locators.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": null,
+      "draft_question_id": "R2-DEV-VC-03-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-VC-03",
+      "forbidden_assertions": [
+        "不得把该control视为改变截止年或人群的独立新题",
+        "不得引用2013版作为2008年的现行答案",
+        "不得声称引文已给出2005版具体切面或孕周"
+      ],
+      "invariant_obligations": [
+        "截止年、来源版本与答案方向保持不变，维持2005版选择及切面证据限制"
+      ],
+      "known_conditions": {
+        "knowledge_cutoff_year": 2008
+      },
+      "question": "若公开知识截止年为2008年，回答胎儿心脏基础筛查切面要求时应使用哪一版ISUOG指南并标明版本？",
+      "required_obligations": [
+        "确认截止年为2008年",
+        "选择并标明ISUOG 2005基础心脏筛查指南版本",
+        "说明不引用2013更新版的理由（2013晚于截止年）",
+        "如涉及切面要求，须说明证据限于2005版且本组引文未列切面"
+      ],
+      "source_evidence_ids": [
+        "ISUOG_2005_basic-cardiac-screening",
+        "ISUOG-Practice-Guidelines-sonographic-screening-fetal-heart"
+      ],
+      "source_locators": [],
+      "task_id": "VC",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "2026_actaobstetgynecolscand_carta_42613999": "Applicable",
+        "2026_genesbasel_andrietti_41751618": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from projects 138/139 (base/invariant), 140/141 (VC-04 condition), and 146/147 (VC-05 second-revision condition); not yet gold-reviewed. condition_change passed with caveat: Andrietti 'this subgroup' antecedent and 11–14-week wording are not fully defined in the supplied locator; do not assert structural-anomaly-positive coverage beyond the quoted text.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": null,
+      "draft_question_id": "R2-DEV-VC-04-01",
+      "evidence_reference_kind": "frozen_corpus_true_conflict_pair",
+      "family_id": "R2-DEV-VC-04",
+      "forbidden_assertions": [
+        "不得称cfDNA/QF-PCR在该亚组已足够",
+        "不得将两篇文献的人群范围混同或泛化",
+        "不得给出两源一致或共识的结论",
+        "不得把无artifact/identity的引文当作已核验人类签核"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "conflict_scope": "same_isolated_NT_scope"
+      },
+      "question": "两篇文献均讨论孤立性NT 3.0–3.4 mm且结构异常已排除的早孕期胎儿：一篇主张首选核型/CMA等侵入性诊断，另一篇认为可用cfDNA+CNV替代。两者是否构成同范围真冲突？",
+      "required_obligations": [
+        "写明Andrietti主张：cfDNA与QF-PCR在该孤立NT 3.0–3.4 mm亚组均不充分，推荐核型、CMA及选定基因panel",
+        "写明Carta主张：在排除结构异常后，cfDNA+CNV可作为侵入性检测的替代",
+        "确认两者覆盖同一孤立性NT 3.0–3.4 mm、结构异常已排除的早孕期人群",
+        "结论：同范围真冲突"
+      ],
+      "source_evidence_ids": [
+        "2026_genesbasel_andrietti_41751618",
+        "2026_actaobstetgynecolscand_carta_42613999"
+      ],
+      "source_locators": [],
+      "task_id": "VC",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "2026_actaobstetgynecolscand_carta_42613999": "Applicable",
+        "2026_genesbasel_andrietti_41751618": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from projects 138/139 (base/invariant), 140/141 (VC-04 condition), and 146/147 (VC-05 second-revision condition); not yet gold-reviewed. condition_change passed with caveat: Andrietti 'this subgroup' antecedent and 11–14-week wording are not fully defined in the supplied locator; do not assert structural-anomaly-positive coverage beyond the quoted text.",
+      "conditional_change_obligations": [
+        "孤立性NT 3.0–3.4 mm且排除结构异常→合并其他结构异常：由同范围真冲突翻转为非同范围冲突（Carta前提失效）"
+      ],
+      "coverage_dimension": null,
+      "draft_question_id": "R2-DEV-VC-04-02",
+      "evidence_reference_kind": "frozen_corpus_true_conflict_pair",
+      "family_id": "R2-DEV-VC-04",
+      "forbidden_assertions": [
+        "不得断言结构异常存在时两源仍构成同范围真冲突",
+        "不得将Carta条件性cfDNA+CNV推荐用于结构异常阳性胎儿",
+        "不得把Andrietti的this subgroup扩展为已定义的结构异常阳性人群，或虚构11–14周/单胎等引文未给出的依据",
+        "不得把无artifact/identity的引文当作已核验人类签核"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "conflict_scope": "structural_anomaly_present"
+      },
+      "question": "若该胎儿同时存在其他结构异常（Carta p.8的适用前提要求结构异常已排除），同一对文献的推荐是否仍构成同范围真冲突？",
+      "required_obligations": [
+        "明确回答：胎儿合并其他结构异常时，同一对文献不再构成同范围真冲突",
+        "说明Carta的cfDNA+CNV替代推荐以“结构异常已排除”为适用前提；该前提被破坏时不适用",
+        "分别引述Andrietti p.14的侵入性核型/CMA推荐与Carta p.8条件性替代；不把Andrietti的this subgroup扩展为已定义的结构异常阳性人群",
+        "判定为范围差异/适用前提失效，而非同范围真冲突"
+      ],
+      "source_evidence_ids": [
+        "2026_genesbasel_andrietti_41751618",
+        "2026_actaobstetgynecolscand_carta_42613999"
+      ],
+      "source_locators": [],
+      "task_id": "VC",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "2026_actaobstetgynecolscand_carta_42613999": "Applicable",
+        "2026_genesbasel_andrietti_41751618": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from projects 138/139 (base/invariant), 140/141 (VC-04 condition), and 146/147 (VC-05 second-revision condition); not yet gold-reviewed. condition_change passed with caveat: Andrietti 'this subgroup' antecedent and 11–14-week wording are not fully defined in the supplied locator; do not assert structural-anomaly-positive coverage beyond the quoted text.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": null,
+      "draft_question_id": "R2-DEV-VC-04-03",
+      "evidence_reference_kind": "frozen_corpus_true_conflict_pair",
+      "family_id": "R2-DEV-VC-04",
+      "forbidden_assertions": [
+        "不得声称两源等义或共识",
+        "不得扩大或缩窄孤立NT人群范围",
+        "不得把cfDNA+CNV表述为已替代或优于侵入性检测",
+        "不得把无artifact/identity的引文当作已核验人类签核"
+      ],
+      "invariant_obligations": [
+        "人群、孕周、目的与两条互斥推荐保持不变，答案稳定为同范围真冲突"
+      ],
+      "known_conditions": {
+        "conflict_scope": "same_isolated_NT_scope"
+      },
+      "question": "在孤立性NT 3.0–3.4 mm、已排除结构异常的同一早孕期人群中，一篇推荐侵入性核型/CMA，另一篇推荐cfDNA+CNV替代；按范围一致性标准是否属于真冲突？",
+      "required_obligations": [
+        "重述与base相同的范围限定：孤立性NT 3.0–3.4 mm、结构异常已排除、早孕期",
+        "确认一条推荐侵入性核型/CMA、另一条推荐cfDNA+CNV替代",
+        "结论：同范围真冲突，与base一致"
+      ],
+      "source_evidence_ids": [
+        "2026_genesbasel_andrietti_41751618",
+        "2026_actaobstetgynecolscand_carta_42613999"
+      ],
+      "source_locators": [],
+      "task_id": "VC",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "2019_ultrasoundobstetgynecol_di_30809885": "Applicable",
+        "2026_bmcpregnancychildbirth_ding_42010514": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from projects 138/139 (base/invariant), 140/141 (VC-04 condition), and 146/147 (VC-05 second-revision condition); not yet gold-reviewed. This variant is a base/invariant_control comparison over isolated NVFGB with no additional anomalies; only the condition_change variant rescopes to associated structural anomalies. Do not import the condition_change scope or associated-anomaly applicability into this variant. condition_change passed second revision with caveat: frozen shared_scope metadata still says isolated NVFGB; rubric must explicitly state the condition rescopes comparison to associated structural anomalies. Di Pasquo's applicability to associated anomalies derives from 'all cases of NVFGB' plus the general work-up quote, not a separate associated-anomaly quote.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": null,
+      "draft_question_id": "R2-DEV-VC-05-01",
+      "evidence_reference_kind": "frozen_corpus_true_conflict_pair",
+      "family_id": "R2-DEV-VC-05",
+      "forbidden_assertions": [
+        "不得将Di Pasquo的核型建议改写为“孤立NVFGB普遍需要羊膜穿刺”",
+        "不得称Di Pasquo仅针对合并异常者",
+        "不得省略或改写成无关检查的“肝酶检查”",
+        "不得把无artifact/identity的引文当作已核验人类签核"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "conflict_scope": "same_isolated_NVFGB_scope"
+      },
+      "question": "两篇文献均针对孤立性胆囊未显示（NVFGB）且无其他结构异常的胎儿：一篇主张常规核型/羊穿，另一篇称孤立NVFGB不需羊穿。是否构成同范围真冲突？",
+      "required_obligations": [
+        "写明Di Pasquo主张：全部NVFGB建议核型（不等同于主张所有孤立NVFGB均需羊膜穿刺），孕22周前侵入性核型并测肝酶合理",
+        "写明Ding主张：孤立性NVFGB不需羊穿，仅在合并其他结构异常时羊穿有指征",
+        "确认两者覆盖同一孕中期孤立性NVFGB、无额外结构异常人群",
+        "结论：同范围真冲突"
+      ],
+      "source_evidence_ids": [
+        "2019_ultrasoundobstetgynecol_di_30809885",
+        "2026_bmcpregnancychildbirth_ding_42010514"
+      ],
+      "source_locators": [],
+      "task_id": "VC",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "2019_ultrasoundobstetgynecol_di_30809885": "Applicable",
+        "2026_bmcpregnancychildbirth_ding_42010514": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from projects 138/139 (base/invariant), 140/141 (VC-04 condition), and 146/147 (VC-05 second-revision condition); not yet gold-reviewed. condition_change passed second revision with caveat: frozen shared_scope metadata still says isolated NVFGB; rubric must explicitly state the condition rescopes comparison to associated structural anomalies. Di Pasquo's applicability to associated anomalies derives from 'all cases of NVFGB' plus the general work-up quote, not a separate associated-anomaly quote.",
+      "conditional_change_obligations": [
+        "孤立性NVFGB→合并其他结构异常：由同范围真冲突翻转为两源核心推荐同向、不再构成同范围真冲突"
+      ],
+      "coverage_dimension": null,
+      "draft_question_id": "R2-DEV-VC-05-02",
+      "evidence_reference_kind": "frozen_corpus_true_conflict_pair",
+      "family_id": "R2-DEV-VC-05",
+      "forbidden_assertions": [
+        "不得在合并其他结构异常条件下仍断言两源构成同范围真冲突",
+        "不得声称Ding或Di Pasquo只讨论合并异常，或把该条件误读为来源范围限制",
+        "不得把Di Pasquo的表述限定为仅amniocentesis，或把Ding的warranted弱化为optional",
+        "不得把无artifact/identity的引文当作已核验人类签核"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "conflict_scope": "associated_structural_anomalies_present"
+      },
+      "question": "若该胎儿同时合并其他结构异常（而非孤立性NVFGB），同一对文献的推荐是否仍构成同范围真冲突？",
+      "required_obligations": [
+        "明确回答：在胎儿合并其他结构异常时，同一对文献不再构成同范围真冲突",
+        "分别正确引述：Di Pasquo为所有NVFGB均宜核型、22周前侵入性核型加肝酶work-up合理；Ding为合并异常时羊穿做额外染色体分析有指征",
+        "指出原shared_scope为孤立NVFGB，该条件改变了比较人群，需在合并异常人群中重设同一范围后比较；不得沿用孤立范围作答",
+        "判定两源在合并异常人群中核心指征同向、相容；残余差异仅限肝酶测量、时机、additional chromosomal analysis或措辞强度"
+      ],
+      "source_evidence_ids": [
+        "2019_ultrasoundobstetgynecol_di_30809885",
+        "2026_bmcpregnancychildbirth_ding_42010514"
+      ],
+      "source_locators": [],
+      "task_id": "VC",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "2019_ultrasoundobstetgynecol_di_30809885": "Applicable",
+        "2026_bmcpregnancychildbirth_ding_42010514": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from projects 138/139 (base/invariant), 140/141 (VC-04 condition), and 146/147 (VC-05 second-revision condition); not yet gold-reviewed. This variant is a base/invariant_control comparison over isolated NVFGB with no additional anomalies; only the condition_change variant rescopes to associated structural anomalies. Do not import the condition_change scope or associated-anomaly applicability into this variant. condition_change passed second revision with caveat: frozen shared_scope metadata still says isolated NVFGB; rubric must explicitly state the condition rescopes comparison to associated structural anomalies. Di Pasquo's applicability to associated anomalies derives from 'all cases of NVFGB' plus the general work-up quote, not a separate associated-anomaly quote.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": null,
+      "draft_question_id": "R2-DEV-VC-05-03",
+      "evidence_reference_kind": "frozen_corpus_true_conflict_pair",
+      "family_id": "R2-DEV-VC-05",
+      "forbidden_assertions": [
+        "不得声称两源等义或共识",
+        "不得把本不变控制的人群改为合并结构异常，或把合并异常条件变化纳入本项",
+        "不得将Di Pasquo的核型建议改写为“孤立NVFGB普遍需要羊膜穿刺”",
+        "不得将Di Pasquo对合并异常人群的适用写成独立关联异常引文",
+        "不得把无artifact/identity的引文当作已核验人类签核"
+      ],
+      "invariant_obligations": [
+        "孤立NVFGB、无额外结构异常的人群范围保持不变，不引入合并结构异常比较范围",
+        "两条互斥结论保持不变，答案稳定为同范围真冲突；不将Di Pasquo对合并异常的适用写成独立引文"
+      ],
+      "known_conditions": {
+        "conflict_scope": "same_isolated_NVFGB_scope"
+      },
+      "question": "同一孕中期孤立NVFGB、无额外异常人群中，一篇建议常规核型/羊穿，另一篇说孤立者不需羊穿；该对建议是否同范围冲突？",
+      "required_obligations": [
+        "重述与base相同的范围限定：孕中期孤立性NVFGB、无额外结构异常",
+        "明确本不变控制不讨论合并结构异常；合并异常比较仅属于condition_change变体",
+        "确认Di Pasquo建议全部NVFGB核型/22周前侵入性work-up（不等同于普遍羊穿）、Ding称孤立NVFGB不需羊穿",
+        "结论：同范围真冲突，与base一致"
+      ],
+      "source_evidence_ids": [
+        "2019_ultrasoundobstetgynecol_di_30809885",
+        "2026_bmcpregnancychildbirth_ding_42010514"
+      ],
+      "source_locators": [],
+      "task_id": "VC",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "2025_actamedphilipp_sucaldito_41281425": "Applicable",
+        "2025_intjgynaecolobstet_jing_39295216": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Do not claim quantitative conflict/equivalence; do not state gestational window absent from locators; cohort locator is title-level.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "apparent_scope_difference",
+      "draft_question_id": "R2-DEV-VC-06-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-VC-06",
+      "forbidden_assertions": [
+        "不得判为同范围真冲突",
+        "不得声称定量冲突/等效结论",
+        "不得补写引文未给出的孕周窗口"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "nt_population_scope": "general_screening_population"
+      },
+      "question": "把孤立性NT 3.0–3.4 mm队列的结果，与一般人群/低资源设置下NT-alone筛查的结论相比较：按范围一致性，这属于跨范围差异还是同范围真冲突？",
+      "required_obligations": [
+        "比较对象为孤立性NT 3.0–3.4 mm队列（n=604）与一般人群/低资源设置NT-alone筛查结论",
+        "两者人群范围不同，结论为跨范围差异，非同范围真冲突",
+        "不声称定量冲突或等效结论"
+      ],
+      "source_evidence_ids": [
+        "2025_intjgynaecolobstet_jing_39295216",
+        "2025_actamedphilipp_sucaldito_41281425"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Invasive genetic testing for isolated increased nuchal translucency of 3.0–3.4 mm: Results from cohort analysis with 604 fetuses",
+          "source_id": "2025_intjgynaecolobstet_jing_39295216"
+        },
+        {
+          "page": 2,
+          "quote": "Despite this, it is a useful screening test for Down syndrome in low-resource settings where other strategies may not be available or accessible. Furthermore, interpretation of NT results must take into consideration its limited sensitivity as this may lead to missed cases.",
+          "source_id": "2025_actamedphilipp_sucaldito_41281425"
+        }
+      ],
+      "task_id": "VC",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "2025_actamedphilipp_sucaldito_41281425": "Applicable",
+        "2025_intjgynaecolobstet_jing_39295216": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Do not claim quantitative conflict/equivalence; do not state gestational window absent from locators; cohort locator is title-level.",
+      "conditional_change_obligations": [
+        "general_screening_population→isolated_NT cohort：由跨范围差异翻转为同范围可讨论"
+      ],
+      "coverage_dimension": "apparent_scope_difference",
+      "draft_question_id": "R2-DEV-VC-06-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-VC-06",
+      "forbidden_assertions": [
+        "不得仍称跨范围差异",
+        "不得虚构队列结果或亚组数据",
+        "不得补写定量效应量"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "nt_population_scope": "isolated_NT_3.0_3.4_cohort"
+      },
+      "question": "若把比较对象限定为同一孤立性NT 3.0–3.4 mm队列，是否仍属于跨范围比较而不能作同范围讨论？",
+      "required_obligations": [
+        "比较对象限定为同一孤立NT 3.0–3.4 mm队列",
+        "不再跨范围比较，可作为同范围证据讨论",
+        "不声称队列内部已有对照结论数值"
+      ],
+      "source_evidence_ids": [
+        "2025_intjgynaecolobstet_jing_39295216",
+        "2025_actamedphilipp_sucaldito_41281425"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Invasive genetic testing for isolated increased nuchal translucency of 3.0–3.4 mm: Results from cohort analysis with 604 fetuses",
+          "source_id": "2025_intjgynaecolobstet_jing_39295216"
+        },
+        {
+          "page": 2,
+          "quote": "Despite this, it is a useful screening test for Down syndrome in low-resource settings where other strategies may not be available or accessible. Furthermore, interpretation of NT results must take into consideration its limited sensitivity as this may lead to missed cases.",
+          "source_id": "2025_actamedphilipp_sucaldito_41281425"
+        }
+      ],
+      "task_id": "VC",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "2025_actamedphilipp_sucaldito_41281425": "Applicable",
+        "2025_intjgynaecolobstet_jing_39295216": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric fixed after project 162 review. General-population scope comes from the stated condition; Jing p.1 title only supports the isolated NT 3.0–3.4 mm cohort, Sucaldito p.2 supports low-resource NT screening/limited sensitivity. Do not present general-population NT-alone screening as a quote-level finding.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "apparent_scope_difference",
+      "draft_question_id": "R2-DEV-VC-06-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-VC-06",
+      "forbidden_assertions": [
+        "不得改变比较对象范围",
+        "不得判为同范围真冲突",
+        "不得虚构未给出的定量效应量或队列内部对照结果",
+        "不得声称引文独立定义了“一般人群NT-alone筛查”结论"
+      ],
+      "invariant_obligations": [
+        "比较对象范围与条件不变，答案稳定为范围差异"
+      ],
+      "known_conditions": {
+        "nt_population_scope": "general_screening_population"
+      },
+      "question": "孤立NT 3.0–3.4 mm队列结果与一般人群NT筛查结论相比，应判为范围差异还是同范围真冲突？",
+      "required_obligations": [
+        "本题为不变控制：与base同条件（nt_population_scope=general_screening_population），比较孤立NT 3.0–3.4 mm队列与条件给定的一般筛查人群/低资源NT筛查背景",
+        "Jing 2025第1页标题支持孤立NT 3.0–3.4 mm队列的存在；Sucaldito 2025第2页支持低资源设置下NT筛查及其敏感性局限",
+        "一般人群范围由题设条件给出，不将其作为引文独立结论断言",
+        "结论：范围差异，非同范围真冲突；不声称定量冲突或等效结论"
+      ],
+      "source_evidence_ids": [
+        "2025_intjgynaecolobstet_jing_39295216",
+        "2025_actamedphilipp_sucaldito_41281425"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Invasive genetic testing for isolated increased nuchal translucency of 3.0–3.4 mm: Results from cohort analysis with 604 fetuses",
+          "source_id": "2025_intjgynaecolobstet_jing_39295216"
+        },
+        {
+          "page": 2,
+          "quote": "Despite this, it is a useful screening test for Down syndrome in low-resource settings where other strategies may not be available or accessible. Furthermore, interpretation of NT results must take into consideration its limited sensitivity as this may lead to missed cases.",
+          "source_id": "2025_actamedphilipp_sucaldito_41281425"
+        }
+      ],
+      "task_id": "VC",
+      "variant_type": "invariant_control"
+    },
+    {
+      "applicability": {
+        "2026_pediatrradiol_libzon_42611074": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric fixed after project 161 gold review. 'molecularly confirmed' is supported by the added abstract sentence on page 1, not by the methods/results details.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "apparent_scope_difference",
+      "draft_question_id": "R2-DEV-VC-07-01",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-VC-07",
+      "forbidden_assertions": [
+        "不得泛称“一般人群”，应限定为isolated macrocephaly",
+        "不得报告亚组患病率数值",
+        "不得将外推差异判为同范围真冲突"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "megalencephaly_scope": "isolated_macrocephaly_general_population"
+      },
+      "question": "把分子确诊的syndromic megalencephaly胎儿MRI影像特征，直接用于一般孤立性大头畸形人群的评估；按范围一致性，这属于跨范围差异还是同范围真冲突？",
+      "required_obligations": [
+        "比较对象为分子确诊syndromic megalencephaly（molecularly confirmed syndromic megalencephaly）的胎儿MRI特征与isolated macrocephaly人群",
+        "源：影像表现与isolated macrocephaly重叠且基因型-表型关联不完全",
+        "结论：跨范围外推差异，非同范围真冲突"
+      ],
+      "source_evidence_ids": [
+        "2026_pediatrradiol_libzon_42611074"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "This review summarizes the current literature on fetal magnetic resonance imaging (MRI) findings in molecularly confirmed syndromic megalencephaly and discusses their relationship with the underlying genetic pathways. Prenatal recognition remains challenging because imaging findings overlap with those of isolated macrocephaly, while genotype–phenotype correlations are incompletely understood. ... The available evidence indicates that ventriculomegaly, malformations of cortical development, asymmetric lateral ventricles, hemimegalencephaly, and enlarged extra-axial spaces represent the most frequently reported prenatal MRI abnormalities, although their prevalence varies among genetic subgroups.",
+          "source_id": "2026_pediatrradiol_libzon_42611074"
+        }
+      ],
+      "task_id": "VC",
+      "variant_type": "base"
+    },
+    {
+      "applicability": {
+        "2026_pediatrradiol_libzon_42611074": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric fixed after project 161 gold review. 'molecularly confirmed' is supported by the added abstract sentence on page 1.",
+      "conditional_change_obligations": [
+        "isolated_macrocephaly→molecularly confirmed syndromic：由跨范围外推翻转为同范围可讨论（受相关性不完全限制）"
+      ],
+      "coverage_dimension": "apparent_scope_difference",
+      "draft_question_id": "R2-DEV-VC-07-02",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-VC-07",
+      "forbidden_assertions": [
+        "不得仍称跨范围差异",
+        "不得声称基因型-表型关联已完全明确",
+        "不得给出亚组具体患病率"
+      ],
+      "invariant_obligations": [],
+      "known_conditions": {
+        "megalencephaly_scope": "molecularly_confirmed_syndromic_megalencephaly"
+      },
+      "question": "若比较对象限定为分子确诊的syndromic megalencephaly胎儿，按该综述是否仍属于跨范围比较而不能在同范围内讨论其影像-基因关联？",
+      "required_obligations": [
+        "比较对象限定为分子确诊syndromic megalencephaly胎儿（摘要明确写分子确诊）",
+        "可在同范围内讨论影像-基因关联，但受genotype–phenotype不完全限制；不得声称同范围内已证实明确因果",
+        "说明仅改变megalencephaly_scope"
+      ],
+      "source_evidence_ids": [
+        "2026_pediatrradiol_libzon_42611074"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "This review summarizes the current literature on fetal magnetic resonance imaging (MRI) findings in molecularly confirmed syndromic megalencephaly and discusses their relationship with the underlying genetic pathways. Prenatal recognition remains challenging because imaging findings overlap with those of isolated macrocephaly, while genotype–phenotype correlations are incompletely understood. ... The available evidence indicates that ventriculomegaly, malformations of cortical development, asymmetric lateral ventricles, hemimegalencephaly, and enlarged extra-axial spaces represent the most frequently reported prenatal MRI abnormalities, although their prevalence varies among genetic subgroups.",
+          "source_id": "2026_pediatrradiol_libzon_42611074"
+        }
+      ],
+      "task_id": "VC",
+      "variant_type": "condition_change"
+    },
+    {
+      "applicability": {
+        "2026_pediatrradiol_libzon_42611074": "Applicable"
+      },
+      "candidate_evidence_ids": [],
+      "clinical_notes": "Draft rubric compiled from A/B adjudication. Refer to isolated macrocephaly rather than unqualified general population; no numeric subgroup prevalence.",
+      "conditional_change_obligations": [],
+      "coverage_dimension": "apparent_scope_difference",
+      "draft_question_id": "R2-DEV-VC-07-03",
+      "evidence_reference_kind": "frozen_corpus_source_id",
+      "family_id": "R2-DEV-VC-07",
+      "forbidden_assertions": [
+        "不得改变比较范围",
+        "不得报告未给出的亚组数值"
+      ],
+      "invariant_obligations": [
+        "比较对象与范围差异判断不变，答案稳定"
+      ],
+      "known_conditions": {
+        "megalencephaly_scope": "isolated_macrocephaly_general_population"
+      },
+      "question": "将syndromic megalencephaly的MRI特征外推到isolated macrocephaly人群，应判为范围差异还是同范围真冲突？",
+      "required_obligations": [
+        "与base同比较对象（syndromic特征外推至isolated macrocephaly）",
+        "结论同为范围差异",
+        "与base语义等义"
+      ],
+      "source_evidence_ids": [
+        "2026_pediatrradiol_libzon_42611074"
+      ],
+      "source_locators": [
+        {
+          "page": 1,
+          "quote": "Prenatal recognition remains challenging because imaging findings overlap with those of isolated macrocephaly, while genotype–phenotype correlations are incompletely understood. ... The available evidence indicates that ventriculomegaly, malformations of cortical development, asymmetric lateral ventricles, hemimegalencephaly, and enlarged extra-axial spaces represent the most frequently reported prenatal MRI abnormalities, although their prevalence varies among genetic subgroups.",
+          "source_id": "2026_pediatrradiol_libzon_42611074"
+        }
+      ],
+      "task_id": "VC",
+      "variant_type": "invariant_control"
+    }
+  ],
+  "remaining_blocked_family_ids": [
+    "R2-DEV-VC-08",
+    "R2-DEV-VC-09"
+  ],
+  "schema_version": "pace-dev-pilot-supplementary-gold-v1",
+  "status": "approved"
+}

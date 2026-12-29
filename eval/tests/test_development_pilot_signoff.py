@@ -84,18 +84,32 @@ def test_expected_pool_is_seven_families_and_twenty_one_questions() -> None:
     assert len(expected["question_set_sha256"]) == 64
 
 
-def test_default_gate_is_blocked_when_signed_artifacts_are_missing() -> None:
+def test_default_gate_is_ready_with_canonical_signed_artifacts() -> None:
     gate = read_signoff_gate()
+
+    assert gate["ready"] is True
+    assert gate["present"] is True
+    assert gate["clinical_signoff"] is True
+    assert gate["approved_gold_questions"] == 21
+    assert gate["approved_gold_questions_required"] == 21
+    assert gate["errors"] == []
+    assert gate["gold_path"] == str(DEFAULT_GOLD_PATH.resolve().relative_to(REPO_ROOT))
+    assert gate["signoff_path"] == str(
+        DEFAULT_SIGNOFF_PATH.resolve().relative_to(REPO_ROOT)
+    )
+
+
+def test_gate_is_blocked_when_signed_artifacts_are_missing(tmp_path: Path) -> None:
+    gate = read_signoff_gate(
+        gold_path=tmp_path / "missing-gold.json",
+        signoff_path=tmp_path / "missing-signoff.json",
+    )
 
     assert gate["ready"] is False
     assert gate["present"] is False
     assert gate["clinical_signoff"] is False
     assert gate["approved_gold_questions"] == 0
     assert gate["approved_gold_questions_required"] == 21
-    assert gate["gold_path"] == str(DEFAULT_GOLD_PATH.resolve().relative_to(REPO_ROOT))
-    assert gate["signoff_path"] == str(
-        DEFAULT_SIGNOFF_PATH.resolve().relative_to(REPO_ROOT)
-    )
     assert len(gate["errors"]) == 2
 
 

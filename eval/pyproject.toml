@@ -8,7 +8,7 @@ name = "pace-rag-eval"
 version = "0.1.0"
 description = "EvalKit evaluation project for PACE-RAG prenatal experiments"
 requires-python = ">=3.11"
-dependencies = ["evalkit-core==1.2.2"]
+dependencies = ["evalkit-core>=1.2.5,<2"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

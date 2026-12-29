@@ -6,5 +6,27 @@ __pycache__/
 build/
 dist/
 *.egg-info/
-outputs/*
-!outputs/.gitkeep
+
+# Research data, gold labels and manifests stay local; commit only the
+# scaffold, README and example sample file.
+/datasets/*
+!/datasets/README.md
+!/datasets/raw/
+!/datasets/processed/
+!/datasets/golden/
+!/datasets/manifests/
+/datasets/raw/*
+!/datasets/raw/.gitkeep
+/datasets/processed/*
+!/datasets/processed/samples.jsonl
+/datasets/golden/*
+!/datasets/golden/.gitkeep
+/datasets/manifests/*
+!/datasets/manifests/.gitkeep
+
+# Generated reports and runtime outputs stay local.
+/reports/*
+!/reports/.gitkeep
+!/reports/templates/
+/outputs/*
+!/outputs/.gitkeep

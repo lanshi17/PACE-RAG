@@ -15,14 +15,14 @@ import pytest
 REPO = Path(__file__).resolve().parents[1]
 MODULE = "benchmark.pace_research.diag02b_offline"
 PROBES = "benchmark.pace_research.diag02b_r1_probes"
-DELIVERY = REPO / "eval/benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1"
+DELIVERY = REPO / "eval/src/benchmark/results/pace_research/diagnostics/pace-diag02br3-20261101-v1"
 TIKTOKEN_NAME = "fb374d419588a4632f3f557e76b4b70aebbca790"
 
 
 def _tiktoken_cache() -> Path:
     for candidate in (
         DELIVERY / "runtime/tiktoken-cache",
-        REPO / "eval/benchmark/results/pace_research/diagnostics/pace-diag02ar2-20261031-v1/runtime/tiktoken-cache",
+        REPO / "eval/src/benchmark/results/pace_research/diagnostics/pace-diag02ar2-20261031-v1/runtime/tiktoken-cache",
     ):
         if (candidate / TIKTOKEN_NAME).is_file():
             return candidate
@@ -257,7 +257,7 @@ def test_network_guard_and_no_sender(built) -> None:
         sock.close()
     assert "192.0.2.1" in str(caught.value) or "192.0.2.1" in blocked
 
-    source = (REPO / "eval/benchmark/pace_research/diag02b_offline.py").read_text(encoding="utf-8")
+    source = (REPO / "eval/src/benchmark/pace_research/diag02b_offline.py").read_text(encoding="utf-8")
     for forbidden in ("run_gated", "AsyncOpenAI", "litellm", "BudgetLedger", "requests.post"):
         assert forbidden not in source
     summary = json.loads((built / "run-summary.json").read_text(encoding="utf-8"))

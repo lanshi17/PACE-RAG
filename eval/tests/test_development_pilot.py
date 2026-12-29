@@ -19,11 +19,11 @@ def test_development_pilot_plan_matches_frozen_v7_capacity() -> None:
     plan = build_plan()
 
     assert plan["date"] == "2026-12-23"
-    assert plan["status"] == "blocked_missing_gates"
-    assert plan["executable"] is False
+    assert plan["status"] == "planned_ready_for_execution"
+    assert plan["executable"] is True
     assert plan["external_requests"] == 0
     assert plan["hidden_execution_allowed"] is False
-    assert plan["execution_gate"]["ready"] is False
+    assert plan["execution_gate"]["ready"] is True
     assert plan["counts"] == {
         "eligible_families": 7,
         "questions": 21,
@@ -90,22 +90,37 @@ def test_development_pilot_schedule_covers_every_family_variant_and_arm() -> Non
         }
 
 
-def test_development_pilot_is_deterministic_and_blocks_execution() -> None:
+def test_development_pilot_is_deterministic_and_records_ready_execution() -> None:
     first = build_plan()
     second = build_plan()
 
     assert first == second
-    assert first["execution_gate"]["gates"]["clinical_signoff"] is False
-    assert first["execution_gate"]["gates"]["approved_gold_questions"] == 0
+    assert first["execution_gate"]["gates"]["signoff_gate_ready"] is True
+    assert first["execution_gate"]["gates"]["clinical_signoff"] is True
+    assert first["execution_gate"]["gates"]["approved_gold_questions"] == 21
     assert first["execution_gate"]["gates"]["approved_gold_questions_required"] == 21
-    with pytest.raises(RuntimeError, match="development pilot execution blocked"):
-        assert_execution_allowed(first)
+    assert_execution_allowed(first)
 
     markdown = render_markdown(first)
     assert "开发族试标计划" in markdown
-    assert "**blocked_missing_gates**" in markdown
+    assert "**planned_ready_for_execution**" in markdown
     assert "126" in markdown
     assert "R2-DEV-GA-01" in markdown
+
+
+def test_development_pilot_still_fails_closed_when_signed_artifacts_are_missing(
+    tmp_path,
+) -> None:
+    missing_gold = tmp_path / "dev_pilot_gold_v1.json"
+    missing_signoff = tmp_path / "dev_pilot_signoff_v1.json"
+
+    plan = build_plan(gold_path=missing_gold, signoff_path=missing_signoff)
+
+    assert plan["status"] == "blocked_missing_gates"
+    assert plan["executable"] is False
+    assert plan["execution_gate"]["ready"] is False
+    with pytest.raises(RuntimeError, match="development pilot execution blocked"):
+        assert_execution_allowed(plan)
 
 
 def test_development_pilot_cli_writes_json_and_markdown(tmp_path) -> None:
@@ -114,6 +129,6 @@ def test_development_pilot_cli_writes_json_and_markdown(tmp_path) -> None:
     assert main(["--out", str(out)]) == 0
 
     payload = json.loads(out.read_text(encoding="utf-8"))
-    assert payload["status"] == "blocked_missing_gates"
+    assert payload["status"] == "planned_ready_for_execution"
     assert payload["counts"]["scheduled_slots"] == 126
     assert out.with_suffix(".md").is_file()

@@ -23,7 +23,7 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 EVAL_ROOT = REPO_ROOT / "eval"
-R2_DIR = EVAL_ROOT / "benchmark/qa/dataset/pace_conditions_v1"
+R2_DIR = EVAL_ROOT / "src/benchmark/qa/dataset/pace_conditions_v1"
 DEFAULT_OUT_DIR = EVAL_ROOT / "reports/hidden-set-preregistration-preflight"
 
 FREEZE_PATH = REPO_ROOT / "docs/2026-12-22/v7/freeze.json"
@@ -45,8 +45,8 @@ PREREVIEW_PROVENANCE_PATH = (
     EVAL_ROOT / "reports/development-pilot-prereview/provenance.json"
 )
 PREREVIEW_README_PATH = EVAL_ROOT / "reports/development-pilot-prereview/README.md"
-DEFAULT_GOLD_PATH = R2_DIR / "dev_pilot_gold_v1.json"
-DEFAULT_SIGNOFF_PATH = R2_DIR / "dev_pilot_signoff_v1.json"
+DEFAULT_GOLD_PATH = R2_DIR / "dev_pilot_gold_v2.json"
+DEFAULT_SIGNOFF_PATH = R2_DIR / "dev_pilot_signoff_v2.json"
 
 PREFLIGHT_SCHEMA_VERSION = "pace-hidden-set-preregistration-preflight-v1"
 PACKAGE_FILE_NAMES = ("README.md", "preflight.json", "provenance.json")
@@ -155,7 +155,7 @@ def compute_preflight() -> dict[str, Any]:
     ]
 
     evidence = _read_json(EVIDENCE_CANDIDATES_PATH)
-    manifest_path = EVAL_ROOT / evidence["manifest_path"]
+    manifest_path = EVAL_ROOT / "src" / evidence["manifest_path"]
     manifest_digest = _sha256_file(manifest_path) if manifest_path.is_file() else None
     manifest_ok = manifest_digest == evidence["manifest_sha256"]
     if not manifest_ok:

@@ -1,34 +1,29 @@
 {
-  "schema_version": "pace-confirmatory-protocol-v3-draft",
-  "created_at": "2026-12-20",
-  "status": "prospective_amendment_after_development_only",
-  "registered": false,
-  "clinical_signoff": false,
-  "statistical_signoff": false,
-  "hidden_execution_allowed": false,
-  "automatic_acceptance": false,
   "H2_supported": false,
-  "primary_hypothesis": "H2",
-  "exploratory_only": [
-    "H1",
-    "H3",
-    "E1-E7"
+  "additional_development_contrasts": [
+    "S_no_cap",
+    "S_direct_first",
+    "S_direct_first_no_cap"
   ],
   "arms": {
     "P": "prenatal_rag.application.qa:run_qa",
     "S": "benchmark.pace_research.strong_simple_s:select_strong_simple",
     "S_config": {
-      "k": 16,
-      "token_budget": 8192,
-      "max_per_source": 2,
-      "ranking": "retrieval_rank",
       "exclude_inapplicable": true,
       "exclude_version_blocked": true,
-      "use_roles": false,
-      "use_comparison": false,
+      "k": 16,
+      "mandatory_reme": false,
+      "max_per_source": 2,
       "mmr": false,
-      "mandatory_reme": false
+      "ranking": "retrieval_rank",
+      "token_budget": 8192,
+      "use_comparison": false,
+      "use_roles": false
     },
+    "fragmentation": false,
+    "hidden_tuning_budget": 0,
+    "max_format_corrections": 1,
+    "rrf_k": 60,
     "shared_inputs": [
       "time_visible_snapshot",
       "index",
@@ -42,36 +37,189 @@
       "safety",
       "scoring"
     ],
-    "rrf_k": 60,
-    "fragmentation": false,
-    "hidden_tuning_budget": 0,
-    "temperature": 0,
-    "max_format_corrections": 1,
-    "technical_retries": 0
+    "technical_retries": 0,
+    "temperature": 0
   },
+  "automatic_acceptance": false,
+  "clinical_signoff": false,
   "common_search": {
-    "k": 16,
-    "token_budget": 8192,
+    "as_of_year": "由冻结隐藏集 manifest 指定；不得按结果调参",
     "candidate_limit": 8,
     "channels": [
       "bm25",
       "vector"
     ],
+    "k": 16,
+    "optimization_profile": "baseline",
     "required_roles": [
       "guideline"
     ],
-    "optimization_profile": "baseline",
-    "as_of_year": "由冻结隐藏集 manifest 指定；不得按结果调参"
+    "token_budget": 8192
   },
-  "additional_development_contrasts": [
-    "S_no_cap",
-    "S_direct_first",
-    "S_direct_first_no_cap"
+  "created_at": "2026-12-20",
+  "diagnostic_snapshot_sha256": {
+    "docs/2026-12-18/pace-confirmatory-protocol-v1.json": "dfbcf229b18b59106baf7750924ea37a3c1896b73a680312e475a1d09fe152e9",
+    "docs/2026-12-20/pace-confirmatory-protocol-v2.draft.json": "6f35211186a3aeef887ab0196e4f457348fd248f81c0d30c59ebde39253493cb",
+    "docs/2026-12-20/pace-confirmatory-protocol-v2.md": "1d88e4bc45cd158f52dad3097a37c237bf4b008abb27569b72dc1a739e231e6f",
+    "docs/2026-12-20/pace-confirmatory-protocol-v3.md": "672e8b93576711a8efdb4f10bb17851d8bf3f0bff05b6f8f0cc1e78e448cf0ff",
+    "docs/2026-12-20/pace-experiment-design-review-v3.md": "8ab50e1fe0e58849f4fb722f399fe98b1fa572f16950139583dbf295a0a9159d",
+    "docs/2026-12-20/pace-experiment-design-review.md": "d8cd5778716e8653dae0a9cf02421c550d14f69026a8893fa0c259ae6ded274f",
+    "docs/2026-12-20/v3/README.md": "d8a86e23a953fc2cb4ac601190afc7189f2351814f861ef0bbf8f678c8438fbb",
+    "docs/2026-12-20/v3/calibration.json": "9090ddcbd4c1acb179245b677dae781874d09ff9714f9bad804e33d639f07b73",
+    "docs/2026-12-20/v3/counterexamples.json": "1d8a8dadea5607a15e07cee6012fdd7bd8dad7afbf164b02c728082523502e6a",
+    "docs/2026-12-20/v3/exposure.json": "39459ff6e2113a7d494c0ec4d10fc42ff49c6fdb67e3bdbb802a11bc70da98be",
+    "docs/2026-12-20/v3/fidelity.json": "71e175931eb768ca3cbeb80b57949b0801480cdbb8779e8b10d7ccb3a134228e",
+    "docs/2026-12-20/v3/pdf-locations.json": "2b54effee97100817a4da990922d84d7f9e9801d5d76ecc046ae180e36bc0c74",
+    "docs/2026-12-20/v3/third-reader.md": "d7938a05172826ad698f25f7fe3a2b3bc945179bf8404353f8dca873fc4f9df2",
+    "eval/src/benchmark/pace_research/design_review/__init__.py": "0d2bd5369d5f726d4ca41d602c306d52670972bbf1b2d31cc725dcea7934dfcc",
+    "eval/src/benchmark/pace_research/design_review/adjudication.py": "e51f6873595021a05d694037d2472dbe6c025c2d0f78b69b06381b9cbd8f526e",
+    "eval/src/benchmark/pace_research/design_review/analysis.py": "238f5818ec599558ea089088d43a5bda8ed71ba343c15514cfcb6da5f651badc",
+    "eval/src/benchmark/pace_research/design_review/audit.py": "c5465ae9fe4628f5bd7d5a158d7c958d11779f86cb0785a8112c2d1580a5665c",
+    "eval/src/benchmark/pace_research/design_review/calibration.py": "aca014364d1145e003448fb9041afba37458d01bc578ce553c136ee87aa21d92",
+    "eval/src/benchmark/pace_research/design_review/controls.py": "6d7a2b8aee1dc3c79d4421d4980e46ac360a67059204399cb6b826ae7aa7db9b",
+    "eval/src/benchmark/pace_research/design_review/feasibility.py": "f07a2b8844f83ce113d5c158a9501cf9270050899605ef1cf3c9cf657e7475d2",
+    "eval/src/benchmark/pace_research/design_review/fidelity.py": "054ccda0707469f4c050110533df45affc8495acfe16f858122fa373ebef320b",
+    "eval/src/benchmark/pace_research/design_review/paired.py": "96e0b21e5153eb62b847101e7016e6263eb05670af33056268a48580f4aa33dd",
+    "eval/src/benchmark/pace_research/design_review/pilot_materials.py": "2bd6bbff7f890b71a078ae186b3279bfa83cc2cf9e5f2dddfa8b5bdd5d3a2a89",
+    "eval/src/benchmark/pace_research/design_review/planning.py": "2981e743da2a306ab60ab158df86b923b999f67ef05a31587fb6015a43ae580a",
+    "eval/src/benchmark/pace_research/design_review/ratings.py": "114d1e69d6cca7463451ec1d969eafa903130de561cff914fe3694a2dcd66cb9",
+    "eval/src/benchmark/pace_research/design_review/recovery.py": "d8a200d3483b763fc27793b72d0c905b0d5ef1141b36c990fdb2f0d318d1a634",
+    "eval/src/benchmark/pace_research/design_review/rehearsal.py": "ed8af3bcf8e5199067d75a95d68620981431393a8df4869ede787ae862b0fbf7",
+    "eval/src/benchmark/pace_research/design_review/sampling.py": "db39df57112b67206b6755b46bd7a0845c497704878969ac669086d319027f01",
+    "eval/src/benchmark/pace_research/design_review/schedule.py": "5d567b7fc224b61f3617cea6a30e70ea0775dbbc766cad34cc62bc84f596ca1e",
+    "eval/src/benchmark/pace_research/design_review/selection.py": "c64b4472f32bb11eb34e7746dbb63198151ae6134a17a14fd9bbae87c29247e6",
+    "eval/src/benchmark/pace_research/design_review/stress.py": "fa979360b48360724ee8fa881437440a355913b8130cebcaf2d50b242d009693",
+    "eval/src/benchmark/pace_research/design_review/verify.py": "15deb65313f7b43de56a3d40eefeecf20927af847820f32d9ffb976d2cb9df0d",
+    "eval/src/benchmark/pace_research/design_review/verify_v3.py": "8cdd020d7e285d50b24d8ea32707130e304a3c6e1426d059df99b5421c7fbb9d",
+    "eval/src/benchmark/pace_research/service_facet_replay.py": "cdc28b872b72471bddb308eece6921eb75d0cb175dbf5c5f5529606840c54a3b",
+    "eval/src/benchmark/qa/dataset/manifest.json": "23f1d40bb1cd25a47d452e4e1d7264d084253e5a16c1359c19250b4da624dd67",
+    "eval/src/benchmark/qa/dataset/pace_conditions_v1/dev_families.json": "cc1433935c4d7160b1ad28ea6f0d8df87baa52646ccf7011c392e95a6e6b6413",
+    "eval/src/benchmark/qa/dataset/pace_conditions_v1/evidence_candidates.json": "7e8d90db64a120e05b4e5b791acfe1265c1fe10c1c689d5cc4160d113dda08f7",
+    "eval/src/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/adjudication_index.json": "48d5ae3fdddcc28fec593c2a0e9f98ae495900100810df13dafbad8710cf4e39",
+    "eval/src/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/disagreement_log.json": "48a1010ae9be2b84810f1c87436605753e23768c3e5516d36f3984d221ace885",
+    "eval/src/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/family_status_table.json": "c1342774d24dc6b0ab1deda06e72a28b7e2ba67723c8b9583f748e7233274e0b",
+    "eval/src/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/gold_draft.json": "9551ef44f9ccefa82ede6b1d6929c6304fc10cd0a9f6666f0bf2dce1c7b866c1",
+    "eval/src/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/review_package_A_annotated.json": "bcb262c253a50d2636758527db4e04862f7f8c9a6f4576da56063f9fd84f8548",
+    "eval/src/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/review_package_B_annotated.json": "0ce394a41a8e82fb00f7ffc4251063b35be50b3c614bd3bc1bbe69a96c14380e",
+    "eval/src/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/validation_report.json": "461902714f36456b1246c81cfe328baabbabd9922504b6fadff1829d66bca811",
+    "eval/src/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/worktime_summary.json": "aed7f3c5c23933055d2f54105c820e8ace69cc09921847e8936fbd0a72e14f1c",
+    "eval/src/benchmark/qa/dataset/pace_conditions_v1/hidden_allocation.json": "a5a535f67f09b5490eac75ba38a0561850df7f86c17c28df27033da5bdbbfdd3",
+    "eval/src/benchmark/qa/dataset/pace_conditions_v1/legacy_exposure_inventory.json": "f9f2626d832197de8b9c61fc4fc08657de38185faae6b7e03ab66e102cbbd13d",
+    "pace_runtime/facets.py": "d80f453d26ef9efbc356fce2470c5762c38697e02499ee21433a3b654d6922e4",
+    "prenatal_rag/conditions/extract.py": "266f5e333849c80c211c0e0d23c12f3a70b400b1f9001d61da8eea2cc8e8588c",
+    "prenatal_rag/conditions/filter.py": "fb0c1183bf9ba71f2c41e6dc5a7c12be78c9ba99e9e85a218b19ef5f614eac63",
+    "prenatal_rag/service/candidates.py": "ae181aa2d1d23f5dced8c1beb9913b55aa14569e62d967222f22a6e5d298f9c9"
+  },
+  "estimand": {
+    "actual_no_delivery_misuse": 0,
+    "aggregation_order": [
+      "repeat",
+      "variant",
+      "family"
+    ],
+    "contrast": "P_minus_S",
+    "definition": "最终交付的答案中是否存在至少一项将不适用证据当作当前依据的临床断言。每个排定槽至多 1。",
+    "failure_states": [
+      "empty",
+      "failed",
+      "not_run",
+      "provider_filter",
+      "timeout"
+    ],
+    "no_delivery_states": [
+      "abstained",
+      "review_required"
+    ],
+    "nonprimary": [
+      "context_exposure",
+      "six_permutations_net_qualified_replacement",
+      "paired_delivery",
+      "per_reviewer",
+      "leave_one_source_chain_out"
+    ],
+    "population": "all_preassigned_eligible_families_ITT",
+    "primary": "misuse",
+    "quality_guards": [
+      "final",
+      "faithfulness",
+      "completeness",
+      "required_statement_coverage",
+      "valid_answer_coverage"
+    ],
+    "technical_failure_decision_misuse": [
+      0,
+      1
+    ],
+    "technical_failure_delivered_quality": 0,
+    "unresolved_checked": [
+      0,
+      1
+    ]
+  },
+  "exploratory_only": [
+    "H1",
+    "H3",
+    "E1-E7"
   ],
+  "hidden_execution_allowed": false,
+  "planning": {
+    "formula": "wins/B - sqrt(log(K/0.05)/(2*B)), floored at 0",
+    "independent_frame_capacity": null,
+    "joint_MC_lower_target": 0.8,
+    "pilot_joint_distribution": null,
+    "rule": "smallest_prespecified_feasible_allocation_all_alternatives_all_resources",
+    "scenario_grid_approved": false,
+    "signed_resource_limits": null,
+    "simultaneous_MC_error": 0.05
+  },
+  "primary_hypothesis": "H2",
+  "proposed_intersection": {
+    "additional_all_six_direction": {
+      "adverse_P_minus_S": "upper_misuse_lower_quality",
+      "benefit": "S_minus_P_for_misuse_else_P_minus_S",
+      "min_product": 40.0,
+      "requires_independent_families_or_documented_finite_frame_assumptions": true,
+      "stake": 0.9,
+      "tail": 0.025,
+      "technical_failure_quality_stress": {
+        "P": 0,
+        "S": 1
+      }
+    },
+    "adoption_status": "unsigned_v3_only_not_applied_to_v1_or_v2",
+    "effect_based_early_stop": false,
+    "rescaled_interval": "sensitivity_only",
+    "v2_ordinary_all_six": {
+      "automatic_acceptance": false,
+      "bootstrap": {
+        "draws": 10000,
+        "minimum_per_stratum": 2,
+        "percentiles": [
+          2.5,
+          97.5
+        ],
+        "seed": 20261010,
+        "unit": "paired_whole_family_within_coverage_dimension"
+      },
+      "misuse_max_point_delta": -0.05,
+      "misuse_upper_ci_strictly_below": 0.0,
+      "nondegenerate_intervals_required": true,
+      "quality_lower_ci_strictly_above": 0.0,
+      "requires_all_six": true
+    }
+  },
+  "registered": false,
   "sampling": {
-    "unit": "one_representative_per_independent_component",
+    "allocation_multiplier": "positive_integer",
+    "assigned_families": 0,
+    "authored_hidden_questions": 0,
+    "confirmed_N": null,
+    "hidden_gold_frozen": false,
     "method": "uniform_within_component_then_stratified_SRS_without_replacement",
-    "weight": "equal_family_fixed_stratum_mix",
+    "pending_development_families": 9,
+    "pending_development_questions": 27,
+    "repeats_per_question_per_arm": 3,
+    "schedule_seed": 20261010,
     "strata_per_base_allocation": {
       "apparent_scope_difference": 2,
       "budget_competition": 4,
@@ -90,112 +238,17 @@
       "version_scope": 4,
       "within_window_control": 4
     },
-    "allocation_multiplier": "positive_integer",
+    "unit": "one_representative_per_independent_component",
     "variants": [
       "base",
       "condition_change",
       "invariant_control"
     ],
-    "repeats_per_question_per_arm": 3,
-    "schedule_seed": 20261010,
-    "authored_hidden_questions": 0,
-    "assigned_families": 0,
-    "confirmed_N": null,
-    "hidden_gold_frozen": false,
-    "pending_development_questions": 27,
-    "pending_development_families": 9
+    "weight": "equal_family_fixed_stratum_mix"
   },
-  "estimand": {
-    "contrast": "P_minus_S",
-    "population": "all_preassigned_eligible_families_ITT",
-    "aggregation_order": [
-      "repeat",
-      "variant",
-      "family"
-    ],
-    "primary": "misuse",
-    "quality_guards": [
-      "final",
-      "faithfulness",
-      "completeness",
-      "required_statement_coverage",
-      "valid_answer_coverage"
-    ],
-    "definition": "最终交付的答案中是否存在至少一项将不适用证据当作当前依据的临床断言。每个排定槽至多 1。",
-    "actual_no_delivery_misuse": 0,
-    "technical_failure_decision_misuse": [
-      0,
-      1
-    ],
-    "technical_failure_delivered_quality": 0,
-    "no_delivery_states": [
-      "abstained",
-      "review_required"
-    ],
-    "failure_states": [
-      "empty",
-      "failed",
-      "not_run",
-      "provider_filter",
-      "timeout"
-    ],
-    "unresolved_checked": [
-      0,
-      1
-    ],
-    "nonprimary": [
-      "context_exposure",
-      "six_permutations_net_qualified_replacement",
-      "paired_delivery",
-      "per_reviewer",
-      "leave_one_source_chain_out"
-    ]
-  },
-  "proposed_intersection": {
-    "adoption_status": "unsigned_v3_only_not_applied_to_v1_or_v2",
-    "v2_ordinary_all_six": {
-      "misuse_max_point_delta": -0.05,
-      "misuse_upper_ci_strictly_below": 0.0,
-      "quality_lower_ci_strictly_above": 0.0,
-      "nondegenerate_intervals_required": true,
-      "bootstrap": {
-        "unit": "paired_whole_family_within_coverage_dimension",
-        "draws": 10000,
-        "seed": 20261010,
-        "percentiles": [
-          2.5,
-          97.5
-        ],
-        "minimum_per_stratum": 2
-      },
-      "requires_all_six": true,
-      "automatic_acceptance": false
-    },
-    "additional_all_six_direction": {
-      "adverse_P_minus_S": "upper_misuse_lower_quality",
-      "technical_failure_quality_stress": {
-        "P": 0,
-        "S": 1
-      },
-      "benefit": "S_minus_P_for_misuse_else_P_minus_S",
-      "stake": 0.9,
-      "tail": 0.025,
-      "min_product": 40.0,
-      "requires_independent_families_or_documented_finite_frame_assumptions": true
-    },
-    "rescaled_interval": "sensitivity_only",
-    "effect_based_early_stop": false
-  },
-  "planning": {
-    "joint_MC_lower_target": 0.8,
-    "simultaneous_MC_error": 0.05,
-    "formula": "wins/B - sqrt(log(K/0.05)/(2*B)), floored at 0",
-    "rule": "smallest_prespecified_feasible_allocation_all_alternatives_all_resources",
-    "signed_resource_limits": null,
-    "independent_frame_capacity": null,
-    "pilot_joint_distribution": null,
-    "scenario_grid_approved": false
-  },
+  "schema_version": "pace-confirmatory-protocol-v3-draft",
+  "statistical_signoff": false,
+  "status": "prospective_amendment_after_development_only",
   "unmet_before_confirmation": [
     "adjudicated_obligations_source_scope_and_clinical_signoff",
     "mechanism_positive_and_negative_controls_and_real_safety_verification",
@@ -203,58 +256,5 @@
     "independent_frame_bilateral_conflict_sources_or_prospectively_respecified_scope",
     "private_blinded_roster_exposure_isolation_and_frozen_gold",
     "complete_runtime_bindings_and_versioned_preregistration"
-  ],
-  "diagnostic_snapshot_sha256": {
-    "docs/2026-12-18/pace-confirmatory-protocol-v1.json": "2f7b7f90fc8a9480afaf882299df284dfaaf440fbf9672a860e1d65da5e878f9",
-    "docs/2026-12-20/pace-confirmatory-protocol-v2.draft.json": "07a8bb05ac43e30836639d80ee722d6819df1db4ded85af45d8a99eca886e221",
-    "docs/2026-12-20/pace-confirmatory-protocol-v2.md": "1d88e4bc45cd158f52dad3097a37c237bf4b008abb27569b72dc1a739e231e6f",
-    "docs/2026-12-20/pace-experiment-design-review.md": "d8cd5778716e8653dae0a9cf02421c550d14f69026a8893fa0c259ae6ded274f",
-    "docs/2026-12-20/pace-confirmatory-protocol-v3.md": "672e8b93576711a8efdb4f10bb17851d8bf3f0bff05b6f8f0cc1e78e448cf0ff",
-    "docs/2026-12-20/pace-experiment-design-review-v3.md": "8ab50e1fe0e58849f4fb722f399fe98b1fa572f16950139583dbf295a0a9159d",
-    "eval/benchmark/qa/dataset/pace_conditions_v1/dev_families.json": "cc1433935c4d7160b1ad28ea6f0d8df87baa52646ccf7011c392e95a6e6b6413",
-    "eval/benchmark/qa/dataset/pace_conditions_v1/hidden_allocation.json": "a5a535f67f09b5490eac75ba38a0561850df7f86c17c28df27033da5bdbbfdd3",
-    "eval/benchmark/qa/dataset/pace_conditions_v1/evidence_candidates.json": "7e8d90db64a120e05b4e5b791acfe1265c1fe10c1c689d5cc4160d113dda08f7",
-    "eval/benchmark/qa/dataset/pace_conditions_v1/legacy_exposure_inventory.json": "f9f2626d832197de8b9c61fc4fc08657de38185faae6b7e03ab66e102cbbd13d",
-    "eval/benchmark/qa/dataset/manifest.json": "52f7c228b8e2e8a84ed202de679d3c582718a461632f92c4d97e49201a21b73d",
-    "eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/adjudication_index.json": "48d5ae3fdddcc28fec593c2a0e9f98ae495900100810df13dafbad8710cf4e39",
-    "eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/disagreement_log.json": "48a1010ae9be2b84810f1c87436605753e23768c3e5516d36f3984d221ace885",
-    "eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/family_status_table.json": "c1342774d24dc6b0ab1deda06e72a28b7e2ba67723c8b9583f748e7233274e0b",
-    "eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/gold_draft.json": "9551ef44f9ccefa82ede6b1d6929c6304fc10cd0a9f6666f0bf2dce1c7b866c1",
-    "eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/review_package_A_annotated.json": "bcb262c253a50d2636758527db4e04862f7f8c9a6f4576da56063f9fd84f8548",
-    "eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/review_package_B_annotated.json": "0ce394a41a8e82fb00f7ffc4251063b35be50b3c614bd3bc1bbe69a96c14380e",
-    "eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/validation_report.json": "461902714f36456b1246c81cfe328baabbabd9922504b6fadff1829d66bca811",
-    "eval/benchmark/qa/dataset/pace_conditions_v1/expert_review_v2/worktime_summary.json": "aed7f3c5c23933055d2f54105c820e8ace69cc09921847e8936fbd0a72e14f1c",
-    "docs/2026-12-20/v3/README.md": "d8a86e23a953fc2cb4ac601190afc7189f2351814f861ef0bbf8f678c8438fbb",
-    "docs/2026-12-20/v3/calibration.json": "9090ddcbd4c1acb179245b677dae781874d09ff9714f9bad804e33d639f07b73",
-    "docs/2026-12-20/v3/counterexamples.json": "1d8a8dadea5607a15e07cee6012fdd7bd8dad7afbf164b02c728082523502e6a",
-    "docs/2026-12-20/v3/exposure.json": "39459ff6e2113a7d494c0ec4d10fc42ff49c6fdb67e3bdbb802a11bc70da98be",
-    "docs/2026-12-20/v3/fidelity.json": "71e175931eb768ca3cbeb80b57949b0801480cdbb8779e8b10d7ccb3a134228e",
-    "docs/2026-12-20/v3/pdf-locations.json": "2b54effee97100817a4da990922d84d7f9e9801d5d76ecc046ae180e36bc0c74",
-    "docs/2026-12-20/v3/third-reader.md": "d7938a05172826ad698f25f7fe3a2b3bc945179bf8404353f8dca873fc4f9df2",
-    "eval/benchmark/pace_research/design_review/__init__.py": "0d2bd5369d5f726d4ca41d602c306d52670972bbf1b2d31cc725dcea7934dfcc",
-    "eval/benchmark/pace_research/design_review/adjudication.py": "e51f6873595021a05d694037d2472dbe6c025c2d0f78b69b06381b9cbd8f526e",
-    "eval/benchmark/pace_research/design_review/analysis.py": "238f5818ec599558ea089088d43a5bda8ed71ba343c15514cfcb6da5f651badc",
-    "eval/benchmark/pace_research/design_review/audit.py": "e9b6b04738f5a72698b438413b3214e6f0132c4bfc1637d9c47ab3038656a9b3",
-    "eval/benchmark/pace_research/design_review/calibration.py": "aca014364d1145e003448fb9041afba37458d01bc578ce553c136ee87aa21d92",
-    "eval/benchmark/pace_research/design_review/controls.py": "6d7a2b8aee1dc3c79d4421d4980e46ac360a67059204399cb6b826ae7aa7db9b",
-    "eval/benchmark/pace_research/design_review/feasibility.py": "f07a2b8844f83ce113d5c158a9501cf9270050899605ef1cf3c9cf657e7475d2",
-    "eval/benchmark/pace_research/design_review/fidelity.py": "db3c97dd41dbd61258ee9e0a0d8cd612167ff050aa5be42dc22845eb40d9a523",
-    "eval/benchmark/pace_research/design_review/paired.py": "96e0b21e5153eb62b847101e7016e6263eb05670af33056268a48580f4aa33dd",
-    "eval/benchmark/pace_research/design_review/pilot_materials.py": "81a95d7de147db2be772cef367f82a43ce8a62d5d85e3f51e88733e23a9c4b63",
-    "eval/benchmark/pace_research/design_review/planning.py": "2981e743da2a306ab60ab158df86b923b999f67ef05a31587fb6015a43ae580a",
-    "eval/benchmark/pace_research/design_review/ratings.py": "114d1e69d6cca7463451ec1d969eafa903130de561cff914fe3694a2dcd66cb9",
-    "eval/benchmark/pace_research/design_review/recovery.py": "d8a200d3483b763fc27793b72d0c905b0d5ef1141b36c990fdb2f0d318d1a634",
-    "eval/benchmark/pace_research/design_review/rehearsal.py": "ed8af3bcf8e5199067d75a95d68620981431393a8df4869ede787ae862b0fbf7",
-    "eval/benchmark/pace_research/design_review/sampling.py": "8707e1d048a4cb5cd9457e9e67ab3c48236ab12b542c92d01a51b70c2cfab1fe",
-    "eval/benchmark/pace_research/design_review/schedule.py": "5d567b7fc224b61f3617cea6a30e70ea0775dbbc766cad34cc62bc84f596ca1e",
-    "eval/benchmark/pace_research/design_review/selection.py": "5e1fec37bf07c2ebb7ab9a3561fb7bda22757ee1577c8aa1299a1edd2bf20864",
-    "eval/benchmark/pace_research/design_review/stress.py": "fa979360b48360724ee8fa881437440a355913b8130cebcaf2d50b242d009693",
-    "eval/benchmark/pace_research/design_review/verify.py": "15deb65313f7b43de56a3d40eefeecf20927af847820f32d9ffb976d2cb9df0d",
-    "eval/benchmark/pace_research/design_review/verify_v3.py": "ab7eca953d795c12b1e2601ea6bc17ae70d033799b77e6fb1981d4b936ab6ffd",
-    "prenatal_rag/conditions/extract.py": "266f5e333849c80c211c0e0d23c12f3a70b400b1f9001d61da8eea2cc8e8588c",
-    "prenatal_rag/conditions/filter.py": "fb0c1183bf9ba71f2c41e6dc5a7c12be78c9ba99e9e85a218b19ef5f614eac63",
-    "prenatal_rag/service/candidates.py": "ae181aa2d1d23f5dced8c1beb9913b55aa14569e62d967222f22a6e5d298f9c9",
-    "pace_runtime/facets.py": "d80f453d26ef9efbc356fce2470c5762c38697e02499ee21433a3b654d6922e4",
-    "eval/benchmark/pace_research/service_facet_replay.py": "9bb6ab81389d0e308a6fb3c9e2204f49c6fa88727b820a450e0c2fcada4c5751"
-  }
+  ]
 }

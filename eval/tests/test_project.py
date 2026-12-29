@@ -8,13 +8,13 @@ from types import SimpleNamespace
 import pytest
 
 from evalkit.core import ComponentRegistry, load_project
-from pace_rag_eval import register_components
-from pace_rag_eval.experiment_plan import (
-    expand_run_specs,
+from evalkit.core.plan import (
+    PlanSpec,
+    expand_plan_experiments,
     load_plan,
-    paired_contrast_stats,
-    validate_plan,
+    validate_plan_references,
 )
+from pace_rag_eval import register_components
 from pace_rag_eval.prenatal_eval import (
     SUPPORTED_ARMS,
     budget_compliance,
@@ -51,7 +51,7 @@ def test_plugin_registers_components() -> None:
     registry = ComponentRegistry()
     records = register_components(registry)
     kinds = {record.kind for record in records}
-    assert {"dataset", "target", "metric", "evaluator"}.issubset(kinds)
+    assert {"dataset", "target", "test", "metric", "evaluator"}.issubset(kinds)
 
 
 def test_dataset_loads_manifest_verified_prenatal_questions() -> None:
@@ -109,52 +109,74 @@ def test_budget_compliance_rejects_over_budget_prediction() -> None:
     assert budget_compliance(record)["score"] == pytest.approx(0.0)
 
 
-def test_experiment_plan_expands_coupled_stages_and_reuses_shared_baseline() -> None:
-    plan = load_plan(ROOT / "experiments" / "plan.yaml")
+def test_experiment_plan_uses_standard_evalkit_plan_spec() -> None:
+    plan = load_plan(ROOT / "configs" / "plan.yaml")
+    validate_plan_references(plan)
 
-    assert plan["scope"]["evidence_status"] == "development_reuse"
-    assert plan["scope"]["confirmatory_claim_allowed"] is False
+    assert plan.schema_version == "1.0.0"
+    assert plan.plan_id == "pace-rag-experiment-program-v1"
+    assert plan.project == "../evalkit.yaml"
+    assert plan.strict_lock is True
     assert SUPPORTED_ARMS == ("A00", "A10", "A01", "A11", "S_mmr")
 
-    specs, stage_experiments = expand_run_specs(plan)
-    assert len(specs) == 9
-    assert set(stage_experiments["S1_H1_factorial"]) == {"A00", "A10", "A01", "A11"}
-    assert set(stage_experiments["S2_budget_screen"]) == {
-        "A00_k8", "A11_k8", "A00_src1", "A11_src1",
+    active = {
+        stage_id: stage
+        for stage_id, stage in plan.stages.items()
+        if stage.status == "active"
     }
-    assert stage_experiments["S3_mmr_comparison"]["A11"] == (
-        stage_experiments["S1_H1_factorial"]["A11"]
-    )
-    exploratory = next(stage for stage in plan["stages"] if stage["id"] == "S2_budget_screen")
-    assert exploratory["kind"] == "exploratory"
-    assert exploratory["exploratory_slices"]["contrasts"] == [
-        "A11_vs_A00_at_k8", "A11_vs_A00_at_src1",
-    ]
+    assert set(active) == {
+        "S1_H1_factorial",
+        "S2_budget_screen",
+        "S3_mmr_comparison",
+    }
+    for stage in active.values():
+        assert stage.claim_scope == "development_reuse"
+        assert stage.resolved_confirmatory_allowed() is False
+
+    expanded = expand_plan_experiments(plan)
+    assert len(expanded) == 9
+    by_stage: dict[str, set[str]] = {}
+    for item in expanded:
+        by_stage.setdefault(item.stage_id, set()).add(item.experiment_id)
+    assert by_stage["S1_H1_factorial"] == {
+        "S1_A00",
+        "S1_A10",
+        "S1_A01",
+        "S1_A11",
+    }
+    assert by_stage["S2_budget_screen"] == {
+        "S2_A00_k8",
+        "S2_A11_k8",
+        "S2_A00_src1",
+        "S2_A11_src1",
+    }
+    assert by_stage["S3_mmr_comparison"] == {"S3_S_mmr"}
+
+    arms = {
+        item.experiment_id: item.spec.target_config["arm"]
+        for item in expanded
+    }
+    assert set(arms.values()) == set(SUPPORTED_ARMS)
+    assert plan.contrasts["S3_S_mmr_vs_A11"].baseline == "S1_A11"
+
+    blocked = plan.stages["M1_confirmatory_H2"]
+    assert blocked.status == "blocked"
+    assert blocked.claim_scope == "confirmatory"
+    assert blocked.resolved_confirmatory_allowed() is False
+    assert {
+        plan.stages[stage_id].status
+        for stage_id in (
+            "X1_external_E1_E2_E3",
+            "X2_controlled_E4_E5",
+            "X3_reliability_E6_E7",
+        )
+    } == {"external"}
 
 
 def test_plan_guard_rejects_confirmatory_claim_on_development_data() -> None:
-    plan = load_plan(ROOT / "experiments" / "plan.yaml")
-    plan["scope"]["confirmatory_claim_allowed"] = True
+    plan = load_plan(ROOT / "configs" / "plan.yaml")
+    payload = plan.model_dump(mode="python")
+    payload["stages"]["S1_H1_factorial"]["confirmatory_allowed"] = True
 
     with pytest.raises(ValueError, match="confirmatory"):
-        validate_plan(plan)
-
-
-def test_paired_contrast_uses_common_paired_samples() -> None:
-    per_experiment = {
-        "A00": {"q1": 0.2, "q2": 0.4},
-        "A11": {"q1": 0.6, "q2": 0.4},
-    }
-
-    stats = paired_contrast_stats(
-        per_experiment,
-        {"A11": 1.0, "A00": -1.0},
-        n_boot=200,
-        seed=42,
-    )
-
-    assert stats["n"] == 2
-    assert stats["mean_diff"] == pytest.approx(0.2)
-    assert stats["improved"] == 1
-    assert stats["ties"] == 1
-    assert stats["ci95"][0] <= stats["mean_diff"] <= stats["ci95"][1]
+        PlanSpec.model_validate(payload)

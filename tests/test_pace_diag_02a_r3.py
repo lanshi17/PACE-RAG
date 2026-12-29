@@ -23,7 +23,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[1]
 RUNNER = "benchmark.pace_research.diag02a_r3_synthetic"
 R2_DELIVERY = (
-    REPO / "eval/benchmark/results/pace_research/diagnostics/pace-diag02ar2-20261031-v1"
+    REPO / "eval/src/benchmark/results/pace_research/diagnostics/pace-diag02ar2-20261031-v1"
 )
 TIKTOKEN_NAME = "fb374d419588a4632f3f557e76b4b70aebbca790"
 CANDIDATE_ID = "sdk-candidate-only"
@@ -36,7 +36,7 @@ def _sha(path: Path) -> str:
 def _tiktoken_cache() -> Path:
     candidates = [
         R2_DELIVERY / "runtime/tiktoken-cache",
-        REPO / "eval/benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1"
+        REPO / "eval/src/benchmark/results/pace_research/diagnostics/pace-diag02ar3-20261031-v1"
         "/runtime/tiktoken-cache",
     ]
     for candidate in candidates:

@@ -30,7 +30,7 @@ def test_default_manifest_verifies_all_registered_datasets() -> None:
 
 def test_dataset_path_and_records_resolve_by_id() -> None:
     path = dataset_path("prenatal-qa-unified62-seed42", root=ROOT)
-    assert path == ROOT / "eval/benchmark/qa/dataset/unified_62_seed42.json"
+    assert path == ROOT / "eval/src/benchmark/qa/dataset/unified_62_seed42.json"
     loaded = load_dataset("prenatal-qa-unified62-seed42", root=ROOT)
     assert loaded.spec.question_count == 62
     assert len(loaded.records) == 62
@@ -44,11 +44,11 @@ def test_unknown_dataset_id_fails_closed() -> None:
 
 
 def test_manifest_tampering_and_byte_drift_are_rejected(tmp_path: Path) -> None:
-    source = ROOT / "eval/benchmark/qa/dataset/manifest.json"
+    source = ROOT / "eval/src/benchmark/qa/dataset/manifest.json"
     manifest = json.loads(source.read_text(encoding="utf-8"))
     assert manifest["schema_version"] == SCHEMA_VERSION
 
-    dataset_dir = tmp_path / "eval/benchmark/qa/dataset"
+    dataset_dir = tmp_path / "eval/src/benchmark/qa/dataset"
     dataset_dir.mkdir(parents=True)
     dataset_file = dataset_dir / "tiny.json"
     dataset_file.write_text(
@@ -64,7 +64,7 @@ def test_manifest_tampering_and_byte_drift_are_rejected(tmp_path: Path) -> None:
 
     entry = build_manifest_entry(
         "tiny",
-        path="eval/benchmark/qa/dataset/tiny.json",
+        path="eval/src/benchmark/qa/dataset/tiny.json",
         version="v1",
         split="development",
         holdout_status="development_reuse",
@@ -87,12 +87,12 @@ def test_manifest_tampering_and_byte_drift_are_rejected(tmp_path: Path) -> None:
 
 
 def test_manifest_rejects_duplicate_ids_and_path_traversal(tmp_path: Path) -> None:
-    manifest_dir = tmp_path / "eval/benchmark/qa/dataset"
+    manifest_dir = tmp_path / "eval/src/benchmark/qa/dataset"
     manifest_dir.mkdir(parents=True)
     base_entry = {
         "dataset_id": "dup",
         "version": "v1",
-        "path": "eval/benchmark/qa/dataset/x.json",
+        "path": "eval/src/benchmark/qa/dataset/x.json",
         "sha256": "0" * 64,
         "question_count": 1,
         "question_ids_sha256": "0" * 64,

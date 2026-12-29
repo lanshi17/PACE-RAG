@@ -25,8 +25,8 @@ ENV_KEYS = (
 
 @pytest.fixture()
 def clean_judge_env(monkeypatch: pytest.MonkeyPatch):
-    """隔离真实 eval/benchmark/.env 与进程环境中的 Judge 相关变量。"""
-    # 阻止 judge 模块加载开发机上的真实 eval/benchmark/.env。
+    """隔离真实 eval/src/benchmark/.env 与进程环境中的 Judge 相关变量。"""
+    # 阻止 judge 模块加载开发机上的真实 eval/src/benchmark/.env。
     monkeypatch.setattr(
         "benchmark.qa.judge.load_environment", lambda: None, raising=True
     )

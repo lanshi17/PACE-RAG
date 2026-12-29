@@ -1,7 +1,9 @@
 # Scripts
 
-Evaluation execution and scoring live in `../src/pace_rag_eval/prenatal_eval.py`
-and the EvalKit CLI. The v7 development-pilot gate lives in
+Evaluation execution, scoring, and the standard experiment plan run through the
+EvalKit CLI (`evalkit run --project evalkit.yaml` and
+`evalkit plan configs/plan.yaml`). Component adapters live in
+`../src/pace_rag_eval/prenatal_eval.py`. The v7 development-pilot gate lives in
 `../src/pace_rag_eval/development_pilot.py`:
 
 ```bash
@@ -23,8 +25,8 @@ Validate signed gold/sign-off artifacts before rebuilding the plan:
 ```
 
 Project-side experiment entry points remain in the repository's
-`eval/benchmark/pace_research/` directory, for example:
+`eval/src/benchmark/pace_research/` directory, for example:
 
 ```bash
-python -m benchmark.pace_research.run_offline_compare
+PYTHONPATH=src ../.venv/bin/python -m benchmark.pace_research.run_offline_compare
 ```

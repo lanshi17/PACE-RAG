@@ -17,7 +17,7 @@
       "variants": 0
     }
   ],
-  "blocked_reason": "no approved gold rubric and no clinical signoff for the 7 remaining eligible development families; GA-01 and CE-02 are excluded as confirmed reuse",
+  "blocked_reason": "none",
   "counts": {
     "answer_arbitrations_max": 126,
     "answer_initial_reviews_max": 252,
@@ -162,19 +162,19 @@
       "variants": 3
     }
   ],
-  "executable": false,
+  "executable": true,
   "execution_gate": {
     "gates": {
-      "approved_gold_complete": false,
-      "approved_gold_questions": 0,
+      "approved_gold_complete": true,
+      "approved_gold_questions": 21,
       "approved_gold_questions_required": 21,
-      "clinical_signoff": false,
+      "clinical_signoff": true,
       "confirmatory_hidden_execution_allowed": false,
       "precheck_pilot_execution_ready": false,
-      "ready_for_execution": false,
-      "signoff_gate_ready": false
+      "ready_for_execution": true,
+      "signoff_gate_ready": true
     },
-    "ready": false,
+    "ready": true,
     "required_before_any_call": [
       "clinical lead signs all eligible family rubrics and gold",
       "approved_gold_questions equals eligible questions",
@@ -2356,23 +2356,20 @@
   "scope": "v7_development_pilot_plan_only_no_model_or_network_calls",
   "selection": "all_eligible_development_families_no_outcome_selection",
   "signoff_gate": {
-    "approved_gold_questions": 0,
+    "approved_gold_questions": 21,
     "approved_gold_questions_required": 21,
     "bound_question_set_sha256": "983a93f01e3fd5c2fd9ca60673e1590b3f89ec01614a882de824e5918523c33a",
-    "clinical_signoff": false,
-    "errors": [
-      "gold file missing: /data/yangzs/Projects/01_Platform/06_PACE_RAG/eval/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_gold_v1.json",
-      "sign-off file missing: /data/yangzs/Projects/01_Platform/06_PACE_RAG/eval/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_signoff_v1.json"
-    ],
-    "gold_file_sha256": null,
-    "gold_path": "eval/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_gold_v1.json",
-    "gold_present": false,
-    "present": false,
-    "ready": false,
+    "clinical_signoff": true,
+    "errors": [],
+    "gold_file_sha256": "c046ab1f9a81f5645814ac578e800c5865b3cfa34e8b06c79f931a30ac8daaf8",
+    "gold_path": "eval/src/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_gold_v2.json",
+    "gold_present": true,
+    "present": true,
+    "ready": true,
     "schema_version": "pace-dev-pilot-signoff-gate-v1",
-    "signoff_file_sha256": null,
-    "signoff_path": "eval/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_signoff_v1.json",
-    "signoff_present": false
+    "signoff_file_sha256": "5f465f4a6a90eb466496806faab6abc88a098c77bac4ef50f7281614b8b2ce9d",
+    "signoff_path": "eval/src/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_signoff_v2.json",
+    "signoff_present": true
   },
   "source_component_families": [
     [
@@ -2395,7 +2392,7 @@
       "R2-DEV-UN-02"
     ]
   ],
-  "status": "blocked_missing_gates",
+  "status": "planned_ready_for_execution",
   "variants": [
     "base",
     "condition_change",

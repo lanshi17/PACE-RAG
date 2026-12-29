@@ -29,7 +29,7 @@ def _module_matches(module: str, prefixes: tuple[str, ...]) -> bool:
 
 
 def test_dataset_layer_has_no_eval_experiment_or_runtime_imports() -> None:
-    for path in (ROOT / "eval/benchmark/datasets").glob("*.py"):
+    for path in (ROOT / "eval/src/benchmark/datasets").glob("*.py"):
         bad = [
             module
             for module in _imports(path)
@@ -59,9 +59,9 @@ def test_evaluation_layer_has_no_dataset_experiment_or_runtime_imports() -> None
         "pace_runtime",
     )
     for name in modules:
-        path = ROOT / "eval/benchmark/evaluation" / name
+        path = ROOT / "eval/src/benchmark/evaluation" / name
         bad = [module for module in _imports(path) if _module_matches(module, forbidden)]
-        assert bad == [], f"eval/benchmark/evaluation/{name} imports outer layers: {bad}"
+        assert bad == [], f"eval/src/benchmark/evaluation/{name} imports outer layers: {bad}"
 
 
 def test_evaluation_engine_contains_no_dataset_paths_or_storage_calls() -> None:
@@ -72,7 +72,7 @@ def test_evaluation_engine_contains_no_dataset_paths_or_storage_calls() -> None:
         "condition_pairs.json",
     )
     for name in ("contracts.py", "config.py", "scoring.py", "engine.py", "text.py", "transport.py"):
-        text = (ROOT / "eval/benchmark/evaluation" / name).read_text(encoding="utf-8")
+        text = (ROOT / "eval/src/benchmark/evaluation" / name).read_text(encoding="utf-8")
         for needle in forbidden_text:
             assert needle not in text, f"{name} hardcodes dataset artifact {needle}"
 
@@ -85,9 +85,9 @@ def test_experiment_layer_has_no_evaluation_or_runtime_imports() -> None:
         "prenatal_rag",
         "pace_runtime",
     )
-    for path in (ROOT / "eval/benchmark/experiment").glob("*.py"):
+    for path in (ROOT / "eval/src/benchmark/experiment").glob("*.py"):
         bad = [module for module in _imports(path) if _module_matches(module, forbidden)]
-        assert bad == [], f"eval/benchmark/experiment/{path.name} imports outer layers: {bad}"
+        assert bad == [], f"eval/src/benchmark/experiment/{path.name} imports outer layers: {bad}"
 
 
 def test_experiment_policy_is_single_source_for_protocol_audit() -> None:
@@ -134,8 +134,8 @@ def test_evaluation_engine_accepts_dataset_neutral_case() -> None:
 def test_protocol_binds_registered_dataset_by_id_without_path(tmp_path) -> None:
     # Use the real registry but avoid binding the legacy result path check by
     # pointing the audit root at a temporary copy of the repo-relevant files.
-    dataset_rel = "eval/benchmark/qa/dataset/tiny.json"
-    dataset_dir = tmp_path / "eval/benchmark/qa/dataset"
+    dataset_rel = "eval/src/benchmark/qa/dataset/tiny.json"
+    dataset_dir = tmp_path / "eval/src/benchmark/qa/dataset"
     dataset_dir.mkdir(parents=True)
     dataset_file = tmp_path / dataset_rel
     dataset_file.write_text(
@@ -224,13 +224,13 @@ def test_protocol_binds_registered_dataset_by_id_without_path(tmp_path) -> None:
 def test_run_gate_resolves_dataset_material_by_registry_id() -> None:
     from benchmark.pace_research.run_gate import CODE_FILES, MATERIAL_FILES
 
-    assert MATERIAL_FILES["dataset"] == "eval/benchmark/qa/dataset/unified_62_seed42.json"
-    assert "eval/benchmark/datasets/registry.py" in CODE_FILES
-    assert "eval/benchmark/evaluation/engine.py" in CODE_FILES
+    assert MATERIAL_FILES["dataset"] == "eval/src/benchmark/qa/dataset/unified_62_seed42.json"
+    assert "eval/src/benchmark/datasets/registry.py" in CODE_FILES
+    assert "eval/src/benchmark/evaluation/engine.py" in CODE_FILES
 
 
 def test_judge_module_does_not_import_dataset_or_experiment_layers() -> None:
-    path = ROOT / "eval/benchmark/qa/judge.py"
+    path = ROOT / "eval/src/benchmark/qa/judge.py"
     bad = [
         module
         for module in _imports(path)

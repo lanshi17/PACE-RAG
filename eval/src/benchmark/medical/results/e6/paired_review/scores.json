@@ -1,0 +1,397 @@
+{
+  "eval": "e6_human_decisions",
+  "scope": "reviewed questions from the matched historical top-5 MIRAGE audit",
+  "resolved_answerability_items": 227,
+  "total_answerability_items": 259,
+  "resolved_citation_items": 33,
+  "total_cited_answer_items": 50,
+  "total_answer_items": 297,
+  "citation_policy": "uncited answered attempts score zero; abstentions excluded",
+  "partial_labels_policy": "a question is scored for a system only when all eligible repeats have a value",
+  "systems": {
+    "bgrag": {
+      "abstention_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 25,
+        "estimate": {
+          "mean": 0.4,
+          "lo": 0.2,
+          "hi": 0.6,
+          "n": 25
+        }
+      },
+      "semantic_citation_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 30,
+        "estimate": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 30
+        }
+      }
+    },
+    "bm25": {
+      "abstention_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 26,
+        "estimate": {
+          "mean": 0.3076923076923077,
+          "lo": 0.11538461538461539,
+          "hi": 0.5,
+          "n": 26
+        }
+      },
+      "semantic_citation_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 30,
+        "estimate": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 30
+        }
+      }
+    },
+    "dense": {
+      "abstention_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 27,
+        "estimate": {
+          "mean": 0.4074074074074074,
+          "lo": 0.2222222222222222,
+          "hi": 0.5925925925925926,
+          "n": 27
+        }
+      },
+      "semantic_citation_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 30,
+        "estimate": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 30
+        }
+      }
+    },
+    "hipporag2": {
+      "abstention_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 28,
+        "estimate": {
+          "mean": 0.32142857142857145,
+          "lo": 0.14285714285714285,
+          "hi": 0.5,
+          "n": 28
+        }
+      },
+      "semantic_citation_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 30,
+        "estimate": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 30
+        }
+      }
+    },
+    "hybrid": {
+      "abstention_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 26,
+        "estimate": {
+          "mean": 0.5,
+          "lo": 0.3076923076923077,
+          "hi": 0.6923076923076923,
+          "n": 26
+        }
+      },
+      "semantic_citation_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 30,
+        "estimate": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 30
+        }
+      }
+    },
+    "imedrag": {
+      "abstention_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 24,
+        "estimate": {
+          "mean": 0.38888888888888884,
+          "lo": 0.20833333333333334,
+          "hi": 0.5833333333333334,
+          "n": 24
+        }
+      },
+      "semantic_citation_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 30,
+        "estimate": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 30
+        }
+      }
+    },
+    "lightrag": {
+      "abstention_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 26,
+        "estimate": {
+          "mean": 0.38461538461538464,
+          "lo": 0.19230769230769232,
+          "hi": 0.5769230769230769,
+          "n": 26
+        }
+      },
+      "semantic_citation_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 30,
+        "estimate": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 30
+        }
+      }
+    },
+    "medcpt": {
+      "abstention_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 27,
+        "estimate": {
+          "mean": 0.4074074074074074,
+          "lo": 0.2222222222222222,
+          "hi": 0.5925925925925926,
+          "n": 27
+        }
+      },
+      "semantic_citation_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 30,
+        "estimate": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 30
+        }
+      }
+    },
+    "medrag": {
+      "abstention_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 26,
+        "estimate": {
+          "mean": 0.5,
+          "lo": 0.3076923076923077,
+          "hi": 0.6923076923076923,
+          "n": 26
+        }
+      },
+      "semantic_citation_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 30,
+        "estimate": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 30
+        }
+      }
+    },
+    "ours": {
+      "abstention_accuracy": {
+        "n_eligible_questions": 30,
+        "n_reviewed_questions": 25,
+        "estimate": {
+          "mean": 0.9333333333333332,
+          "lo": 0.84,
+          "hi": 1.0,
+          "n": 25
+        }
+      },
+      "semantic_citation_accuracy": {
+        "n_eligible_questions": 18,
+        "n_reviewed_questions": 10,
+        "estimate": {
+          "mean": 0.9833333333333334,
+          "lo": 0.95,
+          "hi": 1.0,
+          "n": 10
+        }
+      }
+    }
+  },
+  "paired_ours_minus_baseline": {
+    "bgrag": {
+      "abstention_accuracy": {
+        "mean_diff": 0.49275362318840576,
+        "ci_lo": 0.28985507246376807,
+        "ci_hi": 0.6956521739130435,
+        "p_value": 9.999000099990002e-05,
+        "n": 23,
+        "significant": true
+      },
+      "semantic_citation_accuracy": {
+        "mean_diff": 0.9833333333333334,
+        "ci_lo": 0.95,
+        "ci_hi": 1.0,
+        "p_value": 9.999000099990002e-05,
+        "n": 10,
+        "significant": true
+      }
+    },
+    "bm25": {
+      "abstention_accuracy": {
+        "mean_diff": 0.6133333333333333,
+        "ci_lo": 0.4133333333333333,
+        "ci_hi": 0.8,
+        "p_value": 9.999000099990002e-05,
+        "n": 25,
+        "significant": true
+      },
+      "semantic_citation_accuracy": {
+        "mean_diff": 0.9833333333333334,
+        "ci_lo": 0.95,
+        "ci_hi": 1.0,
+        "p_value": 9.999000099990002e-05,
+        "n": 10,
+        "significant": true
+      }
+    },
+    "dense": {
+      "abstention_accuracy": {
+        "mean_diff": 0.5138888888888888,
+        "ci_lo": 0.3055555555555555,
+        "ci_hi": 0.7083333333333334,
+        "p_value": 9.999000099990002e-05,
+        "n": 24,
+        "significant": true
+      },
+      "semantic_citation_accuracy": {
+        "mean_diff": 0.9833333333333334,
+        "ci_lo": 0.95,
+        "ci_hi": 1.0,
+        "p_value": 9.999000099990002e-05,
+        "n": 10,
+        "significant": true
+      }
+    },
+    "hipporag2": {
+      "abstention_accuracy": {
+        "mean_diff": 0.5733333333333333,
+        "ci_lo": 0.3733333333333333,
+        "ci_hi": 0.76,
+        "p_value": 9.999000099990002e-05,
+        "n": 25,
+        "significant": true
+      },
+      "semantic_citation_accuracy": {
+        "mean_diff": 0.9833333333333334,
+        "ci_lo": 0.95,
+        "ci_hi": 1.0,
+        "p_value": 9.999000099990002e-05,
+        "n": 10,
+        "significant": true
+      }
+    },
+    "hybrid": {
+      "abstention_accuracy": {
+        "mean_diff": 0.4533333333333333,
+        "ci_lo": 0.2533333333333333,
+        "ci_hi": 0.6533333333333333,
+        "p_value": 9.999000099990002e-05,
+        "n": 25,
+        "significant": true
+      },
+      "semantic_citation_accuracy": {
+        "mean_diff": 0.9833333333333334,
+        "ci_lo": 0.95,
+        "ci_hi": 1.0,
+        "p_value": 9.999000099990002e-05,
+        "n": 10,
+        "significant": true
+      }
+    },
+    "imedrag": {
+      "abstention_accuracy": {
+        "mean_diff": 0.5652173913043478,
+        "ci_lo": 0.3623188405797101,
+        "ci_hi": 0.7536231884057972,
+        "p_value": 9.999000099990002e-05,
+        "n": 23,
+        "significant": true
+      },
+      "semantic_citation_accuracy": {
+        "mean_diff": 0.9833333333333334,
+        "ci_lo": 0.95,
+        "ci_hi": 1.0,
+        "p_value": 9.999000099990002e-05,
+        "n": 10,
+        "significant": true
+      }
+    },
+    "lightrag": {
+      "abstention_accuracy": {
+        "mean_diff": 0.5138888888888888,
+        "ci_lo": 0.3055555555555555,
+        "ci_hi": 0.7083333333333334,
+        "p_value": 9.999000099990002e-05,
+        "n": 24,
+        "significant": true
+      },
+      "semantic_citation_accuracy": {
+        "mean_diff": 0.9833333333333334,
+        "ci_lo": 0.95,
+        "ci_hi": 1.0,
+        "p_value": 9.999000099990002e-05,
+        "n": 10,
+        "significant": true
+      }
+    },
+    "medcpt": {
+      "abstention_accuracy": {
+        "mean_diff": 0.5138888888888888,
+        "ci_lo": 0.3055555555555555,
+        "ci_hi": 0.7083333333333334,
+        "p_value": 9.999000099990002e-05,
+        "n": 24,
+        "significant": true
+      },
+      "semantic_citation_accuracy": {
+        "mean_diff": 0.9833333333333334,
+        "ci_lo": 0.95,
+        "ci_hi": 1.0,
+        "p_value": 9.999000099990002e-05,
+        "n": 10,
+        "significant": true
+      }
+    },
+    "medrag": {
+      "abstention_accuracy": {
+        "mean_diff": 0.4533333333333333,
+        "ci_lo": 0.2533333333333333,
+        "ci_hi": 0.6533333333333333,
+        "p_value": 9.999000099990002e-05,
+        "n": 25,
+        "significant": true
+      },
+      "semantic_citation_accuracy": {
+        "mean_diff": 0.9833333333333334,
+        "ci_lo": 0.95,
+        "ci_hi": 1.0,
+        "p_value": 9.999000099990002e-05,
+        "n": 10,
+        "significant": true
+      }
+    }
+  }
+}

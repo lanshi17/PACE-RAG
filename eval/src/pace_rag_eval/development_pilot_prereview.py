@@ -320,8 +320,8 @@ def render_readme(expected: dict[str, Any], inputs: dict[str, str]) -> str:
             "`clinical_signoff=true`、`signed_at`、`clinical_lead_role`、`rubric_version` 与全部 21 个 "
             "`approved_question_ids`，并将 gold 的 `status` 设为 `approved`、"
             "`gold_frozen` 设为 `true`，保存为固定路径：",
-            "   - `eval/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_gold_v1.json`",
-            "   - `eval/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_signoff_v1.json`",
+            "   - `eval/src/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_gold_v1.json`",
+            "   - `eval/src/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_signoff_v1.json`",
             "7. 只有官方签核 gate 校验通过后 `execution_gate.ready` 才会变为 `true`；"
             "本包不预填签核、不授权执行。",
             "",

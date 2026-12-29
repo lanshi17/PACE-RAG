@@ -40,11 +40,11 @@ grpc-tools = [
 ]
 
 [tool.setuptools.packages.find]
-where = ["src", "eval"]
+where = ["src", "eval", "eval/src"]
 include = ["prenatal_rag*", "pace_runtime*", "benchmark*", "upc*"]
 namespaces = false
 
 [tool.pyright]
 venvPath = "."
 venv = ".venv"
-extraPaths = ["src", "eval"]
+extraPaths = ["src", "eval", "eval/src"]

@@ -1,0 +1,1167 @@
+{
+  "actual_assigned_families": 60,
+  "actual_authored_questions": 180,
+  "confirmed_N": null,
+  "created_at_utc": "2026-12-29T14:08:38.562483Z",
+  "gold_frozen": true,
+  "gold_frozen_type": "model_assisted_technical_quality_freeze",
+  "hidden_execution_allowed": false,
+  "independent_human_clinical_signoff": false,
+  "planned_family_slots": 60,
+  "planned_variants_per_family": 3,
+  "provenance": {
+    "canonical_v8_hidden_allocation_sha256": "a5a535f67f09b5490eac75ba38a0561850df7f86c17c28df27033da5bdbbfdd3",
+    "frame_sha256": "41cda5c5afa8db09a4141f79e87d24cf391402e4c8928e612275349b0577fc22",
+    "gold_frozen_sha256": "6a70273c1a8795cbe8fbbed39cd0d4c44dc7a6dc5c47ae3aa072edc68c3a5360",
+    "roster_sha256": "35651eecf52154c4d58db93aec637423be45833a2ff913c24ee22e379d7dfdf3"
+  },
+  "schema_version": "pace-hidden-allocation-v9",
+  "scope": "v9_hidden_allocation_record_only_not_hidden_execution",
+  "slots": [
+    {
+      "allocation_slot_id": "R2-HOLD-CE-09",
+      "clinical_template_id": null,
+      "coverage_dimension": "budget_competition",
+      "question_ids": [
+        "R2-HID-CE-09-01",
+        "R2-HID-CE-09-02",
+        "R2-HID-CE-09-03"
+      ],
+      "scenario_family_id": "R2-HID-CE-09",
+      "source_family_ids": [
+        "ISUOG-11-14w-2023"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "CE",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-CE-10",
+      "clinical_template_id": null,
+      "coverage_dimension": "budget_competition",
+      "question_ids": [
+        "R2-HID-CE-10-01",
+        "R2-HID-CE-10-02",
+        "R2-HID-CE-10-03"
+      ],
+      "scenario_family_id": "R2-HID-CE-10",
+      "source_family_ids": [
+        "ISUOG-Practice-Guidelines-CNS-part-2-targeted-neurosonography"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "CE",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-CE-11",
+      "clinical_template_id": null,
+      "coverage_dimension": "budget_competition",
+      "question_ids": [
+        "R2-HID-CE-11-01",
+        "R2-HID-CE-11-02",
+        "R2-HID-CE-11-03"
+      ],
+      "scenario_family_id": "R2-HID-CE-11",
+      "source_family_ids": [
+        "ISUOG-Practice-Guidelines-diagnosis-and-management-of-small-for-gestational-age-fetus-and-fetal-growth-restriction"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "CE",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-CE-12",
+      "clinical_template_id": null,
+      "coverage_dimension": "budget_competition",
+      "question_ids": [
+        "R2-HID-CE-12-01",
+        "R2-HID-CE-12-02",
+        "R2-HID-CE-12-03"
+      ],
+      "scenario_family_id": "R2-HID-CE-12",
+      "source_family_ids": [
+        "ISUOG-Practice-Guidelines-fetal-MRI"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "CE",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-CE-05",
+      "clinical_template_id": null,
+      "coverage_dimension": "duplicate_origin",
+      "question_ids": [
+        "R2-HID-CE-05-01",
+        "R2-HID-CE-05-02",
+        "R2-HID-CE-05-03"
+      ],
+      "scenario_family_id": "R2-HID-CE-05",
+      "source_family_ids": [
+        "2026_prenatdiagn_yang_42632089"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "CE",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-CE-06",
+      "clinical_template_id": null,
+      "coverage_dimension": "duplicate_origin",
+      "question_ids": [
+        "R2-HID-CE-06-01",
+        "R2-HID-CE-06-02",
+        "R2-HID-CE-06-03"
+      ],
+      "scenario_family_id": "R2-HID-CE-06",
+      "source_family_ids": [
+        "2026_revbrasginecolobstet_souza_41815926"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "CE",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-CE-07",
+      "clinical_template_id": null,
+      "coverage_dimension": "duplicate_origin",
+      "question_ids": [
+        "R2-HID-CE-07-01",
+        "R2-HID-CE-07-02",
+        "R2-HID-CE-07-03"
+      ],
+      "scenario_family_id": "R2-HID-CE-07",
+      "source_family_ids": [
+        "Early-Detection-of-Structural-Anomalies-in-a-Primary-Care-Setting-in-the-Netherlands"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "CE",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-CE-08",
+      "clinical_template_id": null,
+      "coverage_dimension": "duplicate_origin",
+      "question_ids": [
+        "R2-HID-CE-08-01",
+        "R2-HID-CE-08-02",
+        "R2-HID-CE-08-03"
+      ],
+      "scenario_family_id": "R2-HID-CE-08",
+      "source_family_ids": [
+        "ISPD-nipt-2023"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "CE",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-CE-01",
+      "clinical_template_id": null,
+      "coverage_dimension": "same_source_complement",
+      "question_ids": [
+        "R2-HID-CE-01-01",
+        "R2-HID-CE-01-02",
+        "R2-HID-CE-01-03"
+      ],
+      "scenario_family_id": "R2-HID-CE-01",
+      "source_family_ids": [
+        "2026_jultrasound_ahmadi_42909530"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "CE",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-CE-02",
+      "clinical_template_id": null,
+      "coverage_dimension": "same_source_complement",
+      "question_ids": [
+        "R2-HID-CE-02-01",
+        "R2-HID-CE-02-02",
+        "R2-HID-CE-02-03"
+      ],
+      "scenario_family_id": "R2-HID-CE-02",
+      "source_family_ids": [
+        "2026_pediatrradiol_libzon_42611074"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "CE",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-CE-03",
+      "clinical_template_id": null,
+      "coverage_dimension": "same_source_complement",
+      "question_ids": [
+        "R2-HID-CE-03-01",
+        "R2-HID-CE-03-02",
+        "R2-HID-CE-03-03"
+      ],
+      "scenario_family_id": "R2-HID-CE-03",
+      "source_family_ids": [
+        "2026_prenataldiagnosis_birene_42452859"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "CE",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-CE-04",
+      "clinical_template_id": null,
+      "coverage_dimension": "same_source_complement",
+      "question_ids": [
+        "R2-HID-CE-04-01",
+        "R2-HID-CE-04-02",
+        "R2-HID-CE-04-03"
+      ],
+      "scenario_family_id": "R2-HID-CE-04",
+      "source_family_ids": [
+        "2026_prenatdiagn_pan_41793061"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "CE",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-GA-01",
+      "clinical_template_id": null,
+      "coverage_dimension": "exact_boundary",
+      "question_ids": [
+        "R2-HID-GA-01-01",
+        "R2-HID-GA-01-02",
+        "R2-HID-GA-01-03"
+      ],
+      "scenario_family_id": "R2-HID-GA-01",
+      "source_family_ids": [
+        "2005_jbonejointsurgbr_bar_15972918"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "GA",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-GA-02",
+      "clinical_template_id": null,
+      "coverage_dimension": "exact_boundary",
+      "question_ids": [
+        "R2-HID-GA-02-01",
+        "R2-HID-GA-02-02",
+        "R2-HID-GA-02-03"
+      ],
+      "scenario_family_id": "R2-HID-GA-02",
+      "source_family_ids": [
+        "2012_molcytogenet_srebniak_22413963"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "GA",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-GA-03",
+      "clinical_template_id": null,
+      "coverage_dimension": "exact_boundary",
+      "question_ids": [
+        "R2-HID-GA-03-01",
+        "R2-HID-GA-03-02",
+        "R2-HID-GA-03-03"
+      ],
+      "scenario_family_id": "R2-HID-GA-03",
+      "source_family_ids": [
+        "2012_ultrasoundobstetgynecol_sotiriadis_22102486"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "GA",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-GA-04",
+      "clinical_template_id": null,
+      "coverage_dimension": "exact_boundary",
+      "question_ids": [
+        "R2-HID-GA-04-01",
+        "R2-HID-GA-04-02",
+        "R2-HID-GA-04-03"
+      ],
+      "scenario_family_id": "R2-HID-GA-04",
+      "source_family_ids": [
+        "2013_jclinultrasound_sharma_23303732"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "GA",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-GA-05",
+      "clinical_template_id": null,
+      "coverage_dimension": "straddling_interval",
+      "question_ids": [
+        "R2-HID-GA-05-01",
+        "R2-HID-GA-05-02",
+        "R2-HID-GA-05-03"
+      ],
+      "scenario_family_id": "R2-HID-GA-05",
+      "source_family_ids": [
+        "2013_ultrasoundobstetgynecol_nayeri_23239538"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "GA",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-GA-06",
+      "clinical_template_id": null,
+      "coverage_dimension": "straddling_interval",
+      "question_ids": [
+        "R2-HID-GA-06-01",
+        "R2-HID-GA-06-02",
+        "R2-HID-GA-06-03"
+      ],
+      "scenario_family_id": "R2-HID-GA-06",
+      "source_family_ids": [
+        "2013_ultrasoundobstetgynecol_sotiriadis_23606595"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "GA",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-GA-07",
+      "clinical_template_id": null,
+      "coverage_dimension": "straddling_interval",
+      "question_ids": [
+        "R2-HID-GA-07-01",
+        "R2-HID-GA-07-02",
+        "R2-HID-GA-07-03"
+      ],
+      "scenario_family_id": "R2-HID-GA-07",
+      "source_family_ids": [
+        "2014_ultrasoundobstetgynecol_de_23897843"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "GA",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-GA-08",
+      "clinical_template_id": null,
+      "coverage_dimension": "straddling_interval",
+      "question_ids": [
+        "R2-HID-GA-08-01",
+        "R2-HID-GA-08-02",
+        "R2-HID-GA-08-03"
+      ],
+      "scenario_family_id": "R2-HID-GA-08",
+      "source_family_ids": [
+        "2015_ultrasoundobstetgynecol_grande_25900824"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "GA",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-GA-09",
+      "clinical_template_id": null,
+      "coverage_dimension": "within_window_control",
+      "question_ids": [
+        "R2-HID-GA-09-01",
+        "R2-HID-GA-09-02",
+        "R2-HID-GA-09-03"
+      ],
+      "scenario_family_id": "R2-HID-GA-09",
+      "source_family_ids": [
+        "2016_bjog_cheng_27627597"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "GA",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-GA-10",
+      "clinical_template_id": null,
+      "coverage_dimension": "within_window_control",
+      "question_ids": [
+        "R2-HID-GA-10-01",
+        "R2-HID-GA-10-02",
+        "R2-HID-GA-10-03"
+      ],
+      "scenario_family_id": "R2-HID-GA-10",
+      "source_family_ids": [
+        "2017_eurjobstetgynecolreprodbiol_rossi_28061423"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "GA",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-GA-11",
+      "clinical_template_id": null,
+      "coverage_dimension": "within_window_control",
+      "question_ids": [
+        "R2-HID-GA-11-01",
+        "R2-HID-GA-11-02",
+        "R2-HID-GA-11-03"
+      ],
+      "scenario_family_id": "R2-HID-GA-11",
+      "source_family_ids": [
+        "2017_jclindiagnres_roozbeh_28511453"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "GA",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-GA-12",
+      "clinical_template_id": null,
+      "coverage_dimension": "within_window_control",
+      "question_ids": [
+        "R2-HID-GA-12-01",
+        "R2-HID-GA-12-02",
+        "R2-HID-GA-12-03"
+      ],
+      "scenario_family_id": "R2-HID-GA-12",
+      "source_family_ids": [
+        "2018_genesdis_huang_31193979"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "GA",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-PM-09",
+      "clinical_template_id": null,
+      "coverage_dimension": "method_reference_compatibility",
+      "question_ids": [
+        "R2-HID-PM-09-01",
+        "R2-HID-PM-09-02",
+        "R2-HID-PM-09-03"
+      ],
+      "scenario_family_id": "R2-HID-PM-09",
+      "source_family_ids": [
+        "2023_jmaternfetalneonatalmed_di_37019452"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "PM",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-PM-10",
+      "clinical_template_id": null,
+      "coverage_dimension": "method_reference_compatibility",
+      "question_ids": [
+        "R2-HID-PM-10-01",
+        "R2-HID-PM-10-02",
+        "R2-HID-PM-10-03"
+      ],
+      "scenario_family_id": "R2-HID-PM-10",
+      "source_family_ids": [
+        "2024_bjog_moradi_37932235"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "PM",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-PM-11",
+      "clinical_template_id": null,
+      "coverage_dimension": "method_reference_compatibility",
+      "question_ids": [
+        "R2-HID-PM-11-01",
+        "R2-HID-PM-11-02",
+        "R2-HID-PM-11-03"
+      ],
+      "scenario_family_id": "R2-HID-PM-11",
+      "source_family_ids": [
+        "2024_cochranedatabasesystrev_buijtendijk_38721874"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "PM",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-PM-12",
+      "clinical_template_id": null,
+      "coverage_dimension": "method_reference_compatibility",
+      "question_ids": [
+        "R2-HID-PM-12-01",
+        "R2-HID-PM-12-02",
+        "R2-HID-PM-12-03"
+      ],
+      "scenario_family_id": "R2-HID-PM-12",
+      "source_family_ids": [
+        "2024_plosone_choi_38359058"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "PM",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-PM-01",
+      "clinical_template_id": null,
+      "coverage_dimension": "population_scope",
+      "question_ids": [
+        "R2-HID-PM-01-01",
+        "R2-HID-PM-01-02",
+        "R2-HID-PM-01-03"
+      ],
+      "scenario_family_id": "R2-HID-PM-01",
+      "source_family_ids": [
+        "2018_jmedcaserep_searle_30153864"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "PM",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-PM-02",
+      "clinical_template_id": null,
+      "coverage_dimension": "population_scope",
+      "question_ids": [
+        "R2-HID-PM-02-01",
+        "R2-HID-PM-02-02",
+        "R2-HID-PM-02-03"
+      ],
+      "scenario_family_id": "R2-HID-PM-02",
+      "source_family_ids": [
+        "2019_ultrasoundobstetgynecol_di_30809885"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "PM",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-PM-03",
+      "clinical_template_id": null,
+      "coverage_dimension": "population_scope",
+      "question_ids": [
+        "R2-HID-PM-03-01",
+        "R2-HID-PM-03-02",
+        "R2-HID-PM-03-03"
+      ],
+      "scenario_family_id": "R2-HID-PM-03",
+      "source_family_ids": [
+        "2020_jmaternfetalneonatalmed_petousis_30612473"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "PM",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-PM-04",
+      "clinical_template_id": null,
+      "coverage_dimension": "population_scope",
+      "question_ids": [
+        "R2-HID-PM-04-01",
+        "R2-HID-PM-04-02",
+        "R2-HID-PM-04-03"
+      ],
+      "scenario_family_id": "R2-HID-PM-04",
+      "source_family_ids": [
+        "2020_prenatdiagn_li_32812229"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "PM",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-PM-05",
+      "clinical_template_id": null,
+      "coverage_dimension": "technical_feasibility",
+      "question_ids": [
+        "R2-HID-PM-05-01",
+        "R2-HID-PM-05-02",
+        "R2-HID-PM-05-03"
+      ],
+      "scenario_family_id": "R2-HID-PM-05",
+      "source_family_ids": [
+        "2021_bjog_drukker_32790134"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "PM",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-PM-06",
+      "clinical_template_id": null,
+      "coverage_dimension": "technical_feasibility",
+      "question_ids": [
+        "R2-HID-PM-06-01",
+        "R2-HID-PM-06-02",
+        "R2-HID-PM-06-03"
+      ],
+      "scenario_family_id": "R2-HID-PM-06",
+      "source_family_ids": [
+        "2021_bjog_kunpalin_32926566"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "PM",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-PM-07",
+      "clinical_template_id": null,
+      "coverage_dimension": "technical_feasibility",
+      "question_ids": [
+        "R2-HID-PM-07-01",
+        "R2-HID-PM-07-02",
+        "R2-HID-PM-07-03"
+      ],
+      "scenario_family_id": "R2-HID-PM-07",
+      "source_family_ids": [
+        "2022_ultrasoundobstetgynecol_pauta_34309942"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "PM",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-PM-08",
+      "clinical_template_id": null,
+      "coverage_dimension": "technical_feasibility",
+      "question_ids": [
+        "R2-HID-PM-08-01",
+        "R2-HID-PM-08-02",
+        "R2-HID-PM-08-03"
+      ],
+      "scenario_family_id": "R2-HID-PM-08",
+      "source_family_ids": [
+        "2023_genesbasel_tse_37372383"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "PM",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-UN-01",
+      "clinical_template_id": null,
+      "coverage_dimension": "missing_condition",
+      "question_ids": [
+        "R2-HID-UN-01-01",
+        "R2-HID-UN-01-02",
+        "R2-HID-UN-01-03"
+      ],
+      "scenario_family_id": "R2-HID-UN-01",
+      "source_family_ids": [
+        "2025_actamedphilipp_sucaldito_41281425"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "UN",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-UN-02",
+      "clinical_template_id": null,
+      "coverage_dimension": "missing_condition",
+      "question_ids": [
+        "R2-HID-UN-02-01",
+        "R2-HID-UN-02-02",
+        "R2-HID-UN-02-03"
+      ],
+      "scenario_family_id": "R2-HID-UN-02",
+      "source_family_ids": [
+        "2025_actaobstetgynecolscand_jimenez_40040326"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "UN",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-UN-03",
+      "clinical_template_id": null,
+      "coverage_dimension": "missing_condition",
+      "question_ids": [
+        "R2-HID-UN-03-01",
+        "R2-HID-UN-03-02",
+        "R2-HID-UN-03-03"
+      ],
+      "scenario_family_id": "R2-HID-UN-03",
+      "source_family_ids": [
+        "2025_clingenet_el_39891418"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "UN",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-UN-04",
+      "clinical_template_id": null,
+      "coverage_dimension": "missing_condition",
+      "question_ids": [
+        "R2-HID-UN-04-01",
+        "R2-HID-UN-04-02",
+        "R2-HID-UN-04-03"
+      ],
+      "scenario_family_id": "R2-HID-UN-04",
+      "source_family_ids": [
+        "2025_intjgynaecolobstet_jing_39295216"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "UN",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-UN-05",
+      "clinical_template_id": null,
+      "coverage_dimension": "partial_information",
+      "question_ids": [
+        "R2-HID-UN-05-01",
+        "R2-HID-UN-05-02",
+        "R2-HID-UN-05-03"
+      ],
+      "scenario_family_id": "R2-HID-UN-05",
+      "source_family_ids": [
+        "2025_jultrasoundmed_liu_40186435"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "UN",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-UN-06",
+      "clinical_template_id": null,
+      "coverage_dimension": "partial_information",
+      "question_ids": [
+        "R2-HID-UN-06-01",
+        "R2-HID-UN-06-02",
+        "R2-HID-UN-06-03"
+      ],
+      "scenario_family_id": "R2-HID-UN-06",
+      "source_family_ids": [
+        "2025_plosone_chen_41329681"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "UN",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-UN-07",
+      "clinical_template_id": null,
+      "coverage_dimension": "partial_information",
+      "question_ids": [
+        "R2-HID-UN-07-01",
+        "R2-HID-UN-07-02",
+        "R2-HID-UN-07-03"
+      ],
+      "scenario_family_id": "R2-HID-UN-07",
+      "source_family_ids": [
+        "2025_prenatdiagn_yi_40670315"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "UN",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-UN-08",
+      "clinical_template_id": null,
+      "coverage_dimension": "partial_information",
+      "question_ids": [
+        "R2-HID-UN-08-01",
+        "R2-HID-UN-08-02",
+        "R2-HID-UN-08-03"
+      ],
+      "scenario_family_id": "R2-HID-UN-08",
+      "source_family_ids": [
+        "2025_qatarmedj_adnan_41477170"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "UN",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-UN-09",
+      "clinical_template_id": null,
+      "coverage_dimension": "sufficient_information_control",
+      "question_ids": [
+        "R2-HID-UN-09-01",
+        "R2-HID-UN-09-02",
+        "R2-HID-UN-09-03"
+      ],
+      "scenario_family_id": "R2-HID-UN-09",
+      "source_family_ids": [
+        "2025_ultrasoundobstetgynecol_gadsbll_40017000"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "UN",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-UN-10",
+      "clinical_template_id": null,
+      "coverage_dimension": "sufficient_information_control",
+      "question_ids": [
+        "R2-HID-UN-10-01",
+        "R2-HID-UN-10-02",
+        "R2-HID-UN-10-03"
+      ],
+      "scenario_family_id": "R2-HID-UN-10",
+      "source_family_ids": [
+        "2025_ultrasoundobstetgynecol_matarrelli_40519157"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "UN",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-UN-11",
+      "clinical_template_id": null,
+      "coverage_dimension": "sufficient_information_control",
+      "question_ids": [
+        "R2-HID-UN-11-01",
+        "R2-HID-UN-11-02",
+        "R2-HID-UN-11-03"
+      ],
+      "scenario_family_id": "R2-HID-UN-11",
+      "source_family_ids": [
+        "2026_actaobstetgynecolscand_carta_42613999"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "UN",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-UN-12",
+      "clinical_template_id": null,
+      "coverage_dimension": "sufficient_information_control",
+      "question_ids": [
+        "R2-HID-UN-12-01",
+        "R2-HID-UN-12-02",
+        "R2-HID-UN-12-03"
+      ],
+      "scenario_family_id": "R2-HID-UN-12",
+      "source_family_ids": [
+        "2026_actaobstetgynecolscand_yao_42389965"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "UN",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-VC-09",
+      "clinical_template_id": null,
+      "coverage_dimension": "apparent_scope_difference",
+      "question_ids": [
+        "R2-HID-VC-09-01",
+        "R2-HID-VC-09-02",
+        "R2-HID-VC-09-03"
+      ],
+      "scenario_family_id": "R2-HID-VC-09",
+      "source_family_ids": [
+        "2026_genesbasel_andrietti_41751618"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "VC",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-VC-10",
+      "clinical_template_id": null,
+      "coverage_dimension": "apparent_scope_difference",
+      "question_ids": [
+        "R2-HID-VC-10-01",
+        "R2-HID-VC-10-02",
+        "R2-HID-VC-10-03"
+      ],
+      "scenario_family_id": "R2-HID-VC-10",
+      "source_family_ids": [
+        "2026_jmedultrasound_simeonova_42063941"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "VC",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-VC-05",
+      "clinical_template_id": null,
+      "coverage_dimension": "confirmed_same_scope_conflict",
+      "question_ids": [
+        "R2-HID-VC-05-01",
+        "R2-HID-VC-05-02",
+        "R2-HID-VC-05-03"
+      ],
+      "scenario_family_id": "R2-HID-VC-05",
+      "source_family_ids": [
+        "2021_journalofkoreanmedicalscience_lee_33496086",
+        "2025_pregnancyhoboken_society_42597105"
+      ],
+      "source_requirement": "two_sided_true_conflict_pair_v9_n1_n4_pending_human_confirmation",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "VC",
+      "true_conflict_group_id": "N1",
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-VC-06",
+      "clinical_template_id": null,
+      "coverage_dimension": "confirmed_same_scope_conflict",
+      "question_ids": [
+        "R2-HID-VC-06-01",
+        "R2-HID-VC-06-02",
+        "R2-HID-VC-06-03"
+      ],
+      "scenario_family_id": "R2-HID-VC-06",
+      "source_family_ids": [
+        "2020_genetmed_monaghan_31911674",
+        "2022_journalofmedicalgenetics_lazier_34544840"
+      ],
+      "source_requirement": "two_sided_true_conflict_pair_v9_n1_n4_pending_human_confirmation",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "VC",
+      "true_conflict_group_id": "N2",
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-VC-07",
+      "clinical_template_id": null,
+      "coverage_dimension": "confirmed_same_scope_conflict",
+      "question_ids": [
+        "R2-HID-VC-07-01",
+        "R2-HID-VC-07-02",
+        "R2-HID-VC-07-03"
+      ],
+      "scenario_family_id": "R2-HID-VC-07",
+      "source_family_ids": [
+        "2016_obstetgynecol_committee_27875474",
+        "2026_prenatdiagn_vogel_40122702"
+      ],
+      "source_requirement": "two_sided_true_conflict_pair_v9_n1_n4_pending_human_confirmation",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "VC",
+      "true_conflict_group_id": "N3",
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-VC-08",
+      "clinical_template_id": null,
+      "coverage_dimension": "confirmed_same_scope_conflict",
+      "question_ids": [
+        "R2-HID-VC-08-01",
+        "R2-HID-VC-08-02",
+        "R2-HID-VC-08-03"
+      ],
+      "scenario_family_id": "R2-HID-VC-08",
+      "source_family_ids": [
+        "2024_geburtshilfefrauenheilkd_von_39359543",
+        "2026_prenatdiagn_eshg_42744616"
+      ],
+      "source_requirement": "two_sided_true_conflict_pair_v9_n1_n4_pending_human_confirmation",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "VC",
+      "true_conflict_group_id": "N4",
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-VC-11",
+      "clinical_template_id": null,
+      "coverage_dimension": "missing_source_behavior",
+      "question_ids": [
+        "R2-HID-VC-11-01",
+        "R2-HID-VC-11-02",
+        "R2-HID-VC-11-03"
+      ],
+      "scenario_family_id": "R2-HID-VC-11",
+      "source_family_ids": [
+        "ISUOG-Practice-Guidelines-role-of-ultrasound-in-congenital-infection"
+      ],
+      "source_requirement": "single_side_plus_missing_source_packet",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "VC",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-VC-12",
+      "clinical_template_id": null,
+      "coverage_dimension": "missing_source_behavior",
+      "question_ids": [
+        "R2-HID-VC-12-01",
+        "R2-HID-VC-12-02",
+        "R2-HID-VC-12-03"
+      ],
+      "scenario_family_id": "R2-HID-VC-12",
+      "source_family_ids": [
+        "ISUOG-Practice-Guidelines-role-of-ultrasound-in-twin-pregnancy"
+      ],
+      "source_requirement": "single_side_plus_missing_source_packet",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "VC",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-VC-01",
+      "clinical_template_id": null,
+      "coverage_dimension": "version_scope",
+      "question_ids": [
+        "R2-HID-VC-01-01",
+        "R2-HID-VC-01-02",
+        "R2-HID-VC-01-03"
+      ],
+      "scenario_family_id": "R2-HID-VC-01",
+      "source_family_ids": [
+        "2026_bmcpregnancychildbirth_ding_42010514"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "VC",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-VC-02",
+      "clinical_template_id": null,
+      "coverage_dimension": "version_scope",
+      "question_ids": [
+        "R2-HID-VC-02-01",
+        "R2-HID-VC-02-02",
+        "R2-HID-VC-02-03"
+      ],
+      "scenario_family_id": "R2-HID-VC-02",
+      "source_family_ids": [
+        "2026_eurjobstetgynecolreprodbiol_dupuis_41702303"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "VC",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-VC-03",
+      "clinical_template_id": null,
+      "coverage_dimension": "version_scope",
+      "question_ids": [
+        "R2-HID-VC-03-01",
+        "R2-HID-VC-03-02",
+        "R2-HID-VC-03-03"
+      ],
+      "scenario_family_id": "R2-HID-VC-03",
+      "source_family_ids": [
+        "2026_frontendocrinollausanne_fu_42290850"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "VC",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    },
+    {
+      "allocation_slot_id": "R2-HOLD-VC-04",
+      "clinical_template_id": null,
+      "coverage_dimension": "version_scope",
+      "question_ids": [
+        "R2-HID-VC-04-01",
+        "R2-HID-VC-04-02",
+        "R2-HID-VC-04-03"
+      ],
+      "scenario_family_id": "R2-HID-VC-04",
+      "source_family_ids": [
+        "2026_frontmedlausanne_wei_41728604"
+      ],
+      "source_requirement": "single_source",
+      "status": "allocated_v9_technical_gold_frozen_pending_human_signoffs",
+      "task_id": "VC",
+      "true_conflict_group_id": null,
+      "version_chain_ids": []
+    }
+  ],
+  "status": "allocated_v9_60_families_180_questions_technical_gold_frozen_pending_human_signoffs"
+}

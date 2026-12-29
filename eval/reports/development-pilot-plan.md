@@ -1,10 +1,10 @@
 # PACE-RAG 开发族试标计划（v7 冻结设计）
 
 - 日期：2026-12-23
-- 状态：**blocked_missing_gates**
-- 可执行：**False**；外部请求：**0**
+- 状态：**planned_ready_for_execution**
+- 可执行：**True**；外部请求：**0**
 - 范围：`v7_development_pilot_plan_only_no_model_or_network_calls`
-- 阻塞原因：no approved gold rubric and no clinical signoff for the 7 remaining eligible development families; GA-01 and CE-02 are excluded as confirmed reuse
+- 阻塞原因：none
 
 ## 容量与排程
 
@@ -40,18 +40,18 @@
 | 门 | 值 |
 | --- | --- |
 | 预检快照就绪（冻结值） | False |
-| 签核 Gate 就绪 | False |
-| 临床签核 | False |
-| 已批准 gold 题数 / 要求 | 0 / 21 |
+| 签核 Gate 就绪 | True |
+| 临床签核 | True |
+| 已批准 gold 题数 / 要求 | 21 / 21 |
 | 隐藏确认执行允许 | False |
-| 可进入执行 | **False** |
+| 可进入执行 | **True** |
 
 ## 签核 Gate 读取
 
-- Gold 文件：`eval/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_gold_v1.json`（存在：False）
-- 签核文件：`eval/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_signoff_v1.json`（存在：False）
+- Gold 文件：`eval/src/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_gold_v2.json`（存在：True）
+- 签核文件：`eval/src/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_signoff_v2.json`（存在：True）
 - 绑定题集 SHA-256：`983a93f01e3fd5c2fd9ca60673e1590b3f89ec01614a882de824e5918523c33a`
-- Gold 文件 SHA-256：`None`
-- 签核文件 SHA-256：`None`
+- Gold 文件 SHA-256：`c046ab1f9a81f5645814ac578e800c5865b3cfa34e8b06c79f931a30ac8daaf8`
+- 签核文件 SHA-256：`5f465f4a6a90eb466496806faab6abc88a098c77bac4ef50f7281614b8b2ce9d`
 
 所有排定槽按既定 P/S 顺序保留；当前计划仅用于检查容量、工时与门控，不会调用模型、生成答案或推断 gold。

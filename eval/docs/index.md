@@ -6,8 +6,11 @@ prenatal QA development set (`prenatal-qa-unified62-seed42`, 62 questions).
 ## Current minimal closed-loop scope
 
 Current reports keep only the minimal closed-loop matrix (see root README and
-`eval/benchmark/medical/results/BENCHMARK_REPORT.md`): the domain main experiment
-(blocked: approved gold 0/21, clinical sign-off false, no independent holdout),
+`eval/src/benchmark/medical/results/BENCHMARK_REPORT.md`): the domain main experiment
+(development pilot + blind answer review complete; approved gold 21/21 and
+sign-off true; hidden confirmatory frame still blocked: no independent holdout,
+capacity/true-conflict stop rule, `hidden_execution_allowed=false`,
+`confirmed_N=null`),
 controlled mechanism E4/E5 plus E7 retrieval ablation, E1 MedQA top-5, E2
 TREC-COVID/BioASQ, E3 MedHopQA top-5 baseline table, and E6 LLM-judge sample
 (human second reviewer missing).
@@ -17,10 +20,10 @@ matrix; they never enter the paper main table or current evaluation reports.
 
 ## Data and target
 
-- Data: `eval/benchmark/qa/dataset/unified_62_seed42.json`, resolved through
-  `eval/benchmark/qa/dataset/manifest.json` with sha256/digest verification. Status:
+- Data: `eval/src/benchmark/qa/dataset/unified_62_seed42.json`, resolved through
+  `eval/src/benchmark/qa/dataset/manifest.json` with sha256/digest verification. Status:
   `development_reuse` — not a hidden holdout.
-- Retrieval rows: `eval/benchmark/results/pace_research/r0/snapshot/retrieval.jsonl`
+- Retrieval rows: `eval/src/benchmark/results/pace_research/r0/snapshot/retrieval.jsonl`
   (BM25 + graph + vector rank snapshot).
 - Pool/vectors: `benchmark.data.evidence_store` and `benchmark.data.light_rag_unified62`
   via `benchmark.pace_research.pool_inputs.load_pool_inputs`.
@@ -29,7 +32,7 @@ matrix; they never enter the paper main table or current evaluation reports.
 
 ## Metrics
 
-Defined in `eval/benchmark/evaluation/scoring.py` and
+Defined in `eval/src/benchmark/evaluation/scoring.py` and
 `eval/src/pace_rag_eval/prenatal_eval.py`:
 
 | Metric | Direction | Source |
@@ -42,26 +45,32 @@ Defined in `eval/benchmark/evaluation/scoring.py` and
 | `pace_rag_eval_budget_compliance` | maximize | `tokens <= token_budget` and `n_selected <= k` |
 
 Source matching uses `source_match_mode: hybrid` and any equivalence groups from
-`eval/benchmark/qa/dataset/scoring_config.yaml`. `must_have_statements` coverage uses
+`eval/src/benchmark/qa/dataset/scoring_config.yaml`. `must_have_statements` coverage uses
 `benchmark.evaluation.text.supported_statements`.
 
 ## Offline development screen (outside minimal closed-loop matrix)
 
-`experiments/plan.yaml` separates three kinds of work:
+`configs/plan.yaml` is a standard EvalKit `PlanSpec` (schema 1.0.0,
+`strict_lock: true`) executed by `evalkit plan configs/plan.yaml`. It
+separates three kinds of work:
 
-1. **Comparative experiments**: S1 2×2 factorial (`A00`, `A10`, `A01`, `A11`)
-   and S3 `S_mmr` vs `A11`; per-question paired differences with project
-   `paired_bootstrap` and Holm adjustment across pre-declared contrasts per
-   metric family.
+1. **Comparative experiments**: S1 2×2 factorial (`S1_A00`, `S1_A10`,
+   `S1_A01`, `S1_A11`) and S3 `S_mmr` vs the shared `S1_A11` baseline; standard
+   pairwise contrasts, `paired_bootstrap`/`holm` statistics, and declared
+   contrast families.
 2. **Exploratory design**: S2 screens `k=8` and `max_per_source=1` with
-   `A00`/`A11`; stratified slices by `question_type`, `difficulty`, and
-   `rag_arch_type` are descriptive only.
-3. **Coupling and boundaries**: S1 gates S2 framing; S1 shares its `A11` run
-   with S3; blocked confirmatory H2/ablation/H3 stages and external E1–E7 panels
-   remain separate and never inherit development claims.
+   `A00`/`A11` as pairwise contrasts under BH correction and direction gates;
+   no significance claims.
+3. **Coupling and boundaries**: standard `GateSpec` gates couple S2 to S1;
+   S3 references the S1 `A11` experiment; blocked confirmatory H2/ablation/H3
+   stages and external E1–E7 panels remain separate and never inherit
+   development claims.
 
-All executed stages are `development_reuse`; `confirmatory_status` stays
-`blocked_development_reuse_only`.
+All active stages declare `claim_scope: development_reuse` and
+`confirmatory_allowed: false`; blocked `M1` is `confirmatory` with
+`confirmatory_allowed: false`. Standard plan reports are written under
+`.evalkit/plans/<plan_id>/report.json`; a failed gate yields `status="gated"`
+and a nonzero exit code.
 
 ## v7 development-pilot plan
 
