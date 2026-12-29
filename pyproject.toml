@@ -34,7 +34,7 @@ benchmark = [
 reme = [
     "reme-ai[decision]==0.4.2.3",
 ]
-# Regenerate checked-in src/upc/*_pb2*.py from ../proto (not needed at runtime).
+# Regenerate checked-in src/upc/*_pb2*.py from ../04_UltraPhenoCards/gateway/proto (not needed at runtime).
 grpc-tools = [
     "grpcio-tools>=1.80,<1.82",
 ]
