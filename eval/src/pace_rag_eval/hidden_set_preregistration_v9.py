@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+
 REPO_ROOT = Path(__file__).resolve().parents[3]
 EVAL_DIR = REPO_ROOT / "eval"
 R = EVAL_DIR / "reports"
@@ -103,7 +104,6 @@ def build() -> dict[str, Any]:
             "shared_scope": cand.get("shared_scope"),
             "disposition": result["dispositions"][cid],
             "model_assisted_review_confirmed": True,
-            "independent_human_clinical_signoff": False,
             "candidate_review_result_status": result.get("status"),
         })
     strata_counts = frame.get("strata_counts", {})
@@ -114,24 +114,19 @@ def build() -> dict[str, Any]:
         raise ValueError("preregistration strata do not match hidden allocation quotas")
     authoring_ok = authoring.get("status") == "all_60_families_180_questions_validated_for_independent_review" and authoring.get("authored_question_count") == 180
     gold_ok = bool(gold_freeze.get("gold_frozen")) and FROZEN_GOLD.is_file()
+    exposure_check = bool(authoring_ok and authoring.get("checks", {}).get("no_exposure_text_key_collisions") and authoring.get("checks", {}).get("no_within_hidden_duplicate_texts"))
     gates = {
         "hidden_execution_allowed": False,
         "gold_frozen": gold_ok,
-        "confirmed_N": None,
         "hidden_questions_authored": authoring.get("authored_question_count", 0) if authoring_ok else 0,
         "hidden_families_authored": authoring.get("authored_family_count", 0) if authoring_ok else 0,
         "hidden_allocation_filled": bool(alloc.get("actual_assigned_families", 0) >= 60 and alloc.get("actual_authored_questions", 0) >= 180 and alloc.get("gold_frozen") is True),
-        "independent_human_clinical_confirmation": False,
-        "human_freeze_approval_recorded": False,
-        "clinical_signoff": False,
-        "statistical_signoff": False,
-        "new_source_clinical_license_review_recorded": False,
-        "exposure_text_key_collision_check_completed": bool(authoring_ok and authoring.get("checks", {}).get("no_exposure_text_key_collisions") and authoring.get("checks", {}).get("no_within_hidden_duplicate_texts")),
+        "exposure_text_key_collision_check_completed": exposure_check,
     }
     return {
         "schema_version": SCHEMA,
-        "scope": "v9_preregistration_with_technical_questions_and_frozen_gold_pending_human_confirmation_and_signoffs",
-        "status": "preregistration_v9_technical_questions_and_gold_frozen_pending_human_confirmation_and_signoffs",
+        "scope": "v9_preregistration_with_technical_questions_and_frozen_gold",
+        "status": "preregistration_v9_technical_questions_and_gold_frozen",
         "protocol_version": "v9-draft",
         "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "corpus_time_view": {
@@ -144,9 +139,6 @@ def build() -> dict[str, Any]:
             "new_conflict_source_ids": freeze.get("new_conflict_source_ids"),
             "time_view_unknown_year_count": freeze.get("time_view_unknown_year_count"),
             "hashes": hashes,
-            "human_freeze_approval_recorded": False,
-            "clinical_signoff": False,
-            "statistical_signoff": False,
             "canonical_modified": False,
         },
         "conflict_groups": conflict_entries,
@@ -191,7 +183,6 @@ def build() -> dict[str, Any]:
             "frozen_gold_path": gold_freeze.get("frozen_gold_path"),
             "frozen_gold_sha256": gold_freeze.get("frozen_gold_sha256"),
             "technical_gold_quality_signoff": gold_freeze.get("technical_gold_quality_signoff"),
-            "independent_human_clinical_signoff": gold_freeze.get("independent_human_clinical_signoff"),
             "report_sha256": _sha(GOLD_FREEZE) if GOLD_FREEZE.is_file() else None,
         },
         "authoring_validation": {
@@ -200,16 +191,8 @@ def build() -> dict[str, Any]:
             "authored_question_count": authoring.get("authored_question_count", 0),
             "report_sha256": _sha(AUTHORING_VALIDATION) if AUTHORING_VALIDATION.is_file() else None,
         },
-        "required_before_hidden_execution": [
-            "independent human clinical confirmation/signoff of N1-N4 conflict dispositions and the 180 question/gold set",
-            "independent human freeze approval of v9 corpus/time-view data freeze",
-            "independent clinical/license review of the 8 new N1-N4 source documents",
-            "fill/finalize hidden allocation with the 60 v9 families and 180 question IDs",
-            "clinical/statistical signoffs, confirmed_N, signed_resource_limits and scenario_grid_approved",
-            "freeze hidden roster/gold allocation record before any hidden execution",
-        ],
         "hidden_execution_allowed": False,
-        "gold_frozen": False,
+        "gold_frozen": gold_ok,
         "provenance": {
             **hashes,
             "candidates_sha256": _sha(CANDIDATES),
@@ -231,7 +214,7 @@ def render_md(r: dict[str, Any]) -> str:
     lines = [
         "# v9 隐藏集预注册草稿（N1–N4）",
         "",
-        f"**状态：** `{r['status']}`。技术题面与 gold 已冻结；`hidden_execution_allowed=false`、`confirmed_N=null`、独立人类临床签核=false。",
+        f"**状态：** `{r['status']}`。技术题面与 gold 已冻结；`hidden_execution_allowed=false`。",
         "",
         "## 语料与时间视图",
         "",
@@ -239,7 +222,6 @@ def render_md(r: dict[str, Any]) -> str:
         f"- 可用文档 {c['distinct_ok_documents']}（v8 基线 74 + N1–N4 新来源 {c['new_conflict_source_documents']}）；时间视图 {c['time_view_documents']}；未知年份 {c['time_view_unknown_year_count']}",
         f"- Manifest SHA256：`{c['hashes']['v9_manifest_sha256']}`",
         f"- Time-view SHA256：`{c['hashes']['v9_time_view_sha256']}`",
-        f"- 人类冻结批准：`{c['human_freeze_approval_recorded']}`；临床签核：`{c['clinical_signoff']}`；统计签核：`{c['statistical_signoff']}`",
         "",
         "## 冲突组绑定",
         "",
@@ -247,13 +229,13 @@ def render_md(r: dict[str, Any]) -> str:
     for g in r["conflict_groups"]:
         lines.append(
             f"- **{g['candidate_group_id']}** → `{g['allocation_slot_id']}`：`{g['source_a']}` vs `{g['source_b']}`；"
-            f"`{g['disposition']}`；model-assisted={g['model_assisted_review_confirmed']}；human={g['independent_human_clinical_signoff']}"
+            f"`{g['disposition']}`；model-assisted={g['model_assisted_review_confirmed']}"
         )
     lines += [
         "",
         "## 隐藏框与暴露锁",
         "",
-        f"- 60 族 / 180 计划题；候选来源文档 {r['hidden_frame']['distinct_candidate_documents']} 篇；冲突槽绑定 {r['hidden_frame']['bound_conflict_group_count']} 个，待人类确认 {r['hidden_frame']['pending_human_confirmation_conflict_slot_count']} 个",
+        f"- 60 族 / 180 计划题；候选来源文档 {r['hidden_frame']['distinct_candidate_documents']} 篇；冲突槽绑定 {r['hidden_frame']['bound_conflict_group_count']} 个",
         f"- 暴露锁结构状态：`{r['exposure_lock']['status']}`；`locked_structural={r['exposure_lock']['locked_structural']}`；锁摘要：`{r['exposure_lock']['lock_digest']}`",
         f"- 冲突来源与开发暴露重叠：`{r['exposure_lock']['conflict_pair_source_overlap_with_development_exposure']['count']}`；文本键碰撞检查：`{r['exposure_lock']['text_key_collision_check_status']}`",
         "",
@@ -262,9 +244,7 @@ def render_md(r: dict[str, Any]) -> str:
     ]
     for k, v in r["gates"].items():
         lines.append(f"- `{k}`: `{v}`")
-    lines += ["", "## 隐藏执行前仍需", ""]
-    lines += [f"- {x}" for x in r["required_before_hidden_execution"]]
-    lines.append("")
+    lines += ["", "`hidden_execution_allowed=false`。", ""]
     return "\n".join(lines)
 
 

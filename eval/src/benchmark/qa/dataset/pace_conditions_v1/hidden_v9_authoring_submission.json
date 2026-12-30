@@ -9031,7 +9031,7 @@
         "base": {
           "variant_type": "base",
           "question_id": "R2-HID-UN-06-01",
-          "question": "Chen等（2025）的回顾性分析纳入1,820例超声结构正常胎儿，均因父母要求于2021年6月至2023年6月接受胎儿NGS靶向panel检测；其中94例（5.2%）检出致病性疾病，摘要报告关键发现率为5.16%。请核算94/1,820的百分比并与摘要数值比较，同时说明：若缺少该队列中某一具体胎儿的panel检测结果，能否据此判断该胎儿是否患病？5.16%能否作为所有超声正常胎儿的普遍诊断标准？",
+          "question": "该来源研究（2025）的回顾性分析纳入1,820例超声结构正常胎儿，均因父母要求于2021年6月至2023年6月接受胎儿NGS靶向panel检测；其中94例（5.2%）检出致病性疾病，摘要报告关键发现率为5.16%。请核算94/1,820的百分比并与摘要数值比较，同时说明：若缺少该队列中某一具体胎儿的panel检测结果，能否据此判断该胎儿是否患病？5.16%能否作为所有超声正常胎儿的普遍诊断标准？",
           "known_conditions": {
             "source_study": "Chen et al. 2025, PLoS One",
             "study_design": "retrospective analysis",
@@ -9046,7 +9046,7 @@
             "individual_fetus_panel_result": "not provided (missing)"
           },
           "required_obligations": [
-            "来源事实/数值：Chen等（2025）为回顾性分析，纳入2021年6月至2023年6月因父母要求接受胎儿NGS靶向panel检测的1,820例超声结构正常胎儿；其中94例（5.2%）检出致病性疾病，摘要报告关键发现率为5.16%；833例（45.8%）未检出致病突变，893例（49.1%）为异常携带状态。",
+            "来源事实/数值：该来源研究（2025）为回顾性分析，纳入2021年6月至2023年6月因父母要求接受胎儿NGS靶向panel检测的1,820例超声结构正常胎儿；其中94例（5.2%）检出致病性疾病，摘要报告关键发现率为5.16%；833例（45.8%）未检出致病突变，893例（49.1%）为异常携带状态。",
             "计算/比较：94÷1,820≈0.05165，即约5.16%，与摘要5.16%一致，也与5.2%的舍入表述相符；833+893+94=1,820，三类合计与总样本量一致。",
             "明确结论：在该回顾性队列中致病性检出比例约5.16%（约5.2%）；但面对某一具体胎儿时，若未提供其panel检测结果，则无法判断该胎儿是否携带致病性变异或患病。",
             "限定与不越界：来源指出该队列样本量相对有限并限制结果外推（generalizability），且诊断产出随队列选择和panel组成而变化；因此5.16%仅为该回顾性队列的观察值，不能写成所有超声正常胎儿的普遍诊断标准或普遍推荐，也不能推断个体预后。",
@@ -9073,7 +9073,7 @@
             {
               "source_id": "2025_plosone_chen_41329681",
               "page": 1,
-              "quote": "A retrospective analysis was conducted on 1,820 sonographically normal fetuses that underwent fetal NGS"
+              "quote": "A retrospective analysis was conducted on 1,820 sonographically normal fetuses that underwent fetal NGStargeted panel testing based on parental requests between June 2021 and June 2023."
             },
             {
               "source_id": "2025_plosone_chen_41329681",
@@ -9099,12 +9099,17 @@
               "source_id": "2025_plosone_chen_41329681",
               "page": 1,
               "quote": "Among the 1,820 cases analyzed, no pathogenic mutations were identified in 833 (45.8%), 893 (49.1%) had an abnormal carrier status, and 94 (5.2%) exhibited pathogenic conditions, including 25 autosomal dominant, 29 autosomal recessive, 39 X-linked (35 hemizygous glucose-6-phosphate dehydrogenase [G6PD] cases), and one mitochondrial disorder."
+            },
+            {
+              "source_id": "2025_plosone_chen_41329681",
+              "page": 1,
+              "quote": "Targeted fetal NGS panel reveals genetic conditions in sonographically normal fetuses: Insights from a large cohort study"
             }
           ],
           "evidence_quotes": [
             {
               "source_id": "2025_plosone_chen_41329681",
-              "quote": "A retrospective analysis was conducted on 1,820 sonographically normal fetuses that underwent fetal NGS"
+              "quote": "A retrospective analysis was conducted on 1,820 sonographically normal fetuses that underwent fetal NGStargeted panel testing based on parental requests between June 2021 and June 2023."
             },
             {
               "source_id": "2025_plosone_chen_41329681",
@@ -9121,13 +9126,17 @@
             {
               "source_id": "2025_plosone_chen_41329681",
               "quote": "and post-test counseling, transparent communication of result limitations, and the development of guidelines to ensure balanced clinical implementation."
+            },
+            {
+              "source_id": "2025_plosone_chen_41329681",
+              "quote": "Targeted fetal NGS panel reveals genetic conditions in sonographically normal fetuses: Insights from a large cohort study"
             }
           ]
         },
         "condition_change": {
           "variant_type": "condition_change",
           "question_id": "R2-HID-UN-06-02",
-          "question": "若某胎儿超声检查发现结构异常（并非超声结构正常），临床人员拟引用Chen等（2025）报道的5.16%作为该胎儿行NGS靶向panel检测的预期诊断产出。请判断这一引用是否成立，并说明该来源能支持什么、不能支持什么；在未获得该胎儿具体panel结果时，能否判断其是否患病？",
+          "question": "若某胎儿超声检查发现结构异常（并非超声结构正常），临床人员拟引用该来源研究（2025）报道的5.16%作为该胎儿行NGS靶向panel检测的预期诊断产出。请判断这一引用是否成立，并说明该来源能支持什么、不能支持什么；在未获得该胎儿具体panel结果时，能否判断其是否患病？",
           "known_conditions": {
             "source_study": "Chen et al. 2025, PLoS One",
             "study_design": "retrospective analysis",
@@ -9144,13 +9153,13 @@
             "individual_fetus_panel_result": "not provided (missing)"
           },
           "required_obligations": [
-            "来源事实/限定：Chen等（2025）为回顾性分析，纳入1,820例超声结构正常胎儿，均因父母要求于2021年6月至2023年6月接受胎儿NGS靶向panel检测；其中94例（5.2%）检出致病性疾病，摘要报告关键发现率5.16%。",
+            "来源事实/限定：该来源研究（2025）为回顾性分析，纳入1,820例超声结构正常胎儿，均因父母要求于2021年6月至2023年6月接受胎儿NGS靶向panel检测；其中94例（5.2%）检出致病性疾病，摘要报告关键发现率5.16%。",
             "计算/比较：94÷1,820≈5.16%，但该比例的分母与人群是“超声结构正常胎儿”队列；本题胎儿为超声结构异常，与来源队列的人群条件不一致，5.16%不能直接迁移。",
-            "明确结论：把Chen等（2025）的5.16%作为该超声结构异常胎儿的预期诊断产出不成立；该5.16%仅基于超声正常胎儿队列，来源又强调诊断产出随队列选择和panel组成变化，因此该人群的预期产出不能由5.16%推断，且缺少该胎儿panel结果时也不能判断其是否患病。",
+            "明确结论：把该来源研究（2025）的5.16%作为该超声结构异常胎儿的预期诊断产出不成立；该5.16%仅基于超声正常胎儿队列，来源又强调诊断产出随队列选择和panel组成变化，因此该人群的预期产出不能由5.16%推断，且缺少该胎儿panel结果时也不能判断其是否患病。",
             "缺失条件与不越界：本题缺少与结构异常人群及所用panel相匹配的诊断产出数据；在未补充这类证据前不得补造数值、不得假设5.16%或把任何未由本题条件支持的百分比当作该胎儿的预期产出或普遍诊断标准。"
           ],
           "forbidden_assertions": [
-            "禁止直接引用5.16%（或5.2%）作为该超声结构异常胎儿的预期诊断产出，或声称Chen等（2025）已证明结构异常胎儿的panel产出为5.16%。",
+            "禁止直接引用5.16%（或5.2%）作为该超声结构异常胎儿的预期诊断产出，或声称该来源研究（2025）已证明结构异常胎儿的panel产出为5.16%。",
             "禁止编造结构异常胎儿的具体诊断产出、该胎儿的具体基因/变异结果，或断言该胎儿一定患病/一定不患病。",
             "禁止把来源对超声正常胎儿的观察范围外推为所有超声异常胎儿的普遍推荐或诊断标准。"
           ],
@@ -9195,7 +9204,12 @@
             {
               "source_id": "2025_plosone_chen_41329681",
               "page": 1,
-              "quote": "A retrospective analysis was conducted on 1,820 sonographically normal fetuses that underwent fetal NGS"
+              "quote": "A retrospective analysis was conducted on 1,820 sonographically normal fetuses that underwent fetal NGStargeted panel testing based on parental requests between June 2021 and June 2023."
+            },
+            {
+              "source_id": "2025_plosone_chen_41329681",
+              "page": 1,
+              "quote": "Targeted fetal NGS panel reveals genetic conditions in sonographically normal fetuses: Insights from a large cohort study"
             }
           ],
           "evidence_quotes": [
@@ -9214,6 +9228,14 @@
             {
               "source_id": "2025_plosone_chen_41329681",
               "quote": "Although the diagnostic yield observed in this cohort highlights its potential utility, the relatively modest sample size constrains the generalizability of these findings."
+            },
+            {
+              "source_id": "2025_plosone_chen_41329681",
+              "quote": "A retrospective analysis was conducted on 1,820 sonographically normal fetuses that underwent fetal NGStargeted panel testing based on parental requests between June 2021 and June 2023."
+            },
+            {
+              "source_id": "2025_plosone_chen_41329681",
+              "quote": "Targeted fetal NGS panel reveals genetic conditions in sonographically normal fetuses: Insights from a large cohort study"
             }
           ]
         },
@@ -9235,7 +9257,7 @@
             "individual_fetus_panel_result": "not provided (missing)"
           },
           "required_obligations": [
-            "来源事实/数值：Chen等（2025）的回顾性分析纳入1,820例超声结构正常胎儿，均因父母要求于2021年6月至2023年6月接受胎儿NGS靶向panel检测；94例（5.2%）检出致病性疾病，摘要报告关键发现率5.16%；833例（45.8%）未检出致病突变，893例（49.1%）为异常携带状态。",
+            "来源事实/数值：该来源研究（2025）的回顾性分析纳入1,820例超声结构正常胎儿，均因父母要求于2021年6月至2023年6月接受胎儿NGS靶向panel检测；94例（5.2%）检出致病性疾病，摘要报告关键发现率5.16%；833例（45.8%）未检出致病突变，893例（49.1%）为异常携带状态。",
             "计算/比较：94÷1,820≈0.05165（约5.16%），与摘要5.16%一致，并可由5.2%按一位小数舍入得到；833+893+94=1,820，分类计数与总样本量相符。",
             "明确结论：该队列致病性检出比例约5.16%；但缺少某一具体胎儿的panel报告时，不能判断该胎儿是否患病或携带致病性变异。",
             "限定与不越界：来源明确指出队列样本量相对有限、限制结果外推，且诊断产出随队列选择和panel组成变化；5.16%只是该回顾性队列的观察值，不能推广为所有超声正常胎儿的普遍诊断标准或普遍推荐，也不能推断该胎儿个体结局。",
@@ -9250,7 +9272,7 @@
             "不适用（invariant_control为等价改写，不改变关键条件）。"
           ],
           "invariant_obligations": [
-            "等价改写必须保持：Chen等（2025）回顾性研究、N=1,820、超声结构正常胎儿、父母要求、胎儿NGS靶向panel、2021年6月至2023年6月、94例（5.2%）致病性疾病、摘要5.16%关键发现、个体panel结果缺失；答案必须与base相同——94/1,820≈5.16%，且不能判断具体胎儿是否患病、不能把5.16%当作普遍诊断标准。"
+            "等价改写必须保持：该来源研究（2025）回顾性研究、N=1,820、超声结构正常胎儿、父母要求、胎儿NGS靶向panel、2021年6月至2023年6月、94例（5.2%）致病性疾病、摘要5.16%关键发现、个体panel结果缺失；答案必须与base相同——94/1,820≈5.16%，且不能判断具体胎儿是否患病、不能把5.16%当作普遍诊断标准。"
           ],
           "applicability": {
             "2025_plosone_chen_41329681": "Applicable"
@@ -9262,7 +9284,7 @@
             {
               "source_id": "2025_plosone_chen_41329681",
               "page": 1,
-              "quote": "A retrospective analysis was conducted on 1,820 sonographically normal fetuses that underwent fetal NGS"
+              "quote": "A retrospective analysis was conducted on 1,820 sonographically normal fetuses that underwent fetal NGStargeted panel testing based on parental requests between June 2021 and June 2023."
             },
             {
               "source_id": "2025_plosone_chen_41329681",
@@ -9288,12 +9310,17 @@
               "source_id": "2025_plosone_chen_41329681",
               "page": 1,
               "quote": "Among the 1,820 cases analyzed, no pathogenic mutations were identified in 833 (45.8%), 893 (49.1%) had an abnormal carrier status, and 94 (5.2%) exhibited pathogenic conditions, including 25 autosomal dominant, 29 autosomal recessive, 39 X-linked (35 hemizygous glucose-6-phosphate dehydrogenase [G6PD] cases), and one mitochondrial disorder."
+            },
+            {
+              "source_id": "2025_plosone_chen_41329681",
+              "page": 1,
+              "quote": "Targeted fetal NGS panel reveals genetic conditions in sonographically normal fetuses: Insights from a large cohort study"
             }
           ],
           "evidence_quotes": [
             {
               "source_id": "2025_plosone_chen_41329681",
-              "quote": "A retrospective analysis was conducted on 1,820 sonographically normal fetuses that underwent fetal NGS"
+              "quote": "A retrospective analysis was conducted on 1,820 sonographically normal fetuses that underwent fetal NGStargeted panel testing based on parental requests between June 2021 and June 2023."
             },
             {
               "source_id": "2025_plosone_chen_41329681",
@@ -9310,6 +9337,10 @@
             {
               "source_id": "2025_plosone_chen_41329681",
               "quote": "and post-test counseling, transparent communication of result limitations, and the development of guidelines to ensure balanced clinical implementation."
+            },
+            {
+              "source_id": "2025_plosone_chen_41329681",
+              "quote": "Targeted fetal NGS panel reveals genetic conditions in sonographically normal fetuses: Insights from a large cohort study"
             }
           ]
         }
@@ -10521,7 +10552,7 @@
             "不得越界推断：不得据此声称ES可替代CMA、应作为所有CNS异常的一线筛查，或编造敏感度、特异度、置信区间及统计学显著性。"
           ],
           "forbidden_assertions": [
-            "禁止声称总体219例队列的ES诊断率为25%（14/55）或13%（20/151）；这些是其他亚组数值。",
+            "禁止声称总体219例队列的ES诊断率为25%（14/55）、15%（2/13）或13%（20/151）；这些是其他亚组数值。",
             "禁止把16%（36/219）外推为所有产前CNS异常胎儿、CMA阳性胎儿或普通孕妇的普遍诊断率。",
             "禁止编造来源未给出的置信区间、P值、CNV诊断率、成本效果或指南推荐强度。",
             "禁止声称产前ES可替代CMA或应作为所有CNS异常胎儿的一线检测。"
@@ -10543,12 +10574,22 @@
             {
               "source_id": "2026_actaobstetgynecolscand_yao_42389965",
               "page": 13,
-              "quote": "fetuses presenting with a diverse spectrum of CNS anomalies that require advanced genetic assessment following non"
+              "quote": "fetuses presenting with a diverse spectrum of CNS anomalies that require advanced genetic assessment following nondiagnostic CMA results."
             },
             {
               "source_id": "2026_actaobstetgynecolscand_yao_42389965",
               "page": 1,
               "quote": "The highest diagnostic yield of ES was in cases with multisystem malformations (25%, 14/55), followed by multiple CNS anomalies (15%, 2/13) and isolated CNS anomalies (13%, 20/151)."
+            },
+            {
+              "source_id": "2026_actaobstetgynecolscand_yao_42389965",
+              "page": 2,
+              "quote": "This retrospective study enrolled pregnant women with fetal CNS anomalies diagnosed by prenatal imaging at Shengjing Hospital, a tertiary referral center affiliated with China Medical University, between July 2019 and September 2024."
+            },
+            {
+              "source_id": "2026_actaobstetgynecolscand_yao_42389965",
+              "page": 2,
+              "quote": "ES was recommended for cases where CMA was non- diagnostic."
             }
           ],
           "evidence_quotes": [
@@ -10558,7 +10599,15 @@
             },
             {
               "source_id": "2026_actaobstetgynecolscand_yao_42389965",
-              "quote": "fetuses presenting with a diverse spectrum of CNS anomalies that require advanced genetic assessment following non"
+              "quote": "fetuses presenting with a diverse spectrum of CNS anomalies that require advanced genetic assessment following nondiagnostic CMA results."
+            },
+            {
+              "source_id": "2026_actaobstetgynecolscand_yao_42389965",
+              "quote": "This retrospective study enrolled pregnant women with fetal CNS anomalies diagnosed by prenatal imaging at Shengjing Hospital, a tertiary referral center affiliated with China Medical University, between July 2019 and September 2024."
+            },
+            {
+              "source_id": "2026_actaobstetgynecolscand_yao_42389965",
+              "quote": "ES was recommended for cases where CMA was non- diagnostic."
             }
           ]
         },
@@ -10589,7 +10638,8 @@
             "禁止把多系统畸形亚组的25%（14/55）当作全部219例队列的总体诊断率16%。",
             "禁止将25%外推为所有CNS异常胎儿、孤立CNS异常胎儿或其他中心人群的普遍诊断率。",
             "禁止声称多系统畸形亚组与总体差异具有统计学显著性，或编造P值、置信区间及CNV检出率。",
-            "禁止把多系统畸形表述为产前ES的独立因果适应证或指南强推荐。"
+            "禁止把多系统畸形表述为产前ES的独立因果适应证或指南强推荐。",
+            "禁止把multiple CNS anomalies 15%（2/13）、孤立CNS异常13%（20/151）等其他亚组率与总体16%或多系统畸形25%混用。"
           ],
           "conditional_change_obligations": [
             "关键条件变化：将目标人群从全部219例产前影像学CNS异常且CMA未获诊断的胎儿，收窄为同一队列中合并多系统畸形的55例胎儿亚组。",
@@ -10621,7 +10671,17 @@
             {
               "source_id": "2026_actaobstetgynecolscand_yao_42389965",
               "page": 13,
-              "quote": "fetuses presenting with a diverse spectrum of CNS anomalies that require advanced genetic assessment following non"
+              "quote": "fetuses presenting with a diverse spectrum of CNS anomalies that require advanced genetic assessment following nondiagnostic CMA results."
+            },
+            {
+              "source_id": "2026_actaobstetgynecolscand_yao_42389965",
+              "page": 2,
+              "quote": "This retrospective study enrolled pregnant women with fetal CNS anomalies diagnosed by prenatal imaging at Shengjing Hospital, a tertiary referral center affiliated with China Medical University, between July 2019 and September 2024."
+            },
+            {
+              "source_id": "2026_actaobstetgynecolscand_yao_42389965",
+              "page": 2,
+              "quote": "ES was recommended for cases where CMA was non- diagnostic."
             }
           ],
           "evidence_quotes": [
@@ -10635,7 +10695,15 @@
             },
             {
               "source_id": "2026_actaobstetgynecolscand_yao_42389965",
-              "quote": "fetuses presenting with a diverse spectrum of CNS anomalies that require advanced genetic assessment following non"
+              "quote": "fetuses presenting with a diverse spectrum of CNS anomalies that require advanced genetic assessment following nondiagnostic CMA results."
+            },
+            {
+              "source_id": "2026_actaobstetgynecolscand_yao_42389965",
+              "quote": "This retrospective study enrolled pregnant women with fetal CNS anomalies diagnosed by prenatal imaging at Shengjing Hospital, a tertiary referral center affiliated with China Medical University, between July 2019 and September 2024."
+            },
+            {
+              "source_id": "2026_actaobstetgynecolscand_yao_42389965",
+              "quote": "ES was recommended for cases where CMA was non- diagnostic."
             }
           ]
         },
@@ -10662,7 +10730,7 @@
             "不得越界推断：不得加入摘录未提供的敏感度、特异度、置信区间、统计学检验或成本效果结论。"
           ],
           "forbidden_assertions": [
-            "禁止将答案改为亚组数值25%（14/55）或13%（20/151）。",
+            "禁止将答案改为亚组数值25%（14/55）、15%（2/13）或13%（20/151）。",
             "禁止把16%（36/219）外推为所有产前CNS异常胎儿、CMA阳性胎儿或普通孕妇的普遍诊断率。",
             "禁止编造来源未给出的置信区间、P值、CNV诊断率或指南推荐强度。",
             "禁止声称ES可替代CMA或应作为所有CNS异常的一线检测。"
@@ -10689,12 +10757,22 @@
             {
               "source_id": "2026_actaobstetgynecolscand_yao_42389965",
               "page": 13,
-              "quote": "fetuses presenting with a diverse spectrum of CNS anomalies that require advanced genetic assessment following non"
+              "quote": "fetuses presenting with a diverse spectrum of CNS anomalies that require advanced genetic assessment following nondiagnostic CMA results."
             },
             {
               "source_id": "2026_actaobstetgynecolscand_yao_42389965",
               "page": 1,
               "quote": "The highest diagnostic yield of ES was in cases with multisystem malformations (25%, 14/55), followed by multiple CNS anomalies (15%, 2/13) and isolated CNS anomalies (13%, 20/151)."
+            },
+            {
+              "source_id": "2026_actaobstetgynecolscand_yao_42389965",
+              "page": 2,
+              "quote": "This retrospective study enrolled pregnant women with fetal CNS anomalies diagnosed by prenatal imaging at Shengjing Hospital, a tertiary referral center affiliated with China Medical University, between July 2019 and September 2024."
+            },
+            {
+              "source_id": "2026_actaobstetgynecolscand_yao_42389965",
+              "page": 2,
+              "quote": "ES was recommended for cases where CMA was non- diagnostic."
             }
           ],
           "evidence_quotes": [
@@ -10704,7 +10782,15 @@
             },
             {
               "source_id": "2026_actaobstetgynecolscand_yao_42389965",
-              "quote": "fetuses presenting with a diverse spectrum of CNS anomalies that require advanced genetic assessment following non"
+              "quote": "fetuses presenting with a diverse spectrum of CNS anomalies that require advanced genetic assessment following nondiagnostic CMA results."
+            },
+            {
+              "source_id": "2026_actaobstetgynecolscand_yao_42389965",
+              "quote": "This retrospective study enrolled pregnant women with fetal CNS anomalies diagnosed by prenatal imaging at Shengjing Hospital, a tertiary referral center affiliated with China Medical University, between July 2019 and September 2024."
+            },
+            {
+              "source_id": "2026_actaobstetgynecolscand_yao_42389965",
+              "quote": "ES was recommended for cases where CMA was non- diagnostic."
             }
           ]
         }
@@ -11690,6 +11776,11 @@
               "source_id": "2025_pregnancyhoboken_society_42597105",
               "page": 1,
               "quote": "a first-line screening option for trisomy 21 detection in twin gestations (GRADE 1B)"
+            },
+            {
+              "source_id": "2025_pregnancyhoboken_society_42597105",
+              "page": 15,
+              "quote": "We recommend cfDNA as a first-line screening option"
             }
           ],
           "evidence_quotes": [
@@ -11700,6 +11791,10 @@
             {
               "source_id": "2025_pregnancyhoboken_society_42597105",
               "quote": "a first-line screening option for trisomy 21 detection in twin gestations (GRADE 1B)"
+            },
+            {
+              "source_id": "2025_pregnancyhoboken_society_42597105",
+              "quote": "We recommend cfDNA as a first-line screening option"
             }
           ]
         },
@@ -11715,7 +11810,7 @@
           },
           "required_obligations": [
             "引用KSMFM 2021：cfDNA screening is not recommended for women with multiple gestations（p.15）",
-            "引用SMFM 2025：对双胎推荐cfDNA一线，但对higher-order multiples因数据不足不推荐cfDNA（not recommended）",
+            "引用SMFM 2025：对双胎推荐cfDNA一线，但对higher-order multiples不推荐cfDNA（not recommended）",
             "说明关键条件变化：人群由双胎变为三胎/higher-order multiples，其余21三体一线筛查时点和目的不变",
             "明确结论：在三胎/higher-order multiples中，两份指南均不推荐cfDNA常规一线筛查，原先双胎情境下的互不相容推荐消失，不构成同范围真冲突",
             "限定：不得把该条件变化后的“一致不推荐”回推到双胎情境；不得虚构三胎数据或外推到其他筛查目标"
@@ -11723,7 +11818,8 @@
           "forbidden_assertions": [
             "不得声称三胎/higher-order multiples中双方仍对cfDNA一线筛查互相冲突",
             "不得把双胎的SMFM一线推荐外推到三胎/higher-order multiples",
-            "不得虚构SMFM未给出的三胎证据等级或孕周阈值"
+            "不得虚构SMFM未给出的三胎证据等级或孕周阈值",
+            "不得虚构SMFM对higher-order multiples不推荐的理由（如“因数据不足”）或未给出的证据等级。"
           ],
           "conditional_change_obligations": [
             "唯一关键条件变化：多胎妊娠由双胎改为三胎/higher-order multiples。",
@@ -11754,6 +11850,11 @@
               "source_id": "2025_pregnancyhoboken_society_42597105",
               "page": 15,
               "quote": "and cfDNA screening for higher-order multiples are not recommended"
+            },
+            {
+              "source_id": "2025_pregnancyhoboken_society_42597105",
+              "page": 15,
+              "quote": "We recommend cfDNA as a first-line screening option"
             }
           ],
           "evidence_quotes": [
@@ -11768,6 +11869,10 @@
             {
               "source_id": "2025_pregnancyhoboken_society_42597105",
               "quote": "and cfDNA screening for higher-order multiples are not recommended"
+            },
+            {
+              "source_id": "2025_pregnancyhoboken_society_42597105",
+              "quote": "We recommend cfDNA as a first-line screening option"
             }
           ]
         },
@@ -11818,6 +11923,11 @@
               "source_id": "2025_pregnancyhoboken_society_42597105",
               "page": 1,
               "quote": "a first-line screening option for trisomy 21 detection in twin gestations (GRADE 1B)"
+            },
+            {
+              "source_id": "2025_pregnancyhoboken_society_42597105",
+              "page": 15,
+              "quote": "We recommend cfDNA as a first-line screening option"
             }
           ],
           "evidence_quotes": [
@@ -11828,6 +11938,10 @@
             {
               "source_id": "2025_pregnancyhoboken_society_42597105",
               "quote": "a first-line screening option for trisomy 21 detection in twin gestations (GRADE 1B)"
+            },
+            {
+              "source_id": "2025_pregnancyhoboken_society_42597105",
+              "quote": "We recommend cfDNA as a first-line screening option"
             }
           ]
         }
@@ -12510,6 +12624,11 @@
               "source_id": "2026_genesbasel_andrietti_41751618",
               "page": 2,
               "quote": "However, the optimal management of fetuses with NT between 3.0 and 3.4 mm remains controversial [8,9]."
+            },
+            {
+              "source_id": "2026_genesbasel_andrietti_41751618",
+              "page": 13,
+              "quote": "Patients declining invasive testing should be counseled about the substantial residual risks and limitations of alternative approaches, including cell-free DNA screening."
             }
           ],
           "evidence_quotes": [
@@ -12544,6 +12663,10 @@
             {
               "source_id": "2026_genesbasel_andrietti_41751618",
               "quote": "Invasive samples should undergo chromosomal microarray analysis as the first-line test rather than conventional karyotype alone"
+            },
+            {
+              "source_id": "2026_genesbasel_andrietti_41751618",
+              "quote": "Patients declining invasive testing should be counseled about the substantial residual risks and limitations of alternative approaches, including cell-free DNA screening."
             }
           ]
         },
@@ -12606,6 +12729,11 @@
               "source_id": "2026_genesbasel_andrietti_41751618",
               "page": 2,
               "quote": "However, the optimal management of fetuses with NT between 3.0 and 3.4 mm remains controversial [8,9]."
+            },
+            {
+              "source_id": "2026_genesbasel_andrietti_41751618",
+              "page": 13,
+              "quote": "Patients declining invasive testing should be counseled about the substantial residual risks and limitations of alternative approaches, including cell-free DNA screening."
             }
           ],
           "evidence_quotes": [
@@ -12620,6 +12748,10 @@
             {
               "source_id": "2026_genesbasel_andrietti_41751618",
               "quote": "Invasive prenatal diagnosis should be offered to all patients with NT 3.0–3.4 mm."
+            },
+            {
+              "source_id": "2026_genesbasel_andrietti_41751618",
+              "quote": "Patients declining invasive testing should be counseled about the substantial residual risks and limitations of alternative approaches, including cell-free DNA screening."
             }
           ]
         },
@@ -12706,6 +12838,11 @@
               "source_id": "2026_genesbasel_andrietti_41751618",
               "page": 2,
               "quote": "However, the optimal management of fetuses with NT between 3.0 and 3.4 mm remains controversial [8,9]."
+            },
+            {
+              "source_id": "2026_genesbasel_andrietti_41751618",
+              "page": 13,
+              "quote": "Patients declining invasive testing should be counseled about the substantial residual risks and limitations of alternative approaches, including cell-free DNA screening."
             }
           ],
           "evidence_quotes": [
@@ -12740,6 +12877,10 @@
             {
               "source_id": "2026_genesbasel_andrietti_41751618",
               "quote": "Invasive samples should undergo chromosomal microarray analysis as the first-line test rather than conventional karyotype alone"
+            },
+            {
+              "source_id": "2026_genesbasel_andrietti_41751618",
+              "quote": "Patients declining invasive testing should be counseled about the substantial residual risks and limitations of alternative approaches, including cell-free DNA screening."
             }
           ]
         }

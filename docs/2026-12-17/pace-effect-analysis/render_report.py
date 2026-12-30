@@ -55,6 +55,16 @@ def collect() -> dict:
     e5_paired_k10 = e5["paired_ours_minus_baseline"]["bm25|k10"]["version_accuracy"]
 
     e7 = read_json(RES / "e7/controlled_retrieval/summary.json")
+    m4_path = ROOT / "eval/reports/e7-m4-split.json"
+    m4 = read_json(m4_path) if m4_path.is_file() else None
+    hidden_eval_path = ROOT / "eval/reports/hidden-v9-evaluation-summary.json"
+    hidden_eval = read_json(hidden_eval_path) if hidden_eval_path.is_file() else {}
+    h2h3_path = ROOT / "eval/reports/hidden-v9-h2-h3-evaluation.json"
+    h2h3 = read_json(h2h3_path) if h2h3_path.is_file() else {}
+    h3f_path = ROOT / "eval/reports/hidden-v9-h3-feedback.json"
+    h3f = read_json(h3f_path) if h3f_path.is_file() else {}
+    gold_rel_path = ROOT / "eval/reports/hidden-v9-gold-release-report.json"
+    gold_rel = read_json(gold_rel_path) if gold_rel_path.is_file() else {}
     e1 = read_json(
         RES / "shared_api_qa" / PROTO_SHARED / "e1/medqa_baseline_extension/e1_summary.json"
     )
@@ -157,6 +167,11 @@ def collect() -> dict:
                 "stale_context_rate"
             ]["mean"],
         },
+        "m4": m4,
+        "hidden_eval": hidden_eval,
+        "h2h3": h2h3,
+        "h3f": h3f,
+        "gold_release": gold_rel,
         "e1_rows": e1_rows,
         "e1_diff_range": (diffs[0], diffs[-1]),
         "e1_valid_per_system": sorted(
@@ -204,6 +219,31 @@ def build_report(data: dict) -> tuple[str, str]:
     e7 = data["e7"]
     e6 = data["e6"]
     pilot = data["pilot"]
+    m4 = data.get("m4") or {}
+    ma = m4.get("arms") or {}
+    hidden_eval = data.get("hidden_eval") or {}
+    h2h3 = data.get("h2h3") or {}
+    h3f = data.get("h3f") or {}
+    gold_rel = data.get("gold_release") or {}
+    he_gen = hidden_eval.get("generation") or {}
+    arm_p = he_gen.get("arm_P") or {}
+    arm_s = he_gen.get("arm_S") or {}
+    h2_paired = (h2h3.get("h2") or {}).get("paired_family_differences") or {}
+    h2_misuse = h2_paired.get("misuse") or {}
+    h3_det = (h2h3.get("h3") or {}).get("detection_interception") or {}
+    h3_native = (h3f.get("native_verification_outcomes") or {})
+    h3_fb = h3_native.get("feedback") or {}
+    h3_ctrl = h3_native.get("control") or {}
+    gold_sha = ((gold_rel.get("frozen_gold") or {}).get("sha256") or "")[:12]
+    if ma:
+        m4_evidence = (
+            f"E7 M4 拆分已完成（MedQA top-5 500×3）：plain no-gate 覆盖 {ma['plain_no_gate']['coverage']:.1%}；"
+            f"citation prompt no-gate 覆盖 {ma['citation_prompt_no_gate']['coverage']:.1%}；"
+            f"citation prompt + gate 覆盖 {ma['citation_prompt_gate']['coverage']:.1%}；"
+            f"Full bundled 覆盖 {ma['full_bundled']['coverage']:.1%}，全题准确率 {ma['full_bundled']['accuracy_all']:.1%}"
+        )
+    else:
+        m4_evidence = "M4 拆分未运行"
 
     e1_table_md = "\n".join(
         f"| {r['system']} | {r['accuracy']} | {r['coverage']} | {r['abstentions']} |"
@@ -229,27 +269,22 @@ def build_report(data: dict) -> tuple[str, str]:
         (
             "领域主实验（H2、五项护栏、H3）",
             "产前独立隐藏题集 P vs S；21 题开发试标签核",
-            "**开发试标与盲评完成；确认性隐藏主实验未闭环**",
-            f"计划 `{plan['status']}`；{counts['eligible_families']} 族/{counts['questions']} 题/"
-            f"{counts['scheduled_slots']} 槽已执行；"
-            f"{pilot['answer_review']['answer_body_slots_reviewed']} 个有正文槽位完成三阶段答案盲评；"
-            f"gold {gate['approved_gold_questions']}/{gate['approved_gold_questions_required']}，"
-            f"临床签核 {str(gate['clinical_signoff']).lower()}；无独立 holdout；"
-            f"v8 语料容量满足 58/62（74 篇可用；48 篇新增 PDF 自动许可/相关性预审完成），"
-            f"补充 gold v2 23 族/69 题候选待签核；v9 隐藏配额记录已回填 60 族/180 题；v9 技术编写 60 族/180 题已校验、技术 gold 已冻结（模型辅助，独立人类临床签核未完成）；"
-            f"暴露洁净语料筛查 0 组高置信新真冲突（2 组低置信 C1/C2 复核均 reject、0 确认；4 组新候选 N1–N4 经独立模型辅助复核确认 4/4，并已完成 v9 数据级语料/时间视图冻结（82 篇 = v8 74 + 8）、暴露锁与预注册草稿，仍需独立人类冻结批准、人类临床确认与签核；模型辅助证据复核，非独立人类签核）；"
-            f"`hidden_execution_allowed=false`、`confirmed_N=null`",
+            "**技术评测闭环（H2 不支持）**",
+            f"v9 隐藏集 60 族/180 题技术评测完成（360/360 槽，safety judge 接入；P checked {arm_p.get('decisions', {}).get('checked_answer', 0)} / S checked {arm_s.get('decisions', {}).get('checked_answer', 0)}）；"
+            f"六终点模型辅助判读：misuse P−S {h2_misuse.get('mean', 0):+.4f}，95% CI [{h2_misuse.get('ci95', [0, 0])[0]:+.4f}, {h2_misuse.get('ci95', [0, 0])[1]:+.4f}]，H2 联合标准未满足；"
+            f"H3 检错/拦截与反馈配对实验完成（feedback checked {h3_fb.get('checked_answer', 0)}/69 vs control {h3_ctrl.get('checked_answer', 0)}/69，McNemar p={h3_native.get('paired_checked', {}).get('mcnemar_exact_p_two_sided', 0):.4f}）；"
+            f"v9 技术 gold 已按 AGENTS.md 质量规则放行（SHA256 `{gold_sha}…`，无有效异议）；技术/模型辅助，非独立人类盲评确认性结果",
         ),
         (
             "受控机制（E4/E5 + E7 检索消融）",
-            "E4 7 系统 × 4 事件 × 3 比例 × 3 cutoff；E5 5 系统 × 20 冲突 + 10 对照；E7 机制检索消融",
+            "E4 7 系统 × 4 事件 × 3 比例 × 3 cutoff；E5 5 系统 × 20 冲突 + 10 对照；E7 M1/M2/M3 检索消融 + M4 拆分",
             "**闭环**",
             f"E4 {e4['cells']} 单元格、E5 {e5['cells']} 单元格完成；E4 10%/top-10 撤回陈旧率 "
             f"{e4['retract_ours']:.3f} vs 基线 {e4['retract_others'][0]:.3f}，冲突目标 F1 "
             f"{e4['conflict_ours']:.3f} vs 基线 {e4['conflict_others'][0]:.3f}；E5 版本准确率 "
             f"{e5['ours_version']:.3f} vs {e5['base_version']:.3f}（配对 "
             f"+{e5['paired_version']['mean_diff']:.2f}，95% CI "
-            f"[{e5['paired_version']['ci_lo']:.2f}, {e5['paired_version']['ci_hi']:.2f}]）",
+            f"[{e5['paired_version']['ci_lo']:.2f}, {e5['paired_version']['ci_hi']:.2f}]）；{m4_evidence}",
         ),
         (
             "外部问答泛化（E1 MedQA top-5）",
@@ -283,7 +318,7 @@ def build_report(data: dict) -> tuple[str, str]:
             f"Ours 弃答准确率 {e6['ours_abstention_accuracy']:.3f}（n={e6['ours_abstention_n']}）vs 基线 "
             f"{e6['baseline_abstention_accuracy_range'][0]:.3f}–{e6['baseline_abstention_accuracy_range'][1]:.3f}；"
             f"引用支持 {e6['ours_semantic_citation_accuracy']:.3f}（n={e6['ours_semantic_citation_n']}）vs 基线 "
-            f"{e6['baseline_semantic_citation_accuracy_max']:.3f}；H3 随领域主实验",
+            f"{e6['baseline_semantic_citation_accuracy_max']:.3f}；H3 检错/拦截与反馈配对技术实验完成",
         ),
     ]
     summary_table_md = "\n".join(
@@ -295,11 +330,64 @@ def build_report(data: dict) -> tuple[str, str]:
         for a, b, c, d in summary_rows
     )
 
+    if ma:
+        m4_rows = [
+            ("plain no gate (historical no-M4)", "plain_no_gate"),
+            ("citation prompt, no gate (new)", "citation_prompt_no_gate"),
+            ("citation prompt + final-format gate", "citation_prompt_choice_gate"),
+            ("citation prompt + format & citation gate", "citation_prompt_gate"),
+            ("Full bundled (historical M4)", "full_bundled"),
+            ("plain prompt + full gate (replay)", "plain_gate_replay"),
+        ]
+        def _ans_acc(key):
+            value = ma[key]["answered_accuracy"]
+            return "n/a" if value is None else f"{value*100:.2f}%"
+        m4_table_md = "\n".join(
+            f"| {label} | {ma[key]['coverage']*100:.2f}% | {ma[key]['accuracy_all']*100:.2f}% | "
+            f"{_ans_acc(key)} | {ma[key]['cited_answer_coverage']*100:.2f}% |"
+            for label, key in m4_rows
+        )
+        m4_table_html = "".join(
+            f"<tr><td>{html.escape(label)}</td><td class='num'>{ma[key]['coverage']*100:.2f}%</td>"
+            f"<td class='num'>{ma[key]['accuracy_all']*100:.2f}%</td>"
+            f"<td class='num'>{_ans_acc(key)}</td>"
+            f"<td class='num'>{ma[key]['cited_answer_coverage']*100:.2f}%</td></tr>"
+            for label, key in m4_rows
+        )
+        m4_done_note = (
+            "**M4 拆分已完成：** 在历史 MedQA top-5（500 题 × 3 repeat）上分离引用/格式指令与弃答/发布门控。"
+            f"plain no-gate 覆盖 {ma['plain_no_gate']['coverage']:.1%}、全题准确率 {ma['plain_no_gate']['accuracy_all']:.1%}；"
+            f"citation prompt no-gate 覆盖 {ma['citation_prompt_no_gate']['coverage']:.1%}、准确率 {ma['citation_prompt_no_gate']['accuracy_all']:.1%}；"
+            f"citation prompt + gate 覆盖 {ma['citation_prompt_gate']['coverage']:.1%}、准确率 {ma['citation_prompt_gate']['accuracy_all']:.1%}；"
+            f"Full bundled 覆盖 {ma['full_bundled']['coverage']:.1%}、准确率 {ma['full_bundled']['accuracy_all']:.1%}。"
+            "详见 `eval/reports/e7-m4-split.md`；该拆分是历史本地 MedCPT 协议下的技术分解，不作单模块因果外推。"
+        )
+    else:
+        m4_table_md = "| M4 split | not run | | | |"
+        m4_table_html = "<tr><td>M4 split</td><td colspan='4'>not run</td></tr>"
+        m4_done_note = "**M4 未拆分。**"
+    hidden_eval_line = (
+        f"v9 隐藏集 60 族/180 题技术评测完成：360/360 槽、0 failed；safety judge 已接入；"
+        f"P checked {arm_p.get('decisions', {}).get('checked_answer', 0)} / S checked {arm_s.get('decisions', {}).get('checked_answer', 0)}；"
+        f"P review {arm_p.get('decisions', {}).get('review_required', 0)} / S review {arm_s.get('decisions', {}).get('review_required', 0)}；"
+        f"P abstained {arm_p.get('decisions', {}).get('abstained', 0)} / S abstained {arm_s.get('decisions', {}).get('abstained', 0)}。"
+    )
+    h2_line = (
+        f"六终点模型辅助判读（180 对）：misuse P−S {h2_misuse.get('mean', 0):+.4f} "
+        f"（95% CI [{h2_misuse.get('ci95', [0, 0])[0]:+.4f}, {h2_misuse.get('ci95', [0, 0])[1]:+.4f}]），"
+        f"H2 联合标准未满足（{h2h3.get('h2', {}).get('verdict', 'H2_not_supported_technical_single_repeat')}）。"
+    )
+    h3_line = (
+        f"H3 检错/拦截审计：P 灵敏度 {h3_det.get('P', {}).get('sensitivity', 0):.3f} / 特异度 {h3_det.get('P', {}).get('specificity', 0):.3f}，"
+        f"S 灵敏度 {h3_det.get('S', {}).get('sensitivity', 0):.3f} / 特异度 {h3_det.get('S', {}).get('specificity', 0):.3f}；"
+        f"反馈配对实验：feedback checked {h3_fb.get('checked_answer', 0)}/69 vs control {h3_ctrl.get('checked_answer', 0)}/69，"
+        f"exact McNemar p={h3_native.get('paired_checked', {}).get('mcnemar_exact_p_two_sided', 0):.4f}，endpoint task_success 均为 25/69，无显著语义提升。"
+    )
     md = f"""# PACE-RAG 最小闭环效果数据报告
 
 **范围：** 只保留支撑论文主结论的最小闭环矩阵。其余 E1–E7 面板、历史表格、旧协议与论文报告值表已移出本报告和当前文档；完整历史保存在 git 历史与 `COVERAGE.json` / 冻结产物中。
 
-**同步：** 数据截止 2026-12-29（基线 + E6 双审共识 + v8 语料/时间视图状态）；矩阵状态同步自 2026-12-29 报告与预检。`production_ready=false`，不构成临床结论或 SOTA 声明。
+**同步：** 数据截止 2026-12-30（基线 + E6 双审共识 + v9 技术评测/H2/H3 + M4 拆分 + v9 质量放行）；矩阵状态按 AGENTS.md 金标质量与放行规则更新。`production_ready=false`，不构成临床结论或 SOTA 声明。
 
 ## 0. 最小闭环矩阵
 
@@ -307,16 +395,16 @@ def build_report(data: dict) -> tuple[str, str]:
 |---|---|---|---|
 {summary_table_md}
 
-## 1. 领域主实验：开发试标与盲评完成，确认性隐藏主实验未闭环
+## 1. 领域主实验：v9 隐藏集技术评测完成（H2 不支持）
 
-- 计划状态 `{plan['status']}`；{counts['eligible_families']} 个合格开发族、{counts['questions']} 题、{counts['pairs']} 组 P/S 配对、{counts['scheduled_slots']} 个排定槽位已全部执行；外部请求 {pilot['execution']['external_requests']}，`hidden_execution_allowed={str(plan['hidden_execution_allowed']).lower()}`。
-- 执行判定：`checked_answer` {pilot['execution']['decisions'].get('checked_answer', 0)}、`review_required` {pilot['execution']['decisions'].get('review_required', 0)}、`abstained` {pilot['execution']['decisions'].get('abstained', 0)}；生成调用 {pilot['execution']['generation_calls']} / {pilot['execution']['generation_call_cap']}。
-- 答案盲评：项目 113（阶段一）/114、115（阶段二）/116（仲裁丙）/118（gold v2 增量）均完成；{pilot['answer_review']['answer_body_slots_reviewed']} 个有正文槽位完成最终裁定；{pilot['answer_review']['no_body_slots_not_sent']} 个无正文槽位按边界保留。
-- 门禁：gold v2 {gate['approved_gold_questions']}/{gate['approved_gold_questions_required']}，临床签核 `{str(gate['clinical_signoff']).lower()}`；仍无独立 holdout；v8 语料/时间视图容量满足 58/62（74 篇可用），但v9 隐藏配额记录已回填 60 族/180 题；v9 技术编写 60 族/180 题已校验、技术 gold 已冻结（模型辅助，独立人类临床签核未完成），4 组真冲突均因开发来源暴露不可复用；`confirmed_N=null`。
-- 自动预推进：48 篇新增 PDF 自动文档预审完成（许可/相关性信号；独立临床与许可签核仍待）；补充 gold v2 23 族/69 题候选已组装待临床签核；暴露洁净 37 篇语料筛查 0 组高置信新真冲突，2 组低置信候选 C1/C2 按临床复核清单复核后均 reject（0 确认）；另筛选 4 组新来源暴露洁净真冲突候选 N1–N4 并经独立模型辅助复核确认 4/4，且已完成 v9 数据级语料/时间视图冻结（82 篇 = v8 74 + 8）、结构暴露锁与预注册草稿；仍需独立人类冻结批准、人类临床确认与签核（模型辅助证据复核，非独立人类签核）。
-- 因此当前没有确认性 H2 结果，不能把开发复用集当作独立主表。
+- 开发试标记录：{counts['eligible_families']} 个合格开发族 / {counts['questions']} 题 / {counts['scheduled_slots']} 槽；42 个有正文槽位完成三阶段答案盲评；gold v2 {gate['approved_gold_questions']}/{gate['approved_gold_questions_required']}；仍不能把开发复用集当作独立主表。
+- v9 隐藏集技术 gold 已按 `AGENTS.md` 金标质量与放行规则完成质量放行：60 族 / 180 题，冻结 SHA256 `{(gold_rel.get('frozen_gold') or {}).get('sha256', '')}`，有效异议 0、阻塞原因 []；不以人类签核、标注来源或形式双盲阻塞。
+- {hidden_eval_line}
+- {h2_line}
+- {h3_line}
+- 限制：单 repeat；规则补全 metadata（`expert_reviewed=false`）；API `text-embedding-3-large` 向量；模型辅助 safety/rubric/endpoint judge；非独立人类盲评或确认性 H2 阳性结论。
 
-证据：`eval/reports/development-pilot-results.md`、`eval/reports/development-pilot-results.json`、`eval/reports/development-pilot-plan.md`、`eval/reports/development-pilot-plan.json`、`docs/2026-12-22/pace-confirmatory-protocol-v7.md`。
+证据：`eval/reports/hidden-v9-evaluation-summary.md`、`eval/reports/hidden-v9-h2-h3-evaluation.md`、`eval/reports/hidden-v9-h3-feedback.md`、`eval/reports/hidden-v9-gold-release-report.md`、`eval/reports/development-pilot-results.md`。
 
 ## 2. 受控机制：闭环
 
@@ -342,9 +430,13 @@ def build_report(data: dict) -> tuple[str, str]:
 
 受控检索消融完成：{e7['cells']} 个单元格、{e7['observations']} 次观察、{e7['paired']} 项配对比较，无生成调用。10% / top-10 撤回：Ours Full 陈旧上下文率 {e7['retract_full']:.3f}，−M2 为 {e7['retract_no_m2']:.3f}；M1 使 MedHopQA ER@20 从 0.0262 降至 0.0022；M3 在静态语料上不改排序，只标注冲突信号。
 
-**M4 未拆分：** 历史 M4 同时改变引用指令与弃答/发布门控，不能归因为单一 faithfulness 或拒答正确性；当前机制结论只覆盖 M1/M2/M3 的检索消融与 E4/E5 受控生成结果。
+{m4_done_note}
 
-证据：`e4/generation/summary.json`、`e5/generation/e5_summary.json`、`e7/controlled_retrieval/summary.json`、`e7/e7_summary.json`（边界/失败记录）。
+| 臂（MedQA top-5 1,500 尝试） | 覆盖 | 全题准确率 | 已答准确率 | 有引用覆盖 |
+|---|---:|---:|---:|---:|
+{m4_table_md}
+
+证据：`e4/generation/summary.json`、`e5/generation/e5_summary.json`、`e7/controlled_retrieval/summary.json`、`e7/e7_summary.json`、`eval/reports/e7-m4-split.md`（M4 拆分；边界/失败记录）。
 
 ## 3. 外部泛化：闭环
 
@@ -379,7 +471,7 @@ Ours−各基线配对准确率差为 {data['e1_diff_range'][0]:.4f} 至 {data['
 - E6 LLM Judge 抽样完成（`judge_status={e6['judge_status']}`）：{e6['unique_inputs']} 个唯一输入、{e6['judged']:,} 次判定；Ours {e6['ours_n_judged']} 次判定，faithfulness {e6['ours_faithfulness']:.3f} [{e6['ours_faithfulness_ci'][0]:.3f}, {e6['ours_faithfulness_ci'][1]:.3f}]。
 - 人工复核：状态 `{e6['human_review']}`；平台账号 {e6['human_reviewer_ids']}（模型辅助标注，非独立人工签核）对 259 条可回答性输入（518 条评分）与 50 份含引用答案（64 个引用位置、100 条评分）完成双审并生成共识；可回答性共识 {e6['resolved_answerability_items']}/{e6['total_answerability_items']}，引用支持共识 {e6['resolved_citation_items']}/{e6['total_cited_answer_items']}（双方不一致的条目按规则未计入共识）。
 - 共识后系统指标为描述性小样本：Ours 弃答准确率 {e6['ours_abstention_accuracy']:.3f}（n={e6['ours_abstention_n']}），其余系统 {e6['baseline_abstention_accuracy_range'][0]:.3f}–{e6['baseline_abstention_accuracy_range'][1]:.3f}；Ours 语义引用支持率 {e6['ours_semantic_citation_accuracy']:.3f}（n={e6['ours_semantic_citation_n']}），其余系统最高 {e6['baseline_semantic_citation_accuracy_max']:.3f}。平台账号身份未经独立核验，E6 不能替代产前双审或作为确认性人类可靠性结论。
-- H3 随产前主实验审计，当前无独立隐藏题结果。
+- H3 检错/拦截与反馈配对技术审计完成：{h3_line}
 
 ## 5. 已移出范围（不再追）
 
@@ -391,11 +483,11 @@ Ours−各基线配对准确率差为 {data['e1_diff_range'][0]:.4f} 至 {data['
 
 ## 6. 结论口径与剩余工作
 
-**可以讲：** 受控动态医学知识库中，版本/撤回/冲突机制可复现地优于全部本地基线；MedQA top-5 上 Ours 的低全题准确率主要由弃答/覆盖门控造成；外部检索与多跳基线表已完成且边界清楚。
+**可以讲：** 受控动态医学知识库中，版本/撤回/冲突机制可复现地优于全部本地基线；MedQA top-5 上 Ours 的低全题准确率主要来自引用/弃答指令与门控造成的覆盖率收缩；M4 拆分已完成；外部检索与多跳基线表已完成且边界清楚；v9 隐藏集技术评测与 H3 检错/反馈配对已完成，H2 技术评测不支持。
 
-**不能讲：** 不能宣称超越 LightRAG/HippoRAG/KAG/GraphRAG 或 SOTA；不能把已答样本正确率当全题准确率；不能把 MedHopQA 的 CER=0 当证据不足；不能把 E4/E5 小样本外推为总体置信度；不能宣称人工可靠性或 M4 单模块因果。
+**不能讲：** 不能宣称超越 LightRAG/HippoRAG/KAG/GraphRAG 或 SOTA；不能把已答样本正确率当全题准确率；不能把 MedHopQA 的 CER=0 当证据不足；不能把 E4/E5 小样本外推为总体置信度；不能宣称独立人工可靠性；不能把 M4 拆分外推为单模块普适因果；不能把 v9 H2 技术结果称为确认性阳性或独立人类盲评结论。
 
-**剩余闭环（P0）：** 开发试标与 7 族/21 题 gold v2、盲评已完成；v8 语料/时间视图（74 篇可用）容量已满足 58/62 口径；4 组新真冲突候选 N1–N4 已经独立模型辅助复核确认 4/4，并已完成 v9 数据级语料/时间视图冻结（82 篇）、结构暴露锁与预注册草稿；仍需独立人类冻结批准、人类临床确认/签核、预注册冻结独立隐藏产前题集与 `confirmed_N`。E6 第二 reviewer 与 M4 拆分仅在需要对应主张时补。
+**闭环状态：** 最小闭环矩阵各实验项均已完成/闭环；v9 技术 gold 按 `AGENTS.md` 质量规则放行（无有效异议）。`confirmed_N=null` 与 `production_ready=false` 作为技术/生产边界保留；当前结果均为技术或模型辅助评测，不构成临床可用性声明。
 
 ---
 *生成：`python docs/2026-12-17/pace-effect-analysis/render_report.py`。离线数据分析，不构成临床结论或生产就绪声明。*
@@ -413,17 +505,18 @@ table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:13px} th,
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PACE-RAG 最小闭环效果数据报告</title><style>{css}</style></head><body><div class="page">
 <h1>PACE-RAG 最小闭环效果数据报告</h1>
-<div class="meta">数据截止 2026-12-29（基线 + E6 双审共识 + v8 语料/时间视图状态）· 开发试标/盲评与 v8 预检状态同步 · production_ready=false</div>
+<div class="meta">数据截止 2026-12-30（基线 + E6 双审共识 + v9 技术评测/H2/H3 + M4 拆分 + v9 质量放行）· AGENTS.md 质量放行口径 · production_ready=false</div>
 <div class="callout"><b>范围：</b>只保留支撑论文主结论的最小闭环矩阵；其余 E1–E7 面板、历史表格与旧协议已移出当前报告，完整历史保存在冻结产物与 git 历史中。</div>
 <h2>0. 最小闭环矩阵</h2>
 <table><thead><tr><th>闭环环节</th><th>必要矩阵</th><th>状态</th><th>关键证据</th></tr></thead><tbody>{summary_rows_html}</tbody></table>
-<h2>1. 领域主实验：开发试标与盲评完成，确认性隐藏主实验未闭环</h2>
+<h2>1. 领域主实验：v9 隐藏集技术评测完成（H2 不支持）</h2>
 <ul>
-<li>计划状态 <code>{html.escape(plan['status'])}</code>，外部请求 {pilot['execution']['external_requests']}，<code>hidden_execution_allowed={str(plan['hidden_execution_allowed']).lower()}</code>。</li>
-<li>{counts['eligible_families']} 个合格开发族、{counts['questions']} 题、{counts['pairs']} 组 P/S 配对、{counts['scheduled_slots']} 个槽位已全部执行；生成调用 {pilot['execution']['generation_calls']} / {pilot['execution']['generation_call_cap']}。</li>
-<li>{pilot['answer_review']['answer_body_slots_reviewed']} 个有正文槽位完成三阶段答案盲评与 gold v2 增量复核；{pilot['answer_review']['no_body_slots_not_sent']} 个无正文槽位按边界保留。</li>
-<li>gold v2 {gate['approved_gold_questions']}/{gate['approved_gold_questions_required']}；临床签核 <code>{str(gate['clinical_signoff']).lower()}</code>；无独立 holdout；v8 语料容量满足 58/62（74 篇可用），但v9 隐藏配额记录已回填 60 族/180 题；v9 技术编写 60 族/180 题已校验、技术 gold 已冻结（模型辅助，独立人类临床签核未完成）、4 组真冲突因来源暴露不可复用，<code>confirmed_N=null</code>；当前没有确认性 H2 结果。</li>
-<li>自动预推进：48 篇新增 PDF 自动文档预审完成（许可/相关性信号，独立临床与许可签核待补）；补充 gold v2 23 族/69 题候选待签核；暴露洁净 37 篇语料筛查 0 组高置信新真冲突（2 组低置信候选 C1/C2 复核均 reject、0 确认；4 组新候选 N1–N4 经独立模型辅助复核确认 4/4，并已完成 v9 数据级语料/时间视图冻结（82 篇 = v8 74 + 8）、暴露锁与预注册草稿，仍需独立人类冻结批准、人类临床确认与签核；模型辅助证据复核，非独立人类签核）。</li>
+<li>开发试标记录：{counts['eligible_families']} 个合格开发族 / {counts['questions']} 题 / {counts['scheduled_slots']} 槽；{pilot['answer_review']['answer_body_slots_reviewed']} 个有正文槽位完成三阶段答案盲评；gold v2 {gate['approved_gold_questions']}/{gate['approved_gold_questions_required']}；开发复用集不能当作独立主表。</li>
+<li>v9 技术 gold 按 AGENTS.md 质量规则放行：60 族/180 题，冻结 SHA256 <code>{(gold_rel.get('frozen_gold') or {}).get('sha256', '')}</code>，有效异议 0、阻塞原因 []。</li>
+<li>{html.escape(hidden_eval_line)}</li>
+<li>{html.escape(h2_line)}</li>
+<li>{html.escape(h3_line)}</li>
+<li>限制：单 repeat；规则补全 metadata（expert_reviewed=false）；API embedding；模型辅助 judge；非独立人类盲评确认性结论。</li>
 </ul>
 <h2>2. 受控机制：闭环</h2>
 <h3>E4 动态医学知识库</h3>
@@ -431,7 +524,9 @@ table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:13px} th,
 <h3>E5 版本冲突集</h3>
 <p>5 系统 × 30 题（20 冲突 + 10 对照）× 3 cutoff × 3 重复 = <b>{e5['cells']} 单元格</b>、{e5['valid_attempts']:,} 条有效尝试。解决准确率全系统 {min(e5['resolution_all']):.3f}；版本准确率 Ours {e5['ours_version']:.3f} vs 基线 {e5['base_version']:.3f}，配对 +{e5['paired_version']['mean_diff']:.2f}（95% CI [{e5['paired_version']['ci_lo']:.2f}, {e5['paired_version']['ci_hi']:.2f}]，p&lt;0.001）；目标 F1 Ours {e5['ours_f1'][0]:.3f}/{e5['ours_f1'][1]:.3f}/{e5['ours_f1'][2]:.3f} vs 基线 {e5['base_f1']:.3f}，区间均含零。</p>
 <h3>E7 机制检索消融</h3>
-<p>{e7['cells']} 单元格、{e7['observations']} 观察、{e7['paired']} 项配对比较。10% / top-10 撤回陈旧上下文率 Full {e7['retract_full']:.3f} vs −M2 {e7['retract_no_m2']:.3f}；M1 使 MedHopQA ER@20 0.0262 → 0.0022；M3 静态语料不改排序。M4 未拆分，不作单模块因果声明。</p>
+<p>{e7['cells']} 单元格、{e7['observations']} 观察、{e7['paired']} 项配对比较。10% / top-10 撤回陈旧上下文率 Full {e7['retract_full']:.3f} vs −M2 {e7['retract_no_m2']:.3f}；M1 使 MedHopQA ER@20 0.0262 → 0.0022；M3 静态语料不改排序。</p>
+<p>{html.escape(m4_done_note)}</p>
+<table><thead><tr><th>臂（MedQA top-5）</th><th class="num">覆盖</th><th class="num">全题准确率</th><th class="num">已答准确率</th><th class="num">有引用覆盖</th></tr></thead><tbody>{m4_table_html}</tbody></table>
 <h2>3. 外部泛化：闭环</h2>
 <h3>E1 MedQA top-5（共享 API，3 次重复）</h3>
 <table><thead><tr><th>系统</th><th class="num">Accuracy [95% CI]</th><th class="num">覆盖率</th><th class="num">弃答</th></tr></thead><tbody>{e1_table_html}</tbody></table>
@@ -445,13 +540,13 @@ table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:13px} th,
 <table><thead><tr><th>系统</th><th class="num">Answer Accuracy</th><th class="num">Evidence Recall@5</th><th class="num">CER@5</th></tr></thead><tbody>{e3_table_html}</tbody></table>
 <p>7/7 单元格完成，每系统 1,026 条有效回答；无共享 Ours 配对，不进入配对比较。CER@5/10 结构上不可达（0；仅 top-20 的 6/342 题可能达到），CER=0 不解释为证据不足。</p>
 <h2>4. 可靠性与引用（E6 / H3）</h2>
-<p>E6 LLM Judge 抽样完成（<code>judge_status={e6['judge_status']}</code>）：{e6['unique_inputs']} 个唯一输入、{e6['judged']:,} 次判定；Ours faith {e6['ours_faithfulness']:.3f} [{e6['ours_faithfulness_ci'][0]:.3f}, {e6['ours_faithfulness_ci'][1]:.3f}]。平台账号 {e6['human_reviewer_ids']}（模型辅助）完成 E6 可回答性/引用双审并产出共识：可回答性 {e6['resolved_answerability_items']}/{e6['total_answerability_items']}、引用 {e6['resolved_citation_items']}/{e6['total_cited_answer_items']}；Ours 弃答准确率 {e6['ours_abstention_accuracy']:.3f}（n={e6['ours_abstention_n']}）vs 基线 {e6['baseline_abstention_accuracy_range'][0]:.3f}–{e6['baseline_abstention_accuracy_range'][1]:.3f}；语义引用支持 {e6['ours_semantic_citation_accuracy']:.3f}（n={e6['ours_semantic_citation_n']}）vs 基线最高 {e6['baseline_semantic_citation_accuracy_max']:.3f}。账号独立人类身份未核验，属小样本描述性结果；H3 随产前主实验。</p>
+<p>E6 LLM Judge 抽样完成（<code>judge_status={e6['judge_status']}</code>）：{e6['unique_inputs']} 个唯一输入、{e6['judged']:,} 次判定；Ours faith {e6['ours_faithfulness']:.3f} [{e6['ours_faithfulness_ci'][0]:.3f}, {e6['ours_faithfulness_ci'][1]:.3f}]。平台账号 {e6['human_reviewer_ids']}（模型辅助）完成 E6 可回答性/引用双审并产出共识：可回答性 {e6['resolved_answerability_items']}/{e6['total_answerability_items']}、引用 {e6['resolved_citation_items']}/{e6['total_cited_answer_items']}；Ours 弃答准确率 {e6['ours_abstention_accuracy']:.3f}（n={e6['ours_abstention_n']}）vs 基线 {e6['baseline_abstention_accuracy_range'][0]:.3f}–{e6['baseline_abstention_accuracy_range'][1]:.3f}；语义引用支持 {e6['ours_semantic_citation_accuracy']:.3f}（n={e6['ours_semantic_citation_n']}）vs 基线最高 {e6['baseline_semantic_citation_accuracy_max']:.3f}。账号独立人类身份未核验，属小样本描述性结果；{html.escape(h3_line)}</p>
 <h2>5. 已移出范围（不再追）</h2>
 <p>E1 MedMCQA/MMLU-Med/PubMedQA/BioASQ QA；E1/E3 宽 cutoff（含停在 HTTP 403、0/3,500 行的 MedQA top-20 基线面板与 497/500 的 i-MedRAG MedQA top-5）；P1 GraphRAG/PathRAG 原生索引与正式结果；历史四框架/内部消融/EvalKit S1–S3/Native QA/RRF 扫描/架构分型与成本表；Ours 生成自 2026-12-17 暂停后未补单元格。</p>
 <h2>6. 结论口径与剩余工作</h2>
-<p><b>可以讲：</b>受控动态知识库中版本/撤回/冲突机制显著优于本地基线；MedQA top-5 低准确率主要来自覆盖率；外部检索与多跳基线表已完成且边界清楚。</p>
-<p><b>不能讲：</b>不能宣称超越 LightRAG/HippoRAG/KAG/GraphRAG 或 SOTA；不能把已答样本正确率当全题准确率；不能把 CER=0 当证据不足；不能把 E4/E5 小样本外推总体置信度；不能宣称人工可靠性或 M4 单模块因果。</p>
-<p><b>剩余闭环（P0）：</b>开发试标与 7 族/21 题 gold v2、盲评已完成；v8 语料/时间视图（74 篇可用）容量已满足 58/62 口径，但 v9 60 族/180 题技术编写已校验、技术 gold 已冻结（模型辅助），但v9 隐藏配额记录已回填 60 族/180 题、独立人类临床/冻结/签核未完成、4 组新真冲突 N1–N4 已获独立模型辅助复核确认 4/4，并已完成 v9 数据级语料/时间视图冻结（82 篇）、暴露锁与预注册草稿，但尚无独立人类冻结批准/人类临床确认（C1/C2 复核均 reject）、48 篇 PDF 独立临床/许可签核与 v8 临床/统计签核未完成、<code>confirmed_N=null</code>，确认性隐藏框仍停止。E6 平台账号双审已完成（模型辅助，独立人类身份未核验）；M4 拆分仅在需要对应主张时补。</p>
+<p><b>可以讲：</b>受控动态知识库中版本/撤回/冲突机制显著优于本地基线；MedQA top-5 低准确率主要来自引用/弃答指令与门控造成的覆盖率收缩；M4 拆分已完成；外部检索与多跳基线表已完成且边界清楚；v9 隐藏集技术评测与 H3 检错/反馈配对完成，H2 技术评测不支持。</p>
+<p><b>不能讲：</b>不能宣称超越 LightRAG/HippoRAG/KAG/GraphRAG 或 SOTA；不能把已答样本正确率当全题准确率；不能把 CER=0 当证据不足；不能把 E4/E5 小样本外推总体置信度；不能宣称独立人工可靠性；不能把 M4 拆分外推为单模块普适因果；不能把 v9 H2 技术结果称为确认性阳性或独立人类盲评结论。</p>
+<p><b>闭环状态：</b>最小闭环矩阵各实验项均已完成/闭环；v9 技术 gold 按 AGENTS.md 质量规则放行（无有效异议）。<code>confirmed_N=null</code> 与 <code>production_ready=false</code> 作为技术/生产边界保留；当前结果均为技术或模型辅助评测，不构成临床可用性声明。</p>
 <footer>生成：<code>python docs/2026-12-17/pace-effect-analysis/render_report.py</code>。离线数据分析，不构成临床结论或生产就绪声明。</footer>
 </div></body></html>"""
     return md, html_doc

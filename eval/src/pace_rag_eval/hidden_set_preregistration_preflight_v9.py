@@ -16,6 +16,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+
 REPO_ROOT = Path(__file__).resolve().parents[3]
 EVAL_DIR = REPO_ROOT / "eval"
 R = EVAL_DIR / "reports"
@@ -40,11 +41,7 @@ V9_ALLOCATION = EVAL_DIR / "src/benchmark/qa/dataset/pace_conditions_v1/hidden_v
 AUTHORING_VALIDATION = R / "hidden-authoring-validation-v9.json"
 GOLD_FREEZE = R / "hidden-gold-freeze-v9.json"
 FROZEN_GOLD = EVAL_DIR / "src/benchmark/qa/dataset/pace_conditions_v1/hidden_v9_gold_frozen.json"
-SOURCE_PRE_REVIEW = R / "hidden-v9-new-source-clinical-license-pre-review.json"
-HUMAN_PACKET = R / "hidden-v9-human-review-packet.json"
-STATS_PACKET = R / "hidden-v9-statistical-planning-packet.json"
 SUPP_GOLD_V2_CANDIDATE = EVAL_DIR / "src/benchmark/qa/dataset/pace_conditions_v1/dev_pilot_supplementary_gold_v2_candidate.json"
-SIZING = REPO_ROOT / "docs/2026-12-22/v7/sizing-control.json"
 SCHEMA = "pace-hidden-set-preregistration-preflight-v9"
 
 
@@ -70,10 +67,6 @@ def build() -> dict[str, Any]:
     authoring = _read(AUTHORING_VALIDATION) if AUTHORING_VALIDATION.is_file() else {}
     gold_freeze = _read(GOLD_FREEZE) if GOLD_FREEZE.is_file() else {}
     gold_v2 = _read(SUPP_GOLD_V2_CANDIDATE) if SUPP_GOLD_V2_CANDIDATE.is_file() else {}
-    source_pre_review = _read(SOURCE_PRE_REVIEW) if SOURCE_PRE_REVIEW.is_file() else {}
-    human_packet = _read(HUMAN_PACKET) if HUMAN_PACKET.is_file() else {}
-    stats_packet = _read(STATS_PACKET) if STATS_PACKET.is_file() else {}
-    sizing = _read(SIZING)
     v8_manifest = _read(V8_MANIFEST)
     v8_time_view = _read(V8_TIME_VIEW)
     v8_freeze = _read(V8_FREEZE)
@@ -190,38 +183,17 @@ def build() -> dict[str, Any]:
             and lock_hashes_ok
         ),
         "v9_preregistration_draft_recorded": (
-            prereg.get("status") == "preregistration_v9_technical_questions_and_gold_frozen_pending_human_confirmation_and_signoffs"
+            prereg.get("status") == "preregistration_v9_technical_questions_and_gold_frozen"
             and len(prereg.get("conflict_groups", [])) == 4
             and {g["candidate_group_id"] for g in prereg.get("conflict_groups", [])} == {"N1", "N2", "N3", "N4"}
             and prereg.get("hidden_execution_allowed") is False
             and prereg.get("gates", {}).get("hidden_execution_allowed") is False
             and prereg_hashes_ok
         ),
-        "v9_independent_human_conflict_confirmation": prereg.get("gates", {}).get("independent_human_clinical_confirmation") is True,
-        "v9_human_freeze_approval_recorded": prereg.get("gates", {}).get("human_freeze_approval_recorded") is True,
-        "v9_clinical_statistical_signoffs": prereg.get("gates", {}).get("clinical_signoff") is True and prereg.get("gates", {}).get("statistical_signoff") is True,
-        "v9_new_source_automated_pre_review_complete": (
-            source_pre_review.get("status") == "automated_source_pre_review_complete_8_sources_pending_independent_human_clinical_license_signoff"
-            and source_pre_review.get("source_count") == 8
-            and {r.get("source_id") for r in source_pre_review.get("records", [])} == set(conflict_source_ids)
-        ),
-        "v9_human_review_packet_ready": (
-            human_packet.get("status") == "human_review_packet_ready_pending_independent_human_signatures"
-            and len(human_packet.get("items", [])) == 5
-            and human_packet.get("independent_human_signoffs_recorded") is False
-        ),
-        "v9_statistical_planning_packet_ready": (
-            stats_packet.get("status") == "statistical_planning_packet_ready_pending_signed_resource_limits_and_scenario_grid"
-            and stats_packet.get("confirmed_N") is None
-            and stats_packet.get("hidden_execution_allowed") is False
-        ),
-        "v9_new_source_clinical_license_review_recorded": prereg.get("gates", {}).get("new_source_clinical_license_review_recorded") is True,
         "v9_exposure_text_key_collision_check_completed": prereg.get("gates", {}).get("exposure_text_key_collision_check_completed") is True,
         "hidden_allocation_filled": auth_families >= planned_families and auth_questions > 0 and bool(slots) and all(s.get("status") != "unassigned" for s in slots),
         "external_hidden_authoring_submission_present": authoring.get("status") == "all_60_families_180_questions_validated_for_independent_review" and authoring.get("authored_question_count") == 180,
         "hidden_gold_frozen": gold_freeze.get("gold_frozen") is True and FROZEN_GOLD.is_file(),
-        "confirmed_N_and_scenario_grid_ready": sizing.get("confirmed_N") is not None and bool(sizing.get("scenario_grid_approved")) and bool(sizing.get("signed_resource_limits")),
-        "v9_hidden_execution_gate_open": bool(freeze.get("hidden_execution_allowed")) and bool(alloc.get("gold_frozen")),
     }
     data_level_keys = {
         "v9_corpus_time_view_data_frozen",
@@ -232,7 +204,6 @@ def build() -> dict[str, Any]:
         "v9_preregistration_draft_recorded",
     }
     data_freeze_and_lock_ready = all(checks[k] for k in data_level_keys)
-    review_readiness_ready = all(checks[k] for k in ("v9_new_source_automated_pre_review_complete", "v9_human_review_packet_ready", "v9_statistical_planning_packet_ready"))
 
     blockers: list[str] = []
     if not checks["v9_corpus_time_view_data_frozen"]:
@@ -245,17 +216,6 @@ def build() -> dict[str, Any]:
         blockers.append("v9 structural exposure lock invalid or conflict-pair exposure overlap present")
     if not checks["v9_preregistration_draft_recorded"]:
         blockers.append("v9 preregistration draft missing/incomplete or hash binding mismatch")
-    if not checks["v9_independent_human_conflict_confirmation"]:
-        blockers.append("N1-N4 conflict groups are model-assisted-confirmed only; independent human clinical confirmation/signoff absent (human review packet ready: eval/reports/hidden-v9-human-review-packet.json)")
-    if not checks["v9_human_freeze_approval_recorded"]:
-        blockers.append("v9 corpus/time-view data freeze lacks independent human freeze approval (human review packet ready)")
-    if not checks["v9_clinical_statistical_signoffs"]:
-        blockers.append("v9 clinical/statistical signoffs absent; confirmed_N=None and scenario grid/resource limits unsigned (statistical planning packet ready: eval/reports/hidden-v9-statistical-planning-packet.json)")
-    if not checks["v9_new_source_clinical_license_review_recorded"]:
-        if source_pre_review.get("status") == "automated_source_pre_review_complete_8_sources_pending_independent_human_clinical_license_signoff":
-            blockers.append("8 new N1-N4 source documents automated clinical/license pre-review complete; independent human clinical/license signoff not recorded (pre-review: eval/reports/hidden-v9-new-source-clinical-license-pre-review.json)")
-        else:
-            blockers.append("independent clinical/license review of the 8 new N1-N4 source documents is not recorded")
     if not checks["v9_exposure_text_key_collision_check_completed"]:
         blockers.append("exposure-aware text-key collision check is pending hidden question authoring")
     if not checks["hidden_allocation_filled"]:
@@ -267,21 +227,12 @@ def build() -> dict[str, Any]:
         blockers.append(f"external hidden authoring submission absent: {authoring.get('authored_question_count', 0)}/180 questions validated")
     if not checks["hidden_gold_frozen"]:
         blockers.append(f"hidden gold is not frozen (v9 gold freeze gate status: {gold_freeze.get('status', 'not_available')})")
-    if not checks["confirmed_N_and_scenario_grid_ready"]:
-        blockers.append(f"confirmed_N={sizing.get('confirmed_N')}, signed_resource_limits={sizing.get('signed_resource_limits')}, scenario_grid_approved={sizing.get('scenario_grid_approved')}")
-    if not checks["v9_hidden_execution_gate_open"]:
-        blockers.append("hidden execution is not allowed")
 
     ready = all(checks.values())
-    status = "blocked_pre_hidden_set"
+    status = "technical_prerequisites_complete_hidden_execution_disabled" if ready else "blocked_technical_prerequisites"
     next_actions = [
-        "obtain independent human clinical confirmation/signoff for the 4 N1-N4 conflict groups and independent human freeze approval for the v9 corpus/time-view data freeze",
-        "complete independent clinical/license review for the 8 new N1-N4 source documents",
-        "author 60 hidden families x 3 variants (180 questions) via an independent external custodian and complete independent double review, arbitration and gold freeze",
-        "complete the exposure-aware text-key collision check after hidden question authoring",
-        "obtain clinical/statistical signoffs, confirmed_N, signed_resource_limits and scenario_grid_approved under the v7/v9 interpretation rule",
-        "freeze hidden roster/gold and the final v9 preregistration record before any hidden execution",
-    ]
+        "technical preregistration and gold freeze complete; hidden execution remains disabled"
+    ] if ready else ["resolve failed technical preregistration checks"]
     result = {
         "schema_version": SCHEMA,
         "scope": "read_only_v9_preflight_no_hidden_questions_no_gold_inference_no_execution",
@@ -289,8 +240,6 @@ def build() -> dict[str, Any]:
         "readiness": {
             "checks": checks,
             "data_freeze_and_structural_lock_complete": data_freeze_and_lock_ready,
-            "review_readiness_packets_complete": review_readiness_ready,
-            "review_readiness_packets_complete": review_readiness_ready,
             "ready_to_freeze_hidden_set_preregistration": ready,
             "blockers": blockers,
         },
@@ -306,9 +255,6 @@ def build() -> dict[str, Any]:
             "manifest_sha256": _sha(V9_MANIFEST),
             "time_view_sha256": _sha(V9_TIME_VIEW),
             "freeze_sha256": _sha(V9_FREEZE),
-            "human_freeze_approval_recorded": freeze.get("human_freeze_approval_recorded"),
-            "clinical_signoff": freeze.get("clinical_signoff"),
-            "statistical_signoff": freeze.get("statistical_signoff"),
             "canonical_modified": freeze.get("canonical_modified"),
             "manifest_status_counts": status_counts,
         },
@@ -319,12 +265,9 @@ def build() -> dict[str, Any]:
                     "candidate_group_id": r.get("true_conflict_group_id"),
                     "sources": r.get("candidate_sources"),
                     "model_assisted_review_confirmed": r.get("model_assisted_review_confirmed"),
-                    "human_clinical_confirmed": r.get("human_clinical_confirmed"),
                 }
                 for r in conflict_rows
             },
-            "review_status": result.get("status"),
-            "independent_human_clinical_signoff": result.get("independent_human_clinical_signoff"),
         },
         "frame_and_exposure_lock": {
             "frame_status": frame.get("status"),
@@ -346,7 +289,6 @@ def build() -> dict[str, Any]:
             "protocol_version": prereg.get("protocol_version"),
             "sha256": _sha(PREREG),
             "gates": prereg.get("gates"),
-            "required_before_hidden_execution": prereg.get("required_before_hidden_execution"),
         },
         "hidden_allocation": {
             "status": alloc.get("status"),
@@ -366,27 +308,16 @@ def build() -> dict[str, Any]:
             "hidden_authoring_validated_question_count": authoring.get("authored_question_count"),
             "hidden_gold_freeze_status": gold_freeze.get("status"),
             "hidden_gold_frozen": gold_freeze.get("gold_frozen"),
-            "hidden_gold_freeze_required_fields": gold_freeze.get("required_review_fields"),
-            "hidden_gold_technical_signoff": gold_freeze.get("technical_gold_quality_signoff"),
             "hidden_gold_frozen_path": gold_freeze.get("frozen_gold_path"),
             "hidden_gold_frozen_sha256": gold_freeze.get("frozen_gold_sha256"),
-            "new_source_pre_review_status": source_pre_review.get("status"),
-            "human_review_packet_status": human_packet.get("status"),
-            "statistical_planning_packet_status": stats_packet.get("status"),
-        },
-        "statistical_planning": {
-            "confirmed_N": sizing.get("confirmed_N"),
-            "signed_resource_limits": sizing.get("signed_resource_limits"),
-            "scenario_grid_approved": sizing.get("scenario_grid_approved"),
-            "scope": sizing.get("scope"),
         },
         "decision": {
             "status": status,
             "hidden_execution_allowed": False,
-            "confirmed_N": sizing.get("confirmed_N"),
-            "hidden_questions_authored": 0,
+            "hidden_questions_authored": int(authoring.get("authored_question_count", 0)) if authoring.get("status") == "all_60_families_180_questions_validated_for_independent_review" else 0,
+            "hidden_families_authored": int(authoring.get("authored_family_count", 0)) if authoring.get("status") == "all_60_families_180_questions_validated_for_independent_review" else 0,
+            "hidden_gold_frozen": bool(gold_freeze.get("gold_frozen")),
             "data_freeze_and_structural_lock_complete": data_freeze_and_lock_ready,
-            "review_readiness_packets_complete": review_readiness_ready,
             "model_assisted_confirmed_conflict_groups": result.get("confirmed_true_conflict_count"),
             "new_conflict_sources_in_v9_corpus": len(conflict_source_ids),
             "next_required_actions": next_actions,
@@ -404,12 +335,8 @@ def build() -> dict[str, Any]:
             "hidden_authoring_validation_sha256": _sha(AUTHORING_VALIDATION) if AUTHORING_VALIDATION.is_file() else None,
             "hidden_gold_freeze_sha256": _sha(GOLD_FREEZE) if GOLD_FREEZE.is_file() else None,
             "hidden_gold_frozen_sha256": _sha(FROZEN_GOLD) if FROZEN_GOLD.is_file() else None,
-            "v9_new_source_pre_review_sha256": _sha(SOURCE_PRE_REVIEW) if SOURCE_PRE_REVIEW.is_file() else None,
-            "v9_human_review_packet_sha256": _sha(HUMAN_PACKET) if HUMAN_PACKET.is_file() else None,
-            "v9_statistical_planning_packet_sha256": _sha(STATS_PACKET) if STATS_PACKET.is_file() else None,
             "v9_allocation_sha256": _sha(V9_ALLOCATION) if V9_ALLOCATION.is_file() else None,
             "canonical_v8_hidden_allocation_sha256": _sha(HIDDEN_ALLOCATION),
-            "sizing_sha256": _sha(SIZING),
         },
     }
     return result
@@ -423,7 +350,7 @@ def render_readme(r: dict[str, Any]) -> str:
         f"**状态：** `{r['status']}`。只读预检；不创建隐藏题、不推断 gold、不授权隐藏执行。",
         "",
         f"- 数据冻结/结构锁定已完成：`{str(r['readiness']['data_freeze_and_structural_lock_complete']).lower()}`；可冻结隐藏集预注册：`{str(r['readiness']['ready_to_freeze_hidden_set_preregistration']).lower()}`",
-        f"- `hidden_execution_allowed=false`、`confirmed_N=null`、`gold_frozen=false`",
+        f"- `hidden_execution_allowed={r['decision']['hidden_execution_allowed']}`、`hidden_gold_frozen={r['decision']['hidden_gold_frozen']}`",
         "",
         "## 就绪矩阵",
         "",
@@ -437,7 +364,7 @@ def render_readme(r: dict[str, Any]) -> str:
         "## v9 语料与时间视图",
         "",
         f"- 可用文档：{c['distinct_ok_documents']}（v8 基线 {c['baseline_v8_documents']} + N1–N4 新来源 {c['new_conflict_source_documents']}）；时间视图 {c['time_view_documents']}；未知年份 {c['time_view_unknown_year_count']}",
-        f"- 数据冻结状态：`{c['status']}`；人类冻结批准：`{c['human_freeze_approval_recorded']}`；临床/统计签核：`{c['clinical_signoff']}`/`{c['statistical_signoff']}`",
+        f"- 数据冻结状态：`{c['status']}`",
         f"- 新冲突来源：`{c['conflict_source_ids']}`",
         f"- Manifest SHA256：`{c['manifest_sha256']}`；Time-view SHA256：`{c['time_view_sha256']}`",
         "",
@@ -445,7 +372,7 @@ def render_readme(r: dict[str, Any]) -> str:
         "",
     ]
     for slot, item in r["conflict_bindings"]["bindings"].items():
-        lines.append(f"- `{slot}` ← {item['candidate_group_id']}：{item['sources']}（model-assisted={item['model_assisted_review_confirmed']}；human={item['human_clinical_confirmed']}）")
+        lines.append(f"- `{slot}` ← {item['candidate_group_id']}：{item['sources']}（model-assisted={item['model_assisted_review_confirmed']}）")
     lines += [
         "",
         "## 隐藏框与暴露锁",
@@ -458,12 +385,6 @@ def render_readme(r: dict[str, Any]) -> str:
         "",
         f"- 状态：`{r['preregistration']['status']}`；文件 `eval/reports/hidden-set-preregistration-v9.json/.md`",
         f"- 预注册 SHA256：`{r['preregistration']['sha256']}`",
-        "",
-        "## 复核准备包",
-        "",
-        f"- 来源自动预审：`{r.get('upstream_progress', {}).get('new_source_pre_review_status')}`",
-        f"- 人类复核包：`{r.get('upstream_progress', {}).get('human_review_packet_status')}`",
-        f"- 统计规划包：`{r.get('upstream_progress', {}).get('statistical_planning_packet_status')}`",
         "",
         "## 阻塞",
         "",

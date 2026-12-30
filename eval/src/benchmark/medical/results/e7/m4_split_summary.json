@@ -1,0 +1,362 @@
+{
+  "arms": {
+    "citation_prompt_choice_gate": {
+      "accuracy_all": 0.32266666666666666,
+      "answered_accuracy": 0.969939879759519,
+      "citation_rate_answered": 0.8136272545090181,
+      "cited_answer_coverage": 0.27066666666666667,
+      "coverage": 0.33266666666666667,
+      "mean_citations_answered": 1.062124248496994,
+      "n_answered": 499,
+      "n_attempts": 1500,
+      "n_cited_answered": 406,
+      "n_correct": 484,
+      "n_model_abstention_text": 0
+    },
+    "citation_prompt_gate": {
+      "accuracy_all": 0.26066666666666666,
+      "answered_accuracy": 0.9630541871921182,
+      "citation_rate_answered": 1.0,
+      "cited_answer_coverage": 0.27066666666666667,
+      "coverage": 0.27066666666666667,
+      "mean_citations_answered": 1.3054187192118227,
+      "n_answered": 406,
+      "n_attempts": 1500,
+      "n_cited_answered": 406,
+      "n_correct": 391,
+      "n_model_abstention_text": 0
+    },
+    "citation_prompt_no_gate": {
+      "accuracy_all": 0.3253333333333333,
+      "answered_accuracy": 0.9682539682539683,
+      "citation_rate_answered": 0.8154761904761905,
+      "cited_answer_coverage": 0.274,
+      "coverage": 0.336,
+      "mean_citations_answered": 1.0615079365079365,
+      "n_answered": 504,
+      "n_attempts": 1500,
+      "n_cited_answered": 411,
+      "n_correct": 488,
+      "n_model_abstention_text": 530
+    },
+    "full_bundled": {
+      "accuracy_all": 0.02266666666666667,
+      "answered_accuracy": 0.9444444444444444,
+      "citation_rate_answered": 1.0,
+      "cited_answer_coverage": 0.024,
+      "coverage": 0.024,
+      "mean_citations_answered": 1.3055555555555556,
+      "n_answered": 36,
+      "n_attempts": 1500,
+      "n_cited_answered": 36,
+      "n_correct": 34,
+      "n_model_abstention_text": 1464
+    },
+    "plain_gate_replay": {
+      "accuracy_all": 0.0,
+      "answered_accuracy": null,
+      "citation_rate_answered": null,
+      "cited_answer_coverage": 0.0,
+      "coverage": 0.0,
+      "mean_citations_answered": null,
+      "n_answered": 0,
+      "n_attempts": 1500,
+      "n_cited_answered": 0,
+      "n_correct": 0,
+      "n_model_abstention_text": 0
+    },
+    "plain_no_gate": {
+      "accuracy_all": 0.9513333333333334,
+      "answered_accuracy": 0.9513333333333334,
+      "citation_rate_answered": 0.0,
+      "cited_answer_coverage": 0.0,
+      "coverage": 1.0,
+      "mean_citations_answered": 0.0,
+      "n_answered": 1500,
+      "n_attempts": 1500,
+      "n_cited_answered": 0,
+      "n_correct": 1427,
+      "n_model_abstention_text": 0
+    }
+  },
+  "coverage_accuracy_citation_curve": {
+    "final_format_gate": {
+      "accuracy_all": 0.32266666666666666,
+      "answered_accuracy": 0.969939879759519,
+      "citation_rate_answered": 0.8136272545090181,
+      "cited_answer_coverage": 0.27066666666666667,
+      "coverage": 0.33266666666666667,
+      "mean_citations_answered": 1.062124248496994,
+      "n_answered": 499,
+      "n_attempts": 1500,
+      "n_cited_answered": 406,
+      "n_correct": 484,
+      "n_model_abstention_text": 0
+    },
+    "final_format_plus_citation_gate": {
+      "accuracy_all": 0.26066666666666666,
+      "answered_accuracy": 0.9630541871921182,
+      "citation_rate_answered": 1.0,
+      "cited_answer_coverage": 0.27066666666666667,
+      "coverage": 0.27066666666666667,
+      "mean_citations_answered": 1.3054187192118227,
+      "n_answered": 406,
+      "n_attempts": 1500,
+      "n_cited_answered": 406,
+      "n_correct": 391,
+      "n_model_abstention_text": 0
+    },
+    "full_bundled_original": {
+      "accuracy_all": 0.02266666666666667,
+      "answered_accuracy": 0.9444444444444444,
+      "citation_rate_answered": 1.0,
+      "cited_answer_coverage": 0.024,
+      "coverage": 0.024,
+      "mean_citations_answered": 1.3055555555555556,
+      "n_answered": 36,
+      "n_attempts": 1500,
+      "n_cited_answered": 36,
+      "n_correct": 34,
+      "n_model_abstention_text": 1464
+    },
+    "no_gate_relaxed_parse": {
+      "accuracy_all": 0.3253333333333333,
+      "answered_accuracy": 0.9682539682539683,
+      "citation_rate_answered": 0.8154761904761905,
+      "cited_answer_coverage": 0.274,
+      "coverage": 0.336,
+      "mean_citations_answered": 1.0615079365079365,
+      "n_answered": 504,
+      "n_attempts": 1500,
+      "n_cited_answered": 411,
+      "n_correct": 488,
+      "n_model_abstention_text": 530
+    },
+    "plain_prompt_plus_full_gate_illustrative": {
+      "accuracy_all": 0.0,
+      "answered_accuracy": null,
+      "citation_rate_answered": null,
+      "cited_answer_coverage": 0.0,
+      "coverage": 0.0,
+      "mean_citations_answered": null,
+      "n_answered": 0,
+      "n_attempts": 1500,
+      "n_cited_answered": 0,
+      "n_correct": 0,
+      "n_model_abstention_text": 0
+    }
+  },
+  "inputs": {
+    "e7_raw_sha256": "f47e135942c6131c9e8974d62794eceff7c9941d91d00c6d987080b8576cdf5c",
+    "m4_split_raw_rows": 1500,
+    "m4_split_raw_sha256": "9cc4deb7d54cca72ad9cf2ea654c53f15e3c82dc2eb7c45af77532ddea8cc13b"
+  },
+  "interpretation": {
+    "abstention_instruction_increment": "Adding the explicit insufficient-evidence instruction to Full (both with gate) lowers coverage from 27.1% to 2.4% and overall accuracy from 26.1% to 2.3%.",
+    "citation_instruction_effect": "Citation/format prompt alone lowers coverage from 100.0% to 33.6% while answered accuracy is 96.8% vs 95.1% without gate and cited-answer coverage rises to 27.4%.",
+    "coupled_full_minus_plain": "Bundled M4 changes coverage by -97.6% and overall accuracy by -92.9%.",
+    "gate_effect": "Under the citation prompt, deterministic final-format + citation gate lowers coverage from 33.6% to 27.1% (final-format gate alone 33.3%); answered accuracy stays 96.3% vs 96.8%, so the gate mostly trades coverage for citation compliance, not answered correctness.",
+    "gate_without_citation_instruction": "Applying the citation-requiring gate to the plain prompt yields 0.0% coverage because no answers contain citations; the bundle is coupled and cannot be interpreted as gate-only."
+  },
+  "limitations": [
+    "Historical E7 local MedCPT protocol; Full/no-M4 rows are existing cached generations, new citation-prompt arm is freshly generated; not a shared-API/BGE-M3 replication.",
+    "Citation presence/label validity is deterministic; semantic support of each citation is not adjudicated here.",
+    "Single generator model; gate replay is deterministic, no new gate model calls.",
+    "Answer coverage/accuracy tradeoff is on public exam QA and not a clinical quality/confirmatory claim."
+  ],
+  "outcome_reasons": {
+    "citation_prompt_choice_gate": {
+      "answered": 499,
+      "invalid_choice": 471,
+      "model_abstention": 530
+    },
+    "citation_prompt_gate": {
+      "answered": 406,
+      "invalid_choice": 471,
+      "missing_citation": 93,
+      "model_abstention": 530
+    },
+    "full_bundled": {
+      "answered": 36,
+      "model_abstention": 1464
+    },
+    "plain_gate_replay": {
+      "missing_citation": 1500
+    }
+  },
+  "paired_question_differences": {
+    "citation_prompt_choice_gate - citation_prompt_no_gate": {
+      "accuracy_all": {
+        "ci_hi": -0.0006666666666666668,
+        "ci_lo": -0.005333333333333334,
+        "mean_diff": -0.002666666666666667,
+        "n": 500,
+        "p_value": 0.062993700629937,
+        "significant": true
+      },
+      "cited_answer_coverage": {
+        "ci_hi": -0.0006666666666666668,
+        "ci_lo": -0.006666666666666667,
+        "mean_diff": -0.003333333333333334,
+        "n": 500,
+        "p_value": 0.024397560243975602,
+        "significant": true
+      },
+      "coverage": {
+        "ci_hi": -0.0006666666666666668,
+        "ci_lo": -0.006666666666666667,
+        "mean_diff": -0.003333333333333334,
+        "n": 500,
+        "p_value": 0.024397560243975602,
+        "significant": true
+      }
+    },
+    "citation_prompt_gate - citation_prompt_no_gate": {
+      "accuracy_all": {
+        "ci_hi": -0.05,
+        "ci_lo": -0.08,
+        "mean_diff": -0.06466666666666666,
+        "n": 500,
+        "p_value": 9.999000099990002e-05,
+        "significant": true
+      },
+      "cited_answer_coverage": {
+        "ci_hi": -0.0006666666666666668,
+        "ci_lo": -0.006666666666666667,
+        "mean_diff": -0.003333333333333334,
+        "n": 500,
+        "p_value": 0.024397560243975602,
+        "significant": true
+      },
+      "coverage": {
+        "ci_hi": -0.050666666666666665,
+        "ci_lo": -0.08066666666666668,
+        "mean_diff": -0.06533333333333333,
+        "n": 500,
+        "p_value": 9.999000099990002e-05,
+        "significant": true
+      }
+    },
+    "citation_prompt_no_gate - plain_no_gate": {
+      "accuracy_all": {
+        "ci_hi": -0.5913333333333334,
+        "ci_lo": -0.6606666666666667,
+        "mean_diff": -0.626,
+        "n": 500,
+        "p_value": 9.999000099990002e-05,
+        "significant": true
+      },
+      "cited_answer_coverage": {
+        "ci_hi": 0.30666666666666664,
+        "ci_lo": 0.242,
+        "mean_diff": 0.274,
+        "n": 500,
+        "p_value": 9.999000099990002e-05,
+        "significant": true
+      },
+      "coverage": {
+        "ci_hi": -0.6306666666666667,
+        "ci_lo": -0.6966666666666668,
+        "mean_diff": -0.664,
+        "n": 500,
+        "p_value": 9.999000099990002e-05,
+        "significant": true
+      }
+    },
+    "full_bundled - citation_prompt_gate": {
+      "accuracy_all": {
+        "ci_hi": -0.208,
+        "ci_lo": -0.268,
+        "mean_diff": -0.238,
+        "n": 500,
+        "p_value": 9.999000099990002e-05,
+        "significant": true
+      },
+      "cited_answer_coverage": {
+        "ci_hi": -0.21666666666666665,
+        "ci_lo": -0.2773333333333333,
+        "mean_diff": -0.24666666666666665,
+        "n": 500,
+        "p_value": 9.999000099990002e-05,
+        "significant": true
+      },
+      "coverage": {
+        "ci_hi": -0.21666666666666665,
+        "ci_lo": -0.2773333333333333,
+        "mean_diff": -0.24666666666666665,
+        "n": 500,
+        "p_value": 9.999000099990002e-05,
+        "significant": true
+      }
+    },
+    "full_bundled - plain_no_gate": {
+      "accuracy_all": {
+        "ci_hi": -0.9066666666666666,
+        "ci_lo": -0.9493333333333333,
+        "mean_diff": -0.9286666666666668,
+        "n": 500,
+        "p_value": 9.999000099990002e-05,
+        "significant": true
+      },
+      "cited_answer_coverage": {
+        "ci_hi": 0.03733333333333333,
+        "ci_lo": 0.012,
+        "mean_diff": 0.024,
+        "n": 500,
+        "p_value": 0.0011998800119988001,
+        "significant": true
+      },
+      "coverage": {
+        "ci_hi": -0.9626666666666667,
+        "ci_lo": -0.988,
+        "mean_diff": -0.976,
+        "n": 500,
+        "p_value": 9.999000099990002e-05,
+        "significant": true
+      }
+    },
+    "plain_gate_replay - plain_no_gate": {
+      "accuracy_all": {
+        "ci_hi": -0.9333333333333332,
+        "ci_lo": -0.968,
+        "mean_diff": -0.9513333333333334,
+        "n": 500,
+        "p_value": 9.999000099990002e-05,
+        "significant": true
+      },
+      "cited_answer_coverage": {
+        "ci_hi": 0.0,
+        "ci_lo": 0.0,
+        "mean_diff": 0.0,
+        "n": 500,
+        "p_value": 1.0,
+        "significant": false
+      },
+      "coverage": {
+        "ci_hi": -1.0,
+        "ci_lo": -1.0,
+        "mean_diff": -1.0,
+        "n": 500,
+        "p_value": 9.999000099990002e-05,
+        "significant": true
+      }
+    }
+  },
+  "protocol": {
+    "dataset": "medqa",
+    "gate_replay": "Deterministic on raw responses: pre-score gate is vacuous for RRF top-5 because top RRF score >= 1/(60+1)=threshold; gate checks model-abstention termination, exact final-format valid option, and >=1 valid [E#] citation label.",
+    "generator_model": "gpt-6-luna:stable",
+    "k": 5,
+    "prompt_arms": {
+      "citation_prompt": "Answer the benchmark question using only the supplied evidence. Cite each supporting passage by its exact label, such as [E1] or [E2]. If the evidence is contradictory, say so and cite the opposing passages. Otherwise, put the answer letter (or option key if not a letter) on the final line in the exact format Answer: X.",
+      "full": "original M4 prompt = citation_prompt + insufficient-evidence instruction; plus deterministic publish gate",
+      "plain": "base RAG prompt; answer single option letter; no citations asked; no gate"
+    },
+    "questions": 500,
+    "repeats": 3,
+    "retrieval": "historical local MedCPT; same ordered context_ids across all five arms"
+  },
+  "schema_version": "pace-e7-m4-split-v1",
+  "scope": "E7 local MedCPT MedQA top-5 500 questions x 3 repeats = 1500 attempts/arm; technical decomposition, not clinical/confirmatory.",
+  "status": "technical_m4_split_completed"
+}

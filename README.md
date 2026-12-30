@@ -11,19 +11,18 @@
 后续执行见 [PACE-RAG 研究计划（2026-10-10）](docs/archive/2026-10-10/pace-research-plan.md)。
 当前评估只保留[最小闭环矩阵](#评估结果最小闭环矩阵)，历史四框架结果已退出当前主表。
 
-产前主实验见[论文实验范围](docs/2026-12-17/pace-paper-experiment-design.md)、
-[修订方案 v5（未签署）](docs/2026-12-21/pace-confirmatory-protocol-v5.md)、
-[第八至十八轮复审](docs/2026-12-21/pace-experiment-design-review-v5.md)及[复现与审计](docs/2026-12-21/v5/README.md)。
-[修订方案 v4（待签核）](docs/2026-12-21/pace-confirmatory-protocol-v4.md)、
-[第八至十一轮复审](docs/2026-12-21/pace-experiment-design-review-v4.md)及[核查与复现](docs/2026-12-21/v4/README.md)。
-保留[方案 v3](docs/2026-12-20/pace-confirmatory-protocol-v3.md)、[第五至七轮记录](docs/2026-12-20/pace-experiment-design-review-v3.md)、
-[方案 v2](docs/2026-12-20/pace-confirmatory-protocol-v2.md)及[前四轮记录](docs/2026-12-20/pace-experiment-design-review.md)。
-P 与强简单对照 S 按家族配对。项目 59 的第三人初读已锁定，[项目 60](docs/2026-12-21/pace-confirmatory-protocol-v5.md) 负责九组仲裁。截至 2026-12-21 08:03:40 UTC，项目 60 为 9 题、0 提交、0 草稿。答案级独立双评尚未开始，确认样本量未定。
+当前状态：v9 隐藏集 60 族/180 题技术 gold 已按 `AGENTS.md` 金标质量与放行规则完成放行（见[最终放行报告](eval/reports/hidden-v9-gold-release-report.md)）；隐藏集技术评测完成（360/360 槽，H2 技术评测不支持，见[报告](eval/reports/hidden-v9-h2-h3-evaluation.md)）；H3 检错/拦截与反馈配对实验完成（见[报告](eval/reports/hidden-v9-h3-feedback.md)）；受控机制 E4/E5、E7 M1–M3 与 M4 拆分完成（见[E7 M4 报告](eval/reports/e7-m4-split.md)）。以下为历史协议与开发试标记录：
+[论文实验范围](docs/2026-12-17/pace-paper-experiment-design.md)、
+[修订方案 v5（历史）](docs/2026-12-21/pace-confirmatory-protocol-v5.md)、
+[第八至十八轮复审](docs/2026-12-21/pace-experiment-design-review-v5.md)及[复现与审计](docs/2026-12-21/v5/README.md)、
+[方案 v4](docs/2026-12-21/pace-confirmatory-protocol-v4.md)、
+[方案 v3](docs/2026-12-20/pace-confirmatory-protocol-v3.md)、
+[方案 v2](docs/2026-12-20/pace-confirmatory-protocol-v2.md)。
+P 与强简单对照 S 按家族配对；早期项目 59/60 的独立双评流程记录保留为历史，当前放行与评测口径以 `AGENTS.md` 质量规则和 v9 报告为准。
 
 R2 构建入口：[先例矩阵](docs/archive/2026-10-13/r2-prior-art-matrix.md)、
 [挑战集与审核框架](docs/archive/2026-10-13/r2-challenge-framework.md)、
-[结构化材料](eval/src/benchmark/qa/dataset/pace_conditions_v1/README.md)。当前有 27 道公开开发草案，
-两位专家的初评与第三人初读均已封存，27 题仍待临床仲裁。真实冲突仍缺双侧原文，60 个隐藏家族配额尚未出题。
+[结构化材料](eval/src/benchmark/qa/dataset/pace_conditions_v1/README.md)。历史开发草案与早期审核记录保留；v9 隐藏集 60 族/180 题已技术编写、冻结并通过质量放行。
 
 ## 框架：四层
 
@@ -191,12 +190,12 @@ flowchart LR
 
 | 闭环环节 | 必要矩阵 | 当前状态 | 关键证据 |
 |---|---|---|---|
-| 领域主实验（H2、五项护栏与 H3） | 产前独立隐藏题集 P vs S；21 题开发试标签核 | **开发试标与盲评已完成；确认性隐藏主实验未闭环**：126 槽执行完成（9 `checked_answer`、33 `review_required`、84 `abstained`，生成调用 62/252）；42 个有正文槽位完成阶段一/二/仲裁盲评；7 族/21 题 gold 21/21、签核 true；补充开发批 21 族/63 题 gold 已冻结（VC-08/VC-09 gold 复核 6/6 通过，gold v2 23 族/69 题候选已组装待临床签核）；v8 语料 74 篇可用、容量满足 58/62，48 篇新增 PDF 自动文档预审完成（许可/相关性信号，独立签核待补）；v9 隐藏配额记录已回填 60 族/180 题；v9 技术编写 60 族/180 题已校验、技术 gold 已冻结（模型辅助，独立人类临床签核未完成）；暴露洁净语料筛查 0 组高置信新真冲突（2 组低置信候选 C1/C2 复核均 reject、0 确认；另筛选 4 组新来源暴露洁净真冲突候选 N1–N4，独立模型辅助复核确认 4/4，并已完成 v9 数据级语料/时间视图冻结（82 篇 = v8 74 + N1–N4 8 篇）、暴露锁与预注册草稿；仍需独立人类冻结批准、人类临床确认与签核；模型辅助证据复核，非独立人类签核）；`hidden_execution_allowed=false`、`confirmed_N=null` | 见 `eval/reports/development-pilot-results.md`、`eval/reports/development-pilot-plan.md`、`eval/reports/hidden-set-preregistration-preflight-v9/README.md` |
-| 受控机制（E4/E5 + E7 检索消融） | E4：7 系统 × 4 事件 × 3 比例 × 3 cutoff（252 单元格）；E5：5 系统 × 20 冲突 + 10 对照（15 单元格）；E7 M1/M2/M3 检索消融 | **闭环**；M4 尚未拆分，不作单独机制归因 | E4 10%/top-10：Ours 撤回陈旧知识率 0.000 vs 全部基线 1.000，冲突目标 F1 1.000 vs 基线 0.000；E5 版本准确率 0.750 vs 0.500（配对 +0.25，95% CI [0.15, 0.35]） |
+| 领域主实验（H2、五项护栏与 H3） | 产前独立隐藏题集 P vs S；21 题开发试标签核 | **技术评测闭环（H2 不支持）**：v9 隐藏集 60 族/180 题 P vs S 技术评测已完成（360/360 槽，safety judge 接入；P checked 15 / S checked 4），六终点模型辅助判读 180 对：misuse 0.0722 vs 0.0778（配对差 -0.0056，95% CI [-0.0389, 0.0278]），task_success -0.0278 [-0.0722, 0.0167]，faithfulness +0.0639 [0.0172, 0.1117]，completeness +0.0109 [-0.0313, 0.0514]，required_statement_coverage +0.0052 [-0.0366, 0.0464]，valid_answer_coverage +0.0611 [0.0111, 0.1111]；H2 联合标准未满足（单 repeat、模型辅助、非独立人类盲评）。此前开发阶段记录：126 槽执行完成（9 `checked_answer`、33 `review_required`、84 `abstained`，生成调用 62/252）；42 个有正文槽位完成阶段一/二/仲裁盲评；7 族/21 题 gold 21/21、签核 true；补充开发批 21 族/63 题 gold 已冻结（VC-08/VC-09 gold 复核 6/6 通过，gold v2 23 族/69 题候选已组装待临床签核）；v8 语料 74 篇可用、容量满足 58/62，48 篇新增 PDF 自动文档预审完成（许可/相关性信号，独立签核待补）；v9 隐藏配额记录已回填 60 族/180 题；v9 技术编写 60 族/180 题已校验、技术 gold 已冻结并按 AGENTS.md 金标质量规则完成放行（SHA256 `427bba67701301593f8d08937c38cd9320b89dd25a9a505bd6d8dc151cc0bf49`；无有效异议；不以人类签核、标注来源或形式双盲阻塞）；暴露洁净语料筛查 0 组高置信新真冲突（2 组低置信候选 C1/C2 复核均 reject、0 确认；另筛选 4 组新来源暴露洁净真冲突候选 N1–N4，独立模型辅助复核确认 4/4，并已完成 v9 数据级语料/时间视图冻结（82 篇 = v8 74 + N1–N4 8 篇）、暴露锁与预注册草稿；按 AGENTS.md 金标质量与放行规则已完成质量放行；最终放行报告见 `eval/reports/hidden-v9-gold-release-report.md`；模型辅助证据复核，非独立人类临床签核）；`hidden_execution_allowed=false`、`confirmed_N=null` | 见 `eval/reports/development-pilot-results.md`、`eval/reports/development-pilot-plan.md`、`eval/reports/hidden-set-preregistration-preflight-v9/README.md` |
+| 受控机制（E4/E5 + E7 检索消融） | E4：7 系统 × 4 事件 × 3 比例 × 3 cutoff（252 单元格）；E5：5 系统 × 20 冲突 + 10 对照（15 单元格）；E7 M1/M2/M3 检索消融 + M4 拆分（MedQA top-5 500 题 × 3 repeat） | **闭环** | E4 10%/top-10：Ours 撤回陈旧知识率 0.000 vs 全部基线 1.000，冲突目标 F1 1.000 vs 基线 0.000；E5 版本准确率 0.750 vs 0.500（配对 +0.25，95% CI [0.15, 0.35]）；M4 拆分：plain no-gate 覆盖 100.0%/准确率 95.1%，citation prompt no-gate 覆盖 33.6%/准确率 32.5%，citation prompt+gate 覆盖 27.1%/准确率 26.1%，Full bundled 覆盖 2.4%/准确率 2.3%；主要覆盖率收缩来自引用指令与 Full 的 insufficient-evidence 提示，门控与指令强耦合（历史本地 MedCPT 技术分解） |
 | 外部问答泛化（E1 MedQA top-5） | 共享 3-repeat：Ours、BM25、Dense、Hybrid、MedRAG、LightRAG（500 题 × 3 次） | **闭环**；结论是覆盖率瓶颈，不宣称优越性 | Ours 0.0493 [0.0327, 0.0667]、覆盖率 5.27%（1,421/1,500 弃答）；基线 0.942–0.956、覆盖率 100%；五项配对差均 <0（p<0.001） |
 | 外部检索（E2） | TREC-COVID 5 系统面板（35 单元格）；BioASQ 共享 API 面板（45 单元格，补充） | **闭环** | TREC-COVID：Hybrid 领先 Recall@20 与 nDCG@10，Ours 领先 MRR@20；BioASQ Recall@20：Hybrid 0.951、Ours 0.926、BM25 0.918、Dense 0.886、MedCPT 0.848 |
 | 多跳基线表（E3 MedHopQA top-5） | 共享 3-repeat 协议下 7 个基线（BM25、Dense、Hybrid+重排、LightRAG、HippoRAG 2、BG-RAG、i-MedRAG） | **作为基线表闭环**；无共享 Ours 配对，按设计不将 Ours 放入配对比较；CER@5/10 结构上不可达（0；仅 top-20 的 6/342 题可能达到） | 7/7 单元格完成，342 题 × 3 次重复 = 1,026 条有效回答/系统；准确率 0.2641–0.3314，ER@5 0.00036–0.02471 |
-| 可靠性与引用（E6，H3 随主实验） | E6 LLM Judge 抽样（≤50 组/系统）；双审与产前 H3 | **E6 双账号复评完成；H3 随主实验未闭环** | LLM 判定 1,435 次、608 个唯一输入；Ours faithfulness 0.902 [0.844, 0.953]；平台账号 `labelstudio:1`/`labelstudio:7` 完成 259 条可回答性与 64 个引用位置双审并产出共识（模型辅助，非独立人工签核）（可回答性 227/259、引用 33/50）；Ours 弃答准确率 0.933（n=25）vs 基线 0.308–0.500，引用支持 0.983（n=10）vs 基线 0.000；平台账号独立人类身份未核验，小样本描述性 |
+| 可靠性与引用（E6，H3 随主实验） | E6 LLM Judge 抽样（≤50 组/系统）；双审与产前 H3 | **E6 双账号复评完成；H3 检错/拦截与反馈配对技术审计完成（模型辅助）** | LLM 判定 1,435 次、608 个唯一输入；Ours faithfulness 0.902 [0.844, 0.953]；平台账号 `labelstudio:1`/`labelstudio:7` 完成 259 条可回答性与 64 个引用位置双审并产出共识（模型辅助，非独立人工签核）（可回答性 227/259、引用 33/50）；Ours 弃答准确率 0.933（n=25）vs 基线 0.308–0.500，引用支持 0.983（n=10）vs 基线 0.000；H3 检错/拦截 P 灵敏度 0.948/特异度 0.119、S 0.989/0.032；H3 反馈配对实验 feedback checked 8/69 vs control 5/69（McNemar p=0.5488），endpoint task_success 25/69 vs 25/69，无显著语义提升；平台账号独立人类身份未核验，小样本描述性 |
 
 **已移出最小闭环、不再追的面板：** E1 的 MedMCQA、MMLU-Med、PubMedQA、BioASQ QA（2026-12-18 移出活动范围）；E1/E3 的 top-10/top-20 宽 cutoff 单元格（含停在 HTTP 403、0/3,500 行的 MedQA top-20 基线面板及只完成 497/500 的 i-MedRAG MedQA top-5）；P1 GraphRAG/PathRAG 原生索引与正式结果（可选项，无正式结果）；历史表 3/4、架构分型与成本表等已被取代的描述性面板。
 

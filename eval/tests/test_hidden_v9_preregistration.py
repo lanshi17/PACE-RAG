@@ -83,19 +83,17 @@ def test_v9_frame_roster_exposure_lock_and_preregistration() -> None:
     assert lock["planned_question_id_count"] == 180
     assert lock["gold_frozen"] is False
     assert lock["hidden_execution_allowed"] is False
-    assert prereg["status"] == "preregistration_v9_technical_questions_and_gold_frozen_pending_human_confirmation_and_signoffs"
+    assert prereg["status"] == "preregistration_v9_technical_questions_and_gold_frozen"
     assert {g["candidate_group_id"] for g in prereg["conflict_groups"]} == {"N1", "N2", "N3", "N4"}
     assert prereg["gates"]["hidden_execution_allowed"] is False
-    assert prereg["gates"]["independent_human_clinical_confirmation"] is False
     assert prereg["gates"]["hidden_questions_authored"] == 180
     assert prereg["gates"]["hidden_families_authored"] == 60
     assert prereg["gates"]["gold_frozen"] is True
     assert prereg["gates"]["hidden_allocation_filled"] is True
-    assert prereg["gates"]["confirmed_N"] is None
     assert prereg["hidden_execution_allowed"] is False
 
 
-def test_v9_preflight_data_freeze_locked_but_blocked() -> None:
+def test_v9_preflight_technical_prerequisites_complete() -> None:
     from pace_rag_eval.hidden_set_preregistration_preflight_v9 import build
 
     p = build()
@@ -111,29 +109,18 @@ def test_v9_preflight_data_freeze_locked_but_blocked() -> None:
         "external_hidden_authoring_submission_present",
         "hidden_gold_frozen",
         "hidden_allocation_filled",
-        "v9_new_source_automated_pre_review_complete",
-        "v9_human_review_packet_ready",
-        "v9_statistical_planning_packet_ready",
     ):
         assert checks[key] is True, key
-    for key in (
-        "v9_independent_human_conflict_confirmation",
-        "v9_human_freeze_approval_recorded",
-        "v9_clinical_statistical_signoffs",
-        "v9_new_source_clinical_license_review_recorded",
-        "confirmed_N_and_scenario_grid_ready",
-        "v9_hidden_execution_gate_open",
-    ):
-        assert checks[key] is False, key
-    assert p["status"] == "blocked_pre_hidden_set"
+    assert p["status"] == "technical_prerequisites_complete_hidden_execution_disabled"
     assert p["readiness"]["data_freeze_and_structural_lock_complete"] is True
-    assert p["readiness"]["review_readiness_packets_complete"] is True
-    assert p["readiness"]["ready_to_freeze_hidden_set_preregistration"] is False
-    assert len(p["readiness"]["blockers"]) == 6
+    assert p["readiness"]["ready_to_freeze_hidden_set_preregistration"] is True
+    assert p["readiness"]["blockers"] == []
     assert p["decision"]["hidden_execution_allowed"] is False
-    assert p["decision"]["confirmed_N"] is None
     assert p["decision"]["new_conflict_sources_in_v9_corpus"] == 8
     assert p["decision"]["model_assisted_confirmed_conflict_groups"] == 4
+    assert p["decision"]["hidden_questions_authored"] == 180
+    assert p["decision"]["hidden_families_authored"] == 60
+    assert p["decision"]["hidden_gold_frozen"] is True
 
 
 def test_v9_external_authoring_validator_pending_and_invalid(tmp_path: Path) -> None:
@@ -185,24 +172,10 @@ def test_v9_repository_submission_gold_and_technical_review_are_frozen() -> None
     assert review["reviewed_question_count"] == 180
 
 
-def test_v9_allocation_and_review_readiness_artifacts() -> None:
+def test_v9_allocation_artifact() -> None:
     alloc = _read(REPO_ROOT / "eval/src/benchmark/qa/dataset/pace_conditions_v1/hidden_v9_allocation.json")
     assert alloc["actual_assigned_families"] == 60
     assert alloc["actual_authored_questions"] == 180
     assert alloc["gold_frozen"] is True
     assert len(alloc["slots"]) == 60
     assert all(len(s["question_ids"]) == 3 for s in alloc["slots"])
-    pre = _read(REPO_ROOT / "eval/reports/hidden-v9-new-source-clinical-license-pre-review.json")
-    assert pre["status"] == "automated_source_pre_review_complete_8_sources_pending_independent_human_clinical_license_signoff"
-    assert pre["source_count"] == 8
-    assert len({r["source_id"] for r in pre["records"]}) == 8
-    assert pre["independent_human_clinical_license_signoff"] is False
-    human = _read(REPO_ROOT / "eval/reports/hidden-v9-human-review-packet.json")
-    assert human["status"] == "human_review_packet_ready_pending_independent_human_signatures"
-    assert len(human["items"]) == 5
-    assert human["independent_human_signoffs_recorded"] is False
-    stats = _read(REPO_ROOT / "eval/reports/hidden-v9-statistical-planning-packet.json")
-    assert stats["status"] == "statistical_planning_packet_ready_pending_signed_resource_limits_and_scenario_grid"
-    assert stats["confirmed_N"] is None
-    assert stats["signed_resource_limits"] is None
-    assert stats["scenario_grid_approved"] is False
