@@ -115,65 +115,75 @@ def slugify(text: str) -> str:
 def pipeline_history() -> tuple[list[dict[str, str]], list[dict[str, object]]]:
     args = ["rev-list", "--reverse", "HEAD", "--", *PIPELINE_PREFIXES]
     commits = git(*args).splitlines()
-    all_items: list[dict[str, object]] = []
-    for seq, commit in enumerate(commits, start=1):
+    raw_items: list[dict[str, str]] = []
+    for commit in commits:
         meta = git(
             "show", "--no-patch", "--format=%H%x1f%ad%x1f%s", "--date=short", commit
         ).rstrip("\n")
         full, date, subject = meta.split("\x1f", 2)
         short = full[:7]
-        slug = SLUGS.get(short, slugify(subject))
-        version_id = f"v{seq:02d}-{slug}-{short}"
-        all_items.append(
+        raw_items.append(
             {
-                "sequence": seq,
-                "id": version_id,
                 "commit": full,
                 "commit_short": short,
                 "date": date,
                 "subject": subject,
+                "slug": SLUGS.get(short, slugify(subject)),
             }
         )
     excluded = set(MERGED_COMMITS) | set(OMITTED_COMMITS)
-    retained = [item for item in all_items if item["commit_short"] not in excluded]
+    kept_raw = [item for item in raw_items if item["commit_short"] not in excluded]
+    retained: list[dict[str, str]] = []
+    id_by_commit: dict[str, str] = {}
+    for seq, item in enumerate(kept_raw, start=1):
+        version_id = f"v{seq:02d}-{item['slug']}-{item['commit_short']}"
+        id_by_commit[item["commit_short"]] = version_id
+        retained.append(
+            {
+                "sequence": seq,
+                "id": version_id,
+                "commit": item["commit"],
+                "commit_short": item["commit_short"],
+                "date": item["date"],
+                "subject": item["subject"],
+            }
+        )
     merged: list[dict[str, object]] = []
-    for index, item in enumerate(all_items):
-        short = str(item["commit_short"])
+    for index, item in enumerate(raw_items):
+        short = item["commit_short"]
         if short not in MERGED_COMMITS:
             continue
-        target = next(
+        target_short = next(
             (
-                later["id"]
-                for later in all_items[index + 1 :]
+                later["commit_short"]
+                for later in raw_items[index + 1 :]
                 if later["commit_short"] not in excluded
             ),
             None,
         )
         merged.append(
             {
-                "sequence": item["sequence"],
                 "commit": item["commit"],
                 "commit_short": short,
                 "date": item["date"],
                 "subject": item["subject"],
-                "changed_files": changed_pipeline_files(str(item["commit"])),
+                "changed_files": changed_pipeline_files(item["commit"]),
                 "reason": MERGED_COMMITS[short],
-                "merged_into": target,
+                "merged_into": id_by_commit.get(target_short) if target_short else None,
             }
         )
     omitted: list[dict[str, object]] = []
-    for item in all_items:
-        short = str(item["commit_short"])
+    for item in raw_items:
+        short = item["commit_short"]
         if short not in OMITTED_COMMITS:
             continue
         omitted.append(
             {
-                "sequence": item["sequence"],
                 "commit": item["commit"],
                 "commit_short": short,
                 "date": item["date"],
                 "subject": item["subject"],
-                "changed_files": changed_pipeline_files(str(item["commit"])),
+                "changed_files": changed_pipeline_files(item["commit"]),
                 "reason": OMITTED_COMMITS[short],
             }
         )

@@ -14,7 +14,7 @@
   "captured_files": [
     "pyproject.toml"
   ],
-  "generated_from_commit": "4320c216f33c9e82931bf666c18c629456bc4440",
+  "generated_from_commit": "e0e024e41cb65152035dbb82f099a49415343acf",
   "versions": [
     {
       "sequence": 1,
@@ -365,8 +365,8 @@
       "tree_sha256": "7334cc6eb57b8717b245f069727127315c63c8c5b1962a2b9bf22f5eb21c29b2"
     },
     {
-      "sequence": 22,
-      "id": "v22-snapshot-regressions-15d61fe",
+      "sequence": 18,
+      "id": "v18-snapshot-regressions-15d61fe",
       "commit": "15d61fe78b917a16a0451d0985b55599f186b154",
       "commit_short": "15d61fe",
       "date": "2026-12-23",
@@ -382,8 +382,8 @@
       "tree_sha256": "ccbcb65e90e1bff879ded02d8275c5c8e141e31b45364e57545187e2b1f6d2e8"
     },
     {
-      "sequence": 23,
-      "id": "v23-phenopacket-v2-1721781",
+      "sequence": 19,
+      "id": "v19-phenopacket-v2-1721781",
       "commit": "1721781caed26b0bb7c081baa42392bda5ac579b",
       "commit_short": "1721781",
       "date": "2026-12-24",
@@ -405,7 +405,6 @@
   ],
   "merged_commits": [
     {
-      "sequence": 18,
       "commit": "28382354fcb89f03f76b88573f7849ea5203689e",
       "commit_short": "2838235",
       "date": "2026-12-21",
@@ -437,10 +436,9 @@
         "reme_pace_adapter/retrieval.py"
       ],
       "reason": "runtime adapter rename only; PACE flow unchanged (merged into v22)",
-      "merged_into": "v22-snapshot-regressions-15d61fe"
+      "merged_into": "v18-snapshot-regressions-15d61fe"
     },
     {
-      "sequence": 19,
       "commit": "26b07b67758427ab3cc41803d3d62a8ecdc95d78",
       "commit_short": "26b07b6",
       "date": "2026-12-21",
@@ -453,10 +451,9 @@
         "reme_pace_adapter/facets.py"
       ],
       "reason": "legacy adapter deletion and docstring cleanup only (merged into v22)",
-      "merged_into": "v22-snapshot-regressions-15d61fe"
+      "merged_into": "v18-snapshot-regressions-15d61fe"
     },
     {
-      "sequence": 20,
       "commit": "3a621cd2d2e8ad56347f8fbcad82437604e146bc",
       "commit_short": "3a621cd",
       "date": "2026-12-22",
@@ -589,10 +586,9 @@
         "src/prenatal_rag/service/verify.py"
       ],
       "reason": "src/ packaging move with unchanged file contents (merged into v22)",
-      "merged_into": "v22-snapshot-regressions-15d61fe"
+      "merged_into": "v18-snapshot-regressions-15d61fe"
     },
     {
-      "sequence": 21,
       "commit": "0494593bd45fd91c161eef1853b75ecc7c98dcfe",
       "commit_short": "0494593",
       "date": "2026-12-23",
@@ -607,12 +603,11 @@
         "src/prenatal_rag/evidence_store/store.py"
       ],
       "reason": "eval/ path layout and import path updates only (merged into v22)",
-      "merged_into": "v22-snapshot-regressions-15d61fe"
+      "merged_into": "v18-snapshot-regressions-15d61fe"
     }
   ],
   "omitted_commits": [
     {
-      "sequence": 24,
       "commit": "8ee0885e6f0c7ede14ce832c13fb3aa124425a8e",
       "commit_short": "8ee0885",
       "date": "2026-12-24",
@@ -625,7 +620,6 @@
       "reason": "Phenopacket helper/constant refactor with unchanged behavior"
     },
     {
-      "sequence": 25,
       "commit": "d8ce7ac28dfc7c46a0d10af52fe3f838dc039f33",
       "commit_short": "d8ce7ac",
       "date": "2026-12-29",
@@ -637,7 +631,6 @@
       "reason": "gRPC transport adapter only; PACE QA/search flow unchanged"
     },
     {
-      "sequence": 26,
       "commit": "2efc0de39a8fb4d677238011d82ca9a72813ff59",
       "commit_short": "2efc0de",
       "date": "2026-12-29",
@@ -655,6 +648,6 @@
     }
   ],
   "aliases": {
-    "latest": "v23-phenopacket-v2-1721781"
+    "latest": "v19-phenopacket-v2-1721781"
   }
 }

@@ -257,8 +257,8 @@ or omitted after the last flow version (`manifest.json.omitted_commits`). Only
 substantive PACE flow updates are retained as ablation versions. Snapshots
 preserve original repository-relative paths so historical versions can be used
 for ablation, baseline, and reproduction runs without switching branches.
-Currently **19 snapshot versions** are retained (`v01`–`v17`, `v22`, `v23`);
-`latest` points to `v23-phenopacket-v2-1721781`. See `src/ours/README.md` for
+Currently **19 snapshot versions** are retained (`v01`–`v19`);
+`latest` points to `v19-phenopacket-v2-1721781`. See `src/ours/README.md` for
 the full version index and layout differences (pre-`src`, `src` layout, and the
 `eval/src/benchmark` move):
 
