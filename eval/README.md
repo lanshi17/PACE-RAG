@@ -248,13 +248,19 @@ proposal. `--check` exits nonzero while any prerequisite is unmet.
 
 ## Ours pipeline snapshots
 
-`src/ours/` keeps self-contained code snapshots of the PACE/Ours pipeline at each
-git iteration that touched it (`prenatal_rag`, runtime adapters, medical
-`systems/ours.py`, and `pyproject.toml`). Snapshots preserve original
-repository-relative paths so historical versions can be used for ablation,
-baseline, and reproduction runs without switching branches. See
-`src/ours/README.md` for the version index and layout differences (pre-`src`,
-`src` layout, and the `eval/src/benchmark` move):
+`src/ours/` keeps self-contained code snapshots of the PACE/Ours pipeline at
+iterations that changed its processing flow (`prenatal_rag`, runtime adapters,
+medical `systems/ours.py`). Non-flow commits (adapter renames/cleanup,
+packaging/layout moves, helper refactors, and transport-only gRPC additions) are
+either merged into the next retained full-tree snapshot (`manifest.json.merged_commits`)
+or omitted after the last flow version (`manifest.json.omitted_commits`). Only
+substantive PACE flow updates are retained as ablation versions. Snapshots
+preserve original repository-relative paths so historical versions can be used
+for ablation, baseline, and reproduction runs without switching branches.
+Currently **19 snapshot versions** are retained (`v01`–`v17`, `v22`, `v23`);
+`latest` points to `v23-phenopacket-v2-1721781`. See `src/ours/README.md` for
+the full version index and layout differences (pre-`src`, `src` layout, and the
+`eval/src/benchmark` move):
 
 ```bash
 python3 src/ours/tools/snapshot.py list

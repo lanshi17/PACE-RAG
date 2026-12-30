@@ -14,7 +14,7 @@
   "captured_files": [
     "pyproject.toml"
   ],
-  "generated_from_commit": "439b14f62107d485aaa3c12bff3d3eedb67f7f93",
+  "generated_from_commit": "4320c216f33c9e82931bf666c18c629456bc4440",
   "versions": [
     {
       "sequence": 1,
@@ -401,25 +401,6 @@
       ],
       "file_count": 65,
       "tree_sha256": "bed8b968e6e5ef0c9cbf14b463b76982d4dbcb1d885e3962f80b488a28f3be18"
-    },
-    {
-      "sequence": 26,
-      "id": "v26-eval-src-layout-2efc0de",
-      "commit": "2efc0de39a8fb4d677238011d82ca9a72813ff59",
-      "commit_short": "2efc0de",
-      "date": "2026-12-29",
-      "subject": "refactor(eval): move benchmark packages under eval/src",
-      "changed_files": [
-        "eval/benchmark/medical/systems/ours.py",
-        "eval/src/benchmark/medical/systems/ours.py",
-        "pyproject.toml",
-        "src/prenatal_rag/__init__.py",
-        "src/prenatal_rag/evidence/metadata.py",
-        "src/prenatal_rag/evidence_store/ingest.py",
-        "src/prenatal_rag/evidence_store/store.py"
-      ],
-      "file_count": 66,
-      "tree_sha256": "50dea3c94a6573fd382894c602df99c23651450a5af1b00d23dca69e8a7c07a9"
     }
   ],
   "merged_commits": [
@@ -627,7 +608,9 @@
       ],
       "reason": "eval/ path layout and import path updates only (merged into v22)",
       "merged_into": "v22-snapshot-regressions-15d61fe"
-    },
+    }
+  ],
+  "omitted_commits": [
     {
       "sequence": 24,
       "commit": "8ee0885e6f0c7ede14ce832c13fb3aa124425a8e",
@@ -639,8 +622,7 @@
         "src/prenatal_rag/conditions/query.py",
         "src/prenatal_rag/conditions/schema.py"
       ],
-      "reason": "Phenopacket helper/constant refactor with unchanged behavior (merged into v26)",
-      "merged_into": "v26-eval-src-layout-2efc0de"
+      "reason": "Phenopacket helper/constant refactor with unchanged behavior"
     },
     {
       "sequence": 25,
@@ -652,11 +634,27 @@
         "pyproject.toml",
         "src/prenatal_rag/service/grpc_server.py"
       ],
-      "reason": "gRPC transport adapter only; PACE QA/search flow unchanged (merged into v26)",
-      "merged_into": "v26-eval-src-layout-2efc0de"
+      "reason": "gRPC transport adapter only; PACE QA/search flow unchanged"
+    },
+    {
+      "sequence": 26,
+      "commit": "2efc0de39a8fb4d677238011d82ca9a72813ff59",
+      "commit_short": "2efc0de",
+      "date": "2026-12-29",
+      "subject": "refactor(eval): move benchmark packages under eval/src",
+      "changed_files": [
+        "eval/benchmark/medical/systems/ours.py",
+        "eval/src/benchmark/medical/systems/ours.py",
+        "pyproject.toml",
+        "src/prenatal_rag/__init__.py",
+        "src/prenatal_rag/evidence/metadata.py",
+        "src/prenatal_rag/evidence_store/ingest.py",
+        "src/prenatal_rag/evidence_store/store.py"
+      ],
+      "reason": "eval/src path layout and import path updates only"
     }
   ],
   "aliases": {
-    "latest": "v26-eval-src-layout-2efc0de"
+    "latest": "v23-phenopacket-v2-1721781"
   }
 }

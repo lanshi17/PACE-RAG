@@ -8,7 +8,7 @@
 
 - `versions/<id>/prenatal_rag/...` 或 `versions/<id>/src/prenatal_rag/...`：PACE 核心包
 - `versions/<id>/reme_pace_adapter/...` 或 `versions/<id>/pace_runtime/...` / `src/pace_runtime/...`：运行时适配层；`v01`–`v17` 为历史 `reme_pace_adapter`，`v22` 起为 `src/pace_runtime`
-- `versions/<id>/benchmark/medical/systems/ours.py`、`versions/<id>/eval/benchmark/medical/systems/ours.py` 或 `versions/<id>/eval/src/benchmark/medical/systems/ours.py`：公开医学 benchmark 的 `Ours` 系统适配器（`v14` 引入，`v22`–`v23` 位于 `eval/benchmark/`，`v26` 起位于 `eval/src/benchmark/`）
+- `versions/<id>/benchmark/medical/systems/ours.py` 或 `versions/<id>/eval/benchmark/medical/systems/ours.py`：公开医学 benchmark 的 `Ours` 系统适配器（`v14`–`v17` 位于 `benchmark/`，`v22`–`v23` 位于 `eval/benchmark/`；后续仅布局迁移至 `eval/src/benchmark/`，不作为流程版本）
 - `versions/<id>/pyproject.toml`：该提交点的项目打包配置
 - `manifest.json`：版本元数据、git 提交、变更文件、内容哈希、合并的非流程提交与别名
 - `tools/snapshot.py`：从 git 历史重建/校验快照（纯标准库）
@@ -16,7 +16,7 @@
 > 快照是 git 历史的原样副本，不手工修改，也不改变文件路径。`tools/snapshot.py check`
 > 逐文件核对快照与 git 提交内容一致；`manifest.json` 的 `captured_prefixes` /
 > `captured_files` 记录纳入快照的原始路径集合。凭据、评测驱动脚本、测试和
-> `eval/benchmark` 其余评测代码不在快照范围内。
+> `eval/src/benchmark` 其余评测代码不在快照范围内。
 
 ## 版本索引
 
@@ -26,7 +26,7 @@
 - `v14`–`v17`：医学 `Ours` 适配器位于 `benchmark/medical/systems/ours.py`。
 - `v22` 起：核心包迁入 `src/` 布局（`src/prenatal_rag/`、`src/pace_runtime/`），合并了 v18–v21 的纯适配层/布局变更。
 - `v22`–`v23`：benchmark 评测代码位于 `eval/benchmark/medical/systems/ours.py`。
-- `v26` 起：benchmark 评测代码迁入 `eval/src/`（`eval/src/benchmark/medical/systems/ours.py`），合并了 v24–v25 的非流程变更。
+- `v24` 起仅有非流程变更（Phenopacket 代码整理、gRPC 传输适配、`eval/src` 路径迁移），不纳入消融实验版本；当前 HEAD 的基准适配器路径已迁至 `eval/src/benchmark/medical/systems/ours.py`。
 
 | 版本 | 日期 | 迭代内容 | 相关实验/报告 |
 | --- | --- | --- | --- |
@@ -47,9 +47,8 @@
 | `v15-medical-paired-stats-1598302` | 2026-12-14 | E1–E7 改为题目级配对统计；`Ours` 决策/提示更新 | E1–E7 |
 | `v16-two-level-evidence-0004560` | 2026-12-16 | 两级证据层级与总览图；证据选择/检索更新 | 证据层级、效果报告 |
 | `v17-v6-freeze-4aa52cf` | 2026-12-21 | 确认性设计 v6 冻结配套的流水线对齐 | v6 冻结 |
-| `v22-snapshot-regressions-15d61fe` | 2026-12-23 | 修复评测证据与快照回归；合并 v18–v21 非流程变更 | 当前流程快照 |
+| `v22-snapshot-regressions-15d61fe` | 2026-12-23 | 修复评测证据与快照回归；合并 v18–v21 非流程变更 | 流程快照（含非流程合并） |
 | `v23-phenopacket-v2-1721781` | 2026-12-24 | 集成 GA4GH Phenopacket v2 患者上下文、条件投影与提示/服务契约 | Phenopacket 集成 |
-| `v26-eval-src-layout-2efc0de` | 2026-12-29 | benchmark 迁入 `eval/src/` 与路径重绑；合并 v24–v25 非流程变更（当前 `latest`） | 当前主线 |
 
 说明：`v14`/`v15` 在受管流水线路径中只改动了医学 `Ours` 适配器；快照仍保留该提交点
 的完整核心包，便于将适配器与其对应核心版本一起使用。更早的 `prenatal_rag` 迭代从
@@ -66,16 +65,25 @@
 | `26b07b6` | 2026-12-21 | 删除遗留 `reme_pace_adapter` 与文档清理 | `v22-snapshot-regressions-15d61fe` |
 | `3a621cd` | 2026-12-22 | 包迁入 `src/` 布局（内容不变） | `v22-snapshot-regressions-15d61fe` |
 | `0494593` | 2026-12-23 | benchmark 评测套件迁入 `eval/` 及路径更新 | `v22-snapshot-regressions-15d61fe` |
-| `8ee0885` | 2026-12-24 | Phenopacket 辅助函数/常量位置重构，行为不变 | `v26-eval-src-layout-2efc0de` |
-| `d8ce7ac` | 2026-12-29 | 新增 gRPC 传输适配，PACE 搜索/QA 流程不变 | `v26-eval-src-layout-2efc0de` |
 
-完整说明记录在 `manifest.json.merged_commits`；`snapshot.py check` 同时校验该元数据。
+
+### 不纳入消融实验版本的非流程提交
+
+以下提交在最后保留的流程版本 `v23` 之后，仅包含代码整理、传输适配或路径迁移，不改变 PACE 的检索/选择/生成/核验流程，也不创建快照版本目录：
+
+| Git 提交 | 日期 | 内容 | 处理 |
+| --- | --- | --- | --- |
+| `8ee0885` | 2026-12-24 | Phenopacket 辅助函数/常量位置重构，行为不变 | 不保留为独立版本 |
+| `d8ce7ac` | 2026-12-29 | 新增 gRPC 传输适配，PACE 搜索/QA 流程不变 | 不保留为独立版本 |
+| `2efc0de` | 2026-12-29 | benchmark 迁入 `eval/src/` 及路径重绑，流程不变 | 不保留为独立版本 |
+
+完整说明记录在 `manifest.json.merged_commits` 与 `manifest.json.omitted_commits`；`snapshot.py check` 同时校验这些元数据。
 
 ### 语义别名（`manifest.json.aliases`）
 
 | 别名 | 指向 | 含义 |
 | --- | --- | --- |
-| `latest` | `v26-eval-src-layout-2efc0de` | 当前仓库 HEAD 的流水线代码 |
+| `latest` | `v23-phenopacket-v2-1721781` | 最近保留的 PACE 流程消融版本（最后一项实质流程更新） |
 
 ## 使用方式
 
@@ -89,13 +97,13 @@ python3 eval/src/ours/tools/snapshot.py check
 将某个版本放到 `PYTHONPATH` 最前面即可优先导入快照代码（按版本布局二选一）：
 
 ```bash
-# v01-v19：包位于版本目录根部（例如 v17）
+# v01-v17：包位于版本目录根部（例如 v17）
 V=eval/src/ours/versions/v17-v6-freeze-4aa52cf
 PYTHONPATH="$V${PYTHONPATH:+:$PYTHONPATH}" .venv/bin/python -B -c \
   "import prenatal_rag; print(prenatal_rag.__file__)"
 
-# v20-v26：核心包位于版本目录的 src/
-V=eval/src/ours/versions/v26-eval-src-layout-2efc0de
+# v22-v23：核心包位于版本目录的 src/
+V=eval/src/ours/versions/v23-phenopacket-v2-1721781
 PYTHONPATH="$V/src${PYTHONPATH:+:$PYTHONPATH}" .venv/bin/python -B -c \
   "import prenatal_rag; print(prenatal_rag.__file__)"
 ```
@@ -108,11 +116,11 @@ PYTHONPATH="$V/src${PYTHONPATH:+:$PYTHONPATH}" .venv/bin/python -B -c \
 适配器：
 
 ```bash
-V=eval/src/ours/versions/v26-eval-src-layout-2efc0de
+V=eval/src/ours/versions/v23-phenopacket-v2-1721781
 PYTHONPATH="$PWD/eval/src:$V/src${PYTHONPATH:+:$PYTHONPATH}" .venv/bin/python -B - <<'PY'
 import importlib.util, sys
 from pathlib import Path
-path = Path("eval/src/ours/versions/v26-eval-src-layout-2efc0de/eval/src/benchmark/medical/systems/ours.py")
+path = Path("eval/src/ours/versions/v23-phenopacket-v2-1721781/eval/benchmark/medical/systems/ours.py")
 spec = importlib.util.spec_from_file_location("ours_snapshot", path)
 module = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = module

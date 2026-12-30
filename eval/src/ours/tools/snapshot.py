@@ -60,8 +60,14 @@ MERGED_COMMITS = {
     "26b07b6": "legacy adapter deletion and docstring cleanup only (merged into v22)",
     "3a621cd": "src/ packaging move with unchanged file contents (merged into v22)",
     "0494593": "eval/ path layout and import path updates only (merged into v22)",
-    "8ee0885": "Phenopacket helper/constant refactor with unchanged behavior (merged into v26)",
-    "d8ce7ac": "gRPC transport adapter only; PACE QA/search flow unchanged (merged into v26)",
+}
+
+# Non-flow commits after the last retained flow snapshot. They are recorded for
+# audit but do not create a new ablation version.
+OMITTED_COMMITS = {
+    "8ee0885": "Phenopacket helper/constant refactor with unchanged behavior",
+    "d8ce7ac": "gRPC transport adapter only; PACE QA/search flow unchanged",
+    "2efc0de": "eval/src path layout and import path updates only",
 }
 
 # Curated slugs for the commits that changed the pipeline. Unmapped commits
@@ -86,7 +92,6 @@ SLUGS = {
     "4aa52cf": "v6-freeze",
     "15d61fe": "snapshot-regressions",
     "1721781": "phenopacket-v2",
-    "2efc0de": "eval-src-layout",
 }
 
 
@@ -129,9 +134,8 @@ def pipeline_history() -> tuple[list[dict[str, str]], list[dict[str, object]]]:
                 "subject": subject,
             }
         )
-    retained = [
-        item for item in all_items if item["commit_short"] not in MERGED_COMMITS
-    ]
+    excluded = set(MERGED_COMMITS) | set(OMITTED_COMMITS)
+    retained = [item for item in all_items if item["commit_short"] not in excluded]
     merged: list[dict[str, object]] = []
     for index, item in enumerate(all_items):
         short = str(item["commit_short"])
@@ -141,7 +145,7 @@ def pipeline_history() -> tuple[list[dict[str, str]], list[dict[str, object]]]:
             (
                 later["id"]
                 for later in all_items[index + 1 :]
-                if later["commit_short"] not in MERGED_COMMITS
+                if later["commit_short"] not in excluded
             ),
             None,
         )
@@ -157,7 +161,23 @@ def pipeline_history() -> tuple[list[dict[str, str]], list[dict[str, object]]]:
                 "merged_into": target,
             }
         )
-    return retained, merged
+    omitted: list[dict[str, object]] = []
+    for item in all_items:
+        short = str(item["commit_short"])
+        if short not in OMITTED_COMMITS:
+            continue
+        omitted.append(
+            {
+                "sequence": item["sequence"],
+                "commit": item["commit"],
+                "commit_short": short,
+                "date": item["date"],
+                "subject": item["subject"],
+                "changed_files": changed_pipeline_files(str(item["commit"])),
+                "reason": OMITTED_COMMITS[short],
+            }
+        )
+    return retained, merged, omitted
 
 
 def commit_sequence() -> list[dict[str, str]]:
@@ -213,7 +233,7 @@ def changed_pipeline_files(commit: str) -> list[str]:
 
 
 def build_manifest() -> dict:
-    retained, merged = pipeline_history()
+    retained, merged, omitted = pipeline_history()
     versions = []
     for item in retained:
         files = load_commit_files(item["commit"])
@@ -238,6 +258,7 @@ def build_manifest() -> dict:
         "generated_from_commit": git("rev-parse", "HEAD").strip(),
         "versions": versions,
         "merged_commits": merged,
+        "omitted_commits": omitted,
         "aliases": aliases,
     }
 
@@ -335,7 +356,7 @@ def check() -> int:
         )
         if extras:
             errors.append(f"unexpected directories under versions/: {extras}")
-    for key in ("source_root", "captured_prefixes", "captured_files", "merged_commits"):
+    for key in ("source_root", "captured_prefixes", "captured_files", "merged_commits", "omitted_commits"):
         if manifest.get(key) != expected.get(key):
             errors.append(f"manifest {key} mismatch")
     if manifest.get("aliases") != expected.get("aliases"):
