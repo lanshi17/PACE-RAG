@@ -8,12 +8,13 @@
     "pace_runtime/",
     "src/pace_runtime/",
     "benchmark/medical/systems/ours.py",
-    "eval/benchmark/medical/systems/ours.py"
+    "eval/benchmark/medical/systems/ours.py",
+    "eval/src/benchmark/medical/systems/ours.py"
   ],
   "captured_files": [
     "pyproject.toml"
   ],
-  "generated_from_commit": "9fa0f8407d6e84acb406952e0f28ee3e1c347270",
+  "generated_from_commit": "439b14f62107d485aaa3c12bff3d3eedb67f7f93",
   "versions": [
     {
       "sequence": 1,
@@ -364,8 +365,66 @@
       "tree_sha256": "7334cc6eb57b8717b245f069727127315c63c8c5b1962a2b9bf22f5eb21c29b2"
     },
     {
+      "sequence": 22,
+      "id": "v22-snapshot-regressions-15d61fe",
+      "commit": "15d61fe78b917a16a0451d0985b55599f186b154",
+      "commit_short": "15d61fe",
+      "date": "2026-12-23",
+      "subject": "fix(pace): repair evaluation evidence and snapshot regressions",
+      "changed_files": [
+        "src/prenatal_rag/evidence/joint_selection.py",
+        "src/prenatal_rag/evidence/metadata.py",
+        "src/prenatal_rag/evidence/pace_package.py",
+        "src/prenatal_rag/evidence/selection.py",
+        "src/prenatal_rag/service/search.py"
+      ],
+      "file_count": 64,
+      "tree_sha256": "ccbcb65e90e1bff879ded02d8275c5c8e141e31b45364e57545187e2b1f6d2e8"
+    },
+    {
+      "sequence": 23,
+      "id": "v23-phenopacket-v2-1721781",
+      "commit": "1721781caed26b0bb7c081baa42392bda5ac579b",
+      "commit_short": "1721781",
+      "date": "2026-12-24",
+      "subject": "feat(pace): integrate GA4GH Phenopacket v2 condition schema",
+      "changed_files": [
+        "pyproject.toml",
+        "src/prenatal_rag/application/prompt.py",
+        "src/prenatal_rag/conditions/__init__.py",
+        "src/prenatal_rag/conditions/phenopacket.py",
+        "src/prenatal_rag/conditions/query.py",
+        "src/prenatal_rag/conditions/schema.py",
+        "src/prenatal_rag/service/contracts.py",
+        "src/prenatal_rag/service/http.py",
+        "src/prenatal_rag/service/search.py"
+      ],
+      "file_count": 65,
+      "tree_sha256": "bed8b968e6e5ef0c9cbf14b463b76982d4dbcb1d885e3962f80b488a28f3be18"
+    },
+    {
+      "sequence": 26,
+      "id": "v26-eval-src-layout-2efc0de",
+      "commit": "2efc0de39a8fb4d677238011d82ca9a72813ff59",
+      "commit_short": "2efc0de",
+      "date": "2026-12-29",
+      "subject": "refactor(eval): move benchmark packages under eval/src",
+      "changed_files": [
+        "eval/benchmark/medical/systems/ours.py",
+        "eval/src/benchmark/medical/systems/ours.py",
+        "pyproject.toml",
+        "src/prenatal_rag/__init__.py",
+        "src/prenatal_rag/evidence/metadata.py",
+        "src/prenatal_rag/evidence_store/ingest.py",
+        "src/prenatal_rag/evidence_store/store.py"
+      ],
+      "file_count": 66,
+      "tree_sha256": "50dea3c94a6573fd382894c602df99c23651450a5af1b00d23dca69e8a7c07a9"
+    }
+  ],
+  "merged_commits": [
+    {
       "sequence": 18,
-      "id": "v18-pace-runtime-2838235",
       "commit": "28382354fcb89f03f76b88573f7849ea5203689e",
       "commit_short": "2838235",
       "date": "2026-12-21",
@@ -396,12 +455,11 @@
         "reme_pace_adapter/qa.py",
         "reme_pace_adapter/retrieval.py"
       ],
-      "file_count": 67,
-      "tree_sha256": "f3fb8f89d8ae89ed5042f5f38778030c1dc475a12f4ec7488795c11f27e5a4db"
+      "reason": "runtime adapter rename only; PACE flow unchanged (merged into v22)",
+      "merged_into": "v22-snapshot-regressions-15d61fe"
     },
     {
       "sequence": 19,
-      "id": "v19-drop-reme-adapter-26b07b6",
       "commit": "26b07b67758427ab3cc41803d3d62a8ecdc95d78",
       "commit_short": "26b07b6",
       "date": "2026-12-21",
@@ -413,12 +471,11 @@
         "reme_pace_adapter/coverage_ack.py",
         "reme_pace_adapter/facets.py"
       ],
-      "file_count": 64,
-      "tree_sha256": "ec8ec38335abb37847d4d834a5ab061d4c7ef576c32935873682fb2d3d05da85"
+      "reason": "legacy adapter deletion and docstring cleanup only (merged into v22)",
+      "merged_into": "v22-snapshot-regressions-15d61fe"
     },
     {
       "sequence": 20,
-      "id": "v20-src-layout-3a621cd",
       "commit": "3a621cd2d2e8ad56347f8fbcad82437604e146bc",
       "commit_short": "3a621cd",
       "date": "2026-12-22",
@@ -550,12 +607,11 @@
         "src/prenatal_rag/service/search.py",
         "src/prenatal_rag/service/verify.py"
       ],
-      "file_count": 64,
-      "tree_sha256": "861ca820122150833efb6510a7f6b5a29c95609ad584068fdd524fee9da83753"
+      "reason": "src/ packaging move with unchanged file contents (merged into v22)",
+      "merged_into": "v22-snapshot-regressions-15d61fe"
     },
     {
       "sequence": 21,
-      "id": "v21-eval-layout-0494593",
       "commit": "0494593bd45fd91c161eef1853b75ecc7c98dcfe",
       "commit_short": "0494593",
       "date": "2026-12-23",
@@ -569,28 +625,38 @@
         "src/prenatal_rag/evidence_store/ingest.py",
         "src/prenatal_rag/evidence_store/store.py"
       ],
-      "file_count": 64,
-      "tree_sha256": "db79f4c9d21f38ee5b826af6884323c3f0c0c0bde0a8ec96e5fce5779f7d39ed"
+      "reason": "eval/ path layout and import path updates only (merged into v22)",
+      "merged_into": "v22-snapshot-regressions-15d61fe"
     },
     {
-      "sequence": 22,
-      "id": "v22-snapshot-regressions-15d61fe",
-      "commit": "15d61fe78b917a16a0451d0985b55599f186b154",
-      "commit_short": "15d61fe",
-      "date": "2026-12-23",
-      "subject": "fix(pace): repair evaluation evidence and snapshot regressions",
+      "sequence": 24,
+      "commit": "8ee0885e6f0c7ede14ce832c13fb3aa124425a8e",
+      "commit_short": "8ee0885",
+      "date": "2026-12-24",
+      "subject": "fix(pace): rebind frozen experiment artifacts for Phenopacket integration",
       "changed_files": [
-        "src/prenatal_rag/evidence/joint_selection.py",
-        "src/prenatal_rag/evidence/metadata.py",
-        "src/prenatal_rag/evidence/pace_package.py",
-        "src/prenatal_rag/evidence/selection.py",
-        "src/prenatal_rag/service/search.py"
+        "src/prenatal_rag/conditions/phenopacket.py",
+        "src/prenatal_rag/conditions/query.py",
+        "src/prenatal_rag/conditions/schema.py"
       ],
-      "file_count": 64,
-      "tree_sha256": "ccbcb65e90e1bff879ded02d8275c5c8e141e31b45364e57545187e2b1f6d2e8"
+      "reason": "Phenopacket helper/constant refactor with unchanged behavior (merged into v26)",
+      "merged_into": "v26-eval-src-layout-2efc0de"
+    },
+    {
+      "sequence": 25,
+      "commit": "d8ce7ac28dfc7c46a0d10af52fe3f838dc039f33",
+      "commit_short": "d8ce7ac",
+      "date": "2026-12-29",
+      "subject": "feat(service): expose PaceKbService over gRPC",
+      "changed_files": [
+        "pyproject.toml",
+        "src/prenatal_rag/service/grpc_server.py"
+      ],
+      "reason": "gRPC transport adapter only; PACE QA/search flow unchanged (merged into v26)",
+      "merged_into": "v26-eval-src-layout-2efc0de"
     }
   ],
   "aliases": {
-    "latest": "v22-snapshot-regressions-15d61fe"
+    "latest": "v26-eval-src-layout-2efc0de"
   }
 }

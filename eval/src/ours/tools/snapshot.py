@@ -47,8 +47,22 @@ PIPELINE_PREFIXES = (
     "src/pace_runtime/",
     "benchmark/medical/systems/ours.py",
     "eval/benchmark/medical/systems/ours.py",
+    "eval/src/benchmark/medical/systems/ours.py",
 )
 PIPELINE_FILES = frozenset({"pyproject.toml"})
+
+# Commits that touch managed paths but do not change PACE's own processing flow
+# (renames, deletions, packaging/layout moves, helper refactors, transport
+# adapters). They are not retained as separate snapshots; their cumulative code
+# is present in the next retained full-tree snapshot.
+MERGED_COMMITS = {
+    "2838235": "runtime adapter rename only; PACE flow unchanged (merged into v22)",
+    "26b07b6": "legacy adapter deletion and docstring cleanup only (merged into v22)",
+    "3a621cd": "src/ packaging move with unchanged file contents (merged into v22)",
+    "0494593": "eval/ path layout and import path updates only (merged into v22)",
+    "8ee0885": "Phenopacket helper/constant refactor with unchanged behavior (merged into v26)",
+    "d8ce7ac": "gRPC transport adapter only; PACE QA/search flow unchanged (merged into v26)",
+}
 
 # Curated slugs for the commits that changed the pipeline. Unmapped commits
 # get a deterministic slug derived from the commit subject.
@@ -70,11 +84,9 @@ SLUGS = {
     "1598302": "medical-paired-stats",
     "0004560": "two-level-evidence",
     "4aa52cf": "v6-freeze",
-    "2838235": "pace-runtime",
-    "26b07b6": "drop-reme-adapter",
-    "3a621cd": "src-layout",
-    "0494593": "eval-layout",
     "15d61fe": "snapshot-regressions",
+    "1721781": "phenopacket-v2",
+    "2efc0de": "eval-src-layout",
 }
 
 
@@ -95,10 +107,10 @@ def slugify(text: str) -> str:
     return value or "iteration"
 
 
-def commit_sequence() -> list[dict[str, str]]:
+def pipeline_history() -> tuple[list[dict[str, str]], list[dict[str, object]]]:
     args = ["rev-list", "--reverse", "HEAD", "--", *PIPELINE_PREFIXES]
     commits = git(*args).splitlines()
-    items: list[dict[str, str]] = []
+    all_items: list[dict[str, object]] = []
     for seq, commit in enumerate(commits, start=1):
         meta = git(
             "show", "--no-patch", "--format=%H%x1f%ad%x1f%s", "--date=short", commit
@@ -107,7 +119,7 @@ def commit_sequence() -> list[dict[str, str]]:
         short = full[:7]
         slug = SLUGS.get(short, slugify(subject))
         version_id = f"v{seq:02d}-{slug}-{short}"
-        items.append(
+        all_items.append(
             {
                 "sequence": seq,
                 "id": version_id,
@@ -117,7 +129,39 @@ def commit_sequence() -> list[dict[str, str]]:
                 "subject": subject,
             }
         )
-    return items
+    retained = [
+        item for item in all_items if item["commit_short"] not in MERGED_COMMITS
+    ]
+    merged: list[dict[str, object]] = []
+    for index, item in enumerate(all_items):
+        short = str(item["commit_short"])
+        if short not in MERGED_COMMITS:
+            continue
+        target = next(
+            (
+                later["id"]
+                for later in all_items[index + 1 :]
+                if later["commit_short"] not in MERGED_COMMITS
+            ),
+            None,
+        )
+        merged.append(
+            {
+                "sequence": item["sequence"],
+                "commit": item["commit"],
+                "commit_short": short,
+                "date": item["date"],
+                "subject": item["subject"],
+                "changed_files": changed_pipeline_files(str(item["commit"])),
+                "reason": MERGED_COMMITS[short],
+                "merged_into": target,
+            }
+        )
+    return retained, merged
+
+
+def commit_sequence() -> list[dict[str, str]]:
+    return pipeline_history()[0]
 
 
 def is_pipeline_path(path: str) -> bool:
@@ -169,8 +213,9 @@ def changed_pipeline_files(commit: str) -> list[str]:
 
 
 def build_manifest() -> dict:
+    retained, merged = pipeline_history()
     versions = []
-    for item in commit_sequence():
+    for item in retained:
         files = load_commit_files(item["commit"])
         versions.append(
             {
@@ -192,6 +237,7 @@ def build_manifest() -> dict:
         "captured_files": sorted(PIPELINE_FILES),
         "generated_from_commit": git("rev-parse", "HEAD").strip(),
         "versions": versions,
+        "merged_commits": merged,
         "aliases": aliases,
     }
 
@@ -215,12 +261,20 @@ def build() -> int:
             if tmp.exists():
                 shutil.rmtree(tmp)
 
+    retained = {item["id"] for item in manifest["versions"]}
+    for entry in VERSIONS_DIR.iterdir():
+        if entry.is_dir() and entry.name not in retained:
+            shutil.rmtree(entry)
+
     tmp_manifest = MANIFEST_PATH.with_suffix(".json.tmp")
     tmp_manifest.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     tmp_manifest.replace(MANIFEST_PATH)
-    print(f"wrote {len(manifest['versions'])} pipeline snapshots to {VERSIONS_DIR}")
+    print(
+        f"wrote {len(manifest['versions'])} pipeline snapshots to {VERSIONS_DIR} "
+        f"({len(manifest['merged_commits'])} non-flow commits merged)"
+    )
     return 0
 
 
@@ -281,7 +335,7 @@ def check() -> int:
         )
         if extras:
             errors.append(f"unexpected directories under versions/: {extras}")
-    for key in ("source_root", "captured_prefixes", "captured_files"):
+    for key in ("source_root", "captured_prefixes", "captured_files", "merged_commits"):
         if manifest.get(key) != expected.get(key):
             errors.append(f"manifest {key} mismatch")
     if manifest.get("aliases") != expected.get("aliases"):

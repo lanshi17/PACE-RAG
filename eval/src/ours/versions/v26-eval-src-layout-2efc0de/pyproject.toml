@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "16-prenatal-graphrag"
+version = "0.1.0"
+description = "Prenatal ultrasound GraphRAG corpus and benchmark"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "grpcio>=1.80",
+    "grpcio-health-checking>=1.80",
+    "grpcio-reflection>=1.80",
+    "graphrag>=3.1.1",
+    "jupyterlab>=4.6.3",
+    "phenopackets>=2.0.2.post5,<3.0.0",
+    "pypdf>=6.16.0",
+    "pyyaml>=6.0.3",
+    "scienceplots",
+]
+
+[project.optional-dependencies]
+# Dependencies imported directly by the local/offline benchmark runners.
+# Keep these explicit instead of relying on GraphRAG/LiteLLM transitive deps.
+benchmark = [
+    "httpx>=0.28.1",
+    "litellm>=1.92.0",
+    "openai>=2.54.0",
+    "python-dotenv>=1.2.2",
+    "tiktoken>=0.13.0",
+]
+# Version exercised against the local ReMe compaction schema v2 snapshot.
+reme = [
+    "reme-ai[decision]==0.4.2.3",
+]
+# Regenerate checked-in src/upc/*_pb2*.py from ../04_UltraPhenoCards/gateway/proto (not needed at runtime).
+grpc-tools = [
+    "grpcio-tools>=1.80,<1.82",
+]
+
+[tool.setuptools.packages.find]
+where = ["src", "eval", "eval/src"]
+include = ["prenatal_rag*", "pace_runtime*", "benchmark*", "upc*"]
+namespaces = false
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+extraPaths = ["src", "eval", "eval/src"]
